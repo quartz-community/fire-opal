@@ -1,0 +1,61 @@
+{
+  "name": "@quartz-community/highlighter",
+  "version": "0.0.0",
+  "description": "Regex-free syntax highlighter that tokenizes code the way Obsidian (Prism) does, with a rehype plugin.",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "LICENSE-THIRD-PARTY.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier . --check",
+    "parity": "tsx scripts/parity.ts",
+    "bench": "tsx scripts/bench.ts",
+    "prepublishOnly": "npm run build",
+    "release": "npm run build && changeset publish",
+    "version-packages": "changeset version && npm install --package-lock-only --ignore-scripts --no-audit --no-fund"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.2",
+    "@types/hast": "^3.0.4",
+    "@types/node": "^22.0.0",
+    "@types/prismjs": "^1.26.5",
+    "hast-util-to-html": "^9.0.5",
+    "prettier": "^3.6.2",
+    "prismjs": "1.30.0",
+    "rehype-parse": "^9.0.0",
+    "rehype-stringify": "^10.0.1",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3",
+    "unified": "^11.0.5",
+    "vitest": "^2.1.9"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/quartz-community/highlighter"
+  }
+}

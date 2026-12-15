@@ -1,0 +1,201 @@
+// Prism's tokenizer (prism-core.js, MIT, see LICENSE-THIRD-PARTY.md), with a matcher function in
+// place of each regex. The algorithm is Prism's, step for step: token types are tried in grammar
+// order, a pattern that isn't greedy only sees the text no earlier pattern took (one fragment at a
+// time, so `^` and lookbehinds see the fragment's start as the start of the text), and a greedy one
+// sees the whole text and may swallow tokens found before it, after which the types tried before it
+// are tried again on what changed.
+import type { Grammar, Pattern } from "./grammar";
+import { Token, type TokenStream } from "./token";
+
+interface Node {
+  value: string | Token;
+  prev: Node | null;
+  next: Node | null;
+}
+
+interface List {
+  head: Node;
+  tail: Node;
+  length: number;
+}
+
+interface Rematch {
+  cause: string;
+  reach: number;
+}
+
+function newList(): List {
+  const head: Node = { value: null as unknown as string, prev: null, next: null };
+  const tail: Node = { value: null as unknown as string, prev: head, next: null };
+  head.next = tail;
+  return { head, tail, length: 0 };
+}
+
+function addAfter(list: List, node: Node, value: string | Token): Node {
+  const next = node.next!;
+  const added: Node = { value, prev: node, next };
+  node.next = added;
+  next.prev = added;
+  list.length++;
+  return added;
+}
+
+function removeRange(list: List, node: Node, count: number): void {
+  let next = node.next!;
+  let i = 0;
+  for (; i < count && next !== list.tail; i++) next = next.next!;
+  node.next = next;
+  next.prev = node;
+  list.length -= i;
+}
+
+function toArray(list: List): TokenStream {
+  const out: TokenStream = [];
+  let node = list.head.next!;
+  while (node !== list.tail) {
+    out.push(node.value);
+    node = node.next!;
+  }
+  return out;
+}
+
+type ResolvedGrammar = Array<[type: string, patterns: Pattern[]]>;
+
+const resolved = new WeakMap<Grammar, ResolvedGrammar>();
+
+/**
+ * A grammar's token types in order, with `rest` merged in as Prism does it (Prism moves rest's
+ * types into the grammar: a type the grammar has keeps its place and takes rest's patterns, the
+ * others are added at the end).
+ */
+function resolve(grammar: Grammar): ResolvedGrammar {
+  let entries = resolved.get(grammar);
+  if (entries) return entries;
+  const merged: Record<string, Grammar[string]> = {};
+  for (const key of Object.keys(grammar)) if (key !== "rest") merged[key] = grammar[key];
+  if (grammar.rest) for (const key of Object.keys(grammar.rest)) merged[key] = grammar.rest[key];
+  entries = [];
+  for (const [type, value] of Object.entries(merged)) {
+    if (!value) continue;
+    entries.push([type, (Array.isArray(value) ? value : [value]) as Pattern[]]);
+  }
+  resolved.set(grammar, entries);
+  return entries;
+}
+
+/** Tokenizes `text` with `grammar`: Prism's `Prism.tokenize`. */
+export function tokenize(text: string, grammar: Grammar): TokenStream {
+  const list = newList();
+  addAfter(list, list.head, text);
+  matchGrammar(text, list, resolve(grammar), list.head, 0);
+  return toArray(list);
+}
+
+function matchGrammar(
+  text: string,
+  list: List,
+  grammar: ResolvedGrammar,
+  startNode: Node,
+  startPos: number,
+  rematch?: Rematch,
+): void {
+  for (const [type, patterns] of grammar) {
+    for (let j = 0; j < patterns.length; ++j) {
+      if (rematch && rematch.cause === `${type},${j}`) return;
+
+      const pattern = patterns[j]!;
+      const { inside, alias } = pattern;
+      const greedy = !!pattern.greedy;
+
+      for (
+        let currentNode = startNode.next!, pos = startPos;
+        currentNode !== list.tail;
+        pos += currentNode.value.length, currentNode = currentNode.next!
+      ) {
+        if (rematch && pos >= rematch.reach) break;
+
+        let str = currentNode.value;
+
+        // Something went terribly wrong (Prism's own guard)
+        if (list.length > text.length) return;
+
+        if (str instanceof Token) continue;
+
+        let removeCount = 1;
+        let match;
+
+        if (greedy) {
+          match = pattern.match(text, pos);
+          if (!match || match.index >= text.length) break;
+
+          const from = match.index;
+          const to = match.index + match.length;
+          let p = pos;
+
+          // find the node that contains the match
+          p += currentNode.value.length;
+          while (from >= p) {
+            currentNode = currentNode.next!;
+            p += currentNode.value.length;
+          }
+          p -= currentNode.value.length;
+          pos = p;
+
+          // the match starts inside a token: invalid
+          if (currentNode.value instanceof Token) continue;
+
+          // find the last node the match reaches into
+          for (
+            let k = currentNode;
+            k !== list.tail && (p < to || typeof k.value === "string");
+            k = k.next!
+          ) {
+            removeCount++;
+            p += k.value.length;
+          }
+          removeCount--;
+
+          str = text.slice(pos, p);
+          match = { index: match.index - pos, length: match.length };
+        } else {
+          match = pattern.match(str, 0);
+          if (!match) continue;
+        }
+
+        const from = match.index;
+        const matchStr = str.slice(from, from + match.length);
+        const before = str.slice(0, from);
+        const after = str.slice(from + match.length);
+
+        const reach = pos + str.length;
+        if (rematch && reach > rematch.reach) rematch.reach = reach;
+
+        let removeFrom = currentNode.prev!;
+
+        if (before) {
+          removeFrom = addAfter(list, removeFrom, before);
+          pos += before.length;
+        }
+
+        removeRange(list, removeFrom, removeCount);
+
+        const wrapped = new Token(
+          type,
+          inside ? tokenize(matchStr, inside) : matchStr,
+          alias,
+          matchStr,
+        );
+        currentNode = addAfter(list, removeFrom, wrapped);
+
+        if (after) addAfter(list, currentNode, after);
+
+        if (removeCount > 1) {
+          // a token was swallowed (greedy patterns only): try the earlier types again
+          const nestedRematch: Rematch = { cause: `${type},${j}`, reach };
+          matchGrammar(text, list, grammar, currentNode.prev!, pos, nestedRematch);
+          if (rematch && nestedRematch.reach > rematch.reach) rematch.reach = nestedRematch.reach;
+        }
+      }
+    }
+  }
+}

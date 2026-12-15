@@ -1,0 +1,68 @@
+// Building blocks for matchers. A matcher searches like a regex does: it tries each start from
+// `from` on and returns the first that matches (leftmost), and at one start it takes the regex's
+// first successful choice (greedy quantifiers longest first, alternatives in order).
+import { isBoundary } from "./chars";
+import type { Match, Matcher } from "./grammar";
+
+/** Tries `at(i)` for each start `i` from `from` to the end of the text; the first match wins. */
+export function search(text: string, from: number, at: (i: number) => Match | null): Match | null {
+  for (let i = from; i <= text.length; i++) {
+    const m = at(i);
+    if (m) return m;
+  }
+  return null;
+}
+
+/** A match of `[set]`: one character out of `chars`. */
+export function oneOf(chars: string): Matcher {
+  const set = new Set(Array.from(chars, (c) => c.charCodeAt(0)));
+  return (text, from) => {
+    for (let i = from; i < text.length; i++) {
+      if (set.has(text.charCodeAt(i))) return { index: i, length: 1 };
+    }
+    return null;
+  };
+}
+
+/** A match of `\b(?:a|b|…)\b`: the first of `words` (in order) at a word boundary. */
+export function words(list: readonly string[]): Matcher {
+  return (text, from) =>
+    search(text, from, (i) => {
+      if (!isBoundary(text, i)) return null;
+      for (const w of list) {
+        if (text.startsWith(w, i) && isBoundary(text, i + w.length))
+          return { index: i, length: w.length };
+      }
+      return null;
+    });
+}
+
+/** A match of a literal string. */
+export function literal(s: string): Matcher {
+  return (text, from) => {
+    const i = text.indexOf(s, from);
+    return i < 0 ? null : { index: i, length: s.length };
+  };
+}
+
+/**
+ * Prism's common lookbehind `(^|[^X])core`: `core` at the start of the text, or after one
+ * character `allowed` accepts. `core(text, at)` returns the end of a match at `at`, or -1.
+ */
+export function afterStartOr(
+  allowed: (c: number) => boolean,
+  core: (text: string, at: number) => number,
+): Matcher {
+  return (text, from) =>
+    search(text, from, (i) => {
+      if (i === 0) {
+        const end = core(text, 0);
+        if (end >= 0) return { index: 0, length: end };
+      }
+      if (i < text.length && allowed(text.charCodeAt(i))) {
+        const end = core(text, i + 1);
+        if (end >= 0) return { index: i + 1, length: end - i - 1 };
+      }
+      return null;
+    });
+}

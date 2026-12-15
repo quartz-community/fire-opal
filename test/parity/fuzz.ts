@@ -1,0 +1,86 @@
+// Parity tools: seeded random inputs, our tokens in the oracle's canonical form, and pattern-level
+// comparison of a matcher with the Prism regex it replaces.
+import type { Grammar, Match, Pattern } from "../../src/core/grammar";
+import { Token, type TokenStream } from "../../src/core/token";
+import { tokenize } from "../../src/core/tokenize";
+import { type Canonical, oracle, oracleTokens } from "./oracle";
+
+/** A small seeded PRNG (mulberry32), so a failing case can be reproduced from its seed. */
+export function rng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** A random string made of up to `max` pieces from `pieces`. */
+export function randomText(random: () => number, pieces: readonly string[], max: number): string {
+  const n = Math.floor(random() * (max + 1));
+  let s = "";
+  for (let i = 0; i < n; i++) s += pieces[Math.floor(random() * pieces.length)];
+  return s;
+}
+
+export function canonical(stream: TokenStream | string): Canonical[] {
+  const items = typeof stream === "string" ? [stream] : stream;
+  return items.map((item) => {
+    if (typeof item === "string") return item;
+    const t = item as Token;
+    const alias = t.alias === undefined ? [] : Array.isArray(t.alias) ? t.alias : [t.alias];
+    return [t.type, alias, canonical(t.content)];
+  });
+}
+
+/** Ours and Obsidian's tokens for `code`, as JSON, and whether they agree. */
+export function compareLanguage(code: string, grammar: Grammar, prismName: string) {
+  const ours = JSON.stringify(canonical(tokenize(code, grammar)));
+  const theirs = JSON.stringify(oracleTokens(code, prismName));
+  return { same: ours === theirs, ours, theirs };
+}
+
+interface PrismPattern {
+  pattern?: RegExp;
+  lookbehind?: boolean;
+}
+
+/** Prism's pattern objects for a token type of a language (in its patterns array order). */
+export function prismPatterns(language: string, type: string): PrismPattern[] {
+  const value = (oracle().languages[language] as Record<string, unknown>)[type];
+  const list = (Array.isArray(value) ? value : [value]) as Array<PrismPattern | RegExp>;
+  return list.map((p) => (p instanceof RegExp ? { pattern: p } : p));
+}
+
+/** What Prism's regex finds with `lastIndex = from` (Prism's matchPattern, lookbehind removed). */
+export function prismMatch(p: PrismPattern, text: string, from: number): Match | null {
+  const source = p.pattern!;
+  const flags = source.flags.includes("g") ? source.flags : `${source.flags}g`;
+  const regex = new RegExp(source.source, flags);
+  regex.lastIndex = from;
+  const m = regex.exec(text);
+  if (!m) return null;
+  let index = m.index;
+  let length = m[0].length;
+  if (p.lookbehind && m[1]) {
+    index += m[1].length;
+    length -= m[1].length;
+  }
+  return { index, length };
+}
+
+/** Compares our matcher for `language`'s `type` (pattern `j`) with Prism's regex on `text`. */
+export function comparePattern(
+  ours: Pattern,
+  language: string,
+  type: string,
+  j: number,
+  text: string,
+  from: number,
+) {
+  const theirs = prismMatch(prismPatterns(language, type)[j]!, text, from);
+  const mine = ours.match(text, from);
+  return { same: JSON.stringify(mine) === JSON.stringify(theirs), mine, theirs };
+}
