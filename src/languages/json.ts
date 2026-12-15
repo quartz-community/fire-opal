@@ -1,7 +1,7 @@
 // prism-json.js
 import { at, isBoundary, isDigit, isLineTerminator, lineEnd, skipSpace } from "../core/chars";
 import type { Grammar, Matcher } from "../core/grammar";
-import { afterStartOr, literal, oneOf, search, words } from "../core/match";
+import { afterStartOrAt, literal, oneOf, words } from "../core/match";
 
 const QUOTE = 0x22;
 const BACKSLASH = 0x5c;
@@ -33,29 +33,29 @@ function colonAfter(text: string, i: number): boolean {
 const notBackslash = (c: number) => c !== BACKSLASH;
 
 /** `(^|[^\\])"(?:\\.|[^\\"\r\n])*"(?=\s*:)` */
-const property = afterStartOr(notBackslash, (text, i) => {
+const property = afterStartOrAt('"', notBackslash, (text, i) => {
   const end = quoted(text, i);
   return end >= 0 && colonAfter(text, end) ? end : -1;
 });
 
 /** `(^|[^\\])"(?:\\.|[^\\"\r\n])*"(?!\s*:)` */
-const string = afterStartOr(notBackslash, (text, i) => {
+const string = afterStartOrAt('"', notBackslash, (text, i) => {
   const end = quoted(text, i);
   return end >= 0 && !colonAfter(text, end) ? end : -1;
 });
 
 /** `\/\/.*|\/\*[\s\S]*?(?:\*\/|$)` */
-const comment: Matcher = (text, from) =>
-  search(text, from, (i) => {
-    if (at(text, i) !== 0x2f) return null;
+const comment: Matcher = (text, from) => {
+  for (let i = text.indexOf("/", from); i >= 0; i = text.indexOf("/", i + 1)) {
     const next = at(text, i + 1);
     if (next === 0x2f) return { index: i, length: lineEnd(text, i + 2) - i };
     if (next === 0x2a) {
       const close = text.indexOf("*/", i + 2);
       return { index: i, length: (close < 0 ? text.length : close + 2) - i };
     }
-    return null;
-  });
+  }
+  return null;
+};
 
 function digitsEnd(text: string, i: number): number {
   while (i < text.length && isDigit(text.charCodeAt(i))) i++;
@@ -88,18 +88,21 @@ function numberRest(text: string, i: number): number {
 }
 
 /** `-?\b\d+(?:\.\d+)?(?:e[+-]?\d+)?\b` (i flag) */
-const number: Matcher = (text, from) =>
-  search(text, from, (i) => {
-    if (at(text, i) === 0x2d && isDigit(at(text, i + 1))) {
-      const end = numberRest(text, i + 1);
-      if (end >= 0) return { index: i, length: end - i };
-    }
-    if (isDigit(at(text, i)) && isBoundary(text, i)) {
+const number: Matcher = (text, from) => {
+  for (let i = from; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    if (c === 0x2d) {
+      if (isDigit(at(text, i + 1))) {
+        const end = numberRest(text, i + 1);
+        if (end >= 0) return { index: i, length: end - i };
+      }
+    } else if (c >= 0x30 && c <= 0x39 && isBoundary(text, i)) {
       const end = numberRest(text, i);
       if (end >= 0) return { index: i, length: end - i };
     }
-    return null;
-  });
+  }
+  return null;
+};
 
 export const json: Grammar = {
   property: { match: property, greedy: true },

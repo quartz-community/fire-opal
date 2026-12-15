@@ -33,8 +33,11 @@ for (const name of bundledNames) {
   }
   for (const text of [...texts, `${name} example "x" 1 // c`]) {
     compared++;
-    const a = JSON.stringify(canonicalPrism(bundled.tokenize(text, theirs)));
-    const b = JSON.stringify(canonicalPrism(ours.tokenize(text, mine)));
+    const a =
+      JSON.stringify(canonicalPrism(bundled.tokenize(text, theirs))) +
+      bundled.highlight(text, theirs, name);
+    const b =
+      JSON.stringify(canonicalPrism(ours.tokenize(text, mine))) + ours.highlight(text, mine, name);
     if (a !== b) {
       differing.push(name);
       break;

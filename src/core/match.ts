@@ -66,3 +66,33 @@ export function afterStartOr(
       return null;
     });
 }
+
+/**
+ * {@link afterStartOr} for a `core` that can only start with the character `first`: jumps from
+ * one `first` to the next instead of trying every position.
+ */
+export function afterStartOrAt(
+  first: string,
+  allowed: (c: number) => boolean,
+  core: (text: string, at: number) => number,
+): Matcher {
+  return (text, from) => {
+    // a match that starts at `from` (the lookbehind character) has its core at `from + 1`,
+    // or at 0 when `from` is 0 (`^`)
+    for (
+      let q = text.indexOf(first, from === 0 ? 0 : from + 1);
+      q >= 0;
+      q = text.indexOf(first, q + 1)
+    ) {
+      if (q === 0) {
+        const end = core(text, 0);
+        if (end >= 0) return { index: 0, length: end };
+        continue;
+      }
+      if (!allowed(text.charCodeAt(q - 1))) continue;
+      const end = core(text, q);
+      if (end >= 0) return { index: q, length: end - q };
+    }
+    return null;
+  };
+}

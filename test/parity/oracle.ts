@@ -37,10 +37,30 @@ export function canonicalPrism(stream: PrismStream | string): Canonical[] {
   });
 }
 
-/** Obsidian's tokens for `code` in `language` (an id or alias Prism knows), or undefined. */
+/**
+ * Obsidian's tokens for `code` in `language` (an id or alias Prism knows), or undefined: Prism's
+ * tokens after its before- and after-tokenize hooks, as `Prism.highlight` has them.
+ */
 export function oracleTokens(code: string, language: string): Canonical[] | undefined {
   const Prism = oracle();
   const grammar = Prism.languages[language];
   if (!grammar || typeof grammar !== "object") return undefined;
-  return canonicalPrism(Prism.tokenize(code, grammar));
+  const env = { code, grammar, language } as Parameters<typeof Prism.hooks.run>[1] & {
+    code: string;
+    grammar: typeof grammar;
+    language: string;
+    tokens?: PrismStream;
+  };
+  Prism.hooks.run("before-tokenize", env);
+  env.tokens = Prism.tokenize(env.code, env.grammar);
+  Prism.hooks.run("after-tokenize", env);
+  return canonicalPrism(env.tokens);
+}
+
+/** Obsidian's HTML for `code` in `language`: `Prism.highlight`, with its wrap hooks. */
+export function oracleHtml(code: string, language: string): string | undefined {
+  const Prism = oracle();
+  const grammar = Prism.languages[language];
+  if (!grammar || typeof grammar !== "object") return undefined;
+  return Prism.highlight(code, grammar, language);
 }
