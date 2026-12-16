@@ -3103,7 +3103,7 @@
     {
       "repo": "Vodkayu/Remake-detection",
       "sha": "9da6e38cef0103f788fbaefe337e66e238839da3",
-      "paths": ["\u4ee3\u7801/CM1.arff"]
+      "paths": ["代码/CM1.arff"]
     },
     {
       "repo": "yanshengli/DBN_Learning",
@@ -3616,32 +3616,32 @@
       "repo": "xDrivenDevelopment/xUnitFor1C",
       "sha": "acdbe70417e16a1c02d1e16cfc0b409e11307848",
       "paths": [
-        "src/Plugins/\u0411\u0430\u0437\u043e\u0432\u044b\u0435\u0423\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0438\u044f/Form/\u0424\u043e\u0440\u043c\u0430/\u0424\u043e\u0440\u043c\u0430.bsl",
-        "src/Plugins/\u0417\u0430\u0433\u0440\u0443\u0437\u0447\u0438\u043a\u0424\u0430\u0439\u043b\u0430/ObjectModule.bsl",
-        "src/Plugins/\u0423\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0438\u044fBDD/ObjectModule.bsl",
-        "src/Tests/Plugins/\u0422\u0435\u0441\u0442\u044b_\u0417\u0430\u0433\u0440\u0443\u0437\u0447\u0438\u043a\u0418\u0437\u041f\u043e\u0434\u0441\u0438\u0441\u0442\u0435\u043c\u041a\u043e\u043d\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438/ObjectModule.bsl",
-        "src/Tests/Smoke/\u0442\u0435\u0441\u0442\u044b_\u041e\u0442\u043a\u0440\u044b\u0442\u0438\u0435\u0424\u043e\u0440\u043c\u041a\u043e\u043d\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438/Form/\u0423\u043f\u0440\u0430\u0432\u043b\u044f\u0435\u043c\u0430\u044f\u0424\u043e\u0440\u043c\u0430/\u0424\u043e\u0440\u043c\u0430.bsl",
-        "src/Tests/cf/83-no-modal/DataProcessors/\u0413\u0435\u043d\u0435\u0440\u0430\u0442\u043e\u0440\u041e\u0442\u0447\u0435\u0442\u0430JUnitXML/Ext/ObjectModule.bsl",
-        "src/Tests/cf/83-no-modal/DataProcessors/\u0421\u0435\u0440\u0438\u0430\u043b\u0438\u0437\u0430\u0442\u043e\u0440MXL/Forms/\u0423\u043f\u0440\u0430\u0432\u043b\u044f\u0435\u043c\u0430\u044f\u0424\u043e\u0440\u043c\u0430/Ext/Form/Module.bsl",
-        "src/Tests/cf/83/Catalogs/\u041f\u0440\u043e\u0441\u0442\u043e\u0439\u0421\u043f\u0440\u0430\u0432\u043e\u0447\u043d\u0438\u043a/Ext/ManagerModule.bsl",
-        "src/Tests/cf/83/DataProcessors/\u0413\u0435\u043d\u0435\u0440\u0430\u0442\u043e\u0440\u041e\u0442\u0447\u0435\u0442\u0430MXL/Forms/\u0424\u043e\u0440\u043c\u0430/Ext/Form/Module.bsl",
-        "src/Tests/cf/83/DataProcessors/\u0422\u0435\u0441\u0442_\u0417\u0430\u0433\u0440\u0443\u0437\u0447\u0438\u043a\u0418\u0437\u041f\u043e\u0434\u0441\u0438\u0441\u0442\u0435\u043c_\u041d\u043e\u0432\u044b\u0439API\u041e\u0431\u044a\u044f\u0432\u043b\u0435\u043d\u0438\u044f\u0422\u0435\u0441\u0442\u043e\u0432/Ext/ObjectModule.bsl"
+        "src/Plugins/БазовыеУтверждения/Form/Форма/Форма.bsl",
+        "src/Plugins/ЗагрузчикФайла/ObjectModule.bsl",
+        "src/Plugins/УтвержденияBDD/ObjectModule.bsl",
+        "src/Tests/Plugins/Тесты_ЗагрузчикИзПодсистемКонфигурации/ObjectModule.bsl",
+        "src/Tests/Smoke/тесты_ОткрытиеФормКонфигурации/Form/УправляемаяФорма/Форма.bsl",
+        "src/Tests/cf/83-no-modal/DataProcessors/ГенераторОтчетаJUnitXML/Ext/ObjectModule.bsl",
+        "src/Tests/cf/83-no-modal/DataProcessors/СериализаторMXL/Forms/УправляемаяФорма/Ext/Form/Module.bsl",
+        "src/Tests/cf/83/Catalogs/ПростойСправочник/Ext/ManagerModule.bsl",
+        "src/Tests/cf/83/DataProcessors/ГенераторОтчетаMXL/Forms/Форма/Ext/Form/Module.bsl",
+        "src/Tests/cf/83/DataProcessors/Тест_ЗагрузчикИзПодсистем_НовыйAPIОбъявленияТестов/Ext/ObjectModule.bsl"
       ]
     },
     {
       "repo": "BlizD/Tasks",
       "sha": "8c2a054484eb243989825f74d56b6855c3618dfb",
       "paths": [
-        "src/cf/AccumulationRegisters/\u0443\u0437\u0424\u0430\u043a\u0442\u041f\u043e\u0417\u0430\u0434\u0430\u0447\u0430\u043c/Ext/ManagerModule.bsl",
-        "src/cf/Catalogs/\u0420\u0430\u0441\u0441\u044b\u043b\u043a\u0438\u041e\u0442\u0447\u0435\u0442\u043e\u0432/Ext/ManagerModule.bsl",
-        "src/cf/CommonCommands/\u041f\u0435\u0440\u0441\u043e\u043d\u0430\u043b\u044c\u043d\u0430\u044f\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430\u041f\u0440\u043e\u043a\u0441\u0438\u0421\u0435\u0440\u0432\u0435\u0440\u0430/Ext/CommandModule.bsl",
-        "src/cf/CommonModules/\u0417\u0430\u0433\u0440\u0443\u0437\u043a\u0430\u0414\u0430\u043d\u043d\u044b\u0445\u0418\u0437\u0424\u0430\u0439\u043b\u0430/Ext/Module.bsl",
-        "src/cf/CommonModules/\u0420\u0430\u0431\u043e\u0442\u0430\u0421\u0424\u0430\u0439\u043b\u0430\u043c\u0438\u041a\u043b\u0438\u0435\u043d\u0442/Ext/Module.bsl",
-        "src/cf/DataProcessors/\u0410\u043a\u0442\u0438\u0432\u043d\u044b\u0435\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u0438/Forms/\u0410\u043a\u0442\u0438\u0432\u043d\u044b\u0435\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u0438/Ext/Form/Module.bsl",
-        "src/cf/DataProcessors/\u0420\u0430\u0431\u043e\u0442\u0430\u0421\u0424\u0430\u0439\u043b\u0430\u043c\u0438/Forms/\u0420\u0435\u0436\u0438\u043c\u0421\u043e\u0437\u0434\u0430\u043d\u0438\u044f\u0424\u0430\u0439\u043b\u0430\u0414\u043b\u044f\u0421\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c\u041a\u0430\u043a/Ext/Form/Module.bsl",
-        "src/cf/Documents/\u042d\u043b\u0435\u043a\u0442\u0440\u043e\u043d\u043d\u043e\u0435\u041f\u0438\u0441\u044c\u043c\u043e\u0412\u0445\u043e\u0434\u044f\u0449\u0435\u0435/Forms/\u0424\u043e\u0440\u043c\u0430\u0412\u044b\u0431\u043e\u0440\u0430/Ext/Form/Module.bsl",
-        "src/cf/InformationRegisters/\u041e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435\u041a\u043b\u044e\u0447\u0435\u0439\u0414\u043e\u0441\u0442\u0443\u043f\u0430\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u0435\u0439/Forms/\u0424\u043e\u0440\u043c\u0430\u0421\u043f\u0438\u0441\u043a\u0430/Ext/Form/Module.bsl",
-        "src/cf/Reports/\u0421\u0432\u0435\u0434\u0435\u043d\u0438\u044f\u041e\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044f\u0445/Ext/ManagerModule.bsl"
+        "src/cf/AccumulationRegisters/узФактПоЗадачам/Ext/ManagerModule.bsl",
+        "src/cf/Catalogs/РассылкиОтчетов/Ext/ManagerModule.bsl",
+        "src/cf/CommonCommands/ПерсональнаяНастройкаПроксиСервера/Ext/CommandModule.bsl",
+        "src/cf/CommonModules/ЗагрузкаДанныхИзФайла/Ext/Module.bsl",
+        "src/cf/CommonModules/РаботаСФайламиКлиент/Ext/Module.bsl",
+        "src/cf/DataProcessors/АктивныеПользователи/Forms/АктивныеПользователи/Ext/Form/Module.bsl",
+        "src/cf/DataProcessors/РаботаСФайлами/Forms/РежимСозданияФайлаДляСохранитьКак/Ext/Form/Module.bsl",
+        "src/cf/Documents/ЭлектронноеПисьмоВходящее/Forms/ФормаВыбора/Ext/Form/Module.bsl",
+        "src/cf/InformationRegisters/ОбновлениеКлючейДоступаПользователей/Forms/ФормаСписка/Ext/Form/Module.bsl",
+        "src/cf/Reports/СведенияОПользователях/Ext/ManagerModule.bsl"
       ]
     },
     {
@@ -3663,7 +3663,7 @@
       "repo": "grumagargler/tester",
       "sha": "f8a7187ff47f75db8a5967129d57af5e47be01b5",
       "paths": [
-        "addon/tests/cyrillic_designer/Documents/\u0410\u043a\u0442\u0421\u0432\u0435\u0440\u043a\u0438\u0412\u0437\u0430\u0438\u043c\u043e\u0440\u0430\u0441\u0447\u0435\u0442\u043e\u0432/Ext/ObjectModule.bsl",
+        "addon/tests/cyrillic_designer/Documents/АктСверкиВзаиморасчетов/Ext/ObjectModule.bsl",
         "tester/src/Catalogs/Exchange/Forms/Form/Module.bsl",
         "tester/src/Catalogs/Scenarios/Forms/List/Module.bsl",
         "tester/src/Catalogs/Users/ObjectModule.bsl",
@@ -3700,44 +3700,44 @@
       "repo": "Shadawn/A1-Export",
       "sha": "0fd172d7cdabe28e19e3ca2013fb61bae7061cbb",
       "paths": [
-        "CommonModules/\u04101\u042d_\u04101\u0421\u043f\u0438\u0441\u043e\u043a\u041c\u0435\u0445\u0430\u043d\u0438\u0437\u043c\u043e\u0432/Ext/Module.bsl",
-        "CommonModules/\u04101\u042d_\u0414\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b/Ext/Module.bsl",
-        "CommonModules/\u04101\u042d_\u0418\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435\u041e\u0431\u044a\u0435\u043a\u0442\u043e\u0432/Ext/Module.bsl",
-        "CommonModules/\u04101\u042d_\u041c\u0435\u0445\u0430\u043d\u0438\u0437\u043c\u044b/Ext/Module.bsl",
-        "CommonModules/\u04101\u042d_\u041e\u0431\u0449\u0435\u0435\u041a\u043b\u0438\u0435\u043d\u0442/Ext/Module.bsl",
-        "CommonModules/\u04101\u042d_\u041f\u0435\u0440\u0438\u043e\u0434\u0438\u0447\u0435\u0441\u043a\u0438\u0435\u0420\u0435\u043a\u0432\u0438\u0437\u0438\u0442\u044b/Ext/Module.bsl",
-        "CommonModules/\u04101\u042d_\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0438\u0421\u0438\u0441\u0442\u0435\u043c\u044b/Ext/Module.bsl",
-        "CommonModules/\u04101\u042d_\u0421\u0435\u0440\u0432\u0435\u0440\u043d\u044b\u0435\u0412\u044b\u0437\u043e\u0432\u044b/Ext/Module.bsl",
-        "CommonModules/\u04101\u042d_\u0421\u0442\u0440\u0443\u043a\u0442\u0443\u0440\u044b/Ext/Module.bsl",
-        "CommonModules/\u04101\u042d_\u0424\u043e\u0440\u043c\u0430\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0439\u0414\u043e\u043a\u0443\u043c\u0435\u043d\u0442/Ext/Module.bsl"
+        "CommonModules/А1Э_А1СписокМеханизмов/Ext/Module.bsl",
+        "CommonModules/А1Э_Документы/Ext/Module.bsl",
+        "CommonModules/А1Э_ИзменениеОбъектов/Ext/Module.bsl",
+        "CommonModules/А1Э_Механизмы/Ext/Module.bsl",
+        "CommonModules/А1Э_ОбщееКлиент/Ext/Module.bsl",
+        "CommonModules/А1Э_ПериодическиеРеквизиты/Ext/Module.bsl",
+        "CommonModules/А1Э_ПроверкиСистемы/Ext/Module.bsl",
+        "CommonModules/А1Э_СерверныеВызовы/Ext/Module.bsl",
+        "CommonModules/А1Э_Структуры/Ext/Module.bsl",
+        "CommonModules/А1Э_ФорматированныйДокумент/Ext/Module.bsl"
       ]
     },
     {
       "repo": "liteappsru/liteExchange",
       "sha": "96f13df9c111aa02175fa57a74b93aaced5ea531",
       "paths": [
-        "extsrc/le/Catalogs/\u043b\u0435\u041f\u043e\u0434\u043a\u043b\u044e\u0447\u0430\u0435\u043c\u044b\u0435\u041e\u0431\u0440\u0430\u0431\u043e\u0442\u043a\u0438/Ext/ObjectModule.bsl",
-        "extsrc/le/CommonModules/\u043b\u0435\u041b\u043e\u0433\u0433\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435/Ext/Module.bsl",
-        "extsrc/le/CommonModules/\u043b\u0435\u041f\u043e\u0434\u043a\u043b\u044e\u0447\u0430\u0435\u043c\u044b\u0435\u041e\u0431\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u043a\u0438/Ext/Module.bsl",
-        "extsrc/le/CommonModules/\u043b\u0435\u0421\u0435\u0440\u0432\u0435\u0440\u041f\u043e\u0432\u0442\u0418\u0441\u043f/Ext/Module.bsl",
-        "extsrc/le/DataProcessors/\u041e\u0431\u0440\u0430\u0431\u043e\u0442\u043a\u0430test/Ext/ObjectModule.bsl",
-        "extsrc/le/DataProcessors/\u043b\u04351\u0441\u041a\u043e\u043d\u0432\u0435\u0440\u0442\u0435\u0440/Ext/ObjectModule.bsl",
-        "extsrc/le/DataProcessors/\u043b\u0435HTTPRequest/Ext/ObjectModule.bsl",
-        "extsrc/le/DataProcessors/\u043b\u0435HTTPRequestLite/Forms/\u0424\u043e\u0440\u043c\u0430/Ext/Form/Module.bsl",
-        "extsrc/le/DataProcessors/\u043b\u0435LiteExchange2/Ext/ObjectModule.bsl",
-        "extsrc/le/DataProcessors/\u043b\u0435\u0420\u0430\u0431\u043e\u0442\u0430\u0421JSON/Ext/ObjectModule.bsl"
+        "extsrc/le/Catalogs/леПодключаемыеОбработки/Ext/ObjectModule.bsl",
+        "extsrc/le/CommonModules/леЛоггирование/Ext/Module.bsl",
+        "extsrc/le/CommonModules/леПодключаемыеОбработчики/Ext/Module.bsl",
+        "extsrc/le/CommonModules/леСерверПовтИсп/Ext/Module.bsl",
+        "extsrc/le/DataProcessors/Обработкаtest/Ext/ObjectModule.bsl",
+        "extsrc/le/DataProcessors/ле1сКонвертер/Ext/ObjectModule.bsl",
+        "extsrc/le/DataProcessors/леHTTPRequest/Ext/ObjectModule.bsl",
+        "extsrc/le/DataProcessors/леHTTPRequestLite/Forms/Форма/Ext/Form/Module.bsl",
+        "extsrc/le/DataProcessors/леLiteExchange2/Ext/ObjectModule.bsl",
+        "extsrc/le/DataProcessors/леРаботаСJSON/Ext/ObjectModule.bsl"
       ]
     },
     {
       "repo": "otymko/acc-export",
       "sha": "4a10debb775ef1cf0ace2e82e7c0602eb6b89724",
       "paths": [
-        "src/acc-export/Form/\u041a\u043b\u0430\u0441\u0441\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044f\u041e\u0448\u0438\u0431\u043e\u043a/module.bsl",
-        "src/acc-export/Form/\u0424\u043e\u0440\u043c\u0430/module.bsl",
+        "src/acc-export/Form/КлассификацияОшибок/module.bsl",
+        "src/acc-export/Form/Форма/module.bsl",
         "src/acc-export/ObjectModule.bsl",
         "src/rules-export-for-sonarqube/rules-export-for-sonarqube/Ext/ObjectModule.bsl",
-        "src/rules-export-for-sonarqube/rules-export-for-sonarqube/Forms/\u0424\u043e\u0440\u043c\u0430\u0420\u0435\u0434\u0430\u043a\u0442\u043e\u0440/Ext/Form/Module.bsl",
-        "src/rules-export/Form/\u0424\u043e\u0440\u043c\u0430/module.bsl",
+        "src/rules-export-for-sonarqube/rules-export-for-sonarqube/Forms/ФормаРедактор/Ext/Form/Module.bsl",
+        "src/rules-export/Form/Форма/module.bsl",
         "src/rules-export/ObjectModule.bsl",
         "tools/run.os",
         "tools/updatecr.os"
@@ -3747,24 +3747,24 @@
       "repo": "1c-syntax/ssl_3_1",
       "sha": "035b75185e5d263a0b714388152d13823544cd86",
       "paths": [
-        "src/cf/BusinessProcesses/\u0417\u0430\u0434\u0430\u043d\u0438\u0435/Ext/ManagerModule.bsl",
-        "src/cf/Catalogs/\u041f\u0440\u0435\u0434\u043e\u043f\u0440\u0435\u0434\u0435\u043b\u0435\u043d\u043d\u044b\u0435\u0412\u0430\u0440\u0438\u0430\u043d\u0442\u044b\u041e\u0442\u0447\u0435\u0442\u043e\u0432/Ext/ManagerModule.bsl",
-        "src/cf/CommonCommands/\u0423\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043d\u0438\u0435\u0414\u043b\u044f\u0420\u0430\u0431\u043e\u0442\u044b\u04211\u0421\u041f\u0440\u0435\u0434\u043f\u0440\u0438\u044f\u0442\u0438\u0435\u043c/Ext/CommandModule.bsl",
-        "src/cf/CommonModules/\u0418\u043d\u0442\u0435\u0440\u0444\u0435\u0439\u0441OData\u041f\u0435\u0440\u0435\u043e\u043f\u0440\u0435\u0434\u0435\u043b\u044f\u0435\u043c\u044b\u0439/Ext/Module.bsl",
-        "src/cf/CommonModules/\u0420\u0430\u0431\u043e\u0442\u0430\u0421\u041f\u043e\u0447\u0442\u043e\u0432\u044b\u043c\u0438\u0421\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f\u043c\u0438\u0421\u043b\u0443\u0436\u0435\u0431\u043d\u044b\u0439\u041a\u043b\u0438\u0435\u043d\u0442\u0421\u0435\u0440\u0432\u0435\u0440/Ext/Module.bsl",
-        "src/cf/Constants/\u0418\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u044c\u0421\u0438\u043d\u0445\u0440\u043e\u043d\u0438\u0437\u0430\u0446\u0438\u044e\u0414\u0430\u043d\u043d\u044b\u0445\u0412\u041b\u043e\u043a\u0430\u043b\u044c\u043d\u043e\u043c\u0420\u0435\u0436\u0438\u043c\u0435/Ext/ValueManagerModule.bsl",
-        "src/cf/DataProcessors/\u041f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435\u041e\u0431\u0441\u0443\u0436\u0434\u0435\u043d\u0438\u0439/Forms/\u0421\u043e\u0437\u0434\u0430\u043d\u0438\u0435\u0411\u043e\u0442\u0430\u0412\u041a\u043e\u043d\u0442\u0430\u043a\u0442\u0435/Ext/Form/Module.bsl",
-        "src/cf/DataProcessors/\u0423\u0434\u0430\u043b\u0435\u043d\u0438\u0435\u041f\u043e\u043c\u0435\u0447\u0435\u043d\u043d\u044b\u0445\u041e\u0431\u044a\u0435\u043a\u0442\u043e\u0432/Commands/\u0423\u0434\u0430\u043b\u0435\u043d\u0438\u0435\u041f\u043e\u043c\u0435\u0447\u0435\u043d\u043d\u044b\u0445\u041e\u0431\u044a\u0435\u043a\u0442\u043e\u0432/Ext/CommandModule.bsl",
-        "src/cf/InformationRegisters/\u0418\u0435\u0440\u0430\u0440\u0445\u0438\u044f\u0413\u0440\u0443\u043f\u043f\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u0435\u0439/Ext/ManagerModule.bsl",
-        "src/cf/InformationRegisters/\u0420\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u044b\u041e\u0431\u043c\u0435\u043d\u0430\u0414\u0430\u043d\u043d\u044b\u043c\u0438/Ext/ManagerModule.bsl"
+        "src/cf/BusinessProcesses/Задание/Ext/ManagerModule.bsl",
+        "src/cf/Catalogs/ПредопределенныеВариантыОтчетов/Ext/ManagerModule.bsl",
+        "src/cf/CommonCommands/УстановитьРасширениеДляРаботыС1СПредприятием/Ext/CommandModule.bsl",
+        "src/cf/CommonModules/ИнтерфейсODataПереопределяемый/Ext/Module.bsl",
+        "src/cf/CommonModules/РаботаСПочтовымиСообщениямиСлужебныйКлиентСервер/Ext/Module.bsl",
+        "src/cf/Constants/ИспользоватьСинхронизациюДанныхВЛокальномРежиме/Ext/ValueManagerModule.bsl",
+        "src/cf/DataProcessors/ПодключениеОбсуждений/Forms/СозданиеБотаВКонтакте/Ext/Form/Module.bsl",
+        "src/cf/DataProcessors/УдалениеПомеченныхОбъектов/Commands/УдалениеПомеченныхОбъектов/Ext/CommandModule.bsl",
+        "src/cf/InformationRegisters/ИерархияГруппПользователей/Ext/ManagerModule.bsl",
+        "src/cf/InformationRegisters/РезультатыОбменаДанными/Ext/ManagerModule.bsl"
       ]
     },
     {
       "repo": "BlizD/BPS",
       "sha": "14edc19c25d2930bad4c53073ed360d7ad1f9769",
       "paths": [
-        "epf/ExtFiles/\u041f\u0440\u0438\u043c\u0435\u0440\u041a\u043e\u0434\u0430\u0414\u043b\u044f\u0414\u043e\u0431\u0430\u0432\u043b\u0435\u043d\u0438\u044f\u041a\u043d\u043e\u043f\u043a\u0438\u0412\u041e\u0431\u044b\u0447\u043d\u0443\u044e\u0424\u043e\u0440\u043c\u0443/Form/\u0424\u043e\u0440\u043c\u0430/module.bsl",
-        "src/cf/CommonCommands/\u0431\u043f\u0441\u041e\u0442\u0447\u0435\u0442\u041b\u0438\u0441\u0442\u0421\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043d\u0438\u044f/Ext/CommandModule.bsl"
+        "epf/ExtFiles/ПримерКодаДляДобавленияКнопкиВОбычнуюФорму/Form/Форма/module.bsl",
+        "src/cf/CommonCommands/бпсОтчетЛистСогласования/Ext/CommandModule.bsl"
       ]
     }
   ],
@@ -4886,17 +4886,17 @@
       "repo": "WISEPLAT/Kumir_Lessons",
       "sha": "b175e34fb5dcbd14b7e7fd1e813ea02640e26914",
       "paths": [
-        "#1 \u041f\u043b\u043e\u0449\u0430\u0434\u044c \u043f\u0440\u044f\u043c\u043e\u0443\u0433\u043e\u043b\u044c\u043d\u0438\u043a\u0430.kum",
-        "download/\u0443\u0440\u043e\u043a_#1.kum",
-        "\u0443\u0440\u043e\u043a_#1.kum",
-        "\u0443\u0440\u043e\u043a_#2.kum",
-        "\u0443\u0440\u043e\u043a_#3.kum"
+        "#1 Площадь прямоугольника.kum",
+        "download/урок_#1.kum",
+        "урок_#1.kum",
+        "урок_#2.kum",
+        "урок_#3.kum"
       ]
     },
     {
       "repo": "Grunger/EGE",
       "sha": "79468da5553207ef7bf2e15f8d3d7690120ea268",
-      "paths": ["\u041f\u0440\u043e\u0431\u043d\u044b\u0435/2024/04/newfile.kum"]
+      "paths": ["Пробные/2024/04/newfile.kum"]
     },
     {
       "repo": "UmbrellaLeaf5/UmbrellaLeaf5",
@@ -4930,7 +4930,7 @@
         "days/2026-04-04/p2-06.kum",
         "days/2026-05-02/d-06-8494.kum",
         "days/2026-05-02/o-06-29338.kum",
-        "days/2026-05-23 - \u0415\u041a\u0413\u0420-18-04-2026/06-28927.kum",
+        "days/2026-05-23 - ЕКГР-18-04-2026/06-28927.kum",
         "days/2026-05-29 task/06-29959.kum",
         "tasks/06/06-demo.kum"
       ]
@@ -6209,7 +6209,7 @@
     {
       "repo": "charleszhao999/JiJi_Assets",
       "sha": "0bd99066ece3ef0d3cba1e6babb0c7b3db166dda",
-      "paths": ["\u6587\u6848/NewScript.nani"]
+      "paths": ["文案/NewScript.nani"]
     },
     {
       "repo": "vit2005/OctoGames_test_task",
@@ -7070,7 +7070,7 @@
         "source2022/maxbox4_0.RIP",
         "source2022/maxbox4_2.RIP",
         "source2022/maxbox4_5.RIP",
-        "source2022/\u00c8\u00dc\u00b7.RIP"
+        "source2022/ÈÜ·.RIP"
       ]
     },
     {
@@ -9267,7 +9267,7 @@
     {
       "repo": "ijibu/lnmp",
       "sha": "dcecd3c30c858c79f9d1bfa471c406223eec159e",
-      "paths": ["lnmp\u5b89\u88c5/init.d.nginx", "lnmp\u5b89\u88c5/nginx.conf"]
+      "paths": ["lnmp安装/init.d.nginx", "lnmp安装/nginx.conf"]
     },
     {
       "repo": "PacktPublishing/Odoo-15-Development-Essentials",
@@ -9958,16 +9958,16 @@
       "repo": "Rieksee/acbDecrypter",
       "sha": "9cc680f59df0d8f588aff1e24e7bd0b0d375642d",
       "paths": [
-        "acbToHca/AFS2\u30a2\u30fc\u30ab\u30a4\u30d6.bat",
-        "acbToHca/\u5148\u982d\u3092\u30ab\u30c3\u30c8\u3057\u3066\u5c55\u958b.bat",
-        "adxToWav/\u30aa\u30d7\u30b7\u30e7\u30f3\u6307\u5b9a\u30c7\u30b3\u30fc\u30c9.bat",
-        "adxToWav/\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u7279\u6b8a\u9375\u306b\u5909\u63db.bat",
-        "adxToWav/\u5fa9\u53f7\u5316.bat",
-        "adxToWav/\u5fa9\u53f7\u9375\u3092\u7279\u6b8a\u9375\u306b\u5909\u63db.bat",
-        "adxToWav/\u5fa9\u53f7\u9375\u6307\u5b9a\u30c7\u30b3\u30fc\u30c9.bat",
-        "adxToWav/\u7279\u6b8a\u9375\u6307\u5b9a\u30c7\u30b3\u30fc\u30c9.bat",
-        "adxToWav/\u7279\u6b8a\u9375\u89e3\u6790.bat",
-        "hcaToWav/\u30aa\u30d7\u30b7\u30e7\u30f3\u6307\u5b9a\u30c7\u30b3\u30fc\u30c9.bat"
+        "acbToHca/AFS2アーカイブ.bat",
+        "acbToHca/先頭をカットして展開.bat",
+        "adxToWav/オプション指定デコード.bat",
+        "adxToWav/キーワードを特殊鍵に変換.bat",
+        "adxToWav/復号化.bat",
+        "adxToWav/復号鍵を特殊鍵に変換.bat",
+        "adxToWav/復号鍵指定デコード.bat",
+        "adxToWav/特殊鍵指定デコード.bat",
+        "adxToWav/特殊鍵解析.bat",
+        "hcaToWav/オプション指定デコード.bat"
       ]
     },
     {
@@ -13597,16 +13597,16 @@
       "repo": "songshangru/BIT-CS-Learning",
       "sha": "d89b106ddb2144cc2c33be5a107b07c57f87971d",
       "paths": [
-        "\u5927\u56db/\u7ec4\u6210\u539f\u7406+\u6c47\u7f16\u5c0f\u5b66\u671f/\u4e2a\u4eba\u8bbe\u8ba1\u63d0\u4ea4/\u5355\u5468\u671fCPU\u6e90\u4ee3\u7801/SSR_CPU/single_cycle/single_cycle.cache/ip/2019.2/0a58b89f66623201/data_ram_sim_netlist.vhdl",
-        "\u5927\u56db/\u7ec4\u6210\u539f\u7406+\u6c47\u7f16\u5c0f\u5b66\u671f/\u4e2a\u4eba\u8bbe\u8ba1\u63d0\u4ea4/\u5355\u5468\u671fCPU\u6e90\u4ee3\u7801/SSR_CPU/single_cycle/single_cycle.ip_user_files/ip/data_ram/data_ram.vho",
-        "\u5927\u56db/\u7ec4\u6210\u539f\u7406+\u6c47\u7f16\u5c0f\u5b66\u671f/\u4e2a\u4eba\u8bbe\u8ba1\u63d0\u4ea4/\u5355\u5468\u671fCPU\u6e90\u4ee3\u7801/SSR_CPU/single_cycle/single_cycle.srcs/sources_1/new/ip/inst_rom/inst_rom.vho",
-        "\u5927\u56db/\u7ec4\u6210\u539f\u7406+\u6c47\u7f16\u5c0f\u5b66\u671f/\u56e2\u961f\u8bbe\u8ba1\u63d0\u4ea4/\u63a5\u53e3\u63a7\u5236\u5668\u8bbe\u8ba1\u6e90\u4ee3\u7801/pipelinecpu/pipelinecpu.cache/ip/2019.2/37fd4037d4eb34d3/inst_rom_sim_netlist.vhdl",
-        "\u5927\u56db/\u7ec4\u6210\u539f\u7406+\u6c47\u7f16\u5c0f\u5b66\u671f/\u56e2\u961f\u8bbe\u8ba1\u63d0\u4ea4/\u63a5\u53e3\u63a7\u5236\u5668\u8bbe\u8ba1\u6e90\u4ee3\u7801/pipelinecpu/pipelinecpu.cache/ip/2019.2/61ae6898a8c27183/inst_rom_sim_netlist.vhdl",
-        "\u5927\u56db/\u7ec4\u6210\u539f\u7406+\u6c47\u7f16\u5c0f\u5b66\u671f/\u56e2\u961f\u8bbe\u8ba1\u63d0\u4ea4/\u63a5\u53e3\u63a7\u5236\u5668\u8bbe\u8ba1\u6e90\u4ee3\u7801/pipelinecpu/pipelinecpu.cache/ip/2019.2/8ac8f0097ac644dc/inst_rom_sim_netlist.vhdl",
-        "\u5927\u56db/\u7ec4\u6210\u539f\u7406+\u6c47\u7f16\u5c0f\u5b66\u671f/\u56e2\u961f\u8bbe\u8ba1\u63d0\u4ea4/\u63a5\u53e3\u63a7\u5236\u5668\u8bbe\u8ba1\u6e90\u4ee3\u7801/pipelinecpu/pipelinecpu.cache/ip/2019.2/c45f5aa71cd83462/inst_rom_sim_netlist.vhdl",
-        "\u5927\u56db/\u7ec4\u6210\u539f\u7406+\u6c47\u7f16\u5c0f\u5b66\u671f/\u56e2\u961f\u8bbe\u8ba1\u63d0\u4ea4/\u63a5\u53e3\u63a7\u5236\u5668\u8bbe\u8ba1\u6e90\u4ee3\u7801/pipelinecpu/pipelinecpu.cache/ip/2019.2/f8c64d91422e0ceb/inst_rom_sim_netlist.vhdl",
-        "\u5927\u56db/\u7ec4\u6210\u539f\u7406+\u6c47\u7f16\u5c0f\u5b66\u671f/\u56e2\u961f\u8bbe\u8ba1\u63d0\u4ea4/\u63a5\u53e3\u63a7\u5236\u5668\u8bbe\u8ba1\u6e90\u4ee3\u7801/pipelinecpu/pipelinecpu.srcs/sources_1/new/ip/data_ram/data_ram_stub.vhdl",
-        "\u5927\u56db/\u7ec4\u6210\u539f\u7406+\u6c47\u7f16\u5c0f\u5b66\u671f/\u56e2\u961f\u8bbe\u8ba1\u63d0\u4ea4/\u6d41\u6c34\u7ebfCPU\u6e90\u4ee3\u7801/pipelinecpu_origin/pipelinecpu_origin.cache/ip/2019.2/e77f6459d38ac1e5/inst_rom_sim_netlist.vhdl"
+        "大四/组成原理+汇编小学期/个人设计提交/单周期CPU源代码/SSR_CPU/single_cycle/single_cycle.cache/ip/2019.2/0a58b89f66623201/data_ram_sim_netlist.vhdl",
+        "大四/组成原理+汇编小学期/个人设计提交/单周期CPU源代码/SSR_CPU/single_cycle/single_cycle.ip_user_files/ip/data_ram/data_ram.vho",
+        "大四/组成原理+汇编小学期/个人设计提交/单周期CPU源代码/SSR_CPU/single_cycle/single_cycle.srcs/sources_1/new/ip/inst_rom/inst_rom.vho",
+        "大四/组成原理+汇编小学期/团队设计提交/接口控制器设计源代码/pipelinecpu/pipelinecpu.cache/ip/2019.2/37fd4037d4eb34d3/inst_rom_sim_netlist.vhdl",
+        "大四/组成原理+汇编小学期/团队设计提交/接口控制器设计源代码/pipelinecpu/pipelinecpu.cache/ip/2019.2/61ae6898a8c27183/inst_rom_sim_netlist.vhdl",
+        "大四/组成原理+汇编小学期/团队设计提交/接口控制器设计源代码/pipelinecpu/pipelinecpu.cache/ip/2019.2/8ac8f0097ac644dc/inst_rom_sim_netlist.vhdl",
+        "大四/组成原理+汇编小学期/团队设计提交/接口控制器设计源代码/pipelinecpu/pipelinecpu.cache/ip/2019.2/c45f5aa71cd83462/inst_rom_sim_netlist.vhdl",
+        "大四/组成原理+汇编小学期/团队设计提交/接口控制器设计源代码/pipelinecpu/pipelinecpu.cache/ip/2019.2/f8c64d91422e0ceb/inst_rom_sim_netlist.vhdl",
+        "大四/组成原理+汇编小学期/团队设计提交/接口控制器设计源代码/pipelinecpu/pipelinecpu.srcs/sources_1/new/ip/data_ram/data_ram_stub.vhdl",
+        "大四/组成原理+汇编小学期/团队设计提交/流水线CPU源代码/pipelinecpu_origin/pipelinecpu_origin.cache/ip/2019.2/e77f6459d38ac1e5/inst_rom_sim_netlist.vhdl"
       ]
     }
   ],
@@ -13886,15 +13886,15 @@
       "sha": "9f3aa3489866d1357f7009976dd37b748b99c160",
       "paths": [
         "FFmpegFreeUI/ApplicationEvents.vb",
-        "FFmpegFreeUI/\u529f\u80fd/Agent \u667a\u80fd\u4f53/Agent\u80fd\u529b\u7f13\u5b58_v6.vb",
-        "FFmpegFreeUI/\u529f\u80fd/\u63d2\u4ef6\u7ba1\u7406.vb",
-        "FFmpegFreeUI/\u529f\u80fd/\u9884\u8bbe\u7cfb\u7edf/\u5f00\u53d1\u8005\u5185\u7f6e\u9884\u8bbe_v6.vb",
-        "FFmpegFreeUI/\u754c\u9762 v6 \u4e3b\u9875\u9762/Form_v6_\u5a92\u4f53\u4fe1\u606f.vb",
-        "FFmpegFreeUI/\u754c\u9762 v6 \u53c2\u6570\u9762\u677f/Form_v6_\u53c2\u6570\u9762\u677f_\u5143\u6570\u636e.vb",
-        "FFmpegFreeUI/\u754c\u9762 v6 \u53c2\u6570\u9762\u677f/Form_v6_\u53c2\u6570\u9762\u677f_\u6d41\u81ea\u5b9a\u4e49\u53c2\u6570.Designer.vb",
-        "FFmpegFreeUI/\u754c\u9762 v6 \u53c2\u6570\u9762\u677f/Form_v6_\u53c2\u6570\u9762\u677f_\u89c6\u9891\u5e27\u670d\u52a1\u5668.vb",
-        "FFmpegFreeUI/\u754c\u9762 v6 \u53c2\u6570\u9762\u677f/Form_v6_\u5a92\u4f53\u6d41\u9009\u62e9\u5668.Designer.vb",
-        "FFmpegFreeUI/\u754c\u9762 v6 \u8bbe\u7f6e/Form_v6_\u8bbe\u7f6e_\u6027\u80fd\u8c03\u5ea6.Designer.vb"
+        "FFmpegFreeUI/功能/Agent 智能体/Agent能力缓存_v6.vb",
+        "FFmpegFreeUI/功能/插件管理.vb",
+        "FFmpegFreeUI/功能/预设系统/开发者内置预设_v6.vb",
+        "FFmpegFreeUI/界面 v6 主页面/Form_v6_媒体信息.vb",
+        "FFmpegFreeUI/界面 v6 参数面板/Form_v6_参数面板_元数据.vb",
+        "FFmpegFreeUI/界面 v6 参数面板/Form_v6_参数面板_流自定义参数.Designer.vb",
+        "FFmpegFreeUI/界面 v6 参数面板/Form_v6_参数面板_视频帧服务器.vb",
+        "FFmpegFreeUI/界面 v6 参数面板/Form_v6_媒体流选择器.Designer.vb",
+        "FFmpegFreeUI/界面 v6 设置/Form_v6_设置_性能调度.Designer.vb"
       ]
     },
     {
@@ -15526,6 +15526,640 @@
       "repo": "pillar-markup/pillar",
       "sha": "252c25cef42d2f990462596f91b27e10cd26913e",
       "paths": ["preLoading.st", "src/Pillar-PetitPillar/PRParagraph.extension.st"]
+    }
+  ],
+  "cmake": [
+    {
+      "repo": "microsoft/vcpkg",
+      "sha": "5ef5ee3dbcee8f02d9714d0559bb158cf04f2a2b",
+      "paths": [
+        "ports/3fd/portfile.cmake",
+        "ports/box2d/portfile.cmake",
+        "ports/esaxx/portfile.cmake",
+        "ports/json-c/portfile.cmake",
+        "ports/libosmium/portfile.cmake",
+        "ports/mpfr/portfile.cmake",
+        "ports/pulsar-client-cpp/portfile.cmake",
+        "ports/slang-verilog/portfile.cmake",
+        "ports/vcpkg-tool-lessmsi/portfile.cmake",
+        "scripts/test_ports/vcpkg-ci-box2d/portfile.cmake"
+      ]
+    },
+    {
+      "repo": "ttroy50/cmake-examples",
+      "sha": "2b27fc75c40447c8cf9b371cc21224dd96d6ce45",
+      "paths": [
+        "01-basic/A-hello-cmake/CMakeLists.txt",
+        "01-basic/E-installing/CMakeLists.txt",
+        "01-basic/I-compiling-with-clang/CMakeLists.txt",
+        "01-basic/L-cpp-standard/ii-cxx-standard/CMakeLists.txt",
+        "02-sub-projects/A-basic/sublibrary1/CMakeLists.txt",
+        "04-static-analysis/clang-analyzer/CMakeLists.txt",
+        "04-static-analysis/clang-format/cmake/modules/FindClangFormat.cmake",
+        "04-static-analysis/cppcheck-compile-commands/CMakeLists.txt",
+        "04-static-analysis/cppcheck/CMakeLists.txt",
+        "04-static-analysis/cppcheck/subproject2/CMakeLists.txt"
+      ]
+    },
+    {
+      "repo": "TheLartians/ModernCppStarter",
+      "sha": "72b8957f9eb6971764d3433789b50d9653b7ec80",
+      "paths": [
+        "CMakeLists.txt",
+        "all/CMakeLists.txt",
+        "cmake/CPM.cmake",
+        "cmake/tools.cmake",
+        "documentation/CMakeLists.txt",
+        "standalone/CMakeLists.txt",
+        "test/CMakeLists.txt"
+      ]
+    },
+    {
+      "repo": "ultralight-ux/Ultralight",
+      "sha": "208d653e872b29234bbd4a5fef6dec403f3dfdbd",
+      "paths": [
+        "CMakeLists.txt",
+        "packager/CreateSDK.cmake",
+        "samples/Sample 2 - Basic App/CMakeLists.txt",
+        "samples/Sample 5 - File Loading/CMakeLists.txt",
+        "samples/Sample 7 - OpenGL Integration/glfw/CMake/GenerateMappings.cmake",
+        "samples/Sample 7 - OpenGL Integration/glfw/CMake/i686-pc-mingw32.cmake",
+        "samples/Sample 7 - OpenGL Integration/glfw/CMake/modules/FindMir.cmake",
+        "samples/Sample 7 - OpenGL Integration/glfw/CMake/modules/FindWaylandProtocols.cmake",
+        "samples/Sample 7 - OpenGL Integration/glfw/CMakeLists.txt",
+        "samples/Sample 7 - OpenGL Integration/glfw/examples/CMakeLists.txt"
+      ]
+    },
+    {
+      "repo": "OpenMoonRay/openmoonray",
+      "sha": "1cf28ba16feaf373fd61070f3b87fa6b93a6e244",
+      "paths": [
+        "CMakeLists.txt",
+        "arras/CMakeLists.txt",
+        "arras/distributed/CMakeLists.txt",
+        "arras/distributed/scripts/CMakeLists.txt",
+        "building/Rocky9/CMakeLists.txt",
+        "building/Rocky9/pxr-houdini/pxrConfig.cmake",
+        "building/Rocky9/pxr-houdini/pxrTargets-release.cmake",
+        "building/Rocky9/pxr-houdini/pxrTargets.cmake",
+        "building/macOS/CMakeLists.txt",
+        "building/macOS/pxr-houdini/pxrConfig.cmake"
+      ]
+    },
+    {
+      "repo": "cpm-cmake/CPM.cmake",
+      "sha": "01678cfe175eab53143640429fdaa57c3c621cc6",
+      "paths": [
+        "CMakeLists.txt",
+        "examples/asio-standalone/CMakeLists.txt",
+        "examples/cxxopts/CMakeLists.txt",
+        "examples/highway/CMakeLists.txt",
+        "examples/simple_match/CMakeLists.txt",
+        "test/CMakeLists.txt",
+        "test/style/CMakeLists.txt",
+        "test/unit/exclude_from_all.cmake",
+        "test/unit/local_dependency/dependency/CMakeLists.txt",
+        "test/unit/package-lock_prettify.cmake"
+      ]
+    },
+    {
+      "repo": "Akagi201/learning-cmake",
+      "sha": "a3b8b104ab16db6c9e515f22b6bdbcd69ce5c3e6",
+      "paths": [
+        "boost/CMakeLists.txt",
+        "config-file/CMakeLists.txt",
+        "config-file/cmake/build.cmake",
+        "config-file/cmake/config.cmake",
+        "curl/CMakeLists.txt",
+        "curl/src/CMakeLists.txt",
+        "hello-module/CMakeLists.txt",
+        "hello-module/cmake/FindHELLO.cmake",
+        "hello-module/src/CMakeLists.txt",
+        "hello-world-clear/CMakeLists.txt"
+      ]
+    },
+    {
+      "repo": "Polytonic/Glitter",
+      "sha": "1b44d52db5db7040197bc59a935e5c4ecb72cadd",
+      "paths": ["CMakeLists.txt"]
+    },
+    {
+      "repo": "cpp-best-practices/gui_starter_template",
+      "sha": "92ae61f79a595f7b685db1571bd91e9d3aa0fa0a",
+      "paths": [
+        "CMakeLists.txt",
+        "configured_files/CMakeLists.txt",
+        "fuzz_test/CMakeLists.txt",
+        "src/CMakeLists.txt",
+        "src/fltk/CMakeLists.txt",
+        "src/sdl/CMakeLists.txt",
+        "test/CMakeLists.txt"
+      ]
+    },
+    {
+      "repo": "friendlyanon/cmake-init",
+      "sha": "7e0c52fc73f235b073501407b71a27a94b5f7e42",
+      "paths": [
+        "cmake-init/templates/c/common/example/CMakeLists.txt",
+        "cmake-init/templates/c/header/CMakeLists.txt",
+        "cmake-init/templates/common/cmake/coverage.cmake",
+        "cmake-init/templates/common/cmake/docs-ci.cmake",
+        "cmake-init/templates/common/cmake/folders.cmake",
+        "cmake-init/templates/common/cmake/install-rules.cmake",
+        "cmake-init/templates/common/cmake/lint.cmake",
+        "cmake-init/templates/common/cmake/project-is-top-level.cmake",
+        "cmake-init/templates/common/cmake/spell.cmake",
+        "cmake-init/templates/common/example/CMakeLists.txt"
+      ]
+    },
+    {
+      "repo": "ojdkbuild/ojdkbuild",
+      "sha": "43f504d8e1397b09fecd5431a71fe2626503fc4c",
+      "paths": [
+        "resources/cmake/ojdkbuild_common.cmake",
+        "resources/cmake/version.cmake",
+        "src/java-1.8.0-openjdk/CMakeLists.txt",
+        "src/java-11-openjdk/CMakeLists.txt",
+        "src/java-17-openjdk/CMakeLists.txt"
+      ]
+    },
+    {
+      "repo": "steinbergmedia/vst3sdk",
+      "sha": "3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96",
+      "paths": ["CMakeLists.txt"]
+    },
+    {
+      "repo": "wzpan/cmake-demo",
+      "sha": "aae4a36bf5f9c5f03275ba24a240ab528f1bed80",
+      "paths": [
+        "Demo1/CMakeLists.txt",
+        "Demo2/CMakeLists.txt",
+        "Demo3/CMakeLists.txt",
+        "Demo3/math/CMakeLists.txt",
+        "Demo4/CMakeLists.txt",
+        "Demo4/math/CMakeLists.txt",
+        "Demo5/CMakeLists.txt",
+        "Demo5/math/CMakeLists.txt",
+        "Demo6/CMakeLists.txt",
+        "Demo6/math/CMakeLists.txt"
+      ]
+    },
+    {
+      "repo": "leetal/ios-cmake",
+      "sha": "b36d5bce6f9a2d11d9f144bd5882ba31cfdca420",
+      "paths": [
+        "example/example-curl/CMakeLists.txt",
+        "example/example-lib/CMakeLists.txt",
+        "ios.toolchain.cmake"
+      ]
+    },
+    {
+      "repo": "shinchiro/mpv-winbuild-cmake",
+      "sha": "75033c1e5b207aee88d0c44a5839331ba64dfb5d",
+      "paths": [
+        "CMakeLists.txt",
+        "packages/cryptopp.cmake",
+        "packages/glslang.cmake",
+        "packages/libdvdnav.cmake",
+        "packages/libressl.cmake",
+        "packages/libvpx.cmake",
+        "packages/nettle.cmake",
+        "packages/rubberband.cmake",
+        "packages/vorbis.cmake",
+        "toolchain/gcc/gcc-binutils.cmake"
+      ]
+    }
+  ],
+  "glsl": [
+    {
+      "repo": "SaschaWillems/Vulkan",
+      "sha": "4415c09b08f3042d12c018944cc6641e1cca07d3",
+      "paths": [
+        "shaders/glsl/base/textoverlay.frag",
+        "shaders/glsl/descriptorheapuntyped/cube.frag",
+        "shaders/glsl/inputattachments/attachmentwrite.frag",
+        "shaders/glsl/pbrtexture/pbrtexture.vert",
+        "shaders/glsl/shadowmapping/quad.vert",
+        "shaders/glsl/texturecubemaparray/reflect.frag",
+        "shaders/hlsl/debugutils/postprocess.vert",
+        "shaders/hlsl/inputattachments/attachmentread.vert",
+        "shaders/hlsl/pbrtexture/pbrtexture.frag",
+        "shaders/hlsl/specializationconstants/uber.vert"
+      ]
+    },
+    {
+      "repo": "hooke007/mpv_PlayKit",
+      "sha": "a2f81bc123d6fe773c2bda12e06d01879600f63e",
+      "paths": [
+        "portable_config/shaders/AA/AXAA.glsl",
+        "portable_config/shaders/AMD/AMD_BCAS_RT.glsl",
+        "portable_config/shaders/Anime4K/Anime4K_Restore_CNN_M.glsl",
+        "portable_config/shaders/Canvas/AMD_FidelityFX_Lens_RT.glsl",
+        "portable_config/shaders/CuNNy/CuNNy_4x12_DS.glsl",
+        "portable_config/shaders/EDI/DCCI_organa_hqx_RT.glsl",
+        "portable_config/shaders/FSRCNNX/FSRCNNX_x2_2_12_0_4_1_v1smooth_fastv2.glsl",
+        "portable_config/shaders/QCOM/QCOM_SGSR_luma_RT.glsl",
+        "portable_config/shaders/USM/sharpen_complexV2_RT.glsl",
+        "portable_config/shaders/eq/eq_clarity_RT.glsl"
+      ]
+    },
+    {
+      "repo": "patriciogonzalezvivo/thebookofshaders",
+      "sha": "5a537e76d7367dbbcda537723394b5dc03114449",
+      "paths": [
+        "00/cmyk-halftone.frag",
+        "05/pcurve.frag",
+        "07/rect-df.frag",
+        "08/yuv.frag",
+        "09/iching-01.frag",
+        "10/ikeda-00.frag",
+        "11/3d-pnoise.frag",
+        "11/tmp/simplex-pattern-01.frag",
+        "12/cellnoise-01.frag",
+        "13/turbulence.frag"
+      ]
+    },
+    {
+      "repo": "Richasy/Bili.Copilot",
+      "sha": "896a06290ba440cb17776d292dff119bbd3383d6",
+      "paths": [
+        "src/Desktop/BiliCopilot.UI/Assets/Anime4K/Anime4K_AutoDownscalePre_x2.glsl",
+        "src/Desktop/BiliCopilot.UI/Assets/Anime4K/Anime4K_Darken_HQ.glsl",
+        "src/Desktop/BiliCopilot.UI/Assets/Anime4K/Anime4K_Denoise_Bilateral_Mean.glsl",
+        "src/Desktop/BiliCopilot.UI/Assets/Anime4K/Anime4K_Restore_CNN_M.glsl",
+        "src/Desktop/BiliCopilot.UI/Assets/Anime4K/Anime4K_Restore_CNN_Soft_S.glsl",
+        "src/Desktop/BiliCopilot.UI/Assets/Anime4K/Anime4K_Thin_HQ.glsl",
+        "src/Desktop/BiliCopilot.UI/Assets/Anime4K/Anime4K_Upscale_CNN_x2_S.glsl",
+        "src/Desktop/BiliCopilot.UI/Assets/Anime4K/Anime4K_Upscale_Deblur_Original_x2.glsl",
+        "src/Desktop/BiliCopilot.UI/Assets/Anime4K/Anime4K_Upscale_Denoise_CNN_x2_VL.glsl",
+        "src/Desktop/BiliCopilot.UI/Assets/igv/KrigBilateral.glsl"
+      ]
+    },
+    {
+      "repo": "patriciogonzalezvivo/lygia",
+      "sha": "aa7580bec667100068038fbeb36fa37d961035ee",
+      "paths": [
+        "animation/easing.glsl",
+        "color/blend/negation.glsl",
+        "color/layer/vividLightSourceOver.glsl",
+        "color/space/rgb2YPbPr.glsl",
+        "draw/hex.glsl",
+        "geometry/triangle/closestPoint.glsl",
+        "lighting/medium.glsl",
+        "math/invQuartic.glsl",
+        "morphological/alphaHashing.glsl",
+        "sdf/octahedronSDF.glsl"
+      ]
+    },
+    {
+      "repo": "KhronosGroup/SPIRV-Cross",
+      "sha": "41c2648c7d1d45b9c97922af2f6ad75e26802c29",
+      "paths": [
+        "reference/opt/shaders-hlsl/asm/frag/array-of-structured-buffers.structured.fxconly.asm.frag",
+        "reference/opt/shaders-msl/frag/mrt-array.frag",
+        "reference/opt/shaders/desktop-only/frag/image-size.frag",
+        "reference/shaders-hlsl/frag/nonuniform-qualifier.nonuniformresource.sm51.frag",
+        "reference/shaders-msl/frag/argument-buffers.msl2.argument.frag",
+        "reference/shaders-no-opt/asm/frag/discard-impure-function-call.asm.frag",
+        "reference/shaders/tese/line.tese",
+        "shaders-msl-no-opt/asm/tesc/copy-memory-control-point.asm.tesc",
+        "shaders-msl/frag/sampler.frag",
+        "shaders-reflection/vert/stride-reflection.vert"
+      ]
+    },
+    {
+      "repo": "gl-transitions/gl-transitions",
+      "sha": "fb93ad347452b5050dfac660ec5a60fe8b3977bf",
+      "paths": [
+        "transitions/Accordion.glsl",
+        "transitions/Chessboard.glsl",
+        "transitions/Deinterleave.glsl",
+        "transitions/FlameWipe.glsl",
+        "transitions/Hologram.glsl",
+        "transitions/Linkup.glsl",
+        "transitions/PointCharges.glsl",
+        "transitions/ShadowPlay.glsl",
+        "transitions/SplitSlideInHorizontal.glsl",
+        "transitions/TripleMatch.glsl"
+      ]
+    },
+    {
+      "repo": "erichlof/THREE.js-PathTracing-Renderer",
+      "sha": "696eeb5bc0d3411225836c653df05e0abd0a2f4f",
+      "paths": [
+        "shaders/Appel_ShadingRenderingsOfSolids_Fragment.glsl",
+        "shaders/BVH_Point_Light_Source_Fragment.glsl",
+        "shaders/Bi-Directional_Difficult_Lighting_Fragment.glsl",
+        "shaders/CSG_Museum_3_Fragment.glsl",
+        "shaders/Constructive_Solid_Geometry_Fragment.glsl",
+        "shaders/Geometry_Showcase_Fragment.glsl",
+        "shaders/HDRI_Environment_Fragment.glsl",
+        "shaders/Material_Roughness_Fragment.glsl",
+        "shaders/Quadric_Shapes_Explorer_Fragment.glsl",
+        "shaders/ScreenOutput_Fragment.glsl"
+      ]
+    },
+    {
+      "repo": "ekzhang/graphics-workshop",
+      "sha": "1db05c4c2c32d1b2c36641bd36174b72ff960a7c",
+      "paths": [
+        "shaders/contours.frag.glsl",
+        "shaders/contours.vert.glsl",
+        "shaders/landscape.frag.glsl",
+        "shaders/landscape.vert.glsl",
+        "shaders/quilt.frag.glsl",
+        "shaders/quilt.vert.glsl",
+        "shaders/raytracing.frag.glsl",
+        "shaders/raytracing.vert.glsl",
+        "shaders/shading.frag.glsl",
+        "shaders/shading.vert.glsl"
+      ]
+    },
+    {
+      "repo": "gokayfem/glsl-studies",
+      "sha": "fbd8580b87b6b29578f3a4a0f9249128a7de64c9",
+      "paths": [
+        "animal/lib/01_human_iris_fibres_responding_to_pupil_dilation.glsl",
+        "everyday/lib/10_an_ice_cube_cracking_in_warm_water.glsl",
+        "interfaces/animated/03_entrained_bubbles.glsl",
+        "mechanical/lib/11_interleaved_hinge_knuckles.glsl",
+        "resonance/lib/08_moving_sound_source.glsl",
+        "showcases/domain/fn-146-domRepeatLimited.glsl",
+        "showcases/noise/fn-052-billowFbm.glsl",
+        "showcases/shading/fn-192-translucency.glsl",
+        "terrain/lib/27_birch_peat_upland.glsl",
+        "vfx_stylized/lib/01_crimson_oni_blade_cleave.glsl"
+      ]
+    },
+    {
+      "repo": "dyphire/mpv-config",
+      "sha": "89490fdc84c42d79da3e9430f8a99bd244fd46d5",
+      "paths": [
+        "shaders/Anime4K/glsl/Deblur/Anime4K_Deblur_DoG.glsl",
+        "shaders/Anime4K/glsl/Experimental-Effects/Anime4K_Thin_Fast.glsl",
+        "shaders/Anime4K/glsl/Restore/Anime4K_Restore_CNN_Soft_M.glsl",
+        "shaders/Anime4K/glsl/Upscale/Anime4K_3DGraphics_AA_Upscale_x2_US.glsl",
+        "shaders/Anime4K/glsl/Upscale/Anime4K_Upscale_DTD_x2.glsl",
+        "shaders/igv/KrigBilateral.glsl",
+        "shaders/nnedi3/gather/nnedi3-nns32-win8x6.glsl",
+        "shaders/nnedi3/nnedi3-nns64-win8x6.glsl",
+        "shaders/other/colorlevel_expand_luma.glsl",
+        "shaders/other/noise_static_luma.glsl"
+      ]
+    },
+    {
+      "repo": "sixthsurge/photon",
+      "sha": "e4b00e3c80c487dc6ee5aa9fb05ec0b216c6b3a6",
+      "paths": [
+        "shaders/include/buffers.glsl",
+        "shaders/include/sky/clouds/noctilucent.glsl",
+        "shaders/program/c21_fxaa.fsh",
+        "shaders/world-1/clrwl_gbuffers_translucent.fsh",
+        "shaders/world-1/deferred3.vsh",
+        "shaders/world-1/shadow.fsh",
+        "shaders/world0/composite22.vsh",
+        "shaders/world0/gbuffers_particles.fsh",
+        "shaders/world1/composite11.vsh",
+        "shaders/world1/gbuffers_basic.fsh"
+      ]
+    },
+    {
+      "repo": "s0xDk/ghostty-blackhole",
+      "sha": "b49fa0ab2eaf0644a690f4cb386d70c21eb9f969",
+      "paths": ["blackhole.glsl"]
+    },
+    {
+      "repo": "hackrdotsh/ghostty-shaders",
+      "sha": "6b3e4d1c88e62989e5fa626a9fa59b4a8664ce6f",
+      "paths": [
+        "animated-gradient-shader.glsl",
+        "cineShader-Lava.glsl",
+        "cursor_blaze.glsl",
+        "drunkard.glsl",
+        "galaxy.glsl",
+        "glow-rgbsplit-twitchy.glsl",
+        "in-game-crt.glsl",
+        "matrix-hallway.glsl",
+        "retro-terminal.glsl",
+        "smoke-and-ghost.glsl"
+      ]
+    },
+    {
+      "repo": "smkplus/ShaderMan",
+      "sha": "471276dd0eaf82a6c85c362c9b1eb462a25c979e",
+      "paths": [
+        "Assets/Shaders/Examples/301's Fire ShaderRemix 3.shader",
+        "Assets/Shaders/Examples/Cave.shader",
+        "Assets/Shaders/Examples/Clip.shader",
+        "Assets/Shaders/Examples/DirtyoldCRT.shader",
+        "Assets/Shaders/Examples/Flappy Bird.shader",
+        "Assets/Shaders/Examples/Interstellar.shader",
+        "Assets/Shaders/Examples/Leaf.shader",
+        "Assets/Shaders/Examples/Noise animation - Lava.shader",
+        "Assets/Shaders/Examples/RainDrop.shader",
+        "Assets/Shaders/Examples/SimpleProceduralSun.shader"
+      ]
+    }
+  ],
+  "hlsl": [
+    {
+      "repo": "Blinue/Magpie",
+      "sha": "3f421b58f11ade67221ec9bdb5e303cafa0b525b",
+      "paths": [
+        "src/Effects/Anime4K/Anime4K_3D_AA_Upscale_US.hlsl",
+        "src/Effects/Anime4K/Anime4K_Restore_Soft_VL.hlsl",
+        "src/Effects/Bicubic.hlsl",
+        "src/Effects/CuNNy2/CuNNy-4x16-NVL.hlsl",
+        "src/Effects/FXAA/FXAA_Medium.hlsl",
+        "src/Effects/NNEDI3/NNEDI3_nns32_win8x6.hlsl",
+        "src/Effects/RAVU/RAVU_3x_R3_RGB.hlsl",
+        "src/Effects/RAVU/RAVU_R3.hlsl",
+        "src/Effects/RAVU/RAVU_Zoom_R3_RGB.hlsl",
+        "src/Effects/Sharpen/LCAS.hlsl"
+      ]
+    },
+    {
+      "repo": "skuza-oss/vodka",
+      "sha": "0f331e0875b1fec4acfb663a098a4d4bd7bc0fdc",
+      "paths": [
+        "crates/larp-gpu/src/dlss/nr/shader.hlsl",
+        "shaders/replace/07fb4c723c4241ed.compute.hlsl",
+        "shaders/replace/191ecaed66eea3b1.compute.hlsl",
+        "shaders/replace/2dc364df5d3278b8.compute.hlsl",
+        "shaders/replace/43fc2af1f70920f1.pixel.hlsl",
+        "shaders/replace/5f13c9550dc4ab39.compute.hlsl",
+        "shaders/replace/7c649c422f6208e4.pixel.hlsl",
+        "shaders/replace/a25ed0e3d4d521ba.compute.hlsl",
+        "shaders/replace/be1e7049f0bd75d0.compute.hlsl",
+        "shaders/replace/d72397c79be4bd1a.compute.hlsl"
+      ]
+    },
+    {
+      "repo": "clshortfuse/renodx",
+      "sha": "bfdb52d3c75a943690ab8eb9e6716bc2ed509492",
+      "paths": [
+        ".agents/skills/handle-sdr-tonemap-lut/snippets/sdr_lut_bridge.hlsl",
+        "src/games/atelierryzadx/flare_0x55FC7516.ps_5_0.hlsl",
+        "src/games/clivebarkersjericho/swap_chain_proxy_vertex_shader.vs_5_x.hlsl",
+        "src/games/dyinglight/lighting/0x5731A4EC.ps_5_0.hlsl",
+        "src/games/farcry6/tonemapshaders/untested/0xBF3E7AB8.ps_6_0.hlsl",
+        "src/games/hollowknight-silksong/render/default_mix_channels_0xD90B4A05.ps_4_0.hlsl",
+        "src/games/maxpayne3/tonemap/0xB1A5D3BC.ps_5_0.hlsl",
+        "src/games/p5r/0x_ui_0x7C0751EF.ps_5_0.hlsl",
+        "src/games/robocop/composite/composite.hlsli",
+        "src/games/trackmania/bloom_0xADC96AE9.ps_5_0.hlsl"
+      ]
+    },
+    {
+      "repo": "JamesCJ60/Universal-x86-Tuning-Utility",
+      "sha": "555d9dec2918dc26033724b68980782fe1f76005",
+      "paths": [
+        "Universal x86 Tuning Utility/effects/AdaptiveSharpen.hlsl",
+        "Universal x86 Tuning Utility/effects/Anime4K_Restore_L.hlsl",
+        "Universal x86 Tuning Utility/effects/Anime4K_Upscale_Denoise_L.hlsl",
+        "Universal x86 Tuning Utility/effects/Anime4K_Upscale_VL.hlsl",
+        "Universal x86 Tuning Utility/effects/CRT_Geom.hlsl",
+        "Universal x86 Tuning Utility/effects/FSR_EASU.hlsl",
+        "Universal x86 Tuning Utility/effects/FineSharp.hlsl",
+        "Universal x86 Tuning Utility/effects/LumaSharpen.hlsl",
+        "Universal x86 Tuning Utility/effects/Nearest.hlsl",
+        "Universal x86 Tuning Utility/effects/SMAA_Low.hlsl"
+      ]
+    },
+    {
+      "repo": "ray-cast/ray-mmd",
+      "sha": "218a91cd1c53f49850b2772ebbcb98bf258e75b1",
+      "paths": [
+        "Extension/Debug/DebugController.fx",
+        "Lighting/PointLight/Default Ambient/point_lighting_with_shadow_medium.fx",
+        "Lighting/SphereLight/Default Ambient/sphere_fog_with_shadow_very_high.fx",
+        "Lighting/SpotLightIES/Default/IES_fog_with_shadow_high.fx",
+        "Materials/Editor/Anisotropic/material_aniso__7.fx",
+        "Materials/Editor/Glass without map/material_glass__8.fx",
+        "Materials/Editor/Standard/material_editor__9.fx",
+        "Materials/Emissive/Fixed Color Blink x4/material_white_pink_x4.fx",
+        "Materials/Metallic/Flat ingot smooth/material_smooth_copper.fx",
+        "Outline/Fixed Color x2/outline brown.fx"
+      ]
+    },
+    {
+      "repo": "EricLengyel/Slug",
+      "sha": "e8c5f6dfdf04c7d855cd4a6d00325a96e72e701d",
+      "paths": ["SlugPixelShader.hlsl", "SlugVertexShader.hlsl"]
+    },
+    {
+      "repo": "hecomi/UnityFurURP",
+      "sha": "19e4261f198f7e910e1645b8a0c0e138a6165870",
+      "paths": [
+        "Assets/Fur/Shaders/Common/Common.hlsl",
+        "Assets/Fur/Shaders/Fin/Lit.hlsl",
+        "Assets/Fur/Shaders/Fin/LitTessellation.hlsl",
+        "Assets/Fur/Shaders/Fin/Param.hlsl",
+        "Assets/Fur/Shaders/Fin/Shadow.hlsl",
+        "Assets/Fur/Shaders/Fin/Unlit.hlsl",
+        "Assets/Fur/Shaders/Fin/UnlitTessellation.hlsl",
+        "Assets/Fur/Shaders/Geometry/Lit.hlsl",
+        "Assets/Fur/Shaders/Geometry/LitTessellation.hlsl",
+        "Assets/Fur/Shaders/Geometry/Param.hlsl"
+      ]
+    },
+    {
+      "repo": "hecomi/uRaymarching",
+      "sha": "63101566ad11b04fc4769b601ecac38bd1ba7166",
+      "paths": [
+        "Assets/uRaymarching/Runtime/Shaders/Include/Legacy/Camera.cginc",
+        "Assets/uRaymarching/Runtime/Shaders/Include/Legacy/DeferredDirect.cginc",
+        "Assets/uRaymarching/Runtime/Shaders/Include/Legacy/ForwardAddStandard.cginc",
+        "Assets/uRaymarching/Runtime/Shaders/Include/Legacy/ForwardBaseUnlit.cginc",
+        "Assets/uRaymarching/Runtime/Shaders/Include/Legacy/Math.cginc",
+        "Assets/uRaymarching/Runtime/Shaders/Include/Legacy/Raymarching.cginc",
+        "Assets/uRaymarching/Runtime/Shaders/Include/Legacy/Structs.cginc",
+        "Assets/uRaymarching/Runtime/Shaders/Include/UniversalRP/Camera.hlsl",
+        "Assets/uRaymarching/Runtime/Shaders/Include/UniversalRP/DepthNormals.hlsl",
+        "Assets/uRaymarching/Runtime/Shaders/Include/UniversalRP/ForwardLit.hlsl"
+      ]
+    },
+    {
+      "repo": "keijiro/NoiseShader",
+      "sha": "550100d4a74de1ba90eb1b8e90f25f9dbeec28d2",
+      "paths": [
+        "Assets/Catalog/ImageGenerator.hlsl",
+        "Packages/jp.keijiro.noiseshader/Shader/ClassicNoise2D.hlsl",
+        "Packages/jp.keijiro.noiseshader/Shader/ClassicNoise3D.hlsl",
+        "Packages/jp.keijiro.noiseshader/Shader/Common.hlsl",
+        "Packages/jp.keijiro.noiseshader/Shader/Noise1D.hlsl",
+        "Packages/jp.keijiro.noiseshader/Shader/SimplexNoise2D.hlsl",
+        "Packages/jp.keijiro.noiseshader/Shader/SimplexNoise3D.hlsl"
+      ]
+    },
+    {
+      "repo": "GarrettGunnell/AcerolaFX",
+      "sha": "c33f779b093fa1e25faf0c77ef22c3fe6902e2fe",
+      "paths": [
+        "Shaders/AcerolaFX_ASCII.fx",
+        "Shaders/AcerolaFX_Bloom.fx",
+        "Shaders/AcerolaFX_ChromaKey.fx",
+        "Shaders/AcerolaFX_ColorSpaces.fx",
+        "Shaders/AcerolaFX_Downscaler.fx",
+        "Shaders/AcerolaFX_FilmGrain.fx",
+        "Shaders/AcerolaFX_Halftone.fx",
+        "Shaders/AcerolaFX_Sharpness.fx",
+        "Shaders/AcerolaFX_XeGTAO.fx",
+        "Shaders/Includes/AcerolaFX_ColorCorrection.fxh"
+      ]
+    },
+    {
+      "repo": "crosire/reshade-shaders",
+      "sha": "fd0022170615ce0d8162d219bff07232fa6dd84f",
+      "paths": [
+        "Shaders/Blending.fxh",
+        "Shaders/Daltonize.fx",
+        "Shaders/Deband.fx",
+        "Shaders/DisplayDepth.fx",
+        "Shaders/DisplayDepth_L10N.fxh",
+        "Shaders/DrawText.fxh",
+        "Shaders/LUT.fx",
+        "Shaders/Macros.fxh",
+        "Shaders/ReShade.fxh",
+        "Shaders/ReShadeUI.fxh"
+      ]
+    },
+    {
+      "repo": "Filoppi/Luma-Framework",
+      "sha": "a07a6debed9f2bf324724e5c67752d9f20d19db6",
+      "paths": [
+        "Shaders/Batman Arkham Knight/BloomLensFlareLensDirt_0xB42A7F40.cs_5_0.hlsl",
+        "Shaders/Call of Duty Black Ops 3/lutbuilder_0x2807E427.cs_5_0.hlsl",
+        "Shaders/Final Fantasy XV/Bloom_Blur9Tap_0x2558DE2F.ps_5_0.hlsl",
+        "Shaders/Halo The Master Chief Collection/h1c_uc_bulk091_0xBB91C521.ps_5_0.hlsl",
+        "Shaders/INSIDE/Unused/Tonemapper permutations/0x7003995F.ps_4_0.hlsl",
+        "Shaders/Mafia II Definitive Edition/Color_0xDC9CC19C.ps_5_0.hlsl",
+        "Shaders/Metaphor ReFantazio/Blur8_0x59f6c52e.ps_5_0.hlsl",
+        "Shaders/NieR Replicant/Includes/Common.hlsl",
+        "Shaders/Project Diva Mega Mix/Luma_MegaMix_ESMColorGaussian.hlsl",
+        "Shaders/Thief (2014)/Downscale_0x322FE535.ps_5_0.hlsl"
+      ]
+    },
+    {
+      "repo": "keijiro/HdrpVatExample",
+      "sha": "4f3147db988f4030a626044b47bd94ef6ebee561",
+      "paths": ["Assets/VAT/VATHelper.hlsl"]
+    },
+    {
+      "repo": "NVIDIA-RTX/NRD",
+      "sha": "006f37a55a557c80f69a59d883787e37b0f56a9f",
+      "paths": [
+        "Shaders/Clear.cs.hlsl",
+        "Shaders/REBLUR_ClassifyTiles.cs.hlsl",
+        "Shaders/REBLUR_HitDistReconstruction.cs.hlsl",
+        "Shaders/REBLUR_SplitScreen.resources.hlsli",
+        "Shaders/REFERENCE_Copy.cs.hlsl",
+        "Shaders/RELAX_Atrous.resources.hlsli",
+        "Shaders/RELAX_Copy.cs.hlsl",
+        "Shaders/RELAX_HitDistReconstruction.resources.hlsli",
+        "Shaders/RELAX_Validation.cs.hlsl",
+        "Shaders/SIGMA_Config.hlsli"
+      ]
     }
   ]
 }
