@@ -135,6 +135,12 @@ export const PIECES = [
   '```json\n{"a": [1]}\n```',
   "```html\n<b>&amp;</b>\n```",
   ...weight(3, "```x\n", "\n```", "```\n", "body\n"),
+  // a one-character body closed by a lone `\r` (the close's lookahead starts right after it)
+  ...weight(3, "```\nx\r```", "```\r\nx\r```", "```\rx\r```", "```\n\r\r```"),
+  // url-reference titles at the token's end after a destination full of openers
+  "[a]: ((((",
+  '[a]: ((( "t"',
+  "[a]: ((\\)",
   // tables
   "| a | b |\n",
   "|---|---|\n",

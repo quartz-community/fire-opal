@@ -897,24 +897,18 @@ const urlReferenceInside: Grammar = {
     },
   },
   // `(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^)\\])*\))$`
+  // Only an opener of the kind the text ends with can match; its body scan is memoized (one memo
+  // per kind): `[a]: ((((…` would otherwise scan from every `(` to the end (Prism does).
   string: {
     match: (text, from) => {
       const n = text.length;
-      for (let s = from; s < n; s++) {
-        const c = text.charCodeAt(s);
-        if (c !== QUOTE && c !== 0x27 && c !== 0x28) continue;
-        const close = c === 0x28 ? 0x29 : c;
-        let k = s + 1;
-        let end = -1;
-        for (;;) {
-          const r = quotedStep(text, k, close);
-          if (typeof r !== "number") {
-            end = r.done;
-            break;
-          }
-          k = r;
-        }
-        if (end === n) return { index: s, length: n - s };
+      const last = code(text, n - 1);
+      if (last !== QUOTE && last !== 0x27 && last !== 0x29) return null;
+      const open = last === 0x29 ? "(" : last === QUOTE ? '"' : "'";
+      const m = memo(text, `md-ref-in-${open}`);
+      for (let s = text.indexOf(open, from); s >= 0; s = text.indexOf(open, s + 1)) {
+        if (memoized(m, s + 1, (k) => quotedStep(text, k, last)) === n)
+          return { index: s, length: n - s };
       }
       return null;
     },

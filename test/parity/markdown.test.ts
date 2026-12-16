@@ -175,3 +175,40 @@ describe("markdown: linear where Prism is quadratic", () => {
     "fences on U+2028 lines": "``` ",
   });
 });
+
+describe("markdown: one long url-reference", () => {
+  // a url-reference whose destination is full of `(`: its inside's `string` (`(?:"…"|'…'|\(…\))$`)
+  // tried a body scan from every `(` to the end (Prism does: 1.6 s at 32k). One long token, not a
+  // repeated unit, so `growth()` can't build it.
+  const run = tokenizerFor("markdown")!;
+  const cpu = (f: () => unknown) => {
+    const s = process.cpuUsage();
+    f();
+    const d = process.cpuUsage(s);
+    return (d.user + d.system) / 1000;
+  };
+  for (const [name, make] of [
+    ["no title", (n: number) => "[a]: " + "(".repeat(n)],
+    ["a title", (n: number) => "[a]: " + "(".repeat(n) + ' "t"'],
+    ["an escaped close", (n: number) => "[a]: " + "(".repeat(n) + "\\)"],
+  ] as const) {
+    it(`grows linearly: openers, then ${name}`, () => {
+      const small = make(16_000);
+      const large = make(64_000);
+      run(small);
+      let a = Infinity;
+      let b = Infinity;
+      for (let i = 0; i < 5; i++) {
+        a = Math.min(
+          a,
+          cpu(() => run(small)),
+        );
+        b = Math.min(
+          b,
+          cpu(() => run(large)),
+        );
+      }
+      expect(b / Math.max(a, 2), `${a.toFixed(1)} ms -> ${b.toFixed(1)} ms`).toBeLessThan(10);
+    }, 120_000);
+  }
+});

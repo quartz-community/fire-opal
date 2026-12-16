@@ -90,7 +90,11 @@ order.
   `\n` (`"\u0060\u0060\u0060x\r\n\n\u0060\u0060\u0060"` has the block `\n`). An opening line
   ending in U+2028 has no `code-block`, so the hook adds no alias.
 - **url-reference**: `\S+` takes `<` too, so the `<…>` alternative never runs; the optional title
-  keeps `\S+` at its full length. `[^\]]+` crosses lines.
+  keeps `\S+` at its full length. `[^\]]+` crosses lines. Its inside's `string`
+  (`(?:"…"|'…'|\(…\))$`) can only match from an opener of the kind the token ends with, and the
+  body scans are memoized: Prism scans from every `(` of `[a]: ((((…` to the end (1.6 s at 32k
+  characters), ours is linear (10 ms at 64k; tested in "one long url-reference", which reverting
+  the change fails at 15-17x).
 - **Titles, rules, lists** `(^\s*)…` with `m`: `\s*` crosses lines, so every line start inside a
   run of blank lines leads to the same place. `hr`'s `(?:[\t ]*\2){2,}` is all of the run or
   nothing (a shorter one leaves the rule's character before the `(?=\s*$)`).
@@ -99,8 +103,8 @@ order.
 
 ## Planted bugs (recipe step 5)
 
-Each planted alone in a copy of `markdown.ts`, the suite run (87 tests), the file restored with
-`cp`:
+Each planted alone in a copy of `markdown.ts`, the suite run (87 tests; the last row with 95),
+the file restored with `cp`:
 
 | Bug                                                                  | Caught by                                                        |
 | -------------------------------------------------------------------- | ---------------------------------------------------------------- |
@@ -116,6 +120,11 @@ Each planted alone in a copy of `markdown.ts`, the suite run (87 tests), the fil
 | memo: the three url-reference title kinds share one memo             | tokens on random and long random input (after adding pieces)     |
 | memo: italic's `_` and `*` paths share one memo                      | tokens on random input and the corpus, HTML                      |
 | memo: table cells and row tails share one memo                       | **survives** (see below)                                         |
+| fence close: a lone-`\r` close right after a one-character body      | `code[1]` > `code-block[0]`, tokens, HTML (after adding pieces)  |
+
+The fence-close bug (`i - 1 > from` for `i - 1 >= from` in `blockClose`) first survived a
+reviewer's run: no piece had a one-character body followed by a lone `\r` and the closing fence.
+`"\u0060\u0060\u0060\nx\r\u0060\u0060\u0060"`, its `\r\n` and `\r` openers and an empty body before two `\r` were added.
 
 The two memo bugs first survived: no piece made a scan longer than the 64 steps after which
 `memoized` records. Long one-line pieces (a plain line, code spans, titles, emphasis, link text
@@ -130,7 +139,17 @@ a row tail records after the cell scans it ran). The names stay distinct.
 
 `check-language.ts` growth search: 8 of 662 inputs above 8x before the fix below; after it, 0 of 672 on the final run, and 1 of
 672 on the one before (`"[a]:x~a~"`, 11.5x at 14 ms: a timing blip, it grows ~4x from 64k to 1M, 379 ms at 1M;
-Prism 2.75 s at 64k).
+Prism 2.75 s at 64k). With the pieces added after review (the random pairs and triples change
+with them), 3 of 681 (REVIEW):
+
+| Unit (repeated) | Ours 16k     | Prism 16k     |
+| --------------- | ------------ | ------------- |
+| `"~a~x**"`      | 16.9x, 8.5 s | 31.4x, 37.1 s |
+| `"\"t\")*em**"` | 19.6x, 3.0 s | 20.5x, 3.5 s  |
+| `"_x<?"`        | 8.1x, 8 ms   | 8.6x, 175 ms  |
+
+The first two are rematch cascades of strike, italic and bold (the class recorded below: quadratic
+in both, ours faster); `"_x<?"` is at the threshold at 8 ms.
 
 - **Fixed: table rows from every U+2028.** Each U+2028 is a line start for `^` with `m`, where a
   row may begin, and a row's cells run to the line's `\n`: every start scanned to the end
@@ -171,7 +190,18 @@ Prism 2.75 s at 64k).
   | `"<a \u0060\u0060>"`        | 243 ms → 3.9 s (16x) | 112 ms → 3.9 s (35x) |
 
   At equal sizes ours is between about as fast as Prism and several times faster (Prism's 4k is
-  about 4x its 2k here). `"*~~"`: italic `*~~*` is found first, then strike `~~*~~` swallows two
+  about 4x its 2k here), with one exception: fences on their own lines between bold or strike
+  delimiters, a cascade the same shape in both (built package, best of three, alternating):
+
+  | Unit (repeated)              | Ours 4k → 16k         | Prism 4k → 16k       |
+  | ---------------------------- | --------------------- | -------------------- |
+  | `"\n\u0060\u0060\u0060\n**"` | 56 ms → 842 ms (15x)  | 55 ms → 1.19 s (22x) |
+  | `"\n\u0060\u0060\u0060\n~"`  | 100 ms → 1.21 s (12x) | 73 ms → 1.55 s (21x) |
+
+  Ours is up to 1.4x slower than Prism at 4k and faster at 16k. The profile at 16k is the engine
+  (`matchGrammar` 950 ms, the garbage collector 636 ms of ~1.9 s; the fence matchers about 200 ms
+  together), shared with every language, not Markdown's matchers. (Timed through `tsx`, ours is
+  about 2x slower: tsx's keepNames wrapper, see AGENTS.md.) `"*~~"`: italic `*~~*` is found first, then strike `~~*~~` swallows two
   italics, and the earlier types run again over the rest; the next strike swallows what they
   found, and so on along the text. The rest (`"~\n"`, `">**"`, `"\n\u0060\u0060\u0060<script>>"`, `"| _"`, …)
   were timer noise at 1 to 26 ms: each grows ~4x from 4k to 64k on a quiet run (Prism up to 2.6 s
@@ -180,8 +210,8 @@ Prism 2.75 s at 64k).
 ## Speed
 
 `check-language.ts`, 220 corpus files (1.79M characters), same process, alternating:
-`{"coldMs":{"ours":261.2,"prism":210.5},"warmMs":{"ours":163,"prism":199.8},"warmRatio":0.82}`
-(an earlier run: warm 143 ms against 192.7 ms, 0.74).
+`{"coldMs":{"ours":211.1,"prism":224.9},"warmMs":{"ours":148.6,"prism":191.5},"warmRatio":0.78}`
+(earlier runs: warm 163 ms against 199.8 ms, 0.82; 143 ms against 192.7 ms, 0.74).
 
 ## For a reviewer
 
