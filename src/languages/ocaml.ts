@@ -3,7 +3,15 @@
 import { at, isBoundary, isDigit, isLineTerminator, isWord } from "../core/chars";
 import type { Grammar, Matcher } from "../core/grammar";
 import { words } from "../core/match";
-import { located, memo, memoized, nextOccurrence } from "../core/textindex";
+import {
+  INDEX_MIN_LENGTH,
+  indexOf,
+  located,
+  memo,
+  memoized,
+  nextOccurrence,
+  type TextIndex,
+} from "../core/textindex";
 import type { LanguageDefinition } from "./definition";
 
 const QUOTE = 0x27; // '
@@ -112,6 +120,50 @@ function isIdChar(c: number): boolean {
 }
 
 /**
+ * Every closer `|id}` of a long text, by id, positions ascending: one pass. A `|` starts at most
+ * one closer, the one whose id is the whole run of `[a-z_]` after it (`}` is no id character), so
+ * the runs don't overlap. A table per id instead (`nextOccurrence` of `|id}`) would scan the text
+ * once for each distinct id: unclosed `{aaa|{baa|{caa|…` would be quadratic.
+ */
+const closerTables = new WeakMap<TextIndex, Map<string, number[]>>();
+
+function closers(root: string, index: TextIndex): Map<string, number[]> {
+  let table = closerTables.get(index);
+  if (!table) {
+    table = new Map();
+    for (let p = nextOccurrence(root, "|", 0); p >= 0; p = nextOccurrence(root, "|", p + 1)) {
+      const e = runOf(root, p + 1, isIdChar);
+      if (at(root, e) !== 0x7d) continue;
+      const id = root.slice(p + 1, e);
+      const list = table.get(id);
+      if (list) list.push(p);
+      else table.set(id, [p]);
+    }
+    closerTables.set(index, table);
+  }
+  return table;
+}
+
+/** `text.indexOf("|" + id + "}", from)`, by lookup in the closer table for a long text. */
+function nextCloser(text: string, id: string, from: number): number {
+  const [root, offset] = located(text);
+  const index = text.length < INDEX_MIN_LENGTH ? undefined : indexOf(root);
+  if (!index) return text.indexOf("|" + id + "}", from);
+  const list = closers(root, index).get(id);
+  if (!list) return -1;
+  let lo = 0;
+  let hi = list.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (list[mid]! < from + offset) lo = mid + 1;
+    else hi = mid;
+  }
+  if (lo === list.length) return -1;
+  const i = list[lo]!;
+  return i + id.length + 2 > offset + text.length ? -1 : i - offset;
+}
+
+/**
  * `\{([a-z_]*)\|[\s\S]*?\|\1\}`: a quoted string, `{id|` closed by the first `|id}` after it. The
  * id is the whole run of `[a-z_]` (a shorter one leaves a letter where the `|` is needed).
  */
@@ -119,7 +171,7 @@ const quotedString: Matcher = (text, from) => {
   for (let q = nextOccurrence(text, "{", from); q >= 0; q = nextOccurrence(text, "{", q + 1)) {
     const bar = runOf(text, q + 1, isIdChar);
     if (at(text, bar) !== 0x7c) continue;
-    const close = nextOccurrence(text, "|" + text.slice(q + 1, bar) + "}", bar + 1);
+    const close = nextCloser(text, text.slice(q + 1, bar), bar + 1);
     // the close is `|`, the id, `}`: as long as `{id|`
     if (close >= 0) return { index: q, length: close + (bar - q + 1) - q };
   }

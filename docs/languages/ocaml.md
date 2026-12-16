@@ -28,8 +28,11 @@ Greedy: `comment`, `char`, `string[0]` and `string[1]`. No shared file changed a
   so it is memoized per position (`ocaml-string`) on the text a fragment is part of.
 - `string[1]` (greedy) `\{([a-z_]*)\|[\s\S]*?\|\1\}` (no `i`): the id is the whole run of
   `[a-z_]` after `{` (a shorter one leaves a letter where `|` is needed), so `{Ab|x|Ab}` and
-  `{a1|x|a1}` are no quoted strings; `{||}` is one, `{|}` is not. Closed by the first `|id}`
-  (found by lookup, `nextOccurrence` of `|id}`).
+  `{a1|x|a1}` are no quoted strings; `{||}` is one, `{|}` is not. Closed by the first `|id}`,
+  found by lookup in a table of every closer of the text by id (`closers`, one pass: a `|`
+  starts at most one closer, the one whose id is the whole `[a-z_]` run after it). A table per
+  needle (`nextOccurrence` of `|id}`) scanned the whole text once per distinct id, quadratic on
+  unclosed `{aaa|{baa|{caa|…` (64k characters: 728 ms against Prism's 283 ms; now 6.6 ms).
 - `number`, three patterns (`i`), each needing `\b` before the first digit:
   - `[0]` `0b[01][01_]*` / `0o[0-7][0-7_]*` then `\b`: the run must end at a non-word character
     (`0b12`, `0o78` are none; nothing inside the word either).
@@ -65,8 +68,20 @@ and the file restored from the copy (`cp`, compared with `cmp`):
 | char: `[ox]` after `\` not folded (`'\X4f'`; case folding)                            | `char[0]`, random tokens (all kinds)                      |
 | string: U+2028/U+2029 end the string like `\n` (line-terminator rule)                 | `string[0]`, random tokens (all kinds)                    |
 | char: `\` before `\r` or U+2028 taken by `.` (line-terminator rule)                   | `char[0]`, random tokens (all kinds)                      |
-| quoted string: id folds case (`{Ab                                                    | …                                                         | Ab}`; case folding) | `string[1]`, random tokens (all kinds) |
+| quoted string: id folds case (`{Ab\|x\|Ab}`; case folding)                            | `string[1]`, random tokens (all kinds)                    |
 | string scan not memoized (memo handle → `() => undefined`)                            | growth: unclosed strings with escaped quotes (17x for 4x) |
+| quoted string: closer looked up per id again (`nextOccurrence` of `\|id}`)            | growth: unclosed quoted strings with distinct ids (15x)   |
+
+A reviewer planted nine more (char's `.` after `\` taking U+2029, `1e_5`, `0b12` without the
+trailing `\b`, the quoted string's close searched from the `{`'s bar, `:` dropped from the
+operator's continuation, the comment's close searched from `q + 1`, `0x1pa`, a `\B` before the
+variant's backtick, and the one below): eight were caught. The survivor is equivalent:
+
+- string: the fragment bound in `stringEnd` (`e <= offset + text.length`) removed. Greedy
+  matchers are only called on the whole text (offset 0, and an end is never past it), and the
+  matcher comparison calls them outside a tokenize (`located` gives the text itself). The bound
+  is kept so that the matcher stays right if it is ever called on a fragment; `nextCloser` has
+  the same bound for the same reason.
 
 The lookbehind bug only shows in the matcher comparison: these patterns aren't greedy, so the
 engine calls them from the start of a fragment, where there is no character before `from`.
@@ -76,7 +91,7 @@ engine calls them from the start of a fragment, where there is no character befo
 The growth search (`scripts/growth.ts`, via `check-language`) reported one input of 694:
 `\t{q|ab ab … ^^` (an unclosed quoted string with a long body), ours 9.3x at 5 ms. Measured again
 (4k / 16k / 64k characters, ms): ours 1.5 / 1.2 / 4.9, Prism 0.2 / 1.0 / 11.1. It is linear: the
-search's 5 ms runs are timer and GC noise. The final run reports 0 of 694.
+search's 5 ms runs are timer and GC noise. The final run reports 0 of 694 (after the review: 0 of 701).
 
 Probed by hand (all pairs and triples of `'`, `"`, `(*`, `*)`, `{a|`, `|a}`, `'a'`, `\`, `'\'`,
 `{|`, `|}`, `\"`, `'\`, `#`, `~`, `` ` ``, a letter, a space and a line break, repeated to 2k and
@@ -97,6 +112,12 @@ The causes: an unclosed `{a|` (or `(*`) makes Prism's lazy body scan to the end 
 each opener (ours looks the closer up), and a line of escaped quotes (`"\"\"\…`) makes Prism's
 greedy string scan to the end from each `"` (ours: `stringEnd` memoized on the whole text).
 
+Found in review: unclosed quoted strings with distinct ids (`{aaa|{baa|{caa|…`, not a repeated
+unit, so a test of its own in `ocaml.test.ts`). Prism 4k / 16k / 64k: 1.9 / 18.2 / 288.5; ours
+before the closer table 4.1 / 47.1 / 728.5, after 1.3 / 1.7 / 6.6 (`{xyz| x ` likewise: Prism
+149 ms at 64k, ours 5.3). Other units the reviewer probed (`'''"`, `(*(*`, `{a|{b|`, `'\`,
+`"(*"*)`, `|}{|`, `0x1.`, `{a||b}`, U+2028 before `"` and more) are linear for ours.
+
 ### Rematch cascades (Prism's own, recorded)
 
 Greedy patterns that overlap each other's matches by one character set off a cascade in Prism's
@@ -114,14 +135,18 @@ reproduces the cascade's result, as for JSON's `/*/*"a`. Times in ms:
 | `{a\|"\|a}` | 15.2 / 86.8 / 626.1   | 4.6 / 19.2 / 69.8   |
 | `'a'"'\'`   | 6.4 / 42.2 / 271.5    | 4.0 / 16.5 / 78.5   |
 
+Measured again after review (ms, ours / Prism, 2k / 4k / 8k): `{|"|}'` 5.7 / 18.8, 21.1 /
+122.3, 86.3 / 900.0 (16k, the reviewer's run: 405.6 / 8,565.9); `'"` 12.1 / 24.9, 52.7 / 148.1, 220.0 / 975.3.
+
 (`'"` repeated: the chars `'"'` and the strings `"'"` overlap by one quote; `"|}{|` and the like:
 strings and quoted strings `{|"|}` overlap the same way.) Also seen in the search with the same
-cause: `"'`, `"|a}{a|`, `|a}{a|"`, `"'\''a'`, `'\''a'"`.
+cause: `"'`, `"|a}{a|`, `|a}{a|"`, `"'\''a'`, `'\''a'"`, and (from the review) `{|"|}'`.
 
 ## Speed
 
 `check-language` on 343 real files (747,576 characters): warm ours 40.6 ms, Prism 25.0 ms (ratio
-1.62); cold ours 98.6 ms, Prism 43.7 ms. An earlier run: warm 42.9 / 24.9 ms (1.72).
+1.62); cold ours 98.6 ms, Prism 43.7 ms. An earlier run: warm 42.9 / 24.9 ms (1.72). After the
+review (closer table): warm 35.3 / 22.6 ms (1.56), cold 102.4 / 49.3 ms.
 
 ## For a reviewer
 
