@@ -3,6 +3,7 @@
 import type { LanguageDefinition } from "./definition";
 import { definition as lang_apacheconf } from "./apacheconf";
 import { definition as lang_bash } from "./bash";
+import { definition as lang_batch } from "./batch";
 import { definition as lang_clike } from "./clike";
 import { definition as lang_diff } from "./diff";
 import { definition as lang_docker } from "./docker";
@@ -44,6 +45,7 @@ import { definition as lang_scala } from "./scala";
 export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDefinition }> = [
   { names: ["apacheconf"], definition: lang_apacheconf },
   { names: ["bash", "sh", "shell"], definition: lang_bash },
+  { names: ["batch"], definition: lang_batch },
   { names: ["clike"], definition: lang_clike },
   { names: ["diff"], definition: lang_diff },
   { names: ["docker", "dockerfile"], definition: lang_docker },
