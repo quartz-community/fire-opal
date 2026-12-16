@@ -20,6 +20,7 @@ import { definition as lang_c } from "./c";
 import { definition as lang_csharp } from "./csharp";
 import { definition as lang_dart } from "./dart";
 import { definition as lang_go } from "./go";
+import { definition as lang_groovy } from "./groovy";
 import { definition as lang_java } from "./java";
 import { definition as lang_kotlin } from "./kotlin";
 import { definition as lang_less } from "./less";
@@ -51,6 +52,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["csharp", "cs", "dotnet"], definition: lang_csharp },
   { names: ["dart"], definition: lang_dart },
   { names: ["go"], definition: lang_go },
+  { names: ["groovy"], definition: lang_groovy },
   { names: ["java"], definition: lang_java },
   { names: ["kotlin", "kt", "kts"], definition: lang_kotlin },
   { names: ["less"], definition: lang_less },
