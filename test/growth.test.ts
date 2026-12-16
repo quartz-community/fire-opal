@@ -45,6 +45,12 @@ const MARKUP_CASES: Record<string, string> = {
   "CDATA without ]]>": "  <![CDATA[",
 };
 
+const GRAPHQL_CASES: Record<string, string> = {
+  // each comment runs to the end of the line, a string swallows it, and the rematch runs the
+  // comment pattern again on the rest: the line end has to be a lookup (Prism is linear here)
+  "comments swallowed by strings": '"""d"""#user(id: $id) {',
+};
+
 function growth(language: string, cases: Record<string, string>) {
   const run = tokenizerFor(language)!;
   for (const [name, unit] of Object.entries(cases)) {
@@ -73,4 +79,8 @@ describe("CSS: tokenizing time grows linearly on Prism's quadratic inputs", () =
 
 describe("markup: tokenizing time grows linearly on Prism's quadratic inputs", () => {
   growth("markup", MARKUP_CASES);
+});
+
+describe("GraphQL: tokenizing time grows linearly", () => {
+  growth("graphql", GRAPHQL_CASES);
 });

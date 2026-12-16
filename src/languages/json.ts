@@ -64,7 +64,7 @@ function digitsEnd(text: string, i: number): number {
 }
 
 /** `\d+(?:\.\d+)?(?:e[+-]?\d+)?\b` (i flag) at `i`, with the regex's backtracking: the end, or -1. */
-function numberRest(text: string, i: number): number {
+export function numberRest(text: string, i: number): number {
   const intEnd = digitsEnd(text, i);
   for (let n = intEnd; n > i; n--) {
     const fracEnds: number[] = [];

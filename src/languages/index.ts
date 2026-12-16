@@ -5,8 +5,10 @@ import { tokenizeJs } from "../fast/javascript";
 import { JS_TEMPLATE_LANGUAGES, jsTemplates } from "./js-templates";
 import { css } from "./css";
 import { javascript, jsdoc } from "./javascript";
+import { graphql, graphqlHook } from "./graphql";
 import { json } from "./json";
 import { markup, xml } from "./markup";
+import { sql } from "./sql";
 
 /**
  * The languages we tokenize, by every name Prism (and so Obsidian) knows them by. A fence whose
@@ -14,6 +16,7 @@ import { markup, xml } from "./markup";
  */
 export const languages: Record<string, Grammar> = {
   css,
+  graphql,
   javascript,
   js: javascript,
   jsdoc,
@@ -27,6 +30,7 @@ export const languages: Record<string, Grammar> = {
   ssml: xml,
   atom: xml,
   rss: xml,
+  sql,
 };
 
 /** The grammar for a code fence's language name, if we have it. */
@@ -41,6 +45,7 @@ export function grammarFor(name: string): Grammar | undefined {
  */
 export function tokenizeWithHooks(text: string, grammar: Grammar, language: string): TokenStream {
   const tokens = grammar === languages.javascript ? tokenizeJs(text) : tokenize(text, grammar);
+  if (language === "graphql") graphqlHook(tokens);
   if (JS_TEMPLATE_LANGUAGES.has(language)) {
     jsTemplates(tokens, { grammarFor, tokenizeWithHooks, javascript: languages.javascript! });
   }

@@ -5,7 +5,7 @@ export class Token {
   constructor(
     readonly type: string,
     public content: string | TokenStream,
-    readonly alias: string | string[] | undefined,
+    public alias: string | string[] | undefined,
     matched: string,
   ) {
     this.length = matched.length;
