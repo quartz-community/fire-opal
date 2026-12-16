@@ -188,8 +188,8 @@ Linear in both: unclosed quotes, triples and docs (`"`, `'''`, `"\\\n`, `@doc "`
 ## Speed
 
 From the final `check-language` run (284 corpus files, 3.07M characters): warm ours 146.6 ms,
-Prism 108.7 ms (1.35x); cold ours 214.3 ms, Prism 152.8 ms. A first run gave warm 136.3 ms against Prism's 100.8 (1.35x) and cold 187.7
-against 126.2.
+Prism 108.7 ms (1.35x); cold ours 214.3 ms, Prism 152.8 ms. A first run gave warm 136.3 ms
+against Prism's 100.8 (1.35x) and cold 187.7 against 126.2.
 
 ## For a reviewer
 
