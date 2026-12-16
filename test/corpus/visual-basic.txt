@@ -1,0 +1,4 @@
+# Visual Basic / VBScript files on this machine (RosettaCode, GitHub and Prism's fixtures come on top)
+/nix/store/hbj9jssg1rmjwz0xihac33s9c62fgcsj-apache-httpd-2.4.69/cgi-bin/printenv.vbs
+/home/saberzero1/.local/share/Steam/steamapps/common/BAD END THEATER/lib/py3-windows-x86_64/say.vbs
+/home/saberzero1/.local/share/Steam/steamapps/common/Tunnel Escape Fates Entwined/output.vbs
