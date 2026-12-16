@@ -53,8 +53,9 @@ results.push([
   ]);
 }
 
-// 3. types and formatting
+// 3. types and formatting (the scripts import the built package: build first)
 {
+  run("npm", ["run", "build"], 300_000);
   const r = run("npx", ["tsc", "--noEmit"], 300_000);
   results.push(["typecheck", r.ok ? "PASS" : "FAIL", r.ok ? "" : tail(r.output)]);
 }
