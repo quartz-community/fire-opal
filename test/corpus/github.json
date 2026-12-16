@@ -11376,5 +11376,532 @@
         "stylix/colors.nix"
       ]
     }
+  ],
+  "elm": [
+    {
+      "repo": "evancz/elm-architecture-tutorial",
+      "sha": "272b525ee2fe1458f9b80a8dce0e18926eb6a3a5",
+      "paths": [
+        "examples/01-button.elm",
+        "examples/02-field.elm",
+        "examples/03-form.elm",
+        "examples/04-maybe.elm",
+        "examples/05-http.elm",
+        "examples/06-json.elm",
+        "examples/07-random.elm",
+        "examples/08-time.elm",
+        "src/Main.elm"
+      ]
+    },
+    {
+      "repo": "rtfeldman/elm-spa-example",
+      "sha": "cb32acd73c3d346d0064e7923049867d8ce67193",
+      "paths": [
+        "src/Api.elm",
+        "src/Article/Body.elm",
+        "src/Article/Slug.elm",
+        "src/Author.elm",
+        "src/Email.elm",
+        "src/Main.elm",
+        "src/Page/Article/Editor.elm",
+        "src/Page/Login.elm",
+        "src/Page/Register.elm",
+        "src/Profile.elm"
+      ]
+    },
+    {
+      "repo": "elm/core",
+      "sha": "7e8c71bcc35a589f1c5a6b5520d1001b9a020f31",
+      "paths": [
+        "src/Array.elm",
+        "src/Char.elm",
+        "src/Elm/JsArray.elm",
+        "src/Platform.elm",
+        "src/Process.elm",
+        "src/String.elm",
+        "tests/tests/Main.elm",
+        "tests/tests/Test/Bitwise.elm",
+        "tests/tests/Test/Dict.elm",
+        "tests/tests/Test/Maybe.elm"
+      ]
+    },
+    {
+      "repo": "eikek/docspell",
+      "sha": "90a93def6e363b0b33229a493c9c10ec694ef401",
+      "paths": [
+        "modules/webapp/src/main/elm/Api.elm",
+        "modules/webapp/src/main/elm/Comp/DashboardEdit.elm",
+        "modules/webapp/src/main/elm/Comp/ItemDetail/RunAddonForm.elm",
+        "modules/webapp/src/main/elm/Comp/ShareManage.elm",
+        "modules/webapp/src/main/elm/Data/Environment.elm",
+        "modules/webapp/src/main/elm/Messages/Comp/AddonRunConfigManage.elm",
+        "modules/webapp/src/main/elm/Messages/Comp/EquipmentManage.elm",
+        "modules/webapp/src/main/elm/Messages/Comp/PersonForm.elm",
+        "modules/webapp/src/main/elm/Messages/Data/PersonUse.elm",
+        "modules/webapp/src/main/elm/Page/Register/View2.elm"
+      ]
+    },
+    {
+      "repo": "azimuttapp/azimutt",
+      "sha": "3f79c2971a8a3be62ccf6003eb17a7ded7640897",
+      "paths": [
+        "frontend/review/src/ReviewConfig.elm",
+        "frontend/src/Components/Slices/NotFound.elm",
+        "frontend/src/Libs/Html/Events.elm",
+        "frontend/src/Libs/Time.elm",
+        "frontend/src/Models/Project/CustomTypeId.elm",
+        "frontend/src/Models/QueryResult.elm",
+        "frontend/src/PagesComponents/Organization_/Project_/Models/DragState.elm",
+        "frontend/src/PagesComponents/Organization_/Project_/Updates/Help.elm",
+        "frontend/src/PagesComponents/Organization_/Project_/Views/Modals/TableRowContextMenu.elm",
+        "frontend/tests/DataSources/SqlMiner/Parsers/CreateTableTest.elm"
+      ]
+    },
+    {
+      "repo": "elm/elm-lang.org",
+      "sha": "7bc45cd691a29cc370cafd0bed0938ad56e31247",
+      "paths": [
+        "editor/src/Constant.elm",
+        "editor/src/Data/Registry/Defaults.elm",
+        "editor/src/Ui/Editor.elm",
+        "examples/clock.elm",
+        "examples/mouse.elm",
+        "examples/upload.elm",
+        "pages/examples.elm",
+        "pages/news/0.15.elm",
+        "pages/news/compiler-errors-for-humans.elm",
+        "pages/news/package-manager.elm"
+      ]
+    },
+    {
+      "repo": "ohanhi/elm-native-ui",
+      "sha": "ce08188adf294de855771db437b26a3f98a44a1b",
+      "paths": [
+        "examples/Counter/Main.elm",
+        "examples/NavigationDemo/src/CardStack/NavigationMsg.elm",
+        "examples/NavigationDemo/src/CardStack/Scene.elm",
+        "examples/NavigationDemo/src/Main.elm",
+        "examples/NavigationDemo/src/Tab/Header.elm",
+        "examples/NavigationDemo/src/Tab/Navigator.elm",
+        "examples/NavigationDemo/src/Tab/Tab.elm",
+        "src/NativeApi/Dimensions.elm",
+        "src/NativeApi/Platform.elm",
+        "src/NativeApi/StyleSheet.elm"
+      ]
+    },
+    {
+      "repo": "mdgriffith/elm-ui",
+      "sha": "acae8857a02e600cc4b4737ca2f70607228b4489",
+      "paths": [
+        "benchmarks/micro/Suite.elm",
+        "experiments/font-adjustment/FontAdjustment.elm",
+        "src/Element.elm",
+        "src/Internal/Model.elm",
+        "tests-rendering/cases/open/InFrontSize.elm",
+        "tests-rendering/cases/resolved/ElInFixedHeightColumn.elm",
+        "tests-rendering/cases/resolved/Input/Slider.elm",
+        "tests-rendering/cases/resolved/Misc/Scroll.elm",
+        "tests-rendering/cases/resolved/OtherZIndex.elm",
+        "tests-rendering/src/Testable/Element/Background.elm"
+      ]
+    },
+    {
+      "repo": "eikek/sharry",
+      "sha": "3fa5537682b8db51a3b3c140ea7555aa156c998b",
+      "paths": [
+        "modules/webapp/src/main/elm/Api.elm",
+        "modules/webapp/src/main/elm/Comp/FixedDropdown.elm",
+        "modules/webapp/src/main/elm/Comp/ValidityField.elm",
+        "modules/webapp/src/main/elm/Data/ValidityOptions.elm",
+        "modules/webapp/src/main/elm/Messages/DateFormat.elm",
+        "modules/webapp/src/main/elm/Messages/SettingsPage.elm",
+        "modules/webapp/src/main/elm/Page/Alias/Update.elm",
+        "modules/webapp/src/main/elm/Page/Login/Update.elm",
+        "modules/webapp/src/main/elm/Page/Register/Update.elm",
+        "modules/webapp/src/main/elm/Styles.elm"
+      ]
+    },
+    {
+      "repo": "rtfeldman/elm-css",
+      "sha": "551376deabbfa50eec40a0a735941b4edf7ea592",
+      "paths": [
+        "examples/html-styled/Main.elm",
+        "src/Css/Global.elm",
+        "src/Css/Preprocess.elm",
+        "src/Css/Structure.elm",
+        "src/DEPRECATED/Css/File.elm",
+        "src/Html/Styled/Attributes.elm",
+        "src/Html/Styled/Keyed.elm",
+        "src/Svg/Styled/Attributes.elm",
+        "src/Svg/Styled/Keyed.elm",
+        "tests/Compile.elm"
+      ]
+    },
+    {
+      "repo": "evancz/elm-todomvc",
+      "sha": "132830b906b0f236694de3ca35378f886a04c364",
+      "paths": ["src/Main.elm"]
+    },
+    {
+      "repo": "wende/elchemy",
+      "sha": "21650416e634bb3c75300fb2bede74c4768d979a",
+      "paths": [
+        "Main.elm",
+        "src/Elchemy/Alias.elm",
+        "src/Elchemy/Compiler.elm",
+        "src/Elchemy/Expression.elm",
+        "src/Elchemy/Function.elm",
+        "src/Elchemy/Meta.elm",
+        "src/Elchemy/Selector.elm",
+        "src/Elchemy/Type.elm",
+        "templates/Hello.elm",
+        "tests/Tests.elm"
+      ]
+    },
+    {
+      "repo": "derrickreimer/level",
+      "sha": "0a2cbae151869c2d9b79b3bfb388f5d00739ae12",
+      "paths": [
+        "assets/elm/src/Actor.elm",
+        "assets/elm/src/GroupMembership.elm",
+        "assets/elm/src/Mutation/CreatePost.elm",
+        "assets/elm/src/Mutation/RegisterPushSubscription.elm",
+        "assets/elm/src/NotificationSet.elm",
+        "assets/elm/src/Page/SpaceUsers.elm",
+        "assets/elm/src/Query/GroupPosts.elm",
+        "assets/elm/src/ReplySet.elm",
+        "assets/elm/src/Route/Home.elm",
+        "assets/elm/src/Subscription/SpaceSubscription.elm"
+      ]
+    },
+    {
+      "repo": "debois/elm-mdl",
+      "sha": "20020469a6efa964754a79a58e4d585b1639ad90",
+      "paths": [
+        "demo/Demo.elm",
+        "demo/Demo/Dialog.elm",
+        "demo/Demo/Loading.elm",
+        "demo/Demo/Tabs.elm",
+        "examples/Counter-no-shorthand.elm",
+        "src/Material/Chip.elm",
+        "src/Material/Footer.elm",
+        "src/Material/Menu.elm",
+        "src/Material/Scheme.elm",
+        "src/Material/Textfield.elm"
+      ]
+    },
+    {
+      "repo": "izdi/elm-cheat-sheet",
+      "sha": "4eae514654bc1e924a450b803cde466f2eabf6f8",
+      "paths": ["HelloWorld.elm"]
+    },
+    {
+      "repo": "drujensen/fib",
+      "sha": "7821464c025340bd9fe14647dcd0242363f64c5f",
+      "paths": ["fib.elm"]
+    },
+    {
+      "repo": "rtfeldman/dreamwriter",
+      "sha": "dad8fb0446e149309e4edb1fcf76005213f2ff8b",
+      "paths": [
+        "App.elm",
+        "Component/Editor.elm",
+        "Component/LeftSidebar.elm",
+        "Component/LeftSidebar/CurrentDocView.elm",
+        "Component/LeftSidebar/OpenMenuView.elm",
+        "Component/Page.elm",
+        "Component/RightSidebar.elm",
+        "Component/WordGraph.elm",
+        "Dreamwriter.elm",
+        "Dreamwriter/Mailboxes.elm"
+      ]
+    },
+    {
+      "repo": "robertjlooby/elm-koans",
+      "sha": "7bb0565196eb17112f166eb5a760979364ed033b",
+      "paths": [
+        "Main.elm",
+        "tests/Koans02AboutLiterals.elm",
+        "tests/Koans04AboutLogicalOperators.elm",
+        "tests/Koans06AboutNumberConversions.elm",
+        "tests/Koans08AboutMaybe.elm",
+        "tests/Koans10AboutArrays.elm",
+        "tests/Koans12AboutDictionaries.elm",
+        "tests/Koans14AboutStrings.elm",
+        "tests/Koans16AboutTime.elm",
+        "tests/Koans18AboutRecords.elm"
+      ]
+    },
+    {
+      "repo": "pekkosk/hotbit",
+      "sha": "61f3e79069ff8714fc3d24bd378886d206ac7fd7",
+      "paths": [
+        "examples/AuAu_parametrization/Au.elm",
+        "examples/CH_parametrization/H.elm",
+        "param/C.elm",
+        "param/EurPhysJD_67_38_2013/C.elm",
+        "param/EurPhysJD_67_38_2013/S.elm",
+        "param/N.elm",
+        "param/fixed_parameters/Au.elm",
+        "param/fixed_parameters/H.elm",
+        "param/fixed_parameters/Na.elm",
+        "param/inofficial/Cl.elm"
+      ]
+    },
+    {
+      "repo": "zenware/FizzBuzz",
+      "sha": "6045387c9a9ff21f71de1dd71a463e262185d102",
+      "paths": ["Elm.elm"]
+    },
+    {
+      "repo": "ElmCast/elm-oracle",
+      "sha": "77cafd3445c56b240f5ce6a9f49452a949909b1d",
+      "paths": ["Import.elm", "Main.elm", "Oracle.elm", "Package.elm"]
+    },
+    {
+      "repo": "tibastral/elm-snake",
+      "sha": "b43f7985d50f68ade2f04d67e817f62a2055ca6d",
+      "paths": ["Main.elm", "src/Types.elm", "src/Views.elm", "src/WebGLViews.elm"]
+    },
+    {
+      "repo": "grzegorzbalcerek/elm-by-example.0.14.1",
+      "sha": "36de2906273f123f98652f3ff1ff5fa51d2fc3a4",
+      "paths": [
+        "Chapter10KeyboardSignals.elm",
+        "Chapter11Paddle.elm",
+        "Chapter12TicTacToe.elm",
+        "Chapter13Snake.elm",
+        "Chapter14SnakeRevisited.elm",
+        "Chapter1HelloWorld.elm",
+        "Chapter2FibonacciBars.elm",
+        "Chapter3MouseSignals.elm",
+        "Chapter4WindowSignals.elm",
+        "Chapter5Eyes.elm"
+      ]
+    },
+    {
+      "repo": "twopoint718/elmchat",
+      "sha": "88bb55deb20d31743da84dd601b2a8237f7f8909",
+      "paths": [
+        "Main.elm",
+        "src/Api.elm",
+        "src/Model.elm",
+        "src/Types.elm",
+        "src/Update.elm",
+        "src/View.elm"
+      ]
+    },
+    {
+      "repo": "klemola/liikennematto",
+      "sha": "46442ceffa4539d9d30c427a8769c3ec3349044f",
+      "paths": [
+        "benchmarks/GameLoopBenchmark.elm",
+        "devtools/PathfindingVisualization.elm",
+        "src/Data/Icons.elm",
+        "src/Lib/EventQueue.elm",
+        "src/Model/Liikennematto.elm",
+        "src/Savegame.elm",
+        "src/Simulation/Splines.elm",
+        "src/Tilemap/Tile.elm",
+        "src/UI/ErrorScreen.elm",
+        "tests/CollisionTests.elm"
+      ]
+    },
+    {
+      "repo": "grzegorzbalcerek/ElmByExample.0.15.1",
+      "sha": "40f4bbb095fb986820124f554cd35248dead45bf",
+      "paths": [
+        "Calculator.elm",
+        "Circles.elm",
+        "DelayedMousePositions.elm",
+        "EyesView.elm",
+        "HelloWorld1.elm",
+        "KeyboardSignals1.elm",
+        "MouseSignals1.elm",
+        "Snake.elm",
+        "SnakeState.elm",
+        "TicTacToeModel.elm"
+      ]
+    },
+    {
+      "repo": "jweir/nyc-gov-data",
+      "sha": "db2b0b07455ca212cb8437852722f496b9c7b8e7",
+      "paths": ["Main.elm"]
+    },
+    {
+      "repo": "theburningmonk/elm-snake",
+      "sha": "14ae114b4cbb2170e6bde2fdd047282db3e14722",
+      "paths": ["main.elm"]
+    },
+    {
+      "repo": "xarvh/herzog-drei",
+      "sha": "053ae122a36b8f1de5f0a86e205524706950114d",
+      "paths": [
+        "Main.elm",
+        "src/App.elm",
+        "src/Collision.elm",
+        "src/Game.elm",
+        "src/LocalStoragePort.elm",
+        "src/Mech.elm",
+        "src/Projectile.elm",
+        "src/SplitScreen.elm",
+        "src/Svgl/Tree.elm",
+        "src/Update.elm"
+      ]
+    },
+    {
+      "repo": "bsima/aurelius",
+      "sha": "77826474bee5d3c246e51013ac4af5af64ea3b30",
+      "paths": ["Main.elm"]
+    },
+    {
+      "repo": "unisonweb/ui-core",
+      "sha": "a0b1d5788cbabaa81f832f9b74611bfaafc426a9",
+      "paths": [
+        "examples/src/Main.elm",
+        "src/Code/DefinitionDetailTooltip.elm",
+        "src/Code/ReadmeCard.elm",
+        "src/Lib/MermaidDiagram.elm",
+        "src/Lib/UserHandle.elm",
+        "src/UI/CopyField.elm",
+        "src/UI/Icon/Extra.elm",
+        "src/UI/StatusBanner.elm",
+        "storybook/stories/Stories/UI/ErrorCard.elm",
+        "tests/Code/FullyQualifiedNameSetTests.elm"
+      ]
+    },
+    {
+      "repo": "manveru/nixos-installer",
+      "sha": "514edf8afb2573f9d8d41a007c1b9668b358e3f4",
+      "paths": [
+        "ui/App/State.elm",
+        "ui/KeyboardTab/Layouts.elm",
+        "ui/KeyboardTab/View.elm",
+        "ui/LanguageTab/Types.elm",
+        "ui/Main.elm",
+        "ui/NixosOptions.elm",
+        "ui/Overlays.elm",
+        "ui/PartitionTab/State.elm",
+        "ui/SHA512Crypt.elm",
+        "ui/T.elm"
+      ]
+    },
+    {
+      "repo": "Dobiasd/Maze",
+      "sha": "d58466c0a5c9df65585aa55c6b04b87decbd5a58",
+      "paths": ["Main.elm"]
+    },
+    {
+      "repo": "Dobiasd/Breakout",
+      "sha": "44108a69e17e874dcbdaa460e4bec612e1200333",
+      "paths": ["Main.elm"]
+    },
+    {
+      "repo": "Gizra/elm-i18n-example",
+      "sha": "601e0e59cfb411d05526d1d80f526064b2ecca0e",
+      "paths": [
+        "App/Model.elm",
+        "App/Update.elm",
+        "App/View.elm",
+        "Main.elm",
+        "TestRunner.elm",
+        "Translation/Test.elm",
+        "Translation/Utils.elm"
+      ]
+    },
+    {
+      "repo": "ohanhi/elm-game-base",
+      "sha": "94f4321a4236ebefd1189dd28c1aeac1f48dfcb1",
+      "paths": ["Game.elm", "Key.elm"]
+    },
+    {
+      "repo": "brismu/klesi",
+      "sha": "8864ac47e1fe4ca5ae652314684e7d598fcc8baa",
+      "paths": ["rel.elm"]
+    },
+    {
+      "repo": "moroshko/sliding-puzzle",
+      "sha": "7f2ce7448e815e0ecd1d55f4909c8e7a90dfbfbc",
+      "paths": ["App.elm", "Board.elm", "Utils.elm"]
+    },
+    {
+      "repo": "times/transfer-window-elm",
+      "sha": "ea954085d144d0fbe5a1315e1f8a8d14a473e2b6",
+      "paths": [
+        "Countdown/Countdown.elm",
+        "Helpers.elm",
+        "Main.elm",
+        "OverviewPage/Chart.elm",
+        "OverviewPage/OverviewPage.elm",
+        "OverviewPage/TopTenSection.elm",
+        "TeamPage/TeamPage.elm",
+        "Types.elm"
+      ]
+    },
+    {
+      "repo": "w0rm/elm-font-dimensions",
+      "sha": "06ca59dc6aa1ae63152bd53bf131726deeb304b8",
+      "paths": ["Main.elm", "Structure.elm"]
+    },
+    {
+      "repo": "greim/elmsweeper",
+      "sha": "f8ac58b2012168d79bdd507c60215a9822283fce",
+      "paths": ["BombIndex.elm", "Grid.elm", "Main.elm", "Queue.elm"]
+    },
+    {
+      "repo": "BlinkerGit/elmnotate",
+      "sha": "a59d566b469158ce229f5fd3d9f1cc2f8e7a0ee5",
+      "paths": [
+        "Canvas.elm",
+        "Main.elm",
+        "Model.elm",
+        "Serialization.elm",
+        "Update.elm",
+        "View.elm"
+      ]
+    },
+    {
+      "repo": "maxsnew/IO",
+      "sha": "1371efb86f51084a7b35cae2e16a6da720b8ae93",
+      "paths": [
+        "src/IO.elm",
+        "src/IO/Core.elm",
+        "src/IO/NativeCom.elm",
+        "src/IO/Runner.elm",
+        "test/BigString.elm",
+        "test/FileTest.elm",
+        "test/Test.elm"
+      ]
+    },
+    {
+      "repo": "GabiGrin/ElmFiddle.io",
+      "sha": "170af8664800e1c44a4f68459499c62bc9ca58b9",
+      "paths": [
+        "backend/Service.elm",
+        "backend/elm-stuff/packages/elm-lang/core/3.0.0/src/Maybe.elm",
+        "backend/elm-stuff/packages/elm-lang/core/3.0.0/tests/Test/Bitwise.elm",
+        "common/Snippet.elm",
+        "frontend/elm-stuff/packages/elm-lang/core/3.0.0/src/Color.elm",
+        "frontend/elm-stuff/packages/elm-lang/core/3.0.0/src/Signal.elm",
+        "frontend/elm-stuff/packages/elm-lang/core/3.0.0/tests/Test/List.elm",
+        "frontend/elm-stuff/packages/evancz/virtual-dom/2.1.0/tests/TestMain.elm",
+        "lib/from-github/elm-web-api/examples/src/WindowExample.elm",
+        "lib/from-github/elm-web-api/test/src/elm/CI.elm"
+      ]
+    },
+    {
+      "repo": "jweissman/mandos",
+      "sha": "e6dbeb877d8f59b3557038dbde7bae09dac3b1b8",
+      "paths": [
+        "Action.elm",
+        "Configuration.elm",
+        "Engine.elm",
+        "Graphics.elm",
+        "Item.elm",
+        "Liquid.elm",
+        "Path.elm",
+        "Room.elm"
+      ]
+    }
   ]
 }
