@@ -28,6 +28,7 @@ import { definition as lang_nix } from "./nix";
 import { definition as lang_ocaml } from "./ocaml";
 import { definition as lang_perl } from "./perl";
 import { definition as lang_powershell } from "./powershell";
+import { definition as lang_prolog } from "./prolog";
 import { definition as lang_properties } from "./properties";
 import { definition as lang_python } from "./python";
 import { definition as lang_r } from "./r";
@@ -91,6 +92,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["ocaml"], definition: lang_ocaml },
   { names: ["perl"], definition: lang_perl },
   { names: ["powershell"], definition: lang_powershell },
+  { names: ["prolog"], definition: lang_prolog },
   { names: ["properties"], definition: lang_properties },
   { names: ["python", "py"], definition: lang_python },
   { names: ["r"], definition: lang_r },
