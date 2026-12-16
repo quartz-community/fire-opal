@@ -7,6 +7,7 @@ import { definition as lang_clike } from "./clike";
 import { definition as lang_diff } from "./diff";
 import { definition as lang_docker } from "./docker";
 import { definition as lang_elixir } from "./elixir";
+import { definition as lang_erlang } from "./erlang";
 import { definition as lang_haskell } from "./haskell";
 import { definition as lang_ini } from "./ini";
 import { definition as lang_latex } from "./latex";
@@ -48,6 +49,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["diff"], definition: lang_diff },
   { names: ["docker", "dockerfile"], definition: lang_docker },
   { names: ["elixir"], definition: lang_elixir },
+  { names: ["erlang"], definition: lang_erlang },
   { names: ["haskell", "hs"], definition: lang_haskell },
   { names: ["ini"], definition: lang_ini },
   { names: ["latex", "context", "tex"], definition: lang_latex },
