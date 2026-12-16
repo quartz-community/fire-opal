@@ -24,3 +24,14 @@ describe("erlang: linear where Prism is quadratic", () => {
     "A@a@ repeated (a variable)": "A@a@",
   });
 });
+
+// Prism is quadratic on these too (4k -> 16k characters: ~16x): a quote that doesn't close is
+// followed by quotes inside its own escape chain, and each one scans the chain to the line end
+// again. Ours memoizes where a quote body stops (`quoteClose`), so it has to stay linear.
+describe("erlang: unclosed escape chains stay linear", () => {
+  growth("erlang", {
+    '"\\ repeated (string)': '"\\',
+    "'\\ repeated (quoted atom)": "'\\",
+    "'\\\" repeated (both quote kinds)": "'\\\"",
+  });
+});
