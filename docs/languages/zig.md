@@ -84,6 +84,17 @@ copy (`cp`):
 | `error.` without its `\b`                                                         | not caught: equivalent (below)                                |
 | TYPE memo: one memo for all fragment ends; or consulted at a fragment's start     | not caught: equivalent (below)                                |
 | TYPE memo off (no memo on the whole text)                                         | the "brace at the end" growth tests (timeouts of 75 to 295 s) |
+| label: the second alternative tried before `break\|continue :` (`break: while`)   | after adding pieces (`break: while`, `continue :while`, …)    |
+| `.` chain memo: ends stored without the fragment's offset                         | "memoized chains in later fragments" (see below)              |
+
+The `.` chain memo bug was first caught only on text 371 of the long random test, by a
+`RangeError` after about 200 s: an end read back before the scan's own position sent `typeEnd`
+back over the same units forever. `typeEnd` now stops when a suffix doesn't move past its start
+(never on correct memos: a suffix is never empty), and a test in `zig.test.ts` builds the case
+directly: a fragment after a comment, string or char (offset 2, 4 or 6), a `.` chain of 40 units
+that `class-name`'s block lookahead fails on (and memoizes), then the return type after `)`, which
+reads the memo. An even offset lands the end on a `.` and the return type is lost (an odd one
+lands on the last name, and the walk heals).
 
 The equivalent ones:
 

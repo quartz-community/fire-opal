@@ -115,6 +115,13 @@ export const PIECES = [
   "continue :loop",
   "continue : 1x",
   "breakx: y",
+  // `break`/`continue` before `:` and `{`/`while`: the first alternative wins at the same start
+  "break: while",
+  "continue :while",
+  "break:{",
+  "break",
+  "continue",
+  ": while",
   "blk: {",
   "outer: while",
   "outer : whilex",

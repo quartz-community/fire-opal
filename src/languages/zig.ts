@@ -558,7 +558,8 @@ function typeEnd(text: string, s: number, follows: Follows, memos: TypeMemos): n
       p = skipSpace(text, x);
     }
     const e = suffixEnd(text, p, memos);
-    if (e < 0) break;
+    // a suffix is never empty: `e <= p` only from a corrupt memo, which must not loop
+    if (e <= p) break;
     if (follows.test(text, e)) {
       best = e;
       bestAt = path.length;

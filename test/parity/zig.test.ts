@@ -50,6 +50,33 @@ describe("Zig: tokens are Obsidian's on long random input", () => {
   }, 120_000);
 });
 
+// Memoized `.` chains in a fragment that doesn't start the text (texts of 256 characters and
+// more): the memos hold whole-text positions, the fragment's offset added. `class-name`'s block
+// lookahead fails on the chain and memoizes where it ends; the return type after `)` reads that
+// memo. With the offset left out, an end read back is off by it: an even offset lands on a `.`
+// (the return type is lost), a long one before the scan's own start (no progress).
+const FRAGMENT_MEMOS: string[] = [];
+for (const before of ["//\n", "//  \n", "//    \n", '""', '"s" ', "'c'"])
+  for (const type of [") " + "a.".repeat(40) + "b;{", ")" + "a.".repeat(40) + "b ;\n{"])
+    FRAGMENT_MEMOS.push(before + type + " ".repeat(200));
+FRAGMENT_MEMOS.push(
+  "on{pub fn main() !void {\n    const x: i32 = 42;\n}\n" +
+    "?".repeat(14) +
+    "a.".repeat(39) +
+    "b\n: a align(1?T {: promise =defer allocator.free(bnst " +
+    "[]const ".repeat(7) +
+    "[]co",
+);
+
+describe("Zig: memoized chains in later fragments", () => {
+  for (const [i, text] of FRAGMENT_MEMOS.entries()) {
+    it(`${JSON.stringify(text.slice(0, 8))}… (${i})`, () => {
+      const r = compareLanguage(text, zig, "zig");
+      expect(r.ours).toBe(r.theirs);
+    });
+  }
+});
+
 // Inputs where Prism's tokenizing grows quadratically and ours must stay linear (Prism's times in
 // docs/languages/zig.md, "Growth"): `class-name`'s TYPE regex is tried at every start, and each
 // start runs through the whole chain of type units after it. Here the result from each unit is
