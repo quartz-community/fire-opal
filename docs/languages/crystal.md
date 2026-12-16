@@ -64,10 +64,16 @@ and the file restored from the copy (`cp`):
 | `\u` hex digits only in lower case (case)                                               | `char[0]`, `number[0]` (shares `isHex`), random tokens, real files         |
 | `expansion`: a failing opener skips the other kind's openers up to its line end as well | random tokens; `expansion[0]` too after pieces like `{{a {%b%}` were added |
 | `char` search memoized under Ruby's quoted-string memo name                             | "memoized searches"                                                        |
+| `char`: the two-character branch rejects U+2029 as the second character                 | `char[0]`, random tokens (short, long, other whitespace)                   |
+| `char`: the first character may not be U+2029                                           | `char[0]`, random tokens (short, long, other whitespace)                   |
 
 The expansion plant survived the matcher test at first (only the token tests caught it): the
 pieces had no unclosed opener of one kind before a closed one of the other on the same line.
-Pieces of that shape were added. Coverage: `MIN_HITS` flagged the interpolation `content` (a text
+Pieces of that shape were added. A review found that rejecting U+2029 as the char's second
+character survived the whole suite (the pieces had U+2028 there but no U+2029, and `'a\u2029'` is a
+`char` in Prism, a `string-literal` with the bug), and the same on the first character was caught
+only by the random "other whitespace" test: pieces `'\u2029'`, `'a\u2029'`, `'\u2029\u2029'` and
+`'\u2028\u2029'` were added, and `char[0]` catches both now. Coverage: `MIN_HITS` flagged the interpolation `content` (a text
 that is exactly `#{…}`) at first; more whole `#{…}` pieces fixed it.
 
 ## Growth
@@ -94,7 +100,9 @@ The growth search in `scripts/check-language.ts` reports units at 4k → 16k wit
 `%r{a/b}i@a[b]`, `%r{a/b}i\n=end`, `def f(a)`, `@[ a]`, `%Q`, `def é`. Measured again from 16k to
 64k to 256k they are linear (4–6x per 4x, e.g. `@[ a]` 3.2 → 18.7 → 86.7 ms, `:"` 8.4 → 29.8 →
 139 ms, `%i{a b}` 5.5 → 8.5 → 43.7 ms): timer resolution, the garbage collector and the
-machine's load at 4k.
+machine's load at 4k. A later run listed `with{{x}}` (ours 8.4x at about 12 ms, Prism 1.7x): it is
+linear too (4k → 16k → 64k → 256k, warm: 1.6 → 7.2 → 31.5 → 131.3 ms; Prism 1.1 → 4.0 → 21.0 →
+121.3 ms).
 
 **Prism's own rematch cascades** (recorded, not fixed; tokens checked in "Prism's rematch
 cascades"). Ruby's cascades (docs/languages/ruby.md) are here too, and the greedy `char` is one
@@ -113,12 +121,30 @@ below Prism in growth and time (4k → 16k):
 | `{%'"`        | 42 → 868 ms    | 211 → 10,446 ms |
 | `''"`         | 51 → 813 ms    | 128 → 6,758 ms  |
 | `` '"` ``     | 199 → 3,864 ms | 462 → 17,559 ms |
+| `"''`         | 120 → 2,349 ms | 220 → 9,713 ms  |
+| `'/"`         | 95 → 1,739 ms  | 208 → 7,862 ms  |
+| `'%q\|`       | 16.3x          | 47.0x           |
+| `'"%\|`       | 21.7x          | 50.7x           |
+| `` "'` ``     | 244 → 5,299 ms | 550 → 20,670 ms |
+| `'"'"'`       | 17.8x          | 52.4x           |
+| ` ```' `      | 59 → 1,528 ms  | 296 → 20,986 ms |
 
-The final `scripts/check-language.ts crystal` run reported two more of them (REVIEW), 4k → 16k:
+The last seven rows came from a review after the first version of these docs: `'/"` brings in
+Ruby's greedy regex literal (`/…/`) as one more opener, and `'%q|` the `%q` literal; the backtick
+triple is Ruby's own (docs/languages/ruby.md) and cascades here too. Rows with only ratios were
+measured by the reviewer as ratios. Tokens are Prism's on all of them (2k characters, and the
+cascade token tests at 300 repetitions); none is quadratic where Prism is linear. The family is
+open-ended (any mix of greedy openers that fail and swallow each other), so the table lists the
+units found, not all of them.
+
+`scripts/check-language.ts crystal` runs reported two more of them (REVIEW), 4k → 16k:
 `"'"` ours 16.8x (3,167 ms at 16k) against Prism 48.8x (20,247 ms), and `'"'` ours 18.6x
-(1,216 ms) against Prism 40.4x (6,782 ms). Both are in the cascade token tests. An earlier run
-of the same search (on a loaded machine) listed only units that are linear when measured at
-larger sizes (see above).
+(1,216 ms) against Prism 40.4x (6,782 ms). The run after the review added `'\r'{%}` (a `'` that
+fails as a char at the CR, then `{%}`, which is no expansion): measured again, ours 94 → 1,457 ms
+(15.5x) against Prism 260 → 13,061 ms (50x). In that run `"'"` showed ours 29.6x against Prism
+18.3x: one slow Prism sample at 4k. Measured again it is ours 181 → 2,987 ms (16.5x), Prism 381 →
+19,489 ms (51x). All three are in the cascade token tests. An earlier run of the same search (on
+a loaded machine) listed only units that are linear when measured at larger sizes (see above).
 
 Units mixing the new openers with each other or with a quote (`{{'`, `@['`, `'@[`, `@["`,
 `{{"`, `'<<A\n`, `'\\"`, `'/`, `'=begin\n`) are linear (Prism is quadratic on the ones with
@@ -126,8 +152,8 @@ Units mixing the new openers with each other or with a quote (`{{'`, `@['`, `'@[
 
 ## Speed
 
-`scripts/check-language.ts crystal`, 230 files, 169 k characters: warm 20.4 ms against Prism's
-13.0 ms (1.56x), cold 70.7 ms against 39.9 ms. (Earlier runs: 1.38x and 1.5x warm.)
+`scripts/check-language.ts crystal`, 230 files, 169 k characters: warm 20.0 ms against Prism's
+12.2 ms (1.64x), cold 49.6 ms against 30.7 ms. (Earlier runs: 1.38x, 1.5x and 1.56x warm.)
 
 ## For the reviewer
 
