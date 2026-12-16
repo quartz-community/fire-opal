@@ -1,7 +1,7 @@
 // CSS as Obsidian has it: prism-css.js extended by prism-css-extras.js (selector parts,
 // hexcode, color, unit, number, function). Token types in Obsidian's order.
 import { at, isBoundary, isDigit, isSpace, isWord, skipSpace } from "../core/chars";
-import type { Grammar, Match, Matcher } from "../core/grammar";
+import type { Grammar, Match, Matcher, Pattern } from "../core/grammar";
 import { oneOf, search } from "../core/match";
 import { memo, memoized, nextBlockClose } from "../core/textindex";
 import { COLOR_NAMES } from "./css-colors";
@@ -753,3 +753,35 @@ Object.assign(css, {
   function: { match: fn },
   punctuation: { match: oneOf("(){};:,") },
 } satisfies Grammar);
+
+/**
+ * CSS's matchers and building blocks, for the languages built on CSS (SCSS, Sass, Less, …):
+ * reuse them where Prism's copy of CSS has the same regex.
+ */
+export const cssMatchers = {
+  comment,
+  atrule,
+  rule,
+  selectorFunctionArgument,
+  mediaKeyword,
+  url,
+  selector,
+  string: (css.string as Pattern).match,
+  variable,
+  property,
+  important,
+  operator,
+  hexcode,
+  colorName,
+  colorFunction,
+  colorFunctionName,
+  entity,
+  unit,
+  number,
+  fn,
+  afterStartOrChar,
+  cssNameEnd,
+  cssNumberEnd,
+  selectorInside,
+  urlInside,
+};
