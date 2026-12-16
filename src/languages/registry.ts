@@ -19,6 +19,7 @@ import { definition as lang_lua } from "./lua";
 import { definition as lang_makefile } from "./makefile";
 import { definition as lang_matlab } from "./matlab";
 import { definition as lang_nginx } from "./nginx";
+import { definition as lang_nix } from "./nix";
 import { definition as lang_ocaml } from "./ocaml";
 import { definition as lang_perl } from "./perl";
 import { definition as lang_powershell } from "./powershell";
@@ -69,6 +70,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["makefile"], definition: lang_makefile },
   { names: ["matlab"], definition: lang_matlab },
   { names: ["nginx"], definition: lang_nginx },
+  { names: ["nix"], definition: lang_nix },
   { names: ["ocaml"], definition: lang_ocaml },
   { names: ["perl"], definition: lang_perl },
   { names: ["powershell"], definition: lang_powershell },
