@@ -19,6 +19,7 @@ import { definition as lang_markup_templating } from "./markup-templating";
 import { definition as lang_ruby } from "./ruby";
 import { definition as lang_cpp } from "./cpp";
 import { definition as lang_handlebars } from "./handlebars";
+import { definition as lang_php } from "./php";
 
 export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDefinition }> = [
   { names: ["bash", "sh", "shell"], definition: lang_bash },
@@ -39,4 +40,5 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["ruby", "rb"], definition: lang_ruby },
   { names: ["cpp", "cilk", "cilk-cpp", "cilkcpp"], definition: lang_cpp },
   { names: ["handlebars", "hbs", "mustache"], definition: lang_handlebars },
+  { names: ["php"], definition: lang_php },
 ];
