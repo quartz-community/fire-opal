@@ -1,9 +1,14 @@
 // Prolog as Obsidian has it: prism-prolog.js (no other component changes it, no hook). Token
-// types in Obsidian's order. `comment` and `string` are greedy, so a rematch retries both.
+// types in Obsidian's order. `comment` and `string` are greedy, so a rematch retries both: their
+// tokens are made in one pass instead (`tokenizeProlog`), and the engine does the rest.
 import { at, isDigit, isWord } from "../core/chars";
-import type { Grammar, Matcher } from "../core/grammar";
+import type { Grammar, Match, Matcher } from "../core/grammar";
 import { oneOf, words } from "../core/match";
+import { Token, type TokenStream } from "../core/token";
+import { tokenizeFrom } from "../core/tokenize";
 import {
+  enterTokenize,
+  leaveTokenize,
   located,
   memo,
   memoized,
@@ -164,4 +169,56 @@ export const prolog: Grammar = {
   punctuation: { match: oneOf("(){}[],") },
 };
 
-export const definition: LanguageDefinition = { prism: "prolog", grammar: prolog };
+/** The token types `greedyPass` produces (the first two of the grammar). */
+const GREEDY_TYPES = 2;
+
+/**
+ * The tokens of `comment` and `string` (both greedy) in one left-to-right pass: at each position
+ * the match that starts first (they never start at the same position). This is what Prism's
+ * passes come to. The comment pass takes the leftmost comments; a string the string pass finds
+ * in a gap starts before the next comment and swallows the comments it overlaps, after which the
+ * rematch takes the leftmost comments again from the string's end (up to the next comment still
+ * standing, which is leftmost from there too); a match that starts inside a token is skipped.
+ * Neither pattern has a lookbehind or a `^`, and where a match ends doesn't depend on the tokens,
+ * so the leftmost match from a position is the same however Prism got there; and every gap is
+ * one text node (a swallowing match's `after` takes the text nodes that follow it), so the later
+ * types see the same fragments. Prism's rematches make this quadratic where quotes and closed
+ * block comments interleave (docs/languages/prolog.md: 64k characters, Prism 3 to 5 s), and the
+ * engine with them; here it is linear. A match is searched again only once the position has
+ * passed its start (from any position up to its start, the leftmost match is the same).
+ */
+function greedyPass(text: string): TokenStream {
+  const out: TokenStream = [];
+  let q = 0;
+  let c: Match | null | undefined;
+  let s: Match | null | undefined;
+  while (q < text.length) {
+    if (c !== null && (c === undefined || c.index < q)) c = comment(text, q);
+    if (s !== null && (s === undefined || s.index < q)) s = string(text, q);
+    const isComment = c && (!s || c.index < s.index);
+    const m = isComment ? c : s;
+    if (!m) break;
+    if (m.index > q) out.push(text.slice(q, m.index));
+    const matched = text.slice(m.index, m.index + m.length);
+    out.push(new Token(isComment ? "comment" : "string", matched, undefined, matched));
+    q = m.index + m.length;
+  }
+  if (q < text.length || out.length === 0) out.push(text.slice(q));
+  return out;
+}
+
+/** The greedy pass, then the engine from `builtin` on, in one tokenize (one text index). */
+export function tokenizeProlog(text: string): TokenStream {
+  enterTokenize();
+  try {
+    return tokenizeFrom(text, prolog, greedyPass(text), GREEDY_TYPES);
+  } finally {
+    leaveTokenize();
+  }
+}
+
+export const definition: LanguageDefinition = {
+  prism: "prolog",
+  grammar: prolog,
+  tokenize: tokenizeProlog,
+};

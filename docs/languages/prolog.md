@@ -7,6 +7,27 @@ changes it, no hook, no inside grammars, no other language required. The effecti
 `punctuation`, one pattern each. No regex has a flag or a lookbehind group. No shared file
 changed apart from `registry.ts` (generated).
 
+`comment` and `string` are made in one left-to-right pass (`greedyPass`, through
+`definition.tokenize`), and the engine continues from `builtin` (`tokenizeFrom`): Prism's
+rematch cascades between the two are quadratic (see Growth), the engine's too.
+
+## The greedy pass
+
+Prism's two greedy passes come to the leftmost match at each position (a comment and a string
+never start at the same character). The comment pass takes the leftmost comments; the string
+pass finds a string in a gap, which starts before the next comment and swallows the comments it
+overlaps; the rematch then takes the leftmost comments again from the string's end, up to the
+next comment still standing (leftmost from there too, since nothing before it matched); a match
+that starts inside a token is skipped. Neither regex has a lookbehind or `^`, and a match's end
+doesn't depend on the tokens (both search the whole text), so the leftmost match from a position
+is the same however Prism got there. Every gap is one text node (a swallowing match's `after`
+takes the text nodes after it), so the later, non-greedy types see Prism's fragments. Checked
+beyond the suite: every text up to 6 characters over `/ * " ' % LF \ CR a (` (1.1M) and up to 9
+pieces over `/ * " ' %LF` (2.4M) give the engine's tokens, and up to 5 characters over
+`/ * " ' % LF \ x 1 space` (111k) Obsidian's. The pass searches each matcher again only once the
+position has passed its last match's start (from any position up to that start, the leftmost
+match is the same), so every unclosed quote or `/*` is walked over once.
+
 ## Prism quirks reproduced
 
 - **`comment`** (`\/\*[\s\S]*?\*\/|%.*`): every `%` starts a line comment up to the next line
@@ -46,14 +67,33 @@ Each planted alone (from a saved copy, restored with `cp`):
 | `quoteClose` without its memo                                                           | the three escape-chain `growth` cases (16x to 17x for 4x text)     |
 | the block close found with `text.indexOf` instead of `nextBlockClose`                   | the `/*%\n` and `/*"%\n` `growth` cases (14x to 15x); added for it |
 
+The greedy pass, each planted alone:
+
+| Bug                                                                   | Caught by                                                  |
+| --------------------------------------------------------------------- | ---------------------------------------------------------- |
+| no pass (the engine does `comment` and `string`, cascades and all)    | the five cascade `growth` cases (17x to 18x); added for it |
+| an empty text gives `[]`, not `[""]`                                  | random input (both kinds)                                  |
+| the string match isn't searched again once a comment has passed it    | every token test (an endless loop, out of memory)          |
+| a gap split after its first character (fragment edges)                | random input (all three kinds), real files                 |
+| a comment found before the position (overlapping the last token) kept | random input (all three kinds), real files                 |
+| a string one character before a comment loses to it                   | random input (all three kinds)                             |
+
+The plants above still fail as before with the pass (the memo and block-close plants through
+the same growth cases), and so do the review's: `yf` removed, an unclosed double quote stopping
+the search for later ones, a CR not ending a string body, `1.` keeping its dot only before a
+digit, an unclosed `/*` not falling back to `%`, a doubled quote at the end closing on its
+first half, and one memo for both quote kinds (long random input).
+
 Before the last two growth cases were added, the `indexOf` plant survived: the engine remembers
 where a greedy pattern found nothing, so an unclosed `/*` costs one scan unless a later `%`
 comment makes the pattern search again past each `/*`, which those units do.
 
 ## Growth
 
-`check-language`'s growth search: 0 of 546 inputs grow faster than 8x. Repeat units probed by
-hand (best of 3, ms; ours from the built package at 4k / 16k / 64k, Prism at 4k / 16k):
+`check-language`'s growth search: 0 of 546 inputs grow faster than 8x. A review's sweep of 958
+units (three-part units of `/* */ " ' % LF a / * \`, and `/*` with two more) at 16k / 64k flags
+none above a few milliseconds. Repeat units probed by hand (best of 3, ms; ours from the built
+package at 4k / 16k / 64k, Prism at 4k / 16k):
 
 | Unit        | Ours 4k / 16k / 64k   | Prism 4k / 16k |
 | ----------- | --------------------- | -------------- |
@@ -70,17 +110,42 @@ hand (best of 3, ms; ours from the built package at 4k / 16k / 64k, Prism at 4k 
 | `''"`       | 0.50 / 5.81 / 36.85   | 0.29 / 5.00    |
 | `a(`        | 0.71 / 2.31 / 31.82   | 0.85 / 7.44    |
 
-Every Prism-quadratic unit is linear here (in `test/parity/prolog.test.ts`: the escape chains,
-strings over comments and unclosed block comments). At larger sizes (16k / 64k / 256k / 1M,
-best of 5) ours stays near-linear, e.g. `"\` 22.9 / 44.6 / 219.1 / 1485.7 ms and `a(` 6.4 /
-17.5 / 132.1 / 714.2 ms; the 256k-to-1M step runs 5x to 8x, which is the allocation of a token
-(or a memo entry) per one to three characters, not a rescan. No input was found where Prism is
-quadratic through its own rematch cascade and ours too, so no known case is recorded.
+(Measured before the greedy pass; re-measured after it, each is the same or faster.)
+
+**Rematch cascades over closed block comments.** Prism is quadratic through its own rematch
+cascade on quotes interleaved with closed (or closable) block comments: `/*/*"`, `/*/*'`,
+`*/'*/`, `"*/*`, `/*"*` repeated, and about 40 more three-part units (`/*"/*`, `*/'/`,
+`"/*/`, `*/*/"`, `/"/*`, `*"*/`, …). Each quote opens a string that swallows the comments up to
+the next quote; the comments after it are matched again to the text's end (each new comment
+swallows the next old one, so the rematch's reach keeps growing), and then the next quote does
+the same. Prism's tokens are a simple leftmost scan (`/*/*"` repeated: comment `/*/*"/*/`,
+operator `*`, string `"/*/*"`, …), and the greedy pass makes them directly. The engine
+reproduced the cascade step for step and was quadratic too, often slower than Prism (64k: 4.0 to
+7.6 s, Prism 2 to 5 s); `growth.ts`' 4k / 16k search missed it (the ratio at those sizes is
+noisy: 0.6x to 18x across runs), 16k / 64k shows it every time. Best of 5 / best of 2, ms:
+
+| Unit    | Ours 16k / 64k / 256k | Prism 16k / 64k |
+| ------- | --------------------- | --------------- |
+| `/*/*"` | 2.6 / 4.7 / 21.3      | 155 / 2048      |
+| `/*/*'` | 0.9 / 3.9 / 23.3      | 112 / 2127      |
+| `*/'*/` | 1.1 / 4.5 / 27.3      | 155 / 2065      |
+| `"*/*`  | 1.2 / 6.0 / 29.5      | 217 / 3832      |
+| `/*"*`  | 1.2 / 5.7 / 27.8      | 189 / 3619      |
+
+These five are in `test/parity/prolog.test.ts` (without the pass: 17x to 18x for 4x the text).
+
+Every Prism-quadratic unit found is linear here: the escape chains, strings over comments,
+unclosed block comments, and the cascades. At larger sizes (16k / 64k / 256k / 1M, best of 5)
+ours stays near-linear, e.g. `"\` 22.9 / 44.6 / 219.1 / 1485.7 ms and `a(` 6.4 / 17.5 / 132.1 /
+714.2 ms; the 256k-to-1M step runs 5x to 8x, which is the allocation of a token (or a memo
+entry) per one to three characters, not a rescan.
 
 ## Speed
 
 `check-language` (268 files, 231,724 characters):
-`{"coldMs":{"ours":42.7,"prism":26},"warmMs":{"ours":11.8,"prism":10},"warmRatio":1.18}`.
+`{"coldMs":{"ours":29.8,"prism":23.5},"warmMs":{"ours":10.7,"prism":8.4},"warmRatio":1.28}`
+(with the greedy pass; before it, 42.7 / 26 cold and 11.8 / 10 warm, ratio 1.18: run to run
+noise of the same size).
 
 ## For a reviewer
 

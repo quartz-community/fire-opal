@@ -37,3 +37,18 @@ describe("prolog: unclosed block comments stay linear", () => {
     '/*"%\\n repeated': '/*"%\n',
   });
 });
+
+// Prism is quadratic on these through its own rematch cascade (16k -> 64k characters: 6x to 80x,
+// 3 to 5 s at 64k; docs/languages/prolog.md): each quote opens a string that swallows the
+// comments up to the next quote, the comments after it are matched again to the text's end, and
+// so on for the next quote. The engine reproduces the cascade step for step; the greedy pass
+// (`tokenizeProlog`) makes the same tokens in one pass.
+describe("prolog: rematch cascades of strings over closed block comments stay linear", () => {
+  growth("prolog", {
+    '/*/*" repeated': '/*/*"',
+    "*/'*/ repeated": "*/'*/",
+    '"*/* repeated': '"*/*',
+    '/*"* repeated': '/*"*',
+    "/*/*' repeated": "/*/*'",
+  });
+});
