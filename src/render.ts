@@ -2,6 +2,7 @@ import type { Element, ElementContent } from "hast";
 import { decodeHTMLAttribute } from "entities";
 import { category } from "./category";
 import { Token, type TokenStream } from "./core/token";
+import { tokenizerFor, wrapHooks } from "./languages";
 
 export interface RenderOptions {
   /** Add `data-token-type` (the `--code-*` colour) to each token Obsidian colours. Default true. */
@@ -15,7 +16,8 @@ function text(value: string): ElementContent {
 
 /**
  * A token stream as hast, the way Prism writes it: `<span class="token <type> <aliases>">`.
- * Entity tokens get a `title`, as Prism's markup `wrap` hook gives them (in every language).
+ * Entity tokens get a `title`, as Prism's markup `wrap` hook gives them (in every language), and
+ * the languages' `wrap` hooks may replace a token's content (see `LanguageDefinition.wrap`).
  */
 export function toHast(
   stream: TokenStream,
@@ -35,7 +37,19 @@ export function toHast(
       if (t.type === "entity") properties.title = entityTitle(t.content);
       const type = tokenTypes ? category(classes, inCss) : undefined;
       if (type) properties.dataTokenType = type;
-      return { type: "element", tagName: "span", properties, children: render(t.content) };
+      // a wrap hook may write other code in its place (Markdown's fenced blocks, highlighted)
+      let children: ElementContent[] | undefined;
+      for (const wrap of wrapHooks) {
+        const inner = wrap(t);
+        const tokenizer = inner && tokenizerFor(inner.language);
+        if (tokenizer) children = toHast(tokenizer(inner!.code), inner!.language, options);
+      }
+      return {
+        type: "element",
+        tagName: "span",
+        properties,
+        children: children ?? render(t.content),
+      };
     });
   };
   return render(stream);

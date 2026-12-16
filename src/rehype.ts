@@ -48,17 +48,21 @@ export function highlightElement(
   const tokenizer = tokenizerFor(language);
   if (!tokenizer) return false;
   let stream: TokenStream;
+  let children: ElementContent[];
   try {
     stream = tokenizer(textOf(code.children));
+    // tokens nested deeper than Obsidian's Prism can go (it overflows its stack at about 1,000
+    // to 1,300 levels) are left as text: rendering them would recurse that deep here and
+    // downstream
+    if (depth(stream) > MAX_DEPTH) return false;
+    // rendering tokenizes again where a wrap hook highlights code inside (Markdown's fences)
+    children = toHast(stream, language, options);
   } catch (error) {
     // the stack, on input Prism couldn't tokenize either: leave it as text, as Obsidian would
     if (error instanceof RangeError) return false;
     throw error;
   }
-  // tokens nested deeper than Obsidian's Prism can go (it overflows its stack at about 1,000 to
-  // 1,300 levels) are left as text: rendering them would recurse that deep here and downstream
-  if (depth(stream) > MAX_DEPTH) return false;
-  code.children = toHast(stream, language, options);
+  code.children = children;
   addClass(pre, `language-${language}`);
   return true;
 }
