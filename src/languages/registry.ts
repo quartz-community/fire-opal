@@ -8,6 +8,7 @@ import { definition as lang_ini } from "./ini";
 import { definition as lang_lua } from "./lua";
 import { definition as lang_python } from "./python";
 import { definition as lang_rust } from "./rust";
+import { definition as lang_swift } from "./swift";
 import { definition as lang_toml } from "./toml";
 import { definition as lang_yaml } from "./yaml";
 import { definition as lang_c } from "./c";
@@ -29,6 +30,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["lua"], definition: lang_lua },
   { names: ["python", "py"], definition: lang_python },
   { names: ["rust"], definition: lang_rust },
+  { names: ["swift"], definition: lang_swift },
   { names: ["toml"], definition: lang_toml },
   { names: ["yaml", "yml"], definition: lang_yaml },
   { names: ["c", "cilk-c", "cilkc"], definition: lang_c },
