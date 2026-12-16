@@ -35,5 +35,8 @@ describe("Haskell: tokenizing time grows linearly", () => {
     "keywords and block comment openers": "do{-",
     "qualified names and block comment openers": "Foo.bar{-",
     "a line comment and a block comment opener in a string": '"--x\n{-',
+    // unclosed strings whose quotes are escaped: Prism's greedy string scans to the end of the
+    // text from each `"`, ours once (the string scan is memoized on the whole text)
+    "unclosed strings with escaped quotes": '"\\',
   });
 });

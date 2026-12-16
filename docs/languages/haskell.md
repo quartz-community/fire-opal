@@ -84,10 +84,15 @@ run, and the file restored from the copy (`cp`, compared with `cmp`):
 | hvariable: no name after a `'` inside a failed chain (`A'b`)                  | `hvariable[0]`, random tokens, real files                 |
 | chain walked in the whole text from the start (`LOCAL_PARTS = 0`)             | growth: names cut by char literals (16x for 4x the text)  |
 | chain memoized per fragment, not on the whole text                            | growth: chains with primed names (21x for 4x the text)    |
+| string scan not memoized (`stringEnd` memo handle → `() => undefined`)        | growth: unclosed strings with escaped quotes (see below)  |
 
 The comment lookbehind bug only shows in the matcher comparison: `comment` isn't greedy, so the
 engine calls it from the start of a fragment, where `from - 1` is outside the fragment anyway.
 It is still the regex's behaviour with `lastIndex`, so the matcher keeps it.
+
+The unmemoized string scan survived the first review: no growth case had many unclosed strings
+(`"{-` and `"--x\n{-` pair their quotes up), so it was only quadratic, never wrong. The growth case
+`"\` (every quote but the first escaped) catches it now.
 
 The shared memo survived at first: memoized scans record only after 64 steps, and no piece made
 a chain of more than 64 parts after an unclosed string. The pieces now have long chains
@@ -122,6 +127,7 @@ backtick, chains; repeated to 4k / 16k / 64k characters, tokens compared with Pr
 | `do{-`        | 0.8 / 8.1 / 123.8    | 0.6 / 2.5 / 13.4    |
 | `Foo.bar{-`   | 0.4 / 4.6 / 72.2     | 0.5 / 1.8 / 7.4     |
 | U+2028 `{-`   | 3.0 / 35.0 / 568.2   | 0.8 / 2.5 / 12.6    |
+| `"\`          | 6.4 / 83.1 / 1254.7  | 4.1 / 4.5 / 22.4    |
 | `T'` (ours)   | 2.9 / 2.3 / 27.1     | 2.7 / 4.8 / 25.6    |
 | `A'1'` (ours) | 0.6 / 2.5 / 6.6      | 1.3 / 5.1 / 15.7    |
 
@@ -129,7 +135,10 @@ The causes: an unclosed `{-` makes Prism's lazy `[\s\S]*?` scan to the end of th
 `{-` (ours looks `-}` up: `nextOccurrence`), and a qualified chain with no name after it makes
 `hvariable` rescan the rest of the chain from every part (ours: a failed chain fails at every
 later start in it but a lower-case letter after a `'`, so the search jumps to the chain's end;
-the walk itself is memoized on the whole text, since `A'b.` cuts a fragment at every `b`). No
+the walk itself is memoized on the whole text, since `A'b.` cuts a fragment at every `b`). A
+third cause, found in review: unclosed strings whose quotes are escaped (`"\` repeated, so every
+string runs to the end of the text) make Prism's greedy string scan to the end from each `"`
+(ours: `stringEnd` is memoized on the whole text). No
 rematch cascade stays quadratic: `"--`, `--"`, `"{--`, `{-"--`, `` `a`" ``, `"\`a\`--x\n`,
 `'"'"` and the like are linear in both.
 
