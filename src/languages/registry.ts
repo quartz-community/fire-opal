@@ -2,11 +2,13 @@
 // Languages come after the ones they are built on (Prism's components.json), then by id.
 import type { LanguageDefinition } from "./definition";
 import { definition as lang_bash } from "./bash";
+import { definition as lang_clike } from "./clike";
 import { definition as lang_python } from "./python";
 import { definition as lang_yaml } from "./yaml";
 
 export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDefinition }> = [
   { names: ["bash", "sh", "shell"], definition: lang_bash },
+  { names: ["clike"], definition: lang_clike },
   { names: ["python", "py"], definition: lang_python },
   { names: ["yaml", "yml"], definition: lang_yaml },
 ];
