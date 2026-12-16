@@ -19,6 +19,7 @@ import { definition as lang_yaml } from "./yaml";
 import { definition as lang_c } from "./c";
 import { definition as lang_csharp } from "./csharp";
 import { definition as lang_dart } from "./dart";
+import { definition as lang_fsharp } from "./fsharp";
 import { definition as lang_go } from "./go";
 import { definition as lang_java } from "./java";
 import { definition as lang_kotlin } from "./kotlin";
@@ -50,6 +51,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["c", "cilk-c", "cilkc"], definition: lang_c },
   { names: ["csharp", "cs", "dotnet"], definition: lang_csharp },
   { names: ["dart"], definition: lang_dart },
+  { names: ["fsharp"], definition: lang_fsharp },
   { names: ["go"], definition: lang_go },
   { names: ["java"], definition: lang_java },
   { names: ["kotlin", "kt", "kts"], definition: lang_kotlin },

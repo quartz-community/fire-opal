@@ -1,0 +1,3 @@
+# Every F# source on this machine (one, with distinct contents; test/parity/fsharp.test.ts also compares the ~1,000
+# F# examples in the .NET SDK's FSharp.Core.xml)
+/nix/store/mmw1k9gblp9dy38nzr4rs9282gqsrmiq-rainbow-delimiters-nvim-a798325b/test/highlight/samples/fsharp/regular.fs
