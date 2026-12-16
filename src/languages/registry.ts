@@ -29,6 +29,7 @@ import { definition as lang_sass } from "./sass";
 import { definition as lang_scss } from "./scss";
 import { definition as lang_cpp } from "./cpp";
 import { definition as lang_handlebars } from "./handlebars";
+import { definition as lang_objectivec } from "./objectivec";
 import { definition as lang_php } from "./php";
 
 export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDefinition }> = [
@@ -60,5 +61,6 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["scss"], definition: lang_scss },
   { names: ["cpp", "cilk", "cilk-cpp", "cilkcpp"], definition: lang_cpp },
   { names: ["handlebars", "hbs", "mustache"], definition: lang_handlebars },
+  { names: ["objectivec", "objc"], definition: lang_objectivec },
   { names: ["php"], definition: lang_php },
 ];
