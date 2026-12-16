@@ -51,6 +51,22 @@ Each planted alone (from a saved copy, restored with `cp`):
 | `1.5a` gives no number instead of `1` (backtracking of `(?:\.\d+)?` and `\b`) | `number[0]`, random input (all three kinds), real files |
 | `function` starts in the middle of a word at `from` (no `\b` check)           | `function[0]`                                           |
 
+A review planted more (single-quoted pair kept first, CR in either string body, `<#`/`>?`,
+`isnot` before a word character, upper-case hex, comment ending only at LF, `0x` without digits,
+`==?`): all caught. Two more are covered as follows:
+
+- **Quotes found with `indexOf` instead of `nextOccurrence`** in `string` (all four lookups, or
+  only the two for `'`): the parity tests can't see it (same tokens), and the growth helper
+  didn't either when the whole file ran (a warm process stopped its sizing at 16k to 64k, where a
+  native scan still looks linear). `vim.test.ts` now times `"a" ` and `'a' ` at fixed sizes, 256k
+  and 1M characters: ~4x by lookup, 10x to 14x with `indexOf` (limit 8x). Caught in the full-file
+  run (both plants).
+- **Equivalent: the fragment-end check in `doubleQuotedEnd`** (`e <= offset + text.length`).
+  `string` is the first pattern and isn't greedy, and no language embeds vim, so every fragment
+  the string pass sees is a suffix of the text being tokenized (the rest after the last string
+  found): an end past the fragment can't occur. The check stays for a fragment that ends earlier
+  (if vim were ever embedded, or the pattern order changed), at no cost.
+
 ## Growth
 
 `check-language`'s growth search found 7 inputs, all with `\"'` in the unit (ours ~30x per 4x,
@@ -73,8 +89,12 @@ Repeat units probed by hand at 4k / 16k / 64k characters (best of 3, ms):
 | `'"`   | 0.28 / 1.30 / 6.13  | 0.10 / 0.43    |
 
 Prism is quadratic on `\"'` and `\"` (every `"` scans to the line end); ours is linear (64k to
-256k: ~4x). The four units above the line in `test/parity/vim.test.ts`'s `growth` block fail
-(~11x to ~24x) with the fixes taken out. Units of many short tokens (`"""`, `'"`) grow ~6x from
+256k: ~4x). `test/parity/vim.test.ts` has these two in its `growth` block (they fail, ~11x to
+~24x, with the memo taken out), and `"a" ` and `'a' ` in a block of their own at fixed sizes
+(256k and 1M characters, limit 8x): with `indexOf`, `"a" ` takes 11 / 96 / 1,143 ms at 64k /
+256k / 1M (by lookup 9 / 51 / 186 ms), so a native scan hides the quadratic search below ~256k,
+and the growth helper, sizing until the small text takes 20 ms, stopped below that in a
+warm process. Units of many short tokens (`"""`, `'"`) grow ~6x from
 16k to 64k for ours: allocation of many small tokens and fragments, not a scan (~4x to 6x again
 from 64k to 256k).
 
