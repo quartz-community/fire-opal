@@ -880,12 +880,24 @@ const imports: Matcher = (text, from) => {
   return null;
 };
 
-/** `\*\s*as\s+IDENT` at `i`. */
-function namespaceEnd(text: string, i: number): number {
+/**
+ * A name at `i` followed by what `ok` accepts: the regex takes the name as long as it can, then
+ * gives characters back until what follows matches. A shorter name ends before a name character,
+ * so only a word that starts with its own `\b` there can follow (`x\u200Bfrom`: the name is
+ * `x\u200B`, U+200B being a name character but no word character). The end, or -1.
+ */
+function identEndThen(text: string, i: number, ok: (end: number) => boolean): number {
+  const longest = identEnd(text, i);
+  for (let e = longest; e > i; e--) if (ok(e)) return e;
+  return -1;
+}
+
+/** `\*\s*as\s+IDENT` at `i`, followed by `\s*\bfrom\b` (the name giving characters back). */
+function namespaceThenFrom(text: string, i: number): number {
   if (!is(text, i, "*")) return -1;
   const a = skipSpace(text, i + 1);
   if (!text.startsWith("as", a) || !isSpace(at(text, a + 2))) return -1;
-  return identEnd(text, skipSpace(text, a + 2));
+  return identEndThen(text, skipSpace(text, a + 2), (e) => fromFollows(text, e));
 }
 
 /** `\{[^{}]*\}` at `i`. */
@@ -904,16 +916,20 @@ function fromFollows(text: string, i: number): boolean {
 function importClauseEnd(text: string, q: number): number {
   const id = identEnd(text, q);
   if (id >= 0) {
+    // `\s*,` only after the whole name (a shorter one is followed by a name character)
     const comma = skipSpace(text, id);
     if (is(text, comma, ",")) {
       const n = skipSpace(text, comma + 1);
-      const rest = namespaceEnd(text, n) >= 0 ? namespaceEnd(text, n) : namedEnd(text, n);
-      if (rest >= 0 && fromFollows(text, rest)) return rest;
+      const ns = namespaceThenFrom(text, n);
+      if (ns >= 0) return ns;
+      const named = namedEnd(text, n);
+      if (named >= 0 && fromFollows(text, named)) return named;
     }
-    if (fromFollows(text, id)) return id;
+    const e = identEndThen(text, q, (end) => fromFollows(text, end));
+    if (e >= 0) return e;
   }
-  const ns = namespaceEnd(text, q);
-  if (ns >= 0 && fromFollows(text, ns)) return ns;
+  const ns = namespaceThenFrom(text, q);
+  if (ns >= 0) return ns;
   const named = namedEnd(text, q);
   if (named >= 0 && fromFollows(text, named)) return named;
   return -1;
@@ -925,11 +941,8 @@ const exportsMatcher: Matcher = (text, from) => {
     if (!wordAt(text, s, "export")) continue;
     const q = skipSpace(text, s + 6);
     if (is(text, q, "*")) {
-      const a = skipSpace(text, q + 1);
-      if (text.startsWith("as", a) && isSpace(at(text, a + 2))) {
-        const id = identEnd(text, skipSpace(text, a + 2));
-        if (id >= 0 && fromFollows(text, id)) return { index: q, length: id - q };
-      }
+      const ns = namespaceThenFrom(text, q);
+      if (ns >= 0) return { index: q, length: ns - q };
       if (fromFollows(text, q + 1)) return { index: q, length: 1 };
     }
     const named = namedEnd(text, q);

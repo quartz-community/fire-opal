@@ -28,16 +28,36 @@ export function randomText(random: () => number, pieces: readonly string[], max:
 
 /** Whitespace other than space, tab and \n that JavaScript's `\s` (or `.`'s line terminators) treats specially. */
 const OTHER_SPACES = [
+  // every other character JavaScript's \s matches (U+0009–U+000D, U+00A0, U+1680, U+2000–U+200A,
+  // U+2028, U+2029, U+202F, U+205F, U+3000, U+FEFF), and \r\n
   "\u00a0",
+  "\u1680",
+  "\u2000",
+  "\u2001",
+  "\u2002",
+  "\u2003",
+  "\u2004",
+  "\u2005",
+  "\u2006",
+  "\u2007",
+  "\u2008",
+  "\u2009",
+  "\u200a",
   "\u2028",
   "\u2029",
-  "\v",
-  "\f",
+  "\u202f",
+  "\u205f",
   "\u3000",
   "\ufeff",
+  "\v",
+  "\f",
   "\r\n",
   "\r",
   "\t",
+  // and look-alikes \s doesn't match
+  "\u200b",
+  "\u180e",
+  "\u0085",
 ];
 
 /**
