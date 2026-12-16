@@ -1,4 +1,4 @@
-// JavaScript in one pass, stage 1: comments, strings and template strings. Prism tries these six
+// JavaScript (and TypeScript) in one pass, stage 1: comments, strings and template strings. Prism tries these six
 // token types first (doc-comment, comment, hashbang, template-string, string-property, string);
 // this lexer produces the tokens they leave in one left-to-right pass, and the pattern engine
 // continues from the seventh type (class-name) on. Every one of the six but doc-comment is
@@ -7,8 +7,10 @@
 import { at, isLineTerminator, lineEnd, skipSpace } from "../core/chars";
 import type { Grammar, Pattern } from "../core/grammar";
 import { Token, type TokenStream } from "../core/token";
+import { enterTokenize, leaveTokenize } from "../core/textindex";
 import { tokenize, tokenizeFrom } from "../core/tokenize";
 import { javascript, quotedEnd, templateEnd } from "../languages/javascript";
+import { typescript } from "../languages/typescript";
 
 const BACKSLASH = 0x5c;
 
@@ -30,21 +32,44 @@ const TAGS = [
   "sql",
 ];
 
-const inside = (type: string, j = 0): Grammar =>
-  (
-    (Array.isArray(javascript[type])
-      ? (javascript[type] as Pattern[])[j]
-      : javascript[type]) as Pattern
-  ).inside!;
+const inside = (grammar: Grammar, type: string, j = 0): Grammar =>
+  ((Array.isArray(grammar[type]) ? (grammar[type] as Pattern[])[j] : grammar[type]) as Pattern)
+    .inside!;
+
+/**
+ * A grammar whose first six token types are JavaScript's (the same regexes): its inside
+ * grammars for doc comments and plain template strings, and whether templates can be tagged
+ * (JavaScript's js-templates patterns before the plain one).
+ */
+interface Stage1Grammar {
+  grammar: Grammar;
+  docInside: Grammar;
+  templateInside: Grammar;
+  tagged: boolean;
+}
+
+const JS: Stage1Grammar = {
+  grammar: javascript,
+  docInside: inside(javascript, "doc-comment"),
+  templateInside: inside(javascript, "template-string", 5),
+  tagged: true,
+};
+
+/** TypeScript: JavaScript before js-extras, jsdoc and js-templates (one template pattern). */
+const TS: Stage1Grammar = {
+  grammar: typescript,
+  docInside: inside(typescript, "doc-comment"),
+  templateInside: inside(typescript, "template-string"),
+  tagged: false,
+};
 
 /**
  * The tokens Prism's first six JavaScript token types leave in `text`, or null where this lexer
  * gives up (a template that may be tagged).
  */
-export function lexJsStage1(text: string): TokenStream | null {
-  if (text.includes("`") && TAGS.some((t) => text.includes(t))) return null;
-  const docInside = inside("doc-comment");
-  const templateInside = inside("template-string", 5);
+export function lexJsStage1(text: string, language: Stage1Grammar = JS): TokenStream | null {
+  if (language.tagged && text.includes("`") && TAGS.some((t) => text.includes(t))) return null;
+  const { docInside, templateInside } = language;
 
   const out: TokenStream = [];
   let plainFrom = 0;
@@ -133,6 +158,30 @@ export function lexJsStage1(text: string): TokenStream | null {
 
 /** JavaScript tokens: stage 1 in one pass, the engine for the rest (or all of it, if it gives up). */
 export function tokenizeJs(text: string): TokenStream {
-  const stream = lexJsStage1(text);
-  return stream ? tokenizeFrom(text, javascript, stream, STAGE1_TYPES) : tokenize(text, javascript);
+  return hybrid(text, JS);
+}
+
+/** TypeScript tokens, the same way. */
+export function lexTsStage1(text: string): TokenStream | null {
+  return lexJsStage1(text, TS);
+}
+
+export function tokenizeTs(text: string): TokenStream {
+  return hybrid(text, TS);
+}
+
+/**
+ * Stage 1, then the engine from the seventh type on, in one tokenize: the text's index (the
+ * lexer's memoized scans) exists only inside one, and would otherwise be off while lexing.
+ */
+function hybrid(text: string, language: Stage1Grammar): TokenStream {
+  enterTokenize();
+  try {
+    const stream = lexJsStage1(text, language);
+    return stream
+      ? tokenizeFrom(text, language.grammar, stream, STAGE1_TYPES)
+      : tokenize(text, language.grammar);
+  } finally {
+    leaveTokenize();
+  }
 }

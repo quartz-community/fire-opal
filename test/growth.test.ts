@@ -13,6 +13,8 @@ const CASES: Record<string, string> = {
   "escaped slashes": "]\\/**",
   // what may follow a regex: spaces and comments, scanned again from each attempt
   "block comments after regex-like text": ">*//*",
+  // every later quote escaped: each quote's string scanned to the end of the line
+  "strings whose quotes are escaped": '"instanceof\\',
 };
 
 const time = (f: () => unknown) => {
@@ -53,6 +55,9 @@ const TYPESCRIPT_CASES: Record<string, string> = {
   // each generic call is a greedy match whose rematch runs the regex pattern over the rest:
   // with no regex literal there, each run crossed the rest of the text
   "generic calls before regex-like text": "f<T>(/a\\/b/",
+  // every later backtick escaped: each backtick's template scanned to the end (in the
+  // single-pass stage, whose memos need the tokenize the engine opens)
+  "templates whose backticks are escaped": "\\`_",
 };
 
 const GRAPHQL_CASES: Record<string, string> = {

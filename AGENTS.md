@@ -74,11 +74,11 @@ compares it with Obsidian's bundle (identical for all 400 language names).
 - JSON `/*/*"a` repeated is quadratic (a rematch cascade in Prism's algorithm itself: 64k
   characters, Prism 9.5 s, ours 88 ms). Fixing it needs a single-pass JSON stage that reproduces
   the cascade's result.
+- JavaScript and TypeScript run their first six token types (comments, strings, templates) in
+  one pass (`src/fast/javascript.ts`), inside the same tokenize as the engine: the text index,
+  and so every memoized scan, exists only inside one (outside, `memoized` scans in full).
 - JavaScript's tagged templates are highlighted with their language by the js-templates hook
   (`src/languages/js-templates.ts`): CSS, HTML, SVG, GraphQL and SQL.
-- TypeScript ``\`_`` repeated is quadratic, as in Prism (a template-string rematch cascade;
-  16k characters: Prism 81 ms, ours 75 ms). JavaScript avoids it with its single-pass first
-  stage, and TypeScript's first six token types are JavaScript's: the stage could run for it too.
 - Inner patterns (inside tokens) are compared with their own regexes too: the suite walks our
   grammar and Prism's side by side, and stops at another language (it has its own suite).
 - A language built on another (JSX on markup and JavaScript, TSX on JSX and TypeScript) reuses

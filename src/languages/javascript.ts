@@ -90,26 +90,19 @@ function braceGroup2(text: string, i: number): number {
  */
 export function templateEnd(text: string, i: number): number {
   if (at(text, i) !== BACKTICK) return -1;
-  let k = i + 1;
-  while (k < text.length) {
+  // where the body from a position ends doesn't depend on where the template started: without a
+  // closing backtick, every backtick would scan the rest of the text
+  return memoized(memo(text, "template"), i + 1, (k) => {
+    if (k >= text.length) return { done: -1 };
     const c = text.charCodeAt(k);
-    if (c === BACKSLASH) {
-      if (k + 1 < text.length) {
-        k += 2;
-        continue;
-      }
-      break;
-    }
-    if (c === BACKTICK) break;
+    if (c === BACKSLASH) return k + 1 < text.length ? k + 2 : { done: -1 };
+    if (c === BACKTICK) return { done: k + 1 };
     if (c === 0x24 && is(text, k + 1, "{")) {
       const end = interpolationEnd(text, k);
-      if (end < 0) break;
-      k = end;
-      continue;
+      return end < 0 ? { done: -1 } : end;
     }
-    k++;
-  }
-  return at(text, k) === BACKTICK ? k + 1 : -1;
+    return k + 1;
+  });
 }
 
 /**
@@ -118,18 +111,18 @@ export function templateEnd(text: string, i: number): number {
 export function quotedEnd(text: string, i: number): number {
   const q = at(text, i);
   if (q !== 0x22 && q !== 0x27) return -1;
-  let k = i + 1;
-  while (k < text.length) {
+  // where the body from a position ends doesn't depend on where the string started: with every
+  // later quote escaped, each quote would scan to the end of the line
+  return memoized(memo(text, q === 0x22 ? "string-dq" : "string-sq"), i + 1, (k) => {
+    if (k >= text.length) return { done: -1 };
     const c = text.charCodeAt(k);
     if (c === BACKSLASH) {
-      if (k + 1 >= text.length) break;
-      k += text.startsWith("\r\n", k + 1) ? 3 : 2;
-      continue;
+      if (k + 1 >= text.length) return { done: -1 };
+      return k + (text.startsWith("\r\n", k + 1) ? 3 : 2);
     }
-    if (c === q || c === 0x0a || c === 0x0d) break;
-    k++;
-  }
-  return at(text, k) === q ? k + 1 : -1;
+    if (c === q) return { done: k + 1 };
+    return c === 0x0a || c === 0x0d ? { done: -1 } : k + 1;
+  });
 }
 
 /**
