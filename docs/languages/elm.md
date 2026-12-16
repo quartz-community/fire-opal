@@ -65,10 +65,27 @@ the file restored from the copy (`cp`, compared with `cmp`):
 
 All five were caught on the first run; no pieces had to be added.
 
+A review planted ten more, one at a time (restored with `git checkout`). Nine were caught by
+`test/parity/elm.test.ts`: `--` ending at `\n` only; the second whitespace of `\s\.\s` ASCII
+only; the import's `^` after `\n` only (not `\r`, U+2028, U+2029); hex `0x` lower case only; the
+closing `"""` searched from `q + 1`; `_` starting an `hvariable`; a char's `\d+` escape one digit
+long; `as` without the `\s+` after it; an exponent sign `+` only.
+
+The survivor is equivalent: it dropped the fragment bound in `stringEnd`
+(`e <= offset + text.length`). `string[1]` is greedy, and the engine calls a greedy matcher with
+the whole text being tokenized, never a fragment, so `located(text)` gives offset 0 and the text
+itself, and every memoized end is inside it. Elm's string pattern is in no inside grammar and no
+other language. The bound stays for the case where the matcher is called on a fragment (the
+pattern made not greedy, or reused in an inside grammar), where it would decide.
+
 ## Growth
 
-The growth search (`scripts/growth.ts`, via `check-language`) reports one input, `'"` (16.5x;
-`"'` is the same input shifted by one). Prism is quadratic on it too (22.1x): it is a rematch
+The growth search (`scripts/growth.ts`, via `check-language`: the pieces and 400 random pairs and
+triples, 673 units) reports one input, `'"` (17.5x in the final run; `"'` is the same input
+shifted by one). On a busy machine it can also list units that only look superlinear: a review's
+run listed 12 such units at 5 to 7 ms (`"{"`, `"'a"`, `"\""`, …), all linear when checked at 64k
+characters, and missed `'"` (the search keeps nothing under 5 ms and times each size best of
+three, so load decides near those limits). Prism is quadratic on it too (22.1x): it is a rematch
 cascade in Prism's algorithm. `'"'` is a char, which leaves the `"` after it as text; the string
 from that `"` runs over the next char token (`"'"`), swallowing it, and its leftover `'` starts a
 char that swallows the next one, and so on to the end of the text; each step retries the patterns
@@ -80,9 +97,37 @@ calls it makes (the matchers themselves are O(1) per call here), so it is record
 | `'"` | 52.8 / 1243.8 / 20636.6 | 63.0 / 1157.3 / 20482.4 |
 | `"'` | 51.1 / 883.2 / 23348.5  | 59.1 / 1063.2 / 19478.6 |
 
+A second family, found by a review (a random search over units of pieces, wider than
+`check-language`'s), mixes triple quotes with `"…"` strings kept open by an escaped quote. The
+triple-quote strings (`string[0]`, tried first) are matched across the text; then a `"…"` string
+(`string[1]`) runs over the start of one of them and swallows it. The triple-quote strings
+retried after it start a few characters later than before, and each swallows the next one, to
+the end of the text; the next `"` does it all again. Each step retries the patterns before
+`string[1]` (`comment`, `char`, `string[0]`) over the rest of the token list: at 4k characters of
+`"\""` the engine calls `comment` and `string[0]` 250,000 times each, against 15,500 at 1k (16x),
+while each call is a lookup. So it is the engine's cascade, as for `'"`, and is recorded, not
+fixed. Ours is quadratic (about 17x per 4x) where Prism is worse (about 50x: each of its steps
+rescans with regexes too). Tokens equal Prism's at 1, 2, 3, 5, 8, 40 and 300 repetitions. Times in
+ms (best of three; ours from `dist`; Prism's 64k not run: minutes):
+
+| Unit                     | Prism 4k / 16k  | Ours 4k / 16k / 64k     |
+| ------------------------ | --------------- | ----------------------- |
+| `"\""`                   | 200.8 / 10280.7 | 68.9 / 1219.6 / 28776.3 |
+| `""" " ` (a final space) | 87.7 / 4491.5   | 28.6 / 497.4 / 9681.5   |
+| `"\"""`                  | 48.5 / 3115.1   | 25.9 / 319.6 / 6547.6   |
+| `"""'"A. `               | 52.6 / 2962.7   | 15.4 / 272.2 / 5891.4   |
+| `""""\`                  | 45.3 / 2624.9   | 15.7 / 304.2 / 4879.7   |
+| `"""\"`                  | 41.9 / 2342.1   | 13.6 / 260.2 / 4487.5   |
+| `"A.x\"""`               | 18.0 / 913.6    | 5.8 / 101.6 / 1786.7    |
+| `-}"\"""x`               | 16.6 / 813.0    | 5.4 / 96.0 / 1662.4     |
+
+The review's search found 13 such units, all of this kind (a `"` whose string runs over a triple
+quote, an escaped `"` keeping it open).
+
 Probed by hand (units mixing openers of different kinds: char quote, string quote, triple quote,
 block and line comment, escapes, chains; repeated to 4k / 16k / 64k characters, tokens compared
-with Prism's at 1, 2, 3, 7 and 300 repetitions: all identical). Where Prism is quadratic and ours
+with Prism's at 1, 2, 3, 7 and 300 repetitions: all identical; this probe missed the family above,
+as none of its units mixing triple quotes had a `\"`). Where Prism is quadratic and ours
 linear, the unit is in `test/parity/elm.test.ts` (`growth`). Times in ms (ours from `dist`, best
 of three):
 
@@ -118,9 +163,10 @@ ours, 1.7 → 19.9 ms, but 64k → 256k → 1M is 4x each: garbage collection).
 
 ## Speed
 
-From `check-language` (371 corpus files, 2.41M characters), the final run: warm ours 100.3 ms,
-Prism 60.1 ms (1.67x); cold ours 146.9 ms, Prism 77.3 ms. An earlier run: warm 102.9 / 67.2 ms
-(1.53x). The growth search's final run reported `'"` again (ours 16.6x, Prism 26.0x).
+From `check-language` (371 corpus files, 2.41M characters), the final run: warm ours 100.9 ms,
+Prism 62.2 ms (1.62x); cold ours 152.1 ms, Prism 91.0 ms. Earlier runs: warm 100.3 / 60.1 ms
+(1.67x), 102.9 / 67.2 ms (1.53x). The growth search's final run reported `'"` only (ours 17.5x,
+1593 ms at 16k; Prism 19.7x, 1018 ms).
 
 ## For a reviewer
 
@@ -128,7 +174,9 @@ Prism 60.1 ms (1.67x); cold ours 146.9 ms, Prism 77.3 ms. An earlier run: warm 1
   plugin test samples; their duplicates in other store paths left out). The corpus is carried by
   RosettaCode (59 files) and GitHub (300 files from `test/corpus/github.json`), 371 in all with
   Prism's fixtures.
-- `'"` repeated stays quadratic (see Growth): it is Prism's own cascade, and ours is as slow as
-  Prism there (~20 s at 64k characters for both). Making it linear would need an engine change
-  (or a single-pass first stage for Elm's char and string patterns that reproduces the cascade's
-  result), not a matcher change.
+- Two families stay quadratic (see Growth), both Prism's own rematch cascades: `'"` repeated
+  (ours as slow as Prism, ~20 s at 64k characters for both), and triple quotes mixed with `"…"`
+  strings kept open by an escaped quote (`"\""`, `"""\"`, …: ours 1.7 to 29 s at 64k; Prism 3x
+  slower at 4k, 8x at 16k, and worse than quadratic). Making them linear would need an engine
+  change (or a single-pass first stage for Elm's char and string patterns that reproduces the
+  cascades' results), not a matcher change.
