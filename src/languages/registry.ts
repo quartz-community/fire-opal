@@ -9,6 +9,7 @@ import { definition as lang_toml } from "./toml";
 import { definition as lang_yaml } from "./yaml";
 import { definition as lang_c } from "./c";
 import { definition as lang_go } from "./go";
+import { definition as lang_java } from "./java";
 
 export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDefinition }> = [
   { names: ["bash", "sh", "shell"], definition: lang_bash },
@@ -19,4 +20,5 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["yaml", "yml"], definition: lang_yaml },
   { names: ["c", "cilk-c", "cilkc"], definition: lang_c },
   { names: ["go"], definition: lang_go },
+  { names: ["java"], definition: lang_java },
 ];
