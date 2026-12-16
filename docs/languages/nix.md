@@ -63,6 +63,7 @@ with `cmp`), and `test/parity/nix.test.ts` run:
 | indented string: no give-back of the last escape at the end (backtracking)        | `string[0]`, random tokens (all three kinds)                     |
 | interpolation: `''` before `${` accepted (lookbehind edge)                        | `interpolation[0]`, random tokens (all kinds), real files        |
 | interpolation: only `\n` as a line terminator before `${` (line-terminator rule)  | `interpolation[0]`, random with other whitespace, long random    |
+| interpolation: U+2028/U+2029 accepted two characters before `${` (`\r\n` only)    | `interpolation[0]`, random tokens (all three kinds)              |
 | indented string: `''\` not an escape (escape rule)                                | `string[0]`, random tokens (all three kinds)                     |
 | comment: `#` runs to `\n` only (`\r`, U+2028 not line ends; line-terminator rule) | `comment[0]`, random with other whitespace, long random, growth  |
 | url[1]: lookbehind character before `from` (lookbehind edge)                      | `url[1]`                                                         |
@@ -70,14 +71,30 @@ with `cmp`), and `test/parity/nix.test.ts` run:
 | url[0]: 8-letter schemes accepted                                                 | `url[0]`, random tokens (all three kinds)                        |
 | function: `foldl'` without its `\B`                                               | `function[0]`, random tokens (all three kinds)                   |
 | indented and double-quoted strings share a memo name                              | random tokens (all three kinds)                                  |
+| indented-string memo: a stored last escape before the reader's position taken     | random tokens (all three kinds; pieces added after review)       |
 | interpolation body memoized per fragment, not on the whole string                 | growth: closed and unclosed interpolations in an indented string |
-| interpolation and double-quoted strings share a memo name                         | survived: equivalent (see below)                                 |
+| interpolation and double-quoted strings share a memo name                         | whole-input strings (added after review: see below)              |
 | url[1]: backward run scan to `from - 1` (first try at a lookbehind bug)           | survived: equivalent (the start stays `from` either way)         |
 
-The interpolation memo lives on a string token's content, which is tokenized only with
-`{ interpolation }`; the double-quoted string memo lives on the text the Nix grammar runs on. No
-text is both, so sharing the name can't mix results. Nix has no case-insensitive pattern, so no
-case-folding bug could be planted; the line-terminator rules took that slot.
+The interpolation memo is that of the string token's content (on the text the content is a
+fragment of); the double-quoted string memo is that of the text the Nix grammar runs on. An
+earlier version of this page called the shared-name plant equivalent because no text is both,
+but a whole input that is one `"…"` string is both, as the review found. Greedy matchers run on
+the whole text, whose index holds the memos, so when a first interpolation has cut the content
+into fragments, the next one's body scan reads the same index. With one name,
+`"${a}${` + `\{a}` repeated 100 times + `"` gave a second interpolation running to the end of
+the string (the string scan's end, read at a `\`). Prism has none there. `test/parity/nix.test.ts`
+now covers this case: whole inputs that are one string, with long runs of braced groups. The code
+uses distinct names (`nix-double-quoted`, `nix-indented`, `nix-interpolation`).
+
+The indented-string memo stores a scan without a close as its last escape. A later scan that
+reaches those entries takes that escape only if it lies at or after its own position: a `''`
+that starts right after a string closed on its given-back escape (`''''''x'a'a…`, no close)
+starts past the first scan's last escape, and taking it gave an empty string over and over. The
+pieces `''''''x` + `'a` (and `'a `) repeated 80 times reach it (the memo is read only after 64
+steps).
+
+Nix has no case-insensitive pattern, so no case-folding bug could be planted; the line-terminator rules took that slot.
 
 The url lookbehind bug is only caught by the matcher comparison: `url` isn't greedy, so the
 engine calls it at the start of a fragment, where `from - 1` is outside the fragment anyway.
@@ -128,7 +145,8 @@ No rematch cascade was found: every greedy-greedy mix tried (`"#`, `#"`, `"''`, 
 
 From `check-language` (453 corpus files, 1.44M characters), final run: warm ours 49.0 ms,
 Prism 36.7 ms (1.33x); cold ours 92.3 ms, Prism 59.0 ms. Earlier runs: warm 53.3 / 41.8 ms
-(1.27x), 49.6 / 38.8 ms (1.28x).
+(1.27x), 49.6 / 38.8 ms (1.28x). After the review fixes (tests and docs only): warm 51.7 / 38.1 ms
+(1.36x), cold 144.4 / 70.5 ms.
 
 ## For a reviewer
 

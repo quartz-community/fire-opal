@@ -15,6 +15,10 @@ const LONG = [
   "''" + "''${ ".repeat(20),
   "''" + "${x} ".repeat(20) + "''",
   "''" + "a'".repeat(40),
+  // a string closed on its given-back escape, then a `''` right after it whose scan meets the
+  // first scan's memo entries (past 64 steps): the first scan's last escape lies before it
+  "''''''x" + "'a".repeat(80),
+  "''''''x" + "'a ".repeat(80),
   "./" + "a/".repeat(40),
   "a".repeat(80),
   "1".repeat(70),
@@ -114,6 +118,10 @@ export const PIECES = [
   '"\\${x}"',
   '"$${x}"',
   '"\n${x}"',
+  '"\u2028a${x}"',
+  '"\u2029a${x}"',
+  "''\u2028a${x}''",
+  "\u2029a${x}",
   "''a''",
   "''\n  ${x}\n''",
   "'''''",
