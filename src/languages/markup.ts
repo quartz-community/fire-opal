@@ -45,7 +45,7 @@ function nextI(text: string, word: string, from: number): number {
 function plainQuotedEnd(text: string, i: number): number {
   const q = text[i];
   if (q !== '"' && q !== "'") return -1;
-  const close = text.indexOf(q, i + 1);
+  const close = nextOccurrence(text, q, i + 1);
   return close < 0 ? -1 : close + 1;
 }
 
@@ -91,37 +91,34 @@ const cdata: Matcher = (text, from) => {
  */
 const doctype: Matcher = (text, from) => {
   for (let s = nextI(text, "<!doctype", from); s >= 0; s = nextI(text, "<!doctype", s + 1)) {
-    let k = s + 9;
-    while (k < text.length) {
+    // where the body and the internal subset end doesn't depend on which doctype they belong
+    // to: without a `>`, every `<!DOCTYPE` would scan the rest of the text
+    const k = memoized(memo(text, "doctype-body"), s + 9, (k) => {
+      if (k >= text.length) return { done: k };
       const c = text[k]!;
       if (c === '"' || c === "'") {
         const e = plainQuotedEnd(text, k);
-        if (e < 0) break;
-        k = e;
-      } else if (c === ">" || c === "[" || c === "]") break;
-      else k++;
-    }
+        return e < 0 ? { done: k } : e;
+      }
+      return c === ">" || c === "[" || c === "]" ? { done: k } : k + 1;
+    });
     if (k === s + 9) continue;
     if (is(text, k, "[")) {
       // the internal subset, then spaces
-      let j = k + 1;
-      let closed = -1;
-      while (j < text.length) {
+      const closed = memoized(memo(text, "doctype-subset"), k + 1, (j) => {
+        if (j >= text.length) return { done: -1 };
         const c = text[j]!;
-        if (c === "]") {
-          closed = j + 1;
-          break;
-        }
+        if (c === "]") return { done: j + 1 };
         if (c === '"' || c === "'") {
           const e = plainQuotedEnd(text, j);
-          if (e < 0) break;
-          j = e;
-        } else if (c === "<" && text.startsWith("<!--", j)) {
-          const close = text.indexOf("-->", j + 4);
-          if (close < 0) break;
-          j = close + 3;
-        } else j++;
-      }
+          return e < 0 ? { done: -1 } : e;
+        }
+        if (c === "<" && text.startsWith("<!--", j)) {
+          const close = nextOccurrence(text, "-->", j + 4);
+          return close < 0 ? { done: -1 } : close + 3;
+        }
+        return j + 1;
+      });
       if (closed >= 0) {
         const g = skipSpace(text, closed);
         if (is(text, g, ">")) return { index: s, length: g + 1 - s };
@@ -132,7 +129,7 @@ const doctype: Matcher = (text, from) => {
   return null;
 };
 
-function doctypeInside(language: Grammar): Grammar {
+export function doctypeInside(language: Grammar): Grammar {
   return {
     // `(^[^\[]*\[)[\s\S]+(?=\]>$)`
     "internal-subset": {

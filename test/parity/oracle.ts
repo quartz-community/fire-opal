@@ -32,7 +32,8 @@ export function canonicalPrism(stream: PrismStream | string): Canonical[] {
     if (typeof item === "string") return item;
     const token = item as PrismToken;
     const alias =
-      token.alias === undefined ? [] : Array.isArray(token.alias) ? token.alias : [token.alias];
+      // a null alias (prism-jsx.js's plain text) renders as none, like ours
+      token.alias == null ? [] : Array.isArray(token.alias) ? token.alias : [token.alias];
     return [token.type, alias, canonicalPrism(token.content as PrismStream)];
   });
 }

@@ -11,6 +11,98 @@ import { grammarFor, languages, tokenizerFor } from "../../src/languages";
 
 const LANGUAGES = new Set<Grammar>(Object.values(languages));
 
+type Step = [type: string, index: number];
+
+/** The grammars inside `root` (not other languages), each once, with the path to it. */
+function insideGrammars(root: Grammar, visit: (grammar: Grammar, path: Step[]) => void): void {
+  const seen = new Set<Grammar>([root]);
+  const walk = (grammar: Grammar, path: Step[]) => {
+    const ownRest = grammar.rest && !LANGUAGES.has(grammar.rest) ? grammar.rest : {};
+    for (const [type, value] of Object.entries({ ...grammar, ...ownRest })) {
+      if (type === "rest" || !value) continue;
+      ((Array.isArray(value) ? value : [value]) as Pattern[]).forEach((pattern, j) => {
+        const inside = pattern.inside;
+        if (!inside || seen.has(inside) || LANGUAGES.has(inside)) return;
+        seen.add(inside);
+        visit(inside, [...path, [type, j]]);
+        walk(inside, [...path, [type, j]]);
+      });
+    }
+  };
+  walk(root, []);
+}
+
+/**
+ * Each grammar inside a language, with the language it belongs to: the first registered
+ * language that has it (a language built on another, as JSX is on markup, reuses its grammars).
+ */
+const OWNERS = (() => {
+  const owners = new Map<Grammar, { prism: string; root: Grammar; path: Step[] }>();
+  const done = new Set<Grammar>();
+  for (const [prism, root] of Object.entries(languages)) {
+    if (done.has(root)) continue;
+    done.add(root);
+    insideGrammars(root, (grammar, path) => {
+      if (!owners.has(grammar)) owners.set(grammar, { prism, root, path });
+    });
+  }
+  return owners;
+})();
+
+/** Prism's grammar at `path` in `grammar` (`rest` merged in at each step). */
+function prismAt(grammar: unknown, path: Step[]): unknown {
+  let g = grammar as Record<string, unknown> | undefined;
+  for (const [type, j] of path) {
+    const merged = { ...g, ...((g?.rest as object) ?? {}) } as Record<string, unknown>;
+    const value = merged[type];
+    g = ((Array.isArray(value) ? value[j] : value) as PrismPattern | undefined)?.inside;
+  }
+  return g;
+}
+
+/**
+ * Whether two Prism grammars tokenize alike: the same types in the same order, the same regexes
+ * and options, and insides alike (a language's copy of another's grammar is a different object).
+ */
+function prismAlike(a: unknown, b: unknown, pairs = new Map<unknown, unknown>()): boolean {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== "object" || typeof b !== "object") return false;
+  if (pairs.get(a) === b) return true;
+  pairs.set(a, b);
+  const x = a as Record<string, unknown>;
+  const y = b as Record<string, unknown>;
+  const keys = (g: Record<string, unknown>) => Object.keys(g).filter((k) => g[k]);
+  if (keys(x).join() !== keys(y).join()) return false;
+  for (const type of keys(x)) {
+    if (type === "rest") {
+      if (!prismAlike(x.rest, y.rest, pairs)) return false;
+      continue;
+    }
+    const list = (v: unknown) =>
+      (Array.isArray(v) ? v : [v]).map((p) => (p instanceof RegExp ? { pattern: p } : p)) as Array<
+        PrismPattern & { greedy?: boolean; alias?: unknown }
+      >;
+    const px = list(x[type]);
+    const py = list(y[type]);
+    if (px.length !== py.length) return false;
+    for (let j = 0; j < px.length; j++) {
+      const p = px[j]!;
+      const q = py[j]!;
+      if (
+        p.pattern!.source !== q.pattern!.source ||
+        p.pattern!.flags.replace("g", "") !== q.pattern!.flags.replace("g", "") ||
+        !!p.greedy !== !!q.greedy ||
+        !!p.lookbehind !== !!q.lookbehind ||
+        JSON.stringify(p.alias) !== JSON.stringify(q.alias) ||
+        !!p.inside !== !!q.inside ||
+        (p.inside && !prismAlike(p.inside, q.inside, pairs))
+      )
+        return false;
+    }
+  }
+  return true;
+}
+
 /** How often each pattern's regex must match in its fuzz inputs. */
 const MIN_HITS = 1000;
 
@@ -51,16 +143,27 @@ interface PrismPattern {
  * Our patterns paired with Prism's, by type and index, through every `inside` (`rest` merged in
  * as Prism does), each grammar once.
  */
+type Pair =
+  | { path: string; ours: Pattern; theirs: PrismPattern }
+  | { path: string; shared: { prism: string; path: Step[] }; theirs: unknown };
+
 function patternPairs(
   ours: Grammar,
   theirs: unknown,
+  root: Grammar = ours,
   path = "",
   seen = new Set<Grammar>(),
-): Array<{ path: string; ours: Pattern; theirs: PrismPattern }> {
+): Pair[] {
   // another language has a suite of its own (with pieces for it)
   if (seen.has(ours) || !theirs || (path !== "" && LANGUAGES.has(ours))) return [];
+  // a grammar another language owns is tested there: here Prism's has to be the same as that
+  // language's
+  const owner = path !== "" ? OWNERS.get(ours) : undefined;
+  if (owner && owner.root !== root) {
+    return [{ path: path.slice(0, -3), shared: owner, theirs }];
+  }
   seen.add(ours);
-  const out: Array<{ path: string; ours: Pattern; theirs: PrismPattern }> = [];
+  const out: Pair[] = [];
   const ownRest = ours.rest && !LANGUAGES.has(ours.rest) ? ours.rest : {};
   const mergedOurs: Record<string, unknown> = { ...ours, ...ownRest };
   const t = theirs as Record<string, unknown>;
@@ -78,7 +181,7 @@ function patternPairs(
       if (!prismPattern?.pattern) throw new Error(`no Prism pattern for ${name}`);
       out.push({ path: name, ours: pattern, theirs: prismPattern });
       if (pattern.inside)
-        out.push(...patternPairs(pattern.inside, prismPattern.inside, `${name} > `, seen));
+        out.push(...patternPairs(pattern.inside, prismPattern.inside, root, `${name} > `, seen));
     });
   }
   return out;
@@ -91,7 +194,16 @@ export function paritySuite(suite: Suite): void {
   for (const [prism, grammar] of [[suite.prism, suite.grammar] as const, ...(suite.also ?? [])]) {
     describe(`${prism}: each matcher finds what its Prism regex finds`, () => {
       // the grammar and Prism's side by side, through every `inside` (each grammar once)
-      for (const { path, ours, theirs } of patternPairs(grammar, oracle().languages[prism])) {
+      for (const pair of patternPairs(grammar, oracle().languages[prism])) {
+        if ("shared" in pair) {
+          const where = pair.shared.path.map(([t, j]) => `${t}[${j}]`).join(" > ");
+          it(`${pair.path}: inside, Prism has ${pair.shared.prism}'s ${where}`, () => {
+            const theirs = prismAt(oracle().languages[pair.shared.prism], pair.shared.path);
+            expect(prismAlike(pair.theirs, theirs)).toBe(true);
+          });
+          continue;
+        }
+        const { path, ours, theirs } = pair;
         it(path, () => {
           // until the regex has matched often enough: a pattern the pieces never reach would
           // pass without being tested

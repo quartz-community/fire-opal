@@ -11,7 +11,11 @@ const run = tokenizerFor(language)!;
 const Prism = oracle();
 const grammar = Prism.languages[language]!;
 // each language's fuzz pieces: test/parity/<language>-pieces.ts
-const { PIECES } = (await import(`../test/parity/${language}-pieces`)) as { PIECES: string[] };
+// TSX's pieces are with JSX's
+const { PIECES } =
+  language === "tsx"
+    ? { PIECES: (await import("../test/parity/jsx-pieces")).TSX_PIECES }
+    : ((await import(`../test/parity/${language}-pieces`)) as { PIECES: string[] });
 
 const random = rng(99);
 const units: string[] = [...PIECES];

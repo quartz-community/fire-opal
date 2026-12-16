@@ -179,7 +179,7 @@ function tagNameEnd(text: string, i: number): number {
 }
 
 /** `(^[\t ]*(?:\/{3}|\*|\/\*\*)\s*|\{)@[a-z][a-zA-Z-]+\b` (multiline) */
-const tagKeyword: Matcher = (text, from) =>
+export const tagKeyword: Matcher = (text, from) =>
   search(text, from, (s) => {
     if (isLineStart(text, s)) {
       let k = s;
@@ -233,6 +233,34 @@ const typeOperator: Matcher = (text, from) => {
   }
   return null;
 };
+
+/** TypeScript's own keyword patterns (prism-typescript.js); jsdoc's type expressions use them. */
+export const TS_KEYWORDS: Pattern[] = [
+  { match: words(["abstract", "declare", "is", "keyof", "readonly", "require"]) },
+  {
+    match: wordsFollowedBy(
+      ["asserts", "infer", "interface", "module", "namespace", "type"],
+      (text, e) =>
+        followedBy(
+          text,
+          e,
+          (c) =>
+            c === 0x7b ||
+            c === 0x5f ||
+            c === 0x24 ||
+            c >= 0xa0 ||
+            (c >= 0x61 && c <= 0x7a) ||
+            (c >= 0x41 && c <= 0x5a),
+        ),
+    ),
+  },
+  {
+    match: wordsFollowedBy(["type"], (text, e) => {
+      const k = skipSpace(text, e);
+      return k >= text.length || is(text, k, "{") || is(text, k, "*");
+    }),
+  },
+];
 
 export interface JavaScriptParts {
   string: Pattern;
@@ -323,34 +351,7 @@ export function createJsdoc(javascript: Grammar, js: JavaScriptParts): Grammar {
           string: js.string,
           number: js.number,
           boolean: js.boolean,
-          keyword: [
-            js.catchAfterBrace,
-            js.keyword,
-            { match: words(["abstract", "declare", "is", "keyof", "readonly", "require"]) },
-            {
-              match: wordsFollowedBy(
-                ["asserts", "infer", "interface", "module", "namespace", "type"],
-                (text, e) =>
-                  followedBy(
-                    text,
-                    e,
-                    (c) =>
-                      c === 0x7b ||
-                      c === 0x5f ||
-                      c === 0x24 ||
-                      c >= 0xa0 ||
-                      (c >= 0x61 && c <= 0x7a) ||
-                      (c >= 0x41 && c <= 0x5a),
-                  ),
-              ),
-            },
-            {
-              match: wordsFollowedBy(["type"], (text, e) => {
-                const k = skipSpace(text, e);
-                return k >= text.length || is(text, k, "{") || is(text, k, "*");
-              }),
-            },
-          ],
+          keyword: [js.catchAfterBrace, js.keyword, ...TS_KEYWORDS],
           operator: { match: typeOperator },
           punctuation: { match: oneOf(".,;=<>{}()[]") },
         },

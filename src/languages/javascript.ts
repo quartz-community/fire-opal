@@ -652,38 +652,46 @@ function regexLiteralEnd(text: string, q: number): number {
 const REGEX_PRECEDER_EXCLUDED = new Set(Array.from("$.\"']) ", (c) => c.charCodeAt(0)));
 
 /**
+ * Where the lookbehind of a regex literal at `q` starts:
+ * `(?:^|[^$\w\xA0-\uFFFF."'\])\s]|\b(?:return|yield))\s*` before it. -1 when nothing may
+ * precede it there. (`\s*` takes every space before `q`: none of the three can be a space.)
+ */
+function regexStart(text: string, q: number): number {
+  let p = q - 1;
+  while (p >= 0 && isSpace(text.charCodeAt(p))) p--;
+  if (p < 0) return 0;
+  const c = text.charCodeAt(p);
+  if (!isIdPartLoose(c) && !REGEX_PRECEDER_EXCLUDED.has(c)) return p;
+  for (const w of ["return", "yield"]) {
+    const s = p + 1 - w.length;
+    if (s >= 0 && text.startsWith(w, s) && isBoundary(text, s)) return s;
+  }
+  return -1;
+}
+
+/**
  * `((?:^|[^$\w\xA0-\uFFFF."'\])\s]|\b(?:return|yield))\s*)` + regex literal: a regex where an
  * expression can start.
+ *
+ * The first `/` from a position that starts a literal and may be preceded by what's before it
+ * doesn't depend on where the search started, so it is remembered (a search that finds none
+ * would otherwise cross the rest of the text each time: TypeScript's rematches run it after
+ * every generic call). Only the lookbehind has to start at `from` or later.
  */
 const regex: Matcher = (text, from) => {
-  if (text.indexOf("/", from) < 0) return null;
-  return search(text, from, (s) => {
-    const tryAt = (k: number): Match | null => {
-      const q = skipSpace(text, k);
-      const end = regexLiteralEnd(text, q);
-      return end >= 0 ? { index: q, length: end - q } : null;
-    };
-    if (s === 0) {
-      const m = tryAt(0);
-      if (m) return m;
-    }
-    if (s < text.length) {
-      const c = text.charCodeAt(s);
-      if (!isIdPartLoose(c) && !REGEX_PRECEDER_EXCLUDED.has(c) && !isSpace(c)) {
-        const m = tryAt(s + 1);
-        if (m) return m;
+  const handle = memo(text, "regex");
+  for (let x = from; ;) {
+    const q = memoized(handle, x, (k) => {
+      if (!is(text, k, "/")) {
+        const next = nextOccurrence(text, "/", k);
+        return next < 0 ? { done: -1 } : next;
       }
-      if (isBoundary(text, s)) {
-        for (const w of ["return", "yield"]) {
-          if (text.startsWith(w, s)) {
-            const m = tryAt(s + w.length);
-            if (m) return m;
-          }
-        }
-      }
-    }
-    return null;
-  });
+      return regexStart(text, k) >= 0 && regexLiteralEnd(text, k) >= 0 ? { done: k } : k + 1;
+    });
+    if (q < 0) return null;
+    if (regexStart(text, q) >= from) return { index: q, length: regexLiteralEnd(text, q) - q };
+    x = q + 1;
+  }
 };
 
 /** `^(\/)[\s\S]+(?=\/[a-z]*$)` */
@@ -1526,3 +1534,29 @@ Object.assign(javascript, {
   console: { match: consoleMatcher, alias: "class-name" },
   punctuation: { match: oneOf("{}[];(),.:") },
 } satisfies Grammar);
+
+/** JavaScript's matchers, for the languages built from it (TypeScript, JSX, TSX). */
+export const jsMatchers = {
+  docComment,
+  blockComment,
+  lineComment,
+  hashbang,
+  template: anywhere(templateEnd),
+  templatePunctuation,
+  interpolation,
+  interpolationPunctuation: interpolationPunctuationMatcher(),
+  everything,
+  stringProperty,
+  string,
+  regex,
+  regexSource,
+  regexDelimiter,
+  regexFlags,
+  functionVariable: nameThen(functionValueAfter),
+  called: nameThen(callFollows),
+  constant,
+  catchAfterBrace,
+  keyword,
+  number,
+  operator,
+};

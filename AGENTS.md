@@ -76,5 +76,15 @@ compares it with Obsidian's bundle (identical for all 400 language names).
   the cascade's result.
 - JavaScript's tagged templates are highlighted with their language by the js-templates hook
   (`src/languages/js-templates.ts`): CSS, HTML, SVG, GraphQL and SQL.
+- TypeScript ``\`_`` repeated is quadratic, as in Prism (a template-string rematch cascade;
+  16k characters: Prism 81 ms, ours 75 ms). JavaScript avoids it with its single-pass first
+  stage, and TypeScript's first six token types are JavaScript's: the stage could run for it too.
 - Inner patterns (inside tokens) are compared with their own regexes too: the suite walks our
   grammar and Prism's side by side, and stops at another language (it has its own suite).
+- A language built on another (JSX on markup and JavaScript, TSX on JSX and TypeScript) reuses
+  that language's grammar objects where Prism's copy is the same. The suite tests a shared
+  grammar in its owner's suite (the first registered language that has it: `languages` in
+  `src/languages/index.ts` lists base languages first) and, in the other language, checks that
+  Prism's grammar there is alike to the owner's (`inside, Prism has <owner>'s <path>`).
+- A hook that takes a null alias (prism-jsx.js's `plain-text`) renders as no alias: the oracle
+  serializes null like undefined.

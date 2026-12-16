@@ -43,6 +43,16 @@ const MARKUP_CASES: Record<string, string> = {
   "prologs without ?>": "<? ",
   "comments without -->": " [ x ]<!--",
   "CDATA without ]]>": "  <![CDATA[",
+  // without a `>`, every doctype scanned its body (and internal subset) to the end
+  "doctypes without a >": "<!DOCTYPE x",
+  "internal subsets without a ]": "<!DOCTYPE x[",
+  "comments in internal subsets without -->": "<!DOCTYPE x[<!--",
+};
+
+const TYPESCRIPT_CASES: Record<string, string> = {
+  // each generic call is a greedy match whose rematch runs the regex pattern over the rest:
+  // with no regex literal there, each run crossed the rest of the text
+  "generic calls before regex-like text": "f<T>(/a\\/b/",
 };
 
 const GRAPHQL_CASES: Record<string, string> = {
@@ -83,4 +93,8 @@ describe("markup: tokenizing time grows linearly on Prism's quadratic inputs", (
 
 describe("GraphQL: tokenizing time grows linearly", () => {
   growth("graphql", GRAPHQL_CASES);
+});
+
+describe("TypeScript: tokenizing time grows linearly on Prism's quadratic inputs", () => {
+  growth("typescript", TYPESCRIPT_CASES);
 });

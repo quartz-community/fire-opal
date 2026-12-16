@@ -6,6 +6,10 @@ import path from "node:path";
 // on… attributes, entities, comments (and <!-- inside them), prologs, doctypes with an internal
 // subset, CDATA, <style> and <script> with their content, case, line breaks and U+00A0.
 export const PIECES = [
+  // unterminated doctypes (each one scans the rest of the text)
+  "<!DOCTYPE ",
+  "<!DOCTYPE x[",
+  "<!DOCTYPE x[<!--",
   "<![CDATA[a{}]]>",
   "<![CDATA[ b ]]>",
   "DOCTYPE",
