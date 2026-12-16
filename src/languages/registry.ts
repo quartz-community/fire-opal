@@ -30,6 +30,7 @@ import { definition as lang_scss } from "./scss";
 import { definition as lang_cpp } from "./cpp";
 import { definition as lang_handlebars } from "./handlebars";
 import { definition as lang_php } from "./php";
+import { definition as lang_scala } from "./scala";
 
 export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDefinition }> = [
   { names: ["bash", "sh", "shell"], definition: lang_bash },
@@ -61,4 +62,5 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["cpp", "cilk", "cilk-cpp", "cilkcpp"], definition: lang_cpp },
   { names: ["handlebars", "hbs", "mustache"], definition: lang_handlebars },
   { names: ["php"], definition: lang_php },
+  { names: ["scala"], definition: lang_scala },
 ];
