@@ -1,4 +1,5 @@
-// Real files to compare on: test/corpus/<language>.txt lists paths (one per line, `#` comments),
+// Real files to compare on: RosettaCode's solutions in the language (scripts/fetch-corpus.ts),
+// and test/corpus/<language>.txt, which lists paths (one per line, `#` comments),
 // absolute or relative to the repository. Those missing on this machine are left out, so a
 // corpus of local files (/nix/store, /usr/share, …) only runs where they exist.
 import fs from "node:fs";
@@ -7,6 +8,10 @@ import path from "node:path";
 const root = path.join(import.meta.dirname, "../..");
 
 export function corpus(language: string): string[] {
+  return [...listed(language), ...rosetta(language)];
+}
+
+function listed(language: string): string[] {
   const list = path.join(root, "test/corpus", `${language}.txt`);
   if (!fs.existsSync(list)) return [];
   return fs
@@ -16,4 +21,28 @@ export function corpus(language: string): string[] {
     .filter((l) => l && !l.startsWith("#"))
     .map((l) => (path.isAbsolute(l) ? l : path.join(root, l)))
     .filter((f) => fs.existsSync(f));
+}
+
+/** The most RosettaCode files a language's corpus takes (spread evenly over its tasks). */
+const ROSETTA_MAX = 300;
+
+/**
+ * RosettaCode's solutions in the language (scripts/fetch-corpus.ts puts them in .corpus/rosetta;
+ * none where it hasn't run): every nth of them, in task order, at most ROSETTA_MAX.
+ */
+function rosetta(language: string): string[] {
+  const mapping = JSON.parse(
+    fs.readFileSync(path.join(root, "test/corpus/rosetta.json"), "utf8"),
+  ) as Record<string, string>;
+  const name = mapping[language];
+  const tasks = path.join(root, ".corpus/rosetta/Task");
+  if (!name || !fs.existsSync(tasks)) return [];
+  const found: string[] = [];
+  for (const task of fs.readdirSync(tasks).sort()) {
+    const dir = path.join(tasks, task, name);
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir).sort()) found.push(path.join(dir, f));
+  }
+  const step = Math.max(1, Math.ceil(found.length / ROSETTA_MAX));
+  return found.filter((_, i) => i % step === 0);
 }

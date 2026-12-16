@@ -1,5 +1,6 @@
 import { javascript, jsdoc } from "../../src/languages/javascript";
 import { files, PIECES } from "./javascript-pieces";
+import { corpus } from "./corpus";
 import { paritySuite } from "./suite";
 
 paritySuite({
@@ -7,6 +8,6 @@ paritySuite({
   grammar: javascript,
   also: [["jsdoc", jsdoc]],
   pieces: PIECES,
-  files,
+  files: [...files, ...corpus("javascript")],
   cases: 10000,
 });

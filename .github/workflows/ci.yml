@@ -34,6 +34,9 @@ jobs:
       - run: npm run typecheck --if-present
       - run: npm run lint --if-present
       - run: npm run format --if-present
+      # real code in every mapped language (RosettaCode, a pinned commit): the corpus tests
+      - name: Fetch the corpus
+        run: npx tsx scripts/fetch-corpus.ts
       - run: npm run test --if-present
       - run: npm run build
       - name: Verify dist externals
