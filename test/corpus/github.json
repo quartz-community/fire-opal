@@ -11134,5 +11134,247 @@
       "sha": "53ee6b8e186b1dfd1e6d21c7ad757401874881e6",
       "paths": ["jaw/git/COMMIT_EDITMSG"]
     }
+  ],
+  "nix": [
+    {
+      "repo": "NixOS/nixpkgs",
+      "sha": "8a7fb3bc7c62b0b5a1df5d8b2a231a44bc9c6d48",
+      "paths": [
+        "ci/codeowners-validator/default.nix",
+        "nixos/tests/kernel-module-verification.nix",
+        "pkgs/by-name/ba/barcode/package.nix",
+        "pkgs/by-name/ea/each/package.nix",
+        "pkgs/by-name/he/hexyl/package.nix",
+        "pkgs/by-name/li/lipo-go/package.nix",
+        "pkgs/by-name/or/ord/package.nix",
+        "pkgs/by-name/se/selene/package.nix",
+        "pkgs/by-name/vk/vk-cli/package.nix",
+        "pkgs/development/ocaml-modules/arp/default.nix"
+      ]
+    },
+    {
+      "repo": "nix-community/home-manager",
+      "sha": "e101d9a9c6366e12006d2e540d8491b6396fe568",
+      "paths": [
+        "all-maintainers.nix",
+        "modules/misc/news/2025/09/2025-09-18_14-05-15.nix",
+        "modules/programs/delta.nix",
+        "modules/services/autorandr.nix",
+        "tests/modules/misc/nixpkgs-disabled/offending-config.nix",
+        "tests/modules/programs/cudatext/default.nix",
+        "tests/modules/programs/impala/empty-config.nix",
+        "tests/modules/programs/openstackclient/default.nix",
+        "tests/modules/programs/ttyper/full-theme.nix",
+        "tests/modules/services/hyprland/config-type-explicit-hyprlang-current.nix"
+      ]
+    },
+    {
+      "repo": "zardus/ctf-tools",
+      "sha": "cacd8156dbcfb0b7f4ef70be55d9a63610dd7fbb",
+      "paths": [
+        "flake.nix",
+        "nix/pkgs/beef/gemset.nix",
+        "nix/pkgs/cross2/targets.nix",
+        "nix/pkgs/decomp2dbg/default.nix",
+        "nix/pkgs/featherduster/default.nix",
+        "nix/pkgs/hashpump-partialhash/default.nix",
+        "nix/pkgs/nonce-disrespect/default.nix",
+        "nix/pkgs/pwndbg/default.nix",
+        "nix/pkgs/reveng/default.nix",
+        "nix/pkgs/steganabara/default.nix"
+      ]
+    },
+    {
+      "repo": "nix-darwin/nix-darwin",
+      "sha": "ae70586711ad0be3f5a17b542809c9bc190f207a",
+      "paths": [
+        "default.nix",
+        "modules/misc/lib.nix",
+        "modules/programs/nix-index/default.nix",
+        "modules/services/hercules-ci-agent/common.nix",
+        "modules/services/privoxy/default.nix",
+        "modules/system/defaults/NSGlobalDomain.nix",
+        "modules/system/nvram.nix",
+        "tests/homebrew.nix",
+        "tests/programs-ssh.nix",
+        "tests/services-ofborg.nix"
+      ]
+    },
+    {
+      "repo": "Misterio77/nix-starter-configs",
+      "sha": "fe4c4b136e0e073c71d8190a791ba03ccb47c5ac",
+      "paths": [
+        "flake.nix",
+        "minimal/flake.nix",
+        "minimal/home-manager/home.nix",
+        "minimal/nixos/configuration.nix",
+        "minimal/nixos/hardware-configuration.nix",
+        "standard/flake.nix",
+        "standard/home-manager/home.nix",
+        "standard/modules/home-manager/default.nix",
+        "standard/modules/nixos/default.nix",
+        "standard/nixos/configuration.nix"
+      ]
+    },
+    {
+      "repo": "dustinlyons/nixos-config",
+      "sha": "56060847e2c74a0407ae00d9f9bb37fa3bf36388",
+      "paths": [
+        "flake.nix",
+        "modules/darwin/files.nix",
+        "modules/nixos/game-dev.nix",
+        "modules/nixos/n8n.nix",
+        "modules/shared/atlas-data-check-secrets.nix",
+        "modules/shared/packages.nix",
+        "overlays/qmd-cli.nix",
+        "templates/starter-with-secrets/hosts/nixos/default.nix",
+        "templates/starter-with-secrets/modules/nixos/packages.nix",
+        "templates/starter/modules/darwin/casks.nix"
+      ]
+    },
+    {
+      "repo": "nix-community/disko",
+      "sha": "6a4d8dfe4ae5803b9a16c7312cd37376afe2cdcb",
+      "paths": [
+        "cli.nix",
+        "example/hybrid-mbr.nix",
+        "example/luks-multiple.nix",
+        "example/stand-alone/configuration.nix",
+        "lib/binfmt.nix",
+        "lib/types/lvm_pv.nix",
+        "package.nix",
+        "tests/gpt-bios-compat.nix",
+        "tests/luks-fido2.nix",
+        "tests/mdadm-raid0.nix"
+      ]
+    },
+    {
+      "repo": "NixOS/nixos-hardware",
+      "sha": "30df15cf202a5afb53eb10139ae6b8dc7ab2c920",
+      "paths": [
+        "acer/aspire/4810t/default.nix",
+        "asus/zephyrus/ga503/default.nix",
+        "common/gpu/nvidia/blackwell/default.nix",
+        "dell/xps/13-9350/default.nix",
+        "gpd/duo/duo-specific/default.nix",
+        "lenovo/thinkpad/e14/amd/default.nix",
+        "lenovo/thinkpad/t480s/default.nix",
+        "microsoft/surface/common/kernel/6.19/patches.nix",
+        "nxp/imx8mq-evk/default.nix",
+        "raspberry-pi/4/poe-plus-hat.nix"
+      ]
+    },
+    {
+      "repo": "Mic92/sops-nix",
+      "sha": "c60841d57ffe90c58b845298e873b63cca15afdd",
+      "paths": [
+        "checks/darwin.nix",
+        "checks/nixos-test.nix",
+        "flake.nix",
+        "modules/nix-darwin/default.nix",
+        "modules/nix-darwin/templates/default.nix",
+        "modules/sops/default.nix",
+        "modules/sops/manifest-for.nix",
+        "modules/sops/with-environment.nix",
+        "pkgs/sops-import-keys-hook/default.nix",
+        "pkgs/sops-install-secrets/default.nix"
+      ]
+    },
+    {
+      "repo": "nix-community/NixOS-WSL",
+      "sha": "6a2ea98aec4075b2f2c255c75727f77fee7783ff",
+      "paths": [
+        "checks/nixpkgs-fmt.nix",
+        "checks/options-doc.nix",
+        "checks/side-effects.nix",
+        "default.nix",
+        "flake.nix",
+        "modules/default.nix",
+        "modules/interop.nix",
+        "modules/ssh-agent.nix",
+        "modules/systemd/native/default.nix",
+        "modules/usbip.nix"
+      ]
+    },
+    {
+      "repo": "microvm-nix/microvm.nix",
+      "sha": "c6b40aba8af7524390a4010e403786e6215ac9e6",
+      "paths": [
+        "checks/booted-gcroot.nix",
+        "checks/machined.nix",
+        "checks/startup-shutdown.nix",
+        "examples/qemu-vnc.nix",
+        "lib/runner.nix",
+        "lib/runners/kvmtool.nix",
+        "nixos-modules/host.nix",
+        "nixos-modules/microvm/default.nix",
+        "nixos-modules/microvm/options.nix",
+        "nixos-modules/microvm/system.nix"
+      ]
+    },
+    {
+      "repo": "mitchellh/nixos-config",
+      "sha": "baee99049d86d1b4ceb634b6d26d7c1bd8f4b9dc",
+      "paths": [
+        "flake.nix",
+        "machines/darwin-nushell.nix",
+        "machines/darwin-tailscale-superlogical.nix",
+        "machines/hardware/vm-aarch64-utm.nix",
+        "machines/hardware/vm-intel.nix",
+        "machines/mac-studio.nix",
+        "machines/vm-aarch64-utm.nix",
+        "machines/vm-shared.nix",
+        "modules/specialization/gnome-ibus.nix",
+        "modules/specialization/plasma.nix"
+      ]
+    },
+    {
+      "repo": "nix-community/nixvim",
+      "sha": "7a670a66c735f4d27b61975625582d535ae85644",
+      "paths": [
+        "ci/conform-nvim.nix",
+        "modules/lsp/servers/custom/rust_analyzer.nix",
+        "plugins/by-name/dap-python/default.nix",
+        "plugins/by-name/lilypond-suite/default.nix",
+        "plugins/by-name/ollama/default.nix",
+        "plugins/by-name/vim-hypr-nav/default.nix",
+        "tests/test-sources/modules/dependencies.nix",
+        "tests/test-sources/plugins/by-name/endwise/default.nix",
+        "tests/test-sources/plugins/by-name/mini-indentscope/default.nix",
+        "tests/test-sources/plugins/by-name/smear-cursor/default.nix"
+      ]
+    },
+    {
+      "repo": "ryantm/agenix",
+      "sha": "60b6a60f2503f93d131b74c2f7f8600dc6ffbb28",
+      "paths": [
+        "default.nix",
+        "example/secrets.nix",
+        "flake.nix",
+        "modules/age-home.nix",
+        "modules/age.nix",
+        "overlay.nix",
+        "pkgs/agenix.nix",
+        "test/fixtures/one-way/agenix-rules.nix",
+        "test/flake.nix",
+        "test/install_ssh_host_keys.nix"
+      ]
+    },
+    {
+      "repo": "nix-community/stylix",
+      "sha": "e58bc9045048a20e8e69198b698924c3eac045e5",
+      "paths": [
+        "default.nix",
+        "modules/bemenu/meta.nix",
+        "modules/discord/meta.nix",
+        "modules/font-packages/hm.nix",
+        "modules/gnome/nixos.nix",
+        "modules/kitty/hm.nix",
+        "modules/neovim/testbeds/nixvim-standalone.nix",
+        "modules/rofi/meta.nix",
+        "modules/waybar/hm.nix",
+        "stylix/colors.nix"
+      ]
+    }
   ]
 }
