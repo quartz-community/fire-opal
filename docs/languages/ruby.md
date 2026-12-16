@@ -111,6 +111,33 @@ All were caught on the first run. Two coverage gaps showed up before that, throu
 `content[0]` (a text that is exactly `#{…}`) and the method definition's `keyword[0]` (`^self\b`)
 matched too rarely; more pieces of those shapes fixed it.
 
+**Memo names** (review): a memo is per text and name, and it only records and is read after 64
+steps of one scan in a text of 256 characters or more. Two searches sharing a name read each
+other's results where their keys coincide. Two such plants passed the whole suite at first: the
+unquoted and quoted heredoc searches sharing a name (both step over the same `<<` positions; `<< `
+70 times, `<<A\nA\n`, `<< ` 70 times, `<<'B'\nB\n` made the last heredoc a quoted string) and
+the `%x` search taking the percent-string search's name (every `%x` is a `%`: `%x ` 100 times,
+`%x(a)`). Bracket kinds, delimiters and quotes sharing a name were caught only by the long random
+test. "Ruby: memoized searches" now covers each of them directly: a seeded mix of failing units
+(`% `, `%x `, `<< `, `"\n`, `/\n`, `:\n`, …) repeated 20–140 times between matching constructs;
+every failing unit 70 times before every pair of constructs; and an unclosed scan of one kind
+followed by a closed one of another over the same 140-character stretch.
+
+| Plant (memo name shared)                                   | Caught by "memoized searches"         |
+| ---------------------------------------------------------- | ------------------------------------- |
+| unquoted and quoted heredoc searches                       | failing unit before each construct    |
+| `%x` search and percent-string search                      | seeded mix, failing unit before each  |
+| bracketed percent scans of all bracket kinds               | unclosed scan, then another kind's    |
+| delimited percent scans of all delimiters                  | unclosed scan, then another kind's    |
+| quoted-string body scans of `"`, `'` and `` ` ``           | unclosed scan, then another kind's    |
+| `/…/` class stopping at U+2028 (not a name; same tests)    | seeded mix, failing unit before each  |
+| backtick search and quoted-string search (`` ` `` vs `"'`) | equivalent: not caught, cannot differ |
+
+The last is equivalent: `firstMatch` reads and records only positions after its 64th step, and
+each of those is one past a candidate of its own needles (`q + 1`). A position one past a `` ` ``
+is never one past a `"` or `'`, so the two searches never share a key. (The heredoc pair and the
+`%`/`%x` pair do share keys: their needles occur at the same positions.)
+
 ## Growth
 
 Fixed (ours linear, Prism quadratic; `test/parity/ruby.test.ts`, "grows linearly"), times at 16k
@@ -156,6 +183,14 @@ between) found 40 such units, all mixes of `` ` ``, `"`, `'`, `%|`/`%`, `:"`: ou
 0.5–5 s at 16k, Prism 38–49x and 2.3–30 s. The profile is the engine (`matchGrammar`) and the
 garbage collector; the matchers are below 15%. `scripts/check-language.ts` reports one of them,
 `%I:"a\nb"` (REVIEW).
+
+An independent review measured more cascades at 4k → 16k (unloaded): `%|'` ours 26.8x (75 →
+2,016 ms) against Prism 44.6x (157 → 6,989 ms); `` `" `` 24.3x against 41.6x; `%!'` 21.8x against
+40.3x; `%r|"` 21.4x against 51.7x; ` ```' ` 18.9x against 39.3x: all mixes of greedy openers, ours
+below Prism in growth and time. Units that looked fast-growing at 4k → 16k (`{é:`, `%("`, `/["`,
+`("a\":`) are linear from 16k to 256k (`{é:` 5.2 → 22.2 → 102.8 ms). Unclosed constructs
+repeated (`%r{`, `%x(`, `'#{`, `` `#{ ``, `"\`, `:"\`, `/\`, `%w[`, `=begin`, `<<~A\n`, `<<A\r\n`,
+`<<A\n<<B\n`, `"#{a`, `%[#{`) and nesting (`((((`, `%((`, `#{#{`, `"#{"#{`) grow 1–5x.
 
 ## Speed
 

@@ -67,6 +67,141 @@ describe("Ruby: tokens are Obsidian's on long random input", () => {
   }, 180_000);
 });
 
+// Memoized searches (`firstMatch` and the scans in `textindex.ts`) only record after 64 failed
+// candidates, and a memo is per text and name: a name shared between two searches whose
+// candidates overlap (`<<` for heredocs and quoted heredocs, `%` for `%x`) reads the other's
+// result. Each failing unit is a failed candidate of one greedy pattern, repeated 20–140 times
+// before a construct that matches.
+const MEMO_FAIL = [
+  "% ",
+  "%x ",
+  "%r ",
+  "%q ",
+  '"\n',
+  "'\n",
+  "`\n",
+  "<< ",
+  "<<'\n",
+  "<<-\n",
+  "/\n",
+  "/[\n",
+  "//",
+  ":\n",
+  ": ",
+  "::",
+  "{\n",
+  ",x\n",
+  "=begin ",
+  "#{",
+  "%(",
+  "%[",
+  "%{",
+  "%<",
+  "%|",
+  "%\\",
+  '"#{}',
+  ':"\n',
+  "a/ b",
+  " /",
+];
+const MEMO_OK = [
+  "%x(a)",
+  "%(a)",
+  "%[b]",
+  "%{c}",
+  "%<d>",
+  "%q|b|",
+  "%r{c}i",
+  "%\\a\\",
+  '"s"',
+  "'t'",
+  "`u`",
+  "<<A\nA\n",
+  "<<'B'\nB\n",
+  "<<-C\n C\n",
+  "<<~D\n D\n",
+  "/re/\n",
+  "/[ ]/",
+  ":sym",
+  "{k: 1}",
+  "(m: 2)",
+  "=begin\nz\n=end\n",
+  "# c\n",
+  ':"q"',
+  "\n",
+  " ",
+  "x",
+  "%I[a]",
+];
+
+// openers and closers of the delimited constructs
+const MEMO_SCANS = [
+  ['"', '"'],
+  ["'", "'"],
+  ["`", "`"],
+  ["%(", ")"],
+  ["%[", "]"],
+  ["%{", "}"],
+  ["%<", ">"],
+  ["%|", "|"],
+  ["%!", "!"],
+  ["%q/", "/"],
+  ["%r{", "}"],
+  ["%x(", ")"],
+  ["/", "/"],
+  [':"', '"'],
+  ["=begin\n", "\n=end\n"],
+] as const;
+
+describe("Ruby: memoized searches", () => {
+  it("long runs of failed candidates before a match", () => {
+    const random = rng(0x6d);
+    const pick = (a: readonly string[]) => a[Math.floor(random() * a.length)]!;
+    for (let n = 0; n < 1500; n++) {
+      let text = "";
+      const parts = 1 + Math.floor(random() * 6);
+      for (let i = 0; i < parts; i++)
+        text +=
+          random() < 0.5 ? pick(MEMO_FAIL).repeat(20 + Math.floor(random() * 121)) : pick(MEMO_OK);
+      const r = compareLanguage(text, ruby, "ruby");
+      if (!r.same) expect({ text, tokens: r.ours }).toEqual({ text, tokens: r.theirs });
+    }
+  }, 180_000);
+  // every failing unit, 70 times, before every pair of matching constructs
+  it("each failing unit repeated before each construct", () => {
+    for (const fail of MEMO_FAIL) {
+      for (const a of MEMO_OK) {
+        for (const b of MEMO_OK) {
+          const text = fail.repeat(70) + a + fail.repeat(70) + b;
+          const r = compareLanguage(text, ruby, "ruby");
+          if (!r.same) expect({ text, tokens: r.ours }).toEqual({ text, tokens: r.theirs });
+        }
+      }
+    }
+    for (const text of [
+      "<< ".repeat(70) + "<<A\nA\n" + "<< ".repeat(70) + "<<'B'\nB\n",
+      "%x ".repeat(100) + "%x(a)",
+    ]) {
+      const r = compareLanguage(text, ruby, "ruby");
+      expect(r.ours).toBe(r.theirs);
+    }
+  }, 180_000);
+  // Scans memoized per delimiter (quotes, percent brackets and delimiters): an unclosed one runs
+  // over a long stretch and records its positions, then another kind's scan crosses them (the
+  // text needs 256 characters or more for memos)
+  it("an unclosed scan, then another kind's scan over the same stretch", () => {
+    const body = "a".repeat(140);
+    for (const [open] of MEMO_SCANS) {
+      for (const [open2, close2] of MEMO_SCANS) {
+        if (open === open2) continue;
+        const text = open + body + open2 + body + close2 + "\n" + open2 + body + close2;
+        const r = compareLanguage(text, ruby, "ruby");
+        if (!r.same) expect({ text, tokens: r.ours }).toEqual({ text, tokens: r.theirs });
+      }
+    }
+  });
+});
+
 // Inputs where Prism's tokenizing grows quadratically and ours must stay linear (Prism's times in
 // docs/languages/ruby.md, "Growth").
 describe("Ruby: tokenizing time grows linearly", () => {
