@@ -9,6 +9,7 @@ import { definition as lang_docker } from "./docker";
 import { definition as lang_elixir } from "./elixir";
 import { definition as lang_haskell } from "./haskell";
 import { definition as lang_ini } from "./ini";
+import { definition as lang_julia } from "./julia";
 import { definition as lang_latex } from "./latex";
 import { definition as lang_lua } from "./lua";
 import { definition as lang_makefile } from "./makefile";
@@ -51,6 +52,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["elixir"], definition: lang_elixir },
   { names: ["haskell", "hs"], definition: lang_haskell },
   { names: ["ini"], definition: lang_ini },
+  { names: ["julia"], definition: lang_julia },
   { names: ["latex", "context", "tex"], definition: lang_latex },
   { names: ["lua"], definition: lang_lua },
   { names: ["makefile"], definition: lang_makefile },

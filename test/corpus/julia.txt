@@ -1,0 +1,13 @@
+# Every Julia source on this machine with distinct contents outside the RosettaCode corpus (no Julia installation here)
+/nix/store/76hmzzpfiq9fac7c99s6r1la1wi13slz-vimplugin-nvim-treesitter-0.10.0-unstable-2026-10-19/tests/indent/julia/argument_list.jl
+/nix/store/76hmzzpfiq9fac7c99s6r1la1wi13slz-vimplugin-nvim-treesitter-0.10.0-unstable-2026-10-19/tests/indent/julia/assignment.jl
+/nix/store/76hmzzpfiq9fac7c99s6r1la1wi13slz-vimplugin-nvim-treesitter-0.10.0-unstable-2026-10-19/tests/indent/julia/curly_expression.jl
+/nix/store/76hmzzpfiq9fac7c99s6r1la1wi13slz-vimplugin-nvim-treesitter-0.10.0-unstable-2026-10-19/tests/indent/julia/parameter_list.jl
+/nix/store/76hmzzpfiq9fac7c99s6r1la1wi13slz-vimplugin-nvim-treesitter-0.10.0-unstable-2026-10-19/tests/query/highlights/julia/test.jl
+/nix/store/82cpk7d25dmbfv8akqwdbp2ap8i32v90-nvim-treesitter-context-f3061339/test/lang/test.jl
+/nix/store/93d27xwd7pmgxwbs88b4ghnyzxv2l7wc-nixos-25.05.811874.daf6dc47aa4b/nixos/pkgs/development/julia-modules/extract_artifacts_16.jl
+/nix/store/93d27xwd7pmgxwbs88b4ghnyzxv2l7wc-nixos-25.05.811874.daf6dc47aa4b/nixos/pkgs/development/julia-modules/extract_artifacts.jl
+/nix/store/93d27xwd7pmgxwbs88b4ghnyzxv2l7wc-nixos-25.05.811874.daf6dc47aa4b/nixos/pkgs/development/julia-modules/resolve_packages.jl
+/nix/store/gw7fxaw8z5szcqlzyzcnrshzi60zj664-source/pkgs/development/julia-modules/resolve_packages.jl
+/nix/store/mmw1k9gblp9dy38nzr4rs9282gqsrmiq-rainbow-delimiters-nvim-a798325b/test/highlight/samples/julia/regular.jl
+/nix/store/mv3d5izxzch9splhhp63nj6k0j572j6q-rust-lib-src/compiler-builtins/libm-test/examples/plot_file.jl
