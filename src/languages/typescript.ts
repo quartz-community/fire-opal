@@ -42,7 +42,7 @@ export function angleEnd(text: string, i: number, depth = 3): number {
 }
 
 /** javadoclike's `parameter`: `(^[\t ]*(?:\/{3}|\*|\/\*\*)\s*@(?:arg|arguments|param)\s+)\w+` (m) */
-const javadocParameter: Matcher = (text, from) =>
+export const javadocParameter: Matcher = (text, from) =>
   search(text, from, (s) => {
     if (!isLineStart(text, s)) return null;
     let k = s;
