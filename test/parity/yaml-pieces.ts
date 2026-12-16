@@ -218,4 +218,12 @@ export const PIECES = [
   ', &a:"x"#b !t "y"',
   ":\n  !t:'x'# &a 'y'",
   "...\n",
+  // long quoted runs (over 64 characters: the body scans are memoized after 64 steps, on texts
+  // of 256 characters or more): an unclosed quote of one kind, then a string of the other kind
+  // whose body the first scan already passed through (the two memos must stay apart)
+  '- "' + "x".repeat(70) + " , '" + "y".repeat(70) + "'",
+  "- '" + "x".repeat(70) + ' , "' + "y".repeat(70) + '"',
+  '"' + "x".repeat(70),
+  "'" + "x".repeat(70),
+  "z: 1\n".repeat(14),
 ];

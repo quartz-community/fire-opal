@@ -42,9 +42,11 @@ PROPS is a tag and/or an anchor (`!tag &anchor`, `&anchor !tag`). Reproduced fro
 - `key` first finds the next `:` followed by a space: a key needs one, and a plain key ends where
   the spaces before it start and holds no line break; a candidate that can't reach it isn't
   scanned. The plain loop's end (with its lookahead) is memoized per position after 64 steps.
-- Quoted string bodies are memoized (`yaml-dq`, `yaml-sq`).
+- Quoted string bodies are memoized (`yaml-dq`, `yaml-sq`). The two memos must stay apart: an
+  unclosed `"` scan records -1 at the positions it passes, and a `'` string inside them ends at
+  its own quote (`- "xxx… , 'yyy…'`).
 
-Growth: `scripts/growth.ts` found nothing (0 of 602 inputs). Prism is quadratic where each `-`,
+Growth: `scripts/growth.ts` found nothing (0 of 608 inputs). Prism is quadratic where each `-`,
 `:` or `,` in a long line starts a key that scans to the end of the line and fails; ours is
 linear there (in `test/parity/yaml.test.ts`). 16k -> 64k characters:
 
@@ -57,7 +59,7 @@ linear there (in `test/parity/yaml.test.ts`). 16k -> 64k characters:
 | `- 2001-01-01 ` | 0.8 -> 3.2 | 131 -> 2131 |
 
 Speed (check-language, 260 files, 804k characters):
-`{"coldMs":{"ours":59.7,"prism":37},"warmMs":{"ours":31.6,"prism":23},"warmRatio":1.38}`.
+`{"coldMs":{"ours":62.6,"prism":37},"warmMs":{"ours":33.5,"prism":22.8},"warmRatio":1.47}`.
 Inputs made of nothing but quotes (`'` repeated) are linear but slower than Prism in absolute
 terms (16k characters: 5 ms against 0.1 ms): each quote is a candidate looked up and walked back
 from.
@@ -77,10 +79,33 @@ Each caught by the suite (then restored):
    (`(?:[a-zA-Z\d-]*!)?` given back): caught by `tag[0]` after adding pieces.
 6. Leftmost lookbehind: dropping the check for a lookbehind whose PROPS holds the value found:
    survived at first; caught by `string[0]` after adding the `&a:"x"#b` pieces.
+7. Memo: both quoted-string body scans sharing one memo (`yaml-q`): survived at first (memos are
+   used only on texts of 256 characters or more, and record only after 64 steps, so random input
+   never reached them); caught on random input after adding the long quoted pieces
+   (`- "xxx… , 'yyy…'` with 70-character bodies, and a 70-character `z: 1` filler).
+8. Character class: the character after a key's `:` tested as ASCII whitespace instead of `\s`;
+   `^` of `key` tried at `from`; the value lookahead's `$` not holding before U+2028; a block
+   scalar continuation line accepting an empty rest of line; the memoized plain-key branch not
+   checking `(?=\s*:\s)`; the long-key prefilter rejecting a line break before the `:`; `KEY_BEFORE`
+   without its `?`: each caught (independent review).
 
 Equivalent (not a bug): trying the bare tag before `tag [ \t]+ anchor` in PROPS. After a tag
 followed by an anchor, what follows the bare tag is the anchor's `*`/`&`, which no key, value or
 indicator starts with.
+
+Equivalent too (independent review, both survived the suite):
+
+- In `searchBack`'s inner check, trying only the nearest lookbehind before the run that holds the
+  value found (`lookbehindsBeforeRun(…).slice(-1)`, which drops `two` whenever `one` exists). If
+  `two` succeeds, its PROPS is `X [ \t]+ Y` with the value after Y, and `one` is X's last
+  character. From `one`, `\s*` reaches Y, which starts with `!` or `&` (not a quote, `|` or `>`), so
+  PROPS is tried at Y: Y's only end followed by a blank is the end of its run (the same end `two`
+  used), and what follows it is the value, so `one` finds the same match. When `one` doesn't
+  exist, `slice(-1)` keeps `two`. (`: !t &a:"x"#b "y"` and variants agree with Prism either way.)
+- In `afterLookbehind`, dropping the `w > s + 1` guard (the `\s` before PROPS). Its only caller is
+  `searchBack`, whose candidates either have `\s+` before their PROPS run (`one`, `two`), or are
+  `direct`, whose first non-space is the `j` found (a quote, `|` or `>`, never `!` or `&`). The
+  guard never decides; it stays as the regex's literal reading.
 
 ## For a reviewer
 
