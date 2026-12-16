@@ -2,7 +2,7 @@
 // without `u` folds only ASCII letters onto each other.
 import { at, isBoundary, isDigit, isLineTerminator, isSpace, isWord } from "../core/chars";
 import type { Grammar, Matcher } from "../core/grammar";
-import { memo, nextLineEnd, nextOccurrence } from "../core/textindex";
+import { located, memo, nextLineEnd, nextOccurrence } from "../core/textindex";
 import type { LanguageDefinition } from "./definition";
 
 /** An ASCII letter in lower case. */
@@ -49,16 +49,59 @@ function newline(text: string, i: number): number {
   return c === 0x0a ? i + 1 : -1;
 }
 
-/** `[BOZ](['"])[A-F0-9]+\1` (i flag) */
+/** `[BOZ](['"])[A-F0-9]+\1` (i flag) at `s`: the end, or -1. */
+function quotedNumberEnd(text: string, s: number): number {
+  const c = lower(text.charCodeAt(s));
+  if (c !== 0x62 && c !== 0x6f && c !== 0x7a) return -1;
+  const q = at(text, s + 1);
+  if (q !== 0x27 && q !== 0x22) return -1;
+  let k = s + 2;
+  while (k < text.length && isHex(text.charCodeAt(k))) k++;
+  return k > s + 2 && at(text, k) === q ? k + 1 : -1;
+}
+
+/** The first quoted number in `text` at `from` or later: its start, or -1 (a plain scan). */
+function nextQuotedNumber(text: string, from: number): number {
+  for (let s = from; s + 3 < text.length; s++) if (quotedNumberEnd(text, s) >= 0) return s;
+  return -1;
+}
+
+/**
+ * `[BOZ](['"])[A-F0-9]+\1` (i flag). Whether a quoted number starts at a position doesn't depend
+ * on where the search started, so a long text's quoted numbers are listed once, on the text this
+ * fragment is part of (`located`), and looked up: a rematch cascade (`!z'1&\n&\n` repeated)
+ * searches from each line to the end of the text in a new fragment each time. A match must end
+ * inside the fragment.
+ */
 const quotedNumber: Matcher = (text, from) => {
-  for (let s = from; s + 3 < text.length; s++) {
-    const c = lower(text.charCodeAt(s));
-    if (c !== 0x62 && c !== 0x6f && c !== 0x7a) continue;
-    const q = text.charCodeAt(s + 1);
-    if (q !== 0x27 && q !== 0x22) continue;
-    let k = s + 2;
-    while (k < text.length && isHex(text.charCodeAt(k))) k++;
-    if (k > s + 2 && at(text, k) === q) return { index: s, length: k + 1 - s };
+  const [root, offset] = located(text);
+  const limit = offset + text.length;
+  // the list: entry i is the i-th start, entry -1 the count
+  const starts = memo(root, "fortran-quoted-numbers")();
+  if (!starts) {
+    const s = nextQuotedNumber(text, from);
+    return s < 0 ? null : { index: s, length: quotedNumberEnd(text, s) - s };
+  }
+  if (!starts.has(-1)) {
+    let n = 0;
+    for (let s = nextQuotedNumber(root, 0); s >= 0; s = nextQuotedNumber(root, s + 1))
+      starts.set(n++, s);
+    starts.set(-1, n);
+  }
+  const n = starts.get(-1)!;
+  // the first start at `from` or later
+  let lo = 0;
+  let hi = n;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (starts.get(mid)! < from + offset) lo = mid + 1;
+    else hi = mid;
+  }
+  for (let i = lo; i < n; i++) {
+    const s = starts.get(i)!;
+    if (s + 3 >= limit) return null;
+    const end = quotedNumberEnd(root, s);
+    if (end <= limit) return { index: s - offset, length: end - s };
   }
   return null;
 };
@@ -70,34 +113,75 @@ const quotedNumber: Matcher = (text, from) => {
  * gets stuck short of a lone quote, the regex backs off to the last doubled quote or `&` on the
  * way and closes on it (`Q` or `&`). The end, or -1.
  */
-function stringEnd(text: string, k: number, q: number): number {
-  // The outcome from a position doesn't depend on where the scan started, so long scans are
-  // remembered (from the 65th step on): a lone quote's end, or, without one, the last place to
-  // close on (stored as -(position + 2); one before the position it is read at isn't on that
-  // reader's way, and it keeps its own).
-  const handle = memo(text, q === 0x27 ? "fortran-string-'" : 'fortran-string-"');
+function stringEnd(text: string, k0: number, q: number): number {
+  // The scan runs on the text this fragment is part of (`located`), stopping at the fragment's
+  // end as if the text ended there, and long scans (from the 65th step on) are remembered there,
+  // so that they outlive the fragment: a rematch cascade (`'&\n!"&\n` repeated) scans from each
+  // line to the end of the text in a new fragment each time. For every 16th position on the way
+  // (a later scan that joins the path follows it, so it meets one within 16 steps; recording
+  // every position made a long scan cost a map entry per character) it keeps the outcome (a lone quote's end, or, without one, the last place to close on, stored as
+  // -(position + 2): one before the position it is read at isn't on that reader's way, and it
+  // keeps its own) and how far the scan read: a reader whose fragment holds every character the
+  // scan read gets the same outcome, and a scan that read up to its fragment's end (seeing no
+  // character there) holds only for a fragment with the same end.
+  const [root, offset] = located(text);
+  const limit = offset + text.length;
+  // the furthest character read, + 1; or -(limit + 1) once a read reached `limit`
+  let reach = 0;
+  const ch = (i: number): number => {
+    if (i >= limit) {
+      reach = -(limit + 1);
+      return -1;
+    }
+    if (reach >= 0 && i >= reach) reach = i + 1;
+    return root.charCodeAt(i);
+  };
+  /** `(?:\r\n?|\n)` at `i`: its end, or -1. */
+  const newlineAt = (i: number): number => {
+    const c = ch(i);
+    if (c === 0x0d) return ch(i + 1) === 0x0a ? i + 2 : i + 1;
+    return c === 0x0a ? i + 1 : -1;
+  };
+  const quote = q === 0x27 ? "fortran-string-'" : 'fortran-string-"';
+  const outcomes = memo(root, quote);
+  const reaches = memo(root, `${quote}-reach`);
   let m: Map<number, number> | undefined;
+  let r: Map<number, number> | undefined;
   let path: number[] | undefined;
   let steps = 0;
   let close = -1;
   let fallback = -1;
+  let k = k0 + offset;
   for (;;) {
     if (++steps > 64) {
-      if (steps === 65) m = handle();
-      if (m) {
+      if (steps === 65) {
+        m = outcomes();
+        r = reaches();
+      }
+      if (m && r) {
         const v = m.get(k);
         if (v !== undefined) {
-          if (v >= 0) close = v;
-          else if (-v - 2 >= k) fallback = -v - 2;
-          break;
+          const w = r.get(k)!;
+          if (w >= 0 ? w <= limit : w === -(limit + 1)) {
+            if (w < 0) reach = w;
+            else if (reach >= 0 && w > reach) reach = w;
+            if (v >= 0) close = v;
+            else if (-v - 2 >= k) fallback = -v - 2;
+            break;
+          }
         }
-        (path ??= []).push(k);
+        if ((steps & 15) === 0) (path ??= []).push(k);
       }
     }
-    if (k >= text.length) break;
-    const c = text.charCodeAt(k);
+    const c = ch(k);
+    if (c < 0) break;
     if (c === q) {
-      if (at(text, k + 1) === q) {
+      // a character after the quote that isn't another quote closes it as no character would,
+      // so it doesn't count as read: a reader whose fragment ends after the quote gets it too
+      // (a rematch's fragment ends at the swallowed string's end)
+      if (k + 1 >= limit) reach = -(limit + 1);
+      else if (root.charCodeAt(k + 1) === q) {
+        ch(k + 1);
         fallback = k;
         k += 2;
         continue;
@@ -107,20 +191,21 @@ function stringEnd(text: string, k: number, q: number): number {
     }
     if (c === 0x26) {
       fallback = k;
-      const n = newline(text, k + 1);
+      const n = newlineAt(k + 1);
       if (n < 0) {
         k++;
         continue;
       }
       let j = n;
-      while (j < text.length && (text.charCodeAt(j) === 0x20 || text.charCodeAt(j) === 0x09)) j++;
-      if (at(text, j) !== 0x21) {
+      let s = ch(j);
+      while (s === 0x20 || s === 0x09) s = ch(++j);
+      if (s !== 0x21) {
         // `(?![ \t]*!)`
         k = n;
         continue;
       }
       // `[ \t]*!.*(?:\r\n?|\n)`
-      const n2 = newline(text, nextLineEnd(text, j));
+      const n2 = newlineAt(Math.min(nextLineEnd(root, j), limit));
       if (n2 < 0) break;
       k = n2;
       continue;
@@ -128,11 +213,15 @@ function stringEnd(text: string, k: number, q: number): number {
     if (isLineTerminator(c)) break;
     k++;
   }
-  if (m && path) {
+  if (m && r && path) {
     const v = close >= 0 ? close : -(fallback + 2);
-    for (const p of path) m.set(p, v);
+    for (const p of path) {
+      m.set(p, v);
+      r.set(p, reach);
+    }
   }
-  return close >= 0 ? close : fallback >= 0 ? fallback + 1 : -1;
+  const end = close >= 0 ? close : fallback >= 0 ? fallback + 1 : -1;
+  return end < 0 ? -1 : end - offset;
 }
 
 /** `(?:\b\w+_)?(['"])` + the body: leftmost, by the quotes. */

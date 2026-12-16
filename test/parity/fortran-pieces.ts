@@ -256,4 +256,13 @@ export const PIECES = [
   "x = b'1010' + z\"ff\"\n",
   "s = 'line one &\n    &line two'\n",
   "end program main\n",
+  // rematch cascades, long: string scans of more than 64 steps are memoized on the whole text
+  // and read again by the next fragment's scans (and the quoted-number search's memo)
+  "'&\n!\"&\n".repeat(40),
+  '&\n!"&\n'.repeat(40),
+  "&\n  !'&\n".repeat(40),
+  "!z'1&\n&\n".repeat(40),
+  '&\r\n&\n!"'.repeat(40),
+  "'a''&\n!\"''&\n".repeat(30),
+  "z'1'&\n!'&\n".repeat(30),
 ];
