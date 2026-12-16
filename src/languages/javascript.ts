@@ -17,12 +17,17 @@ import {
   wordAt,
 } from "../core/chars";
 import type { Grammar, Match, Matcher, Pattern } from "../core/grammar";
-import { afterStartOrAt, literal, oneOf, search, words } from "../core/match";
+import { literal, oneOf, search, words } from "../core/match";
+import { clikeMatchers, quotedEnd } from "./clike";
 import { createJsdoc } from "./jsdoc";
-import { memo, memoized, nextBlockClose, nextLineEnd, nextOccurrence } from "../core/textindex";
+import { memo, memoized, nextBlockClose, nextOccurrence } from "../core/textindex";
 
 const BACKTICK = 0x60;
 const BACKSLASH = 0x5c;
+
+// prism-javascript.js extends clike: these patterns are clike's
+export { quotedEnd };
+const { blockComment, lineComment, string, classNameAfterKeyword } = clikeMatchers;
 
 /** Whether `text[i]` is `c` (a one-character string). */
 function is(text: string, i: number, c: string): boolean {
@@ -102,26 +107,6 @@ export function templateEnd(text: string, i: number): number {
       return end < 0 ? { done: -1 } : end;
     }
     return k + 1;
-  });
-}
-
-/**
- * `(["'])(?:\\(?:\r\n|[\s\S])|(?!\1)[^\\\r\n])*\1` at `i`: a quoted string. The end, or -1.
- */
-export function quotedEnd(text: string, i: number): number {
-  const q = at(text, i);
-  if (q !== 0x22 && q !== 0x27) return -1;
-  // where the body from a position ends doesn't depend on where the string started: with every
-  // later quote escaped, each quote would scan to the end of the line
-  return memoized(memo(text, q === 0x22 ? "string-dq" : "string-sq"), i + 1, (k) => {
-    if (k >= text.length) return { done: -1 };
-    const c = text.charCodeAt(k);
-    if (c === BACKSLASH) {
-      if (k + 1 >= text.length) return { done: -1 };
-      return k + (text.startsWith("\r\n", k + 1) ? 3 : 2);
-    }
-    if (c === q) return { done: k + 1 };
-    return c === 0x0a || c === 0x0d ? { done: -1 } : k + 1;
   });
 }
 
@@ -294,24 +279,6 @@ const docComment: Matcher = (text, from) => {
   return null;
 };
 
-/** `(^|[^\\])\/\*[\s\S]*?(?:\*\/|$)` */
-const blockComment = afterStartOrAt(
-  "/",
-  (c) => c !== BACKSLASH,
-  (text, q) => {
-    if (!is(text, q + 1, "*")) return -1;
-    const close = nextBlockClose(text, q + 2);
-    return close < 0 ? text.length : close + 2;
-  },
-);
-
-/** `(^|[^\\:])\/\/.*` */
-const lineComment = afterStartOrAt(
-  "/",
-  (c) => c !== BACKSLASH && c !== 0x3a,
-  (text, q) => (is(text, q + 1, "/") ? nextLineEnd(text, q + 2) : -1),
-);
-
 /** `^#!.*` */
 const hashbang = atStart((text) => (text.startsWith("#!") ? lineEnd(text, 2) : -1));
 
@@ -477,43 +444,6 @@ const stringProperty: Matcher = (text, from) => {
   }
   return null;
 };
-
-const string: Matcher = (text, from) => {
-  for (let i = from; i < text.length; i++) {
-    const c = text.charCodeAt(i);
-    if (c !== 0x22 && c !== 0x27) continue;
-    const end = quotedEnd(text, i);
-    if (end >= 0) return { index: i, length: end - i };
-  }
-  return null;
-};
-
-// ---------------------------------------------------------------------------------- class names
-
-const CLASS_KEYWORDS = ["class", "extends", "implements", "instanceof", "interface", "new"];
-
-/** `(\b(?:class|extends|implements|instanceof|interface|new)\s+)[\w.\\]+` */
-const classNameAfterKeyword: Matcher = (text, from) =>
-  search(text, from, (s) => {
-    const first = at(text, s);
-    // c(lass), e(xtends), i(mplements|nstanceof|nterface), n(ew)
-    if (first !== 0x63 && first !== 0x65 && first !== 0x69 && first !== 0x6e) return null;
-    if (!isBoundary(text, s)) return null;
-    for (const kw of CLASS_KEYWORDS) {
-      if (!text.startsWith(kw, s)) continue;
-      const k = s + kw.length;
-      if (!isSpace(at(text, k))) return null;
-      const q = skipSpace(text, k);
-      let e = q;
-      while (e < text.length) {
-        const c = text.charCodeAt(e);
-        if (isWord(c) || c === 0x2e || c === BACKSLASH) e++;
-        else break;
-      }
-      return e > q ? { index: q, length: e - q } : null;
-    }
-    return null;
-  });
 
 /** `(^|[^$\w\xA0-\uFFFF])(?!\s)[_$A-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\.(?:constructor|prototype))` */
 const classNameBeforePrototype = lookbehindIdOrStart((text, q) => {
