@@ -25,6 +25,7 @@ import { definition as lang_go } from "./go";
 import { definition as lang_java } from "./java";
 import { definition as lang_kotlin } from "./kotlin";
 import { definition as lang_less } from "./less";
+import { definition as lang_markdown } from "./markdown";
 import { definition as lang_markup_templating } from "./markup-templating";
 import { definition as lang_ruby } from "./ruby";
 import { definition as lang_sass } from "./sass";
@@ -60,6 +61,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["java"], definition: lang_java },
   { names: ["kotlin", "kt", "kts"], definition: lang_kotlin },
   { names: ["less"], definition: lang_less },
+  { names: ["markdown", "md"], definition: lang_markdown },
   { names: ["markup-templating"], definition: lang_markup_templating },
   { names: ["ruby", "rb"], definition: lang_ruby },
   { names: ["sass"], definition: lang_sass },

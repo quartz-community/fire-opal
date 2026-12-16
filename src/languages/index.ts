@@ -56,6 +56,11 @@ for (const { names, definition } of REGISTRY) {
   }
 }
 
+/** Every language's `wrap` hook (Prism runs each on every token it writes, in any language). */
+export const wrapHooks: Array<NonNullable<LanguageDefinition["wrap"]>> = REGISTRY.flatMap(
+  ({ definition }) => (definition.wrap ? [definition.wrap] : []),
+);
+
 /** The grammar for a code fence's language name, if we have it. */
 export function grammarFor(name: string): Grammar | undefined {
   return Object.hasOwn(languages, name) ? languages[name] : undefined;
