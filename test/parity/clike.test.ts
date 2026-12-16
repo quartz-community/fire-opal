@@ -59,14 +59,44 @@ describe("clike: tokenizing time grows linearly", () => {
     // every quote is escaped: each string scan reaches the end of the line (memoized here)
     "escaped quotes": "'\\",
     "strings holding a comment opener, then a comment": '"/*"/*/',
+    // one line: every `//` inside a block comment is tried as a line comment, whose `.*` runs to
+    // the end of the line (a lookup here)
+    "line comment openers inside block comments": "/*//*/new\\X",
   });
 });
 
-// Prism's own rematch cascades (docs/languages/clike.md, "Growth"): a string swallows a block
-// comment that ends inside the next string, the rematch finds the next comment, which the next
-// string swallows, and so on to the end of the text, once per string. The engine runs Prism's
-// algorithm step for step, so these stay quadratic (as fast as Prism): the tokens must be Prism's.
-const CASCADES = ["'/*/'", "'/*/*'", "'//'/*/", "'a\\\rb''/*/", "'a\\rb''/*/"];
+// Prism's own rematch cascades (docs/languages/clike.md, "Growth"): a greedy match swallows a
+// token that ends inside the next unit, the rematch finds a token from the swallowed one's rest
+// that reaches into the unit after, which is swallowed in turn, and so on to the end of the text,
+// once per unit. The engine runs Prism's algorithm step for step, so these stay quadratic (as fast
+// as Prism): the tokens must be Prism's.
+const CASCADES = [
+  // a string swallows a block comment that ends inside the next string
+  "'/*/'",
+  "'/*/*'",
+  "'//'/*/",
+  "'a\\\rb''/*/",
+  "'a\\rb''/*/",
+  "'/*/'\"/*/\"",
+  // no quote: a line comment swallows a block comment that starts inside it (`//*/`) and ends on
+  // the next line
+  "*/\n//",
+  "//*/\n",
+  "\n//*/",
+  "*/\r//",
+  "\r//*/",
+  "*/\u2028//",
+  // a block comment and a string, each starting inside the other, one quote kind
+  "*/*'",
+  '*/*"',
+  "'*/*",
+  "/*'*",
+  "*'*/",
+  '*"*/',
+  // a string swallows a line comment, and a block comment starts inside the line comment
+  "'//*/",
+  '"//*/',
+];
 
 describe("clike: Prism's quadratic rematch cascades", () => {
   for (const unit of CASCADES) {
