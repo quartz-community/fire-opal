@@ -4,52 +4,7 @@ import path from "node:path";
 import type { Pattern } from "../../src/core/grammar";
 import { json } from "../../src/languages/json";
 import { compareLanguage, comparePattern, randomText, rng } from "./fuzz";
-
-// Pieces that reach every branch of the JSON patterns: quotes and escapes, line terminators,
-// number parts, comment delimiters, keywords and the characters around \b.
-const PIECES = [
-  "{",
-  "}",
-  "[",
-  "]",
-  ",",
-  ":",
-  '"',
-  "\\",
-  '\\"',
-  "\\\\",
-  " ",
-  "\t",
-  "\n",
-  "\r",
-  "\r\n",
-  "\u2028",
-  "\u00a0",
-  "-",
-  "+",
-  ".",
-  "e",
-  "E",
-  "0",
-  "1",
-  "42",
-  "3.5",
-  "1e9",
-  "true",
-  "false",
-  "null",
-  "//",
-  "/*",
-  "*/",
-  "*",
-  "/",
-  "a",
-  "_",
-  "x",
-  "é",
-  '"k":',
-  '"v"',
-];
+import { PIECES } from "./json-pieces";
 
 const CASES = 20000;
 

@@ -10,30 +10,8 @@ const { tokenizerFor } = await import("../dist/index.js");
 const run = tokenizerFor(language)!;
 const Prism = oracle();
 const grammar = Prism.languages[language]!;
-const { PIECES } =
-  language === "json"
-    ? {
-        PIECES: [
-          '"',
-          "\\",
-          "{",
-          "[",
-          ":",
-          ",",
-          "1",
-          "-",
-          ".",
-          "e",
-          "/",
-          "*",
-          "//",
-          "/*",
-          '"a',
-          "a",
-          " ",
-        ],
-      }
-    : await import("../test/parity/javascript-pieces");
+// each language's fuzz pieces: test/parity/<language>-pieces.ts
+const { PIECES } = (await import(`../test/parity/${language}-pieces`)) as { PIECES: string[] };
 
 const random = rng(99);
 const units: string[] = [...PIECES];
