@@ -1,0 +1,16 @@
+# Every R source on this machine with distinct contents (only 15: no R installation here)
+/nix/store/0ns18jlhips4gsgpqma9rdxykfj6fp61-vimplugin-nvim-treesitter-0.10.0-unstable-2026-07-26/tests/indent/r/aligned_indent.R
+/nix/store/0ns18jlhips4gsgpqma9rdxykfj6fp61-vimplugin-nvim-treesitter-0.10.0-unstable-2026-07-26/tests/indent/r/comment.R
+/nix/store/0ns18jlhips4gsgpqma9rdxykfj6fp61-vimplugin-nvim-treesitter-0.10.0-unstable-2026-07-26/tests/indent/r/cond.R
+/nix/store/0ns18jlhips4gsgpqma9rdxykfj6fp61-vimplugin-nvim-treesitter-0.10.0-unstable-2026-07-26/tests/indent/r/func.R
+/nix/store/0ns18jlhips4gsgpqma9rdxykfj6fp61-vimplugin-nvim-treesitter-0.10.0-unstable-2026-07-26/tests/indent/r/incomplete_pipe.R
+/nix/store/0ns18jlhips4gsgpqma9rdxykfj6fp61-vimplugin-nvim-treesitter-0.10.0-unstable-2026-07-26/tests/indent/r/loop.R
+/nix/store/0ns18jlhips4gsgpqma9rdxykfj6fp61-vimplugin-nvim-treesitter-0.10.0-unstable-2026-07-26/tests/indent/r/pipe.R
+/nix/store/0ns18jlhips4gsgpqma9rdxykfj6fp61-vimplugin-nvim-treesitter-0.10.0-unstable-2026-07-26/tests/query/highlights/r/test.r
+/nix/store/1z4nb6snpb312y3444bc9i5dflcab9mw-python3.14-scipy-1.18.1/lib/python3.14/site-packages/scipy/stats/tests/test_generation/generate_fisher_exact_results_from_r.R
+/nix/store/22wgynxys0wkin1s3g38y9fghidikm0w-source/pkgs/by-name/ja/jasp-desktop/parse-desc-for-deps.R
+/nix/store/22wgynxys0wkin1s3g38y9fghidikm0w-source/pkgs/development/r-modules/generate-r-packages.R
+/nix/store/3dgz23mn63xcrv864n4qimhf3r7myy1g-pre-commit-4.7.0/lib/python3.14/site-packages/pre_commit/resources/empty_template_activate.R
+/nix/store/77dbgds155bbz3vd3qywq1sii07i5ljs-source/pkgs/development/r-modules/generate-r-packages.R
+/nix/store/82cpk7d25dmbfv8akqwdbp2ap8i32v90-nvim-treesitter-context-f3061339/test/lang/test.r
+/nix/store/mmw1k9gblp9dy38nzr4rs9282gqsrmiq-rainbow-delimiters-nvim-a798325b/test/highlight/samples/r/regular.r
