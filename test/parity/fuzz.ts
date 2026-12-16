@@ -26,6 +26,34 @@ export function randomText(random: () => number, pieces: readonly string[], max:
   return s;
 }
 
+/** Whitespace other than space, tab and \n that JavaScript's `\s` (or `.`'s line terminators) treats specially. */
+const OTHER_SPACES = [
+  "\u00a0",
+  "\u2028",
+  "\u2029",
+  "\v",
+  "\f",
+  "\u3000",
+  "\ufeff",
+  "\r\n",
+  "\r",
+  "\t",
+];
+
+/**
+ * `text` with some of its spaces, tabs and line breaks replaced by other whitespace: where a
+ * matcher tests `[ \t]` for `\s` (or the other way round), or `\n` for a line terminator.
+ */
+export function mutateSpaces(random: () => number, text: string): string {
+  let out = "";
+  for (const ch of text) {
+    if ((ch === " " || ch === "\t" || ch === "\n") && random() < 0.3)
+      out += OTHER_SPACES[Math.floor(random() * OTHER_SPACES.length)];
+    else out += ch;
+  }
+  return out;
+}
+
 export function canonical(stream: TokenStream | string): Canonical[] {
   const items = typeof stream === "string" ? [stream] : stream;
   return items.map((item) => {

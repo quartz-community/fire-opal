@@ -116,6 +116,10 @@ compares it with Obsidian's bundle (identical for all 400 language names).
 
 - SQL `` `a``b`>=''' `` repeated is quadratic too (64k characters: Prism 1.4 s, ours 0.25 s): the
   same kind of rematch cascade.
+- JavaScript and TypeScript `"//"; ` repeated (one line) is quadratic, as in Prism (each string
+  swallows the line comment that starts inside it, and the swallowed comment's end stays a node
+  boundary that later patterns see). The single-pass stage gives up on such texts (it can't
+  reproduce those boundaries without replaying Prism's passes), so the engine does them.
 - JSON `/*/*"a` repeated is quadratic (a rematch cascade in Prism's algorithm itself: 64k
   characters, Prism 9.5 s, ours 88 ms). Fixing it needs a single-pass JSON stage that reproduces
   the cascade's result.

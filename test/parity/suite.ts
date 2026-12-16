@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import type { Grammar, Pattern } from "../../src/core/grammar";
 import { Token, type TokenStream } from "../../src/core/token";
 import { tokenize } from "../../src/core/tokenize";
-import { compareLanguage, prismMatch, randomText, rng } from "./fuzz";
+import { compareLanguage, mutateSpaces, prismMatch, randomText, rng } from "./fuzz";
 import { oracle } from "./oracle";
 import { grammarFor, languages, tokenizerFor } from "../../src/languages";
 
@@ -230,7 +230,9 @@ export function paritySuite(suite: Suite): void {
           let n = 0;
           for (; n < cases * 50 && (n < cases || hits < MIN_HITS); n++) {
             // some texts of one or two pieces: patterns anchored to the whole text need them
-            const text = randomText(random, suite.pieces, random() < 0.3 ? 2 : length);
+            const raw = randomText(random, suite.pieces, random() < 0.3 ? 2 : length);
+            // a fifth with other whitespace (U+00A0, U+2028, \v, \r\n, …) in place of some spaces
+            const text = random() < 0.2 ? mutateSpaces(random, raw) : raw;
             const from = randomFrom(random, text);
             const expected = prismMatch(theirs, text, from);
             if (expected) hits++;
@@ -271,6 +273,27 @@ export function paritySuite(suite: Suite): void {
           skipped,
         );
       if (skipped.n) console.log(`${suite.prism}: ${skipped.n} of ${cases} random inputs skipped`);
+    });
+
+    it("on random input with other whitespace", () => {
+      const random = rng(43);
+      const skipped = { n: 0 };
+      const pieces = suite.languagePieces ?? suite.pieces;
+      for (let n = 0; n < cases / 2; n++)
+        check(mutateSpaces(random, randomText(random, pieces, length * 2)), "text", skipped);
+    });
+
+    // long texts: the index and memoized scans only start on texts of 256 characters or more,
+    // and record after 64 steps (shorter inputs never reach them)
+    it("on long random input", () => {
+      const random = rng(44);
+      const skipped = { n: 0 };
+      const pieces = suite.languagePieces ?? suite.pieces;
+      for (let n = 0; n < Math.max(50, cases / 20); n++) {
+        let text = "";
+        while (text.length < 300 + n * 7) text += randomText(random, pieces, length * 2);
+        check(random() < 0.3 ? mutateSpaces(random, text) : text, "text", skipped);
+      }
     });
 
     if (suite.files?.length) {

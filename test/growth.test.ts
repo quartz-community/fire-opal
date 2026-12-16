@@ -4,9 +4,6 @@ import { describe } from "vitest";
 import { growth } from "./growth-helper";
 
 const CASES: Record<string, string> = {
-  // each string swallows a comment to the end of the line, and each swallow re-runs the
-  // comment patterns over the rest (Prism's rematch)
-  "strings with //": '"//"; ',
   "strings then an unclosed /*": '"/*',
   // each regex attempt scans to the end of the line
   "unclosed regex classes": "(/[",

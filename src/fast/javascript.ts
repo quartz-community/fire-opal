@@ -64,6 +64,46 @@ const TS: Stage1Grammar = {
 };
 
 /**
+ * Whether a match of an earlier type (by index: doc-comment 0, comment 1, hashbang 2,
+ * template-string 3, string-property 4, string 5) could start inside the token at `start`–`end`
+ * of type `type` and end after it. Errs towards yes (the lexer then gives up): lookbehinds are
+ * checked only where it is cheap.
+ */
+function swallowsPastEnd(text: string, start: number, end: number, type: number): boolean {
+  for (let p = start + 1; p < end; p++) {
+    const c = text.charCodeAt(p);
+    const prev = text.charCodeAt(p - 1);
+    if (c === 0x2f && prev !== BACKSLASH) {
+      const n = at(text, p + 1);
+      if (n === 0x2a) {
+        // doc-comment `/**[^/]` (type 0) or block comment (type 1): to `*/` or the end
+        const doc = at(text, p + 2) === 0x2a && p + 3 < text.length && at(text, p + 3) !== 0x2f;
+        if (type > 1 || (type > 0 && doc)) {
+          const close = text.indexOf("*/", p + 2);
+          if ((close < 0 ? text.length : close + 2) > end) return true;
+        }
+      } else if (n === 0x2f && type > 1 && prev !== 0x3a) {
+        // line comment (type 1), not after `:`
+        if (lineEnd(text, p + 2) > end) return true;
+      }
+    } else if (c === 0x60 && type > 3) {
+      // template string (type 3)
+      if (templateEnd(text, p) > end) return true;
+    } else if ((c === 0x22 || c === 0x27) && type > 4) {
+      // string-property (type 4): after a line start, `,` or `{` and spaces or tabs, before `:`
+      let k = p - 1;
+      while (k >= 0 && (text.charCodeAt(k) === 0x20 || text.charCodeAt(k) === 0x09)) k--;
+      const before = at(text, k);
+      if (k < 0 || isLineTerminator(before) || before === 0x2c || before === 0x7b) {
+        const e = quotedEnd(text, p);
+        if (e > end && at(text, skipSpace(text, e)) === 0x3a) return true;
+      }
+    }
+  }
+  return false;
+}
+
+/**
  * The tokens Prism's first six JavaScript token types leave in `text`, or null where this lexer
  * gives up (a template that may be tagged).
  */
@@ -73,13 +113,21 @@ export function lexJsStage1(text: string, language: Stage1Grammar = JS): TokenSt
 
   const out: TokenStream = [];
   let plainFrom = 0;
-  const emit = (start: number, end: number, token: (s: string) => Token) => {
+  let gaveUp = false;
+  const emit = (start: number, end: number, token: (s: string) => Token, type: number) => {
+    // an earlier type's match inside the token that reaches past its end: Prism matched it in an
+    // earlier pass, this token swallowed it, and its end stays a node boundary that later
+    // patterns see (this lexer doesn't reproduce it)
+    if (swallowsPastEnd(text, start, end, type)) {
+      gaveUp = true;
+      return;
+    }
     if (start > plainFrom) out.push(text.slice(plainFrom, start));
     out.push(token(text.slice(start, end)));
     plainFrom = end;
   };
 
-  for (let x = 0; x < text.length;) {
+  for (let x = 0; x < text.length && !gaveUp;) {
     const c = text.charCodeAt(x);
     const prev = at(text, x - 1);
     if (c === 0x2f && prev !== BACKSLASH) {
@@ -97,26 +145,26 @@ export function lexJsStage1(text: string, language: Stage1Grammar = JS): TokenSt
       ) {
         const close = text.indexOf("*/", x + 4);
         const end = close < 0 ? text.length : close + 2;
-        emit(x, end, (s) => new Token("doc-comment", tokenize(s, docInside), "comment", s));
+        emit(x, end, (s) => new Token("doc-comment", tokenize(s, docInside), "comment", s), 0);
         x = end;
         continue;
       }
       if (n === 0x2a) {
         const close = text.indexOf("*/", x + 2);
         const end = close < 0 ? text.length : close + 2;
-        emit(x, end, (s) => new Token("comment", s, undefined, s));
+        emit(x, end, (s) => new Token("comment", s, undefined, s), 1);
         x = end;
         continue;
       }
       if (n === 0x2f && prev !== 0x3a) {
         const end = lineEnd(text, x + 2);
-        emit(x, end, (s) => new Token("comment", s, undefined, s));
+        emit(x, end, (s) => new Token("comment", s, undefined, s), 1);
         x = end;
         continue;
       }
     } else if (c === 0x23 && x === 0 && at(text, 1) === 0x21) {
       const end = lineEnd(text, 2);
-      emit(0, end, (s) => new Token("hashbang", s, "comment", s));
+      emit(0, end, (s) => new Token("hashbang", s, "comment", s), 2);
       x = end;
       continue;
     } else if (c === 0x60) {
@@ -126,6 +174,7 @@ export function lexJsStage1(text: string, language: Stage1Grammar = JS): TokenSt
           x,
           end,
           (s) => new Token("template-string", tokenize(s, templateInside), undefined, s),
+          3,
         );
         x = end;
         continue;
@@ -140,10 +189,14 @@ export function lexJsStage1(text: string, language: Stage1Grammar = JS): TokenSt
         const property =
           (k < 0 || isLineTerminator(before) || before === 0x2c || before === 0x7b) &&
           at(text, skipSpace(text, end)) === 0x3a;
-        emit(x, end, (s) =>
-          property
-            ? new Token("string-property", s, "property", s)
-            : new Token("string", s, undefined, s),
+        emit(
+          x,
+          end,
+          (s) =>
+            property
+              ? new Token("string-property", s, "property", s)
+              : new Token("string", s, undefined, s),
+          property ? 4 : 5,
         );
         x = end;
         continue;
@@ -151,6 +204,7 @@ export function lexJsStage1(text: string, language: Stage1Grammar = JS): TokenSt
     }
     x++;
   }
+  if (gaveUp) return null;
   if (plainFrom < text.length) out.push(text.slice(plainFrom));
   if (out.length === 0) out.push("");
   return out;

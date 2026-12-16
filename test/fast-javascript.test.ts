@@ -5,7 +5,7 @@ import { lexJsStage1, lexTsStage1, tokenizeJs, tokenizeTs } from "../src/fast/ja
 import { javascript } from "../src/languages/javascript";
 import { typescript } from "../src/languages/typescript";
 import { files as tsFiles, PIECES as TS_PIECES } from "./parity/typescript-pieces";
-import { canonical, randomText, rng } from "./parity/fuzz";
+import { canonical, mutateSpaces, randomText, rng } from "./parity/fuzz";
 import { files, PIECES } from "./parity/javascript-pieces";
 
 /** The hybrid (single-pass stage 1, then the engine) agrees with the engine. */
@@ -56,4 +56,24 @@ describe("single-pass TypeScript, stage 1", () => {
     for (const f of tsFiles) if (agreeTs(fs.readFileSync(f, "utf8"))) lexed++;
     console.log(`TypeScript stage 1, files: lexed ${lexed} of ${tsFiles.length}`);
   });
+});
+
+/** Long texts (where earlier types' matches reach far) and other whitespace, against Prism. */
+describe("single-pass stages on long input agree with Prism", () => {
+  for (const [language, pieces, check] of [
+    ["javascript", PIECES, agree],
+    ["typescript", TS_PIECES, agreeTs],
+  ] as const) {
+    it(language, () => {
+      const random = rng(17);
+      let lexed = 0;
+      const n = 600;
+      for (let k = 0; k < n; k++) {
+        let text = "";
+        while (text.length < 200 + k * 3) text += randomText(random, pieces, 32);
+        if (check(random() < 0.3 ? mutateSpaces(random, text) : text)) lexed++;
+      }
+      console.log(`${language} stage 1, long random: lexed ${lexed} of ${n}`);
+    });
+  }
 });
