@@ -41,10 +41,18 @@ function addAfter(list: List, node: Node, value: string | Token): Node {
   return added;
 }
 
-function removeRange(list: List, node: Node, count: number): void {
+/**
+ * Removes the `count` nodes after `node`. A removed token (a greedy match swallowed it) leaves
+ * `pending` too: its inside will never run, and kept there it would stay in memory until `finish`
+ * (a rematch cascade swallows about n²/4 tokens for n units).
+ */
+function removeRange(list: List, node: Node, count: number, pending: Pending): void {
   let next = node.next!;
   let i = 0;
-  for (; i < count && next !== list.tail; i++) next = next.next!;
+  for (; i < count && next !== list.tail; i++) {
+    if (next.value instanceof Token) pending.delete(next.value);
+    next = next.next!;
+  }
   node.next = next;
   next.prev = node;
   list.length -= i;
@@ -288,7 +296,7 @@ function matchGrammar(
           pos += before.length;
         }
 
-        removeRange(list, removeFrom, removeCount);
+        removeRange(list, removeFrom, removeCount, pending);
 
         const wrapped = new Token(type, matchStr, alias, matchStr);
         if (inside) pending.set(wrapped, inside);

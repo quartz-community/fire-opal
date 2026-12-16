@@ -14,8 +14,8 @@ prismjs 1.30.0 it has no hook (older versions had an after-tokenize hook for the
 `comment[0]`, `comment[1]`, `class-name[0]` (and its inner `punctuation`), `boolean[0]` and
 `function[0]` are clike's patterns (`extend` copies them, the regexes are the same), so
 `groovy.ts` uses `clikeMatchers` for them. The `class-name` inside grammar is Groovy's own object
-(as in Kotlin), so the suite tests its punctuation here. No other file changed apart from
-`registry.ts` (generated).
+(as in Kotlin), so the suite tests its punctuation here. Apart from `registry.ts` (generated),
+one engine file changed: `core/tokenize.ts` (see "Memory in the cascades" under Growth).
 
 ## Prism quirks reproduced
 
@@ -75,6 +75,13 @@ was run and the file restored from the copy (`cp`):
 
 All were caught on the first run, so no pieces had to be added. The lookbehind-edge bug is caught
 only by the matcher test: the engine's non-greedy patterns always start at 0 in their fragment.
+An independent review planted eight more, all caught: `$$` no longer an escape in the
+dollar-slashy body; `${…}` closing at the next `}` with a `{` before it; an empty decimal
+fraction (`1.x` as `1.`); `"""`/`'''` closing at the last quote of a run; the `'…'` body sharing
+the `"…"` memo, and the `'''` body the `"""` one (long texts only); `cleanup` dropped from the
+spock-block words; `**=` lexed as `**`. Its fuzzing (about 92,000 token comparisons with its own
+atoms, padded edge cases and repeated pairs and triples) found no token difference.
+
 With the dollar-slashy scan not memoized, the four `growth()` cases fail (15x to 17.6x for 4x the
 text).
 
@@ -110,6 +117,21 @@ is quadratic and 4x–16x faster than Prism. In the comment family the call coun
 (4.7 M at 16k for `/*/`), and ours is 1.0x–1.5x Prism's time. A fix would need a single-pass stage
 that reproduces the cascades' result (as for SQL and JSON in AGENTS.md). No timing tests.
 
+### Memory in the cascades
+
+The first family's swallowed tokens are `interpolation-string` tokens, which have an `inside`
+grammar. The engine queues every such token in a map (`pending` in `core/tokenize.ts`) and
+tokenizes the insides of the ones still in the stream at the end. Before this branch a swallowed
+token stayed in that map, so memory grew with the square of the text: `'"'` repeated took 2.7 GB
+at 20k characters and threw `RangeError: Map maximum size exceeded` at 26k (2^24 entries), and
+the rehype plugin then left the block as plain text, while Prism returns 8,667 tokens there (in
+180 s, 193 MB). `removeRange` now drops a swallowed token from the map. Measured (maximum RSS of
+the process): 132 MB at 4k, 134 MB at 8k, 198 MB at 16k, 197 MB at 26k (9.7 s, 8,667 tokens).
+The test "memory stays linear in a rematch cascade" counts the most tokens the map holds at once
+for `'"'` repeated 1,000 times: 250,000 without the fix (n²/4), under 5,000 with it. No language
+before Groovy had a greedy pattern with an inside grammar inside one of Prism's cascades, but the
+fix is in the engine and applies to all.
+
 Prism is quadratic and ours is linear for these (4k to 16k characters, ours then Prism). They are
 `growth("groovy", …)` cases:
 
@@ -130,21 +152,27 @@ searches the whole text, so the memos live on it (no fragment memo issue). Unclo
 The final run's growth gate (all Prism's cascades above, so REVIEW, not FAIL):
 
 ```
-"'\"'"                                   ours  25.4x  6299 ms   Prism  54.0x 58219 ms
-"/*/"                                    ours  19.5x   934 ms   Prism  17.4x   534 ms
-"*/'\\"                                  ours  19.6x   880 ms   Prism  46.3x  9791 ms
-"('/*'/="                                ours  19.0x   715 ms   Prism  48.8x  9203 ms
-"/* c */"                                ours  17.2x   232 ms   Prism  16.5x   158 ms
+"'\"'"                                   ours  23.0x  3927 ms   Prism  45.4x 44610 ms
+"/*/"                                    ours  18.2x   848 ms   Prism  17.2x   515 ms
+"*/'\\"                                  ours  16.4x   551 ms   Prism  53.7x 10468 ms
+"('/*'/="                                ours  17.2x   520 ms   Prism  52.8x  9046 ms
+"/* c */"                                ours  16.7x   221 ms   Prism  16.9x   145 ms
 ```
 
 `/*/` is the slowest relative to Prism (1.5x to 1.75x at 16k between runs): every rematch call
 of clike's `blockComment` searches `/` with `indexOf` (clike's matcher, not changed here).
 
+A later run (after the memory fix) also flagged `'\        ''` LF `'`, `\/* c */{` and
+`"""\$x"""a.@` at 5 to 6 ms (8.5x to 10.6x): timing noise on a busy machine. Ours, 64k → 256k →
+1M characters: 6.6 → 28.1 → 127.5 ms, 6.1 → 47.5 → 236.7 ms and 5.0 → 36.3 → 174.5 ms (4.3x to
+5.0x from 256k to 1M).
+
 ## Speed
 
 From `scripts/check-language.ts groovy`, on 74 corpus files (101 k characters):
-`{"coldMs":{"ours":19.5,"prism":8.8},"warmMs":{"ours":4.1,"prism":2.6},"warmRatio":1.55}`
-(an earlier run: warm 3.9 against 2.6 ms, 1.51).
+`{"coldMs":{"ours":22.3,"prism":9.9},"warmMs":{"ours":4.9,"prism":2.7},"warmRatio":1.78}`
+(earlier runs, before the memory fix: warm 4.1 against 2.6 ms, 1.55; 3.9 against 2.6 ms, 1.51;
+the machine was busier in this one).
 
 ## For a reviewer
 

@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { Token } from "../../src/core/token";
+import { tokenizerFor } from "../../src/languages";
 import { groovy } from "../../src/languages/groovy";
 import { growth } from "../growth-helper";
 import { corpus } from "./corpus";
@@ -101,4 +103,31 @@ describe("Groovy: Prism's quadratic rematch cascades", () => {
       }
     });
   }
+});
+
+// Memory in those cascades: every `"…"` / `/…/` token (`interpolation-string`, which has an inside
+// grammar) waits in the engine's map of pending insides until the end. The cascade makes about
+// n²/4 of them and swallows nearly all; a swallowed one has to leave the map, or memory grows with
+// the square of the text (`'"'` at 26k characters: about 3 GB, then `RangeError: Map maximum size
+// exceeded`, where Prism returns its 8,667 tokens). Counted through Map.prototype.set: the most
+// tokens any map holds at once.
+describe("Groovy: memory stays linear in a rematch cascade", () => {
+  it(`'"' repeated 1,000 times: pending insides stay linear`, () => {
+    const run = tokenizerFor("groovy")!;
+    const set = Map.prototype.set;
+    let peak = 0;
+    Map.prototype.set = function (this: Map<unknown, unknown>, key: unknown, value: unknown) {
+      const result = set.call(this, key, value);
+      if (key instanceof Token && this.size > peak) peak = this.size;
+      return result;
+    };
+    let tokens;
+    try {
+      tokens = run(`'"'`.repeat(1000));
+    } finally {
+      Map.prototype.set = set;
+    }
+    expect(tokens.length).toBe(1000);
+    expect(peak).toBeLessThan(5000);
+  });
 });
