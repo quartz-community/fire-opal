@@ -9,6 +9,7 @@ import { definition as lang_ini } from "./ini";
 import { definition as lang_latex } from "./latex";
 import { definition as lang_lua } from "./lua";
 import { definition as lang_makefile } from "./makefile";
+import { definition as lang_perl } from "./perl";
 import { definition as lang_powershell } from "./powershell";
 import { definition as lang_python } from "./python";
 import { definition as lang_r } from "./r";
@@ -39,6 +40,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["latex", "context", "tex"], definition: lang_latex },
   { names: ["lua"], definition: lang_lua },
   { names: ["makefile"], definition: lang_makefile },
+  { names: ["perl"], definition: lang_perl },
   { names: ["powershell"], definition: lang_powershell },
   { names: ["python", "py"], definition: lang_python },
   { names: ["r"], definition: lang_r },
