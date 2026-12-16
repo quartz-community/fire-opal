@@ -17,6 +17,7 @@ import { definition as lang_latex } from "./latex";
 import { definition as lang_lua } from "./lua";
 import { definition as lang_makefile } from "./makefile";
 import { definition as lang_nginx } from "./nginx";
+import { definition as lang_nim } from "./nim";
 import { definition as lang_ocaml } from "./ocaml";
 import { definition as lang_perl } from "./perl";
 import { definition as lang_powershell } from "./powershell";
@@ -65,6 +66,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["lua"], definition: lang_lua },
   { names: ["makefile"], definition: lang_makefile },
   { names: ["nginx"], definition: lang_nginx },
+  { names: ["nim"], definition: lang_nim },
   { names: ["ocaml"], definition: lang_ocaml },
   { names: ["perl"], definition: lang_perl },
   { names: ["powershell"], definition: lang_powershell },
