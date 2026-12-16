@@ -1,0 +1,12 @@
+# Terraform files on this machine (nvim-treesitter tests, tfk8s, rainbow-delimiters)
+/nix/store/0ns18jlhips4gsgpqma9rdxykfj6fp61-vimplugin-nvim-treesitter-0.10.0-unstable-2026-07-26/tests/indent/terraform/function_call.tf
+/nix/store/0ns18jlhips4gsgpqma9rdxykfj6fp61-vimplugin-nvim-treesitter-0.10.0-unstable-2026-07-26/tests/indent/terraform/multiline-comments.tf
+/nix/store/0ns18jlhips4gsgpqma9rdxykfj6fp61-vimplugin-nvim-treesitter-0.10.0-unstable-2026-07-26/tests/indent/terraform/multiple-attributes.tf
+/nix/store/22wgynxys0wkin1s3g38y9fghidikm0w-source/pkgs/by-name/tf/tfk8s/tests/sample1/output.tf
+/nix/store/0ns18jlhips4gsgpqma9rdxykfj6fp61-vimplugin-nvim-treesitter-0.10.0-unstable-2026-07-26/tests/indent/terraform/indent-in-multiline-tuples.tf
+/nix/store/0ns18jlhips4gsgpqma9rdxykfj6fp61-vimplugin-nvim-treesitter-0.10.0-unstable-2026-07-26/tests/indent/terraform/multiple-blocks.tf
+/nix/store/0ns18jlhips4gsgpqma9rdxykfj6fp61-vimplugin-nvim-treesitter-0.10.0-unstable-2026-07-26/tests/indent/terraform/indent-in-multiline-objects.tf
+/nix/store/0ns18jlhips4gsgpqma9rdxykfj6fp61-vimplugin-nvim-treesitter-0.10.0-unstable-2026-07-26/tests/indent/terraform/nested_blocks.tf
+/nix/store/82cpk7d25dmbfv8akqwdbp2ap8i32v90-nvim-treesitter-context-f3061339/test/lang/test.tf
+/nix/store/mmw1k9gblp9dy38nzr4rs9282gqsrmiq-rainbow-delimiters-nvim-a798325b/test/highlight/samples/terraform/basic.tf
+/nix/store/0ns18jlhips4gsgpqma9rdxykfj6fp61-vimplugin-nvim-treesitter-0.10.0-unstable-2026-07-26/tests/indent/terraform/no-indent-after-brace.tf
