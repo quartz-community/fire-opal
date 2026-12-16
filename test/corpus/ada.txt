@@ -1,0 +1,12 @@
+/nix/store/hk7bg0s404b6jv14l04dfym8pg10jwr3-zlib/contrib/ada/buffer_demo.adb
+/nix/store/hk7bg0s404b6jv14l04dfym8pg10jwr3-zlib/contrib/ada/mtest.adb
+/nix/store/hk7bg0s404b6jv14l04dfym8pg10jwr3-zlib/contrib/ada/read.adb
+/nix/store/hk7bg0s404b6jv14l04dfym8pg10jwr3-zlib/contrib/ada/test.adb
+/nix/store/hk7bg0s404b6jv14l04dfym8pg10jwr3-zlib/contrib/ada/zlib.adb
+/nix/store/hk7bg0s404b6jv14l04dfym8pg10jwr3-zlib/contrib/ada/zlib.ads
+/nix/store/hk7bg0s404b6jv14l04dfym8pg10jwr3-zlib/contrib/ada/zlib.gpr
+/nix/store/hk7bg0s404b6jv14l04dfym8pg10jwr3-zlib/contrib/ada/zlib-streams.adb
+/nix/store/hk7bg0s404b6jv14l04dfym8pg10jwr3-zlib/contrib/ada/zlib-streams.ads
+/nix/store/hk7bg0s404b6jv14l04dfym8pg10jwr3-zlib/contrib/ada/zlib-thin.adb
+/nix/store/hk7bg0s404b6jv14l04dfym8pg10jwr3-zlib/contrib/ada/zlib-thin.ads
+/nix/store/82cpk7d25dmbfv8akqwdbp2ap8i32v90-nvim-treesitter-context-f3061339/test/lang/test.adb
