@@ -113,7 +113,7 @@ function continueTokenizing(
   const list = newList();
   let node = list.head;
   for (const item of stream) node = addAfter(list, node, item);
-  const pending: Pending = [];
+  const pending: Pending = new Map();
   matchGrammar(
     text,
     list,
@@ -134,7 +134,7 @@ function continueTokenizing(
  * stack. The result is the same: an inside is tokenized on its own text alone, and the order
  * doesn't matter.
  */
-type Pending = Array<[token: Token, inside: Grammar]>;
+type Pending = Map<Token, Grammar>;
 
 function tokenizeInto(text: string, grammar: Grammar, pending: Pending): TokenStream {
   const list = newList();
@@ -143,13 +143,25 @@ function tokenizeInto(text: string, grammar: Grammar, pending: Pending): TokenSt
   return toArray(list);
 }
 
-/** `list` as a stream, after tokenizing every pending inside (and the insides those make). */
+/**
+ * `list` as a stream, after tokenizing the pending insides of the tokens in it (and the insides
+ * those make). Only tokens that are still in the stream: a token a later greedy match swallowed
+ * was made and queued, but its inside would be thrown away with it (rematch cascades make many).
+ */
 function finish(list: List, pending: Pending): TokenStream {
-  for (let entry = pending.pop(); entry; entry = pending.pop()) {
-    const [token, inside] = entry;
-    token.content = tokenizeInto(token.content as string, inside, pending);
+  const stream = toArray(list);
+  if (pending.size === 0) return stream;
+  const work: Array<string | Token> = [...stream];
+  for (let item = work.pop(); item !== undefined; item = work.pop()) {
+    if (typeof item === "string") continue;
+    const inside = pending.get(item);
+    if (!inside) continue;
+    pending.delete(item);
+    const content = tokenizeInto(item.content as string, inside, pending);
+    item.content = content;
+    for (const t of content) work.push(t);
   }
-  return toArray(list);
+  return stream;
 }
 
 /** Tokenizes `text` with `grammar`: Prism's `Prism.tokenize`. */
@@ -165,7 +177,7 @@ export function tokenize(text: string, grammar: Grammar): TokenStream {
 function tokenizeText(text: string, grammar: Grammar): TokenStream {
   const list = newList();
   addAfter(list, list.head, text);
-  const pending: Pending = [];
+  const pending: Pending = new Map();
   matchGrammar(text, list, resolve(grammar), list.head, 0, undefined, { map: undefined }, pending);
   return finish(list, pending);
 }
@@ -279,7 +291,7 @@ function matchGrammar(
         removeRange(list, removeFrom, removeCount);
 
         const wrapped = new Token(type, matchStr, alias, matchStr);
-        if (inside) pending.push([wrapped, inside]);
+        if (inside) pending.set(wrapped, inside);
         currentNode = addAfter(list, removeFrom, wrapped);
 
         if (after) addAfter(list, currentNode, after);
