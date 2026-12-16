@@ -1,0 +1,1 @@
+# No Prolog sources on this machine (searched /nix/store, /usr/share, ~ for .pl/.pro/.P/.plt/.prolog: only Perl and qmake/ProGuard .pro files); RosettaCode's Prolog solutions and Prism's fixtures make the corpus
