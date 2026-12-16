@@ -13255,5 +13255,902 @@
         "src/ui/render_engine.zig"
       ]
     }
+  ],
+  "nim": [
+    {
+      "repo": "nim-lang/Nim",
+      "sha": "7013a17423c127cda05ca8b9986a59ea1eaade07",
+      "paths": [
+        "ci/action.nim",
+        "lib/system/exceptions.nim",
+        "tests/async/tcallbacks.nim",
+        "tests/cpp/tmanual_exception.nim",
+        "tests/errmsgs/twrongcolon.nim",
+        "tests/ic/tsemdepswarmchain.nim",
+        "tests/manyloc/keineschweine/dependencies/genpacket/streams_enh.nim",
+        "tests/niminaction/Chapter6/WikipediaStats/race_condition.nim",
+        "tests/stdlib/mintsets.nim",
+        "tests/template/tmodulealias.nim"
+      ]
+    },
+    {
+      "repo": "zedeus/nitter",
+      "sha": "145ca9eb68d195a74598ae39a4d6da002b252c38",
+      "paths": [
+        "config.nims",
+        "src/experimental/parser.nim",
+        "src/experimental/parser/user.nim",
+        "src/experimental/types/session.nim",
+        "src/parser.nim",
+        "src/routes/broadcast.nim",
+        "src/routes/resolver.nim",
+        "src/routes/unsupported.nim",
+        "src/views/broadcast.nim",
+        "src/views/profile.nim"
+      ]
+    },
+    {
+      "repo": "WyattBlue/auto-editor",
+      "sha": "988078a1d0f1cb37eac89f05feb22c43755c1a68",
+      "paths": [
+        "ae.nimble",
+        "src/analyze/blackdetect.nim",
+        "src/cmds/info.nim",
+        "src/encoders.nim",
+        "src/ffmpeg.nim",
+        "src/lib/biquad.nim",
+        "src/lib/pausecut.nim",
+        "src/lib/xmllexer.nim",
+        "src/render/convolve.nim",
+        "src/resampler.nim"
+      ]
+    },
+    {
+      "repo": "PyAV-Org/PyAV",
+      "sha": "d6cbcd32e099461ee656fc8b8aa2a73318d5d2c1",
+      "paths": [
+        "av/_core.nim",
+        "av/audio/layout.nim",
+        "av/buffer.nim",
+        "av/container/input.nim",
+        "av/dictionary.nim",
+        "av/filter/link.nim",
+        "av/logging.nim",
+        "av/sidedata/encparams.nim",
+        "av/subtitles/stream.nim",
+        "av/video/frame.nim"
+      ]
+    },
+    {
+      "repo": "byt3bl33d3r/OffensiveNim",
+      "sha": "c056dc876870ac385159e2dc2a234984807e3236",
+      "paths": [
+        "src/Hook.nim",
+        "src/anti_debug_via_tls.nim",
+        "src/dynamic_shellcode_local_inject_bin.nim",
+        "src/execute_assembly_bin.nim",
+        "src/hardware_breakpoints.nim",
+        "src/local_pe_execution.nim",
+        "src/out_compressed_dll_bin.nim",
+        "src/rsrc_section_shellcode.nim",
+        "src/self_delete_bin.nim",
+        "src/ssdt_dump.nim"
+      ]
+    },
+    {
+      "repo": "oakes/vim_cubed",
+      "sha": "ea33fc71ae8d27351978e7e37057e69e3eb629e3",
+      "paths": ["src/common.nim", "src/core.nim", "src/data.nim", "src/vim3.nim", "vim3.nimble"]
+    },
+    {
+      "repo": "chvancooten/maldev-for-dummies",
+      "sha": "a596c7868a0ab1d53b567a7c483ad13ce4a2ab7b",
+      "paths": [
+        "Exercises/BONUS Exercise 1 - Basic Loader Without CreateThread/solutions/nim/BasicShellcodeLoaderNoCreateThread.nim",
+        "Exercises/BONUS Exercise 2 - Basic Injector With Dynamic Target/solutions/nim/BasicShellcodeInjectorDynamicTarget.nim",
+        "Exercises/BONUS Exercise 3 - Basic EDR Evasion/solutions/nim/BasicEDREvasion.nim",
+        "Exercises/BONUS Exercise 3 - Basic EDR Evasion/solutions/nim/syscalls.nim",
+        "Exercises/Exercise 1 - Basic Shellcode Loader/solutions/nim/BasicShellcodeLoader.nim",
+        "Exercises/Exercise 2 - Basic Shellcode Injector/solutions/nim/NimShellcodeInjector.nim",
+        "Exercises/Exercise 3 - Basic AV Evasion/solutions/nim/BasicAVEvasion.nim",
+        "Exercises/Exercise 3 - Basic AV Evasion/solutions/nim/Encrypt.nim"
+      ]
+    },
+    {
+      "repo": "dom96/jester",
+      "sha": "00f6536a27b8f308c2e1025f3792396a4d703711",
+      "paths": [
+        "jester.nim",
+        "jester.nimble",
+        "jester/patterns.nim",
+        "jester/private/errorpages.nim",
+        "jester/private/utils.nim",
+        "jester/request.nim",
+        "tests/alltest.nim",
+        "tests/alltest_router2.nim",
+        "tests/benchmark.nim",
+        "tests/closures.nim"
+      ]
+    },
+    {
+      "repo": "yglukhov/nimpy",
+      "sha": "b95e7cad8a40a2a3a6d2bb71b53669be684b63b1",
+      "paths": [
+        "config.nims",
+        "nimpy.nim",
+        "nimpy.nimble",
+        "nimpy/nim_py_marshalling.nim",
+        "nimpy/py_lib.nim",
+        "nimpy/py_nim_marshalling.nim",
+        "nimpy/py_types.nim",
+        "nimpy/py_utils.nim",
+        "nimpy/raw_buffers.nim",
+        "tests/config.nims"
+      ]
+    },
+    {
+      "repo": "ringabout/awesome-nim",
+      "sha": "02d49e68290cbe079622acbe66437781d71ca4c7",
+      "paths": ["example.nim"]
+    },
+    {
+      "repo": "mratsim/Arraymancer",
+      "sha": "544515d3f66d213d4044cf1de7d8582eb0c656da",
+      "paths": [
+        "arraymancer.nimble",
+        "src/arraymancer.nim",
+        "src/arraymancer/laser/primitives/matrix_multiplication/gemm_ukernel_generic.nim",
+        "src/arraymancer/ml/dimensionality_reduction/pca.nim",
+        "src/arraymancer/nn_primitives/nnp_activation.nim",
+        "src/arraymancer/tensor/accessors_macros_syntax.nim",
+        "src/arraymancer/tensor/init_cpu.nim",
+        "src/arraymancer/tensor/private/p_kernels_interface_opencl.nim",
+        "tests/manual_checks/allocator_regression_178_1st_part.nim",
+        "tests/tensor/test_accessors_slicer.nim"
+      ]
+    },
+    {
+      "repo": "nim-lang/nimble",
+      "sha": "ba823c47632ed3c3490e7d66ac15481d3f96a3b0",
+      "paths": [
+        ".github/canary/canary.nim",
+        "src/nimblepkg/downloadnim.nim",
+        "tests/buildInstall/pkgWithAfterHookOnly/pkgWithAfterHookOnly.nimble",
+        "tests/develop/pkg2/pkg2.nim",
+        "tests/fileurlfeature/fileurlfeature.nimble",
+        "tests/issue27/b/issue27b.nimble",
+        "tests/localdeps/localdeps.nimble",
+        "tests/packageStructure/z/correct.nim",
+        "tests/taskdeps/error/error.nimble",
+        "tests/testdump/testdump.nimble"
+      ]
+    },
+    {
+      "repo": "planety/prologue",
+      "sha": "2956ef2b2d03900c85770ec6a2a23c321c7e4acc",
+      "paths": [
+        "examples/basic/app.nim",
+        "examples/blog/urls.nim",
+        "examples/signedcookiesession/app.nim",
+        "src/prologue.nim",
+        "src/prologue/core/group.nim",
+        "src/prologue/middlewares/auth.nim",
+        "src/prologue/openapi/openapi.nim",
+        "tests/benchmark/b_logue.nim",
+        "tests/local/extend_context/tsimple.nim",
+        "tests/unit/tunit_cache/tunit_lrucache.nim"
+      ]
+    },
+    {
+      "repo": "metacraft-labs/codetracer",
+      "sha": "d29c0743b755bef5452f9dc4233f0e4a3deac50e",
+      "paths": [
+        "ci/hostfree/config.nims",
+        "src/common/terminal_graphics/cell_render.nim",
+        "src/ct/ui_selection.nim",
+        "src/frontend/config.nim",
+        "src/frontend/tui/app/input/modal_state.nim",
+        "src/frontend/tui/tests/test_event_log_virtualization.nim",
+        "src/frontend/viewmodel/app/isonim_app.nim",
+        "src/frontend/viewmodel/tests/manual/plat18_marshalling_probe.nim",
+        "src/frontend/viewmodel/tests/unit/test_verification_vm.nim",
+        "src/tests/cli/record_backend_selection_test.nim"
+      ]
+    },
+    {
+      "repo": "yglukhov/nimx",
+      "sha": "302ee6cb36f021a4298ff6e08ae7f1e186cc44be",
+      "paths": [
+        "editor/nakefile.nim",
+        "nimx/assets/json_loading.nim",
+        "nimx/cursor.nim",
+        "nimx/horizontal_list_view.nim",
+        "nimx/meta_extensions/serializers_gen.nim",
+        "nimx/private/font/js_glyph_provider.nim",
+        "nimx/private/windows/emscripten_window.nim",
+        "nimx/scroll_bar.nim",
+        "nimx/undo_manager.nim",
+        "tests/sample02_controls.nim"
+      ]
+    }
+  ],
+  "vhdl": [
+    {
+      "repo": "ghdl/ghdl",
+      "sha": "0a56e71121702794a1e03b659477eeca66442659",
+      "paths": [
+        "doc/quick_start/simulation/adder/adder.vhdl",
+        "testsuite/gna/issue1684/ent2.vhdl",
+        "testsuite/gna/issue2854/mwe-orig.vhdl",
+        "testsuite/gna/issue737/ent3.vhdl",
+        "testsuite/synth/issue1042/ent.vhdl",
+        "testsuite/synth/issue3215/tb.vhdl",
+        "testsuite/vests/vhdl-93/ashenden/compliant/ch_14_fg_14_05.vhd",
+        "testsuite/vests/vhdl-93/billowitch/compliant/tc2702.vhd",
+        "testsuite/vests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1291.vhd",
+        "testsuite/vests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc2942.vhd"
+      ]
+    },
+    {
+      "repo": "stnolting/neorv32",
+      "sha": "f79c0b668b6a6fb737e34e0da23851ddf12118a2",
+      "paths": [
+        "riscv-act/riscv_act_tb.vhd",
+        "rtl/core/neorv32_cfs.vhd",
+        "rtl/core/neorv32_cpu_alu_cfu.vhd",
+        "rtl/core/neorv32_cpu_control.vhd",
+        "rtl/core/neorv32_cpu_pmp.vhd",
+        "rtl/core/neorv32_dma.vhd",
+        "rtl/core/neorv32_neoled.vhd",
+        "rtl/core/neorv32_slink.vhd",
+        "rtl/core/neorv32_tracebuf.vhd",
+        "rtl/core/neorv32_xbus.vhd"
+      ]
+    },
+    {
+      "repo": "progranism/Open-Source-FPGA-Bitcoin-Miner",
+      "sha": "fd76bc932ae04be2b27be769871105c4678af9dc",
+      "paths": [
+        "projects/KC705_experimental/KC705_experimental.srcs/sources_1/ip/golden_ticket_fifo/blk_mem_gen_v8_0/blk_mem_axi_read_fsm.vhd",
+        "projects/KC705_experimental/KC705_experimental.srcs/sources_1/ip/golden_ticket_fifo/fifo_generator_v10_0/builtin/builtin_top_v6.vhd",
+        "projects/KC705_experimental/KC705_experimental.srcs/sources_1/ip/golden_ticket_fifo/fifo_generator_v10_0/ramfifo/clk_x_pntrs.vhd",
+        "projects/KC705_experimental/KC705_experimental.srcs/sources_1/ip/golden_ticket_fifo/fifo_generator_v10_0/ramfifo/wr_status_flags_as.vhd",
+        "projects/Kintex7_160T_experimental/Kintex7_160T_experimental.srcs/sources_1/ip/golden_ticket_fifo/fifo_generator_v10_0/builtin/builtin_extdepth_v6.vhd",
+        "projects/Kintex7_160T_experimental/Kintex7_160T_experimental.srcs/sources_1/ip/golden_ticket_fifo/fifo_generator_v10_0/fifo_generator_v10_0_defaults.vhd",
+        "projects/Kintex7_160T_experimental/Kintex7_160T_experimental.srcs/sources_1/ip/golden_ticket_fifo/fifo_generator_v10_0/ramfifo/wr_handshaking_flags.vhd",
+        "projects/VC707_experimental/VC707_experimental.srcs/sources_1/ip/golden_ticket_fifo/blk_mem_gen_v8_0/blk_mem_output_block.vhd",
+        "projects/VC707_experimental/VC707_experimental.srcs/sources_1/ip/golden_ticket_fifo/fifo_generator_v10_0/fifo16_patch/rgtw.vhd",
+        "projects/VC707_experimental/VC707_experimental.srcs/sources_1/ip/golden_ticket_fifo/fifo_generator_v10_0/ramfifo/updn_cntr.vhd"
+      ]
+    },
+    {
+      "repo": "open-logic/open-logic",
+      "sha": "5136eedce163fb23fecb647d7a00fc6861e4d6d0",
+      "paths": [
+        "doc/axi/slave/RbExample.vhd",
+        "src/base/vhdl/olo_base_cc_reset.vhd",
+        "src/base/vhdl/olo_base_ram_tdp.vhd",
+        "src/fix/vhdl/olo_fix_fir_dec_ser_chpar.vhd",
+        "src/fix/vhdl/olo_fix_saturate.vhd",
+        "test/axi/olo_axi_lite_slave/olo_axi_lite_slave_tb.vhd",
+        "test/base/olo_base_fifo_async/olo_base_fifo_async_tb.vhd",
+        "test/base/olo_base_wconv_n2m/olo_base_wconv_n2m_78_tb.vhd",
+        "test/fix/olo_fix_lin_approx/olo_fix_lin_approx_plain_tb.vhd",
+        "test/ft/olo_ft_ecc_encode/olo_ft_ecc_encode_tb.vhd"
+      ]
+    },
+    {
+      "repo": "VUnit/vunit",
+      "sha": "5d6ff35471fcd9e1441aadbc4717358c6b558984",
+      "paths": [
+        "docs/blog/src/vhdl_configuration/dff.vhd",
+        "docs/run/src/tb_stopping_failure.vhd",
+        "examples/vhdl/run/tb_magic_paths.vhd",
+        "tests/acceptance/artificial/vhdl/ent.vhd",
+        "tests/acceptance/dependencies/pkg.vhd",
+        "vunit/vhdl/com/src/com_deprecated.vhd",
+        "vunit/vhdl/data_types/src/integer_array_pkg-body.vhd",
+        "vunit/vhdl/dictionary/test/tb_dictionary.vhd",
+        "vunit/vhdl/string_ops/src/string_ops.vhd",
+        "vunit/vhdl/verification_components/src/stream_master_pkg.vhd"
+      ]
+    },
+    {
+      "repo": "hamsternz/FPGA_Webserver",
+      "sha": "5cd8b05b0a1453a2b57a532a9bcb87a938c50f2e",
+      "paths": [
+        "hdl/FPGA_webserver.vhd",
+        "hdl/arp/arp_tx_fifo.vhd",
+        "hdl/ethernet/ethernet_extract_header.vhd",
+        "hdl/icmp/icmp_handler.vhd",
+        "hdl/other/fifo_32.vhd",
+        "hdl/tcp/tcp_handler.vhd",
+        "hdl/tcp_engine/tcp_engine_content_memory.vhd",
+        "hdl/tx/tx_add_crc32.vhd",
+        "hdl/udp/udp_add_udp_header.vhd",
+        "hdl/udp/udp_test_source.vhd"
+      ]
+    },
+    {
+      "repo": "ikorb/gcvideo",
+      "sha": "bd32ad048ee386451670b35dc809468dd556917a",
+      "paths": [
+        "HDL/gcvideo_dvi/codegens/template-ucode.vhd",
+        "HDL/gcvideo_dvi/src/Deglitcher.vhd",
+        "HDL/gcvideo_dvi/src/TextOSD.vhd",
+        "HDL/gcvideo_dvi/src/ZPUSignalDiag.vhd",
+        "HDL/gcvideo_dvi/src/audio_spdif.vhd",
+        "HDL/gcvideo_dvi/src/convert_422_to_444.vhd",
+        "HDL/gcvideo_dvi/src/dvienc_defs.vhd",
+        "HDL/gcvideo_dvi/src/toplevel_gcdual.vhd",
+        "HDL/gcvideo_dvi/src/zpu_core_flex.vhd",
+        "HDL/gcvideo_lite/gcvideo_lite_xo2/source/component_defs.vhd"
+      ]
+    },
+    {
+      "repo": "TerosTechnology/vscode-terosHDL",
+      "sha": "2089ecb81292494e76c2bfa8f39b6bf6f580d0e0",
+      "paths": [
+        "server/vhdl_ls/0.84.0/vhdl_ls-x86_64-pc-windows-msvc/vhdl_libraries/ieee2008/fixed_float_types.vhdl",
+        "server/vhdl_ls/0.84.0/vhdl_ls-x86_64-pc-windows-msvc/vhdl_libraries/ieee2008/numeric_bit_unsigned.vhdl",
+        "server/vhdl_ls/0.84.0/vhdl_ls-x86_64-pc-windows-msvc/vhdl_libraries/synopsys/std_logic_unsigned.vhdl",
+        "server/vhdl_ls/0.84.0/vhdl_ls-x86_64-unknown-linux-musl/vhdl_libraries/ieee2008/math_real-body.vhdl",
+        "server/vhdl_ls/0.84.0/vhdl_ls-x86_64-unknown-linux-musl/vhdl_libraries/std/standard.vhd",
+        "tests/documenter/auto/vhdl/sample_2.vhd",
+        "tests/formatter/helpers/expected/case_3.vhdl",
+        "tests/template/expected_without_generic/vhdl_hdl_element_component.vhdl",
+        "tests/yosys/helpers/vhdl/counter_top.vhd",
+        "tests_impr/formatter/helpers/standalone/output_0.vhdl"
+      ]
+    },
+    {
+      "repo": "asicguy/gplgpu",
+      "sha": "35a79805f5eb4c9da4d5928c2941ed09ca29fa47",
+      "paths": [
+        "hdl/sim_lib/220pack.vhd",
+        "hdl/sim_lib/altera_primitives.vhd",
+        "hdl/sim_lib/arriagx_hssi_components.vhd",
+        "hdl/sim_lib/arriaiigz_hssi_components.vhd",
+        "hdl/sim_lib/cycloneiiils_components.vhd",
+        "hdl/sim_lib/hardcopyii_components.vhd",
+        "hdl/sim_lib/max_atoms.vhd",
+        "hdl/sim_lib/maxv_components.vhd",
+        "hdl/sim_lib/stratixgx_hssi_components.vhd",
+        "hdl/sim_lib/stratixiii_components.vhd"
+      ]
+    },
+    {
+      "repo": "kangyuzhe666/ZYNQ7010-7020_AD9363",
+      "sha": "f2f0a422ae954a154e1929b15962e26f9cdf078d",
+      "paths": [
+        "firmware/source project/pluto-7010clg400-user-ip/pluto/pluto.srcs/sources_1/bd/system/ip/system_axi_iic_main_0/synth/system_axi_iic_main_0.vhd",
+        "firmware/source project/pluto-7010clg400-user-ip/pluto/pluto.srcs/sources_1/bd/system/ip/system_fir_decimator_0/util_fir_dec.srcs/sources_1/ip/fir_decim/hdl/xbip_utils_v3_0_vh_rfs.vhd",
+        "firmware/source project/pluto-7010clg400-user-ip/pluto/pluto.srcs/sources_1/bd/system/ip/system_fir_decimator_0/util_fir_dec.srcs/sources_1/ip/fir_decim/synth/fir_decim.vhd",
+        "firmware/source project/pluto-7010clg400-user-ip/pluto/pluto.srcs/sources_1/bd/system/ip/system_fir_interpolator_0/util_fir_int.srcs/sources_1/ip/fir_interp/hdl/xbip_utils_v3_0_vh_rfs.vhd",
+        "firmware/source project/pluto-7010clg400-user-ip/pluto/pluto.srcs/sources_1/bd/system/ip/system_fir_interpolator_0/util_fir_int.srcs/sources_1/ip/fir_interp/synth/fir_interp.vhd",
+        "firmware/source project/pluto-7010clg400-user-ip/pluto/pluto.srcs/sources_1/bd/system/ip/system_sys_rstgen_0/synth/system_sys_rstgen_0.vhd",
+        "firmware/source project/pluto-7010clg400-user-ip/pluto/pluto.srcs/sources_1/bd/system/ipshared/0513/hdl/lib_pkg_v1_0_rfs.vhd",
+        "firmware/source project/pluto-7010clg400-user-ip/pluto/pluto.srcs/sources_1/bd/system/ipshared/66ea/hdl/axi_lite_ipif_v3_0_vh_rfs.vhd",
+        "firmware/source project/pluto-7010clg400-user-ip/pluto/pluto.srcs/sources_1/bd/system/ipshared/8842/hdl/proc_sys_reset_v5_0_vh_rfs.vhd",
+        "firmware/source project/pluto-7010clg400-user-ip/pluto/pluto.srcs/sources_1/bd/system/ipshared/a040/hdl/interrupt_control_v3_1_vh_rfs.vhd"
+      ]
+    },
+    {
+      "repo": "VLSI-EDA/PoC",
+      "sha": "8c39b2407a97ec81b8601c4b64e4d2e2141ab9cf",
+      "paths": [
+        "src/arith/arith.pkg.vhdl",
+        "src/bus/stream/stream_FrameGenerator.vhdl",
+        "src/dstruct/dstruct_deque.vhdl",
+        "src/io/io_PulseWidthModulation.vhdl",
+        "src/mem/sdram/sdram_ctrl_de0.vhdl",
+        "src/misc/sync/sync_Reset_Xilinx.vhdl",
+        "src/net/net_FrameChecksum.vhdl",
+        "src/xil/xil.pkg.vhdl",
+        "tb/common/my_config_ML605.vhdl",
+        "tb/mem/ocram/ocram_sp_tb.vhdl"
+      ]
+    },
+    {
+      "repo": "jofrfu/tinyTPU",
+      "sha": "7c9a732dfd1e305fbd86b41a6fb3146ea64693de",
+      "paths": [
+        "src/vhdl/AXI/TB_tinyTPU_v1_0_S00_AXI.vhd",
+        "src/vhdl/Activation/TB_ACTIVATION.vhdl",
+        "src/vhdl/Control_Unit/DSP_COUNTER.vhdl",
+        "src/vhdl/Control_Unit/TB_CONTROL_COORDINATOR.vhdl",
+        "src/vhdl/Instruction_FIFO/DIST_RAM.vhdl",
+        "src/vhdl/Instruction_FIFO/TB_INSTRUCTION_FIFO.vhdl",
+        "src/vhdl/MMU/MATRIX_MULTIPLY_UNIT.vhdl",
+        "src/vhdl/Register_File/TB_REGISTER_FILE.vhdl",
+        "src/vhdl/SDS/TB_SYSTOLIC_DATA_SETUP.vhdl",
+        "src/vhdl/TPU.vhdl"
+      ]
+    },
+    {
+      "repo": "twlostow/dsi-shield",
+      "sha": "c2b736c768863c3fb7325edf8cb14658922dde86",
+      "paths": [
+        "hdl/ip_cores/local/gc_glitch_filt.vhd",
+        "hdl/ip_cores/local/gc_shiftreg.vhd",
+        "hdl/ip_cores/local/gencores_pkg.vhd",
+        "hdl/ip_cores/local/generic_dpram_dualclock.vhd",
+        "hdl/ip_cores/local/generic_spram.vhd",
+        "hdl/ip_cores/local/inferred_async_fifo.vhd",
+        "hdl/ip_cores/local/lm32_ram.vhd",
+        "hdl/ip_cores/local/simple_uart_pkg.vhd",
+        "hdl/ip_cores/local/uart_async_tx.vhd",
+        "hdl/ip_cores/local/wb_slave_adapter.vhd"
+      ]
+    },
+    {
+      "repo": "the-aerospace-corporation/satcat5",
+      "sha": "58402dcbe64adc9c30d00c08edc20e3aef314ac6",
+      "paths": [
+        "examples/ac701_loopback/loopback_ac701_top.vhd",
+        "project/vivado/ipcores/wrap_port_serial_i2c_controller.vhd",
+        "sim/vhdl/config_timestamp_tb.vhd",
+        "sim/vhdl/mac_lookup_tb.vhd",
+        "sim/vhdl/router2_ipchksum_tb.vhd",
+        "src/vhdl/common/cfgbus_led.vhd",
+        "src/vhdl/common/fifo_packet.vhd",
+        "src/vhdl/common/port_adapter.vhd",
+        "src/vhdl/common/ptp_timestamp.vhd",
+        "src/vhdl/common/tcam_cache_nru2.vhd"
+      ]
+    },
+    {
+      "repo": "songshangru/BIT-CS-Learning",
+      "sha": "d89b106ddb2144cc2c33be5a107b07c57f87971d",
+      "paths": [
+        "大四/组成原理+汇编小学期/个人设计提交/单周期CPU源代码/SSR_CPU/single_cycle/single_cycle.cache/ip/2019.2/0a58b89f66623201/data_ram_sim_netlist.vhdl",
+        "大四/组成原理+汇编小学期/个人设计提交/单周期CPU源代码/SSR_CPU/single_cycle/single_cycle.ip_user_files/ip/data_ram/data_ram.vho",
+        "大四/组成原理+汇编小学期/个人设计提交/单周期CPU源代码/SSR_CPU/single_cycle/single_cycle.srcs/sources_1/new/ip/inst_rom/inst_rom.vho",
+        "大四/组成原理+汇编小学期/团队设计提交/接口控制器设计源代码/pipelinecpu/pipelinecpu.cache/ip/2019.2/37fd4037d4eb34d3/inst_rom_sim_netlist.vhdl",
+        "大四/组成原理+汇编小学期/团队设计提交/接口控制器设计源代码/pipelinecpu/pipelinecpu.cache/ip/2019.2/61ae6898a8c27183/inst_rom_sim_netlist.vhdl",
+        "大四/组成原理+汇编小学期/团队设计提交/接口控制器设计源代码/pipelinecpu/pipelinecpu.cache/ip/2019.2/8ac8f0097ac644dc/inst_rom_sim_netlist.vhdl",
+        "大四/组成原理+汇编小学期/团队设计提交/接口控制器设计源代码/pipelinecpu/pipelinecpu.cache/ip/2019.2/c45f5aa71cd83462/inst_rom_sim_netlist.vhdl",
+        "大四/组成原理+汇编小学期/团队设计提交/接口控制器设计源代码/pipelinecpu/pipelinecpu.cache/ip/2019.2/f8c64d91422e0ceb/inst_rom_sim_netlist.vhdl",
+        "大四/组成原理+汇编小学期/团队设计提交/接口控制器设计源代码/pipelinecpu/pipelinecpu.srcs/sources_1/new/ip/data_ram/data_ram_stub.vhdl",
+        "大四/组成原理+汇编小学期/团队设计提交/流水线CPU源代码/pipelinecpu_origin/pipelinecpu_origin.cache/ip/2019.2/e77f6459d38ac1e5/inst_rom_sim_netlist.vhdl"
+      ]
+    }
+  ],
+  "verilog": [
+    {
+      "repo": "YosysHQ/picorv32",
+      "sha": "ef203c2b0a3fb793280f5114941416c425c5b461",
+      "paths": [
+        "dhrystone/testbench.v",
+        "picosoc/hx8kdemo_tb.v",
+        "picosoc/picosoc.v",
+        "picosoc/spimemio.v",
+        "scripts/icestorm/example_tb.v",
+        "scripts/quartus/system_tb.v",
+        "scripts/smtbmc/axicheck2.v",
+        "scripts/smtbmc/tracecmp.v",
+        "scripts/torture/testbench.v",
+        "scripts/vivado/tabtest.v"
+      ]
+    },
+    {
+      "repo": "steveicarus/iverilog",
+      "sha": "bf28ba1fc08cfb9dbf51dd9d2ce6502e2b48ebb8",
+      "paths": [
+        "driver/hello_world.v",
+        "ivtest/ivltests/br_gh1180b.v",
+        "ivtest/ivltests/constfunc_do_while_disable.v",
+        "ivtest/ivltests/memsynth9.v",
+        "ivtest/ivltests/pr1867161b.v",
+        "ivtest/ivltests/pr820.v",
+        "ivtest/ivltests/setuphold_hdl_constants.v",
+        "ivtest/ivltests/sv_class_queue_prop_elem.v",
+        "ivtest/ivltests/sv_queue_real_fail.v",
+        "ivtest/ivltests/test_bufif1.v"
+      ]
+    },
+    {
+      "repo": "The-OpenROAD-Project/OpenROAD",
+      "sha": "a9d756c9325244dfc8cc2a8e45f1003ba9d8b9b1",
+      "paths": [
+        "openroad/cgt/test/countdown_asap7.v",
+        "openroad/dbSta/test/cpp/hier_cases/bx_constants_assign_out_sub.v",
+        "openroad/dbSta/test/cpp/hier_cases/bx_naming_escaped_d2_inst_kw.v",
+        "openroad/dbSta/test/cpp/hier_cases/bx_port_rewiring_offset_port_range_ascending.v",
+        "openroad/dbSta/test/cpp/hier_cases/bx_topology_uniq_cell_collision.v",
+        "openroad/dbSta/test/cpp/hier_cases/gen_d2_bus_slice_gated_plain.v",
+        "openroad/dbSta/test/cpp/hier_cases/gen_d4_bus_split_partial_slash.v",
+        "openroad/dbSta/test/cpp/hier_cases/s2_portwiring_outbus_alias_assign_d2.v",
+        "openroad/dbSta/test/cpp/hier_cases/wb_dbsta_link_escslash_port_tail_iodir.v",
+        "openroad/rsz/test/cpp/TestBufferRemoval3_9.v"
+      ]
+    },
+    {
+      "repo": "alexforencich/verilog-ethernet",
+      "sha": "77320a9471d19c7dd383914bc049e02d9f4f1ffb",
+      "paths": [
+        "example/520N_MX/fpga_10g/rtl/eth_xcvr_phy_quad_wrapper.v",
+        "example/DE5-Net/fpga/rtl/debounce_switch.v",
+        "example/KC705/fpga_gmii/rtl/debounce_switch.v",
+        "example/S10MX_DK/fpga_10g/rtl/fpga_core.v",
+        "example/fb2CG/fpga_25g/rtl/eth_xcvr_phy_wrapper.v",
+        "lib/axis/tb/test_axis_async_frame_fifo.v",
+        "rtl/arp_eth_rx.v",
+        "rtl/ip_arb_mux.v",
+        "rtl/xgmii_baser_dec_64.v",
+        "tb/test_eth_mac_1g_rgmii_fifo.v"
+      ]
+    },
+    {
+      "repo": "SI-RISCV/e200_opensource",
+      "sha": "7fd27944f84cdc1a7162950cde173a43ee05ba19",
+      "paths": [
+        "fpga/artydevkit/src/clkdivider.v",
+        "rtl/e203/core/e203_defines.v",
+        "rtl/e203/core/e203_exu_csr.v",
+        "rtl/e203/core/e203_itcm_ctrl.v",
+        "rtl/e203/general/sirv_1cyc_sram_ctrl.v",
+        "rtl/e203/perips/sirv_AsyncResetReg.v",
+        "rtl/e203/perips/sirv_clint.v",
+        "rtl/e203/perips/sirv_pwm16.v",
+        "rtl/e203/perips/sirv_qspi_media_1.v",
+        "rtl/e203/perips/sirv_tlfragmenter_qspi_1.v"
+      ]
+    },
+    {
+      "repo": "darklife/darkriscv",
+      "sha": "09cd936333fddd2183ee006b6874e297033dc25d",
+      "paths": [
+        "boards/colorlighti5/pll_ref_25MHz.v",
+        "boards/de10nano_cyclonev_mister/rtl/pll/pll_0002.v",
+        "boards/de10nano_cyclonev_mister/sys/i2c.v",
+        "boards/de10nano_cyclonev_mister/sys/pll_audio/pll_audio_0002.v",
+        "boards/de10nano_cyclonev_mister/sys/pll_hdmi/pll_hdmi_0002.v",
+        "boards/de10nano_cyclonev_mister/sys/sys_top.v",
+        "boards/max1000_max10/pll_bb.v",
+        "rtl/darkbridge.v",
+        "rtl/darkram.v",
+        "rtl/lib/sdram/mt48lc16m16a2_ctrl.v"
+      ]
+    },
+    {
+      "repo": "corundum/corundum",
+      "sha": "1ca0151b97af85aa5dd306d74b6bcec65904d2ce",
+      "paths": [
+        "fpga/app/dma_bench/rtl/dma_bench.v",
+        "fpga/lib/axi/rtl/axil_adapter.v",
+        "fpga/lib/eth/example/ExaNIC_X10/fpga/rtl/fpga.v",
+        "fpga/lib/eth/example/VCU118/fpga_25g/rtl/eth_xcvr_phy_quad_wrapper.v",
+        "fpga/lib/eth/lib/axis/tb/test_axis_ram_switch_4x4_64_64.v",
+        "fpga/lib/eth/rtl/udp_complete_64.v",
+        "fpga/lib/pcie/example/520N_MX/fpga/rtl/fpga_core.v",
+        "fpga/lib/pcie/example/VCU108/fpga_axi/rtl/axi_ram.v",
+        "fpga/lib/pcie/rtl/pcie_tlp_demux_bar.v",
+        "fpga/mqnic/DE10_Agilex/fpga_100g/rtl/eth_mac_dual_wrapper.v"
+      ]
+    },
+    {
+      "repo": "nvdla/hw",
+      "sha": "8e06b1b9d85aab65b40d43d08eec5ea4681ff715",
+      "paths": [
+        "verif/sim_vivado/timescale.v",
+        "vmod/nvdla/car/NV_NVDLA_ssync3d.v",
+        "vmod/nvdla/cdp/NV_NVDLA_CDP_RDMA_eg.v",
+        "vmod/nvdla/glb/NV_NVDLA_GLB_ic.v",
+        "vmod/nvdla/pdp/NV_NVDLA_PDP_CORE_preproc.v",
+        "vmod/nvdla/rubik/NV_NVDLA_RUBIK_slcg.v",
+        "vmod/nvdla/sdp/NV_NVDLA_SDP_WDMA_dmaif.v",
+        "vmod/rams/model/RAMPDP_32X224_GL_M1_D2.v",
+        "vmod/rams/synth/nv_ram_rwsp_160x514_logic.v",
+        "vmod/vlibs/HLS_fp17_to_fp16.v"
+      ]
+    },
+    {
+      "repo": "alexforencich/verilog-axi",
+      "sha": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53",
+      "paths": [
+        "rtl/arbiter.v",
+        "rtl/axi_cdma_desc_mux.v",
+        "rtl/axi_dma_wr.v",
+        "rtl/axi_ram_wr_if.v",
+        "rtl/axi_vfifo_raw.v",
+        "rtl/axil_cdc_wr.v",
+        "rtl/axil_reg_if.v",
+        "tb/test_axi_adapter_32_16.v",
+        "tb/test_axi_dma_32_32.v",
+        "tb/test_axi_interconnect_4x4.v"
+      ]
+    },
+    {
+      "repo": "pConst/basic_verilog",
+      "sha": "2654273b2c4e556a98e806f3a19b52c9b3c74614",
+      "paths": [
+        "Advanced Synthesis Cookbook/arbitration/arbiter.v",
+        "Advanced Synthesis Cookbook/communication/gearbox_66_40.v",
+        "Advanced Synthesis Cookbook/crc/crc32_dat32.v",
+        "Advanced Synthesis Cookbook/debug/temp_sense_s5.v",
+        "Advanced Synthesis Cookbook/ethernet_fec/fec_rot_8.v",
+        "Advanced Synthesis Cookbook/random/lfsr.v",
+        "Advanced Synthesis Cookbook/translation/bin_to_dec_tb.v",
+        "benchmark_projects/ise_benchmark/dynamic_delay.v",
+        "pacoblaze-2.2/pacoblaze/pacoblaze/blockram.v",
+        "pacoblaze-2.2/pacoblaze/pacoblaze_idu_tb.v"
+      ]
+    },
+    {
+      "repo": "XUANTIE-RV/wujian100_open",
+      "sha": "83e297583bb3454b688f9f27d6bc20ff3276ad32",
+      "paths": [
+        "case/addr_map/map_test.v",
+        "case/usi_spi/usi_spi_test.v",
+        "soc/apb0.v",
+        "soc/common.v",
+        "soc/params/apb0_params.v",
+        "soc/pwm.v",
+        "soc/sim_lib/STD_CELL.v",
+        "soc/tim.v",
+        "soc/tim5.v",
+        "soc/wdt.v"
+      ]
+    },
+    {
+      "repo": "riscv-mcu/e203_hbirdv2",
+      "sha": "9f3e34f337f5d0a1236a285871ffa2032491617a",
+      "paths": [
+        "fpga/ddr200t/src/system.v",
+        "rtl/e203/core/e203_exu.v",
+        "rtl/e203/core/e203_exu_excp.v",
+        "rtl/e203/core/e203_itcm_ram.v",
+        "rtl/e203/general/sirv_1cyc_sram_ctrl.v",
+        "rtl/e203/perips/apb_adv_timer/input_stage.v",
+        "rtl/e203/perips/apb_spi_master/spi_master_controller.v",
+        "rtl/e203/perips/sirv_AsyncResetRegVec_36.v",
+        "rtl/e203/perips/sirv_flash_qspi_top.v",
+        "rtl/e203/perips/sirv_repeater_6.v"
+      ]
+    },
+    {
+      "repo": "olofk/serv",
+      "sha": "f200eb2ed7b69ac1c6b8eddd47654522aeee5ce8",
+      "paths": [
+        "bench/servant_sim.v",
+        "rtl/serv_bufreg2.v",
+        "rtl/serv_mem_if.v",
+        "rtl/serv_top.v",
+        "servant/servant_ax309_clock_gen.v",
+        "servant/servant_gmm7550.v",
+        "servant/servant_orangecrab.v",
+        "servant/servant_timer.v",
+        "servant/servde1_soc_revF_clock_gen.v",
+        "servant/servive_clock_gen.v"
+      ]
+    },
+    {
+      "repo": "ufrisk/pcileech-fpga",
+      "sha": "fc3dbbe1317e3805a74a0ad25dba54fa2adb73ff",
+      "paths": [
+        "sp605_ft601/pcileech_fifo.v",
+        "sp605_ft601/pcileech_fifo_ram.v",
+        "sp605_ft601/pcileech_ft601.v",
+        "sp605_ft601/pcileech_mux.v",
+        "sp605_ft601/pcileech_pcie.v",
+        "sp605_ft601/pcileech_top.v"
+      ]
+    },
+    {
+      "repo": "ultraembedded/riscv",
+      "sha": "7ae6f803e30f78c6ea3121e73c3adf50ff912730",
+      "paths": [
+        "core/riscv/riscv_alu.v",
+        "core/riscv/riscv_decode.v",
+        "core/riscv/riscv_exec.v",
+        "core/riscv/riscv_mmu.v",
+        "core/riscv/riscv_trace_sim.v",
+        "top_cache_axi/src_v/dcache_axi_axi.v",
+        "top_cache_axi/src_v/dcache_if_pmem.v",
+        "top_cache_axi/src_v/icache_data_ram.v",
+        "top_tcm_axi/src_v/dport_mux.v",
+        "top_tcm_axi/src_v/tcm_mem_ram.v"
+      ]
+    }
+  ],
+  "visual-basic": [
+    {
+      "repo": "Meloong-Git/PCL",
+      "sha": "6141c93e6044d78d28e9d59b539cc87975f08dad",
+      "paths": [
+        "Plain Craft Launcher 2/Application.xaml.vb",
+        "Plain Craft Launcher 2/Controls/MyExtraTextButton.xaml.vb",
+        "Plain Craft Launcher 2/Controls/MyPageLeft.vb",
+        "Plain Craft Launcher 2/Controls/MyTextButton.vb",
+        "Plain Craft Launcher 2/Modules/Minecraft/ModCrash.vb",
+        "Plain Craft Launcher 2/Modules/ModSecret.vb",
+        "Plain Craft Launcher 2/Pages/PageDownload/ModDownloadLib.vb",
+        "Plain Craft Launcher 2/Pages/PageDownload/Resource/PageResource.xaml.vb",
+        "Plain Craft Launcher 2/Pages/PageLaunch/PageLaunchRight.xaml.vb",
+        "Plain Craft Launcher 2/Pages/PageOther/PageOtherHelpDetail.xaml.vb"
+      ]
+    },
+    {
+      "repo": "IridiumIO/CompactGUI",
+      "sha": "a71142fdc7945b51153862b7d2ba2ce4f46b5f03",
+      "paths": [
+        "CompactGUI.Watcher/BackgroundCompactor.vb",
+        "CompactGUI/AssemblyInfo.vb",
+        "CompactGUI/Components/LiveBlurBackground.vb",
+        "CompactGUI/Messages/WatcherAddedFolderToQueueMessage.vb",
+        "CompactGUI/Models/NewModels/CompressionOptions.vb",
+        "CompactGUI/Models/SteamSubmissionData.vb",
+        "CompactGUI/Services/SettingsService.vb",
+        "CompactGUI/ViewModels/DatabaseViewModel.vb",
+        "CompactGUI/ViewModels/SteamMonitorViewModel.vb",
+        "CompactGUI/Views/Pages/HomePage.xaml.vb"
+      ]
+    },
+    {
+      "repo": "Lake1059/FFmpegFreeUI",
+      "sha": "9f3aa3489866d1357f7009976dd37b748b99c160",
+      "paths": [
+        "FFmpegFreeUI/ApplicationEvents.vb",
+        "FFmpegFreeUI/功能/Agent 智能体/Agent能力缓存_v6.vb",
+        "FFmpegFreeUI/功能/插件管理.vb",
+        "FFmpegFreeUI/功能/预设系统/开发者内置预设_v6.vb",
+        "FFmpegFreeUI/界面 v6 主页面/Form_v6_媒体信息.vb",
+        "FFmpegFreeUI/界面 v6 参数面板/Form_v6_参数面板_元数据.vb",
+        "FFmpegFreeUI/界面 v6 参数面板/Form_v6_参数面板_流自定义参数.Designer.vb",
+        "FFmpegFreeUI/界面 v6 参数面板/Form_v6_参数面板_视频帧服务器.vb",
+        "FFmpegFreeUI/界面 v6 参数面板/Form_v6_媒体流选择器.Designer.vb",
+        "FFmpegFreeUI/界面 v6 设置/Form_v6_设置_性能调度.Designer.vb"
+      ]
+    },
+    {
+      "repo": "ChrisAnd1998/TaskbarX",
+      "sha": "4bc446c147c116c140689ca3de84a336bb29d338",
+      "paths": [
+        "TaskbarX Configurator/TaskbarX Configurator/Application.xaml.vb",
+        "TaskbarX Configurator/TaskbarX Configurator/Easings.vb",
+        "TaskbarX Configurator/TaskbarX Configurator/MainWindow.xaml.vb",
+        "TaskbarX Configurator/TaskbarX Configurator/My Project/AssemblyInfo.vb",
+        "TaskbarX Configurator/TaskbarX Configurator/My Project/Resources.Designer.vb",
+        "TaskbarX Configurator/TaskbarX Configurator/My Project/Settings.Designer.vb",
+        "TaskbarX/TaskbarX/Easings.vb",
+        "TaskbarX/TaskbarX/MSAA.vb",
+        "TaskbarX/TaskbarX/Main.vb",
+        "TaskbarX/TaskbarX/My Project/Application.Designer.vb"
+      ]
+    },
+    {
+      "repo": "kimmknight/remoteapptool",
+      "sha": "9c97cbde54af99026146341f083fcfe0750d0510",
+      "paths": [
+        "LockChecker/LockCheck.vb",
+        "RDP2MSI/My Project/Application.Designer.vb",
+        "RDP2MSILib/My Project/Application.Designer.vb",
+        "RDPFileLib/My Project/Application.Designer.vb",
+        "RDPSign/My Project/Application.Designer.vb",
+        "remoteapp-tool/ApplicationEvents.vb",
+        "remoteapp-tool/My Project/AssemblyInfo.vb",
+        "remoteapp-tool/RDPOptionsWindow.vb",
+        "remoteapp-tool/RemoteAppEditWindow.Designer.vb",
+        "remoteapp-tool/RemoteAppHostOptions.Designer.vb"
+      ]
+    },
+    {
+      "repo": "staxrip/staxrip",
+      "sha": "2283bfd0a892542feecdbb813b1fcda144f7d610",
+      "paths": [
+        "Source/Controls/CommandLineControl.vb",
+        "Source/Encoding/NVEnc.vb",
+        "Source/Forms/AppsForm.vb",
+        "Source/Forms/EventCommandEditor.vb",
+        "Source/Forms/ProfilesForm.vb",
+        "Source/General/Audio.vb",
+        "Source/General/Mathf.vb",
+        "Source/My Project/Application.Designer.vb",
+        "Source/UI/Criteria/Criteria.vb",
+        "Source/UI/MenuTemplateForm.vb"
+      ]
+    },
+    {
+      "repo": "AAndyProgram/SCrawler",
+      "sha": "161e53f6562d60595680c2f0c21b527189db7c40",
+      "paths": [
+        "SCrawler.Plugin.LPSG/Declarations.vb",
+        "SCrawler.PluginProvider/Objects/PropertyData.vb",
+        "SCrawler.YouTube/Controls/PlaylistArrayForm.vb",
+        "SCrawler.YouTube/Objects/YouTubeMediaContainerBase.vb",
+        "SCrawler/API/Bluesky/EditorExchangeOptions.vb",
+        "SCrawler/API/PathPlugin/UserData.vb",
+        "SCrawler/API/TikTok/SiteSettings.vb",
+        "SCrawler/Download/Automation/AutoDownloaderPauseButtons.vb",
+        "SCrawler/Download/Groups/GroupParameters.vb",
+        "SCrawler/Editors/SiteSelectionForm.Designer.vb"
+      ]
+    },
+    {
+      "repo": "PeterStrick/ViVeTool-GUI",
+      "sha": "880ff2369575c0adc5d0752d9ec3104ad6095219",
+      "paths": [
+        "ViVeTool-GUI.FeatureScanner/ApplicationEvents.vb",
+        "ViVeTool-GUI.FeatureScanner/GlobalSuppressions.vb",
+        "ViVeTool-GUI.FeatureScanner/My Project/AssemblyInfo.vb",
+        "ViVeTool-GUI.FeatureScanner/My Project/Settings.Designer.vb",
+        "ViVeTool-GUI.FeatureScanner/ScannerUI.vb",
+        "vivetool-gui/AboutAndSettings.vb",
+        "vivetool-gui/CrashReporter.vb",
+        "vivetool-gui/GUI.vb",
+        "vivetool-gui/My Project/Application.Designer.vb",
+        "vivetool-gui/My Project/Resources.Designer.vb"
+      ]
+    },
+    {
+      "repo": "Fleex255/PolicyPlus",
+      "sha": "e26bca2f190902189933e1e6e75db2bceac8306a",
+      "paths": [
+        "PolicyPlus/AdmlFile.vb",
+        "PolicyPlus/DetailAdmx.vb",
+        "PolicyPlus/DownloadAdmx.Designer.vb",
+        "PolicyPlus/EditPolMultiStringData.vb",
+        "PolicyPlus/ExportReg.Designer.vb",
+        "PolicyPlus/FindByText.vb",
+        "PolicyPlus/InspectSpolFragment.Designer.vb",
+        "PolicyPlus/LoadedProducts.vb",
+        "PolicyPlus/OpenAdmxFolder.Designer.vb",
+        "PolicyPlus/OpenUserRegistry.vb"
+      ]
+    },
+    {
+      "repo": "frk1/hazedumper",
+      "sha": "98bd9be535932c6531024d61bfc71fa2a8ffac94",
+      "paths": ["csgo.vb"]
+    },
+    {
+      "repo": "CodingWonders/DISMTools",
+      "sha": "f39986afa5cf78b0f5c55ad433713c00194260c3",
+      "paths": [
+        "ApplicationEvents.vb",
+        "Elements/SearchBox.vb",
+        "My Project/Resources.Designer.vb",
+        "Panels/Get_Ops/FilterAssistants/CapabilityFilterAssistantDialog.vb",
+        "Panels/Img_Ops/Capabilities/RemCapabilities.vb",
+        "Panels/Img_Ops/ImgIndexDelete.Designer.vb",
+        "Panels/Img_Ops/Unattend/ApplyUnattendFile.vb",
+        "Tools/AutoReloadService/My Project/Resources.Designer.vb",
+        "Tools/DynaViewer/My Project/Resources.Designer.vb",
+        "Tools/StarterScriptEditor/Utilities/AIHelper.vb"
+      ]
+    },
+    {
+      "repo": "basildane/WakeOnLAN",
+      "sha": "90fa776938e07337f872afd9149e33b85bed74e3",
+      "paths": [
+        "AboutBox.Designer.vb",
+        "Console/WakeOnLanC/My Project/Application.Designer.vb",
+        "EventLogViewer/EventLogViewer.vb",
+        "History.vb",
+        "Machines/My Project/Settings.Designer.vb",
+        "Property/OptionProperties.de.Designer.vb",
+        "Report/MachinesDS.Designer.vb",
+        "Report/ReportViewer.Designer.vb",
+        "Resources/Strings/Strings.ru.Designer.vb",
+        "Schedule/Schedule.Designer.vb"
+      ]
+    },
+    {
+      "repo": "NYAN-x-CAT/Lime-RAT",
+      "sha": "87e189781c0aef0e84cabe2f8c2e7d8f5143e594",
+      "paths": [
+        "Project/Client/C_AntiVM.vb",
+        "Project/Plugins/CRYP/Main.vb",
+        "Project/Plugins/DEC/Main.vb",
+        "Project/Plugins/DET/My Project/AssemblyInfo.vb",
+        "Project/Plugins/KLG/Main.vb",
+        "Project/Plugins/LOCS/My Project/Settings.Designer.vb",
+        "Project/Plugins/PERS/My Project/Settings.Designer.vb",
+        "Project/Plugins/RDP/My Project/Resources.Designer.vb",
+        "Project/Plugins/XMR/My Project/AssemblyInfo.vb",
+        "Project/Server/Forms/Floods.Designer.vb"
+      ]
+    }
   ]
 }
