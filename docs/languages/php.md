@@ -96,10 +96,25 @@ tokens, placeholders), the file restored from the copy:
 | greedy search: a remembered run claims no match at its end (memo)                       | random, long random tokens, real files                       |
 | attribute memo: positions after the last closing `]` keep it                            | long random tokens (the suite's)                             |
 | `<?php` without the space after it                                                      | `delimiter[0]`, random and long random tokens                |
+| return type: no spaces skipped after the nullable `?` (`): ? int`)                      | `keyword[2]`, `class-name[12]`, `[13]`, random tokens        |
+
+The return-type plant survived until the pieces had spaces between `?` and the type (`): ? int`,
+`): ? Foo`, `):?\n\Foo\Bar`, `): ?\tarray`); the pieces only had `): ?string`.
+
+Two planted changes survive and are equivalent (they change no result):
+
+- `docTypeEnd` without the `\b` before a type word (`(?:\b[a-zA-Z]\w*|[|\\[\]])+`): a type word
+  starts after the tag's `\s+` (`afterDocTag` returns the position after it), after one of
+  `| \ [ ]`, or after a whole word that `wordEnd` consumed; none is a word character, so the
+  `\b` always holds. The check stays, as the regex has it.
+- `greedySearch` keeping the first stored run instead of the last search's: a run (no match from
+  its start up to its end, a match at its end) is a fact about the text whatever `from` was, so
+  a stale run only makes later searches longer, never different. The growth tests don't catch it
+  either (`\A|` stays under 10x with it).
 
 ## Growth
 
-`scripts/growth.ts php 8 400` (in `check-language.ts`): 0 of 891 inputs grow faster than 8x.
+`scripts/growth.ts php 8 400` (in `check-language.ts`): 0 of 896 inputs grow faster than 8x.
 Found and fixed on the way:
 
 - `A\B |xor` repeated (16k: ours 124 ms, 14.3x; Prism 127 ms, 12.6x): each qualified name after
@@ -145,9 +160,25 @@ repeats in `php.test.ts`):
 | `#["'`         | 32 / 182 ms      | 511 / 8,053 ms    |
 | `"$a'`         | 31 / 188 ms      | 497 / 8,027 ms    |
 | `"#[a]'`       | 15 / 83 ms       | 230 / 3,585 ms    |
+| `` `'" ``      | 203 / 525 ms     | 3,259 / 13,114 ms |
+| `"{$'`         | 52 / 194 ms      | 808 / 5,970 ms    |
+| `<?'"`         | 50 / 239 ms      | 809 / 11,616 ms   |
+| `"{$a'`        | 33 / 120 ms      | 511 / 4,797 ms    |
+| `"<<<A\n'`     | 20 / 8,684 ms    | 278 ms / not run  |
+| `'<<<A\n"`     | 19 / 8,575 ms    | 275 ms / not run  |
+| `<<<A\n"'`     | 20 ms / 9.3 s    | 272 ms / > 10 min |
+| `"<?php '`     | 14 / 51 ms       | 213 / 1,553 ms    |
 
 Variants behave alike (`'"`, `` `' ``, `'"x`, `"x'`, `"/*'`, `'$a"`). The growth search's random
-pairs miss them (found by hand).
+pairs miss them (found by hand; the last eight rows by a reviewer). `` `'" `` is the slowest input
+known: three quotes give two cascades per unit. Where the time goes (`--cpu-prof`, 16k): 70% in
+`matchGrammar`'s node walk (`core/tokenize.ts`, Prism's algorithm), a few percent in PHP's
+matchers, so it is the engine's cost; making it linear needs a single-pass stage that reproduces
+the cascades' result (as for JSON's `/*/*"a`). A heredoc start (`<<<A` then a line break) before
+a quote makes Prism much slower (9 s at 4k; its heredoc pattern scans every line to the end on
+each rematch) but not ours (heredoc lines are memoized). Ours: in-process, best of 3 after a
+warm-up; Prism: one run (the 16k heredoc rows were not run, the reviewer stopped `<<<A\n"'` after
+10 minutes).
 
 `A\B |xor` repeated is linear in the matchers now but still quadratic at large sizes (64k →
 256k: 34 → 380 ms CPU, 11x): in each rematch a greedy pattern whose next match is at the end of
@@ -158,7 +189,7 @@ same in Prism). That is the engine's (and Prism's) cost, not a matcher's; it is 
 ## Speed
 
 `check-language.ts php` (187 corpus files, 1.0M characters, same process, alternating):
-`{"coldMs":{"ours":263.6,"prism":132.2},"warmMs":{"ours":166.7,"prism":92.3},"warmRatio":1.81}`.
+`{"coldMs":{"ours":203.4,"prism":118},"warmMs":{"ours":152.9,"prism":86.3},"warmRatio":1.77}`.
 Most of the time goes to the word-scanning patterns (13 of them walk every word of a block) and
 the greedy searches; the corpus runs through the placeholder path (markup, then each block).
 

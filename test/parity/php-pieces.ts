@@ -368,6 +368,12 @@ export const PIECES = [
   "): Foo",
   "): \\Foo\\Bar",
   "): ?\\Foo",
+  // spaces after the nullable `?` (`\)\s*:\s*(?:\?\s*)?`)
+  "): ? int",
+  "): ? Foo",
+  "):?\n\\Foo\\Bar",
+  "): ?\tarray",
+  ") : ?  static",
   "): static",
   "): never",
   "): false|null",

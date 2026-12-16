@@ -124,7 +124,25 @@ describe("PHP: tokenizing time grows linearly", () => {
 // Prism's rematch cascades (quadratic in Prism's algorithm itself, see docs/languages/php.md):
 // the tokens have to be Prism's at every length.
 describe("PHP: rematch cascades give Prism's tokens", () => {
-  for (const unit of ["\"'", '`"', "\"'x", "/*\"'", "#[\"'", "\"$a'", "\"#[a]'", "A\\B |xor"]) {
+  for (const unit of [
+    "\"'",
+    '`"',
+    "\"'x",
+    "/*\"'",
+    "#[\"'",
+    "\"$a'",
+    "\"#[a]'",
+    "A\\B |xor",
+    // three quotes, interpolations, PHP blocks and heredoc starts between the quotes
+    "`'\"",
+    "\"{$'",
+    "\"{$a'",
+    "<?'\"",
+    "\"<?php '",
+    "<<<A\n\"'",
+    "\"<<<A\n'",
+    "'<<<A\n\"",
+  ]) {
     it(`${JSON.stringify(unit)} repeated`, () => {
       for (const n of [1, 2, 5, 300]) {
         const r = compareLanguage(unit.repeat(n), php, "php");
