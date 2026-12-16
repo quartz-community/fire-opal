@@ -6,6 +6,8 @@
 // - files from GitHub repositories at pinned commits, listed in test/corpus/github.json (Prism id
 //   -> repositories, commits, paths: Obsidian themes' SCSS, LaTeX from Obsidian plugins, well-known
 //   projects' Makefiles), into .corpus/github/<id>/<repo>/<path>.
+// - Prism v1.30.0's own test fixtures (tests/languages/<id>/*.test), their code into
+//   .corpus/prism/<id>/.
 // Usage: tsx scripts/fetch-corpus.ts [prism ids…]   (default: the mapped languages we have)
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -108,3 +110,42 @@ async function worker() {
 const total = jobs.length;
 await Promise.all(Array.from({ length: 16 }, worker));
 console.log(`GitHub files: ${total - failed} fetched, ${failed} failed`);
+
+// -------------------------------------------------------------- Prism's own test fixtures
+
+/** PrismJS v1.30.0 (the version Obsidian bundles): its tests/languages/<id>/*.test fixtures. */
+export const PRISM_COMMIT = "76dde18a575831c91491895193f56081ac08b0c5";
+const prismRepo = path.join(root, ".corpus/prism-repo");
+const prismOut = path.join(root, ".corpus/prism");
+const gitIn = (cwd: string, a: string[]) => {
+  const r = spawnSync("git", a, { cwd, encoding: "utf8", timeout: 600_000 });
+  if (r.status !== 0) throw new Error(`git ${a.join(" ")}: ${r.stderr || r.error}`);
+  return r.stdout.trim();
+};
+if (!fs.existsSync(path.join(prismRepo, ".git"))) {
+  fs.mkdirSync(prismRepo, { recursive: true });
+  gitIn(prismRepo, ["init", "-q"]);
+  gitIn(prismRepo, ["remote", "add", "origin", "https://github.com/PrismJS/prism.git"]);
+  gitIn(prismRepo, ["config", "core.sparseCheckout", "true"]);
+  gitIn(prismRepo, ["config", "remote.origin.promisor", "true"]);
+  gitIn(prismRepo, ["config", "remote.origin.partialclonefilter", "blob:none"]);
+  fs.writeFileSync(path.join(prismRepo, ".git/info/sparse-checkout"), "/tests/languages/\n");
+  gitIn(prismRepo, ["fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", PRISM_COMMIT]);
+  gitIn(prismRepo, ["checkout", "-q", "--detach", PRISM_COMMIT]);
+}
+// each fixture's code (before its first line of dashes), per language folder named by a Prism id
+const fixtures = path.join(prismRepo, "tests/languages");
+let written = 0;
+for (const id of fs.readdirSync(fixtures)) {
+  if (!/^[a-z0-9-]+$/.test(id)) continue; // combinations such as "css!+css-extras": skipped
+  for (const f of fs.readdirSync(path.join(fixtures, id))) {
+    if (!f.endsWith(".test")) continue;
+    const text = fs.readFileSync(path.join(fixtures, id, f), "utf8").replace(/\r\n?/g, "\n");
+    const code = text.split(/^-{10,}$/m)[0]!.replace(/\n$/, "");
+    const out = path.join(prismOut, id, f.replace(/\.test$/, ".txt"));
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, code);
+    written++;
+  }
+}
+console.log(`Prism fixtures: ${written}`);

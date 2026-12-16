@@ -1,5 +1,5 @@
-// Real files to compare on: RosettaCode's solutions and files from GitHub repositories in the
-// language (both fetched by scripts/fetch-corpus.ts),
+// Real files to compare on: RosettaCode's solutions, files from GitHub repositories and Prism's own
+// test fixtures in the language (all fetched by scripts/fetch-corpus.ts),
 // and test/corpus/<language>.txt, which lists paths (one per line, `#` comments),
 // absolute or relative to the repository. Those missing on this machine are left out, so a
 // corpus of local files (/nix/store, /usr/share, …) only runs where they exist.
@@ -9,7 +9,17 @@ import path from "node:path";
 const root = path.join(import.meta.dirname, "../..");
 
 export function corpus(language: string): string[] {
-  return [...listed(language), ...rosetta(language), ...github(language)];
+  return [...listed(language), ...rosetta(language), ...github(language), ...fixtures(language)];
+}
+
+/** Prism v1.30.0's own test fixtures for the language: their code (scripts/fetch-corpus.ts). */
+function fixtures(language: string): string[] {
+  const dir = path.join(root, ".corpus/prism", language);
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .sort()
+    .map((f) => path.join(dir, f));
 }
 
 /** Files from GitHub repositories (test/corpus/github.json; fetched into .corpus/github). */
