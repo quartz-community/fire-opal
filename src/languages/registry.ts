@@ -24,6 +24,7 @@ import { definition as lang_kotlin } from "./kotlin";
 import { definition as lang_less } from "./less";
 import { definition as lang_markup_templating } from "./markup-templating";
 import { definition as lang_ruby } from "./ruby";
+import { definition as lang_scss } from "./scss";
 import { definition as lang_cpp } from "./cpp";
 import { definition as lang_handlebars } from "./handlebars";
 import { definition as lang_php } from "./php";
@@ -52,6 +53,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["less"], definition: lang_less },
   { names: ["markup-templating"], definition: lang_markup_templating },
   { names: ["ruby", "rb"], definition: lang_ruby },
+  { names: ["scss"], definition: lang_scss },
   { names: ["cpp", "cilk", "cilk-cpp", "cilkcpp"], definition: lang_cpp },
   { names: ["handlebars", "hbs", "mustache"], definition: lang_handlebars },
   { names: ["php"], definition: lang_php },
