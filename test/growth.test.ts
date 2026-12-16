@@ -1,7 +1,7 @@
 // Inputs where Prism's tokenizing grows quadratically: ours has to stay linear (4x the text
 // in well under 8x the time; quadratic is ~16x). scripts/growth.ts searches for new ones.
-import { describe, expect, it } from "vitest";
-import { tokenizerFor } from "../src/languages";
+import { describe } from "vitest";
+import { growth } from "./growth-helper";
 
 const CASES: Record<string, string> = {
   // each string swallows a comment to the end of the line, and each swallow re-runs the
@@ -15,16 +15,6 @@ const CASES: Record<string, string> = {
   "block comments after regex-like text": ">*//*",
   // every later quote escaped: each quote's string scanned to the end of the line
   "strings whose quotes are escaped": '"instanceof\\',
-};
-
-const time = (f: () => unknown) => {
-  let best = Infinity;
-  for (let i = 0; i < 3; i++) {
-    const s = performance.now();
-    f();
-    best = Math.min(best, performance.now() - s);
-  }
-  return best;
 };
 
 const CSS_CASES: Record<string, string> = {
@@ -65,24 +55,6 @@ const GRAPHQL_CASES: Record<string, string> = {
   // comment pattern again on the rest: the line end has to be a lookup (Prism is linear here)
   "comments swallowed by strings": '"""d"""#user(id: $id) {',
 };
-
-function growth(language: string, cases: Record<string, string>) {
-  const run = tokenizerFor(language)!;
-  for (const [name, unit] of Object.entries(cases)) {
-    it(
-      name,
-      () => {
-        const small = unit.repeat(Math.ceil(16_000 / unit.length));
-        const large = unit.repeat(Math.ceil(64_000 / unit.length));
-        run(small); // warm up
-        const a = time(() => run(small));
-        const b = time(() => run(large));
-        expect(b / Math.max(a, 0.5), `${a.toFixed(1)} ms -> ${b.toFixed(1)} ms`).toBeLessThan(8);
-      },
-      30_000,
-    );
-  }
-}
 
 describe("JavaScript: tokenizing time grows linearly on Prism's quadratic inputs", () => {
   growth("javascript", CASES);

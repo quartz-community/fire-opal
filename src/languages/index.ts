@@ -11,6 +11,7 @@ import { jsx, jsxHook, tsx } from "./jsx";
 import { markup, xml } from "./markup";
 import { sql } from "./sql";
 import { typescript } from "./typescript";
+import { REGISTRY } from "./registry";
 
 /**
  * The languages we tokenize, by every name Prism (and so Obsidian) knows them by. A fence whose
@@ -41,6 +42,19 @@ export const languages: Record<string, Grammar> = {
   tsx,
 };
 
+/** After-tokenize hooks of the languages in the registry, by every name of theirs. */
+const hooks: Record<string, (tokens: TokenStream) => void> = {};
+
+// the languages that are modules of their own (src/languages/registry.ts, generated), after
+// these: none of the above is built on them
+for (const { names, definition } of REGISTRY) {
+  for (const name of names) {
+    if (Object.hasOwn(languages, name)) throw new Error(`language name "${name}" registered twice`);
+    languages[name] = definition.grammar;
+    if (definition.hook) hooks[name] = definition.hook;
+  }
+}
+
 /** The grammar for a code fence's language name, if we have it. */
 export function grammarFor(name: string): Grammar | undefined {
   return Object.hasOwn(languages, name) ? languages[name] : undefined;
@@ -63,6 +77,7 @@ export function tokenizeWithHooks(text: string, grammar: Grammar, language: stri
     jsTemplates(tokens, { grammarFor, tokenizeWithHooks, javascript: languages.javascript! });
   }
   if (language === "jsx" || language === "tsx") jsxHook(tokens);
+  hooks[language]?.(tokens);
   return tokens;
 }
 

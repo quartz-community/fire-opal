@@ -48,6 +48,51 @@ Each step has a gate. A language is done when all of them pass.
    quadratic ~16x), or it is understood and recorded. Fix with `textindex.ts` (occurrences,
    line ends, `memoized` scans); add the input to `test/growth.test.ts`.
 
+## Adding a language (one module, no shared files)
+
+Languages are added in parallel on their own branches, so a new language touches only its own
+files:
+
+| File                         | What                                                                                                                                                                   |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/languages/<id>.ts`      | the grammar and `export const definition: LanguageDefinition = { prism: "<id>", grammar, hook? }` (`<id>` is Prism's id in `components.json`)                          |
+| `test/parity/<id>-pieces.ts` | `export const PIECES` (fuzz pieces; `scripts/growth.ts` uses them too)                                                                                                 |
+| `test/parity/<id>.test.ts`   | `paritySuite({ prism: "<id>", grammar, pieces: PIECES, files: corpus("<id>") })`, and `growth("<id>", { … })` from `test/growth-helper.ts` for every growth case found |
+| `test/corpus/<id>.txt`       | 20–300 real files in the language, one path per line (local files such as `/nix/store/...` are fine: missing ones are skipped)                                         |
+| `docs/languages/<id>.md`     | what is particular: Prism quirks reproduced, known superlinear inputs (with Prism's timings), speed against Prism                                                      |
+
+Then `npx tsx scripts/gen-registry.ts` (writes `src/languages/registry.ts`: every Prism alias,
+dependency order; never edit it by hand) and **`npx tsx scripts/check-language.ts <id>`**, which
+runs every gate: files, registry, typecheck, format, parity, corpus, build, growth search, speed
+against Prism (same process, alternating, so a busy machine affects both alike). A language is
+done when nothing FAILs and every REVIEW is explained in `docs/languages/<id>.md`.
+
+Lessons from the first languages:
+
+- **Dump the effective grammar first** (`npx tsx scripts/dump-grammar.ts <id> 3`): components
+  change each other (`modify` in components.json), and a language built on another reuses its
+  grammar objects. Reuse our grammar objects where Prism's are the same (the suite checks it: see
+  shared grammars below); build your own where Prism's copy differs.
+- **Pieces must include unfinished constructs** (an unclosed comment, string, heredoc, block):
+  each start then scans to the end of the text, which is where linear and quadratic part.
+- **A matcher jumps to the character its match needs** (`indexOf` for a quote, `<`, `@`, a
+  keyword's first letter) and checks its lookbehind backwards; the lookbehind has to start at
+  `from` or later. Keep the leftmost order: if only spaces (or a name) lie between a lookbehind's
+  start and the required character, those characters in order give the matches in order.
+- **A scan whose result doesn't depend on where it started** (the body of a string, comment,
+  template, heredoc) is memoized: `memoized(memo(text, "<name>"), start, step)`.
+- **Backtracking decides**: read every regex for where a quantifier gives back (a greedy `\s*`
+  before a class that takes U+00A0, `1.` backing off to `1`, a lazy loop stopping at the first
+  lookahead that holds, `(?:…)?` tried before skipping), and for `i` without `u` (ASCII-only
+  folding). `core/chars.ts` has JavaScript's `\w \d \s . \b`.
+- **Plant bugs** (step 5 of the recipe): a coverage gap shows up as a planted bug that survives.
+  Add pieces until each one is caught, or explain why it is equivalent.
+- **Don't build an index without measuring it**: occurrence tables and word-start tables lost
+  to plain scans for common short words. Speed: linear and within 2x of Prism (warm) is enough.
+- **Hooks**: an after-tokenize hook that applies to the language (search the component's file
+  for `hooks.add('after-tokenize'`) goes in `definition.hook`; port it to give Prism's tokens,
+  rewriting quadratic splicing as one pass if the result is the same.
+
 ## The oracle
 
 `test/parity/oracle.ts`: prismjs 1.30.0 with the 297 components Obsidian 1.15.1 bundles, loaded
