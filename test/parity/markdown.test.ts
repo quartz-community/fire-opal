@@ -146,11 +146,14 @@ describe("markdown: the HTML is Obsidian's (wrap hook: fenced code highlighted)"
   });
 
   it("a language Prism has and we don't is written as the plain block (Obsidian highlights it)", () => {
-    const code = "```haskell\nmain = print 1\n```";
-    expect(oracle().languages.haskell).toBeDefined();
-    expect(tokenizerFor("haskell")).toBeUndefined();
+    // one we don't have yet (languages are added over time), with a plain id
+    const name = Object.keys(oracle().languages).find(
+      (n) => /^[a-z]+$/.test(n) && typeof oracle().languages[n] === "object" && !tokenizerFor(n),
+    );
+    if (!name) return; // every language added: nothing left to differ
+    const code = `\`\`\`${name}\nmain = print 1\n\`\`\``;
     expect(ourHtml(code, "markdown")).toContain(
-      '<span class="token code-block language-haskell">main = print 1</span>',
+      `<span class="token code-block language-${name}">main = print 1</span>`,
     );
   });
 
