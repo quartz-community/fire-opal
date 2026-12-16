@@ -334,11 +334,24 @@ function stringify(token: string | Token | undefined): string {
  * prism-jsx.js's after-tokenize hook (jsx and tsx): text between an opening tag and its closing
  * tag, outside `{…}`, is plain text: the tokens found there become one `plain-text` token with the
  * text around them.
+ *
+ * Prism splices the array for every merge (quadratic in the tokens after a tag that never
+ * closes); this builds it in one pass. Prism merges a converted token with the next item only
+ * when that is a string, which its walk would convert next anyway (strings don't change the
+ * state), and with the previous one when that is a string or plain text: so each converted token
+ * merges into the output's last item. The content of a converted token is dropped, so it isn't
+ * walked.
  */
 export function jsxHook(tokens: TokenStream): void {
+  const out = walk(tokens);
+  tokens.length = 0;
+  for (const t of out) tokens.push(t);
+}
+
+function walk(tokens: TokenStream): TokenStream {
+  const out: TokenStream = [];
   const opened: Array<{ tagName: string; openedBraces: number }> = [];
-  for (let i = 0; i < tokens.length; i++) {
-    const token = tokens[i]!;
+  for (const token of tokens) {
     let notTagNorBrace = false;
     if (typeof token !== "string") {
       const first = Array.isArray(token.content) ? token.content[0] : undefined;
@@ -368,24 +381,24 @@ export function jsxHook(tokens: TokenStream): void {
         notTagNorBrace = true;
       }
     }
-    if (notTagNorBrace || typeof token === "string") {
-      const top = opened[opened.length - 1];
-      if (top && top.openedBraces === 0) {
-        let plain = stringify(token);
-        const next = tokens[i + 1];
-        if (i < tokens.length - 1 && (typeof next === "string" || next!.type === "plain-text")) {
-          plain += stringify(next);
-          tokens.splice(i + 1, 1);
-        }
-        const previous = tokens[i - 1];
-        if (i > 0 && (typeof previous === "string" || previous!.type === "plain-text")) {
-          plain = stringify(previous) + plain;
-          tokens.splice(i - 1, 1);
-          i--;
-        }
-        tokens[i] = new Token("plain-text", plain, undefined, plain);
+    const top = opened[opened.length - 1];
+    if ((notTagNorBrace || typeof token === "string") && top && top.openedBraces === 0) {
+      let plain = stringify(token);
+      const previous = out[out.length - 1];
+      if (
+        previous !== undefined &&
+        (typeof previous === "string" || previous.type === "plain-text")
+      ) {
+        plain = stringify(previous) + plain;
+        out.pop();
       }
+      out.push(new Token("plain-text", plain, undefined, plain));
+      continue;
     }
-    if (typeof token !== "string" && typeof token.content !== "string") jsxHook(token.content);
+    if (typeof token !== "string" && typeof token.content !== "string") {
+      token.content = walk(token.content);
+    }
+    out.push(token);
   }
+  return out;
 }
