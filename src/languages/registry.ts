@@ -40,6 +40,7 @@ import { definition as lang_swift } from "./swift";
 import { definition as lang_tcl } from "./tcl";
 import { definition as lang_toml } from "./toml";
 import { definition as lang_vim } from "./vim";
+import { definition as lang_visual_basic } from "./visual-basic";
 import { definition as lang_yaml } from "./yaml";
 import { definition as lang_zig } from "./zig";
 import { definition as lang_c } from "./c";
@@ -107,6 +108,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["tcl"], definition: lang_tcl },
   { names: ["toml"], definition: lang_toml },
   { names: ["vim"], definition: lang_vim },
+  { names: ["visual-basic", "vb", "vba"], definition: lang_visual_basic },
   { names: ["yaml", "yml"], definition: lang_yaml },
   { names: ["zig"], definition: lang_zig },
   { names: ["c", "cilk-c", "cilkc"], definition: lang_c },
