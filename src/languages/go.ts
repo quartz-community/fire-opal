@@ -81,7 +81,9 @@ const string: Matcher = (text, from) => {
   // the first raw string: a backtick with another one after it (no later one: none after it)
   let raw = -1;
   let rawEnd = -1;
-  const b = text.indexOf("`", from);
+  // by lookup: this pattern is greedy, searched again after every match, and a `"` or backtick
+  // that doesn't occur would otherwise be searched for to the end of the text each time
+  const b = nextOccurrence(text, "`", from);
   if (b >= 0) {
     const close = nextOccurrence(text, "`", b + 1);
     if (close >= 0) {
@@ -92,9 +94,9 @@ const string: Matcher = (text, from) => {
   // a `"` string tried at a start up to `raw` (its quote at `raw + 1` at most) comes first
   const last = raw < 0 ? text.length : raw + 1;
   for (
-    let q = text.indexOf('"', from === 0 ? 0 : from + 1);
+    let q = nextOccurrence(text, '"', from === 0 ? 0 : from + 1);
     q >= 0 && q <= last;
-    q = text.indexOf('"', q + 1)
+    q = nextOccurrence(text, '"', q + 1)
   ) {
     if (q === 0) {
       const end = quotedEnd(text, 0);

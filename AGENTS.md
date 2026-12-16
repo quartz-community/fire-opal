@@ -94,6 +94,11 @@ Lessons from the first languages:
   before a class that takes U+00A0, `1.` backing off to `1`, a lazy loop stopping at the first
   lookahead that holds, `(?:…)?` tried before skipping), and for `i` without `u` (ASCII-only
   folding). `core/chars.ts` has JavaScript's `\w \d \s . \b`.
+- **A greedy matcher finds characters by lookup** (`nextOccurrence`), not `indexOf`: it is
+  searched again after every match, and a character that doesn't occur (no `"` in the text)
+  makes every search scan to the end. Native `indexOf` hides this up to ~64k characters (Go's
+  strings: 95 ms at 256k before, 38 ms after); the growth helper now measures at sizes where it
+  shows.
 - **Memoize on the whole text when fragments keep changing**: a memo on a fragment dies with it,
   and a pattern that isn't greedy leaves new fragments after every match, so a scan memoized per
   fragment can still run O(n) per fragment (Kotlin's strings after empty `""` matches, C's
