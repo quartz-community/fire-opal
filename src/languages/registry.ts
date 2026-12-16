@@ -3,6 +3,7 @@
 import type { LanguageDefinition } from "./definition";
 import { definition as lang_bash } from "./bash";
 import { definition as lang_clike } from "./clike";
+import { definition as lang_docker } from "./docker";
 import { definition as lang_ini } from "./ini";
 import { definition as lang_python } from "./python";
 import { definition as lang_rust } from "./rust";
@@ -18,6 +19,7 @@ import { definition as lang_cpp } from "./cpp";
 export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDefinition }> = [
   { names: ["bash", "sh", "shell"], definition: lang_bash },
   { names: ["clike"], definition: lang_clike },
+  { names: ["docker", "dockerfile"], definition: lang_docker },
   { names: ["ini"], definition: lang_ini },
   { names: ["python", "py"], definition: lang_python },
   { names: ["rust"], definition: lang_rust },
