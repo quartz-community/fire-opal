@@ -29,6 +29,10 @@ const LONG_PIECES = [
   '"""' + "m\n".repeat(40) + '"""',
   '"""' + '"" '.repeat(30) + '"""',
   '"""' + "$x ".repeat(30),
+  '"""}${',
+  '}${"""',
+  '"' + "${a}".repeat(20),
+  '"""' + "${a}".repeat(20),
   "@[" + "a".repeat(70),
   "`" + "f".repeat(70),
   "/*" + "c".repeat(80),
@@ -66,6 +70,10 @@ describe("Kotlin: tokenizing time grows linearly", () => {
     "quotes and apostrophes": "\"'",
     // an annotation's `[` that never closes
     "unclosed annotation brackets": "@[",
+    // the `""` of each `"""` is a single-line string, and each leaves a new fragment, from whose
+    // next quote the string scan fails only at the last `${` (memoized on the whole text)
+    "triple quotes and unclosed interpolations": '"""}${',
+    "unclosed interpolations and triple quotes": '}${"""',
   });
 });
 

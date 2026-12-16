@@ -5,7 +5,7 @@
 // `operator`, and clike's `punctuation`. clike's `class-name` and `string` are deleted.
 import { at, isDigit, isLineTerminator, isWord, skipSpace } from "../core/chars";
 import type { Grammar, Match, Matcher, Pattern } from "../core/grammar";
-import { memo, memoized, nextOccurrence } from "../core/textindex";
+import { located, memo, memoized, nextOccurrence } from "../core/textindex";
 import { clikeMatchers } from "./clike";
 import type { LanguageDefinition } from "./definition";
 
@@ -104,21 +104,38 @@ const rest: Matcher = (text, from) =>
 // -------------------------------------------------------------------------------------- strings
 
 /**
+ * A string's end found in the text a fragment is part of (`e`, or -1), as the fragment (at
+ * `offset`, `length` long) has it. Both string patterns aren't greedy: they run on the text
+ * between tokens, and each match leaves a new fragment. A memo of the fragment would be lost
+ * with it, and every quote that opens no string would scan to the end again (`"""}${` repeated:
+ * the `""` of each `"""` is a string, and the scan from the quote after it fails only at the last
+ * `${`). The scan in the whole text takes the fragment's steps as long as they stay inside it, so
+ * an end inside the fragment is its end, and an end after it, or a failure, is a failure there
+ * (its steps reach its end, or a `${` whose `}` lies after it, or the same failure).
+ */
+function inFragment(e: number, offset: number, length: number): number {
+  return e >= 0 && e <= offset + length ? e - offset : -1;
+}
+
+/**
  * `"""(?:[^$]|\$(?:(?!\{)|\{[^{}]*\}))*?"""` at `q` (a `"""`): the end, or -1. The lazy loop
  * tries `"""` before each unit, so the first `"""` the units reach closes it; a `${` without its
  * `}` (another `{` first, or none) fails it. Units have no choices, so where the body from a
- * position ends doesn't depend on where the string started: memoized.
+ * position ends doesn't depend on where the string started: memoized, on the text this one is a
+ * fragment of (see `inFragment`).
  */
 function tripleQuotedEnd(text: string, q: number): number {
-  return memoized(memo(text, "kotlin-multiline"), q + 3, (k) => {
-    if (k >= text.length) return { done: -1 };
-    const c = text.charCodeAt(k);
-    if (c === QUOTE && at(text, k + 1) === QUOTE && at(text, k + 2) === QUOTE)
+  const [root, offset] = located(text);
+  const e = memoized(memo(root, "kotlin-multiline"), q + 3 + offset, (k) => {
+    if (k >= root.length) return { done: -1 };
+    const c = root.charCodeAt(k);
+    if (c === QUOTE && at(root, k + 1) === QUOTE && at(root, k + 2) === QUOTE)
       return { done: k + 3 };
     if (c !== DOLLAR) return k + 1;
-    const end = dollarUnitEnd(text, k);
+    const end = dollarUnitEnd(root, k);
     return end < 0 ? { done: -1 } : end;
   });
+  return inFragment(e, offset, text.length);
 }
 
 /** `string-literal[0]`: the first `"""` that starts a closed multi-line string. */
@@ -134,23 +151,26 @@ const multilineString: Matcher = (text, from) => {
  * `"(?:[^"\\\r\n$]|\\.|\$(?:(?!\{)|\{[^{}]*\}))*"` at `q` (a `"`): the end, or -1. No unit starts
  * with a `"` (the braces may hold one), so giving units back can't put a `"` next: the first `"`
  * the units reach closes it. A CR or LF fails it, as does a backslash before a line terminator
- * (U+2028 too: `.`) or the end, and a `${` without its `}`. Memoized.
+ * (U+2028 too: `.`) or the end, and a `${` without its `}`. Memoized, on the text this one is a
+ * fragment of (see `inFragment`).
  */
 function quotedEnd(text: string, q: number): number {
-  return memoized(memo(text, "kotlin-singleline"), q + 1, (k) => {
-    if (k >= text.length) return { done: -1 };
-    const c = text.charCodeAt(k);
+  const [root, offset] = located(text);
+  const e = memoized(memo(root, "kotlin-singleline"), q + 1 + offset, (k) => {
+    if (k >= root.length) return { done: -1 };
+    const c = root.charCodeAt(k);
     if (c === QUOTE) return { done: k + 1 };
     if (c === BACKSLASH) {
-      if (k + 1 >= text.length || isLineTerminator(text.charCodeAt(k + 1))) return { done: -1 };
+      if (k + 1 >= root.length || isLineTerminator(root.charCodeAt(k + 1))) return { done: -1 };
       return k + 2;
     }
     if (c === DOLLAR) {
-      const end = dollarUnitEnd(text, k);
+      const end = dollarUnitEnd(root, k);
       return end < 0 ? { done: -1 } : end;
     }
     return c === 0x0a || c === 0x0d ? { done: -1 } : k + 1;
   });
+  return inFragment(e, offset, text.length);
 }
 
 /** `string-literal[1]`: the first `"` that starts a closed single-line string. */

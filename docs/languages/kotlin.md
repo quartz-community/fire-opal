@@ -78,6 +78,19 @@ All were caught on the first run, so no pieces had to be added. The two lookbehi
 caught only by the matcher tests: the engine's non-greedy patterns always start at 0 in their
 fragment, so tokens can't show them.
 
+An independent review planted nine more, all caught by the suite as it was: `${` without its `}`
+taken as a lone `$`; `\u` with five hex digits; `interpolation-punctuation` missing a `}` at
+`from` (`${}`); U+2028/U+2029 ending a backticked name; a `^` start accepted for a single-line
+interpolation when `from > 0`, and `\B` of `annotation` ignoring the character before `from`
+(both caught only by the matcher tests); a function lookahead with ASCII whitespace only; `1e+`
+keeping the exponent with no digits; and `function[1]` refusing a word that starts with a digit.
+
+With the string scans memoized on the whole text (Growth), two more: `inFragment` taking an end
+exactly at the fragment's end as a failure (`<` for `<=`: caught by both string patterns' matcher
+tests and the random tokens), and taking an end after the fragment as the fragment's (caught by
+the random tokens, short and long, and the real files). With the memo on the fragment again, the
+growth cases `"""}${` and `}${"""` fail (about 20x for 4x the text).
+
 ## Growth
 
 `check-language.ts`'s growth search flagged none of its 772 inputs. A search by hand over all pairs
@@ -102,7 +115,10 @@ These are Prism's own rematch cascades, the same ones `docs/languages/clike.md` 
 `function`'s backticked name (Go has a raw string there, clike a string). Kotlin's `char` is a
 single unit, so clike's `'/*/'` family doesn't exist here (`'/*/'` is linear: 2.8x). The engine
 follows Prism's algorithm step by step, so it is as quadratic as Prism, at 0.9x to 1.3x Prism's
-time. A fix would need a single-pass stage that reproduces the cascades' result. `CASCADES` in
+time at 16k characters. At 32k (built package): `` `/*/`( `` 2,073 ms against Prism's 1,795 ms
+(1.15x), `*/` LF `//` 1,734 ms against 1,300 ms (1.33x). A review on a busier machine measured
+1.9x to 2.1x at 32k (3,529 against 1,772 ms, 2,981 against 1,434 ms); neither overflowed the
+stack. A fix would need a single-pass stage that reproduces the cascades' result. `CASCADES` in
 `test/parity/kotlin.test.ts` checks the tokens at 1, 2, 5 and 300 repetitions, with no timing
 test.
 
@@ -116,16 +132,27 @@ Prism is quadratic and ours is linear for these (4k to 16k characters, ours then
 - `` `(/*`(*/ ``: 3.9x / 11.4x (17 ms)
 - `"'`: 2.5x / 13.0x (29 ms)
 - `@[`: 2.5x / 15.5x (66 ms)
+- `"""}${` and `}${"""`: 4.0x / 15.8x (Prism 63 ms at 16k, 253 ms at 32k; ours 36 and 71 ms). The
+  same family: `"""a}${` (Prism 210 ms at 32k, ours 60 ms) and `"""}}${` (226 ms, ours 35 ms).
+  `string-literal[1]` matches the empty `""` of each `"""` (the multi-line string fails at the
+  unclosed `${` at the end), and each match leaves a new fragment. From that fragment's first `"`
+  the single-line scan runs through every closed `${…}` to the last `${` and fails. Both string
+  scans were memoized on the fragment, a new memo for every fragment, so each scan was O(n) again
+  (a review found it with a search over pairs and triples of 20 greedy-opener atoms; ours took
+  557 ms at 16k and 2,566 ms at 32k, quadratic like Prism but 8x to 10x slower). Both are now
+  memoized on the text the fragment is part of (`located`, as C's `__attribute__` scan): the scan
+  there takes the fragment's steps while they stay inside it, so an end inside the fragment is the
+  fragment's, and an end after it or a failure is a failure (`inFragment`).
 
 The comment scans are lookups (`nextBlockClose`, `nextLineEnd`, clike's). Both string bodies are
-memoized (`kotlin-multiline`, `kotlin-singleline`). The brace search of `${…}` and the `]` of
+memoized on the whole text (`kotlin-multiline`, `kotlin-singleline`). The brace search of `${…}` and the `]` of
 `@[…]` are `nextOccurrence` lookups. A char reads at most eight characters, and a backticked name
 scans only to the next backtick or line break, so neither needs a memo.
 
 ## Speed
 
 From `scripts/check-language.ts kotlin`, on 85 corpus files (389 k characters):
-`{"coldMs":{"ours":30.4,"prism":21.9},"warmMs":{"ours":11.7,"prism":9.4},"warmRatio":1.25}`.
+`{"coldMs":{"ours":30.5,"prism":22},"warmMs":{"ours":11.7,"prism":9.3},"warmRatio":1.26}`.
 
 ## For a reviewer
 
