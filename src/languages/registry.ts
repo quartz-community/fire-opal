@@ -3,10 +3,12 @@
 import type { LanguageDefinition } from "./definition";
 import { definition as lang_bash } from "./bash";
 import { definition as lang_python } from "./python";
+import { definition as lang_toml } from "./toml";
 import { definition as lang_yaml } from "./yaml";
 
 export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDefinition }> = [
   { names: ["bash", "sh", "shell"], definition: lang_bash },
   { names: ["python", "py"], definition: lang_python },
+  { names: ["toml"], definition: lang_toml },
   { names: ["yaml", "yml"], definition: lang_yaml },
 ];
