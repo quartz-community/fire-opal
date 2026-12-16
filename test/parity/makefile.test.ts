@@ -25,8 +25,10 @@ describe("makefile: linear where Prism is quadratic", () => {
     // every later quote escaped: each quote's string scanned to the end of the line
     "strings whose quotes are escaped": '"a\\',
     "strings of both kinds whose quotes are escaped": "'a\\\"",
+    "only escaped quotes": '\\"',
     // `[^:#=\s]+` from every `.` to the end, never followed by `:`
     "builtin targets without a colon": ".Aa",
+    "builtin targets without a colon, every one a builtin start": ".A.A",
     // `\$+` from every `$` of a run, none followed by a name or a bracket
     "runs of dollars": "$$$$$",
   });

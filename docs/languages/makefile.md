@@ -56,13 +56,14 @@ Each planted alone (from a saved copy, restored with `cp`); all caught:
 | backtracking: `target` takes a blank run followed by `:`                              | `target[0]`, random input, real files                         |
 | a rematch fragment's last backslash kept in the comment                               | `comment[0]`, random input, long random input                 |
 | both quote kinds share one memo                                                       | long random input                                             |
+| `builtin-target`'s `[A-Z]` widened to `[`, or to `@`                                  | `builtin-target[0]`, random input                             |
 | `-include` without its `\b`                                                           | `keyword[0]`, random input, real files                        |
 | automatic variables `$(@F)` etc. without `F`                                          | `variable[0]`, random input, real files                       |
 | (growth) the comment/string scans not memoized                                        | three of the `growth` cases in `test/parity/makefile.test.ts` |
 
 ## Growth
 
-`check-language`'s growth search: 0 of 591 inputs grow faster than 8x. Repeat units probed by
+`check-language`'s growth search: 0 of 600 inputs grow faster than 8x. Repeat units probed by
 hand (best of 3, ms; built package against the oracle):
 
 | Unit       | Ours 4k / 16k / 64k | Prism 4k / 16k |
@@ -73,21 +74,26 @@ hand (best of 3, ms; built package against the oracle):
 | `"a\`      | 1.54 / 2.70 / 10.03 | 8.01 / 117.08  |
 | `'a\"`     | 0.95 / 2.25 / 11.34 | 3.48 / 48.37   |
 | `.Aa`      | 0.90 / 3.20 / 12.34 | 8.69 / 135.68  |
+| `.A.A`     | 1.85 / 4.35 / 21.73 | 12.06 / 195.23 |
+| `\"`       | 0.88 / 3.02 / 14.23 | 9.90 / 149.18  |
+| `"#"'#'`   | 2.77 / 3.65 / 15.33 | 3.63 / 37.08   |
+| `'#"#'`    | 0.47 / 1.86 / 9.53  | 1.54 / 21.69   |
 | `$$$$$`    | 0.21 / 0.76 / 2.21  | 38.39 / 592.44 |
 | `"\#`      | 0.98 / 3.98 / 10.57 | 0.64 / 0.69    |
 | `"#\` + LF | 0.34 / 1.22 / 5.36  | 0.01 / 0.03    |
 | `.Aa `     | 0.52 / 1.09 / 2.71  | 0.04 / 0.16    |
 | `a  `      | 0.20 / 0.73 / 3.63  | 0.04 / 0.16    |
 
-Prism is quadratic on the first seven (10x to 16x per 4x); they are `growth` cases in
-`test/parity/makefile.test.ts`, linear here:
+Prism is quadratic on the first eleven (10x to 16x per 4x), linear here. All but `"#"'#'` and
+`'#"#'` (variants of `"#"`) are `growth` cases in `test/parity/makefile.test.ts`:
 
-- `"#"`, `"#\`, `"#\\x"`: a rematch cascade (each string swallows the comment that starts inside
-  it; the rematch runs `comment` from the next `#` to the end of the line again). The comment
-  body's end is memoized on the whole text (`located`), with the fragment's end mapped back.
-- `"a\`, `'a\"`: every later quote is escaped, so each quote's string runs to the end of the line
-  and fails. Memoized per quote kind.
-- `.Aa`: `[^:#=\s]+` from every `.` runs to the end. Memoized on the whole text.
+- `"#"`, `"#\`, `"#\\x"`, `"#"'#'`, `'#"#'`: a rematch cascade (each string swallows the
+  comment that starts inside it; the rematch runs `comment` from the next `#` to the end of the
+  line again). The comment body's end is memoized on the whole text (`located`), with the
+  fragment's end mapped back.
+- `"a\`, `'a\"`, `\"`: every later quote is escaped, so each quote's string runs to the end of
+  the line and fails. Memoized per quote kind.
+- `.Aa`, `.A.A`: `[^:#=\s]+` from every `.` runs to the end. Memoized on the whole text.
 - `$$$$$`: `\$+` retried from every `$` of a run. Ours skips the run.
 
 The comment and string scans step from one CR/LF/quote to the next by lookup, so each step costs
@@ -99,7 +105,7 @@ regex speed against JavaScript loops and Map memos on one long line.
 ## Speed
 
 From `check-language` (250 corpus files, 1,102,775 characters):
-`warmMs {"ours":36.1,"prism":24.8}`, ratio 1.46; cold 63.6 ms against 36.2 ms.
+`warmMs {"ours":35.5,"prism":24.3}`, ratio 1.46; cold 67.2 ms against 36.7 ms.
 
 ## For a reviewer
 
