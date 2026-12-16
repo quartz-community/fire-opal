@@ -4,7 +4,17 @@
 // adds class names with generics, builtins, decorators, generic functions and its keywords.
 // `typeInside` (class names, generic arguments) is TypeScript as it is before decorators and
 // generic functions are added, without class names.
-import { at, isIdPartLoose, isLineStart, isSpace, isWord, skipSpace } from "../core/chars";
+import {
+  at,
+  isBoundary,
+  isIdPart,
+  isIdPartLoose,
+  isIdStart,
+  isLineStart,
+  isSpace,
+  isWord,
+  skipSpace,
+} from "../core/chars";
 import type { Grammar, Matcher, Pattern } from "../core/grammar";
 import { oneOf, search, words } from "../core/match";
 import { identEnd, jsMatchers as js } from "./javascript";
@@ -67,22 +77,30 @@ const CLASS_KEYWORDS = ["class", "extends", "implements", "instanceof", "interfa
  * `(\b(?:class|…|type)\s+)(?!keyof\b)IDENT(?:\s*<…>)?`: a class name after its keyword, with
  * its type arguments.
  */
-const className: Matcher = (text, from) =>
-  search(text, from, (s) => {
-    const c = at(text, s);
-    if (c < 0x61 || c > 0x7a) return null;
-    if (s > 0 && isWord(text.charCodeAt(s - 1))) return null;
-    for (const kw of CLASS_KEYWORDS) {
-      if (!text.startsWith(kw, s) || !isSpace(at(text, s + kw.length))) continue;
-      const q = skipSpace(text, s + kw.length);
-      if (text.startsWith("keyof", q) && !isWord(at(text, q + 5))) return null;
-      const e = identEnd(text, q);
-      if (e < 0) return null;
-      const g = angleEnd(text, skipSpace(text, e));
-      return { index: q, length: (g >= 0 ? g : e) - q };
+const className: Matcher = (text, from) => {
+  for (let s = from; s < text.length; s++) {
+    const c = text.charCodeAt(s);
+    if (!isWord(c)) continue;
+    // a word start (`\b`): the keywords start with c, e, i, n or t
+    if (
+      (c === 0x63 || c === 0x65 || c === 0x69 || c === 0x6e || c === 0x74) &&
+      isBoundary(text, s)
+    ) {
+      for (const kw of CLASS_KEYWORDS) {
+        if (!text.startsWith(kw, s) || !isSpace(at(text, s + kw.length))) continue;
+        const q = skipSpace(text, s + kw.length);
+        if (text.startsWith("keyof", q) && !isWord(at(text, q + 5))) break;
+        const e = identEnd(text, q);
+        if (e < 0) break;
+        const g = angleEnd(text, skipSpace(text, e));
+        return { index: q, length: (g >= 0 ? g : e) - q };
+      }
     }
-    return null;
-  });
+    // no word starts inside a word
+    while (s + 1 < text.length && isWord(text.charCodeAt(s + 1))) s++;
+  }
+  return null;
+};
 
 /** `@[$\w\xA0-￿]+` */
 const decorator: Matcher = (text, from) => {
@@ -94,19 +112,28 @@ const decorator: Matcher = (text, from) => {
   return null;
 };
 
-/** `#?IDENT\s*<…>(?=\s*\()`: a function called with type arguments. */
+/**
+ * `#?IDENT\s*<…>(?=\s*\()`: a function called with type arguments.
+ *
+ * At each `<`: the name before it (and spaces). The leftmost start in that name is its first
+ * character that can start one (not a digit), or a `#` before it; every start in the name has
+ * the same tail. Only spaces lie between a name and its `<`, so `<`s in order give the starts in
+ * order.
+ */
 const genericFunction: Matcher = (text, from) => {
-  for (let i = from; i < text.length;) {
-    const c = text.charCodeAt(i);
-    const e = c === 0x23 || isIdPartLoose(c) ? identEnd(text, i, true) : -1;
-    if (e < 0) {
-      i++;
-      continue;
-    }
-    const g = angleEnd(text, skipSpace(text, e));
-    if (g >= 0 && is(text, skipSpace(text, g), "(")) return { index: i, length: g - i };
-    // every start inside the name has the same tail
-    i = e;
+  for (let g = text.indexOf("<", from); g >= 0; g = text.indexOf("<", g + 1)) {
+    let p = g - 1;
+    while (p >= from && isSpace(text.charCodeAt(p))) p--;
+    if (p < from || !isIdPart(text.charCodeAt(p))) continue;
+    let r = p;
+    while (r > from && isIdPart(text.charCodeAt(r - 1))) r--;
+    let start = r;
+    while (start <= p && !isIdStart(text.charCodeAt(start))) start++;
+    if (start > p) continue;
+    if (start === r && r - 1 >= from && text.charCodeAt(r - 1) === 0x23) start = r - 1;
+    const end = angleEnd(text, g);
+    if (end >= 0 && is(text, skipSpace(text, end), "("))
+      return { index: start, length: end - start };
   }
   return null;
 };

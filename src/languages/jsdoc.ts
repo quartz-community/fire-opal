@@ -179,24 +179,28 @@ function tagNameEnd(text: string, i: number): number {
 }
 
 /** `(^[\t ]*(?:\/{3}|\*|\/\*\*)\s*|\{)@[a-z][a-zA-Z-]+\b` (multiline) */
-export const tagKeyword: Matcher = (text, from) =>
-  search(text, from, (s) => {
-    if (isLineStart(text, s)) {
-      let k = s;
-      while (k < text.length && (text.charCodeAt(k) === 0x20 || text.charCodeAt(k) === 0x09)) k++;
-      for (const marker of ["///", "*", "/**"]) {
-        if (!text.startsWith(marker, k)) continue;
-        const q = skipSpace(text, k + marker.length);
-        const end = tagNameEnd(text, q);
-        if (end >= 0) return { index: q, length: end - q };
-      }
+export const tagKeyword: Matcher = (text, from) => {
+  // the token starts at an `@`: after `{`, or after a marker (and spaces) that starts a line
+  // after spaces and tabs. Between the lookbehind's start and the `@` there is no other `@`, so
+  // `@`s in order give the lookbehinds in order.
+  for (let q = text.indexOf("@", from); q >= 0; q = text.indexOf("@", q + 1)) {
+    const end = tagNameEnd(text, q);
+    if (end < 0) continue;
+    if (q - 1 >= from && text.charCodeAt(q - 1) === 0x7b) return { index: q, length: end - q };
+    let p = q - 1;
+    while (p >= 0 && isSpace(text.charCodeAt(p))) p--;
+    // `\/{3}|\*|\/\*\*` ending at `p`
+    for (const markerStart of [p - 2, p]) {
+      if (markerStart < 0) continue;
+      const m = text.slice(markerStart, p + 1);
+      if (m !== "///" && m !== "*" && m !== "/**") continue;
+      let l = markerStart;
+      while (l > 0 && (text.charCodeAt(l - 1) === 0x20 || text.charCodeAt(l - 1) === 0x09)) l--;
+      if (l >= from && isLineStart(text, l)) return { index: q, length: end - q };
     }
-    if (is(text, s, "{")) {
-      const end = tagNameEnd(text, s + 1);
-      if (end >= 0) return { index: s + 1, length: end - s - 1 };
-    }
-    return null;
-  });
+  }
+  return null;
+};
 
 /** `(?=\s*(?:[…]|$))` where the class can also take a space of U+00A0 or above. */
 function followedBy(text: string, i: number, ok: (c: number) => boolean): boolean {
@@ -212,16 +216,24 @@ function wordsFollowedBy(
   list: readonly string[],
   follows: (text: string, i: number) => boolean,
 ): Matcher {
-  return (text, from) =>
-    search(text, from, (s) => {
-      if (!isBoundary(text, s)) return null;
-      for (const w of list) {
-        const e = s + w.length;
-        if (text.startsWith(w, s) && isBoundary(text, e) && follows(text, e))
-          return { index: s, length: w.length };
+  const byFirst: string[][] = [];
+  for (const w of list) (byFirst[w.charCodeAt(0)] ??= []).push(w);
+  return (text, from) => {
+    for (let s = from; s < text.length; s++) {
+      const c = text.charCodeAt(s);
+      const candidates = c < 128 ? byFirst[c] : undefined;
+      if (candidates && isBoundary(text, s)) {
+        for (const w of candidates) {
+          const e = s + w.length;
+          if (text.startsWith(w, s) && isBoundary(text, e) && follows(text, e))
+            return { index: s, length: w.length };
+        }
       }
-      return null;
-    });
+      // no word starts inside a word (`\b`)
+      if (isWord(c)) while (s + 1 < text.length && isWord(text.charCodeAt(s + 1))) s++;
+    }
+    return null;
+  };
 }
 
 /** `=>|\.\.\.|[&|?:*]` */

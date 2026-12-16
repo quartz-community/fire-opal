@@ -1,7 +1,7 @@
 // Building blocks for matchers. A matcher searches like a regex does: it tries each start from
 // `from` on and returns the first that matches (leftmost), and at one start it takes the regex's
 // first successful choice (greedy quantifiers longest first, alternatives in order).
-import { isBoundary } from "./chars";
+import { isBoundary, isWord } from "./chars";
 import type { Match, Matcher } from "./grammar";
 
 /** Tries `at(i)` for each start `i` from `from` to the end of the text; the first match wins. */
@@ -15,10 +15,18 @@ export function search(text: string, from: number, at: (i: number) => Match | nu
 
 /** A match of `[set]`: one character out of `chars`. */
 export function oneOf(chars: string): Matcher {
-  const set = new Set(Array.from(chars, (c) => c.charCodeAt(0)));
+  // a table for ASCII, a set for the rest
+  const table = new Uint8Array(128);
+  const rest = new Set<number>();
+  for (const ch of chars) {
+    const c = ch.charCodeAt(0);
+    if (c < 128) table[c] = 1;
+    else rest.add(c);
+  }
   return (text, from) => {
     for (let i = from; i < text.length; i++) {
-      if (set.has(text.charCodeAt(i))) return { index: i, length: 1 };
+      const c = text.charCodeAt(i);
+      if (c < 128 ? table[c] : rest.has(c)) return { index: i, length: 1 };
     }
     return null;
   };
@@ -33,11 +41,14 @@ export function words(list: readonly string[]): Matcher {
     for (let i = from; i < text.length; i++) {
       const c = text.charCodeAt(i);
       const candidates = c < 128 ? byFirst[c] : undefined;
-      if (!candidates || !isBoundary(text, i)) continue;
-      for (const w of candidates) {
-        if (text.startsWith(w, i) && isBoundary(text, i + w.length))
-          return { index: i, length: w.length };
+      if (candidates && isBoundary(text, i)) {
+        for (const w of candidates) {
+          if (text.startsWith(w, i) && isBoundary(text, i + w.length))
+            return { index: i, length: w.length };
+        }
       }
+      // no word starts inside a word (`\b`)
+      if (isWord(c)) while (i + 1 < text.length && isWord(text.charCodeAt(i + 1))) i++;
     }
     return null;
   };

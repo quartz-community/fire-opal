@@ -230,11 +230,14 @@ function spacesAndTabs(text: string, i: number): number {
 
 /** A matcher from a function that returns the end of a match starting at `i`, or -1. */
 function anywhere(core: (text: string, i: number) => number): Matcher {
-  return (text, from) =>
-    search(text, from, (i) => {
+  // the template starts at a backtick
+  return (text, from) => {
+    for (let i = text.indexOf("`", from); i >= 0; i = text.indexOf("`", i + 1)) {
       const end = core(text, i);
-      return end >= 0 ? { index: i, length: end - i } : null;
-    });
+      if (end >= 0) return { index: i, length: end - i };
+    }
+    return null;
+  };
 }
 
 /**
@@ -452,10 +455,32 @@ const interpolation: Matcher = (text, from) => {
 // ------------------------------------------------------------------------------------- strings
 
 /** `((?:^|[,{])[ \t]*)(["'])(…)*\2(?=\s*:)` (multiline) */
-const stringProperty = afterLineStartOrSeparator((text, q) => {
-  const end = quotedEnd(text, q);
-  return end >= 0 && is(text, skipSpace(text, end), ":") ? end : -1;
-});
+const stringProperty: Matcher = (text, from) => {
+  // the token starts at a quote, after `[ \t]*` that starts a line or follows `,` or `{` (the
+  // lookbehind has to start at `from` or later); quotes in ascending order give the lookbehinds
+  // in ascending order too
+  let dq = text.indexOf('"', from);
+  let sq = text.indexOf("'", from);
+  while (dq >= 0 || sq >= 0) {
+    let q: number;
+    if (sq < 0 || (dq >= 0 && dq < sq)) {
+      q = dq;
+      dq = text.indexOf('"', dq + 1);
+    } else {
+      q = sq;
+      sq = text.indexOf("'", sq + 1);
+    }
+    let r = q;
+    while (r > 0 && (text.charCodeAt(r - 1) === 0x20 || text.charCodeAt(r - 1) === 0x09)) r--;
+    const preceded =
+      (r >= from && isLineStart(text, r)) ||
+      (r - 1 >= from && (text.charCodeAt(r - 1) === 0x2c || text.charCodeAt(r - 1) === 0x7b));
+    if (!preceded) continue;
+    const end = quotedEnd(text, q);
+    if (end >= 0 && is(text, skipSpace(text, end), ":")) return { index: q, length: end - q };
+  }
+  return null;
+};
 
 const string: Matcher = (text, from) => {
   for (let i = from; i < text.length; i++) {
@@ -976,16 +1001,17 @@ const exportsMatcher: Matcher = (text, from) => {
 // ------------------------------------------------------------------------------------- keywords
 
 /** `((?:^|\})\s*)catch\b` */
-const catchAfterBrace: Matcher = (text, from) =>
-  search(text, from, (s) => {
-    const tryAt = (k: number): Match | null => {
-      const q = skipSpace(text, k);
-      return text.startsWith("catch", q) && isBoundary(text, q + 5)
-        ? { index: q, length: 5 }
-        : null;
-    };
-    return (s === 0 ? tryAt(0) : null) ?? (is(text, s, "}") ? tryAt(s + 1) : null);
-  });
+const catchAfterBrace: Matcher = (text, from) => {
+  // `((?:^|\})\s*)catch\b`: at each `catch`, the spaces before it start the text or follow `}`
+  for (let q = text.indexOf("catch", from); q >= 0; q = text.indexOf("catch", q + 1)) {
+    if (!isBoundary(text, q + 5)) continue;
+    let p = q - 1;
+    while (p >= 0 && isSpace(text.charCodeAt(p))) p--;
+    if (p < 0 ? from === 0 : p >= from && text.charCodeAt(p) === 0x7d)
+      return { index: q, length: 5 };
+  }
+  return null;
+};
 
 /** `(?=\s*(?:ALT))` where ALT can also match a space of U+00A0 or above (`[$\w\xA0-\uFFFF]`). */
 function followedBy(
@@ -1089,11 +1115,16 @@ const KEYWORDS: Keyword[] = [
   ["yield"],
 ];
 
+// the keywords by first letter, in the regex's order
+const KEYWORDS_BY_FIRST: Keyword[][] = [];
+for (const k of KEYWORDS) (KEYWORDS_BY_FIRST[k[0].charCodeAt(0)] ??= []).push(k);
+
 /** `\b(?:as|assert(?=…)|…|yield)\b` at `p`: the end, or -1. */
 function keywordEnd(text: string, p: number): number {
   const c = at(text, p);
-  if (c < 0x61 || c > 0x79 || !isBoundary(text, p)) return -1;
-  for (const [word, follows] of KEYWORDS) {
+  const candidates = c >= 0 && c < 128 ? KEYWORDS_BY_FIRST[c] : undefined;
+  if (!candidates || !isBoundary(text, p)) return -1;
+  for (const [word, follows] of candidates) {
     if (!text.startsWith(word, p)) continue;
     const e = p + word.length;
     if (follows && !follows(text, e)) continue;
@@ -1103,20 +1134,32 @@ function keywordEnd(text: string, p: number): number {
 }
 
 /** `(^|[^.]|\.\.\.\s*)\b(?:KEYWORDS)\b` */
-const keyword: Matcher = (text, from) =>
-  search(text, from, (s) => {
-    const tryAt = (q: number): Match | null => {
-      const e = keywordEnd(text, q);
-      return e >= 0 ? { index: q, length: e - q } : null;
-    };
-    if (s === 0) {
-      const m = tryAt(0);
-      if (m) return m;
+const keyword: Matcher = (text, from) => {
+  // at each keyword (a word start), the lookbehind: the start, a character other than `.`, or
+  // `...` and spaces, starting at `from` or later
+  for (let q = from; q < text.length; q++) {
+    const c = text.charCodeAt(q);
+    if (c >= 128 || !KEYWORDS_BY_FIRST[c]) {
+      if (isWord(c)) while (q + 1 < text.length && isWord(text.charCodeAt(q + 1))) q++;
+      continue;
     }
-    if (s >= text.length) return null;
-    if (text.charCodeAt(s) !== 0x2e) return tryAt(s + 1);
-    return text.startsWith("...", s) ? tryAt(skipSpace(text, s + 3)) : null;
-  });
+    const e = keywordEnd(text, q);
+    if (e >= 0) {
+      let preceded: boolean;
+      if (q === 0) preceded = from === 0;
+      else if (q - 1 >= from && text.charCodeAt(q - 1) !== 0x2e) preceded = true;
+      else {
+        let p = q - 1;
+        while (p >= 0 && isSpace(text.charCodeAt(p))) p--;
+        preceded = p - 2 >= from && text.startsWith("...", p - 2);
+      }
+      if (preceded) return { index: q, length: e - q };
+    }
+    // the rest of the word starts no keyword (`\b`)
+    while (q + 1 < text.length && isWord(text.charCodeAt(q + 1))) q++;
+  }
+  return null;
+};
 
 // -------------------------------------------------------------------------------------- numbers
 
