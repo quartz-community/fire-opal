@@ -49,9 +49,22 @@ Each was planted alone, the suite run, the file restored:
 | exponent sign `-` not accepted                                                    | `number[0]`, tokens, corpus                            |
 | `format-spec`'s `:` allowed before `from`                                         | `format-spec[0]`                                       |
 
+A review planted twelve more; three survived and now fail the suite:
+
+- `_(?=\s*:)` skipping only spaces and tabs: caught by `keyword[0]` and tokens, since the pieces
+  `"_\n:"`, `"_\u00a0:"`, `"_\u2028:"` were added (before, only `"_ :"`, `"_:"`, `"case _:"`).
+- `def[ \t]+` widened to `\s+`: caught by `function[0]` and tokens with the pieces `"def\nf("`,
+  `"def\u00a0f("`, `"def\u2028f ("` (before, a line break only came between the name and `(`).
+- one memo shared by both quotes' string bodies (`"python-q"`): caught only by the long random
+  input test (`python.test.ts`, texts of 256 characters and more, with 70-130 character runs
+  and string bodies). The text index exists only on texts of 256 characters or more and a scan
+  is memoized only past 64 steps; the suite's random inputs (at most 32 short pieces) hardly
+  ever reach either, so memoized paths were tested only by the corpus.
+
 ## Growth
 
-`scripts/growth.ts python 8 400`: 0 of 684 inputs grow faster than 8x.
+`scripts/growth.ts python 8 400`: 0 of 692 inputs grow faster than 8x. Its random pairs miss
+the quadratic cascades below (found by review).
 
 Found and fixed (in `test/parity/python.test.ts`): the string patterns jumped to the next quote
 of either kind with `indexOf`, re-run for each greedy search; with one kind of quote absent from
@@ -69,12 +82,36 @@ the rematch runs the comment pattern over the rest): 16k → 64k characters, Pri
 One-line string bodies are memoized per quote (`memoized`), unclosed triple strings look up the
 closing triple (`nextOccurrence`), comments look up the line end.
 
+### Known quadratic inputs: Prism's rematch cascades
+
+A one-line string pattern swallows the triple string that starts after its quote, and the
+rematch re-runs the triple pattern (and the f-string pattern) from there: each triple match
+swallows the next token, whose rest the next triple match swallows, and so on to the end of the
+text. Every string match in the text starts a new cascade, so the work is quadratic in Prism's
+algorithm itself; the tokens differ after each cascade (the triples' phase alternates), so the
+engine, which runs Prism's algorithm step for step, has to run them too. Each step is a
+constant-time lookup in ours (`nextOccurrence`, memoized bodies); avoiding the cascades would
+need a single-pass Python first stage (like `src/fast/javascript.ts`) that reproduces their
+result. Measured (best of 3, a busy machine; tokens identical):
+
+| Input repeated | 4k chars: ours / Prism | 16k chars: ours / Prism |
+| -------------- | ---------------------- | ----------------------- |
+| `f'''{'`       | 187 / 117 ms           | 2952 / 5073 ms          |
+| `'''"`         | 43 / 119 ms            | 755 / 6396 ms           |
+| `'''a"`        | 28 / 74 ms             | 488 / 4191 ms           |
+
+Variants behave alike: `"'''`, `"""'`, `'''"x`, `f'''"`, `"""'a`, `'''''"`. Each f-string match in
+the cascade also tokenizes its inside again, which makes `f'''{'` the slowest (at 4k ours was
+slower than Prism in this run, 87.5 vs 135 ms in the review's). `python.test.ts` checks the
+tokens of all nine at 1, 2, 5 and 300 repeats, and that ours is faster than Prism at 8k
+characters for `f'''{'` and `'''"`.
+
 ## Speed
 
 `check-language.ts python` (260 corpus files, 3.6M characters):
 
 ```
-{"language":"python","files":260,"chars":3623145,"coldMs":{"ours":176.8,"prism":112.3},"warmMs":{"ours":134.7,"prism":86.1},"warmRatio":1.56}
+{"language":"python","files":260,"chars":3623145,"coldMs":{"ours":197.1,"prism":115.8},"warmMs":{"ours":142.8,"prism":90.1},"warmRatio":1.59}
 ```
 
 Within 2x of Prism warm; not profiled further.
@@ -85,4 +122,4 @@ Within 2x of Prism warm; not profiled further.
   each nested `{…}` that a failed outer scan passes over is itself a valid start that matches,
   so repeated long scans did not show up in growth probes (`f"{a`, `f'{a{b `, `f"{{{`: linear).
 - `class-name`, `number` and `operator` scan character by character (no jump table); fine for
-  speed at 1.56x.
+  speed at 1.59x.
