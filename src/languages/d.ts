@@ -153,12 +153,51 @@ function suffixEnd(text: string, k: number): number {
 const CLOSERS: Record<string, string> = { "[": "]", "(": ")", "<": ">", "{": "}" };
 
 /**
+ * The line starts of `text` that begin with a word and a `"`, by word, ascending: where a
+ * `q"IDENT` string can close. One pass over the line terminators (between `\r` and `\n` is a
+ * line start too), made once per text on the first `q"IDENT`, so that each identifier costs a
+ * lookup: a scan per identifier over the lines after it is quadratic in distinct identifiers
+ * (`q"I0` LF `q"I1` LF …). Kept beside the text's memo, so it lives as long as the text's index.
+ */
+const closingLines = new WeakMap<Map<number, number>, Map<string, number[]>>();
+
+function closingLinesOf(text: string, m: Map<number, number>): Map<string, number[]> {
+  let lines = closingLines.get(m);
+  if (lines) return lines;
+  lines = new Map();
+  for (let t = nextLineEnd(text, 0); t < text.length; t = nextLineEnd(text, t + 1)) {
+    const l = t + 1;
+    let e = l;
+    while (e < text.length && isWord(text.charCodeAt(e))) e++;
+    if (e === l || at(text, e) !== QUOTE) continue;
+    const word = text.slice(l, e);
+    const list = lines.get(word);
+    if (list) list.push(l);
+    else lines.set(word, [l]);
+  }
+  closingLines.set(m, lines);
+  return lines;
+}
+
+/** The first value in `sorted` at or after `from`, or -1. */
+function firstFrom(sorted: number[], from: number): number {
+  let lo = 0;
+  let hi = sorted.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (sorted[mid]! < from) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo < sorted.length ? sorted[lo]! : -1;
+}
+
+/**
  * `q"((?!\d)\w+)$[\s\S]*?^\1"` (`m` flag) at `d` (the `"` after `q`): the end, or -1. Giving back
  * part of the identifier leaves a word character where `$` must hold, so it is the whole run,
  * and a line terminator must follow (at the end of the text no `^` can come after it). Then the
- * first line start (after any line terminator, between `\r` and `\n` too) that has the
- * identifier and a `"`. Memoized per identifier: from a position, the closing line doesn't depend
- * on where the string started.
+ * first line start after it (after any line terminator) that has the identifier and a `"`: a line
+ * start whose whole word is the identifier, followed by a `"` (`closingLinesOf`), or line by line
+ * in a short text.
  */
 function delimitedEnd(text: string, d: number): number {
   const s = d + 1;
@@ -167,12 +206,17 @@ function delimitedEnd(text: string, d: number): number {
   let e = s + 1;
   while (e < text.length && isWord(text.charCodeAt(e))) e++;
   if (e >= text.length || !isLineTerminator(text.charCodeAt(e))) return -1;
-  const close = text.slice(s, e) + '"';
-  return memoized(memo(text, `d-delimited-${close}`), e, (k) => {
-    const t = nextLineEnd(text, k);
-    if (t >= text.length) return { done: -1 };
-    return text.startsWith(close, t + 1) ? { done: t + 1 + close.length } : t + 1;
-  });
+  const ident = text.slice(s, e);
+  const m = memo(text, "d-delimited-lines")();
+  if (m) {
+    const lines = closingLinesOf(text, m).get(ident);
+    const l = lines ? firstFrom(lines, e + 1) : -1;
+    return l < 0 ? -1 : l + ident.length + 1;
+  }
+  const close = ident + '"';
+  for (let t = e; t < text.length; t = nextLineEnd(text, t + 1))
+    if (text.startsWith(close, t + 1)) return t + 1 + close.length;
+  return -1;
 }
 
 /**

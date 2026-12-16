@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { d } from "../../src/languages/d";
+import { tokenizerFor } from "../../src/languages";
 import { growth } from "../growth-helper";
 import { corpus } from "./corpus";
 import { PIECES } from "./d-pieces";
@@ -21,9 +22,12 @@ const LONG_PIECES = [
   'q"A\n"',
   'q"B\n',
   'q"AB\n',
+  'q"A_\n',
   '\nA"',
   '\nB"',
   '\nAB"',
+  '\nA_"',
+  '\u2028B"',
   '"' + "a".repeat(70),
   '"' + "a ".repeat(40) + '"',
   '"' + '\\"'.repeat(40),
@@ -97,8 +101,67 @@ describe("D: tokenizing time grows linearly", () => {
   });
 });
 
+// `q"IDENT` strings, each with its own identifier and unclosed: Prism scans the rest of the text
+// once per identifier (quadratic); ours looks each one up in a table of closing lines.
+describe("D: distinct delimited strings grow linearly", () => {
+  const run = tokenizerFor("d")!;
+  const cpu = (f: () => unknown) => {
+    const s = process.cpuUsage();
+    f();
+    const t = process.cpuUsage(s);
+    return (t.user + t.system) / 1000;
+  };
+  const name = (i: number) => {
+    let w = "";
+    do {
+      w += String.fromCharCode(0x61 + (i % 26));
+      i = Math.floor(i / 26);
+    } while (i > 0);
+    return w;
+  };
+  const cases: Record<string, (i: number) => string> = {
+    "numbered identifiers": (i) => `q"I${i}\n`,
+    "numbered identifiers between lines": (i) => `q"I${i}\nx\n`,
+    "letter identifiers": (i) => `q"${name(i)}\n`,
+    "letter identifiers, CR LF, closed later": (i) => `q"${name(i)}\r\n${name(i + 7)}"\r\n`,
+  };
+  const make = (unit: (i: number) => string, size: number) => {
+    let s = "";
+    for (let i = 0; s.length < size; i++) s += unit(i);
+    return s;
+  };
+  for (const [label, unit] of Object.entries(cases)) {
+    it(
+      label,
+      () => {
+        for (const n of [100, 1000, 5000]) {
+          const r = compareLanguage(make(unit, n), d, "d");
+          if (!r.same) expect(r.ours).toBe(r.theirs);
+        }
+        const small = make(unit, 16_000);
+        const large = make(unit, 64_000);
+        run(small);
+        let a = Infinity;
+        let b = Infinity;
+        for (let i = 0; i < 5; i++) {
+          a = Math.min(
+            a,
+            cpu(() => run(small)),
+          );
+          b = Math.min(
+            b,
+            cpu(() => run(large)),
+          );
+        }
+        expect(b / Math.max(a, 2), `${a.toFixed(1)} ms -> ${b.toFixed(1)} ms`).toBeLessThan(10);
+      },
+      180_000,
+    );
+  }
+});
+
 // Prism's own rematch cascades (docs/languages/d.md, "Growth"): a greedy match (a token string,
-// a string, a comment) swallows a token that ends inside the next unit, the rematch finds a token
+// a string, a q-string, a comment) swallows a token that ends inside the next unit, the rematch finds a token
 // from the swallowed one's rest that reaches into the unit after, and so on to the end of the
 // text. The engine runs Prism's algorithm step for step, so these stay quadratic (Prism is as
 // quadratic, or worse): the tokens must be Prism's. No timing test (load varies).
@@ -114,12 +177,24 @@ const CASCADES = [
   'q{"/+}+/',
   'q{"/*}*/',
   "q{`/+}+/",
+  'q{/"}',
+  'r"}q{',
+  "q{'\"}",
+  "q{\"'}",
+  'q{`"}',
+  'q{"`}',
+  "q{x`}",
+  'q{r"}',
+  'x"*/*/',
+  '*/q"q"/',
+  'q"/*/]"',
+  '/*/+q"EOS\n',
 ];
 
 describe("D: Prism's quadratic rematch cascades", () => {
   for (const unit of CASCADES) {
     it(`${JSON.stringify(unit)} repeated: Prism's tokens`, () => {
-      for (const n of [1, 2, 5, 300]) {
+      for (const n of [1, 2, 3, 5, 17, 300]) {
         const r = compareLanguage(unit.repeat(n), d, "d");
         expect(r.ours).toBe(r.theirs);
       }

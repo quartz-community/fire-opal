@@ -79,13 +79,31 @@ file restored from the copy (`cp`):
 | hex exponent: only a lower-case `p` (case folding)                        | `number[0]`, random tokens (all three kinds)  |
 | nested comment: the inner close searched from the `+` of `/+` (`/+/`)     | `comment[1]`, random tokens (all three kinds) |
 | decimal: the `..` lookbehind may start before `from` (lookbehind edge)    | `number[1]`                                   |
-| memo: one memo for every `q"IDENT` identifier                             | the deterministic long test (see below)       |
 | memo: `"` and backtick bodies share one memo                              | long random input                             |
+| closing lines: only `\n` ends a line                                      | random tokens, long random input              |
+| closing lines: a line-start word not followed by `"` is listed            | long random input                             |
+| closing lines: searched from the second line start (`e + 2`)              | random tokens, long random input, growth test |
+| closing lines: a trailing `_` dropped from the listed word                | long random input (`q"A_`, `\nA_"` pieces)    |
 
-The shared-identifier memo survived at first: the random inputs never had a failing `q"A` scan
-of more than 64 lines followed by a `q"B` crossing the same lines, and where they did, the
-`q"(.)…\2"` alternative reached the same end. `d.test.ts` now has a deterministic test for it
-(`q"A\n"q"B\n`, many lines, a `B"` mid-line, then one at a line start), which catches it.
+A plant that shared one memo between all `q"IDENT` identifiers (when each identifier had its
+own) survived at first: the random inputs never had a failing `q"A` scan of more than 64 lines
+followed by a `q"B` crossing the same lines. `d.test.ts` has a deterministic test for it
+(`q"A\n"q"B\n`, many lines, a `B"` mid-line, then one at a line start); the identifiers are now
+looked up in a table instead (see Growth), and the test stays.
+
+A review planted these too, all caught: the `q"(.)` delimiter refusing only LF, the shebang's
+`.+` refusing only LF, hex exponent digits decimal only, `ST(n)` without its `)`, a char escape
+taking one word character, the `[ulfi]` suffix capped at 3, `!in`'s `\b` checked with `isDigit`,
+a `q"IDENT` starting with a digit, the `"` and backtick memos shared, the `\b` before `r`/`x`/`q`
+not looked at when the letter is at `from`, a `q"IDENT` ending only at LF or CR, the token string
+without its `\b`, a decimal exponent starting with `_`, and a line comment ending only at LF.
+
+One survived and is equivalent: the token-string body memo (`d-token-string`) renamed to the
+nested comment's (`d-nested-comment`), so both scans share one map. `memoized` records only the
+positions a scan reaches after its 64th step, that is positions a step returned: the nested
+comment's steps return positions right after a `+/` (the character before is `/`), the token
+string's right after an inner `}` (the character before is `}`). No position is in both sets,
+so neither scan can find the other's entry, and the shared map gives the same results.
 
 ## Growth
 
@@ -94,36 +112,59 @@ keyword matcher searched keywords first and then `$` before the keyword, so with
 left every search scanned to the end. It is now one pass that stops at either; `a$`, `$` and
 `foreach_$ int ` are `growth("d", …)` cases.
 
+A review found `q"IDENT` strings with a different identifier each (`q"I0` LF `q"I1` LF …,
+`q"a` LF `q"b` LF …), unclosed, quadratic in Prism and in ours, ours 4 to 7 times slower: each
+identifier had its own memo (`d-delimited-IDENT"`), so each scanned every line after it and
+recorded every line start in a new map (16k to 64k characters: ours 193 ms to 3.1 s, Prism
+35 ms to 464 ms). The closing lines are now one table per text, made on the first `q"IDENT`: one
+pass over the line terminators lists each line start whose word is followed by a `"`, by word.
+An identifier is a binary search in its list (16k to 64k characters: 3.9 ms to 5.4 ms; with an
+`x` line between: 1.5 ms to 4.7 ms). `d.test.ts` checks the growth (four generated inputs, one
+with CR LF and closing lines) and the tokens.
+
 `check-language.ts` then flags one of 770 inputs, a cascade of Prism's own (below). Probes by
 hand (units mixing openers of different greedy kinds, 4k to 16k characters, tokens equal at 1, 2,
-5, 7 and 300 repetitions) found these, all Prism's own rematch cascades (ours, then Prism, 4k to
-16k characters):
+5, 7 and 300 repetitions) and a review's triples search (tokens equal at 1, 2, 3, 5, 17 and 120
+repetitions) found these, all Prism's own rematch cascades (ours, then Prism, 4k to 16k
+characters):
 
-| Family                                                               | Unit repeated | Ours          | Prism         |
-| -------------------------------------------------------------------- | ------------- | ------------- | ------------- |
-| a token string swallows a string that closes in the next unit        | `q{"}`        | 17.2x, 1.33 s | 47.1x, 10.3 s |
-|                                                                      | `q{x"}`       | 18.9x, 1.98 s | 21.9x, 6.5 s  |
-|                                                                      | `q{q{"}}`     | 10.7x, 1.15 s | 45.7x, 6.8 s  |
-|                                                                      | `q{"}` LF     | 17.3x, 864 ms | 44.2x, 6.2 s  |
-|                                                                      | ``q{`}``      | 17.4x, 1.30 s | 46.9x, 9.9 s  |
-|                                                                      | `q{"}q{`      | 17.1x, 620 ms | 44.0x, 4.5 s  |
-| a string swallows a nested comment that ends in the next unit        | `+/+E"`       | 18.1x, 306 ms | 15.9x, 184 ms |
-|                                                                      | `` +/+E` ``   | 19.2x, 304 ms | 17.2x, 196 ms |
-| a token string, a string and a comment (nested or block) overlapping | `q{"/+}+/`    | 19.3x, 1.94 s | 18.2x, 1.30 s |
-|                                                                      | `q{"/*}*/`    | 15.7x, 1.54 s | 18.4x, 921 ms |
-|                                                                      | ``q{`/+}+/``  | 23.4x, 1.45 s | 19.2x, 615 ms |
+| Family                                                               | Unit repeated  | Ours          | Prism         |
+| -------------------------------------------------------------------- | -------------- | ------------- | ------------- |
+| a token string swallows a string that closes in the next unit        | `q{"}`         | 17.2x, 1.33 s | 47.1x, 10.3 s |
+|                                                                      | `q{x"}`        | 18.9x, 1.98 s | 21.9x, 6.5 s  |
+|                                                                      | `q{q{"}}`      | 10.7x, 1.15 s | 45.7x, 6.8 s  |
+|                                                                      | `q{"}` LF      | 17.3x, 864 ms | 44.2x, 6.2 s  |
+|                                                                      | ``q{`}``       | 17.4x, 1.30 s | 46.9x, 9.9 s  |
+|                                                                      | `q{"}q{`       | 17.1x, 620 ms | 44.0x, 4.5 s  |
+|                                                                      | `q{/"}`        | 16.1x, 974 ms | 46.8x, 8.5 s  |
+|                                                                      | `r"}q{`        | 18.1x, 1.08 s | 43.4x, 6.7 s  |
+|                                                                      | `q{'"}`        | 15.6x, 1.01 s | 43.6x, 6.7 s  |
+|                                                                      | `q{"'}`        | 16.1x, 1.07 s | 37.6x, 5.9 s  |
+|                                                                      | ``q{`"}``      | 17.4x, 1.20 s | 44.0x, 7.7 s  |
+|                                                                      | ``q{"`}``      | 16.0x, 1.18 s | 44.2x, 8.1 s  |
+|                                                                      | ``q{x`}``      | 16.6x, 791 ms | 45.4x, 6.0 s  |
+|                                                                      | `q{r"}`        | 16.2x, 794 ms | 45.6x, 6.0 s  |
+| a string swallows a nested comment that ends in the next unit        | `+/+E"`        | 18.1x, 306 ms | 15.9x, 184 ms |
+|                                                                      | `` +/+E` ``    | 19.2x, 304 ms | 17.2x, 196 ms |
+| a token string, a string and a comment (nested or block) overlapping | `q{"/+}+/`     | 19.3x, 1.94 s | 18.2x, 1.30 s |
+|                                                                      | `q{"/*}*/`     | 15.7x, 1.54 s | 18.4x, 921 ms |
+|                                                                      | ``q{`/+}+/``   | 23.4x, 1.45 s | 19.2x, 615 ms |
+| a string or q-string and a block comment overlapping across units    | `x"*/*/`       | 19.9x, 231 ms | 18.1x, 165 ms |
+|                                                                      | `*/q"q"/`      | 18.3x, 383 ms | 16.6x, 367 ms |
+|                                                                      | `q"/*/]"`      | 18.6x, 395 ms | 16.6x, 390 ms |
+|                                                                      | `/*/+q"EOS` LF | 15.7x, 72 ms  | 19.2x, 84 ms  |
 
 In `q{"}q{"}…` the string pattern runs first and finds `"}q{"` (two units' quotes), then the
 token string `q{"}` overlaps that string and swallows it; the rematch runs `string[0]` over the
 swallowed string's rest, which finds a string reaching into the next unit, which the next token
 string swallows, and so on to the end of the text, once per unit. The engine follows Prism's
 algorithm step for step, so these stay quadratic. Where Prism grows faster than quadratically
-(about 45x) ours is 4 to 8 times faster; in the families with comments ours is 1.5 to 2.4 times
+(about 45x) ours is 4 to 9 times faster; in the families with nested comments ours is 1.5 to 2.4 times
 slower than Prism (about a third of the time is the engine's node walk, the rest the matchers'
 lookups, `nextOccurrence`'s binary search where Prism's regex finds the next `/` a few characters
-on). Fixing them needs a single-pass stage that reproduces the cascades' result, as for clike,
-SQL and JSON. `CASCADES` in `test/parity/d.test.ts` checks the tokens at 1, 2, 5 and 300
-repetitions, with no timing test.
+on; in the block-comment family ours is 1.0 to 1.4 times Prism's time). Fixing them needs a single-pass stage that reproduces the cascades' result, as for clike,
+SQL and JSON. `CASCADES` in `test/parity/d.test.ts` checks the tokens at 1, 2, 3, 5, 17 and
+300 repetitions, with no timing test.
 
 Prism is quadratic and ours is linear for these (4k to 16k characters, ours, then Prism, Prism's
 time at 16k); they are `growth("d", …)` cases:
@@ -137,14 +178,15 @@ time at 16k); they are `growth("d", …)` cases:
 Every far scan is a lookup or memoized: comments by `nextOccurrence` (`/`, `+/`, `/+`, `*/`) and
 `nextLineEnd`; the nested comment body (`d-nested-comment`), the `"` and backtick bodies
 (`d-string-dq`, `d-string-bt`; `r"` and `x"` share the `"` one), the token string body
-(`d-token-string`, brace to brace by lookup) and each `q"IDENT` identifier's closing-line search
-(`d-delimited-IDENT"`) are memoized; `q"[…]"` and `q"(.)…"` close by `nextOccurrence`. A char is
+(`d-token-string`, brace to brace by lookup) are memoized; a `q"IDENT` closes by lookup in the
+text's table of closing lines (kept beside the `d-delimited-lines` memo, so it lives as long as
+the text's index); `q"[…]"` and `q"(.)…"` close by `nextOccurrence`. A char is
 at most a word long and needs no memo.
 
 ## Speed
 
 From `scripts/check-language.ts d`, on 287 corpus files (407 k characters):
-`{"coldMs":{"ours":102.4,"prism":51.1},"warmMs":{"ours":34.5,"prism":24.4},"warmRatio":1.42}`.
+`{"coldMs":{"ours":73,"prism":35.2},"warmMs":{"ours":27.5,"prism":17.6},"warmRatio":1.57}`.
 A profile shows the engine (`matchGrammar`, `tokenizeText`) first, then `keyword`, `register`
 and `operator`, which run over every word; the register matcher checks the first letter and
 length before looking a word up.
