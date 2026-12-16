@@ -8,6 +8,7 @@ import { definition as lang_rust } from "./rust";
 import { definition as lang_toml } from "./toml";
 import { definition as lang_yaml } from "./yaml";
 import { definition as lang_c } from "./c";
+import { definition as lang_csharp } from "./csharp";
 import { definition as lang_go } from "./go";
 import { definition as lang_java } from "./java";
 import { definition as lang_kotlin } from "./kotlin";
@@ -20,6 +21,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["toml"], definition: lang_toml },
   { names: ["yaml", "yml"], definition: lang_yaml },
   { names: ["c", "cilk-c", "cilkc"], definition: lang_c },
+  { names: ["csharp", "cs", "dotnet"], definition: lang_csharp },
   { names: ["go"], definition: lang_go },
   { names: ["java"], definition: lang_java },
   { names: ["kotlin", "kt", "kts"], definition: lang_kotlin },
