@@ -94,6 +94,12 @@ Lessons from the first languages:
   before a class that takes U+00A0, `1.` backing off to `1`, a lazy loop stopping at the first
   lookahead that holds, `(?:…)?` tried before skipping), and for `i` without `u` (ASCII-only
   folding). `core/chars.ts` has JavaScript's `\w \d \s . \b`.
+- **Memoize on the whole text when fragments keep changing**: a memo on a fragment dies with it,
+  and a pattern that isn't greedy leaves new fragments after every match, so a scan memoized per
+  fragment can still run O(n) per fragment (Kotlin's strings after empty `""` matches, C's
+  `__attribute__((…))` close). Memoize such scans on the text the fragment is part of
+  (`located(text)` gives it and the fragment's offset) and map the result back: an end inside
+  the fragment stands, an end past it is no match (see `inFragment` in kotlin.ts).
 - **Plant bugs** (step 5 of the recipe): a coverage gap shows up as a planted bug that survives.
   Add pieces until each one is caught, or explain why it is equivalent.
 - **Don't build an index without measuring it**: occurrence tables and word-start tables lost
