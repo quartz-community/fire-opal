@@ -1,0 +1,4 @@
+/nix/store/mmw1k9gblp9dy38nzr4rs9282gqsrmiq-rainbow-delimiters-nvim-a798325b/test/highlight/samples/clojure/regular.clj
+/nix/store/82cpk7d25dmbfv8akqwdbp2ap8i32v90-nvim-treesitter-context-f3061339/test/lang/test.clj
+/nix/store/93d27xwd7pmgxwbs88b4ghnyzxv2l7wc-nixos-25.05.811874.daf6dc47aa4b/nixos/pkgs/applications/editors/jupyter-kernels/clojupyter/deps.edn
+/nix/store/76hmzzpfiq9fac7c99s6r1la1wi13slz-vimplugin-nvim-treesitter-0.10.0-unstable-2026-10-19/tests/query/highlights/clojure/test.clj
