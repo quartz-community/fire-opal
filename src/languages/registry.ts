@@ -53,6 +53,7 @@ import { definition as lang_purescript } from "./purescript";
 import { definition as lang_ruby } from "./ruby";
 import { definition as lang_sass } from "./sass";
 import { definition as lang_scss } from "./scss";
+import { definition as lang_coffeescript } from "./coffeescript";
 import { definition as lang_cpp } from "./cpp";
 import { definition as lang_crystal } from "./crystal";
 import { definition as lang_handlebars } from "./handlebars";
@@ -113,6 +114,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["ruby", "rb"], definition: lang_ruby },
   { names: ["sass"], definition: lang_sass },
   { names: ["scss"], definition: lang_scss },
+  { names: ["coffeescript", "coffee"], definition: lang_coffeescript },
   { names: ["cpp", "cilk", "cilk-cpp", "cilkcpp"], definition: lang_cpp },
   { names: ["crystal"], definition: lang_crystal },
   { names: ["handlebars", "hbs", "mustache"], definition: lang_handlebars },

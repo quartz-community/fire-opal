@@ -1531,7 +1531,7 @@ Object.assign(javascript, {
   punctuation: { match: oneOf("{}[];(),.:") },
 } satisfies Grammar);
 
-/** JavaScript's matchers, for the languages built from it (TypeScript, JSX, TSX). */
+/** JavaScript's matchers, for the languages built from it (TypeScript, JSX, TSX, CoffeeScript). */
 export const jsMatchers = {
   docComment,
   blockComment,
@@ -1544,15 +1544,22 @@ export const jsMatchers = {
   everything,
   stringProperty,
   string,
+  classNameAfterKeyword,
+  classNameBeforePrototype,
   regex,
   regexSource,
   regexDelimiter,
   regexFlags,
   functionVariable: nameThen(functionValueAfter),
   called: nameThen(callFollows),
+  parameterOfFunction,
+  parameterBeforeArrow,
+  parameterOfArrow,
+  parameterOfMethod,
   constant,
   catchAfterBrace,
   keyword,
   number,
+  literalProperty,
   operator,
 };
