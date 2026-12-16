@@ -113,7 +113,16 @@ function continueTokenizing(
   const list = newList();
   let node = list.head;
   for (const item of stream) node = addAfter(list, node, item);
-  matchGrammar(text, list, resolve(grammar), list.head, 0, undefined, new Map(), firstType);
+  matchGrammar(
+    text,
+    list,
+    resolve(grammar),
+    list.head,
+    0,
+    undefined,
+    { map: undefined },
+    firstType,
+  );
   return toArray(list);
 }
 
@@ -130,7 +139,7 @@ export function tokenize(text: string, grammar: Grammar): TokenStream {
 function tokenizeText(text: string, grammar: Grammar): TokenStream {
   const list = newList();
   addAfter(list, list.head, text);
-  matchGrammar(text, list, resolve(grammar), list.head, 0, undefined, new Map());
+  matchGrammar(text, list, resolve(grammar), list.head, 0, undefined, { map: undefined });
   return toArray(list);
 }
 
@@ -141,7 +150,10 @@ function tokenizeText(text: string, grammar: Grammar): TokenStream {
  * match on to the end of the text: without this, a pattern that never matches scans the rest of
  * the text each time.
  */
-type NoMatchFrom = Map<Pattern, number>;
+interface NoMatchFrom {
+  /** Made when a greedy pattern first finds nothing (most texts never need it). */
+  map: Map<Pattern, number> | undefined;
+}
 
 function matchGrammar(
   text: string,
@@ -180,10 +192,10 @@ function matchGrammar(
         let match;
 
         if (greedy) {
-          const none = noMatchFrom.get(pattern);
+          const none = noMatchFrom.map?.get(pattern);
           if (none !== undefined && pos >= none) break;
           match = pattern.match(text, pos);
-          if (!match) noMatchFrom.set(pattern, Math.min(pos, none ?? pos));
+          if (!match) (noMatchFrom.map ??= new Map()).set(pattern, Math.min(pos, none ?? pos));
           if (!match || match.index >= text.length) break;
 
           const from = match.index;

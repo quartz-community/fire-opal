@@ -19,7 +19,7 @@ import {
 import type { Grammar, Match, Matcher, Pattern } from "../core/grammar";
 import { afterStartOrAt, literal, oneOf, search, words } from "../core/match";
 import { createJsdoc } from "./jsdoc";
-import { memo, nextBlockClose, nextLineEnd, nextOccurrence } from "../core/textindex";
+import { memo, memoized, nextBlockClose, nextLineEnd, nextOccurrence } from "../core/textindex";
 
 const BACKTICK = 0x60;
 const BACKSLASH = 0x5c;
@@ -578,46 +578,6 @@ function escapeEnd(text: string, i: number): number {
 function plain(c: number, also: string): boolean {
   return c !== BACKSLASH && c !== 0x0d && c !== 0x0a && !also.includes(String.fromCharCode(c));
 }
-
-/**
- * Runs `step` from `start` until it gives a result, remembering the result for every position it
- * passed: a scan whose outcome from a position doesn't depend on where it started. With `m`
- * undefined (a short text) it just runs. `step(k)` returns the next position, or `{ done }`.
- */
-function memoized(
-  m: Map<number, number> | undefined,
-  start: number,
-  step: (k: number) => number | { done: number },
-): number {
-  // short scans (all of them in ordinary code) neither look up nor record: a long one records
-  // its positions after the first MEMO_AFTER steps, so another scan reaching them stops there,
-  // at a cost of at most MEMO_AFTER steps each
-  let path: number[] | undefined;
-  let k = start;
-  let steps = 0;
-  let result: number;
-  for (;;) {
-    if (m && ++steps > MEMO_AFTER) {
-      const known = m.get(k);
-      if (known !== undefined) {
-        result = known;
-        break;
-      }
-      (path ??= []).push(k);
-    }
-    const next = step(k);
-    if (typeof next !== "number") {
-      result = next.done;
-      break;
-    }
-    k = next;
-  }
-  if (m && path) for (const p of path) m.set(p, result);
-  return result;
-}
-
-/** Steps a scan takes before it records its positions (see `memoized`). */
-const MEMO_AFTER = 64;
 
 /** `\[(?:[^\]\\\r\n]|\\.)*\]` at `i`. */
 function classEnd(text: string, i: number): number {

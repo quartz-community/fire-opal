@@ -2,6 +2,7 @@ import type { Grammar } from "../core/grammar";
 import type { TokenStream } from "../core/token";
 import { tokenize } from "../core/tokenize";
 import { tokenizeJs } from "../fast/javascript";
+import { css } from "./css";
 import { javascript, jsdoc } from "./javascript";
 import { json } from "./json";
 
@@ -10,6 +11,7 @@ import { json } from "./json";
  * language isn't here is left as plain text, as Obsidian does for names Prism doesn't know.
  */
 export const languages: Record<string, Grammar> = {
+  css,
   javascript,
   js: javascript,
   jsdoc,

@@ -48,6 +48,8 @@ export function leaveTokenize(): void {
   if (--depth === 0) {
     cache.clear();
     fragment = undefined;
+    fragmentMemosFor = undefined;
+    fragmentMemos = new Map();
   }
 }
 
@@ -120,18 +122,83 @@ export function nextLineEnd(text: string, from: number): number {
   return end < 0 || end >= offset + text.length ? text.length : end - offset;
 }
 
+/** A memo: created when first asked for (see `memoized`). */
+export type MemoHandle = () => Map<number, number> | undefined;
+
+/** The memos of the fragment being matched, kept by identity (no hashing of a new string). */
+let fragmentMemos = new Map<string, Map<number, number>>();
+let fragmentMemosFor: string | undefined;
+
 /**
  * A per-position memo for a scan whose result from a position doesn't depend on where it
  * started (each position is computed once). A map: typical code fills a few entries, so a table
- * the size of the text would cost more than it saves. Undefined for a short text.
+ * the size of the text would cost more. Undefined for a short text. Returned as a handle, made
+ * on first use: most scans are short and never need it, and making one for a new fragment
+ * would cost a pass over it.
  */
-export function memo(text: string, name: string): Map<number, number> | undefined {
-  const index = indexOf(text);
-  if (!index) return undefined;
-  let m = index.memos.get(name);
-  if (!m) {
-    m = new Map();
-    index.memos.set(name, m);
-  }
-  return m;
+export function memo(text: string, name: string): MemoHandle {
+  return () => {
+    if (text.length < INDEX_MIN_LENGTH || depth === 0) return undefined;
+    let memos: Map<string, Map<number, number>>;
+    if (text === fragment) {
+      // the fragment being matched: a new string each time, kept for as long as it is current
+      if (fragmentMemosFor !== fragment) {
+        fragmentMemos = new Map();
+        fragmentMemosFor = fragment;
+      }
+      memos = fragmentMemos;
+    } else {
+      memos = indexOf(text)!.memos;
+    }
+    let m = memos.get(name);
+    if (!m) {
+      m = new Map();
+      memos.set(name, m);
+    }
+    return m;
+  };
 }
+
+/**
+ * Runs `step` from `start` until it gives a result, remembering the result for every position it
+ * passed: a scan whose outcome from a position doesn't depend on where it started. With `m`
+ * undefined (a short text) it just runs. `step(k)` returns the next position, or `{ done }`.
+ */
+export function memoized(
+  handle: MemoHandle,
+  start: number,
+  step: (k: number) => number | { done: number },
+): number {
+  // short scans (all of them in ordinary code) neither look up nor record: a long one records
+  // its positions after the first MEMO_AFTER steps, so another scan reaching them stops there,
+  // at a cost of at most MEMO_AFTER steps each
+  let m: Map<number, number> | undefined;
+  let path: number[] | undefined;
+  let k = start;
+  let steps = 0;
+  let result: number;
+  for (;;) {
+    if (++steps > MEMO_AFTER) {
+      if (steps === MEMO_AFTER + 1) m = handle();
+      if (m) {
+        const known = m.get(k);
+        if (known !== undefined) {
+          result = known;
+          break;
+        }
+        (path ??= []).push(k);
+      }
+    }
+    const next = step(k);
+    if (typeof next !== "number") {
+      result = next.done;
+      break;
+    }
+    k = next;
+  }
+  if (m && path) for (const p of path) m.set(p, result);
+  return result;
+}
+
+/** Steps a scan takes before it records its positions (see `memoized`). */
+const MEMO_AFTER = 64;

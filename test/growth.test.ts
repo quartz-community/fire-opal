@@ -25,9 +25,21 @@ const time = (f: () => unknown) => {
   return best;
 };
 
-describe("tokenizing time grows linearly on Prism's quadratic inputs", () => {
-  const run = tokenizerFor("javascript")!;
-  for (const [name, unit] of Object.entries(CASES)) {
+const CSS_CASES: Record<string, string> = {
+  // a selector can start after any space and runs to a `{`: without one, each scanned to the end
+  "selectors without a {": "a > b",
+  "dashes and spaces": "- ",
+  "a line break before a name": "\né",
+  // an at-rule runs to a `;` or `{`: without one, each `@` scanned to the end
+  "at-rules without an end": "x1@",
+  // Prism is linear on these: a match at every unit must not cost a pass over the rest
+  "a selector at every unit": "+{",
+  "an at-rule at every unit": "@a;",
+};
+
+function growth(language: string, cases: Record<string, string>) {
+  const run = tokenizerFor(language)!;
+  for (const [name, unit] of Object.entries(cases)) {
     it(
       name,
       () => {
@@ -41,4 +53,12 @@ describe("tokenizing time grows linearly on Prism's quadratic inputs", () => {
       30_000,
     );
   }
+}
+
+describe("JavaScript: tokenizing time grows linearly on Prism's quadratic inputs", () => {
+  growth("javascript", CASES);
+});
+
+describe("CSS: tokenizing time grows linearly on Prism's quadratic inputs", () => {
+  growth("css", CSS_CASES);
 });
