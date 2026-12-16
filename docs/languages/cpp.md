@@ -76,20 +76,23 @@ C's matchers.
 ## Planted bugs
 
 Each bug was planted alone in a copy of `cpp.ts` (saved first, restored from the copy). The suite
-(`test/parity/cpp.test.ts`) caught every one on the first run:
+(`test/parity/cpp.test.ts`) caught every one on the first run, except the tab in a raw-string
+delimiter (a reviewer's plant: no piece had a delimiter with whitespace other than space and LF),
+caught once the pieces below were added:
 
-| Bug                                                                                        | Caught by                                                                 |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| generic-function: arguments nested three levels deep accepted (the regex's structure)      | `generic-function[0]` (3 grammars), random tokens, real files             |
-| class-name[3]: arguments nested four levels deep accepted                                  | `class-name[3]` (2 grammars), random tokens                               |
-| raw-string: a delimiter of 17 characters accepted (the `{0,16}` bound)                     | `raw-string[0]` (3 grammars), random tokens                               |
-| module: the lookbehind's `import` may start up to 6 characters before `from`               | `module[0]` (3 grammars), random tokens                                   |
-| class-name[1..3], generic-function: the walked-back word may continue before `from` (`\b`) | `class-name[1]`, `[2]`, `[3]`, `generic-function[0]`                      |
-| raw-string: a backslash accepted in the delimiter (escape rule)                            | `raw-string[0]` (3 grammars), random tokens                               |
-| generic-function: `operator` excluded case-sensitively (case folding)                      | `generic-function[0]` (3 grammars), random tokens                         |
-| base-clause: `\s` as space, tab and LF only (other whitespace, line terminators)           | `base-clause[0]`, random tokens with other whitespace, long random tokens |
-| number: no number at a `'` after a word (`\b` before a non-word character)                 | `number[0]` (3 grammars), random tokens, the cascades                     |
-| module name: two-letter keywords (`if`, `do`) not excluded                                 | `base-clause > module[0]`, random tokens (pieces `import if` added after) |
+| Bug                                                                                        | Caught by                                                                      |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| generic-function: arguments nested three levels deep accepted (the regex's structure)      | `generic-function[0]` (3 grammars), random tokens, real files                  |
+| class-name[3]: arguments nested four levels deep accepted                                  | `class-name[3]` (2 grammars), random tokens                                    |
+| raw-string: a delimiter of 17 characters accepted (the `{0,16}` bound)                     | `raw-string[0]` (3 grammars), random tokens                                    |
+| module: the lookbehind's `import` may start up to 6 characters before `from`               | `module[0]` (3 grammars), random tokens                                        |
+| class-name[1..3], generic-function: the walked-back word may continue before `from` (`\b`) | `class-name[1]`, `[2]`, `[3]`, `generic-function[0]`                           |
+| raw-string: a backslash accepted in the delimiter (escape rule)                            | `raw-string[0]` (3 grammars), random tokens                                    |
+| raw-string: tab excluded from the delimiter (as `[^()\\ \t]`)                              | random tokens (pieces `R"\t(a)\t"`, `R"\r(a)\r"`, NBSP, U+2028, … added after) |
+| generic-function: `operator` excluded case-sensitively (case folding)                      | `generic-function[0]` (3 grammars), random tokens                              |
+| base-clause: `\s` as space, tab and LF only (other whitespace, line terminators)           | `base-clause[0]`, random tokens with other whitespace, long random tokens      |
+| number: no number at a `'` after a word (`\b` before a non-word character)                 | `number[0]` (3 grammars), random tokens, the cascades                          |
+| module name: two-letter keywords (`if`, `do`) not excluded                                 | `base-clause > module[0]`, random tokens (pieces `import if` added after)      |
 
 ## Growth
 
@@ -123,22 +126,26 @@ three scans cross any stretch of text: linear without a memo.
 Quadratic in both, Prism's own rematch cascades (`CASCADES` in `test/parity/cpp.test.ts` checks
 the tokens are Prism's at 1, 2, 5 and 300 repetitions; no timing test). 4k to 16k characters:
 
-| Family                                                      | Unit                | Ours            | Prism             |
-| ----------------------------------------------------------- | ------------------- | --------------- | ----------------- |
-| C's char and string starting inside each other              | `a'"`               | 15.6x, 343 ms   | 31.9x, 4,085 ms   |
-|                                                             | `R"('`              | 14.0x, 185 ms   | 49.7x, 8,051 ms   |
-|                                                             | `'R"(`              | 15.6x, 188 ms   | 51.3x, 8,158 ms   |
-|                                                             | `"'R"(`             | 16.0x, 412 ms   | 49.9x, 15,366 ms  |
-|                                                             | `a'R"(`             | 15.3x, 137 ms   | 48.2x, 5,124 ms   |
-|                                                             | `R"('"`             | 15.7x, 419 ms   | 49.7x, 15,429 ms  |
-| a char swallowed by a greedy number with `'` (C++'s number) | `1E'5`, `::f(1'000` | 16x, 630–730 ms | 26–28x, 1.7–2.6 s |
-| the same inside one macro line (as C's `#a'"'`)             | `#define F (x)'"'`  | 16.2x, 54 ms    | 13.9x, 58 ms      |
+| Family                                                      | Unit                              | Ours            | Prism             |
+| ----------------------------------------------------------- | --------------------------------- | --------------- | ----------------- |
+| C's char and string starting inside each other              | `a'"`                             | 15.6x, 343 ms   | 31.9x, 4,085 ms   |
+|                                                             | `R"('`                            | 14.0x, 185 ms   | 49.7x, 8,051 ms   |
+|                                                             | `'R"(`                            | 15.6x, 188 ms   | 51.3x, 8,158 ms   |
+|                                                             | `"'R"(`                           | 16.0x, 412 ms   | 49.9x, 15,366 ms  |
+|                                                             | `a'R"(`                           | 15.3x, 137 ms   | 48.2x, 5,124 ms   |
+|                                                             | `R"('"`                           | 15.7x, 419 ms   | 49.7x, 15,429 ms  |
+| a char swallowed by a greedy number with `'` (C++'s number) | `1E'5`, `::f(1'000`               | 16x, 630–730 ms | 26–28x, 1.7–2.6 s |
+|                                                             | `1'"` (and `.'"`, `0x'"`, `0b'"`) | 14.3x, 3,260 ms | 28.8x, 31,208 ms  |
+| the same inside one macro line (as C's `#a'"'`)             | `#define F (x)'"'`                | 16.2x, 54 ms    | 13.9x, 58 ms      |
 
 The raw-string units are C's char/string cascade (`'` and `"` alternate; the unclosed `R"(`
 plays no part: no raw string matches). C++'s `number` is greedy and takes `'`, so a char
 `'…'` (tried first) that ends inside a number is swallowed by it, the rematch finds the next char
 from the rest, and so on, once per unit: the same shape as C's char/string cascade, with a
-number in place of the string.
+number in place of the string. `1'"` (tokens: number `1'`, then string `"1'"`, alternating) is the cheapest unit and the
+slowest per character: each `'` starts a char `'"1'` that the number before it swallows, so a
+rematch runs per unit with a string as well as a number in the fight (ours 13.2 s at 32k
+characters, Prism about 10x slower).
 
 `check-language.ts cpp` reports the growth gate as REVIEW; every input it listed is one of these
 families combined with other pieces: a `'` that a char, then a string or a number, fights over
@@ -153,6 +160,10 @@ listed: `>::1'000` (16.1x / 27.1x), `.'++operators<int>(` (17.7x / 19.1x: `.'` i
 (15.9x / 25.8x), `Foo::barimport <a<b>1e'` (15.0x / 24.1x), `class I : 1b, c {R"()"0x1.'8p3`
 (14.6x / 20.7x), `class G : B<(a)> {1'000` (14.2x / 22.0x), `'1R"\(a)\"` (16.2x / 30.7x) and
 `#x /*/ z"a` LF `b"ximport a` (15.2x, 22 ms / 15.2x, 72 ms: C's comment/string family).
+After the raw-string whitespace pieces were added, the run listed twelve inputs of the same
+families, among them `1.5e'3` (16.2x, 1,051 ms / 28.7x, 3,634 ms), `0x.'`, `1E'5`, `1'R"` VT FF
+`(a)` VT FF `"` (17.8x / 26.0x: the number/char family, the raw string closes) and
+`0b1'0"\\"R"ddddddddddddddd(` (14.6x, 90 ms / 167.5x, 10.5 s).
 
 ## Stack depth
 
@@ -163,7 +174,7 @@ As in C: `#a ` repeated nests one macro (and its expression, C++ again) per `#`.
 
 From `scripts/check-language.ts cpp`, on 220 corpus files (1.83 M characters):
 `{"language":"cpp","files":220,"chars":1830800,"coldMs":{"ours":127.4,"prism":102.5},"warmMs":{"ours":92.1,"prism":82.1},"warmRatio":1.12}`.
-The first run gave the same warm ratio (1.12).
+The first run gave the same warm ratio (1.12); the run after the review fixes gave 1.15.
 
 ## For a reviewer
 
