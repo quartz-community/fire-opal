@@ -135,6 +135,13 @@ export const PIECES = [
   'if a=="b"',
   'if "a b"==c',
   'if "a b" equ c',
+  // a quoted left operand that fails doesn't fall back to the unquoted run (`(?!")`)
+  'if "a"b==c',
+  'if "a"x equ b',
+  'if "%1"x=="" goto a',
+  'if not "a"b==c',
+  '"a"b',
+  '"a"x',
   "if a==",
   "if a== b",
   "if a=b",

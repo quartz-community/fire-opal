@@ -67,8 +67,14 @@ copy (`cp`, checked with `cmp`):
 | options: no fallback to the rest after the bare option                        | `command[0]`, `command[1]`, random tokens, real files      |
 | `!\S+!` accepts no character between the `!`s                                 | every `variable[0]`, random tokens, real files             |
 | IF's left operand doesn't stop at `==`                                        | `command[1]`, random tokens, real files                    |
+| IF: a failed `"`-operand falls back to the unquoted run (ignores `(?!")`)     | `command[1]`, random tokens (pieces `if "a"b==c`, `"a"x`)  |
+| variable: `%%?` keeps the second `%` with no `[~:\w]` after it                | not caught: equivalent (below)                             |
 | the `--` run skip removed (growth, see below)                                 | "one long run" growth tests (16x for 4x)                   |
 | string memo: a stored `\"` before the reader's position taken as the reader's | not caught: unreachable (below)                            |
+
+The variable bug is equivalent: if the second `%` is kept, the next character is that `%`'s
+successor, which is not in `[~:\w]`; if it isn't kept, the next character is the `%` itself,
+which isn't either. Both fail at the same check and go on with the next start.
 
 The label bug shows only in the matcher comparison: inside a token, the engine calls the pattern
 from a fragment's start, where `^` holds anyway.
@@ -83,7 +89,7 @@ the memo correct for any reader.
 
 ## Growth
 
-The growth search in `check-language` (634 inputs) reported nothing above 8x. No pattern is
+The growth search in `check-language` (634 inputs) reports nothing above 8x on a quiet machine. On a loaded one a run can flag a few inputs as REVIEW (`if /i a==b`, `cmd --x-y`, `for /l %%a in (1,1,5) do`, `for /f\tx in (y) do`, …) and the next run none: probed at 16k, 64k and 256k characters they grow linearly, so that is timing noise. No pattern is
 greedy, so Prism has no rematch cascades here; its superlinear inputs are a regex retried at
 each start of one search. Hand probes (ms, ours (built package) / Prism, at 4k / 16k
 characters; ours at 64k):
