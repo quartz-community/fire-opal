@@ -6,7 +6,8 @@ and it has no hook. The effective grammar (`scripts/dump-grammar.ts elixir 3`) i
 inside another is the interpolation's `rest`, which is Elixir again: `interpolationInside.rest =
 elixir`, set after the grammar exists, as python.ts does. The three `string` patterns share one
 `inside` object here. In Prism each has its own copy, but the copies are identical. No shared file
-changed apart from `registry.ts` (generated).
+changed apart from `registry.ts` (generated) and one engine fix in `core/tokenize.ts` (see
+"Swallowed tokens").
 
 ## Prism quirks reproduced
 
@@ -109,6 +110,7 @@ copy (`cp`, checked with `cmp`):
 | doc: a quoted body that closes past the fragment's end counts (fragment)  | long random input                             |
 | doc: a triple whose closer is past the fragment's end counts (fragment)   | long random input                             |
 | doc: no `e + 3 <= end` check before looking for a triple                  | not caught: equivalent (see below)            |
+| doc: `e >= end` changed to `e > end` (review plant L)                     | not caught: equivalent (see below)            |
 
 The `operator[1]`/`[2]` bug only shows in the matcher comparison. These patterns aren't greedy,
 so the engine calls them from a fragment's start, where `from - 1` is outside the fragment anyway.
@@ -120,6 +122,18 @@ comparison (2,000 texts of long bodies: unclosed docs, sigils and triples) to co
 The `e + 3 <= end` guard is redundant. A triple that starts less than three characters before
 the fragment's end has its closer at `e + 3` or later, which is past the end, and the closer
 check refuses it.
+
+The `e >= end` guard is redundant too (a reviewer's plant). `nextDocStart` found a quote at `e`
+in the whole text, so for `e === end` that quote is the first character past the fragment. The
+triple needs `e + 3 <= end`, which fails, and `quotedEnd` returns at least `e + 2`, which is past
+`end` and refused. No match either way: the guard only saves the body scan.
+
+A reviewer planted 19 more bugs (interpolation across lines, `[csa]*`, hex `g`, an empty triple
+sigil body, ASCII-only `\s`, the triple's closer searched from `i + 1`, the function lookahead's
+`\s*` after the dot, U+2028 in quoted bodies, `1e+`, `^#\{` at `from > 0`, `attr-name` without
+`(?!:)`, the doc body closing strictly before the end, the doc triple's closer from `e + 2`, the
+doc string accepting a final quote, digit-first functions, lowercase-only `r`, at most one regex
+modifier, module `\w*` stopping at digits): all caught except the `e > end` one above.
 
 The hex give-back loop (an `e` given back by `0x…`'s digits as an exponent) was in the first
 version and was removed after analysis. It can never produce a match (see `numberAt`), and the
@@ -185,11 +199,37 @@ repetitions. Quadratic in Prism and linear for us, in `growth` (ms at 4k / 16k /
 Linear in both: unclosed quotes, triples and docs (`"`, `'''`, `"\\\n`, `@doc "`, `@doc '''`,
 `@doc "\\\n#"`), `#"`, `"#\n`, `~r("\n`, `~s<\n`, `@doc @doc "`, `"""#`, `'\''#`.
 
+Also quadratic in both, the same mechanism in the reverse order or with other sigil letters
+(found in review; ms at 4k / 16k / 32k, ours from the built package after the fix below, Prism's
+at 4k / 16k as the reviewer measured):
+
+| Unit     | Ours                  | Prism (4k / 16k) |
+| -------- | --------------------- | ---------------- |
+| `"'''`   | 49.6 / 715.7 / 3283.9 | 171.5 / 9343.4   |
+| `'"""`   | 33.5 / 697.6 / 3216.8 | 172.6 / 9060.5   |
+| `~S"""'` | 22.6 / 370.4 / 1814.1 | 52.9 / 2702.2    |
+| `~c'''"` | 25.0 / 344.3 / 1787.0 | 55.7 / 2620.9    |
+
+Tokens equal Prism's for each at 1, 2, 3, 7, 100 and 1,000 repetitions.
+
+### Swallowed tokens
+
+A cascade's swallowed tokens are quadratic in number, and the engine kept each one that has an
+`inside` in its `pending` map until `finish` (only tokens still in the stream are tokenized
+there). `"""'` repeated reached 1.3M entries at 16k characters (346 MB heap) and threw
+`RangeError: Map maximum size exceeded` at 64k, where Prism succeeds (548 s, 75 MB). The engine
+now drops a token from `pending` when a greedy match removes it (`removeRange`): its inside is
+never tokenized anyway, so the tokens are the same. After the fix the largest map is about the
+number of tokens (2,667 at 16k), and 64k takes 14.0 s with a 49 MB heap (10,668 tokens, as
+Prism). `test/parity/elixir.test.ts` ("swallowed tokens are not kept") checks the largest `Map`
+stays below the text's length for `"""'`, `'''"`, `~s"""'` and `"'''` at 16k (1.3M, 1.3M, 594k
+and 1.3M without the fix).
+
 ## Speed
 
-From the final `check-language` run (284 corpus files, 3.07M characters): warm ours 146.6 ms,
-Prism 108.7 ms (1.35x); cold ours 214.3 ms, Prism 152.8 ms. A first run gave warm 136.3 ms
-against Prism's 100.8 (1.35x) and cold 187.7 against 126.2.
+From the final `check-language` run (284 corpus files, 3.07M characters, after the
+swallowed-token fix): warm ours 134.6 ms, Prism 100.6 ms (1.34x); cold ours 182.3 ms, Prism
+139.5 ms. Before the fix: warm 146.6 against 108.7 (1.35x), cold 214.3 against 152.8.
 
 ## For a reviewer
 
@@ -198,5 +238,7 @@ against Prism's 100.8 (1.35x) and cold 187.7 against 126.2.
   are caught only by long random input.
 - The four `doc`-based cascades and the triple/quote cascades stay quadratic, as in Prism. Ours
   is faster on all of them except `@doc  "a\"b"~s{a#}~W{x}` (roughly equal).
+- `core/tokenize.ts` changed (shared engine): `removeRange` drops swallowed tokens from
+  `pending` (see "Swallowed tokens"). It affects every language's cascades, memory only.
 - Corpus: 170 files from Elixir 1.18.6's sources, 100 from elixir-ls 0.31.1, plus a few from
   nixpkgs, nvim plugins' test fixtures and a `mix.exs` mock. All are under 60 KB.

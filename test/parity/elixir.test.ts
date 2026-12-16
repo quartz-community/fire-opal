@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { tokenizerFor } from "../../src/languages";
 import { elixir } from "../../src/languages/elixir";
 import { growth } from "../growth-helper";
 import { corpus } from "./corpus";
@@ -62,6 +63,33 @@ describe("Elixir: tokens are Obsidian's on long random input", () => {
       if (!r.same) expect({ text, tokens: r.ours }).toEqual({ text, tokens: r.theirs });
     }
   });
+});
+
+// A rematch cascade makes quadratically many tokens that a later greedy match swallows. The engine
+// must not keep them (with their `inside`) until the end: `"""'` repeated to 64k characters threw
+// `RangeError: Map maximum size exceeded` (1.3M entries at 16k). Measured as the largest size any
+// `Map` reaches while tokenizing.
+describe("Elixir: swallowed tokens are not kept", () => {
+  const largestMap = (text: string) => {
+    const set = Map.prototype.set;
+    let largest = 0;
+    Map.prototype.set = function (this: Map<unknown, unknown>, key: unknown, value: unknown) {
+      const result = set.call(this, key, value);
+      if (this.size > largest) largest = this.size;
+      return result;
+    };
+    try {
+      tokenizerFor("elixir")!(text);
+    } finally {
+      Map.prototype.set = set;
+    }
+    return largest;
+  };
+  for (const unit of [`"""'`, `'''"`, `~s"""'`, `"'''`])
+    it(`${unit} repeated to 16k characters`, () => {
+      const text = unit.repeat(Math.ceil(16_000 / unit.length));
+      expect(largestMap(text)).toBeLessThan(text.length);
+    });
 });
 
 // Inputs where Prism's tokenizing grows quadratically and ours must stay linear (Prism's times in
