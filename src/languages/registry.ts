@@ -12,6 +12,7 @@ import { definition as lang_docker } from "./docker";
 import { definition as lang_elixir } from "./elixir";
 import { definition as lang_elm } from "./elm";
 import { definition as lang_erlang } from "./erlang";
+import { definition as lang_fortran } from "./fortran";
 import { definition as lang_git } from "./git";
 import { definition as lang_haskell } from "./haskell";
 import { definition as lang_ini } from "./ini";
@@ -69,6 +70,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["elixir"], definition: lang_elixir },
   { names: ["elm"], definition: lang_elm },
   { names: ["erlang"], definition: lang_erlang },
+  { names: ["fortran"], definition: lang_fortran },
   { names: ["git"], definition: lang_git },
   { names: ["haskell", "hs"], definition: lang_haskell },
   { names: ["ini"], definition: lang_ini },
