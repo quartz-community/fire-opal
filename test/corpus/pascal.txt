@@ -1,0 +1,8 @@
+# Real Pascal / Delphi files on this machine (RosettaCode's solutions and Prism's fixtures come on top)
+/nix/store/c3bm9h7k398cmg00d4rss6hcxkl2zbl2-cmake-4.4.2/share/cmake-4.4/Modules/Internal/CPack/ISComponents.pas
+/nix/store/76hmzzpfiq9fac7c99s6r1la1wi13slz-vimplugin-nvim-treesitter-0.10.0-unstable-2026-10-19/tests/query/highlights/pascal/test.pas
+/nix/store/hk7bg0s404b6jv14l04dfym8pg10jwr3-zlib/contrib/pascal/example.pas
+/nix/store/hk7bg0s404b6jv14l04dfym8pg10jwr3-zlib/contrib/pascal/zlibpas.pas
+/nix/store/hk7bg0s404b6jv14l04dfym8pg10jwr3-zlib/contrib/delphi/ZLib.pas
+/nix/store/hk7bg0s404b6jv14l04dfym8pg10jwr3-zlib/contrib/delphi/ZLibConst.pas
+/nix/store/yaxvc7xmcxdjp3l2s2mn1nswvhdd0x5b-gettext/gettext-tools/examples/hello-pascal/hello.pas
