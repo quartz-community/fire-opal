@@ -1,3 +1,4 @@
+import type { TokenStream } from "./core/token";
 import type { Element, ElementContent, Root, RootContent } from "hast";
 import { tokenizerFor } from "./languages";
 import { type RenderOptions, toHast } from "./render";
@@ -46,9 +47,37 @@ export function highlightElement(
   if (!language) return false;
   const tokenizer = tokenizerFor(language);
   if (!tokenizer) return false;
-  code.children = toHast(tokenizer(textOf(code.children)), language, options);
+  let stream: TokenStream;
+  try {
+    stream = tokenizer(textOf(code.children));
+  } catch (error) {
+    // the stack, on input Prism couldn't tokenize either: leave it as text, as Obsidian would
+    if (error instanceof RangeError) return false;
+    throw error;
+  }
+  // tokens nested deeper than Obsidian's Prism can go (it overflows its stack at about 1,000 to
+  // 1,300 levels) are left as text: rendering them would recurse that deep here and downstream
+  if (depth(stream) > MAX_DEPTH) return false;
+  code.children = toHast(stream, language, options);
   addClass(pre, `language-${language}`);
   return true;
+}
+
+/** The deepest token nesting a code block is highlighted with. */
+export const MAX_DEPTH = 1000;
+
+/** How deeply tokens nest in `stream` (without recursion: it may be deeper than the stack). */
+function depth(stream: TokenStream): number {
+  let max = 0;
+  const work: Array<[TokenStream, number]> = [[stream, 0]];
+  for (let item = work.pop(); item; item = work.pop()) {
+    const [items, d] = item;
+    if (d > max) max = d;
+    for (const t of items) {
+      if (typeof t !== "string" && typeof t.content !== "string") work.push([t.content, d + 1]);
+    }
+  }
+  return max;
 }
 
 /** rehype plugin: highlights every `<pre><code class="language-…">` the way Obsidian does. */

@@ -115,3 +115,27 @@ describe("rehype plugin", () => {
     );
   });
 });
+
+describe("deeply nested tokens", () => {
+  // a C macro's expression is C again: `#a ` repeated nests one level per `#`. Obsidian's Prism
+  // overflows its stack at about 1,000 to 1,300 levels; ours tokenizes any depth, and the plugin
+  // leaves blocks nested deeper than MAX_DEPTH as text (rendering would recurse that deep)
+  const run = (code: string) =>
+    String(
+      unified()
+        .use(rehypeParse, { fragment: true })
+        .use(rehypeHighlight)
+        .use(rehypeStringify)
+        .processSync(`<pre><code class="language-c">${code}</code></pre>`),
+    );
+
+  it("are highlighted up to the limit", () => {
+    expect(run("#a ".repeat(100))).toContain('class="token macro');
+  });
+
+  it("are left as text beyond it, without throwing", () => {
+    const html = run("#a ".repeat(5000));
+    expect(html).not.toContain("token");
+    expect(html).toContain("#a #a");
+  });
+});

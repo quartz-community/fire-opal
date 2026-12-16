@@ -20,6 +20,15 @@ rules apply unchanged.
   memos for scans that would otherwise be repeated (Prism's rematches, a regex tried at each `/`).
   Keeps tokenizing linear where Prism is quadratic.
 
+- **Stack depth.** A token's `inside` grammar is tokenized from a work list after the pattern
+  pass (`finish` in `core/tokenize.ts`), not by recursion, so nesting costs no stack (a C macro's
+  expression is C again: `#a ` repeated nests one level per `#`; Prism overflows at about 1,000
+  to 1,300). Rematches still recurse, as in Prism, but a nested rematch only retries the patterns
+  before the one that caused it, so the nesting is bounded by the grammar's greedy patterns (1 or
+  2 levels on every known cascade, whatever its length): a cascade is a loop, not a recursion.
+  The rehype plugin leaves a block whose tokens nest deeper than `MAX_DEPTH` (1,000) as text, as
+  rendering it would recurse that deep (here and downstream).
+
 ## Recipe for a language
 
 Each step has a gate. A language is done when all of them pass.
