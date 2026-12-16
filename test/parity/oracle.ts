@@ -43,6 +43,15 @@ export function canonicalPrism(stream: PrismStream | string): Canonical[] {
  * tokens after its before- and after-tokenize hooks, as `Prism.highlight` has them.
  */
 export function oracleTokens(code: string, language: string): Canonical[] | undefined {
+  const tokens = prismTokens(code, language);
+  return tokens === undefined ? undefined : (canonicalPrism(tokens) as Canonical[]);
+}
+
+/**
+ * Prism's tokens for `code` in `language` with its before- and after-tokenize hooks, as
+ * `Prism.highlight` makes them (raw, for timing): what Obsidian does, for comparing speed.
+ */
+export function prismTokens(code: string, language: string): PrismStream | undefined {
   const Prism = oracle();
   const grammar = Prism.languages[language];
   if (!grammar || typeof grammar !== "object") return undefined;
@@ -55,7 +64,7 @@ export function oracleTokens(code: string, language: string): Canonical[] | unde
   Prism.hooks.run("before-tokenize", env);
   env.tokens = Prism.tokenize(env.code, env.grammar);
   Prism.hooks.run("after-tokenize", env);
-  return canonicalPrism(env.tokens);
+  return env.tokens;
 }
 
 /** Obsidian's HTML for `code` in `language`: `Prism.highlight`, with its wrap hooks. */

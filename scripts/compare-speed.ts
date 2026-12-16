@@ -3,9 +3,8 @@
 // of each (cold) and the best of the rest (warm). Usage:
 // tsx scripts/compare-speed.ts <language> [files…] (default: test/corpus/<language>.txt)
 import fs from "node:fs";
-import { createRequire } from "node:module";
 import { corpus } from "../test/parity/corpus";
-import { oracle } from "../test/parity/oracle";
+import { oracle, prismTokens } from "../test/parity/oracle";
 
 const [language, ...given] = process.argv.slice(2);
 if (!language) throw new Error("usage: compare-speed.ts <language> [files…]");
@@ -13,11 +12,9 @@ const files = given.length ? given : corpus(language);
 const texts = files.map((f) => fs.readFileSync(f, "utf8"));
 const chars = texts.reduce((n, t) => n + t.length, 0);
 
-const require = createRequire(import.meta.url);
-const Prism = require("prismjs");
-const grammar = oracle().languages[language];
-if (!grammar) throw new Error(`Prism has no language "${language}"`);
-const prism = (text: string) => Prism.tokenize(text, grammar);
+if (!oracle().languages[language]) throw new Error(`Prism has no language "${language}"`);
+// with Prism's hooks, as Obsidian runs it (markup-templating's languages tokenize in them)
+const prism = (text: string) => prismTokens(text, language);
 const { tokenizerFor } = (await import("../dist/index.js")) as {
   tokenizerFor: (name: string) => ((text: string) => unknown) | undefined;
 };

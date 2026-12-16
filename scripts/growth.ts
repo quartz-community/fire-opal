@@ -2,14 +2,14 @@
 // random pairs and triples of pieces repeated, timed at ~4k and ~16k characters. Linear growth
 // is a ratio of ~4; quadratic ~16. Prints those above the threshold, worst first, with Prism's.
 // Usage: tsx scripts/growth.ts <language> [threshold] [combinations]
-import { oracle } from "../test/parity/oracle";
+import { oracle, prismTokens } from "../test/parity/oracle";
 import { rng } from "../test/parity/fuzz";
 
 const [language = "javascript", thresholdArg = "8", combosArg = "800"] = process.argv.slice(2);
 const { tokenizerFor } = await import("../dist/index.js");
 const run = tokenizerFor(language)!;
 const Prism = oracle();
-const grammar = Prism.languages[language]!;
+if (!Prism.languages[language]) throw new Error(`Prism has no language "${language}"`);
 // each language's fuzz pieces: test/parity/<language>-pieces.ts
 // TSX's pieces are with JSX's
 const { PIECES } =
@@ -53,8 +53,9 @@ for (const unit of new Set(units)) {
   if (b < 5) continue; // too fast to tell
   const ratio = b / Math.max(a, 0.05);
   if (ratio < Number(thresholdArg)) continue;
-  const pa = time(() => Prism.tokenize(small, grammar));
-  const pb = time(() => Prism.tokenize(large, grammar));
+  // Prism with its hooks, as Obsidian runs it
+  const pa = time(() => prismTokens(small, language));
+  const pb = time(() => prismTokens(large, language));
   results.push({ unit, ratio, ms: b, prismRatio: pb / Math.max(pa, 0.05), prismMs: pb });
 }
 results.sort((x, y) => y.ms - x.ms);
