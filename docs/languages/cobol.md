@@ -60,14 +60,29 @@ Each planted alone (from a saved copy, restored with `cp`):
 | keyword/boolean/word operator: a run through `from` accepted (lookbehind) | `keyword[0]`, `boolean[0]`, `operator[1]`       |
 | `pic` followed only by U+0020 spaces (`\s` rule)                          | `class-name[0]`, random input, real files       |
 | one memo shared by both quote kinds                                       | not caught: equivalent (see below)              |
+| `startsWithI` folding with `toLowerCase()` (Unicode, not ASCII)           | `İ`/`pİc`/`PİCTURE` pieces (all three kinds)    |
+| comment memo bounded by the step start (`commentAt(text, s, k)`)          | not caught: equivalent (see below)              |
+
+A review planted 12 more, all caught: level/comment `[ \t]*` without tabs, no `\b` before
+`pic`, `\r` not ending a string, a prefix letter before `from`, the string memo skipping 2
+characters after a failed quote, `zero` without `(?![\w-])`, the picture `.` before U+00A0,
+`(\d+` without `)`, `<>` as two tokens, exponent `+` only, level `\b` ignored. The Unicode-fold
+plant first survived: U+0130 (`İ`) lower-cases to `i` + U+0307, so its first code unit is `i`,
+and `pİc x` became a picture; the pieces now include `İ`, `pİc` and `PİCTURE` (ſ and the Kelvin
+sign fold only to letters outside `pic`, `picture`, `zero`). The same plant inside the keyword
+matcher is equivalent: its runs hold only ASCII `[\w-]`.
 
 The shared memo is equivalent: a string scan records only positions right after its own kind of
 quote (its start, after a doubled quote), so the two kinds never share a key. They keep separate
 names anyway.
 
+The comment memo bound is equivalent: every step of the memoized search starts right after a
+`*`, so the walk back over spaces and tabs stops at that step start (`k`) whether the bound is
+`k` or `0`.
+
 ## Growth
 
-`check-language`'s growth search: 0 of 574 inputs grow faster than 8x.
+`check-language`'s growth search: 0 of 581 inputs grow faster than 8x.
 
 Probed by hand (rematch cascades mixing openers), ms, best of 3:
 
@@ -83,8 +98,15 @@ Probed by hand (rematch cascades mixing openers), ms, best of 3:
 | `pic `     | 3.6 / 5.8 / 44.7      | 1.2 / 5.5 / 46.2       |
 | `\n\n`     | 0.7 / 2.4 / 9.7       | 0.1 / 0.5 / 1.7        |
 | `a b`      | 0.7 / 2.6 / 10.0      | 0.2 / 0.6 / 2.4        |
+| `'`        | 1.9 / 6.0 / 21.0      | 0.0 / 0.1 / 0.3        |
+| `"`        | 0.7 / 4.1 / 20.9      | 0.0 / 0.1 / 0.3        |
+| `x"*>'"`   | 6.5 / 8.0 / 45.7      | 15.9 / 192 / -         |
 
-The first two are quadratic in Prism (on one line, each string swallows the comment that starts
+A lone quote repeated is linear in Prism (each quote fails at once; the string regex sees the
+next quote and stops) and grows 3.5-5x per 4x in ours (each failed quote's scan records a memo
+entry; the reviewer measured 1M at 132 ms): below the 8x gate, slightly superlinear from the
+Map. `x"*>'"` is in the same family as `n"*>"'` (quadratic in Prism). The first two of the
+table are quadratic in Prism (on one line, each string swallows the comment that starts
 inside it, which ran to the end of the line, and the rematch finds the next `*>`'s comment, again
 to the end of the line); ours is linear on them (the comment search and each quote's string are
 memoized, the line end is a lookup). They are `growth` cases in `cobol.test.ts`, with a check that
