@@ -6,6 +6,11 @@ import path from "node:path";
 // strings, template strings with nested ${…}, regex literals with classes and flags, comments,
 // doc comments and their tags, parameters, imports and exports, operators, line breaks.
 export const PIECES = [
+  // names with no word character, where only a space (or the start) lets a method start
+  " $(",
+  " é(",
+  "$$(",
+  "){",
   // TypeScript keywords (jsdoc's type expressions use them)
   "keyof",
   "readonly",

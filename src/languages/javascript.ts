@@ -203,30 +203,36 @@ function functionValueAfter(text: string, i: number): boolean {
  * The lookbehind `((?:^|[,{])[ \t]*)` (multiline): a match can start at a line start or at a
  * `,` / `{`, then spaces and tabs. Calls `core` at the position after them; leftmost first.
  */
-function afterLineStartOrSeparator(core: (text: string, at: number) => number): Matcher {
-  return (text, from) => {
-    for (let s = from; s <= text.length; s++) {
-      if (isLineStart(text, s)) {
-        const q = spacesAndTabs(text, s);
-        const end = core(text, q);
-        if (end >= 0) return { index: q, length: end - q };
-      }
-      const c = at(text, s);
-      if (c === 0x2c || c === 0x7b) {
-        const q = spacesAndTabs(text, s + 1);
-        const end = core(text, q);
-        if (end >= 0) return { index: q, length: end - q };
-      }
-    }
-    return null;
-  };
+/**
+ * Whether `q` is preceded by `(?:^|[,{])[ \t]*` (m flag) starting at `from` or later.
+ */
+function afterLineStartOrSeparatorAt(text: string, q: number, from: number): boolean {
+  let r = q;
+  while (r > 0 && (text.charCodeAt(r - 1) === 0x20 || text.charCodeAt(r - 1) === 0x09)) r--;
+  return (
+    (r >= from && isLineStart(text, r)) ||
+    (r - 1 >= from && (text.charCodeAt(r - 1) === 0x2c || text.charCodeAt(r - 1) === 0x7b))
+  );
 }
 
-/** `[ \t]*` at `i`: the end. */
-function spacesAndTabs(text: string, i: number): number {
-  while (i < text.length && (text.charCodeAt(i) === 0x20 || text.charCodeAt(i) === 0x09)) i++;
-  return i;
-}
+/**
+ * `((?:^|[,{])[ \t]*)IDENT(?=\s*:)` (m flag): a name before a colon, at a line start or after
+ * `,` or `{`. At each colon: the name before it (and spaces) has to start where the lookbehind
+ * ends, so only its first character can start the match. Only spaces lie between a name and its
+ * colon, so colons in order give the matches in order.
+ */
+const literalProperty: Matcher = (text, from) => {
+  for (let c = text.indexOf(":", from); c >= 0; c = text.indexOf(":", c + 1)) {
+    let p = c - 1;
+    while (p >= from && isSpace(text.charCodeAt(p))) p--;
+    if (p < from || !isIdPart(text.charCodeAt(p))) continue;
+    let r = p;
+    while (r > 0 && isIdPart(text.charCodeAt(r - 1))) r--;
+    if (r < from || !isIdStart(text.charCodeAt(r))) continue;
+    if (afterLineStartOrSeparatorAt(text, r, from)) return { index: r, length: p + 1 - r };
+  }
+  return null;
+};
 
 /** A matcher from a function that returns the end of a match starting at `i`, or -1. */
 function anywhere(core: (text: string, i: number) => number): Matcher {
@@ -323,13 +329,15 @@ const hashbang = atStart((text) => (text.startsWith("#!") ? lineEnd(text, 2) : -
  * `first` lists the characters a tag can start with.
  */
 function taggedTemplate(first: string, tag: (text: string, s: number) => number): Matcher {
-  const starts = new Set(Array.from(first, (c) => c.charCodeAt(0)));
+  const starts = new Uint8Array(128);
+  for (const c of first) starts[c.charCodeAt(0)] = 1;
   return (text, from) => {
     // the template's backtick comes after the tag
     const last = text.lastIndexOf("`");
     if (last < from) return null;
     for (let s = from; s < last; s++) {
-      if (!starts.has(text.charCodeAt(s))) continue;
+      const c = text.charCodeAt(s);
+      if (c >= 128 || !starts[c]) continue;
       const t = tag(text, s);
       if (t < 0) continue;
       const q = skipSpace(text, t);
@@ -470,12 +478,7 @@ const stringProperty: Matcher = (text, from) => {
       q = sq;
       sq = text.indexOf("'", sq + 1);
     }
-    let r = q;
-    while (r > 0 && (text.charCodeAt(r - 1) === 0x20 || text.charCodeAt(r - 1) === 0x09)) r--;
-    const preceded =
-      (r >= from && isLineStart(text, r)) ||
-      (r - 1 >= from && (text.charCodeAt(r - 1) === 0x2c || text.charCodeAt(r - 1) === 0x7b));
-    if (!preceded) continue;
+    if (!afterLineStartOrSeparatorAt(text, q, from)) continue;
     const end = quotedEnd(text, q);
     if (end >= 0 && is(text, skipSpace(text, end), ":")) return { index: q, length: end - q };
   }
@@ -527,25 +530,30 @@ const classNameBeforePrototype = lookbehindIdOrStart((text, q) => {
   let e = q + 1;
   while (e < text.length && isIdPart(text.charCodeAt(e))) e++;
   return text.startsWith(".constructor", e) || text.startsWith(".prototype", e) ? e : -1;
-});
+}, isIdStart);
 
 /**
  * The lookbehind `(^|[^$\w\xA0-\uFFFF])`: `core` at the start of the text, or after a character
  * that can't be part of a name.
  */
-function lookbehindIdOrStart(core: (text: string, at: number) => number): Matcher {
-  return (text, from) =>
-    search(text, from, (s) => {
-      if (s === 0) {
-        const end = core(text, 0);
-        if (end >= 0) return { index: 0, length: end };
-      }
-      if (s < text.length && notIdLoose(text.charCodeAt(s))) {
-        const end = core(text, s + 1);
-        if (end >= 0) return { index: s + 1, length: end - s - 1 };
-      }
-      return null;
-    });
+function lookbehindIdOrStart(
+  core: (text: string, at: number) => number,
+  first: (c: number) => boolean,
+): Matcher {
+  // `core` only where `first` accepts the character (its own first test): at the start, or after
+  // a character that can't be part of a name
+  return (text, from) => {
+    if (from === 0 && text.length > 0 && first(text.charCodeAt(0))) {
+      const end = core(text, 0);
+      if (end >= 0) return { index: 0, length: end };
+    }
+    for (let s = from; s + 1 < text.length; s++) {
+      if (!notIdLoose(text.charCodeAt(s)) || !first(text.charCodeAt(s + 1))) continue;
+      const end = core(text, s + 1);
+      if (end >= 0) return { index: s + 1, length: end - s - 1 };
+    }
+    return null;
+  };
 }
 
 // ---------------------------------------------------------------------------------------- regex
@@ -820,7 +828,7 @@ const parameterOfFunction: Matcher = (text, from) => {
 const parameterBeforeArrow = lookbehindIdOrStart((text, q) => {
   const e = identEnd(text, q);
   return e >= 0 && arrowAfter(text, e) ? e : -1;
-});
+}, isIdStart);
 
 /** `(\(\s*)PARAMS(?=\s*\)\s*=>)` */
 const parameterOfArrow: Matcher = (text, from) => {
@@ -893,39 +901,48 @@ const METHOD_EXCLUDED = [
  * a method's parameters.
  */
 const parameterOfMethod: Matcher = (text, from) => {
-  if (text.indexOf("(", from) < 0) return null;
-  return search(text, from, (s) => {
-    const params = (open: number): Match | null => {
-      if (!is(text, open, "(")) return null;
-      const p = skipSpace(text, open + 1);
-      const e = paramsEnd(text, p);
-      if (e < 0) return null;
-      const close = skipSpace(text, e);
-      return is(text, close, ")") && is(text, skipSpace(text, close + 1), "{")
-        ? { index: p, length: e - p }
-        : null;
-    };
-    const named = (p: number): Match | null => {
-      const e = identEnd(text, p);
-      if (e < 0) return null;
-      const open = skipSpace(text, e);
-      if (!is(text, open, "(")) return null;
-      for (const kw of METHOD_EXCLUDED) {
-        if (text.startsWith(kw, p)) {
-          const after = at(text, p + kw.length);
-          if (after < 0 || !isIdPartLoose(after)) return null;
-        }
+  // At each `(`: a name or `]` before it (and spaces), then the parameters. Only spaces and the
+  // name lie between the lookbehind's start and the `(`, so `(`s in order give the matches in
+  // order. In the name, the match can start at its first character (after `\b`, a space or the
+  // text's start) or at a later one where `\b` holds (`$a(`: at `a`).
+  for (let o = text.indexOf("(", from); o >= 0; o = text.indexOf("(", o + 1)) {
+    let p = o - 1;
+    while (p >= from && isSpace(text.charCodeAt(p))) p--;
+    if (p < from) continue;
+    const last = text.charCodeAt(p);
+    let named = last === 0x5d;
+    if (!named && isIdPart(last)) {
+      let r = p;
+      while (r > 0 && isIdPart(text.charCodeAt(r - 1))) r--;
+      for (let q = Math.max(r, from); q <= p && !named; q++) {
+        if (!isIdStart(text.charCodeAt(q))) continue;
+        const starts =
+          isBoundary(text, q) ||
+          (q === r && ((q - 1 >= from && isSpace(text.charCodeAt(q - 1))) || q === 0));
+        if (starts && !methodExcludedAt(text, q)) named = true;
       }
-      return params(open);
-    };
-    let m: Match | null = null;
-    if (isBoundary(text, s)) m = named(s);
-    if (!m && s < text.length && isSpace(text.charCodeAt(s))) m = named(s + 1);
-    if (!m && s === 0) m = named(0);
-    if (!m && is(text, s, "]")) m = params(skipSpace(text, s + 1));
-    return m;
-  });
+    }
+    if (!named) continue;
+    const start = skipSpace(text, o + 1);
+    const e = paramsEnd(text, start);
+    if (e < 0) continue;
+    const close = skipSpace(text, e);
+    if (is(text, close, ")") && is(text, skipSpace(text, close + 1), "{"))
+      return { index: start, length: e - start };
+  }
+  return null;
 };
+
+/** `(?!KEYWORD(?![$\w\xA0-\uFFFF]))` at `p`: whether a whole excluded keyword is there. */
+function methodExcludedAt(text: string, p: number): boolean {
+  for (const kw of METHOD_EXCLUDED) {
+    if (text.startsWith(kw, p)) {
+      const after = at(text, p + kw.length);
+      if (after < 0 || !isIdPartLoose(after)) return true;
+    }
+  }
+  return false;
+}
 
 // --------------------------------------------------------------------------------- module names
 
@@ -1352,13 +1369,16 @@ const constant: Matcher = (text, from) =>
   });
 
 /** `(^|[^$\w\xA0-\uFFFF])[A-Z][$\w\xA0-\uFFFF]+` */
-const maybeClassName = lookbehindIdOrStart((text, q) => {
-  const c = at(text, q);
-  if (c < 0x41 || c > 0x5a) return -1;
-  let e = q + 1;
-  while (e < text.length && isIdPartLoose(text.charCodeAt(e))) e++;
-  return e > q + 1 ? e : -1;
-});
+const maybeClassName = lookbehindIdOrStart(
+  (text, q) => {
+    const c = at(text, q);
+    if (c < 0x41 || c > 0x5a) return -1;
+    let e = q + 1;
+    while (e < text.length && isIdPartLoose(text.charCodeAt(e))) e++;
+    return e > q + 1 ? e : -1;
+  },
+  (c) => c >= 0x41 && c <= 0x5a,
+);
 
 /** `\bconsole(?=\s*\.)` */
 const consoleMatcher: Matcher = (text, from) => {
@@ -1551,10 +1571,7 @@ Object.assign(javascript, {
   function: { match: nameThen(callFollows), ...functionInside },
   number: { match: number },
   "literal-property": {
-    match: afterLineStartOrSeparator((text, q) => {
-      const e = identEnd(text, q);
-      return e >= 0 && is(text, skipSpace(text, e), ":") ? e : -1;
-    }),
+    match: literalProperty,
     alias: "property",
   },
   spread: { match: literal("..."), alias: "operator" },

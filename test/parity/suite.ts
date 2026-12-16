@@ -187,6 +187,24 @@ function patternPairs(
   return out;
 }
 
+/**
+ * Where a matcher test starts: 0 half the time, otherwise anywhere, or (a fifth of the time)
+ * just after a space or punctuation: where a lookbehind that would start before `from` makes
+ * the difference.
+ */
+function randomFrom(random: () => number, text: string): number {
+  const r = random();
+  if (r < 0.5) return 0;
+  const k = Math.floor(random() * (text.length + 1));
+  if (r < 0.8) return k;
+  for (let i = k; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    if (!(c >= 0x30 && c <= 0x39) && !(c >= 0x41 && c <= 0x5a) && !(c >= 0x61 && c <= 0x7a))
+      return i + 1;
+  }
+  return k;
+}
+
 export function paritySuite(suite: Suite): void {
   const cases = suite.cases ?? 20000;
   const length = suite.length ?? 16;
@@ -213,7 +231,7 @@ export function paritySuite(suite: Suite): void {
           for (; n < cases * 50 && (n < cases || hits < MIN_HITS); n++) {
             // some texts of one or two pieces: patterns anchored to the whole text need them
             const text = randomText(random, suite.pieces, random() < 0.3 ? 2 : length);
-            const from = random() < 0.5 ? 0 : Math.floor(random() * (text.length + 1));
+            const from = randomFrom(random, text);
             const expected = prismMatch(theirs, text, from);
             if (expected) hits++;
             const mine = ours.match(text, from);
