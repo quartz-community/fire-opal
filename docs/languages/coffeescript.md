@@ -69,9 +69,19 @@ from the copy (`cp`, checked with `cmp`):
 | fragment mapping: an end at the fragment's end rejected (`<` for `<=`)     | `inline-javascript[0]`, `string[0]`, `string[1]`, random tokens                                              |
 | delimiter: `` `$ `` not at `from` (`last > from`)                          | `inline-javascript > delimiter[0]` (matcher comparison only)                                                 |
 | scans memoized on the fragment instead of the whole text (no `located`)    | not caught: equivalent (only where the memo lives changes, not the result)                                   |
+| `parameter[0]` (function) inside = JavaScript instead of CoffeeScript      | random tokens (after adding parameter pieces, below)                                                         |
+| `parameter[1]` (before arrow) inside = JavaScript                          | random tokens, real files                                                                                    |
+| `parameter[2]` (arrow) inside = JavaScript                                 | random tokens (after adding parameter pieces), real files                                                    |
+| `parameter[3]` (method) inside = JavaScript                                | random tokens (after adding parameter pieces)                                                                |
 
 The first round (before the `\`-newline pieces) caught the escape bug only through the token
 comparisons; the pieces `'a\\\nb'`, `"a\\\nb"`, `` `a\\\nb` `` and `\\\n` were added for it.
+
+A review round found the `parameter[0]` and `parameter[3]` plants surviving (and `parameter[2]`
+caught by the real files only): no piece put a CoffeeScript-only token (`yes`, `isnt`, `@b`, a
+`#` comment, `'''`) between a parameter's parentheses, where JavaScript's tokens differ. Pieces
+such as `function (yes, @b) `, `m(isnt) {`, `foo (yes, @b) {`, `(yes, @b) =>` and `yes =>` were
+added; all four parameter plants are now caught by the random-token tests.
 
 ## Growth
 
@@ -88,6 +98,11 @@ The final run (REVIEW) lists two inputs, both quote-mix cascades (recorded below
 From 16k to 32k ours grows 3.3x and 4.0x for 2x the text: quadratic, like Prism's cascade
 (which grows faster still).
 
+After the review round (parameter pieces added), the growth search listed 8 inputs at 8.3 to
+13.3x with 6 to 11 ms at 16k (`'s'`, `{'k': 1}`, `""`, `Foo`, `//$(a) ->`, `\r\n`, `**` and a
+keyword-string mix). Measured again at 16k/64k/256k they grow 2.0 to 4.8x per 4x (43 to 152 ms
+at 256k): linear, timer and GC noise.
+
 Probed by hand (repeat units at 4k and 16k characters, best of three, ms):
 
 | Unit             | Ours 4k | Ours 16k | Prism 4k | Prism 16k | Note                                     |
@@ -99,13 +114,20 @@ Probed by hand (repeat units at 4k and 16k characters, best of three, ms):
 | `'"""`           | 48      | 799      | 325      | 15,232    | same                                     |
 | `"'''`           | 55      | 1,297    | 414      | 11,415    | same                                     |
 | `'''"""`         | 18      | 291      | 112      | 4,941     | same                                     |
+| `'\n"` ¹         | 96      | 1,118    | 402      |           | same (review round)                      |
+| `"/a/'`          | 54      | 757      | 239      | 8,852²    | same (review round)                      |
+| `"""'''`         | 24      | 438      | 142      |           | same (review round)                      |
+| `"#{'`           | 80      | 1,420    | 1,036    |           | same (review round)                      |
 | `"""'"`          | 183     | 3,001    | 1,120    | 56,021    | same                                     |
 | `` `' ``         | 1.6     | 5.3      | 9.6      | 77        | linear (growth test)                     |
 | `` `\ ``         | 1.0     | 2.2      | 4.8      | 77        | linear (growth test)                     |
 | `///'`           | 3.4     | 12.6     | 13.8     | 163       | linear (growth test)                     |
 | `"""` + backtick | 0.8     | 3.4      | 5.0      | 40        | linear (growth test)                     |
 | `1a`             | 0.6     | 0.7      | 35       | 590       | linear (growth test): Prism's `property` |
-| `1x:''''`        | 4.3¹    | 8.5¹     | 18.5¹    | 239¹      | ¹ at 16k and 64k; linear (growth test)   |
+| `1x:''''`        | 4.3³    | 8.5³     | 18.5³    | 239³      | ³ at 16k and 64k; linear (growth test)   |
+
+¹ the four characters `'`, `\`, `n`, `"` (a backslash, not a line feed). ² the reviewer's
+measurement; the other Prism cells at 16k were not measured (Prism is already slower at 4k).
 
 Also linear for both: `'#`, `###'`, `"###`, `#{"`, `"#{`, `'\\`, `a:"`, `'/x/`, `` `#  ``,
 `'''#`, `###"""`, `'''\`, `"""#{`, `#{a`, `@`, `@1`, `a::`, `(a`, `function(`, `a =>`, mixed
