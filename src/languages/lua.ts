@@ -3,7 +3,7 @@
 import { at, isBoundary, isDigit, isLineStart, isSpace, isWord, skipSpace } from "../core/chars";
 import type { Grammar, Matcher } from "../core/grammar";
 import { words } from "../core/match";
-import { memo, memoized, nextLineEnd, nextOccurrence } from "../core/textindex";
+import { located, memo, memoized, nextLineEnd, nextOccurrence } from "../core/textindex";
 import type { LanguageDefinition } from "./definition";
 
 const OPEN = 0x5b; // [
@@ -14,6 +14,49 @@ const CR = 0x0d;
 const LF = 0x0a;
 
 /**
+ * The closers `]`, `=`×level, `]` of a long text, by level: positions ascending. One pass over
+ * the text, where an occurrence table per closer would cost a pass per level (closed brackets of
+ * many levels: O(n·levels)). Kept on the text's memo, so it lasts one top-level tokenize.
+ */
+const closerTables = new WeakMap<Map<number, number>, Int32Array[]>();
+
+function closersOf(root: string, m: Map<number, number>): Int32Array[] {
+  let table = closerTables.get(m);
+  if (table) return table;
+  const found: number[][] = [];
+  for (let p = root.indexOf("]"); p >= 0; p = root.indexOf("]", p + 1)) {
+    let e = p + 1;
+    while (e < root.length && root.charCodeAt(e) === EQUALS) e++;
+    if (e < root.length && root.charCodeAt(e) === 0x5d) (found[e - p - 1] ??= []).push(p);
+  }
+  table = Array.from(found, (at) => Int32Array.from(at ?? []));
+  closerTables.set(m, table);
+  return table;
+}
+
+/** The first value in `sorted` at or after `from`, or -1. */
+function firstFrom(sorted: Int32Array, from: number): number {
+  let lo = 0;
+  let hi = sorted.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (sorted[mid]! < from) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo < sorted.length ? sorted[lo]! : -1;
+}
+
+/** `text.indexOf("]" + "=".repeat(level) + "]", from)`, by lookup for a long text. */
+function nextCloser(text: string, level: number, from: number): number {
+  const [root, offset] = located(text);
+  const m = memo(root, "lua-closers")();
+  if (!m) return text.indexOf("]" + "=".repeat(level) + "]", from);
+  const at = closersOf(root, m)[level];
+  const c = at ? firstFrom(at, from + offset) : -1;
+  return c < 0 || c + level + 2 > offset + text.length ? -1 : c - offset;
+}
+
+/**
  * `\[(=*)\[[\s\S]*?\]\1\]` at `i`: the end, or -1. The `=` run is taken whole (giving one back
  * leaves a `=` where `[` is needed), and the lazy body stops at the first `]`, as many `=`, `]`.
  */
@@ -22,9 +65,9 @@ function longBracketEnd(text: string, i: number): number {
   let k = i + 1;
   while (k < text.length && text.charCodeAt(k) === EQUALS) k++;
   if (at(text, k) !== OPEN) return -1;
-  const close = "]" + "=".repeat(k - i - 1) + "]";
-  const c = nextOccurrence(text, close, k + 1);
-  return c < 0 ? -1 : c + close.length;
+  const level = k - i - 1;
+  const c = nextCloser(text, level, k + 1);
+  return c < 0 ? -1 : c + level + 2;
 }
 
 /**
@@ -53,29 +96,61 @@ const comment: Matcher = (text, from) => {
  * result doesn't depend on where it started: memoized, one memo per quote.
  */
 function quotedEnd(text: string, i: number, q: number): number {
+  // most strings end (or fail) within a few characters: scanned directly, without the memo
+  let k = i + 1;
+  for (let steps = 0; steps < QUOTED_DIRECT; steps++) {
+    k = quotedStep(text, k, q);
+    if (k < 0) return DONE - k;
+  }
   return memoized(memo(text, q === 0x22 ? "lua-string-dq" : "lua-string-sq"), i + 1, (k) => {
-    if (k >= text.length) return { done: -1 };
-    const c = text.charCodeAt(k);
-    if (c === q) return { done: k + 1 };
-    if (c === CR || c === LF) return { done: -1 };
-    if (c !== BACKSLASH) return k + 1;
-    if (k + 1 >= text.length) return { done: -1 };
-    const n = text.charCodeAt(k + 1);
-    if (n === 0x7a) {
-      // `\z` and a space (`\r\n` as one), or nothing: `[^z]` doesn't take the `z`
-      if (at(text, k + 2) === CR && at(text, k + 3) === LF) return k + 4;
-      return k + 2 < text.length && isSpace(text.charCodeAt(k + 2)) ? k + 3 : { done: -1 };
-    }
-    if (n === CR && at(text, k + 2) === LF) return k + 3;
-    return k + 2;
+    const next = quotedStep(text, k, q);
+    return next < 0 ? { done: DONE - next } : next;
   });
 }
 
+/** Steps `quotedEnd` takes before it uses the memo. */
+const QUOTED_DIRECT = 32;
+/** `quotedStep`'s result for a scan that ends at `d` (-1 for a failure): `DONE - d`, negative. */
+const DONE = -2;
+
+/** One step of the body from `k`: the next position, or `DONE - end` (end -1: no match). */
+function quotedStep(text: string, k: number, q: number): number {
+  if (k >= text.length) return DONE + 1;
+  const c = text.charCodeAt(k);
+  if (c === q) return DONE - (k + 1);
+  if (c === CR || c === LF) return DONE + 1;
+  if (c !== BACKSLASH) return k + 1;
+  if (k + 1 >= text.length) return DONE + 1;
+  const n = text.charCodeAt(k + 1);
+  if (n === 0x7a) {
+    // `\z` and a space (`\r\n` as one), or nothing: `[^z]` doesn't take the `z`
+    if (at(text, k + 2) === CR && at(text, k + 3) === LF) return k + 4;
+    return k + 2 < text.length && isSpace(text.charCodeAt(k + 2)) ? k + 3 : DONE + 1;
+  }
+  if (n === CR && at(text, k + 2) === LF) return k + 3;
+  return k + 2;
+}
+
+/**
+ * `text.indexOf(ch, from)`: the next few characters directly (a string's next quote is usually
+ * close, and a lookup costs a binary search), then by lookup (a character that doesn't occur
+ * would make every search scan to the end).
+ */
+function nextChar(text: string, ch: string, from: number): number {
+  const code = ch.charCodeAt(0);
+  const near = Math.min(text.length, from + NEAR);
+  for (let k = from; k < near; k++) if (text.charCodeAt(k) === code) return k;
+  return near < text.length ? nextOccurrence(text, ch, near) : -1;
+}
+
+/** Characters `nextChar` looks at before it looks the character up. */
+const NEAR = 64;
+
 /** `string`: a quoted string, or a long bracket. Leftmost; greedy, so starts are looked up. */
 const string: Matcher = (text, from) => {
-  let dq = nextOccurrence(text, '"', from);
-  let sq = nextOccurrence(text, "'", from);
-  let br = nextOccurrence(text, "[", from);
+  let dq = nextChar(text, '"', from);
+  let sq = nextChar(text, "'", from);
+  let br = nextChar(text, "[", from);
   for (;;) {
     let s = Infinity;
     if (dq >= 0) s = dq;
@@ -85,12 +160,12 @@ const string: Matcher = (text, from) => {
     if (s === br) {
       const end = longBracketEnd(text, s);
       if (end >= 0) return { index: s, length: end - s };
-      br = nextOccurrence(text, "[", s + 1);
+      br = nextChar(text, "[", s + 1);
     } else {
       const end = quotedEnd(text, s, text.charCodeAt(s));
       if (end >= 0) return { index: s, length: end - s };
-      if (s === dq) dq = nextOccurrence(text, '"', s + 1);
-      else sq = nextOccurrence(text, "'", s + 1);
+      if (s === dq) dq = nextChar(text, '"', s + 1);
+      else sq = nextChar(text, "'", s + 1);
     }
   }
 };
