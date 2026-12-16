@@ -1,0 +1,5 @@
+/nix/store/mmw1k9gblp9dy38nzr4rs9282gqsrmiq-rainbow-delimiters-nvim-a798325b/test/highlight/samples/d/regular.d
+/nix/store/w2n8jd8wfcwwkd32y6qf9jb69d4s01j9-rainbow-delimiters-nvim-3a0fc08d/test/highlight/samples/d/regular.d
+/nix/store/82cpk7d25dmbfv8akqwdbp2ap8i32v90-nvim-treesitter-context-f3061339/test/lang/test.d
+/nix/store/gw7fxaw8z5szcqlzyzcnrshzi60zj664-source/pkgs/by-name/gt/gtkd/paths.d
+/home/saberzero1/.local/share/flatpak/runtime/org.freedesktop.Sdk/x86_64/24.08/9ca9e4d490ad7057eb2d37461c8e7d977a720b85946f603c5a4ddc0aa9207230/files/share/bison/skeletons/lalr1.d

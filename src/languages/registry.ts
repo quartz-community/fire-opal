@@ -39,6 +39,7 @@ import { definition as lang_yaml } from "./yaml";
 import { definition as lang_zig } from "./zig";
 import { definition as lang_c } from "./c";
 import { definition as lang_csharp } from "./csharp";
+import { definition as lang_d } from "./d";
 import { definition as lang_dart } from "./dart";
 import { definition as lang_fsharp } from "./fsharp";
 import { definition as lang_go } from "./go";
@@ -98,6 +99,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["zig"], definition: lang_zig },
   { names: ["c", "cilk-c", "cilkc"], definition: lang_c },
   { names: ["csharp", "cs", "dotnet"], definition: lang_csharp },
+  { names: ["d"], definition: lang_d },
   { names: ["dart"], definition: lang_dart },
   { names: ["fsharp"], definition: lang_fsharp },
   { names: ["go"], definition: lang_go },
