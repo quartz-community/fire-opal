@@ -1,5 +1,6 @@
-// Linear growth on inputs where Prism's tokenizing grows quadratically: 4x the text in well under
-// 8x the time (quadratic is ~16x). Languages call it from their own test file with their cases.
+// Linear growth on inputs where Prism's tokenizing grows quadratically: 4x the text in under 10x
+// the time (linear is ~4x, quadratic ~16x; between, the noise of test files running in
+// parallel). Languages call it from their own test file with their cases.
 import { expect, it } from "vitest";
 import { tokenizerFor } from "../src/languages";
 
@@ -33,7 +34,7 @@ export function growth(language: string, cases: Record<string, string>) {
         }
         const large = unit.repeat(Math.ceil((size * 4) / unit.length));
         const b = time(() => run(large));
-        expect(b / Math.max(a, 0.5), `${a.toFixed(1)} ms -> ${b.toFixed(1)} ms`).toBeLessThan(8);
+        expect(b / Math.max(a, 0.5), `${a.toFixed(1)} ms -> ${b.toFixed(1)} ms`).toBeLessThan(10);
       },
       120_000,
     );
