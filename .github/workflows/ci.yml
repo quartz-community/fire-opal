@@ -29,6 +29,8 @@ jobs:
       - run: npm install
       - name: Language registry is up to date
         run: npx tsx scripts/gen-registry.ts --check
+      # the scripts import the built package (dist/), so build before typechecking
+      - run: npm run build
       - run: npm run typecheck --if-present
       - run: npm run lint --if-present
       - run: npm run format --if-present
