@@ -5,7 +5,7 @@ import { tokenizerFor } from "../src/languages";
 
 const time = (f: () => unknown) => {
   let best = Infinity;
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 5; i++) {
     const s = performance.now();
     f();
     best = Math.min(best, performance.now() - s);
@@ -13,21 +13,29 @@ const time = (f: () => unknown) => {
   return best;
 };
 
-/** One test per case: `unit` repeated to ~16k and ~64k characters. */
+/** One test per case: `unit` repeated to n and 4n characters (n from 16k, so the smaller takes 20 ms). */
 export function growth(language: string, cases: Record<string, string>) {
   const run = tokenizerFor(language)!;
   for (const [name, unit] of Object.entries(cases)) {
     it(
       name,
       () => {
-        const small = unit.repeat(Math.ceil(16_000 / unit.length));
-        const large = unit.repeat(Math.ceil(64_000 / unit.length));
+        // from 16k characters up, until the small text takes 20 ms: at a few milliseconds the
+        // noise of a busy machine decides the ratio
+        let size = 16_000;
+        let small = unit.repeat(Math.ceil(size / unit.length));
         run(small); // warm up
-        const a = time(() => run(small));
+        let a = time(() => run(small));
+        while (a < 20 && size < 1_000_000) {
+          size *= 4;
+          small = unit.repeat(Math.ceil(size / unit.length));
+          a = time(() => run(small));
+        }
+        const large = unit.repeat(Math.ceil((size * 4) / unit.length));
         const b = time(() => run(large));
         expect(b / Math.max(a, 0.5), `${a.toFixed(1)} ms -> ${b.toFixed(1)} ms`).toBeLessThan(8);
       },
-      30_000,
+      120_000,
     );
   }
 }
