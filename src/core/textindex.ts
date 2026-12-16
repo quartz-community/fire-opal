@@ -33,8 +33,11 @@ export function setFragment(text: string, root: string, base: number): void {
   fragmentBase = base;
 }
 
-/** Where to look `text` up: the text it is a fragment of and its offset there, or itself. */
-function located(text: string): [root: string, offset: number] {
+/**
+ * Where to look `text` up: the text it is a fragment of and its offset there, or itself. For a
+ * scan whose result should outlive the fragment (memoized on the text it is part of).
+ */
+export function located(text: string): [root: string, offset: number] {
   return text === fragment && fragmentRoot.length >= INDEX_MIN_LENGTH
     ? [fragmentRoot, fragmentBase]
     : [text, 0];

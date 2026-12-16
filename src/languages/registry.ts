@@ -7,6 +7,7 @@ import { definition as lang_python } from "./python";
 import { definition as lang_rust } from "./rust";
 import { definition as lang_toml } from "./toml";
 import { definition as lang_yaml } from "./yaml";
+import { definition as lang_c } from "./c";
 
 export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDefinition }> = [
   { names: ["bash", "sh", "shell"], definition: lang_bash },
@@ -15,4 +16,5 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["rust"], definition: lang_rust },
   { names: ["toml"], definition: lang_toml },
   { names: ["yaml", "yml"], definition: lang_yaml },
+  { names: ["c", "cilk-c", "cilkc"], definition: lang_c },
 ];
