@@ -90,6 +90,19 @@ const LAMBDA = [
   "(λ (x",
   "(lambda (x) (lambda (y",
   "(lambda (\u{1f600}",
+  // a character after `lambda\s+` that is no bracket: no parameter
+  "(lambda {x",
+  "(lambda {x} x)",
+  "[lambda {x",
+  "(lambda <x",
+  "(lambda 'x",
+  '(lambda "x',
+  "(lambda #(x",
+  "(lambda |x",
+  "(lambda ;x",
+  "(lambda )x",
+  "(lambda ]x",
+  "(lambda \u00a0{x",
 ];
 
 const FORMS = [

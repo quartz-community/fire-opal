@@ -43,6 +43,7 @@ Each planted alone in `src/languages/racket.ts` (restored from a copy), with
 | `^` only after `\n` (not `\r`, U+2028, U+2029: line terminators)  | `lang[0]` matcher, random, other whitespace |
 | parameter stops only at ASCII spaces (U+00A0, U+3000: `\s` class) | `lambda-parameter[0]` matcher, random, long |
 | `#lang` with an empty `.+` accepted                               | `lang[0]` matcher, random, other whitespace |
+| `{` accepted as the bracket after `lambda\s+`                     | random, long (pieces `(lambda {x`, …)       |
 
 ## Growth
 
@@ -77,12 +78,44 @@ char, symbol and `|` openers, unclosed and closed, and lambdas holding string op
 4k, 16k and 64k characters: all linear in ours (64k: 3 to 14 ms) and in Prism (16k: under 1.5
 ms). Prism's greedy search stops at the first fragment where `lang` finds nothing, so non-line-start
 `#lang`s (`; #lang\n`, `a #lang\n`) are linear in both; ours looks `#lang` up (`nextOccurrence`).
-`test/parity/racket.test.ts` has four of these as `growth()` cases. No superlinear input found.
+`test/parity/racket.test.ts` has four of these as `growth()` cases. Racket adds no superlinear
+input of its own: every unit that is linear in Prism is linear in ours.
+
+### Superlinear in Prism and in ours (recorded, inherited from Scheme)
+
+Racket keeps Scheme's `string`, `symbol`, `char` and `identifier` patterns, so it has Scheme's
+rematch cascades (see [scheme.md](scheme.md), "Superlinear in Prism and in ours"): a symbol (or
+char, or `|`-name) swallows a string and the string pattern rematches the rest, in Prism's own
+algorithm, which ours runs too. The growth search does not flag them (its units are pieces and
+pairs of pieces, these need a `'` straight before a `"`), and the hand probes above held no `'`.
+Measured by hand (ms, 4k / 16k characters, one machine, loaded):
+
+| Unit          | Prism       | Ours       |
+| ------------- | ----------- | ---------- |
+| `"'`          | 341 / 17225 | 268 / 4696 |
+| `'"`          | 408 / 15649 | 277 / 4671 |
+| `#\'"`        | 186 / 4778  | 152 / 1536 |
+| `⏎#lang a⏎'"` | 21 / 244    | 25 / 400   |
+
+The last is Racket's own variant (a `#lang` line between the cascades): it is 1.6x Prism here (a
+reviewer measured about 2x), where Scheme's units are 0.7x to 1.6x Prism. The cascade calls every
+pattern before the one that caused a rematch again after each token, Prism and ours alike; `lang`
+and `lambda-parameter` are two more of those, each a lookup per call (`lambda-parameter` used
+`indexOf("lambda")` before, which scanned to the end on every call when no `lambda` follows; it
+looks `lambda` up now: 8k characters 118 → 87 ms, Prism 89 → 57 on the same runs, noisy). The rest
+is the number of calls, which is Prism's. Making these linear needs the cascade's result without
+replaying Prism's passes, as for Scheme; not done.
+
+Linear in both but ours slower in absolute terms on inputs made only of openers that Scheme's
+matchers handle (256k characters, ours / Prism, as a reviewer measured): `#|` 46.9 / 3.0 ms,
+`#;('` 15.8 / 0.7 ms, `(` 183 / 77 ms. These are Scheme's matchers, unchanged here (scheme.md
+records the same for `#|`); the speed gate on real files passes.
 
 ## Speed
 
 From `check-language` (294 real files, 253k characters), quiet machine:
-`warmMs ours 15.1, Prism 11.9 (ratio 1.27); coldMs ours 55.4, Prism 32.9`. The final run, on a
+`warmMs ours 15.1, Prism 11.9 (ratio 1.27); coldMs ours 55.4, Prism 32.9`. After the review fixes
+(`lambda` looked up): warm ours 17.5, Prism 13.0 (ratio 1.35); cold ours 42.5, Prism 37.2. The final run, on a
 loaded machine: warm ours 38.7, Prism 29.9 (ratio 1.29); cold ours 329.9, Prism 115.3.
 
 ## For a reviewer

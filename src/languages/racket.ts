@@ -41,10 +41,15 @@ const lang: Matcher = (text, from) => {
  * no condition on the character before the bracket. The lookbehind starts at the bracket before
  * `lambda`, which has to be at `from` or later; `\s+` takes every space (the next bracket isn't
  * one), and the name takes every character it can. Each `lambda` in ascending order gives the
- * regex's starts in ascending order.
+ * regex's starts in ascending order. By lookup: in a rematch cascade (see scheme.md) it is tried
+ * again after every token, and `lambda` may be nowhere.
  */
 const lambdaParameter: Matcher = (text, from) => {
-  for (let l = text.indexOf("lambda", from + 1); l >= 0; l = text.indexOf("lambda", l + 1)) {
+  for (
+    let l = nextOccurrence(text, "lambda", from + 1);
+    l >= 0;
+    l = nextOccurrence(text, "lambda", l + 1)
+  ) {
     if (!isOpening(text.charCodeAt(l - 1))) continue;
     const j = skipSpace(text, l + 6);
     if (j === l + 6 || j >= text.length || !isOpening(text.charCodeAt(j))) continue;
