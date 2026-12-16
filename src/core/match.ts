@@ -32,23 +32,33 @@ export function oneOf(chars: string): Matcher {
   };
 }
 
+/** `\w` for ASCII. */
+const WORD = new Uint8Array(128);
+for (let c = 0; c < 128; c++) WORD[c] = isWord(c) ? 1 : 0;
+
 /** A match of `\b(?:a|b|…)\b`: the first of `words` (in order) at a word boundary. */
 export function words(list: readonly string[]): Matcher {
   // the words by first character (all of Prism's start with an ASCII letter), in order
   const byFirst: Array<string[] | undefined> = [];
   for (const w of list) (byFirst[w.charCodeAt(0)] ??= []).push(w);
   return (text, from) => {
-    for (let i = from; i < text.length; i++) {
+    const n = text.length;
+    for (let i = from; i < n; i++) {
       const c = text.charCodeAt(i);
-      const candidates = c < 128 ? byFirst[c] : undefined;
-      if (candidates && isBoundary(text, i)) {
+      if (c >= 128 || !WORD[c]) continue;
+      // a word: only its start can be a boundary
+      const candidates = byFirst[c];
+      if (candidates && (i === 0 || !isWord(text.charCodeAt(i - 1)))) {
         for (const w of candidates) {
           if (text.startsWith(w, i) && isBoundary(text, i + w.length))
             return { index: i, length: w.length };
         }
       }
-      // no word starts inside a word (`\b`)
-      if (isWord(c)) while (i + 1 < text.length && isWord(text.charCodeAt(i + 1))) i++;
+      // past the word (the character after it is no word start either)
+      for (i++; i < n; i++) {
+        const d = text.charCodeAt(i);
+        if (d >= 128 || !WORD[d]) break;
+      }
     }
     return null;
   };
