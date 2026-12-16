@@ -1,0 +1,2 @@
+# AutoHotkey files on this machine: none found (/nix/store, /usr/share, ~ searched for .ahk, .ah2,
+# .ahkl). RosettaCode, GitHub and Prism's fixtures come on top.
