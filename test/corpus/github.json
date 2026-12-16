@@ -16161,5 +16161,929 @@
         "Shaders/SIGMA_Config.hlsli"
       ]
     }
+  ],
+  "gdscript": [
+    {
+      "repo": "Orama-Interactive/Pixelorama",
+      "sha": "dec33745a9b77d484dfa39ec3ed2193dd6cdf4cb",
+      "paths": [
+        "addons/SmartSlicer/Classes/RegionUnpacker.gd",
+        "addons/gdgifexporter/converter.gd",
+        "src/Classes/AnimatableObject.gd",
+        "src/Classes/SelectionMap.gd",
+        "src/Tools/BaseSelectionTool.gd",
+        "src/Tools/UtilityTools/Zoom.gd",
+        "src/UI/Canvas/Selection.gd",
+        "src/UI/Dialogs/ImageEffects/OutlineDialog.gd",
+        "src/UI/Nodes/CurveEditor/CurveEdit.gd",
+        "src/UI/Timeline/CelButton.gd"
+      ]
+    },
+    {
+      "repo": "godotengine/godot-demo-projects",
+      "sha": "64e8cd6dd1495acf1dfa1461d632b9b18abeab0e",
+      "paths": [
+        "2d/bullet_shower/bullets.gd",
+        "2d/navigation_astar/pathfind_astar.gd",
+        "2d/platformer/player/bullet.gd",
+        "3d/lights_and_shadows/tester.gd",
+        "3d/platformer/enemy/enemy.gd",
+        "3d/voxel/menu/options/option_buttons.gd",
+        "gui/drag_and_drop/drag_drop_script.gd",
+        "misc/hdr_output/main/debug_info.gd",
+        "mono/2.5d/assets/ui/control_hints.gd",
+        "plugins/addons/simple_import_plugin/plugin.gd"
+      ]
+    },
+    {
+      "repo": "mbrlabs/Lorien",
+      "sha": "17e32227dfce5477292d9f0a55d6cb07d37a2bb1",
+      "paths": [
+        "lorien/BrushStroke/BrushStroke.gd",
+        "lorien/InfiniteCanvas/Cursor/BrushCursor/BrushCursor.gd",
+        "lorien/InfiniteCanvas/PanZoomCamera.gd",
+        "lorien/InfiniteCanvas/Tools/LineTool.gd",
+        "lorien/Misc/GlobalSignals.gd",
+        "lorien/Misc/StatePersistence.gd",
+        "lorien/Palette/PaletteManager.gd",
+        "lorien/UI/ColorPalettePicker.gd",
+        "lorien/UI/Dialogs/AlertDialog.gd",
+        "lorien/UI/Dialogs/UnsavedChangesDialog.gd"
+      ]
+    },
+    {
+      "repo": "RodZill4/material-maker",
+      "sha": "8ab66fa760e241a125cfcacf54a204778d349f51",
+      "paths": [
+        "addons/flexible_layout/flexible_dragger.gd",
+        "addons/gut/gui/gut_gui.gd",
+        "addons/gut/version_conversion.gd",
+        "addons/material_maker/engine/shader_error_handler.gd",
+        "addons/material_maker/sdf_builder/sdf2d/shapes/stairs.gd",
+        "material_maker/console.gd",
+        "material_maker/panels/layers/layer_tooltip_thumbnail.gd",
+        "material_maker/panels/reference/reference_panel.gd",
+        "material_maker/widgets/lattice_edit/lattice_editor.gd",
+        "material_maker/windows/material_editor/material_editor.gd"
+      ]
+    },
+    {
+      "repo": "dialogic-godot/dialogic",
+      "sha": "a16087fc9fdfe1dccda37e2420804eabfc743d3c",
+      "paths": [
+        "Tests/Unit/glossary_resource_test.gd",
+        "addons/dialogic/Editor/Common/DCSS.gd",
+        "addons/dialogic/Editor/Events/Fields/field_number.gd",
+        "addons/dialogic/Editor/TimelineEditor/RuntimeDebug/debug_variables_panel.gd",
+        "addons/dialogic/Modules/Background/Transitions/Defaults/push_up.gd",
+        "addons/dialogic/Modules/Character/DefaultAnimations/slide_up_in.gd",
+        "addons/dialogic/Modules/Condition/ui_condition_end.gd",
+        "addons/dialogic/Modules/Glossary/glossary_resource.gd",
+        "addons/dialogic/Modules/Style/character_settings_style.gd",
+        "addons/dialogic/Modules/TextInput/node_text_input.gd"
+      ]
+    },
+    {
+      "repo": "hi-godot/godot-ai",
+      "sha": "b8a5b71d98d51f67529991bee5515f5e0c28b3f5",
+      "paths": [
+        "docs/logo/banner/animation.gd",
+        "plugin/addons/godot_ai/clients/hermes.gd",
+        "plugin/addons/godot_ai/handlers/_node_validator.gd",
+        "plugin/addons/godot_ai/handlers/multimesh_handler.gd",
+        "plugin/addons/godot_ai/runtime/game_logger.gd",
+        "plugin/addons/godot_ai/utils/release_verifier.gd",
+        "tests/godot/tests/fixtures/animation_scripted_graph.gd",
+        "tests/godot/tests/test_capture_output.gd",
+        "tests/godot/tests/test_log_buffer.gd",
+        "tests/godot/tests/test_script_node_arrays.gd"
+      ]
+    },
+    {
+      "repo": "nathanhoad/godot_dialogue_manager",
+      "sha": "0791e28fe32d8828390094c8d7ab54223bf1be49",
+      "paths": [
+        "addons/dialogue_manager/compiler/compilation.gd",
+        "addons/dialogue_manager/compiler/resolved_tag_data.gd",
+        "addons/dialogue_manager/components/dialogue_editor_property/editor_property.gd",
+        "addons/dialogue_manager/components/search_and_replace.gd",
+        "addons/dialogue_manager/dialogue_response.gd",
+        "addons/dialogue_manager/nodes/context/dialogue_state_context.gd",
+        "addons/dialogue_manager/utilities/builtins.gd",
+        "addons/dialogue_manager/views/debugger_view.gd",
+        "tests/test_bool_condition.gd",
+        "tests/test_responses.gd"
+      ]
+    },
+    {
+      "repo": "ramokz/phantom-camera",
+      "sha": "83f3b1a780460bb484e0732dfede9a1f9f6f1e9f",
+      "paths": [
+        "addons/phantom_camera/examples/scripts/2D/2d_room_limit_tween.gd",
+        "addons/phantom_camera/examples/scripts/3D/3d_trigger_area.gd",
+        "addons/phantom_camera/examples/scripts/3D/player_controller.gd",
+        "addons/phantom_camera/inspector/phantom_camera_inspector_plugin.gd",
+        "addons/phantom_camera/scripts/gizmos/phantom_camera_3d_gizmo.gd",
+        "addons/phantom_camera/scripts/managers/phantom_camera_manager.gd",
+        "addons/phantom_camera/scripts/panel/updater/update_button.gd",
+        "addons/phantom_camera/scripts/panel/viewfinder/host_list.gd",
+        "addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd",
+        "addons/phantom_camera/scripts/phantom_camera/phantom_camera_noise_emitter_2d.gd"
+      ]
+    },
+    {
+      "repo": "JHDev2006/Super-Mario-Bros.-Remastered-Public",
+      "sha": "7fe1ff7340ec7fd8ace6854faa0e620dd7dba05a",
+      "paths": [
+        "Scenes/Prefabs/Autoload/NewLevelBuilder.gd",
+        "Scripts/Classes/Components/PlayerMoveEffects.gd",
+        "Scripts/Classes/Entities/Enemies/MontyMole.gd",
+        "Scripts/Classes/Entities/Objects/ElevatorPlatform.gd",
+        "Scripts/Classes/Gizmos/Switch.gd",
+        "Scripts/Classes/UI/GameHUD.gd",
+        "Scripts/Parts/GravityInverter.gd",
+        "Scripts/UI/AchievementContainer.gd",
+        "Scripts/UI/SelectableOptionButton.gd",
+        "addons/mod_loader/api/hook_chain.gd"
+      ]
+    },
+    {
+      "repo": "bitbrain/beehave",
+      "sha": "fe589153fa780a3f88989578ceb5f539afffb7c2",
+      "paths": [
+        "addons/beehave/blackboard.gd",
+        "addons/beehave/nodes/decorators/repeater.gd",
+        "addons/gdUnit4/src/GdUnitSceneRunner.gd",
+        "addons/gdUnit4/src/cmd/CmdOptions.gd",
+        "addons/gdUnit4/src/core/command/GdUnitCommandInspectorTreeExpand.gd",
+        "addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd",
+        "addons/gdUnit4/src/doubler/CallableDoubler.gd",
+        "addons/gdUnit4/src/network/GdUnitServerConstants.gd",
+        "addons/gdUnit4/src/ui/menu/GdUnitScriptEditorContextMenuHandler.gd",
+        "test/blackboard/shared_blackboard_scene.gd"
+      ]
+    },
+    {
+      "repo": "j-p-higgins/SoundThread",
+      "sha": "a33198a84fa44d8ddc1ea7469653cbe0906eb3c5",
+      "paths": [
+        "addons/audio_preview/AudioStreamPreview.gd",
+        "global/config_handler.gd",
+        "scenes/Nodes/addremoveinlets.gd",
+        "scenes/Nodes/calculator.gd",
+        "scenes/Nodes/inputfile.gd",
+        "scenes/Nodes/outputfile.gd",
+        "scenes/main/scripts/about_menu.gd",
+        "scenes/main/scripts/console.gd",
+        "scenes/main/scripts/help_window.gd",
+        "scenes/main/scripts/save_load.gd"
+      ]
+    },
+    {
+      "repo": "gdquest-demos/godot-open-rpg",
+      "sha": "d59f2f71bc046ac53239a4e590861269e7100a36",
+      "paths": [
+        "addons/dialogic/Core/DialogicGameHandler.gd",
+        "addons/dialogic/Editor/Events/Fields/array_part.gd",
+        "addons/dialogic/Editor/Settings/settings_page.gd",
+        "addons/dialogic/Modules/Background/Transitions/Defaults/swipe_left_to_right.gd",
+        "addons/dialogic/Modules/Character/node_portrait_container.gd",
+        "addons/dialogic/Modules/DefaultLayoutParts/Layer_VN_Choices/vn_choice_layer.gd",
+        "addons/dialogic/Modules/Signal/event_signal.gd",
+        "addons/dialogic/Modules/Variable/subsystem_variables.gd",
+        "src/combat/actions/battler_action.gd",
+        "src/field/cutscenes/cutscene.gd"
+      ]
+    },
+    {
+      "repo": "HungryProton/scatter",
+      "sha": "7198cc00078ebde61307578137c3f35223c6e438",
+      "paths": [
+        "addons/proton_scatter/demos/loading.gd",
+        "addons/proton_scatter/src/common/event_helper.gd",
+        "addons/proton_scatter/src/modifiers/array.gd",
+        "addons/proton_scatter/src/modifiers/create_inside_random.gd",
+        "addons/proton_scatter/src/modifiers/proxy.gd",
+        "addons/proton_scatter/src/presets/preset_entry.gd",
+        "addons/proton_scatter/src/shapes/gizmos_plugin/box_gizmo.gd",
+        "addons/proton_scatter/src/stack/inspector_plugin/editor_property.gd",
+        "addons/proton_scatter/src/stack/inspector_plugin/ui/modifier/components/parameter_bool.gd",
+        "addons/proton_scatter/src/stack/inspector_plugin/ui/modifier/drag_container.gd"
+      ]
+    },
+    {
+      "repo": "git-learning-game/oh-my-git",
+      "sha": "cfa2625dbd09b50e3108bb9119f2d3b3043fb1b3",
+      "paths": [
+        "scenes/arrow.gd",
+        "scenes/cards.gd",
+        "scenes/cursor.gd",
+        "scenes/file_browser_item.gd",
+        "scenes/level.gd",
+        "scenes/levels.gd",
+        "scenes/no_git.gd",
+        "scenes/repository.gd",
+        "scenes/shell_command.gd",
+        "scenes/tcp_server_shell.gd"
+      ]
+    },
+    {
+      "repo": "GDQuest/learn-gdscript",
+      "sha": "cb3f2a9946b4c6d8132de38a08238cf967f077d6",
+      "paths": [
+        "addons/color_picker_presets/ColorPickerPresets.gd",
+        "course/lesson-10-the-game-loop/rotating-and-moving/RotateAndMoveSprite.gd",
+        "course/lesson-14-multiplying/reducing_damage/TestReducingDamage.gd",
+        "course/lesson-20-looping-over-arrays/robot-path/RobotPathRobot.gd",
+        "course/lesson-26-looping-over-dictionaries/GameBoard.gd",
+        "course/lesson-5-your-first-function/drawing_squares/DrawingSquares.gd",
+        "resources/Documentation.gd",
+        "script_checking/ast_analyzer/GDCallExpr.gd",
+        "ui/components/BetaIndicator.gd",
+        "ui/components/SliceEditor.gd"
+      ]
+    }
+  ],
+  "applescript": [
+    {
+      "repo": "vitorgalvao/custom-alfred-iterm-scripts",
+      "sha": "a3cc1aa77aab47fbf5d0da196c255f4bd8434b6d",
+      "paths": ["custom_iterm_script.applescript"]
+    },
+    {
+      "repo": "vas3k/btt-touchbar-presets",
+      "sha": "e3c1db69e38a790a1e6e8b42a348923bf70cd78d",
+      "paths": [
+        "gillesdubois/used_apple_scripts/iTunesActivate.applescript",
+        "gillesdubois/used_apple_scripts/iTunesMusicStatus.applescript",
+        "gillesdubois/used_apple_scripts/iTunesNowPlaying.applescript",
+        "gillesdubois/used_apple_scripts/iTunesPlayPause.applescript",
+        "gillesdubois/used_apple_scripts/tunnelBlickOvpnConDis.applescript",
+        "gillesdubois/used_apple_scripts/tunnelBlickOvpnStatus.applescript",
+        "gillesdubois/used_apple_scripts/weatherStatus.applescript"
+      ]
+    },
+    {
+      "repo": "apaszke/termtile",
+      "sha": "7460adb7396e6d050f66febf776acc3e9d166b63",
+      "paths": [
+        "src/center.applescript",
+        "src/changeScreen.applescript",
+        "src/fullscreen.applescript",
+        "src/maximize.applescript",
+        "src/resize.applescript",
+        "src/screenUtils.applescript",
+        "src/tile.applescript"
+      ]
+    },
+    {
+      "repo": "section83/MacYTDL",
+      "sha": "5b590cc13843ba5fcaa8d381984faa2b7ebb169f",
+      "paths": [
+        "Code/Auto_download.applescript",
+        "Code/Formats.applescript",
+        "Code/Monitor.applescript",
+        "Code/Send-URL-To-Macytdl-Service.applescript",
+        "Code/Utilities2.applescript",
+        "Code/adviser.applescript",
+        "Code/batch.applescript"
+      ]
+    },
+    {
+      "repo": "ahertel/Amazon-Fresh-Whole-Foods-delivery-slot-finder",
+      "sha": "9928ab1d570179b9cae952610559422cdbd0f4ae",
+      "paths": ["delivery-window-finder.applescript", "delivery-window-finder.scpt"]
+    },
+    {
+      "repo": "songhao/BetterAndBetter",
+      "sha": "5e947145232bce169fe44dbad1de67ba68fe44d5",
+      "paths": [
+        "resources/AppleScript/ChromeSearch.applescript",
+        "resources/AppleScript/CloseAllTabsButCurrent.applescript",
+        "resources/AppleScript/GUI.applescript",
+        "resources/AppleScript/SafariSearch.applescript",
+        "resources/AppleScript/SymbolicLink.applescript"
+      ]
+    },
+    {
+      "repo": "franzheidl/alfred-workflows",
+      "sha": "9e7a6e6e8104cd0aaff97e555ffad7de1d25a214",
+      "paths": [
+        "compass-create-watch/src/ccw_main.applescript",
+        "open-with-atom/src/open-with-atom.applescript",
+        "open-with-brackets/src/open-with-brackets.applescript",
+        "open-with-chocolat/src/open-with-chocolat.applescript",
+        "open-with-coderunner/src/open-with-coderunner.applescript",
+        "open-with-emacs/src/open-with-emacs.applescript",
+        "open-with-intellij-idea/src/open-with-intellij-idea.applescript",
+        "open-with-macvim/src/open-with-macvim.applescript",
+        "open-with-sublime-text-2/src/open-with-sublime-text-2.applescript",
+        "open-with-sublime-text/src/open-with-sublime-text.applescript"
+      ]
+    },
+    {
+      "repo": "unforswearing/applescript",
+      "sha": "77cafa2482b8e3e7a70a1a38ef654e511b42087e",
+      "paths": [
+        "Application Services/AppKiller.applescript",
+        "File and Folder Actions/ClearContents.applescript",
+        "File and Folder Actions/ScriptLauncher.applescript",
+        "Notational Velocity/NV-TaskPaper.applescript",
+        "Snippets/AutoPurge.applescript",
+        "Snippets/Get Bounds.applescript",
+        "Snippets/Get List of Selection.applescript",
+        "Snippets/ScreenDimFlash.applescript",
+        "Sound Scripts/GetVolumeSrettings.applescript",
+        "Terminal/NoTerminal.applescript"
+      ]
+    },
+    {
+      "repo": "pengelana/blocklist",
+      "sha": "56fc3093ad57332bff4b30763fcbc7f035814ed3",
+      "paths": [
+        "MacOS/Chrome/Google Chrome - doh-tiar-app.applescript",
+        "MacOS/Chrome/Google Chrome - doh-tiarap-org.applescript"
+      ]
+    },
+    {
+      "repo": "graddotdev/SketchRunner",
+      "sha": "0132adb9ed7a9fe88445081913f85090272e504b",
+      "paths": ["Sketch Runner.applescript"]
+    },
+    {
+      "repo": "peterldowns/iterm2-finder-tools",
+      "sha": "49b1fe78bb50329b864902850104504ccfb53b45",
+      "paths": [
+        "application/application.applescript",
+        "application/application.modern.applescript",
+        "detect_version.applescript",
+        "service/service.applescript",
+        "service/service.modern.applescript"
+      ]
+    },
+    {
+      "repo": "chris1111/Geforce-Kepler-patcher",
+      "sha": "a2d283bb070bcbe98384e5461752a120bd3b1db1",
+      "paths": ["Sources/Contents/Resources/Scripts/main.scpt"]
+    },
+    {
+      "repo": "lifepillar/CSVKeychain",
+      "sha": "f2a8d6f9b77adcb3afd75aa5e117f3ec48ea827d",
+      "paths": ["CSVKeychain.applescript"]
+    },
+    {
+      "repo": "indygreg/PyOxidizer",
+      "sha": "1ceca8664c71f39e849ce4873e00d821504b32bd",
+      "paths": ["scripts/dmg.applescript"]
+    },
+    {
+      "repo": "bboyairwreck/PieMessage",
+      "sha": "fec3bbfc5758f7422163c616fb3e3b841a903adc",
+      "paths": ["PieOSXClient/messages.applescript", "messages.applescript"]
+    },
+    {
+      "repo": "illacceptanything/illacceptanything",
+      "sha": "2c23f4e8e732e76e5e042e9ee067eca12625d8c7",
+      "paths": ["data/work.AppleScript"]
+    },
+    {
+      "repo": "fortinmike/XcodeBoost",
+      "sha": "228b8403aea159e0fe703a97fe25d7eba4fbaa78",
+      "paths": ["shortcuts.applescript"]
+    },
+    {
+      "repo": "CamHenlin/imessageclient",
+      "sha": "b0700f4f3551ec4f98063f57aecf496833c4b4ea",
+      "paths": [
+        "applescript/samples/fail-case.applescript",
+        "applescript/samples/locationCurrentTrack.applescript",
+        "assistive.AppleScript",
+        "send_return.AppleScript"
+      ]
+    },
+    {
+      "repo": "lemonmade/templates",
+      "sha": "1824c54148cd6ef6904d2cf390f95efc73801bfd",
+      "paths": ["Templates.applescript"]
+    },
+    {
+      "repo": "atg/Ingredients",
+      "sha": "3e4b488822c3c07b930f821daae1abef45165551",
+      "paths": ["XcodeSearch.applescript"]
+    },
+    {
+      "repo": "jprouty/mint-amazon-tagger",
+      "sha": "db17cd09cbe84873f86a85e81ac2985d5bab775e",
+      "paths": ["release/dmg.applescript"]
+    },
+    {
+      "repo": "dbyler/omnifocus-scripts",
+      "sha": "6bc2fa08de5ab670242e8298f2392d348f03ef31",
+      "paths": [
+        "Append Note to Most recently updated task.applescript",
+        "Append Note to Newest Task.applescript",
+        "Append Note to Selected Task.applescript",
+        "Clear Dates.applescript",
+        "Focus in New Tab.applescript",
+        "Focus in New Window.applescript",
+        "Log completed item to OmniFocus.applescript",
+        "OF→TW.applescript",
+        "OF→iDoneThis.applescript",
+        "Shift.applescript"
+      ]
+    },
+    {
+      "repo": "prenagha/launchbar",
+      "sha": "339b84f966ce988023803f74931f6ac94470465e",
+      "paths": [
+        "Dismiss Notifications.lbaction/Contents/Scripts/dismiss.applescript",
+        "Incognito.lbaction/Contents/Scripts/incognito.applescript",
+        "MailMate.applescript",
+        "Share Safari Link.lbaction/Contents/Scripts/share.applescript",
+        "Things.lbaction/Contents/Scripts/things.applescript",
+        "Today.lbaction/Contents/Scripts/call.applescript"
+      ]
+    },
+    {
+      "repo": "maddox/itunes-api",
+      "sha": "050caac756aaa12c660c9fc1e75844c7a0b94b36",
+      "paths": ["lib/art.applescript"]
+    },
+    {
+      "repo": "appium-boneyard/appium-ios-driver",
+      "sha": "181dfde68b8c6a12ef2dbdfc80b85632e3018ef7",
+      "paths": ["osa/Rotate.applescript"]
+    },
+    {
+      "repo": "stisti/jenkins-app",
+      "sha": "df19f7a254c792868a7069fc0c74cdfe755a5be7",
+      "paths": ["main.applescript", "utils.applescript"]
+    },
+    {
+      "repo": "lhagan/Open-in-Chrome",
+      "sha": "8b245836e121bd7465407c3a088b9187589bb5ee",
+      "paths": [
+        "ChromeHelper.app/Contents/Resources/Scripts/main.scpt",
+        "ChromeHelper.applescript",
+        "source/ChromeHelper.scpt"
+      ]
+    },
+    {
+      "repo": "gerlero/openfoam-app",
+      "sha": "3a4eab15c1f113f889a5cb387138014555a25a78",
+      "paths": ["launch.applescript"]
+    },
+    {
+      "repo": "jgallen23/layouts",
+      "sha": "4b27bf9202d496ad361a9af42ea89a41afafe108",
+      "paths": [
+        "alfred-workflow/layouts.scpt",
+        "lib/displays.applescript",
+        "lib/layouts.applescript",
+        "lib/resize.applescript",
+        "lib/utils.applescript"
+      ]
+    },
+    {
+      "repo": "CamHenlin/iMessageWebClient",
+      "sha": "745d891f653ad7da7e90dc2d496b404bd88fb3e0",
+      "paths": [
+        "applescript/samples/fail-case.applescript",
+        "applescript/samples/locationCurrentTrack.applescript",
+        "assistive.AppleScript",
+        "send_return.AppleScript"
+      ]
+    },
+    {
+      "repo": "billhsu/jUART",
+      "sha": "c53e07c05b5fe846516dbc3a8f2738cf23160afe",
+      "paths": ["Mac/dmgdesign.applescript"]
+    },
+    {
+      "repo": "kopurando/virga.app-youtube-dl-GUI-for-OS-X",
+      "sha": "307ffaabcbeea12f45f5a21866539c600db47968",
+      "paths": [
+        "main.applescript",
+        "virga barebone.app/Contents/Resources/Scripts/main.scpt",
+        "virga barebone.app/Contents/Resources/Scripts/virga.scptd/Contents/Resources/Scripts/main.scpt",
+        "virga.applescript"
+      ]
+    },
+    {
+      "repo": "ripperhe/bob-popclip",
+      "sha": "a756b5040e437dee5d96846dbe55caeb138b654c",
+      "paths": ["source/Bob.applescript"]
+    },
+    {
+      "repo": "terryma/dotfiles",
+      "sha": "1e331e7abe396b7fc83684acf671271a1a0676d3",
+      "paths": ["work.applescript"]
+    },
+    {
+      "repo": "phildow/Journler",
+      "sha": "686c0653775b8ca1c75c1cd110374499e255a2c7",
+      "paths": [
+        "GetMailSelection.scpt",
+        "GetMailSelectionPathDictionaries.scpt",
+        "Save PDF to Journler.app/Contents/Resources/Scripts/main.scpt",
+        "SendEmailWithAttachments.scpt",
+        "SendToiWeb.scpt",
+        "ShowEntry.applescript"
+      ]
+    },
+    {
+      "repo": "adhikary97/girlfriend_text",
+      "sha": "160d1bd39412bb74d3bfc44ffefc85c5012b4d84",
+      "paths": ["message.applescript"]
+    },
+    {
+      "repo": "seanpm2001/WacOS",
+      "sha": "dd39eeec301b30d4b73aa03fca45085da10269c3",
+      "paths": [
+        "API/API/AppleScript/AppleScript_Main.applescript",
+        "API/AppleScript/OldVersions/1/1-100/AppleScript_Main_V1.applescript",
+        "AppleScript/SYNTAX.applescript",
+        "Kiri/PROJECT_LANG_2.applescript",
+        "Kiri/Queries/AppleScript/1/Hello.applescript",
+        "LICENSE-GPL.scpt",
+        "LICENSE.applescript",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.scpt",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.applescript",
+        "OldVersions/PROJECT_LANGUAGE/AppleScript/PROJECT_LANG_8_V1.scpt"
+      ]
+    },
+    {
+      "repo": "ttscoff/OTask",
+      "sha": "9984fe45cb6ef904bf0579a563f9245b7b341382",
+      "paths": ["OTask.applescript"]
+    },
+    {
+      "repo": "whatsthatsmell/dots",
+      "sha": "b76f3e1fcd49e4d73397f37c047055d9fc797b21",
+      "paths": ["save/tabact.applescript"]
+    },
+    {
+      "repo": "lol-qwop/lol-qwop",
+      "sha": "29414d911062e0f0815918638dd3baa8855e7a11",
+      "paths": ["lol-qwop.applescript"]
+    },
+    {
+      "repo": "alxn1/wjoy",
+      "sha": "98f0eb6042eb2038ad271d4d9c30fdd3013167db",
+      "paths": ["Dock2D/refreshDock.scpt", "WJoy/fix_dmg.applescript"]
+    },
+    {
+      "repo": "mubaris/yes",
+      "sha": "0f9aac48490341c14b337abb4e334b20c467cbbe",
+      "paths": ["yes.applescript"]
+    },
+    {
+      "repo": "mgax/applescript-json",
+      "sha": "ad864758236dd61ae7a0f468bdcdce80a2889de1",
+      "paths": ["json.applescript", "tests.applescript"]
+    },
+    {
+      "repo": "Destaq/low-face-mode",
+      "sha": "daba1ce9ede7141c3de74b49e8177ef9c091bab1",
+      "paths": ["scripts/brighten.applescript", "scripts/dim.applescript"]
+    },
+    {
+      "repo": "adamwathan/sublime-phpunit",
+      "sha": "5fbad770c8230e1fca748d1df2bed712a6861582",
+      "paths": ["open_iterm.applescript", "run_command.applescript"]
+    },
+    {
+      "repo": "surrealroad/alfred-notes",
+      "sha": "7257536915fcf5a9bb24ba42fe720bcc61c5cd87",
+      "paths": [
+        "alfred_library.applescript",
+        "alfred_library.scpt",
+        "cache-notes.applescript",
+        "cache-notes.scpt",
+        "cache-update.applescript",
+        "q_workflow.applescript",
+        "q_workflow.scpt",
+        "workflow.scpt"
+      ]
+    },
+    {
+      "repo": "Jeff2Ma/launchd-with-networkchange",
+      "sha": "5e0673c0f4f67e713782619c4328084f16f2b7da",
+      "paths": ["_demo/_run.applescript"]
+    },
+    {
+      "repo": "alldritt/AppleScriptLibraries",
+      "sha": "a68fbbf99a1b62829c19975f822d0c34f2487a47",
+      "paths": [
+        "DiscourseLib.applescript",
+        "MarkdownLib.applescript",
+        "MarksLib.applescript",
+        "MastodonLib.applescript"
+      ]
+    },
+    {
+      "repo": "nolenroyalty/flappy-dird",
+      "sha": "99c2ccdbb605177b8d64f2a616271862e40c45b6",
+      "paths": ["flappy-dird.applescript"]
+    },
+    {
+      "repo": "sheawinkler/ContextLattice",
+      "sha": "6cc87ff7fea5f76a34abe66b343c14a3b21e0625",
+      "paths": ["launch.applescript", "mcp_launchers/launch.applescript"]
+    },
+    {
+      "repo": "inopinatus/sublime_url",
+      "sha": "9f32e66453d1c5e845d57ab8358589c90e5763f3",
+      "paths": ["src/main.applescript"]
+    },
+    {
+      "repo": "ebaauw/homebridge-music",
+      "sha": "a9bc446b5113824af204deb7c71d075dfade51f6",
+      "paths": [
+        "scripts/EyeTV-Airfoil.applescript",
+        "scripts/EyeTV-Airfoil.scpt",
+        "scripts/Music-Airfoil.applescript",
+        "scripts/Music-Airfoil.scpt",
+        "scripts/Music.applescript",
+        "scripts/Music.scpt",
+        "scripts/iTunes-Airfoil.applescript",
+        "scripts/iTunes-Airfoil.scpt",
+        "scripts/iTunes.applescript",
+        "scripts/iTunes.scpt"
+      ]
+    },
+    {
+      "repo": "suliveevil/My-AppleScript",
+      "sha": "2bc5189c3e449b28ab4794cc1574bc6cd0585971",
+      "paths": [
+        "App-BetterAndBetter/BAB-AlfredSearch.applescript",
+        "App-BetterAndBetter/BAB-PopClip/PopClipExtensions/LaunchBar.popclipext/LaunchBar.applescript",
+        "Books/AppleScript-1-2-3/Chapter-13&14&15&16&17.applescript",
+        "MediaWiki.applescript",
+        "WindowManagement.applescript",
+        "reference/Applescript applets, snippets, resources, and links/Application Services/AppShutdown.applescript",
+        "reference/Applescript applets, snippets, resources, and links/Markdown Tools/markdownlinks.applescript",
+        "reference/Applescript applets, snippets, resources, and links/Snippets/Copy And Paste.applescript",
+        "reference/Applescript applets, snippets, resources, and links/Snippets/Prompt 3 Times with Hardcoded Pass.applescript",
+        "reference/Applescript applets, snippets, resources, and links/Terminal/AutoPurge.applescript"
+      ]
+    },
+    {
+      "repo": "Lord-Kamina/Deluge-Magnet-Handler",
+      "sha": "d14f5e7b446050763bb2584e8091eb66c894d088",
+      "paths": ["Magnet Handler.applescript"]
+    },
+    {
+      "repo": "jswh/qpn",
+      "sha": "aa53b47183067da4eebc05a07dbc702514789d69",
+      "paths": ["pptp.applescript"]
+    },
+    {
+      "repo": "grahamrow/Muview2",
+      "sha": "f4a86ea2744bf95471a2a1cae626a3af94eb011e",
+      "paths": ["pretty_dmg.applescript"]
+    },
+    {
+      "repo": "open-eid/osx-installer",
+      "sha": "9d3e6462eeae122191ac35db86ab91a634508bf7",
+      "paths": ["createview.applescript"]
+    },
+    {
+      "repo": "x5iu/wemac",
+      "sha": "d2f8b8675c6ac80c0e4a820bd1cf60e9154e8f80",
+      "paths": ["wemac.applescript"]
+    },
+    {
+      "repo": "claviclaws/org-mac-protocol",
+      "sha": "ae7d856b2e506b8c15c714d4440e8870d65a822f",
+      "paths": [
+        "org-link-tabs.applescript",
+        "org-link-tabs.scpt",
+        "org-link.applescript",
+        "org-link.scpt",
+        "org-note.applescript",
+        "org-note.scpt",
+        "org-remember.applescript",
+        "org-remember.scpt",
+        "orgQSLib/getEmacsClient.applescript",
+        "orgQSLib/getEmacsClient.scpt"
+      ]
+    },
+    {
+      "repo": "iandol/bookends-tools",
+      "sha": "62e263043dc17daeee3b2a14b62b5319b0d4acdc",
+      "paths": [
+        "source/bookends-generate_bib.scpt",
+        "source/comparetiming.applescript",
+        "source/findReferences.applescript",
+        "source/findReferencesTitle.applescript",
+        "source/makeTempCitation.applescript",
+        "source/newBibTeX.applescript",
+        "source/newBibTeX2.applescript",
+        "source/openSelectedID.applescript"
+      ]
+    }
+  ],
+  "autohotkey": [
+    {
+      "repo": "fuhsjr00/bug.n",
+      "sha": "cfab4b49777258656fa58da3b7bdc5dd603a5679",
+      "paths": [
+        "src/Bar.ahk",
+        "src/Config.ahk",
+        "src/Debug.ahk",
+        "src/Main.ahk",
+        "src/Manager.ahk",
+        "src/Monitor.ahk",
+        "src/MonitorManager.ahk",
+        "src/ResourceMonitor.ahk",
+        "src/Tiler.ahk",
+        "src/View.ahk"
+      ]
+    },
+    {
+      "repo": "NatroTeam/NatroMacro",
+      "sha": "094f9c7b97e27f05e23f04beebecb7396bff5fd9",
+      "paths": [
+        "lib/Discord.ahk",
+        "lib/nm_OpenMenu.ahk",
+        "nm_image_assets/night/bitmaps.ahk",
+        "paths/gtc-antpass.ahk",
+        "paths/gtc-lidart.ahk",
+        "paths/gtc-wintermm.ahk",
+        "paths/gtf-rose.ahk",
+        "paths/gtp-pineapple.ahk",
+        "paths/wf-bamboo.ahk",
+        "paths/wf-strawberry.ahk"
+      ]
+    },
+    {
+      "repo": "Pulover/PuloversMacroCreator",
+      "sha": "b88433ed7469b3f260d38eaac6d3c4ad9b8b8a0e",
+      "paths": [
+        "BuildFiles.ahk",
+        "Documentation/Lib/GenerateDocs.ahk",
+        "Documentation/Lib/StrStartsWith.ahk",
+        "LIB/CDO.ahk",
+        "LIB/Class_ObjIni.ahk",
+        "LIB/CreateFormData.ahk",
+        "LIB/Eval.ahk",
+        "LIB/IEGet.ahk",
+        "LIB/Internal.ahk",
+        "LIB/Recording.ahk"
+      ]
+    },
+    {
+      "repo": "sxzxs/Real-time-translation-typing",
+      "sha": "abccdc15239f291a2e104d8c8872b2d4472e76b3",
+      "paths": [
+        "lib/ComVar.ahk",
+        "lib/Direct2DRender.ahk",
+        "lib/ShinsOverlayClass.ahk",
+        "lib/WebView2.ahk",
+        "lib/btt.ahk",
+        "lib/log.ahk",
+        "lib/zmq.ahk",
+        "utility/lol_game.ah2",
+        "utility/网页翻译集合.ah2",
+        "实时打字翻译-API.ah2"
+      ]
+    },
+    {
+      "repo": "sdias/win-10-virtual-desktop-enhancer",
+      "sha": "c9740e9cf38e2c830478d02841c63746df41f385",
+      "paths": ["libraries/read-ini.ahk", "libraries/tooltip.ahk", "virtual-desktop-enhancer.ahk"]
+    },
+    {
+      "repo": "TaranVH/2nd-keyboard",
+      "sha": "8ff18b9b5f041e6b22ebc9dbae096b5405b8b7a2",
+      "paths": [
+        "ALL_MULTIPLE_KEYBOARD_ASSIGNMENTS.ahk",
+        "Razer/razer_direct_launch/8.ahk",
+        "Razer/razer_direct_launch/F7.ahk",
+        "Razer/razer_direct_launch/RShift.ahk",
+        "Razer/razer_direct_launch/numpad5.ahk",
+        "Razer/razer_direct_launch/tilde.ahk",
+        "Taran's_Windows_Mods/multi_copy_paste/3.ahk",
+        "directly_launched/crop left.ahk",
+        "directly_launched/launch_CSF_archive.ahk",
+        "directly_launched/launch_TL_pending.ahk"
+      ]
+    },
+    {
+      "repo": "phonowell/genshin-impact-script",
+      "sha": "77e2b62eda694efbd282edfe6ee84d4825c35955",
+      "paths": [
+        "source/lib/Gdip_PixelSearch.ahk",
+        "source/lib/Jxon.ahk",
+        "source/lib/ShiftAppVolume.ahk",
+        "source/lib/XInput.ahk",
+        "source/lib/admin.ahk",
+        "source/lib/head.ahk"
+      ]
+    },
+    {
+      "repo": "Lailloken/Exile-UI",
+      "sha": "1562a81f8ed7920fe245637d93ff6829a080b4ce",
+      "paths": [
+        "Exile UI.ahk",
+        "modules/GUI.ahk",
+        "modules/_ocr thread.ahk",
+        "modules/anoints.ahk",
+        "modules/client log.ahk",
+        "modules/hotkeys.ahk",
+        "modules/leveling tracker.ahk",
+        "modules/map tracker.ahk",
+        "modules/omni-key.ahk",
+        "modules/rune-ninja.ahk"
+      ]
+    },
+    {
+      "repo": "pmb6tz/windows-desktop-switcher",
+      "sha": "86ca52cee5c00789fd5f97a20671a712f832d6d5",
+      "paths": ["desktop_switcher.ahk", "user_config.ahk"]
+    },
+    {
+      "repo": "wo52616111/capslock-plus",
+      "sha": "5e96b414627204d04e74ad73335b051ab2386ec9",
+      "paths": [
+        "CapsLock+.ahk",
+        "language/Simplified_Chinese.ahk",
+        "language/lang_func.ahk",
+        "lib/lib_clQ.ahk",
+        "lib/lib_functions.ahk",
+        "lib/lib_jsEval.ahk",
+        "lib/lib_keysFunction.ahk",
+        "lib/lib_loadAnimation.ahk",
+        "lib/lib_mouseSpeed.ahk",
+        "lib/lib_winJump.ahk"
+      ]
+    },
+    {
+      "repo": "Nigh/I-wanna-clean-keyboard",
+      "sha": "d6a0285f54f4c2245571eca85b8005bd04767526",
+      "paths": [
+        "distribution.ahk",
+        "main.ahk",
+        "meta.ahk",
+        "webview2/ComVar.ahk",
+        "webview2/Promise.ahk",
+        "webview2/WebView2.ahk",
+        "webview2/WebViewToo.ahk"
+      ]
+    },
+    {
+      "repo": "zclucas/RMT",
+      "sha": "2f466da4409f90d2688fac810788eca1ef75b8e3",
+      "paths": [
+        "Gui/AgreementGui.ahk",
+        "Gui/ImageEditor/Eraser.ahk",
+        "Gui/MacroEditor/Debugger.ahk",
+        "Gui/RightClickMenuSettingGui.ahk",
+        "Gui/YoloGui.ahk",
+        "Main/RMTUtil.ahk",
+        "Main/Util/AiLocalModels.ahk",
+        "Main/Util/ExtensionCleanup.ahk",
+        "Main/Util/RmtDownload.ahk",
+        "Main/Util/WindowControlUtil.ahk"
+      ]
+    },
+    {
+      "repo": "hui-Zz/RunAny",
+      "sha": "824a12f0bf78588e0250d92fe92adb465466c85d",
+      "paths": [
+        "RunPlugins/Lib/ChToPy.ahk",
+        "RunPlugins/RunAny_Menu.ahk",
+        "RunPlugins/RunAny_SearchBar/RunAny_SearchBar.ahk",
+        "RunPlugins/RunCtrl_Network.ahk",
+        "RunPlugins/huiZz_BatchRun.ahk",
+        "RunPlugins/huiZz_MButton.ahk",
+        "RunPlugins/huiZz_RestTime.ahk",
+        "RunPlugins/huiZz_System.ahk",
+        "RunPlugins/huiZz_VirtualDesktop.ahk",
+        "RunPlugins/huiZz_Work.ahk"
+      ]
+    },
+    {
+      "repo": "flyinclouds/KBLAutoSwitch",
+      "sha": "a34a2bad08fb1dafc70e7ea0b5abd43a3a82da99",
+      "paths": ["KBLAutoSwitch.ahk"]
+    },
+    {
+      "repo": "xianyukang/MyKeymap",
+      "sha": "2d02f94723e0e3f8da8a9fd0dbf1a3a3db58a515",
+      "paths": [
+        "bin/AlignComment.ahk",
+        "bin/ChangeBrightness.ahk",
+        "bin/CollectText.ahk",
+        "bin/Launcher.ahk",
+        "bin/MiscTools.ahk",
+        "bin/MyKeymap.ahk",
+        "bin/RunActivate.ahk",
+        "bin/WindowSpy.ahk",
+        "bin/lib/Actions.ahk",
+        "bin/lib/Functions.ahk"
+      ]
+    }
   ]
 }
