@@ -14152,5 +14152,434 @@
         "Project/Server/Forms/Floods.Designer.vb"
       ]
     }
+  ],
+  "racket": [
+    {
+      "repo": "racket/racket",
+      "sha": "54851be9557b7ac74ba39dbbbfa12dea4a5ba8e8",
+      "paths": [
+        ".github/workflows/site-small.rkt",
+        "pkgs/racket-benchmarks/tests/racket/benchmarks/common/kanren.rkt",
+        "pkgs/racket-benchmarks/tests/racket/benchmarks/shootout/typed/strcat-non-optimizing.rkt",
+        "pkgs/racket-doc/scribblings/reference/code-inspectors.scrbl",
+        "pkgs/racket-test-core/tests/racket/modprot.rktl",
+        "pkgs/racket-test/tests/pkg/tests-config.rkt",
+        "racket/collects/compiler/cm.rkt",
+        "racket/collects/racket/place/dynamic.rkt",
+        "racket/src/bc/mkincludes.rkt",
+        "racket/src/io/host/bootstrap-rktio.rkt"
+      ]
+    },
+    {
+      "repo": "lexi-lambda/hackett",
+      "sha": "e90ace9e4a056ec0a2a267f220cb29b756cbefce",
+      "paths": [
+        "hackett-demo/hackett/demo/pict.rkt",
+        "hackett-doc/scribblings/hackett/guide.scrbl",
+        "hackett-lib/hackett/data/identity.rkt",
+        "hackett-lib/hackett/monad/trans.rkt",
+        "hackett-lib/hackett/private/class.rkt",
+        "hackett-lib/hackett/private/prim/base.rkt",
+        "hackett-lib/hackett/private/toplevel.rkt",
+        "hackett-lib/hackett/private/util/contract.rkt",
+        "hackett-test/info.rkt",
+        "hackett-test/tests/hackett/integration/pattern-app.rkt"
+      ]
+    },
+    {
+      "repo": "mbutterick/pollen",
+      "sha": "99c43e6ad360f7735ebc9c6e70a08dec5829d64a",
+      "paths": [
+        "info.rkt",
+        "pollen/pre.rkt",
+        "pollen/private/file-utils.rkt",
+        "pollen/private/to-string.rkt",
+        "pollen/scribblings/decode.scrbl",
+        "pollen/scribblings/quick.scrbl",
+        "pollen/scribblings/tutorial-second.scrbl",
+        "pollen/test/data/override/pollen.rkt",
+        "pollen/test/test-bytes.rkt",
+        "pollen/test/test-pathup.rkt"
+      ]
+    },
+    {
+      "repo": "greghendershott/frog",
+      "sha": "9009517a349c9353991c930cc256324041782584",
+      "paths": [
+        "example/_src/A-Non-Post-Scribble-Page.scrbl",
+        "frog/config/lang/reader.rkt",
+        "frog/enhance-body.rkt",
+        "frog/params.rkt",
+        "frog/private/define-doc.rkt",
+        "frog/private/html.rkt",
+        "frog/private/params.rkt",
+        "frog/private/read-scribble.rkt",
+        "frog/private/template.rkt",
+        "frog/private/verbosity.rkt"
+      ]
+    },
+    {
+      "repo": "fractalide/fractalide",
+      "sha": "4220dc259736dd80bce9f84c6532d33f80eb7098",
+      "paths": [
+        "info.rkt",
+        "modules/rkt/rkt-fbp/agents/cardano-wallet/send.rkt",
+        "modules/rkt/rkt-fbp/agents/cardano-wallet/wallets-choice.rkt",
+        "modules/rkt/rkt-fbp/agents/dummy.rkt",
+        "modules/rkt/rkt-fbp/agents/gui/gauge.rkt",
+        "modules/rkt/rkt-fbp/agents/gui/vertical-dragable.rkt",
+        "modules/rkt/rkt-fbp/agents/hyperflow/graph/node/model.rkt",
+        "modules/rkt/rkt-fbp/agents/mesg/set-mesg.rkt",
+        "modules/rkt/rkt-fbp/edges/cantor/wallet.rkt",
+        "modules/rkt/rkt-fbp/port.rkt"
+      ]
+    },
+    {
+      "repo": "the-little-typer/pie",
+      "sha": "2c89553a693ac6688b16d722f416914f2e9aa4c3",
+      "paths": [
+        "alpha.rkt",
+        "fresh.rkt",
+        "gui/pie-lexer.rkt",
+        "gui/print-gui.rkt",
+        "interactive-editing.rkt",
+        "main.rkt",
+        "parser.rkt",
+        "pie-info.rkt",
+        "pretty.rkt",
+        "resugar.rkt"
+      ]
+    },
+    {
+      "repo": "racketscript/racketscript",
+      "sha": "d36595fceca3808f67b3f8b8bea5fef16320ff72",
+      "paths": [
+        "racketscript-compiler/info.rkt",
+        "racketscript-compiler/racketscript/compiler/language.rkt",
+        "racketscript-compiler/racketscript/compiler/runtime/runtime.rkt",
+        "racketscript-extras/racketscript/htdp/universe.rkt",
+        "tests/basic/define-opt.rkt",
+        "tests/basic/list-of-list.rkt",
+        "tests/basic/vector.rkt",
+        "tests/hash/equal-basic.rkt",
+        "tests/optimize/nested-loop-triplets.rkt",
+        "tests/struct/properties.rkt"
+      ]
+    },
+    {
+      "repo": "zv/SICP-guile",
+      "sha": "d9dc120feb10ad229f36270538aa9e7425c24d16",
+      "paths": ["picture.rkt", "sicp2.rkt"]
+    },
+    {
+      "repo": "emina/rosette",
+      "sha": "373c8c35e4a7667f38fce10cf0b74ae17de07f1d",
+      "paths": [
+        "info.rkt",
+        "rosette/base/form/define.rkt",
+        "rosette/guide/scribble/performance/xform.rkt",
+        "rosette/lib/profile/reporter.rkt",
+        "rosette/solver/smt/enc.rkt",
+        "sdsl/ifc/instruction.rkt",
+        "sdsl/synthcl/lang/main.rkt",
+        "sdsl/websynth/benchmarks/alanon_arkansas_4.rkt",
+        "test/base/decode.rkt",
+        "test/query/solve.rkt"
+      ]
+    },
+    {
+      "repo": "racket/rhombus",
+      "sha": "68c23256430513e9386f54f931d29ddf3ea698a2",
+      "paths": [
+        "distro/merge-catalog.rkt",
+        "rhombus-gui/rhombus/gui/scribblings/menu.scrbl",
+        "rhombus-lib/rhombus/private/amalgam/class-dot-transformer.rkt",
+        "rhombus-lib/rhombus/private/amalgam/implicit.rkt",
+        "rhombus-lib/rhombus/private/amalgam/pipe-port.rkt",
+        "rhombus-lib/rhombus/private/core.rkt",
+        "rhombus-scribble/rhombus/scribble/scribblings/link.scrbl",
+        "rhombus/rhombus/scribblings/guide/racket_fragment.rkt",
+        "rhombus/rhombus/scribblings/reference/crypto_hash.scrbl",
+        "rhombus/rhombus/scribblings/rhombus-racket/data.scrbl"
+      ]
+    },
+    {
+      "repo": "racket/typed-racket",
+      "sha": "7fe7e11fae2b04e04525d63b01b33efe5ffad075",
+      "paths": [
+        "source-syntax/info.rkt",
+        "typed-racket-lib/typed-racket/typecheck/check-class-unit.rkt",
+        "typed-racket-more/typed/racket/draw.rkt",
+        "typed-racket-test/fail/opaque-overlap.rkt",
+        "typed-racket-test/fail/union-or-exclusive.rkt",
+        "typed-racket-test/optimizer/tests/unary-fixnum.rkt",
+        "typed-racket-test/succeed/hari-vector-bug.rkt",
+        "typed-racket-test/succeed/parametric-require-tr-base.rkt",
+        "typed-racket-test/succeed/require-typed-on-typed-module.rkt",
+        "typed-racket-test/succeed/shallow/with-type3.rkt"
+      ]
+    },
+    {
+      "repo": "willghatch/racket-rash",
+      "sha": "feb3ad16deb0b372a05f5d522f71e1746a3f96fd",
+      "paths": [
+        "linea/defaults.rkt",
+        "linea/private/test/test-lexical-line-macro.rkt",
+        "rash-demos/rash/demo/infix-math.rkt",
+        "rash-demos/rash/demo/with-transactional-file-list.rkt",
+        "rash/private/escapable-template.rkt",
+        "rash/private/repl-startup-hint.rkt",
+        "rash/prompt-helpers/git-info.rkt",
+        "shell-pipeline/pipeline.rkt",
+        "shell-pipeline/private/pipeline-alias.rkt",
+        "shell-pipeline/private/test/test-mixed-pipeline.rkt"
+      ]
+    },
+    {
+      "repo": "racket/drracket",
+      "sha": "bb1aa5b890474e27a81838bf873bae1789daab73",
+      "paths": [
+        "drracket-core-lib/browser/external.rkt",
+        "drracket-core-lib/drracket/private/get-defs.rkt",
+        "drracket-core-lib/drracket/private/named-undefined.rkt",
+        "drracket-core-lib/drracket/syncheck-drracket-button.rkt",
+        "drracket-core/scribblings/tools/example-src.rkt",
+        "drracket-test/tests/drracket/example-tool.rkt",
+        "drracket-test/tests/drracket/private/easter-egg-lib.rkt",
+        "drracket-test/tests/drracket/snip/info.rkt",
+        "drracket-tool-lib/drracket/private/standalone-module-browser.rkt",
+        "drracket/browser/private/html.rkt"
+      ]
+    },
+    {
+      "repo": "disconcision/fructure",
+      "sha": "b19eac8056e51648987d1ee2b5bff55dcd767dc4",
+      "paths": [
+        "archive/attributes-old-syntax.rkt",
+        "archive/fructure.0.2/fructure-utility.rkt",
+        "archive/notes/language-parsing-notes.rkt",
+        "archive/tests/complete-test.rkt",
+        "archive/tests/runtime-patterns-test.rkt",
+        "archive/tests/test-source-file.rkt",
+        "shared/containment-patterns/containment-patterns/doc/containment-patterns/blueboxes.rktd",
+        "shared/containment-patterns/info.rkt",
+        "shared/fructerm/fructerm-fructure-sketch.rkt",
+        "src/fructure.rkt"
+      ]
+    },
+    {
+      "repo": "avelino/awesome-racket",
+      "sha": "0faedc0c254259a60e73a148cc19aa13c915cab9",
+      "paths": ["info.rkt", "main.rkt", "tests/alphabetically.rkt"]
+    }
+  ],
+  "cobol": [
+    {
+      "repo": "openmainframeproject/cobol-programming-course",
+      "sha": "780b1c9624e066b9d784a738896e493282c5fbf4",
+      "paths": [
+        "COBOL Programming Course #2 - Learning COBOL/Labs/cbl/ADDAMT.cobol",
+        "COBOL Programming Course #2 - Learning COBOL/Labs/cbl/CBL0004.cobol",
+        "COBOL Programming Course #2 - Learning COBOL/Labs/cbl/CBL0007.cobol",
+        "COBOL Programming Course #2 - Learning COBOL/Labs/cbl/CBL0010.cobol",
+        "COBOL Programming Course #2 - Learning COBOL/Labs/cbl/CBL0013.cobol",
+        "COBOL Programming Course #2 - Learning COBOL/Labs/cbl/CBL0033.cobol",
+        "COBOL Programming Course #2 - Learning COBOL/Labs/cbl/CBLC2.cobol",
+        "COBOL Programming Course #2 - Learning COBOL/Labs/cbl/PAYROL00.cobol",
+        "COBOL Programming Course #2 - Learning COBOL/Labs/cbl/SRCHSER.cobol",
+        "COBOL Programming Course #3 - Advanced Topics/Labs/cbl/CBLDB21.cbl"
+      ]
+    },
+    {
+      "repo": "azac/cobol-on-wheelchair",
+      "sha": "9eac2bcb0e1f6edfdfefccc85a66270b444f3c48",
+      "paths": [
+        "config.cbl",
+        "controllers/index.cbl",
+        "controllers/showname.cbl",
+        "controllers/showsum.cbl",
+        "cow.cbl",
+        "cowtemplate.cbl"
+      ]
+    },
+    {
+      "repo": "meyfa/CobolCraft",
+      "sha": "e8c420df7a901b51b10c70bc08b56af7310d00f2",
+      "paths": [
+        "codegen/_copybooks/DD-CODEGEN-DIR-LIST.cpy",
+        "codegen/templates/blocks_loot_table/function-set-count.tpl.cob",
+        "src/_copybooks/callbacks/DD-CALLBACK-COMMAND-EXECUTE.cpy",
+        "src/_copybooks/state/DD-REGISTRIES.cpy",
+        "src/blocks/sign.cob",
+        "src/encoding/uuid.cob",
+        "src/packets/clientbound/configuration/feature-flags.cob",
+        "src/packets/clientbound/play/player-chat.cob",
+        "src/packets/serverbound/play/accept-teleport.cob",
+        "src/parsers/recipe/shapeless.cob"
+      ]
+    },
+    {
+      "repo": "cloudflare/cobweb",
+      "sha": "28aed919ce2d7471084bd7ef22b2fe1f232b3b78",
+      "paths": [
+        "deps/gnucobol-2.2/copy/screenio.cpy",
+        "deps/gnucobol-2.2/copy/sqlca.cpy",
+        "deps/gnucobol-2.2/copy/sqlda.cpy",
+        "deps/gnucobol-2.2/extras/CBL_OC_DUMP.cob",
+        "deps/gnucobol-2.2/tests/testsuite.src/numeric-display.cob",
+        "deps/gnucobol-2.2/tests/testsuite.src/numeric-dump.cob",
+        "example/hello.cob"
+      ]
+    },
+    {
+      "repo": "aws-samples/aws-mainframe-modernization-carddemo",
+      "sha": "59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e",
+      "paths": [
+        "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl",
+        "app/app-authorization-ims-db2-mq/cpy/CCPAUERY.cpy",
+        "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+        "app/cbl/CBACT03C.cbl",
+        "app/cbl/COACTUPC.cbl",
+        "app/cbl/COSGN00C.cbl",
+        "app/cpy-bms/COACTVW.CPY",
+        "app/cpy-bms/COTRN01.CPY",
+        "app/cpy/COSTM01.CPY",
+        "app/cpy/CSUTLDWY.cpy"
+      ]
+    },
+    {
+      "repo": "pihedy/laravel-cobol",
+      "sha": "faf5ab4862bf9002c81263b6f961b6acf73e22d3",
+      "paths": [
+        "app/Http/Controllers/Api/API-USER-CONTROLLER.cbl",
+        "app/Http/Middleware/AUTH.cbl",
+        "app/Models/USER-COLLECTION.cpy",
+        "database/seeders/DATABASE-SEEDER.cbl",
+        "framework/copybooks/RESPONSE.cpy",
+        "framework/src/Console/ROUTE-LIST.cbl",
+        "framework/src/Http/REQUEST-CAPTURE.cbl",
+        "framework/src/Http/RESPONSE-REDIRECT.cbl",
+        "framework/src/Routing/ROUTE-ADD.cbl",
+        "framework/src/Routing/ROUTER.cbl"
+      ]
+    },
+    {
+      "repo": "uwol/proleap-cobol-parser",
+      "sha": "d1bfe75bdd6d480f70c74c6345bcc02610ac30d3",
+      "paths": [
+        "src/test/resources/gov/nist/ALTL1.CPY",
+        "src/test/resources/gov/nist/IF108A.CBL",
+        "src/test/resources/gov/nist/K1P01.CPY",
+        "src/test/resources/gov/nist/NC171A.CBL",
+        "src/test/resources/gov/nist/RL119A.CBL",
+        "src/test/resources/gov/nist/SQ134A.CBL",
+        "src/test/resources/gov/nist/ST127A.CBL",
+        "src/test/resources/io/proleap/cobol/asg/identification/fixed/IdentificationDivision.cbl",
+        "src/test/resources/io/proleap/cobol/asg/procedure/release/ReleaseStatement.cbl",
+        "src/test/resources/io/proleap/cobol/ast/variable/ProcedureDeclaratives.cbl"
+      ]
+    },
+    {
+      "repo": "jmsdnns/webbol",
+      "sha": "df59fc9070c4fa6ca30843f8c9b316bc5de13687",
+      "paths": [
+        "config.cpy",
+        "file-ops.cbl",
+        "file-structs.cpy",
+        "http-handler.cbl",
+        "http-structs.cpy",
+        "mime-types.cbl",
+        "path-utils.cbl",
+        "socket-defs.cpy",
+        "url-decode.cbl",
+        "webserver.cbl"
+      ]
+    },
+    {
+      "repo": "avishek-sen-gupta/cobol-rekt",
+      "sha": "040d3004e1eea1ed81b627aeffae1abedbec8121",
+      "paths": [
+        "smojol-test-code/actually-reducible-but-bug-perform.cbl",
+        "smojol-test-code/flowgraph-idms.cbl",
+        "smojol-test-code/if-test.cbl",
+        "smojol-test-code/incorrect-cfg-nonreducible-perform.cbl",
+        "smojol-test-code/minimum.cbl",
+        "smojol-test-code/reaching-condition-test.cbl",
+        "smojol-test-code/simple-loop.cbl",
+        "smojol-test-code/simple-redef.cbl",
+        "smojol-test-code/table-redef.cbl",
+        "smojol-test-code/test-exp.cbl"
+      ]
+    },
+    {
+      "repo": "IonicaBizau/node.cobol",
+      "sha": "3e4a9c5567e09e80eff63134769333e3a581803d",
+      "paths": ["example/main.cbl", "lib/node-exec-path.cbl", "lib/node-exec.cbl"]
+    },
+    {
+      "repo": "lauryndbrown/Cisp",
+      "sha": "9364c7392ff903bbb3f2f7d72e188e0126afd89b",
+      "paths": [
+        "cisp-error.cbl",
+        "cisp.cbl",
+        "lisp.cbl",
+        "logger.cbl",
+        "recursion.cbl",
+        "tokenizer.cbl"
+      ]
+    },
+    {
+      "repo": "opensourcecobol/opensourcecobol4j",
+      "sha": "efb6f95576b31c2f548462fe088e74c914f80e34",
+      "paths": [
+        "copy/screenio.cpy",
+        "tests/cobol85/IC/IC209A.CBL",
+        "tests/cobol85/IF/IF105A.CBL",
+        "tests/cobol85/IX/IX101A.CBL",
+        "tests/cobol85/NC/NC118A.CBL",
+        "tests/cobol85/NC/NC217A.CBL",
+        "tests/cobol85/RL/RL101A.CBL",
+        "tests/cobol85/SG/SG302M.CBL",
+        "tests/cobol85/SQ/SQ130A.CBL",
+        "tests/cobol85/SQ/SQ217A.CBL"
+      ]
+    },
+    {
+      "repo": "neopragma/cobol-unit-test",
+      "sha": "8e2c04fc8cda62fb54df8042c141b9ee43abdc16",
+      "paths": [
+        "convert-bad.cbl",
+        "src/main/cobol/CALLDEMO.CBL",
+        "src/main/cobol/CARD2.CBL",
+        "src/main/cobol/CARD3.CBL",
+        "src/main/cobol/CICSDEMO.CBL",
+        "src/main/cobol/CONVER2.CBL",
+        "src/main/cobol/FILEDEMO.CBL",
+        "src/main/cobol/INVDATE.CBL",
+        "src/main/cobol/PARADEMO.CBL",
+        "src/main/cobol/SUBPROG.CBL"
+      ]
+    },
+    {
+      "repo": "eclipse-che4z/che-che4z-lsp-for-cobol",
+      "sha": "f2ae27754b95710d25947e7eea89b8f5973b27af",
+      "paths": [
+        "clients/analysis/src/__tests__/__resources__/cfgraph/case01.cbl",
+        "clients/daco-dialect-support/test_files/DaCo22.cbl",
+        "clients/idms-dialect-support/test_files/Statements004WriteTerminal.cbl",
+        "clients/idms-dialect-support/test_files/usecase/TestIdmsGetStatement_GET_SCRATCH.cbl",
+        "clients/idms-dialect-support/test_files/usecase/TestIdmsWriteClause_WRITE_LINE_TO_TERMINAL_1.cbl",
+        "tests/test_files/Cobol85PositiveTestsSuite/compileListing/IF1384.2.cbl",
+        "tests/test_files/Cobol85PositiveTestsSuite/compileListing/snapshot/IC2224.2.cbl",
+        "tests/test_files/Cobol85PositiveTestsSuite/compileListing/snapshot/NC2374.2.cbl",
+        "tests/test_files/Cobol85PositiveTestsSuite/positive/IX2044.2.cbl",
+        "tests/test_files/aws-mainframe-modernization-carddemo/positive/CBACT03C.cbl"
+      ]
+    },
+    {
+      "repo": "moxon6/cobol-js-emscripten",
+      "sha": "7dc92b5fc62b136d4d1cd393fbab627de847482b",
+      "paths": ["cob/main.cob"]
+    }
   ]
 }
