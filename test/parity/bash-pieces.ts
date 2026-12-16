@@ -169,6 +169,20 @@ export const PIECES = [
   "EOF | grep x\n",
   "'EOF' cmd\n",
   '"EOF"\tcmd',
+  // quoted tags whose quotes differ (no heredoc: the closing quote must repeat the opening one)
+  "<<\"EOF' x\nEOF",
+  "<<'A\" \nA",
+  "<<\"A'\n",
+  "<<'EOF\"",
+  "EOF' ",
+  'A" ',
+  // any \s between `<<` and the tag, not only ASCII spaces
+  "<<\u00a0EOF\n",
+  "cat <<\u00a0EOF\nx\nEOF",
+  "<<\u2028A\n",
+  "<<-\v'EOF'\n",
+  '<<\f"A" ',
+  "<<\ufeffA ",
   // double-quoted strings
   '"text"',
   '""',
@@ -273,6 +287,13 @@ export const PIECES = [
   "0x1F",
   ".5",
   "2E-3",
+  // an exponent takes `-` but not `+`
+  "1e+5",
+  "$((1e+5))",
+  "((2E+3))",
+  "e+",
+  "E+5",
+  ".5e+1",
   // commands, keywords, builtins, booleans
   "echo",
   " echo ",

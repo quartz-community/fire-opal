@@ -61,6 +61,15 @@ Each bug was planted alone, the suite was run, and the file was restored:
 | entity: `O?` before octal digits dropped (escape rule)                                   | `entity[0]` (both paths), random tokens                        |
 | ANSI-C string: `\` followed by a newline treated as unfinished (escape rule)             | `string[4]` (both paths), random tokens                        |
 
+A later review planted nine more bugs. Six were caught. Three survived, and pieces now catch
+them: each one gave tokens that differ from Prism's, so none of them is equivalent.
+
+| Bug                                                                                         | Pieces added                                   | Caught by                                    |
+| ------------------------------------------------------------------------------------------- | ---------------------------------------------- | -------------------------------------------- |
+| quoted heredoc: the tag's closing quote may differ from its opening one (`\2` ignored)      | `<<"EOF' x\nEOF`, `<<'A" \nA`, `<<"A'\n`, …    | `string[1]` (both paths), random tokens      |
+| arithmetic number: the exponent takes `+` as well as `-`                                    | `1e+5`, `$((1e+5))`, `((2E+3))`, `E+5`, …      | `number[0]` in arithmetic, random tokens     |
+| heredoc: the `\s*` before the tag skips only ASCII space, tab, `\n` and `\r` (no U+00A0, …) | `<<` then U+00A0, U+2028, `\v`, `\f` or U+FEFF | `string[0]`, `string[1]` (all paths), tokens |
+
 One more plant survived, and it is equivalent to the original code. Returning `i + 2` for a `\`
 that is the last character of a double-quoted string ends the scan on the next step anyway.
 
@@ -121,12 +130,29 @@ reproduces Prism's steps one for one, so it does the same work, minus the regex
 backtracking. A single-pass stage that reproduces the cascade's result would fix this, as for
 JSON's `/*/*"a`. We left that out of scope.
 
+The same cascade happens between the two kinds of quotes: a `'` in the gap between two
+double-quoted strings starts a single-quoted string that swallows the next one, and so on. The
+mismatched-quote heredoc pieces (`<<"EOF' x\nEOF`, `<<'A" \nA`, `<<'EOF"`) brought it into
+`check-language.ts`'s growth search, but the `<<` plays no part. Times are 4k → 16k
+characters, ours on the built package:
+
+| Input       | Ours                 | Prism                 |
+| ----------- | -------------------- | --------------------- |
+| `"a' `      | 86 → 1446 ms (16.8x) | 184 → 7000 ms (38.0x) |
+| `'a" `      | 89 → 1439 ms (16.2x) | 187 → 6738 ms (36.0x) |
+| `"EOF' x\n` | 14 → 224 ms (16.0x)  | 26 → 927 ms (35.7x)   |
+| `<<'EOF"`   | 32 → 496 ms (15.5x)  | 124 → 6403 ms (51.6x) |
+
+From 1k to 2k to 4k characters of `"a' `, the calls of each type before `string` (shebang
+through parameter, which are tried again after each swallow) grow from 5k to 21k to 83k. Each
+doubling multiplies them by 4, and every other type stays linear (166, 333, 666).
+
 ## Speed
 
 From `scripts/check-language.ts bash` (220 corpus files, 1.25M characters):
 
 ```
-{"language":"bash","files":220,"chars":1248224,"coldMs":{"ours":163.2,"prism":138.7},"warmMs":{"ours":114.2,"prism":113.8},"warmRatio":1}
+{"language":"bash","files":220,"chars":1248224,"coldMs":{"ours":158.4,"prism":136.7},"warmMs":{"ours":113.2,"prism":112.8},"warmRatio":1}
 ```
 
 ## For a reviewer
