@@ -7,6 +7,7 @@ import { definition as lang_docker } from "./docker";
 import { definition as lang_ini } from "./ini";
 import { definition as lang_latex } from "./latex";
 import { definition as lang_lua } from "./lua";
+import { definition as lang_makefile } from "./makefile";
 import { definition as lang_python } from "./python";
 import { definition as lang_rust } from "./rust";
 import { definition as lang_swift } from "./swift";
@@ -30,6 +31,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["ini"], definition: lang_ini },
   { names: ["latex", "context", "tex"], definition: lang_latex },
   { names: ["lua"], definition: lang_lua },
+  { names: ["makefile"], definition: lang_makefile },
   { names: ["python", "py"], definition: lang_python },
   { names: ["rust"], definition: lang_rust },
   { names: ["swift"], definition: lang_swift },
