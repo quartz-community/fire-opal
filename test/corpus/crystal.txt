@@ -1,0 +1,2 @@
+# No Crystal files on this machine outside RosettaCode (searched /nix/store, /usr/share, ~):
+# the corpus is RosettaCode's solutions and Prism's fixtures (scripts/fetch-corpus.ts).
