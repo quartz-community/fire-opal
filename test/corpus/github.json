@@ -14581,5 +14581,949 @@
       "sha": "7dc92b5fc62b136d4d1cd393fbab627de847482b",
       "paths": ["cob/main.cob"]
     }
+  ],
+  "solidity": [
+    {
+      "repo": "OpenZeppelin/openzeppelin-contracts",
+      "sha": "a322d8739b22fd72bced645eae3caf54cb3ffb6e",
+      "paths": [
+        "contracts/access/AccessControl.sol",
+        "contracts/governance/extensions/GovernorNoncesKeyed.sol",
+        "contracts/interfaces/IERC721.sol",
+        "contracts/mocks/ReentrancyTransientMock.sol",
+        "contracts/mocks/governance/GovernorCountingOverridableMock.sol",
+        "contracts/mocks/token/ERC3643Mock.sol",
+        "contracts/token/ERC20/IERC20.sol",
+        "contracts/token/ERC721/extensions/ERC721Votes.sol",
+        "contracts/utils/cryptography/Hashes.sol",
+        "fv/harnesses/ERC20FlashMintHarness.sol"
+      ]
+    },
+    {
+      "repo": "AmazingAng/WTF-Solidity",
+      "sha": "b4326f27f734f41d77825e01d3dde817961c4f42",
+      "paths": [
+        "01_HelloWeb3/HelloWeb3.sol",
+        "Languages/en/40_ERC1155_en/ERC1155.sol",
+        "Languages/pt-br/14_Interface/AbstractDemo.sol",
+        "S01_ReentrancyAttack/ReentrancyAttack.sol",
+        "Topics/Tools/TOOL07_Foundry/hello_wtf/lib/openzeppelin-contracts/contracts/interfaces/IERC721.sol",
+        "Topics/Tools/TOOL07_Foundry/hello_wtf/lib/openzeppelin-contracts/contracts/token/ERC1155/IERC1155.sol",
+        "Topics/Tools/TOOL07_Foundry/hello_wtf/lib/openzeppelin-contracts/lib/forge-std/src/Script.sol",
+        "lib/openzeppelin-contracts/contracts/access/manager/AccessManager.sol",
+        "lib/openzeppelin-contracts/contracts/mocks/docs/token/ERC1155/MyERC115HolderContract.sol",
+        "lib/openzeppelin-contracts/contracts/utils/TransientSlot.sol"
+      ]
+    },
+    {
+      "repo": "QuipNetwork/ethereum-sdk",
+      "sha": "a56f0993416165b0329796ee114ba75b9d0b0446",
+      "paths": [
+        "contracts/ShrincsPaymaster.sol",
+        "script/DeployShrincsWallet.s.sol",
+        "test/ShrincsWallet/behaviors/_checkErc1271Signature.t.sol",
+        "test/ShrincsWallet/behaviors/isValidSignature.t.sol",
+        "test/ShrincsWallet/invariant/support/MixedActionHandler.t.sol",
+        "test/WalletFactory/behaviors/setExecuteFee.t.sol",
+        "test/deprecated/QuipPaymaster/invariant/Handler.t.sol",
+        "test/deprecated/WOTSPlusCodec/behaviors/_encodeWithdrawDeposit.t.sol",
+        "test/deprecated/WOTSPlusImplementation/behaviors/delegateExecute.t.sol",
+        "test/deprecated/WOTSPlusImplementation/invariant/InvariantBase.sol"
+      ]
+    },
+    {
+      "repo": "QuipNetwork/hashsigs-solidity",
+      "sha": "ec6df9850fd8d165d294df67340bdf64e5e78f72",
+      "paths": [
+        "contracts/FORSMinusC.sol",
+        "contracts/SPHINCSPlusC.sol",
+        "contracts/WOTSPlusC.sol",
+        "contracts/profiles/128s-q20/SHRINCSParams.sol",
+        "script/DeploySPHINCSPlusC256sSha2.s.sol",
+        "test/Issue09CanonicalRootValidation.t.sol",
+        "test/SHRINCSCalldataRetag.t.sol",
+        "test/SHRINCSGuardPinning.t.sol",
+        "test/SHRINCSSignatureTwinDrift.t.sol",
+        "test/SHRINCSStatelessVectorSigner.t.sol"
+      ]
+    },
+    {
+      "repo": "SunWeb3Sec/DeFiHackLabs",
+      "sha": "22bf8dbff09a781c4be2117d46fa73bf55d15c24",
+      "paths": [
+        "script/Exploit-template.sol",
+        "src/test/2022-06/XCarnival_exp.sol",
+        "src/test/2023-01/OmniEstate_exp.sol",
+        "src/test/2023-07/BNO_exp.sol",
+        "src/test/2023-11/KyberSwap/libraries/TickMath.sol",
+        "src/test/2024-03/SSS_exp.sol",
+        "src/test/2024-09/PLN_exp.sol",
+        "src/test/2025-04/BTNFT_exp.sol",
+        "src/test/2025-08/d3xai_exp.sol",
+        "src/test/2026-06/TOPBPool_exp.sol"
+      ]
+    },
+    {
+      "repo": "Dapp-Learning-DAO/Dapp-Learning",
+      "sha": "7276873646fcffd08ded3b0015d6f06c38875328",
+      "paths": [
+        "basic/01-web3js-deploy/Incrementer.sol",
+        "basic/13-decentralized-exchange/backup/uniswap-v1/Exchange/UniswapExchange.sol",
+        "basic/16-nft-auction-exchange/contracts/IERC20.sol",
+        "basic/20-flash-loan/uniswapv2/contracts/lib/IUniswapV2Pair.sol",
+        "basic/23-erc865-and-erc875/contracts/erc404/Example.sol",
+        "basic/33-pooltogether/contracts/Constants.sol",
+        "basic/41-foundry/my_project/lib/forge-std/test/StdToml.t.sol",
+        "basic/42-merkle-distributor-airdrop/contracts/erc20/MerkleProof.sol",
+        "basic/69-charm.fi/interfaces/IStrategy.sol",
+        "defi/Alchemix/contracts/AlEth.sol"
+      ]
+    },
+    {
+      "repo": "transmissions11/solmate",
+      "sha": "89365b880c4f3c786bdd453d4b8e8fe410344a69",
+      "paths": [
+        "src/auth/Auth.sol",
+        "src/test/Bytes32AddressLib.t.sol",
+        "src/test/ERC4626.t.sol",
+        "src/test/MerkleProofLib.t.sol",
+        "src/test/SSTORE2.t.sol",
+        "src/test/utils/DSInvariantTest.sol",
+        "src/test/utils/mocks/MockERC1155.sol",
+        "src/test/utils/mocks/MockOwned.sol",
+        "src/test/utils/weird-tokens/ReturnsTooMuchToken.sol",
+        "src/tokens/ERC4626.sol"
+      ]
+    },
+    {
+      "repo": "Vectorized/solady",
+      "sha": "017c8fcfb811e944408787e1b983f545039630da",
+      "paths": [
+        "ext/wake/EIP712Mock.sol",
+        "src/accounts/EIP7702Proxy.sol",
+        "src/utils/Base58.sol",
+        "src/utils/LibRLP.sol",
+        "src/utils/clz/LibZip.sol",
+        "src/utils/g/MinHeapLib.sol",
+        "test/ERC6551.t.sol",
+        "test/LibZip.t.sol",
+        "test/clz/FixedPointMathLib.t.sol",
+        "test/utils/mocks/MockERC20ForPermit2.sol"
+      ]
+    },
+    {
+      "repo": "fravoll/solidity-patterns",
+      "sha": "7055dfbc45c94df69b42bf41e237548064a3cb5f",
+      "paths": [
+        "AccessRestriction/AccessRestriction.sol",
+        "EmergencyStop/EmergencyStop.sol",
+        "EternalStorage/StorageWrapperExample.sol",
+        "MemoryArrayBuilding/MemoryArrayBuilding.sol",
+        "Oracle/oracle.sol",
+        "ProxyDelegate/StorageOverwriteExample.sol",
+        "PullOverPush/PullOverPush.sol",
+        "SecureEtherTransfer/SecureEtherTransfer.sol",
+        "StringEqualityComparison/StringEqualityComparison.sol",
+        "TightVariablePacking/TightVariablePacking.sol"
+      ]
+    },
+    {
+      "repo": "lens-protocol/core",
+      "sha": "d4c662aac780e669cd23769730cdc4f0189ee5be",
+      "paths": [
+        "contracts/FollowNFT.sol",
+        "contracts/interfaces/ILegacyReferenceModule.sol",
+        "contracts/libraries/StorageLib.sol",
+        "contracts/libraries/svgs/Profile/Headwear/HeadwearBull.sol",
+        "contracts/misc/LegacyCollectNFT.sol",
+        "contracts/modules/act/collect/ProtocolSharedRevenueMinFeeMintModule.sol",
+        "script/DeployCore.s.sol",
+        "test/ActTest.t.sol",
+        "test/base/BaseTest.t.sol",
+        "test/mocks/MockDeprecatedReferenceModule.sol"
+      ]
+    },
+    {
+      "repo": "Aircoin-official/AirCash",
+      "sha": "64b41597c30c3bfa5a9aa26fee9d05982e575438",
+      "paths": [
+        "AppealStorage.sol",
+        "OrderStorage.sol",
+        "RecordInterface.sol",
+        "RecordStorage.sol",
+        "RestStorage.sol",
+        "UserStorage.sol"
+      ]
+    },
+    {
+      "repo": "Uniswap/v4-core",
+      "sha": "bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6",
+      "paths": [
+        "src/ERC6909.sol",
+        "src/interfaces/external/IERC20Minimal.sol",
+        "src/libraries/NonzeroDeltaCount.sol",
+        "src/test/ActionsRouter.sol",
+        "src/test/LiquidityMathTest.sol",
+        "src/test/PoolTakeTest.sol",
+        "src/types/BeforeSwapDelta.sol",
+        "test/NoDelegateCall.t.sol",
+        "test/libraries/LiquidityMath.t.sol",
+        "test/libraries/UnsafeMath.t.sol"
+      ]
+    },
+    {
+      "repo": "crytic/building-secure-contracts",
+      "sha": "0e679905ce336d81b1eade9cfe924011e9073339",
+      "paths": [
+        "program-analysis/echidna/example/ERC20Permit.sol",
+        "program-analysis/echidna/example/PopsicleFixed.sol",
+        "program-analysis/echidna/example/assert.sol",
+        "program-analysis/echidna/example/opt.sol",
+        "program-analysis/echidna/exercises/exercise1/solution.sol",
+        "program-analysis/echidna/exercises/exercise2/solution.sol",
+        "program-analysis/echidna/exercises/exercise3/mintable.sol",
+        "program-analysis/echidna/exercises/exercise3/token.sol",
+        "program-analysis/echidna/exercises/exercise4/token.sol",
+        "program-analysis/manticore/examples/suicidal.sol"
+      ]
+    },
+    {
+      "repo": "OpenZeppelin/ethernaut",
+      "sha": "d05643a40aa98c45d66247c69ffceab8f44dd8cb",
+      "paths": [
+        "contracts/src/Ethernaut.sol",
+        "contracts/src/attacks/MagicNumSolver.sol",
+        "contracts/src/helpers/lib/utils/Lib_BytesUtils.sol",
+        "contracts/src/levels/DoubleEntryPoint.sol",
+        "contracts/src/levels/GatekeeperOneFactory.sol",
+        "contracts/src/levels/MagicAnimalCarousel.sol",
+        "contracts/src/levels/RecoveryFactory.sol",
+        "contracts/src/levels/VaultFactory.sol",
+        "contracts/test/levels/DexTwo.t.sol",
+        "contracts/test/levels/MagicNum.t.sol"
+      ]
+    },
+    {
+      "repo": "ProjectOpenSea/seaport",
+      "sha": "cb29ff3fe46784761669a02daa7c990e3eb969a1",
+      "paths": [
+        "contracts/Seaport.sol",
+        "contracts/helpers/navigator/lib/OrderDetailsHelper.sol",
+        "contracts/test/ERC1155BatchRecipient.sol",
+        "contracts/zones/PausableZone.sol",
+        "reference/lib/ReferenceTokenTransferrer.sol",
+        "test/foundry/NonReentrant.t.sol",
+        "test/foundry/new/FuzzCoverage.t.sol",
+        "test/foundry/new/helpers/FuzzAmendments.sol",
+        "test/foundry/new/helpers/event-utils/ForgeEventsLib.sol",
+        "test/foundry/token/CustomERC721.sol"
+      ]
+    }
+  ],
+  "protobuf": [
+    {
+      "repo": "tejado/pgoapi",
+      "sha": "dffe1490065cd3f24762cc3a1f16316ba0ce7a9c",
+      "paths": [
+        "old-demo/pokemon.proto",
+        "pgoapi/protos/POGOProtos_src/Data/Player/PlayerAvatar.proto",
+        "pgoapi/protos/POGOProtos_src/Enums/PokemonRarity.proto",
+        "pgoapi/protos/POGOProtos_src/Map/Fort/FortModifier.proto",
+        "pgoapi/protos/POGOProtos_src/Networking/Requests/Messages/CollectDailyBonusMessage.proto",
+        "pgoapi/protos/POGOProtos_src/Networking/Requests/Messages/GetPlayerMessage.proto",
+        "pgoapi/protos/POGOProtos_src/Networking/Requests/Messages/UseItemReviveMessage.proto",
+        "pgoapi/protos/POGOProtos_src/Networking/Responses/FortDetailsResponse.proto",
+        "pgoapi/protos/POGOProtos_src/Networking/Responses/SetFavoritePokemonResponse.proto",
+        "pgoapi/protos/POGOProtos_src/Settings/Master/GymBattleSettings.proto"
+      ]
+    },
+    {
+      "repo": "szagoruyko/loadcaffe",
+      "sha": "e691592773d8acda7371c229fdfd6c22e7c76f02",
+      "paths": ["caffe.proto"]
+    },
+    {
+      "repo": "VoltFramework/volt",
+      "sha": "2e6663ddbdd7837d91313fa5c1d5497c45413275",
+      "paths": ["mesosproto/mesos.proto", "mesosproto/messages.proto", "mesosproto/scheduler.proto"]
+    },
+    {
+      "repo": "daerduoCarey/SpatialTransformerLayer",
+      "sha": "cf2a461c14a2ddb8e8ccdc5ebb6db78802ce5d8a",
+      "paths": ["src/caffe/proto/caffe.proto"]
+    },
+    {
+      "repo": "edgarriba/DeepRosetta",
+      "sha": "4908092010c4e2fc4f9949b1f273c08996266b73",
+      "paths": ["modules/config/caffe/caffe.proto"]
+    },
+    {
+      "repo": "liuyuisanai/Focal-Loss",
+      "sha": "12473dbf1928a712938bfe90c0a0d6c60a2e913b",
+      "paths": ["caffe.proto"]
+    },
+    {
+      "repo": "dotabuff/yasha",
+      "sha": "61b571f7056d01ff1b74fd46e788d0b55664d155",
+      "paths": [
+        "dota/ai_activity.proto",
+        "dota/demo.proto",
+        "dota/dota_clientmessages.proto",
+        "dota/dota_gcmessages_client.proto",
+        "dota/dota_gcmessages_common.proto",
+        "dota/dota_modifiers.proto",
+        "dota/econ_gcmessages.proto",
+        "dota/gcsystemmsgs.proto",
+        "dota/network_connection.proto",
+        "dota/steamdatagram_messages.proto"
+      ]
+    },
+    {
+      "repo": "nnmatveev/idea-plugin-protobuf",
+      "sha": "7cb0a22f5c542f269417448365dc24f78bf2acb5",
+      "paths": [
+        "testdata/findUsages/enum1/a.proto",
+        "testdata/findUsages/field1/com/b.proto",
+        "testdata/findUsages/message1/com/b.proto",
+        "testdata/resolve/customOption1/messageorgroupfield2/a.proto",
+        "testdata/resolve/customOption1/messageorgroupfield5/a.proto",
+        "testdata/resolve/customType1/field/enum1/a.proto",
+        "testdata/resolve/customType1/servicemethod/a.proto",
+        "testdata/resolve/file1/file1/a.proto",
+        "testdata/resolve/package1/messageorpackageorgroup1/my/b.proto",
+        "testdata/test_corpus/google/protobuf/no_generic_services_test/unittest_no_generic_services.proto"
+      ]
+    },
+    {
+      "repo": "andrewsnowden/dota2py",
+      "sha": "67637f4b9c160ea90c11b7e81545baf350affa7a",
+      "paths": [
+        "dota2py/proto/ai_activity.proto",
+        "dota2py/proto/demo.proto",
+        "dota2py/proto/dota_commonmessages.proto",
+        "dota2py/proto/dota_modifiers.proto",
+        "dota2py/proto/dota_usermessages.proto",
+        "dota2py/proto/google/protobuf/descriptor.proto",
+        "dota2py/proto/netmessages.proto",
+        "dota2py/proto/usermessages.proto"
+      ]
+    },
+    {
+      "repo": "TBTerra/spawnScan",
+      "sha": "06e921ea7f692234ee5c379938a15f6b94f17cfe",
+      "paths": [
+        "pgoapi/protos/POGOProtos_src/Data/AssetDigestEntry.proto",
+        "pgoapi/protos/POGOProtos_src/Data/Player/PlayerCamera.proto",
+        "pgoapi/protos/POGOProtos_src/Enums/PokemonType.proto",
+        "pgoapi/protos/POGOProtos_src/Map/Fort/FortRenderingType.proto",
+        "pgoapi/protos/POGOProtos_src/Networking/Requests/Messages/CollectDailyDefenderBonusMessage.proto",
+        "pgoapi/protos/POGOProtos_src/Networking/Requests/Messages/GetPlayerProfileMessage.proto",
+        "pgoapi/protos/POGOProtos_src/Networking/Requests/Messages/UseItemXpBoostMessage.proto",
+        "pgoapi/protos/POGOProtos_src/Networking/Responses/FortRecallPokemonResponse.proto",
+        "pgoapi/protos/POGOProtos_src/Networking/Responses/SetPlayerTeamResponse.proto",
+        "pgoapi/protos/POGOProtos_src/Settings/Master/GymLevelSettings.proto"
+      ]
+    },
+    {
+      "repo": "aamaliaa/mta-gtfs",
+      "sha": "9ea3578db6182b2ef597630e164a9baeb6eebe09",
+      "paths": ["lib/data/proto/gtfs-realtime.proto", "lib/data/proto/nyct-subway.proto"]
+    },
+    {
+      "repo": "brunorijsman/juniper-grafana",
+      "sha": "ac07259a010af87c4044f3f07135dde750a85c45",
+      "paths": ["analytics.proto"]
+    },
+    {
+      "repo": "UPenn-RoboCup/UPennalizers",
+      "sha": "9d312ee25badc64b03c77ef468e7b70c7f58a0b4",
+      "paths": [
+        "WebotsProj/protos/BallGPS.proto",
+        "WebotsProj/protos/BallGPSSPL.proto",
+        "WebotsProj/protos/Charli.proto",
+        "WebotsProj/protos/CharliWeak.proto",
+        "WebotsProj/protos/Hubo.proto",
+        "WebotsProj/protos/KidGoal.proto",
+        "WebotsProj/protos/Landmark.proto",
+        "WebotsProj/protos/Linearactuator_saffir.proto",
+        "WebotsProj/protos/Obstacle.proto",
+        "WebotsProj/protos/ObstacleGPS.proto"
+      ]
+    },
+    {
+      "repo": "Lazyshot/go-hbase",
+      "sha": "fb59d5aba95600ad8c21b7ac8fc7e2113168d8bb",
+      "paths": [
+        "protobuf/AccessControl.proto",
+        "protobuf/Aggregate.proto",
+        "protobuf/Cell.proto",
+        "protobuf/ClusterId.proto",
+        "protobuf/Comparator.proto",
+        "protobuf/ErrorHandling.proto",
+        "protobuf/Filter.proto",
+        "protobuf/HFile.proto",
+        "protobuf/MapReduce.proto",
+        "protobuf/MultiRowMutation.proto"
+      ]
+    },
+    {
+      "repo": "pkre/protocol",
+      "sha": "ea180f811c3847df9958f64f593ba78c236a3e31",
+      "paths": ["dump.proto", "request.proto", "response.proto"]
+    },
+    {
+      "repo": "container-storage-interface/spec",
+      "sha": "ec99a84062e673c19a9337ab4435e30eb2338f53",
+      "paths": ["csi.proto"]
+    },
+    {
+      "repo": "ha/doozer",
+      "sha": "669e2d48a43f48ee0515e8e002a51ca55b3d14ea",
+      "paths": ["msg.proto"]
+    },
+    {
+      "repo": "gonet2/game",
+      "sha": "5f8780d050e85bc75d7c8f15e134db732d3d7601",
+      "paths": ["game.proto"]
+    },
+    {
+      "repo": "perlin-network/wavelet",
+      "sha": "f59047e31aa71fc9fbecf1364e37a5e5641f8e01",
+      "paths": ["rpc.proto"]
+    },
+    {
+      "repo": "ubuntu/zsys",
+      "sha": "25de0d4956d6958149289bbb607dc1614657aeab",
+      "paths": ["zsys.proto"]
+    },
+    {
+      "repo": "openebs-archive/node-disk-manager",
+      "sha": "8187952f97aca34400d725c97d08a32af2764873",
+      "paths": ["ndm.proto"]
+    },
+    {
+      "repo": "bliksemlabs/rrrr",
+      "sha": "81b4afa1a5e1184a5ef31db4d6fd12f6ebf2ddb3",
+      "paths": ["gtfs-realtime.proto", "rrrr.proto"]
+    },
+    {
+      "repo": "cockroachdb/rpc-bench",
+      "sha": "0cb2e343df2945581e849b12f2ec0883de5cdf09",
+      "paths": ["echo.proto", "wire.proto"]
+    },
+    {
+      "repo": "omniscale/imposm-parser",
+      "sha": "c1045e989af3d7d31086c2662dc632add5a45ed1",
+      "paths": ["osm.proto"]
+    },
+    {
+      "repo": "danie1Lin/Distributed-Golang-Game-Server",
+      "sha": "620f6c91b6e21db9f8eca88916b1130223ff8b81",
+      "paths": ["data.proto", "msg/any.proto", "msg/message.proto"]
+    },
+    {
+      "repo": "tjjh89017/ezio",
+      "sha": "eb84a270348d0cfb86c24bc746ab66bdadfdca0e",
+      "paths": ["ezio.proto"]
+    },
+    {
+      "repo": "AtnNn/haskell-rethinkdb",
+      "sha": "a62da54d2570d436815831bcc4136ab736fb23f6",
+      "paths": ["ql2.proto"]
+    },
+    {
+      "repo": "ShiftLeftSecurity/llvm2cpg",
+      "sha": "65f71cf01e7b373d79eff48aeca3d28d92152d67",
+      "paths": ["cpg.proto"]
+    },
+    {
+      "repo": "lytics/hll",
+      "sha": "70adc917ce997e31be8e62ae4b1ca0399fe14cd5",
+      "paths": ["hll.proto"]
+    },
+    {
+      "repo": "ballerina-guides/gcp-microservices-demo",
+      "sha": "52a614e9174eae447c288f818612455df2c80eba",
+      "paths": ["demo.proto"]
+    },
+    {
+      "repo": "xtech/self-o-mat",
+      "sha": "336b72a74ba15b156b86982fbb6c5fac0072d3d7",
+      "paths": ["api.proto"]
+    },
+    {
+      "repo": "bluewave-studio/openauto-pro-api",
+      "sha": "81f303b12d0ff4d5f80805ac064274832225f281",
+      "paths": ["Api.proto"]
+    },
+    {
+      "repo": "chai2010/pbgo",
+      "sha": "e7d5f8b820b8901f25dc5ff4cc8d4e7b85ff47b1",
+      "paths": ["examples/form.pb/comment.proto", "examples/hello.pb/hello.proto", "pbgo.proto"]
+    },
+    {
+      "repo": "tencentyun/cmq-java-tcp-sdk",
+      "sha": "611f3b9f896bfcbc07f9d7807e9131a267d9ef55",
+      "paths": ["cmq.proto", "common.proto"]
+    },
+    {
+      "repo": "viklund/november",
+      "sha": "24117b2d001572f25cfa6fffeea9e2b9a84ed411",
+      "paths": ["deps.proto"]
+    },
+    {
+      "repo": "R-Fuzz/jigsaw",
+      "sha": "5459da15d2e4a581a7e6e6f817c6f1b78d01527d",
+      "paths": ["rgd.proto"]
+    },
+    {
+      "repo": "abdullin/cellar",
+      "sha": "1bbfa33402dab8c626ac1ab7c291ade4ce6f2483",
+      "paths": ["dto.proto"]
+    },
+    {
+      "repo": "BuoyantIO/bb",
+      "sha": "971aeae3f774cdacc9a95dc37fe2226192ba9f30",
+      "paths": ["api.proto"]
+    },
+    {
+      "repo": "saurabh-shandilya/onnx-utils",
+      "sha": "0315c743f14a232d28fc5e70a077ba20ef6754eb",
+      "paths": ["onnx.proto"]
+    },
+    {
+      "repo": "jito-labs/mev-protos",
+      "sha": "46ead86a13a55a0ef2c139db96a8ee93bf7505e3",
+      "paths": [
+        "auth.proto",
+        "block.proto",
+        "block_engine.proto",
+        "bundle.proto",
+        "packet.proto",
+        "relayer.proto",
+        "searcher.proto",
+        "shared.proto",
+        "shredstream.proto"
+      ]
+    },
+    {
+      "repo": "storj/picobuf",
+      "sha": "8a3fb6558daafb25e1f518cdee1faed41db1b4b4",
+      "paths": [
+        "internal/editiontest/test.proto",
+        "internal/jsoncompat/jsoncompat.proto",
+        "internal/perftest/profile.proto",
+        "internal/perftest/profile_present.proto",
+        "internal/picotest/test.proto",
+        "internal/presencecompat/editions.proto",
+        "internal/presencecompat/proto2.proto",
+        "internal/presencecompat/schema.proto",
+        "internal/protocompat/types.proto",
+        "internal/sizebench/msg-one.proto"
+      ]
+    },
+    {
+      "repo": "Climatik-Project/Climatik-Project",
+      "sha": "c212a7b505cefc2016df0b1b66d76f978d2a4f6e",
+      "paths": ["grpc.proto"]
+    },
+    {
+      "repo": "zongfan2/SSD_EfficientNet",
+      "sha": "0d47b305166ca73b7e1fca32158b7c2fc776abed",
+      "paths": ["ssd.proto"]
+    },
+    {
+      "repo": "elaineo/LightningBuddy",
+      "sha": "e42573740fce1894689c04a72c7378b181344ac4",
+      "paths": ["rpc.proto"]
+    },
+    {
+      "repo": "elgranjero/EggIncProtos",
+      "sha": "0cce834fee407ad94027d58bddea87cb4ce50cbd",
+      "paths": ["ei.proto", "ei/ei.proto", "ei/go/ei.proto"]
+    },
+    {
+      "repo": "centrifugal/gocent",
+      "sha": "01c783d826192303fd067bd7a0e52d7001e8fbff",
+      "paths": ["api.proto", "proxy/proxy.proto"]
+    },
+    {
+      "repo": "xtaci/chat",
+      "sha": "199333ee6c65255657f1e1e2fcd321a0c180fd4b",
+      "paths": ["chat.proto"]
+    },
+    {
+      "repo": "janoside/lndash",
+      "sha": "33145f81f7f16710062261c62136f6c4145ce2bd",
+      "paths": ["rpc.proto"]
+    },
+    {
+      "repo": "autowp/autowp",
+      "sha": "4a2328f5e1df3e2fe7054bda8b0297d92456541e",
+      "paths": ["spec.proto"]
+    },
+    {
+      "repo": "fujiwara/kinesis-tailf",
+      "sha": "63ffa7760c26c647fe901d85cc985f77d5fe6965",
+      "paths": ["kpl.proto"]
+    },
+    {
+      "repo": "vektra/cypress",
+      "sha": "c2832fb5cbd73d56c078347e400185405910e6d9",
+      "paths": ["log.proto", "pristine.proto"]
+    },
+    {
+      "repo": "flipperdevices/flipperzero-protobuf",
+      "sha": "1c84fa48919cbb71d1cc65236fc0ee36740e24c6",
+      "paths": [
+        "application.proto",
+        "desktop.proto",
+        "flipper.proto",
+        "gpio.proto",
+        "gui.proto",
+        "property.proto",
+        "storage.proto",
+        "system.proto"
+      ]
+    },
+    {
+      "repo": "HBWuChang/listen1_xuan",
+      "sha": "76335d449a320ad8cd468bd3994138f011aeced8",
+      "paths": ["dm.proto"]
+    },
+    {
+      "repo": "getgauge/gauge-proto",
+      "sha": "e71129d723a3a8c35a9977547483d060e6427645",
+      "paths": ["api.proto", "lsp.proto", "messages.proto", "services.proto", "spec.proto"]
+    },
+    {
+      "repo": "LumingMelody/JS_reverse",
+      "sha": "0a4955392cc1083fd41f32b5bfeaa11f4bda9207",
+      "paths": ["s.proto"]
+    },
+    {
+      "repo": "pomerium/desktop-client",
+      "sha": "782a3cb4b85babbf4e7fc7816e288efc2e51e2f3",
+      "paths": ["api.proto"]
+    },
+    {
+      "repo": "gravitational/reporting",
+      "sha": "2bc910a812cc30615c843eee402d432253125db6",
+      "paths": ["api.proto"]
+    },
+    {
+      "repo": "classtranscribe/WebAPI",
+      "sha": "a25a52727e680a540c12aa5ce3c9aafd999164aa",
+      "paths": ["ct.proto"]
+    },
+    {
+      "repo": "kevwan/grpc-restful",
+      "sha": "3f7977921cee0d4b881ff42af5b5228a105e3b87",
+      "paths": ["google/api/annotations.proto", "google/api/http.proto", "sum.proto"]
+    },
+    {
+      "repo": "XboxDev/nxdk-rdt",
+      "sha": "ff64bb49bb6bb818c00071f01cefff26d435582c",
+      "paths": ["dbg.proto"]
+    },
+    {
+      "repo": "the-lightning-land/sweet-lightning",
+      "sha": "16a4582042e437626efe69fc18821757f69e5cf6",
+      "paths": ["lnd.proto"]
+    },
+    {
+      "repo": "tarun1475/Bitcoin-Lightning-Nodejs",
+      "sha": "d6d1bc3c28d488f2098ad1d17c8a1c3fe99d1227",
+      "paths": ["rpc.proto"]
+    },
+    {
+      "repo": "aws-neuron/aws-neuron-runtime-proto",
+      "sha": "ed0897dd3599ab3e8b63c156c88261651e3e46cf",
+      "paths": [
+        "common.proto",
+        "nerr.proto",
+        "nmetric.proto",
+        "nmgr.proto",
+        "nmgr_service.proto",
+        "nmgr_session_service.proto",
+        "nmgr_stream_service.proto"
+      ]
+    },
+    {
+      "repo": "atomizer/sbpe",
+      "sha": "fe87f0e34805b8c8b27577a0d6d819e3b8f96d63",
+      "paths": ["bpb.proto"]
+    },
+    {
+      "repo": "Orange-OpenSource/KaiOS-STF-Agent",
+      "sha": "27b1237d083d7447af0ed16c82d42d7a15629f77",
+      "paths": ["wire.proto"]
+    },
+    {
+      "repo": "teserakt-io/c2",
+      "sha": "0e2b5c99c75c219f27da5c743ec9af9d367178c8",
+      "paths": ["api.proto"]
+    },
+    {
+      "repo": "TurakhiaLab/WEPP",
+      "sha": "7ad4b3979237d08bac85cc6ee18ebeb87fb24826",
+      "paths": ["parsimony.proto", "sam.proto"]
+    },
+    {
+      "repo": "doug-leith/android-protobuf-decoding",
+      "sha": "c869440ae43bf2bd28acf003023e29285db4dfe5",
+      "paths": [
+        "activity_recognition.proto",
+        "federated_learning_protos/federatedcompute/common.proto",
+        "finsky_protobuf/billing_address.proto",
+        "finsky_protobuf/data_tokens.proto",
+        "finsky_protobuf/instrument_form_outer_class.proto",
+        "finsky_protobuf/preloads.proto",
+        "finsky_protobuf/tos.proto",
+        "frameworks/proto_logging/stats/enums/debug/enums.proto",
+        "frameworks/proto_logging/stats/enums/stats/location/location_enums.proto",
+        "kollektomat_named.proto"
+      ]
+    },
+    {
+      "repo": "AlexFengCisco/Telemetry_Receiver",
+      "sha": "8ff3f8e24d79dc3a3fc38bb60481293792d08497",
+      "paths": [
+        "cisco.proto",
+        "cisco_grpc_dialin.proto",
+        "cisco_grpc_dialout.proto",
+        "ems_grpc.proto",
+        "fabric_telemetry.proto",
+        "qos.proto",
+        "telemetry.proto",
+        "uptime.proto"
+      ]
+    },
+    {
+      "repo": "nborrmann/gcmreverse",
+      "sha": "c6c74028aa92a2650e2577691c756dd5c98e7530",
+      "paths": ["checkin.proto"]
+    }
+  ],
+  "hcl": [
+    {
+      "repo": "khuedoan/homelab",
+      "sha": "938ec5c6d214b400895c1b6739d0eff4746ddf94",
+      "paths": [
+        "infra/production/argocd/terragrunt.hcl",
+        "infra/production/platform/terragrunt.hcl",
+        "infra/src/modules/backup/outputs.tf",
+        "infra/src/modules/dns/variables.tf",
+        "infra/src/modules/platform/applicationset.tf",
+        "infra/src/modules/platform/forgejo.tf",
+        "infra/src/modules/platform/kiali.tf",
+        "infra/src/modules/platform/ntfy.tf",
+        "infra/src/modules/platform/tailscale.tf",
+        "infra/src/modules/tunnel/main.tf"
+      ]
+    },
+    {
+      "repo": "iam-veeramalla/Azure-zero-to-hero",
+      "sha": "5b2d93306eb0a623923fa3dd00c9761a2da4e5df",
+      "paths": ["Day-23/backend.tf", "Day-23/main.tf"]
+    },
+    {
+      "repo": "terraform-aws-modules/terraform-aws-eks",
+      "sha": "aa6f440f915f8788e3f7ebdfa6a04ac163760b90",
+      "paths": [
+        "examples/eks-auto-mode/main.tf",
+        "examples/eks-hybrid-nodes/ami/plugins.pkr.hcl",
+        "examples/eks-managed-node-group/main.tf",
+        "examples/self-managed-node-group/eks-bottlerocket.tf",
+        "modules/_user_data/versions.tf",
+        "modules/eks-managed-node-group/versions.tf",
+        "modules/hybrid-node-role/versions.tf",
+        "modules/self-managed-node-group/outputs.tf",
+        "tests/eks-hybrid-nodes/main.tf",
+        "tests/self-managed-node-group/outputs.tf"
+      ]
+    },
+    {
+      "repo": "chef/bento",
+      "sha": "8114a52073eec663cf964eb82742c48241427bf0",
+      "paths": [
+        "os_pkrvars/almalinux/almalinux-10-aarch64.pkrvars.hcl",
+        "os_pkrvars/amazonlinux/amazonlinux-2023-x86_64.pkrvars.hcl",
+        "os_pkrvars/debian/debian-12-x86_64.pkrvars.hcl",
+        "os_pkrvars/fedora/fedora-44-x86_64.pkrvars.hcl",
+        "os_pkrvars/macos/macos-15-aarch64.pkrvars.hcl",
+        "os_pkrvars/oraclelinux/oraclelinux-8-aarch64.pkrvars.hcl",
+        "os_pkrvars/rhel/rhel-8-x86_64.pkrvars.hcl",
+        "os_pkrvars/rockylinux/rockylinux-9-aarch64.pkrvars.hcl",
+        "os_pkrvars/ubuntu/ubuntu-22.04-x86_64.pkrvars.hcl",
+        "os_pkrvars/windows/windows-11-x86_64.pkrvars.hcl"
+      ]
+    },
+    {
+      "repo": "iam-veeramalla/terraform-zero-to-hero",
+      "sha": "33372878c487d6b6c5036b1054d9bd568e9848e5",
+      "paths": [
+        "Day-1/PROJECT-ec2-instance-creation/main.tf",
+        "Day-2/06-variables-implementation.tf",
+        "Day-2/PROJECT-vpc-with-ec2/main.tf",
+        "Day-2/PROJECT-vpc-with-ec2/provider.tf",
+        "Day-2/PROJECT-vpc-with-ec2/variables.tf",
+        "Day-3/main.tf",
+        "Day-3/modules/ec2_instance/main.tf",
+        "Day-3/modules/ec2_instance/outputs.tf",
+        "Day-3/modules/ec2_instance/variables.tf",
+        "Day-4/backend.tf"
+      ]
+    },
+    {
+      "repo": "mysticaltech/terraform-hcloud-kube-hetzner",
+      "sha": "2ce16a4fd5cd99bb6bced661767409bf7ec47609",
+      "paths": [
+        "agents.tf",
+        "examples/argocd/main.tf",
+        "kubeconfig.tf",
+        "main.tf",
+        "modules/host/variables.tf",
+        "modules/user_kustomization_set/out.tf",
+        "modules/user_kustomizations/variables.tf",
+        "output.tf",
+        "providers-k8s.tf",
+        "tests/ci-kube.tf"
+      ]
+    },
+    {
+      "repo": "moabukar/tech-vault",
+      "sha": "4cbb64503448626216c26e1a3b34c4d793a5c4c2",
+      "paths": [
+        "devops-challenges/code/q17/terraform/main.tf",
+        "devops-challenges/code/q23/terraform/.terraform.lock.hcl",
+        "devops-challenges/code/q23/terraform/main.tf",
+        "devops-challenges/code/q23/terraform/outputs.tf",
+        "devops-challenges/code/q23/terraform/variables.tf",
+        "devops-challenges/code/q24/main.tf",
+        "devops-challenges/code/q25/main.tf",
+        "devops-challenges/code/q25/policy.hcl",
+        "devops-challenges/code/q26/infra.tf",
+        "devops-challenges/code/q29/terraform/main.tf"
+      ]
+    },
+    {
+      "repo": "terraform-aws-modules/terraform-aws-vpc",
+      "sha": "de96717ffa9ef9315ea14687055c0d53f85db5c6",
+      "paths": [
+        "examples/block-public-access/main.tf",
+        "examples/complete/versions.tf",
+        "examples/ipam/variables.tf",
+        "examples/ipv6-only/outputs.tf",
+        "examples/manage-default-vpc/main.tf",
+        "examples/network-acls/versions.tf",
+        "examples/secondary-cidr-blocks/variables.tf",
+        "examples/simple/outputs.tf",
+        "modules/flow-log/versions.tf",
+        "versions.tf"
+      ]
+    },
+    {
+      "repo": "brikis98/terraform-up-and-running-code",
+      "sha": "27a3beaf842dbe2a582e29f64373dfb793374ba8",
+      "paths": [
+        "code/terraform/00-preface/hello-world/.terraform.lock.hcl",
+        "code/terraform/04-terraform-module/module-example/prod/data-stores/mysql/variables.tf",
+        "code/terraform/05-tips-and-tricks/loops-and-if-statements/live/global/string-directives/main.tf",
+        "code/terraform/05-tips-and-tricks/loops-and-if-statements/live/stage/services/webserver-cluster/variables.tf",
+        "code/terraform/05-tips-and-tricks/zero-downtime-deployment/modules/services/webserver-cluster-instance-refresh/main.tf",
+        "code/terraform/07-working-with-multiple-providers/examples/kubernetes-local/outputs.tf",
+        "code/terraform/08-production-grade-infrastructure/more-than-terraform/external-data-source/.terraform.lock.hcl",
+        "code/terraform/08-production-grade-infrastructure/small-modules/modules/cluster/asg-rolling-deploy/main.tf",
+        "code/terraform/09-testing-terraform-code/examples/opa/.terraform.lock.hcl",
+        "code/terraform/10-terraform-team/examples/alb/dependencies.tf"
+      ]
+    },
+    {
+      "repo": "SadServers/sadservers",
+      "sha": "1f66fe3ccb79bb07d8ced701ed11bbb318d1a205",
+      "paths": [
+        "scenarios/saintjohn/packer/aws-debian11.pkr.hcl",
+        "scenarios/saintjohn/packer/variables.pkr.hcl"
+      ]
+    },
+    {
+      "repo": "aws-ia/terraform-aws-eks-blueprints",
+      "sha": "fc40e64615785b3dc4db88e57c45a6687ca026b5",
+      "paths": [
+        "docs/v4-to-v5/example/main.tf",
+        "patterns/aws-vpc-cni-network-policy/versions.tf",
+        "patterns/blue-green-upgrade/modules/eks_cluster/versions.tf",
+        "patterns/external-secrets/outputs.tf",
+        "patterns/gitops/multi-cluster-hub-spoke-argocd/hub/outputs.tf",
+        "patterns/istio/variables.tf",
+        "patterns/ml-capacity-block/helm.tf",
+        "patterns/nvidia-gpu-efa/main.tf",
+        "patterns/sso-iam-identity-center/variables.tf",
+        "patterns/tls-with-aws-pca-issuer/variables.tf"
+      ]
+    },
+    {
+      "repo": "jpetazzo/ampernetacle",
+      "sha": "8fa1d3a758c5ad9b2e0e4e6bdc1aa91eb2c5e4a4",
+      "paths": [
+        "cloudinit.tf",
+        "kubeconfig.tf",
+        "main.tf",
+        "network.tf",
+        "outputs.tf",
+        "providers.tf",
+        "sshkey.tf",
+        "variables.tf"
+      ]
+    },
+    {
+      "repo": "antonbabenko/terraform-best-practices",
+      "sha": "ad36b0f3e40ebcee3a8cb706d1b5387540ce7f16",
+      "paths": [
+        "examples/large-terraform/modules/network/main.tf",
+        "examples/large-terraform/modules/network/variables.tf",
+        "examples/large-terraform/prod/outputs.tf",
+        "examples/large-terraform/prod/variables.tf",
+        "examples/large-terraform/stage/outputs.tf",
+        "examples/large-terraform/stage/variables.tf",
+        "examples/medium-terraform/modules/network/outputs.tf",
+        "examples/medium-terraform/prod/main.tf",
+        "examples/medium-terraform/prod/terraform.tfvars",
+        "examples/medium-terraform/stage/main.tf"
+      ]
+    },
+    {
+      "repo": "zealvora/terraform-beginner-to-advanced-resource",
+      "sha": "4955dd255a4daeef58c67ccd26a84a97794f67f1",
+      "paths": [
+        "Section 1 - Deploying Infrastructure with Terraform/example.tf",
+        "Section 2 - Read, Generate, Modify Congiruations/interpolation.tf",
+        "Section 2 - Read, Generate, Modify Congiruations/variables.tf",
+        "Section 4 - Terraform Modules & Workspaces/kplabs-modules/modules/ec2/ec2.tf",
+        "Section 4 - Terraform Modules & Workspaces/module-locals/modules/sg/sg.tf",
+        "Section 4 - Terraform Modules & Workspaces/module-outputs/modules/sg/sg.tf",
+        "Section 5 - Remote State Management/remote-backend/backend.tf",
+        "Section 5 - Remote State Management/sleep.tf",
+        "Section 5 - Remote State Management/terraform-multistate/ec2/providers.tf",
+        "Section 5 - Remote State Management/terraform-multistate/eip/providers.tf"
+      ]
+    },
+    {
+      "repo": "techiescamp/devops-projects",
+      "sha": "2557e0393b88d6efe4bed64e772ee0650229719d",
+      "paths": [
+        "01-jenkins-setup/jenkins-agent.pkr.hcl",
+        "01-jenkins-setup/terraform/lb-asg/main.tf",
+        "01-jenkins-setup/terraform/modules/iam/main.tf",
+        "02-consul-sevice-discovery/terraform/variable.tf",
+        "03-scalable-java-app/terraform/modules/alb-asg/asg.tf",
+        "03-scalable-java-app/terraform/modules/rds/variables.tf",
+        "04-prometheus-observability-stack/terraform-aws/modules/ec2/main.tf",
+        "04-prometheus-observability-stack/terraform-aws/modules/security-group/variables.tf",
+        "08-fargate-app-deployment/tf-vpc/main.tf",
+        "generic-infra-code/terraform/modules/ec2/main.tf"
+      ]
+    }
   ]
 }
