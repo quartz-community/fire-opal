@@ -32,7 +32,22 @@ describe("Nim: tokenizing time grows linearly", () => {
 // reaching into the unit after, and so on to the end of the text. The engine runs Prism's
 // algorithm step for step, so these stay quadratic (Prism is about cubic): the tokens must be
 // Prism's. No timing test (load varies).
-const CASCADES = ["\"'", "'\"", '"`', '`"', "'\"'\"", "'`\"", "`\"'`", '"""`', '`"""`'];
+const CASCADES = [
+  "\"'",
+  "'\"",
+  '"`',
+  '`"',
+  "'\"'\"",
+  "'`\"",
+  "`'\"",
+  "`\"'`",
+  '"""`',
+  '`"""`',
+  '"""`\'',
+  '`\'"""',
+  '"""\'`',
+  '\'`"""',
+];
 
 describe("Nim: Prism's rematch cascades", () => {
   for (const unit of CASCADES) {

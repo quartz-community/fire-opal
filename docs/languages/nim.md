@@ -57,12 +57,19 @@ the file restored from the copy (`cp`):
 | identifier/function backticks: `\r` no longer ends them (line terminators)             | 5 tests failed |
 | string/function names: `\x[89a-f]` lower case only (case of the escape's hex digit)    | 5 tests failed |
 | function: a run whose first character is a digit tried no later start (`(?!\d)`)       | 4 tests failed |
+| string/function names: `\X` accepted as well as `\x` (escape rule)                     | 5 tests failed |
+| number: the suffix `[iuf]` also takes `I`, `U`, `F` (case)                             | 4 tests failed |
+| char: the `\d+` escape capped at 3 digits                                              | 4 tests failed |
 
-All caught with the pieces as they are (the matchers' own tests and the token tests).
+The first six were caught with the first pieces. The last three survived a review (no piece had
+`\X`, an uppercase suffix right after a number, or a char escape of 4 or more digits); pieces
+`b\X8a"s"`, `b\X8a(`, `1I`, `2U`, `3F`, `1'I8`, `'\1234'` and others now catch them.
 
 ## Growth
 
-`scripts/growth.ts nim`: 0 of 1,038 inputs grow faster than 8x for 4x the text.
+`scripts/growth.ts nim`: 0 of 652 inputs grow faster than 8x for 4x the text (latest run; the
+first found 0 of 1,038). The search doesn't try every triple: the review's cascades below were
+not among its inputs.
 
 Inputs where Prism is quadratic and ours linear (times in ms at 4k and 16k characters, best of
 three; these are in `test/parity/nim.test.ts`):
@@ -91,13 +98,20 @@ returning nothing, `"'` repeated takes the same time. They are tested for Prism'
 | `` `" ``      | 61 / 1,065    | 268 / 14,996   |
 | `'"'"`        | 61 / 1,124    | 246 / 13,071   |
 | ``'`"``       | 114 / 944     | 270 / 15,546   |
+| `` `'" ``     | 30 / 505      | 127 / 6,475    |
 | `` `"'` ``    | 58 / 930      | 202 / 10,674   |
 | `` """` ``    | 19 / 363      | 69 / 3,426     |
 | `` `"""` ``   | 36 / 684      | 129 / 6,421    |
+| ``"""`'``     | 13 / 238      | 46 / 2,323     |
+| `` `'""" ``   | 13 / 246      | 46 / 2,333     |
+| `` """'` ``   | 13 / 238      | 45 / 2,318     |
+| ``'`"""``     | 13 / 239      | 45 / 2,313     |
 
 Each is a greedy string, char or identifier that swallows a token ending inside the next unit;
 the rematch finds a token from the swallowed one's rest that reaches into the unit after, and so
-on to the end.
+on to the end. Five were found in review (timed in a later run): `` `'" ``, the reverse order of
+``'`"``, and the four that mix a triple quote, a backtick and an apostrophe. Same mechanism;
+Prism's growth on them is about 50x for 4x the text, ours about 17x.
 
 The `function` search was first memoized per position (`memoized`), which made it linear but
 slow: `` `'# `` repeated at 256k characters took 51 ms against Prism's 4.7 ms, mostly in the
@@ -110,8 +124,8 @@ occurrence tables (`'`, `` ` ``, line ends) and one lookup per apostrophe in `ch
 
 ## Speed
 
-`scripts/check-language.ts nim` on 442 real files (1,186,679 characters): warm 67.4 ms ours,
-60.9 ms Prism (ratio 1.11); cold 131 ms ours, 78.1 ms Prism.
+`scripts/check-language.ts nim` on 442 real files (1,186,679 characters): warm 68.5 ms ours,
+63.0 ms Prism (ratio 1.09); cold 135 ms ours, 83.3 ms Prism.
 
 ## For a reviewer
 
