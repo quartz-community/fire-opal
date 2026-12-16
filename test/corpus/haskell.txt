@@ -1,0 +1,22 @@
+# Haskell files on this machine (nix store: nixpkgs scripts, free-5.2 examples, editor test samples; hoogle's platform list)
+/nix/store/0vbfn835cxfgxrbcp254wpn3lg5c11r3-shake-0.19.9-data/share/ghc-9.10.3/x86_64-linux-ghc-9.10.3-c01c/shake-0.19.9/docs/manual/Shakefile.hs
+/nix/store/22wgynxys0wkin1s3g38y9fghidikm0w-source/maintainers/scripts/haskell/hydra-report.hs
+/nix/store/22wgynxys0wkin1s3g38y9fghidikm0w-source/pkgs/by-name/up/upbound/update.hs
+/nix/store/76hmzzpfiq9fac7c99s6r1la1wi13slz-vimplugin-nvim-treesitter-0.10.0-unstable-2026-10-19/tests/query/highlights/haskell/test.hs
+/nix/store/82cpk7d25dmbfv8akqwdbp2ap8i32v90-nvim-treesitter-context-f3061339/test/lang/test.hs
+/nix/store/93d27xwd7pmgxwbs88b4ghnyzxv2l7wc-nixos-25.05.811874.daf6dc47aa4b/nixos/maintainers/scripts/haskell/hydra-report.hs
+/nix/store/93d27xwd7pmgxwbs88b4ghnyzxv2l7wc-nixos-25.05.811874.daf6dc47aa4b/nixos/pkgs/by-name/up/upbound/update.hs
+/nix/store/93d27xwd7pmgxwbs88b4ghnyzxv2l7wc-nixos-25.05.811874.daf6dc47aa4b/nixos/pkgs/development/compilers/ghcjs/8.10/generate_host_version.hs
+/nix/store/93d27xwd7pmgxwbs88b4ghnyzxv2l7wc-nixos-25.05.811874.daf6dc47aa4b/nixos/pkgs/development/julia-modules/tests/julia-top-n/app/Main.hs
+/nix/store/93d27xwd7pmgxwbs88b4ghnyzxv2l7wc-nixos-25.05.811874.daf6dc47aa4b/nixos/pkgs/development/tools/haskell/ghc-settings-edit/ghc-settings-edit.lhs
+/nix/store/gw7fxaw8z5szcqlzyzcnrshzi60zj664-source/maintainers/scripts/haskell/hydra-report.hs
+/nix/store/gw7fxaw8z5szcqlzyzcnrshzi60zj664-source/pkgs/development/julia-modules/tests/julia-top-n/app/Main.hs
+/nix/store/mmw1k9gblp9dy38nzr4rs9282gqsrmiq-rainbow-delimiters-nvim-a798325b/test/highlight/samples/haskell/regular.hs
+/nix/store/z072gjs15p725g1wgkaq3kdd7v1v4w2w-free-5.2-doc/share/doc/free-5.2/html/examples/Cabbage.lhs
+/nix/store/z072gjs15p725g1wgkaq3kdd7v1v4w2w-free-5.2-doc/share/doc/free-5.2/html/examples/MandelbrotIter.lhs
+/nix/store/z072gjs15p725g1wgkaq3kdd7v1v4w2w-free-5.2-doc/share/doc/free-5.2/html/examples/NewtonCoiter.lhs
+/nix/store/z072gjs15p725g1wgkaq3kdd7v1v4w2w-free-5.2-doc/share/doc/free-5.2/html/examples/PerfTH.hs
+/nix/store/z072gjs15p725g1wgkaq3kdd7v1v4w2w-free-5.2-doc/share/doc/free-5.2/html/examples/RetryTH.hs
+/nix/store/z072gjs15p725g1wgkaq3kdd7v1v4w2w-free-5.2-doc/share/doc/free-5.2/html/examples/Teletype.lhs
+/nix/store/z072gjs15p725g1wgkaq3kdd7v1v4w2w-free-5.2-doc/share/doc/free-5.2/html/examples/ValidationForm.hs
+/home/saberzero1/.hoogle/input-haskell-platform.txt
