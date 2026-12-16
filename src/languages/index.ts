@@ -1,4 +1,5 @@
 import type { Grammar } from "../core/grammar";
+import { javascript, jsdoc } from "./javascript";
 import { json } from "./json";
 
 /**
@@ -6,6 +7,9 @@ import { json } from "./json";
  * language isn't here is left as plain text, as Obsidian does for names Prism doesn't know.
  */
 export const languages: Record<string, Grammar> = {
+  javascript,
+  js: javascript,
+  jsdoc,
   json,
   webmanifest: json,
 };

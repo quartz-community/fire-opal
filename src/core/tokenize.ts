@@ -59,7 +59,7 @@ function toArray(list: List): TokenStream {
   return out;
 }
 
-type ResolvedGrammar = Array<[type: string, patterns: Pattern[]]>;
+type ResolvedGrammar = Array<[type: string, patterns: Pattern[], causes: string[]]>;
 
 const resolved = new WeakMap<Grammar, ResolvedGrammar>();
 
@@ -77,7 +77,8 @@ function resolve(grammar: Grammar): ResolvedGrammar {
   entries = [];
   for (const [type, value] of Object.entries(merged)) {
     if (!value) continue;
-    entries.push([type, (Array.isArray(value) ? value : [value]) as Pattern[]]);
+    const patterns = (Array.isArray(value) ? value : [value]) as Pattern[];
+    entries.push([type, patterns, patterns.map((_, j) => `${type},${j}`)]);
   }
   resolved.set(grammar, entries);
   return entries;
@@ -87,9 +88,18 @@ function resolve(grammar: Grammar): ResolvedGrammar {
 export function tokenize(text: string, grammar: Grammar): TokenStream {
   const list = newList();
   addAfter(list, list.head, text);
-  matchGrammar(text, list, resolve(grammar), list.head, 0);
+  matchGrammar(text, list, resolve(grammar), list.head, 0, undefined, new Map());
   return toArray(list);
 }
+
+/**
+ * Where each greedy pattern found nothing in this text: it finds nothing from there on either (a
+ * search from a later position tries a subset of the starts), so it isn't searched again. Greedy
+ * patterns are searched again after every match that swallows tokens (Prism's rematch), from the
+ * match on to the end of the text: without this, a pattern that never matches scans the rest of
+ * the text each time.
+ */
+type NoMatchFrom = Map<Pattern, number>;
 
 function matchGrammar(
   text: string,
@@ -97,11 +107,12 @@ function matchGrammar(
   grammar: ResolvedGrammar,
   startNode: Node,
   startPos: number,
-  rematch?: Rematch,
+  rematch: Rematch | undefined,
+  noMatchFrom: NoMatchFrom,
 ): void {
-  for (const [type, patterns] of grammar) {
+  for (const [type, patterns, causes] of grammar) {
     for (let j = 0; j < patterns.length; ++j) {
-      if (rematch && rematch.cause === `${type},${j}`) return;
+      if (rematch && rematch.cause === causes[j]) return;
 
       const pattern = patterns[j]!;
       const { inside, alias } = pattern;
@@ -125,7 +136,10 @@ function matchGrammar(
         let match;
 
         if (greedy) {
+          const none = noMatchFrom.get(pattern);
+          if (none !== undefined && pos >= none) break;
           match = pattern.match(text, pos);
+          if (!match) noMatchFrom.set(pattern, Math.min(pos, none ?? pos));
           if (!match || match.index >= text.length) break;
 
           const from = match.index;
@@ -191,8 +205,8 @@ function matchGrammar(
 
         if (removeCount > 1) {
           // a token was swallowed (greedy patterns only): try the earlier types again
-          const nestedRematch: Rematch = { cause: `${type},${j}`, reach };
-          matchGrammar(text, list, grammar, currentNode.prev!, pos, nestedRematch);
+          const nestedRematch: Rematch = { cause: causes[j]!, reach };
+          matchGrammar(text, list, grammar, currentNode.prev!, pos, nestedRematch, noMatchFrom);
           if (rematch && nestedRematch.reach > rematch.reach) rematch.reach = nestedRematch.reach;
         }
       }

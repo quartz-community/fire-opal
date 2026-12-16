@@ -63,3 +63,25 @@ export function skipSpace(text: string, i: number): number {
   while (i < text.length && isSpace(text.charCodeAt(i))) i++;
   return i;
 }
+
+/** `[$\w\xA0-\uFFFF]`: a character of a JavaScript identifier as Prism's grammars have it. */
+export function isIdPartLoose(c: number): boolean {
+  return c === 0x24 || c >= 0xa0 || isWord(c);
+}
+
+/** `(?!\s)[$\w\xA0-\uFFFF]` */
+export function isIdPart(c: number): boolean {
+  return isIdPartLoose(c) && !isSpace(c);
+}
+
+/** `(?!\s)[_$a-zA-Z\xA0-\uFFFF]`: the first character of an identifier. */
+export function isIdStart(c: number): boolean {
+  if (c < 0xa0)
+    return c === 0x24 || c === 0x5f || (c >= 0x61 && c <= 0x7a) || (c >= 0x41 && c <= 0x5a);
+  return !isSpace(c);
+}
+
+/** Whether `^` with the `m` flag holds at `i`: the start of the text or of a line. */
+export function isLineStart(text: string, i: number): boolean {
+  return i === 0 || (i <= text.length && isLineTerminator(text.charCodeAt(i - 1)));
+}

@@ -12,9 +12,15 @@ let run: (text: string) => unknown;
 if (engine === "prism") {
   const require = createRequire(import.meta.url);
   const Prism = require("prismjs");
-  require(`prismjs/components/prism-${language}.js`);
-  const grammar = Prism.languages[language!];
+  // Obsidian's components, in its order (javascript is changed by js-extras, jsdoc, …)
+  const { oracle } = await import("../test/parity/oracle");
+  const grammar = oracle().languages[language!];
   run = (text) => Prism.tokenize(text, grammar);
+} else if (engine === "dist") {
+  // the built package (npm run build): what Quartz runs
+  const { tokenize, grammarFor } = await import("../dist/index.js");
+  const grammar = grammarFor(language!)!;
+  run = (text) => tokenize(text, grammar);
 } else {
   const { tokenize } = await import("../src/core/tokenize");
   const { grammarFor } = await import("../src/languages");

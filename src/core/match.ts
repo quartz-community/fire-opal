@@ -26,15 +26,21 @@ export function oneOf(chars: string): Matcher {
 
 /** A match of `\b(?:a|b|…)\b`: the first of `words` (in order) at a word boundary. */
 export function words(list: readonly string[]): Matcher {
-  return (text, from) =>
-    search(text, from, (i) => {
-      if (!isBoundary(text, i)) return null;
-      for (const w of list) {
+  // the words by first character (all of Prism's start with an ASCII letter), in order
+  const byFirst: Array<string[] | undefined> = [];
+  for (const w of list) (byFirst[w.charCodeAt(0)] ??= []).push(w);
+  return (text, from) => {
+    for (let i = from; i < text.length; i++) {
+      const c = text.charCodeAt(i);
+      const candidates = c < 128 ? byFirst[c] : undefined;
+      if (!candidates || !isBoundary(text, i)) continue;
+      for (const w of candidates) {
         if (text.startsWith(w, i) && isBoundary(text, i + w.length))
           return { index: i, length: w.length };
       }
-      return null;
-    });
+    }
+    return null;
+  };
 }
 
 /** A match of a literal string. */
