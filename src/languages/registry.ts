@@ -42,6 +42,7 @@ import { definition as lang_markup_templating } from "./markup-templating";
 import { definition as lang_ruby } from "./ruby";
 import { definition as lang_sass } from "./sass";
 import { definition as lang_scss } from "./scss";
+import { definition as lang_coffeescript } from "./coffeescript";
 import { definition as lang_cpp } from "./cpp";
 import { definition as lang_handlebars } from "./handlebars";
 import { definition as lang_objectivec } from "./objectivec";
@@ -90,6 +91,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["ruby", "rb"], definition: lang_ruby },
   { names: ["sass"], definition: lang_sass },
   { names: ["scss"], definition: lang_scss },
+  { names: ["coffeescript", "coffee"], definition: lang_coffeescript },
   { names: ["cpp", "cilk", "cilk-cpp", "cilkcpp"], definition: lang_cpp },
   { names: ["handlebars", "hbs", "mustache"], definition: lang_handlebars },
   { names: ["objectivec", "objc"], definition: lang_objectivec },
