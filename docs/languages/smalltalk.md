@@ -12,9 +12,14 @@ shared file changed apart from `registry.ts` (generated).
   the first quote that isn't doubled closes; line breaks are fine inside. Unclosed, the regex
   gives the last doubled quote back and closes on its first half (`"x""` is the comment `"x"`,
   then `"`); without any doubled quote it is no match, and no later quote can match either (all
-  quotes after an unclosed one are doubled pairs). The body scan jumps from quote to quote
-  (`nextOccurrence`) and is memoized per quote kind after 64 steps (`smalltalk-comment`,
-  `smalltalk-string`), storing the close or the last doubled quote as in sql.ts.
+  quotes after an unclosed one are doubled pairs). The body scan reads a quote right where the
+  previous doubled pair ends directly and otherwise jumps to the next one (`nextOccurrence`), and
+  is memoized per quote kind from the 65th step on (`smalltalk-comment`, `smalltalk-string`),
+  storing the close or, unclosed, the last doubled quote. A scan records and reads positions only
+  from its 65th step on, so both the recording scan and the reader reached the position `k`
+  through the doubled pair at `k - 2`: a stored last doubled quote is that pair or a later one,
+  and the reader takes it unconditionally (an earlier `-v - 2 >= k` filter was dead code, see
+  "Planted bugs").
 - `char` `\$.` (greedy): `.` refuses LF, CR, U+2028 and U+2029 (`$` then a line break is no
   `char`; the `$` stays plain text). `$$` is one char.
 - `symbol` (`i`, no `u`: only ASCII letters fold, `#é`, `#_` and `#ſ` are no symbols): `#` and
@@ -52,10 +57,23 @@ suite (`test/parity/smalltalk.test.ts`) run, and the file restored from the copy
 | `[\da-z]` with `i` doesn't fold upper case (case folding)             | `symbol[0]`, both `variable[0]`, random tokens, real files |
 | `block-arguments`: `\s` only space, tab and LF (whitespace rule)      | `block-arguments[0]`, random tokens (all three kinds)      |
 | one memo name for both quote kinds                                    | not caught: equivalent (see below)                         |
+| memo read: the stored last doubled quote dropped (keeps its own)      | random tokens (all three kinds), since the long pieces     |
+| scan: a quote at `k` taken as at `k + 1` (direct-read fast path)      | `comment[0]`, `string[0]`, random tokens, real files       |
 
 The lookbehind bug only shows in the matcher comparison: `block-arguments` isn't greedy, so the
 engine calls it on a fragment, where `from - 1` before the fragment's start doesn't exist. The
 matcher keeps the regex's behaviour with `lastIndex` anyway.
+
+The dropped memo give-back was found by a review: it survived the first suite (22/22), because
+no input was 256 characters or longer (the index's minimum) with an unclosed chain of more than
+64 doubled quotes that a second scan, started from inside the chain by a rematch, reads from the
+memo. The pieces now have such chains (66 pairs of each quote kind, alone, after an opener `"`,
+`'`, `$"`, `$'`, `'"'`, `"'"`, and with a letter after each pair); with them the suite fails on
+the plant (random input, with other whitespace, long random input), and on the reviewer's
+256-character input ours ended the last comment one doubled pair early. The review's other plant,
+the filter `-v - 2 >= k` loosened to `>= 0`, survived and is equivalent: as above, a stored last
+doubled quote below `k` can only be `k - 2`, which the reader already holds, so the filter was
+removed.
 
 The shared memo is equivalent: every position the quote scan visits (and records) is right after
 a quote of its own kind (after the opener, or after a doubled pair), so the comment scan's and the
@@ -112,10 +130,54 @@ Linear in both (no growth test): every single piece, unclosed `"x`, `'x`, `[:`, 
 `|'|`. `'''x"` is quadratic in both (4k / 16k / 64k: Prism 8.9 / 122.1 / 2633.4 ms, ours
 11.3 / 182.4 / 3835.8), the same kind of cascade as above.
 
+The growth search's REVIEW list changes from run to run (its pairs and triples are drawn at
+random), so the units above are examples of the cascade, not a complete list. Later runs and a
+review flagged these, all quadratic in both, the same cascade (ms, Prism then ours):
+
+| Unit                            | Sizes          | Prism                 | Ours                  |
+| ------------------------------- | -------------- | --------------------- | --------------------- |
+| `'"'[ :a :b \| a + b]\|é ſ x\|` | 4k / 16k / 64k | 2.8 / 20.9 / 343.7    | 3.9 / 26.7 / 461.0    |
+| `'"'//'`                        | 4k / 16k / 64k | 5.0 / 74.0 / 1432.7   | 6.9 / 130.7 / 2294.8  |
+| `"'`                            | 4k / 16k / 64k | 49 / 746 / 16036      | 80 / 1394 / 26017     |
+| `'"`                            | 4k / 16k / 64k | 45 / 764 / 17329      | 76 / 1408 / 27310     |
+| `"""'`                          | 4k / 16k / 64k | 12 / 211 / 3843       | 31 / 636 / 11726      |
+| `'''"`                          | 4k / 16k / 64k | 12 / 201 / 3781       | 20 / 360 / 6193       |
+| `"$`                            | 4k / 16k / 64k | 138 / 2545 / 51874    | 239 / 4383 / 82313    |
+| `$">>`                          | 4k / 16k / 32k | 46.1 / 489.4 / 2008.1 | 51.8 / 862.6 / 3519.0 |
+| `'$''"x""`                      | 4k / 16k / 32k | 20.6 / 316.9 / 1469.5 | 37.4 / 709.3 / 2976.5 |
+| `x1'"'`                         | 4k / 16k / 32k | 21.3 / 329.6 / 1512.1 | 30.1 / 566.0 / 2446.2 |
+| `'"'#\[`                        | 4k / 16k / 32k | 15.1 / 260.7 / 1092.6 | 22.0 / 429.1 / 1735.0 |
+| `^2e10'"'`                      | 4k / 16k / 32k | 9.1 / 141.4 / 555.6   | 12.1 / 221.4 / 944.5  |
+| `"""'42`                        | 4k / 16k / 32k | 5.4 / 80.5 / 342.0    | 8.4 / 154.3 / 680.1   |
+| `'''"'"2r1e-`                   | 4k / 16k / 32k | 6.2 / 132.0 / 376.1   | 10.2 / 187.8 / 690.9  |
+| `'"'` + 66 × `""`               | 4k / 16k / 64k | 0.4 / 2.4 / 26.3      | 2.3 / 6.3 / 88.4      |
+| `'"'` + 66 × `""` + `36rZZ.AB`  | 4k / 16k / 32k | 0.1 / 1.5 / 5.8       | 0.4 / 4.6 / 18.0      |
+| `#~~'"'` + 66 × `""` + `-1`     | 4k / 16k / 32k | 0.1 / 1.6 / 6.0       | 0.4 / 4.9 / 19.3      |
+
+The `"'` to `"$` rows are the review's probes, from before the direct-read fast path below
+(`"""'` was 3.05x Prism at 64k there); the other rows are after it. Also flagged, and linear in
+both: `$` + 66 × `""` (4k / 16k / 32k: ours 0.1 / 0.8 / 1.8 ms, Prism 0.0 / 0.0 / 0.1) and
+`'"'` + 66 × `""` + `$` + 66 × `""` + `16r1F` (ours 1.9 / 4.0 / 9.0, Prism 0.2 / 0.6 / 2.0): a
+fixed cost of a few milliseconds (the index and the memo), not growth. `$ 'x"x`, `"""'x1.e`,
+`'"16r-x` and `$"#<=[:x | x]` (flagged in the review's run), and `$ '"'""` (the final run: ours
+18.8x, Prism 16.6x) are further combinations of the same
+cascade. Linear in both, by hand: `[:[:[:`, `[:a [:b`, `[ :x`, `| |x`, `|x`, `#`, `16r1F.`,
+`"x""`, `'x''`, `$'`, `'$`, `[:x ['`. No input was found quadratic in ours where Prism is linear.
+
+The long doubled-quote pieces (added for the memo, see "Planted bugs") made the growth search
+flag `'"'` + 66 × `""` at 14.7x against Prism's 3.4x at 2 ms: in that cascade nearly every scan
+runs its 64 steps before reaching the memo, and each step was one `nextOccurrence` lookup (a
+binary search in the occurrence table), where Prism's regex reads two characters. The scan now
+reads the quote right at `k` directly and looks up only when it isn't there: 64k characters of
+that unit went from 591 ms to 78 ms (Prism 24 ms), and the cascade rows timed after it are at
+most about 3.4x Prism (the chain units) and 2.4x (the others).
+
 ## Speed
 
-From `check-language` (220 corpus files, 69k characters), the final run: warm ours 4.3 ms,
-Prism 3.2 ms (1.33x); cold ours 24.8 ms, Prism 19.6 ms. Earlier runs gave warm 4.2 / 3.3 ms and 3.8 / 4.2 ms
+From `check-language` (220 corpus files, 69k characters), the final run: warm ours 3.3 ms,
+Prism 2.7 ms (1.21x); cold ours 48.2 ms, Prism 21.0 ms (cold moves with the machine's load: the
+run before gave 20.8 / 11.7 ms). Before the review: warm 4.3 / 3.2 ms
+(1.33x), cold 24.8 / 19.6 ms. Earlier runs gave warm 4.2 / 3.3 ms and 3.8 / 4.2 ms
 (0.9x), cold 19.5 / 18.9 ms: at these sizes the ratio moves with the machine's load.
 
 ## Corpus

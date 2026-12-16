@@ -34,11 +34,14 @@ function runEnd(text: string, i: number, accepts: (c: number) => boolean): numbe
  *
  * The scan from a position doesn't depend on where it started, so long scans are remembered
  * (from the 65th step on, per quote kind): the closing quote's end, or, without one, the last
- * doubled quote found (stored as -(position + 2), -1 for none; one before the position it is
- * read at isn't on that reader's way, and it keeps its own).
+ * doubled quote found (stored as -(position + 2)). Positions are recorded and read only from
+ * the 65th step on, so both the recording scan and the reader came to the position `k` through
+ * the doubled quote at `k - 2`: a stored last doubled quote is that one or a later one, and the
+ * reader takes it as it is.
  */
 function quotedEnd(text: string, i: number, q: string, name: string): number {
   const handle = memo(text, name);
+  const qc = q.charCodeAt(0);
   let m: Map<number, number> | undefined;
   let path: number[] | undefined;
   let k = i + 1;
@@ -52,15 +55,16 @@ function quotedEnd(text: string, i: number, q: string, name: string): number {
         const v = m.get(k);
         if (v !== undefined) {
           if (v >= 0) close = v;
-          else if (-v - 2 >= k) lastDoubled = -v - 2;
+          else lastDoubled = -v - 2;
           break;
         }
         (path ??= []).push(k);
       }
     }
-    const p = nextOccurrence(text, q, k);
+    // a quote right at `k` (a chain of doubled quotes) needs no lookup
+    const p = text.charCodeAt(k) === qc ? k : nextOccurrence(text, q, k);
     if (p < 0) break;
-    if (p + 1 < text.length && text[p + 1] === q) {
+    if (text.charCodeAt(p + 1) === qc) {
       lastDoubled = p;
       k = p + 2;
     } else {

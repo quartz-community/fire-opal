@@ -27,6 +27,20 @@ export const PIECES = [
   '"\'"',
   '"$"',
   '"#a"',
+  // long chains of doubled quotes (over 64 pairs: the quote scans are memoized from the 65th step
+  // on, on texts of 256 characters or more), unclosed, with an opener before them (a string, a
+  // char or a comment) that makes the other pattern rematch from inside the chain: the scan then
+  // reads the memo, and its give-back to the last doubled quote comes from there
+  '""'.repeat(66),
+  '"' + '""'.repeat(66),
+  '$"' + '""'.repeat(66),
+  "'\"'" + '""'.repeat(66),
+  '""x'.repeat(66),
+  "''".repeat(66),
+  "'" + "''".repeat(66),
+  "$'" + "''".repeat(66),
+  '"\'"' + "''".repeat(66),
+  "''x".repeat(66),
   // strings
   "'",
   "'",
