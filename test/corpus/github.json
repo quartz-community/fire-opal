@@ -3103,7 +3103,7 @@
     {
       "repo": "Vodkayu/Remake-detection",
       "sha": "9da6e38cef0103f788fbaefe337e66e238839da3",
-      "paths": ["代码/CM1.arff"]
+      "paths": ["\u4ee3\u7801/CM1.arff"]
     },
     {
       "repo": "yanshengli/DBN_Learning",
@@ -3616,32 +3616,32 @@
       "repo": "xDrivenDevelopment/xUnitFor1C",
       "sha": "acdbe70417e16a1c02d1e16cfc0b409e11307848",
       "paths": [
-        "src/Plugins/БазовыеУтверждения/Form/Форма/Форма.bsl",
-        "src/Plugins/ЗагрузчикФайла/ObjectModule.bsl",
-        "src/Plugins/УтвержденияBDD/ObjectModule.bsl",
-        "src/Tests/Plugins/Тесты_ЗагрузчикИзПодсистемКонфигурации/ObjectModule.bsl",
-        "src/Tests/Smoke/тесты_ОткрытиеФормКонфигурации/Form/УправляемаяФорма/Форма.bsl",
-        "src/Tests/cf/83-no-modal/DataProcessors/ГенераторОтчетаJUnitXML/Ext/ObjectModule.bsl",
-        "src/Tests/cf/83-no-modal/DataProcessors/СериализаторMXL/Forms/УправляемаяФорма/Ext/Form/Module.bsl",
-        "src/Tests/cf/83/Catalogs/ПростойСправочник/Ext/ManagerModule.bsl",
-        "src/Tests/cf/83/DataProcessors/ГенераторОтчетаMXL/Forms/Форма/Ext/Form/Module.bsl",
-        "src/Tests/cf/83/DataProcessors/Тест_ЗагрузчикИзПодсистем_НовыйAPIОбъявленияТестов/Ext/ObjectModule.bsl"
+        "src/Plugins/\u0411\u0430\u0437\u043e\u0432\u044b\u0435\u0423\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0438\u044f/Form/\u0424\u043e\u0440\u043c\u0430/\u0424\u043e\u0440\u043c\u0430.bsl",
+        "src/Plugins/\u0417\u0430\u0433\u0440\u0443\u0437\u0447\u0438\u043a\u0424\u0430\u0439\u043b\u0430/ObjectModule.bsl",
+        "src/Plugins/\u0423\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0438\u044fBDD/ObjectModule.bsl",
+        "src/Tests/Plugins/\u0422\u0435\u0441\u0442\u044b_\u0417\u0430\u0433\u0440\u0443\u0437\u0447\u0438\u043a\u0418\u0437\u041f\u043e\u0434\u0441\u0438\u0441\u0442\u0435\u043c\u041a\u043e\u043d\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438/ObjectModule.bsl",
+        "src/Tests/Smoke/\u0442\u0435\u0441\u0442\u044b_\u041e\u0442\u043a\u0440\u044b\u0442\u0438\u0435\u0424\u043e\u0440\u043c\u041a\u043e\u043d\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438/Form/\u0423\u043f\u0440\u0430\u0432\u043b\u044f\u0435\u043c\u0430\u044f\u0424\u043e\u0440\u043c\u0430/\u0424\u043e\u0440\u043c\u0430.bsl",
+        "src/Tests/cf/83-no-modal/DataProcessors/\u0413\u0435\u043d\u0435\u0440\u0430\u0442\u043e\u0440\u041e\u0442\u0447\u0435\u0442\u0430JUnitXML/Ext/ObjectModule.bsl",
+        "src/Tests/cf/83-no-modal/DataProcessors/\u0421\u0435\u0440\u0438\u0430\u043b\u0438\u0437\u0430\u0442\u043e\u0440MXL/Forms/\u0423\u043f\u0440\u0430\u0432\u043b\u044f\u0435\u043c\u0430\u044f\u0424\u043e\u0440\u043c\u0430/Ext/Form/Module.bsl",
+        "src/Tests/cf/83/Catalogs/\u041f\u0440\u043e\u0441\u0442\u043e\u0439\u0421\u043f\u0440\u0430\u0432\u043e\u0447\u043d\u0438\u043a/Ext/ManagerModule.bsl",
+        "src/Tests/cf/83/DataProcessors/\u0413\u0435\u043d\u0435\u0440\u0430\u0442\u043e\u0440\u041e\u0442\u0447\u0435\u0442\u0430MXL/Forms/\u0424\u043e\u0440\u043c\u0430/Ext/Form/Module.bsl",
+        "src/Tests/cf/83/DataProcessors/\u0422\u0435\u0441\u0442_\u0417\u0430\u0433\u0440\u0443\u0437\u0447\u0438\u043a\u0418\u0437\u041f\u043e\u0434\u0441\u0438\u0441\u0442\u0435\u043c_\u041d\u043e\u0432\u044b\u0439API\u041e\u0431\u044a\u044f\u0432\u043b\u0435\u043d\u0438\u044f\u0422\u0435\u0441\u0442\u043e\u0432/Ext/ObjectModule.bsl"
       ]
     },
     {
       "repo": "BlizD/Tasks",
       "sha": "8c2a054484eb243989825f74d56b6855c3618dfb",
       "paths": [
-        "src/cf/AccumulationRegisters/узФактПоЗадачам/Ext/ManagerModule.bsl",
-        "src/cf/Catalogs/РассылкиОтчетов/Ext/ManagerModule.bsl",
-        "src/cf/CommonCommands/ПерсональнаяНастройкаПроксиСервера/Ext/CommandModule.bsl",
-        "src/cf/CommonModules/ЗагрузкаДанныхИзФайла/Ext/Module.bsl",
-        "src/cf/CommonModules/РаботаСФайламиКлиент/Ext/Module.bsl",
-        "src/cf/DataProcessors/АктивныеПользователи/Forms/АктивныеПользователи/Ext/Form/Module.bsl",
-        "src/cf/DataProcessors/РаботаСФайлами/Forms/РежимСозданияФайлаДляСохранитьКак/Ext/Form/Module.bsl",
-        "src/cf/Documents/ЭлектронноеПисьмоВходящее/Forms/ФормаВыбора/Ext/Form/Module.bsl",
-        "src/cf/InformationRegisters/ОбновлениеКлючейДоступаПользователей/Forms/ФормаСписка/Ext/Form/Module.bsl",
-        "src/cf/Reports/СведенияОПользователях/Ext/ManagerModule.bsl"
+        "src/cf/AccumulationRegisters/\u0443\u0437\u0424\u0430\u043a\u0442\u041f\u043e\u0417\u0430\u0434\u0430\u0447\u0430\u043c/Ext/ManagerModule.bsl",
+        "src/cf/Catalogs/\u0420\u0430\u0441\u0441\u044b\u043b\u043a\u0438\u041e\u0442\u0447\u0435\u0442\u043e\u0432/Ext/ManagerModule.bsl",
+        "src/cf/CommonCommands/\u041f\u0435\u0440\u0441\u043e\u043d\u0430\u043b\u044c\u043d\u0430\u044f\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430\u041f\u0440\u043e\u043a\u0441\u0438\u0421\u0435\u0440\u0432\u0435\u0440\u0430/Ext/CommandModule.bsl",
+        "src/cf/CommonModules/\u0417\u0430\u0433\u0440\u0443\u0437\u043a\u0430\u0414\u0430\u043d\u043d\u044b\u0445\u0418\u0437\u0424\u0430\u0439\u043b\u0430/Ext/Module.bsl",
+        "src/cf/CommonModules/\u0420\u0430\u0431\u043e\u0442\u0430\u0421\u0424\u0430\u0439\u043b\u0430\u043c\u0438\u041a\u043b\u0438\u0435\u043d\u0442/Ext/Module.bsl",
+        "src/cf/DataProcessors/\u0410\u043a\u0442\u0438\u0432\u043d\u044b\u0435\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u0438/Forms/\u0410\u043a\u0442\u0438\u0432\u043d\u044b\u0435\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u0438/Ext/Form/Module.bsl",
+        "src/cf/DataProcessors/\u0420\u0430\u0431\u043e\u0442\u0430\u0421\u0424\u0430\u0439\u043b\u0430\u043c\u0438/Forms/\u0420\u0435\u0436\u0438\u043c\u0421\u043e\u0437\u0434\u0430\u043d\u0438\u044f\u0424\u0430\u0439\u043b\u0430\u0414\u043b\u044f\u0421\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c\u041a\u0430\u043a/Ext/Form/Module.bsl",
+        "src/cf/Documents/\u042d\u043b\u0435\u043a\u0442\u0440\u043e\u043d\u043d\u043e\u0435\u041f\u0438\u0441\u044c\u043c\u043e\u0412\u0445\u043e\u0434\u044f\u0449\u0435\u0435/Forms/\u0424\u043e\u0440\u043c\u0430\u0412\u044b\u0431\u043e\u0440\u0430/Ext/Form/Module.bsl",
+        "src/cf/InformationRegisters/\u041e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435\u041a\u043b\u044e\u0447\u0435\u0439\u0414\u043e\u0441\u0442\u0443\u043f\u0430\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u0435\u0439/Forms/\u0424\u043e\u0440\u043c\u0430\u0421\u043f\u0438\u0441\u043a\u0430/Ext/Form/Module.bsl",
+        "src/cf/Reports/\u0421\u0432\u0435\u0434\u0435\u043d\u0438\u044f\u041e\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044f\u0445/Ext/ManagerModule.bsl"
       ]
     },
     {
@@ -3663,7 +3663,7 @@
       "repo": "grumagargler/tester",
       "sha": "f8a7187ff47f75db8a5967129d57af5e47be01b5",
       "paths": [
-        "addon/tests/cyrillic_designer/Documents/АктСверкиВзаиморасчетов/Ext/ObjectModule.bsl",
+        "addon/tests/cyrillic_designer/Documents/\u0410\u043a\u0442\u0421\u0432\u0435\u0440\u043a\u0438\u0412\u0437\u0430\u0438\u043c\u043e\u0440\u0430\u0441\u0447\u0435\u0442\u043e\u0432/Ext/ObjectModule.bsl",
         "tester/src/Catalogs/Exchange/Forms/Form/Module.bsl",
         "tester/src/Catalogs/Scenarios/Forms/List/Module.bsl",
         "tester/src/Catalogs/Users/ObjectModule.bsl",
@@ -3700,44 +3700,44 @@
       "repo": "Shadawn/A1-Export",
       "sha": "0fd172d7cdabe28e19e3ca2013fb61bae7061cbb",
       "paths": [
-        "CommonModules/А1Э_А1СписокМеханизмов/Ext/Module.bsl",
-        "CommonModules/А1Э_Документы/Ext/Module.bsl",
-        "CommonModules/А1Э_ИзменениеОбъектов/Ext/Module.bsl",
-        "CommonModules/А1Э_Механизмы/Ext/Module.bsl",
-        "CommonModules/А1Э_ОбщееКлиент/Ext/Module.bsl",
-        "CommonModules/А1Э_ПериодическиеРеквизиты/Ext/Module.bsl",
-        "CommonModules/А1Э_ПроверкиСистемы/Ext/Module.bsl",
-        "CommonModules/А1Э_СерверныеВызовы/Ext/Module.bsl",
-        "CommonModules/А1Э_Структуры/Ext/Module.bsl",
-        "CommonModules/А1Э_ФорматированныйДокумент/Ext/Module.bsl"
+        "CommonModules/\u04101\u042d_\u04101\u0421\u043f\u0438\u0441\u043e\u043a\u041c\u0435\u0445\u0430\u043d\u0438\u0437\u043c\u043e\u0432/Ext/Module.bsl",
+        "CommonModules/\u04101\u042d_\u0414\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b/Ext/Module.bsl",
+        "CommonModules/\u04101\u042d_\u0418\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435\u041e\u0431\u044a\u0435\u043a\u0442\u043e\u0432/Ext/Module.bsl",
+        "CommonModules/\u04101\u042d_\u041c\u0435\u0445\u0430\u043d\u0438\u0437\u043c\u044b/Ext/Module.bsl",
+        "CommonModules/\u04101\u042d_\u041e\u0431\u0449\u0435\u0435\u041a\u043b\u0438\u0435\u043d\u0442/Ext/Module.bsl",
+        "CommonModules/\u04101\u042d_\u041f\u0435\u0440\u0438\u043e\u0434\u0438\u0447\u0435\u0441\u043a\u0438\u0435\u0420\u0435\u043a\u0432\u0438\u0437\u0438\u0442\u044b/Ext/Module.bsl",
+        "CommonModules/\u04101\u042d_\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0438\u0421\u0438\u0441\u0442\u0435\u043c\u044b/Ext/Module.bsl",
+        "CommonModules/\u04101\u042d_\u0421\u0435\u0440\u0432\u0435\u0440\u043d\u044b\u0435\u0412\u044b\u0437\u043e\u0432\u044b/Ext/Module.bsl",
+        "CommonModules/\u04101\u042d_\u0421\u0442\u0440\u0443\u043a\u0442\u0443\u0440\u044b/Ext/Module.bsl",
+        "CommonModules/\u04101\u042d_\u0424\u043e\u0440\u043c\u0430\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0439\u0414\u043e\u043a\u0443\u043c\u0435\u043d\u0442/Ext/Module.bsl"
       ]
     },
     {
       "repo": "liteappsru/liteExchange",
       "sha": "96f13df9c111aa02175fa57a74b93aaced5ea531",
       "paths": [
-        "extsrc/le/Catalogs/леПодключаемыеОбработки/Ext/ObjectModule.bsl",
-        "extsrc/le/CommonModules/леЛоггирование/Ext/Module.bsl",
-        "extsrc/le/CommonModules/леПодключаемыеОбработчики/Ext/Module.bsl",
-        "extsrc/le/CommonModules/леСерверПовтИсп/Ext/Module.bsl",
-        "extsrc/le/DataProcessors/Обработкаtest/Ext/ObjectModule.bsl",
-        "extsrc/le/DataProcessors/ле1сКонвертер/Ext/ObjectModule.bsl",
-        "extsrc/le/DataProcessors/леHTTPRequest/Ext/ObjectModule.bsl",
-        "extsrc/le/DataProcessors/леHTTPRequestLite/Forms/Форма/Ext/Form/Module.bsl",
-        "extsrc/le/DataProcessors/леLiteExchange2/Ext/ObjectModule.bsl",
-        "extsrc/le/DataProcessors/леРаботаСJSON/Ext/ObjectModule.bsl"
+        "extsrc/le/Catalogs/\u043b\u0435\u041f\u043e\u0434\u043a\u043b\u044e\u0447\u0430\u0435\u043c\u044b\u0435\u041e\u0431\u0440\u0430\u0431\u043e\u0442\u043a\u0438/Ext/ObjectModule.bsl",
+        "extsrc/le/CommonModules/\u043b\u0435\u041b\u043e\u0433\u0433\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435/Ext/Module.bsl",
+        "extsrc/le/CommonModules/\u043b\u0435\u041f\u043e\u0434\u043a\u043b\u044e\u0447\u0430\u0435\u043c\u044b\u0435\u041e\u0431\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u043a\u0438/Ext/Module.bsl",
+        "extsrc/le/CommonModules/\u043b\u0435\u0421\u0435\u0440\u0432\u0435\u0440\u041f\u043e\u0432\u0442\u0418\u0441\u043f/Ext/Module.bsl",
+        "extsrc/le/DataProcessors/\u041e\u0431\u0440\u0430\u0431\u043e\u0442\u043a\u0430test/Ext/ObjectModule.bsl",
+        "extsrc/le/DataProcessors/\u043b\u04351\u0441\u041a\u043e\u043d\u0432\u0435\u0440\u0442\u0435\u0440/Ext/ObjectModule.bsl",
+        "extsrc/le/DataProcessors/\u043b\u0435HTTPRequest/Ext/ObjectModule.bsl",
+        "extsrc/le/DataProcessors/\u043b\u0435HTTPRequestLite/Forms/\u0424\u043e\u0440\u043c\u0430/Ext/Form/Module.bsl",
+        "extsrc/le/DataProcessors/\u043b\u0435LiteExchange2/Ext/ObjectModule.bsl",
+        "extsrc/le/DataProcessors/\u043b\u0435\u0420\u0430\u0431\u043e\u0442\u0430\u0421JSON/Ext/ObjectModule.bsl"
       ]
     },
     {
       "repo": "otymko/acc-export",
       "sha": "4a10debb775ef1cf0ace2e82e7c0602eb6b89724",
       "paths": [
-        "src/acc-export/Form/КлассификацияОшибок/module.bsl",
-        "src/acc-export/Form/Форма/module.bsl",
+        "src/acc-export/Form/\u041a\u043b\u0430\u0441\u0441\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044f\u041e\u0448\u0438\u0431\u043e\u043a/module.bsl",
+        "src/acc-export/Form/\u0424\u043e\u0440\u043c\u0430/module.bsl",
         "src/acc-export/ObjectModule.bsl",
         "src/rules-export-for-sonarqube/rules-export-for-sonarqube/Ext/ObjectModule.bsl",
-        "src/rules-export-for-sonarqube/rules-export-for-sonarqube/Forms/ФормаРедактор/Ext/Form/Module.bsl",
-        "src/rules-export/Form/Форма/module.bsl",
+        "src/rules-export-for-sonarqube/rules-export-for-sonarqube/Forms/\u0424\u043e\u0440\u043c\u0430\u0420\u0435\u0434\u0430\u043a\u0442\u043e\u0440/Ext/Form/Module.bsl",
+        "src/rules-export/Form/\u0424\u043e\u0440\u043c\u0430/module.bsl",
         "src/rules-export/ObjectModule.bsl",
         "tools/run.os",
         "tools/updatecr.os"
@@ -3747,24 +3747,24 @@
       "repo": "1c-syntax/ssl_3_1",
       "sha": "035b75185e5d263a0b714388152d13823544cd86",
       "paths": [
-        "src/cf/BusinessProcesses/Задание/Ext/ManagerModule.bsl",
-        "src/cf/Catalogs/ПредопределенныеВариантыОтчетов/Ext/ManagerModule.bsl",
-        "src/cf/CommonCommands/УстановитьРасширениеДляРаботыС1СПредприятием/Ext/CommandModule.bsl",
-        "src/cf/CommonModules/ИнтерфейсODataПереопределяемый/Ext/Module.bsl",
-        "src/cf/CommonModules/РаботаСПочтовымиСообщениямиСлужебныйКлиентСервер/Ext/Module.bsl",
-        "src/cf/Constants/ИспользоватьСинхронизациюДанныхВЛокальномРежиме/Ext/ValueManagerModule.bsl",
-        "src/cf/DataProcessors/ПодключениеОбсуждений/Forms/СозданиеБотаВКонтакте/Ext/Form/Module.bsl",
-        "src/cf/DataProcessors/УдалениеПомеченныхОбъектов/Commands/УдалениеПомеченныхОбъектов/Ext/CommandModule.bsl",
-        "src/cf/InformationRegisters/ИерархияГруппПользователей/Ext/ManagerModule.bsl",
-        "src/cf/InformationRegisters/РезультатыОбменаДанными/Ext/ManagerModule.bsl"
+        "src/cf/BusinessProcesses/\u0417\u0430\u0434\u0430\u043d\u0438\u0435/Ext/ManagerModule.bsl",
+        "src/cf/Catalogs/\u041f\u0440\u0435\u0434\u043e\u043f\u0440\u0435\u0434\u0435\u043b\u0435\u043d\u043d\u044b\u0435\u0412\u0430\u0440\u0438\u0430\u043d\u0442\u044b\u041e\u0442\u0447\u0435\u0442\u043e\u0432/Ext/ManagerModule.bsl",
+        "src/cf/CommonCommands/\u0423\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043d\u0438\u0435\u0414\u043b\u044f\u0420\u0430\u0431\u043e\u0442\u044b\u04211\u0421\u041f\u0440\u0435\u0434\u043f\u0440\u0438\u044f\u0442\u0438\u0435\u043c/Ext/CommandModule.bsl",
+        "src/cf/CommonModules/\u0418\u043d\u0442\u0435\u0440\u0444\u0435\u0439\u0441OData\u041f\u0435\u0440\u0435\u043e\u043f\u0440\u0435\u0434\u0435\u043b\u044f\u0435\u043c\u044b\u0439/Ext/Module.bsl",
+        "src/cf/CommonModules/\u0420\u0430\u0431\u043e\u0442\u0430\u0421\u041f\u043e\u0447\u0442\u043e\u0432\u044b\u043c\u0438\u0421\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f\u043c\u0438\u0421\u043b\u0443\u0436\u0435\u0431\u043d\u044b\u0439\u041a\u043b\u0438\u0435\u043d\u0442\u0421\u0435\u0440\u0432\u0435\u0440/Ext/Module.bsl",
+        "src/cf/Constants/\u0418\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u044c\u0421\u0438\u043d\u0445\u0440\u043e\u043d\u0438\u0437\u0430\u0446\u0438\u044e\u0414\u0430\u043d\u043d\u044b\u0445\u0412\u041b\u043e\u043a\u0430\u043b\u044c\u043d\u043e\u043c\u0420\u0435\u0436\u0438\u043c\u0435/Ext/ValueManagerModule.bsl",
+        "src/cf/DataProcessors/\u041f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435\u041e\u0431\u0441\u0443\u0436\u0434\u0435\u043d\u0438\u0439/Forms/\u0421\u043e\u0437\u0434\u0430\u043d\u0438\u0435\u0411\u043e\u0442\u0430\u0412\u041a\u043e\u043d\u0442\u0430\u043a\u0442\u0435/Ext/Form/Module.bsl",
+        "src/cf/DataProcessors/\u0423\u0434\u0430\u043b\u0435\u043d\u0438\u0435\u041f\u043e\u043c\u0435\u0447\u0435\u043d\u043d\u044b\u0445\u041e\u0431\u044a\u0435\u043a\u0442\u043e\u0432/Commands/\u0423\u0434\u0430\u043b\u0435\u043d\u0438\u0435\u041f\u043e\u043c\u0435\u0447\u0435\u043d\u043d\u044b\u0445\u041e\u0431\u044a\u0435\u043a\u0442\u043e\u0432/Ext/CommandModule.bsl",
+        "src/cf/InformationRegisters/\u0418\u0435\u0440\u0430\u0440\u0445\u0438\u044f\u0413\u0440\u0443\u043f\u043f\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u0435\u0439/Ext/ManagerModule.bsl",
+        "src/cf/InformationRegisters/\u0420\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u044b\u041e\u0431\u043c\u0435\u043d\u0430\u0414\u0430\u043d\u043d\u044b\u043c\u0438/Ext/ManagerModule.bsl"
       ]
     },
     {
       "repo": "BlizD/BPS",
       "sha": "14edc19c25d2930bad4c53073ed360d7ad1f9769",
       "paths": [
-        "epf/ExtFiles/ПримерКодаДляДобавленияКнопкиВОбычнуюФорму/Form/Форма/module.bsl",
-        "src/cf/CommonCommands/бпсОтчетЛистСогласования/Ext/CommandModule.bsl"
+        "epf/ExtFiles/\u041f\u0440\u0438\u043c\u0435\u0440\u041a\u043e\u0434\u0430\u0414\u043b\u044f\u0414\u043e\u0431\u0430\u0432\u043b\u0435\u043d\u0438\u044f\u041a\u043d\u043e\u043f\u043a\u0438\u0412\u041e\u0431\u044b\u0447\u043d\u0443\u044e\u0424\u043e\u0440\u043c\u0443/Form/\u0424\u043e\u0440\u043c\u0430/module.bsl",
+        "src/cf/CommonCommands/\u0431\u043f\u0441\u041e\u0442\u0447\u0435\u0442\u041b\u0438\u0441\u0442\u0421\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043d\u0438\u044f/Ext/CommandModule.bsl"
       ]
     }
   ],
@@ -4886,17 +4886,17 @@
       "repo": "WISEPLAT/Kumir_Lessons",
       "sha": "b175e34fb5dcbd14b7e7fd1e813ea02640e26914",
       "paths": [
-        "#1 Площадь прямоугольника.kum",
-        "download/урок_#1.kum",
-        "урок_#1.kum",
-        "урок_#2.kum",
-        "урок_#3.kum"
+        "#1 \u041f\u043b\u043e\u0449\u0430\u0434\u044c \u043f\u0440\u044f\u043c\u043e\u0443\u0433\u043e\u043b\u044c\u043d\u0438\u043a\u0430.kum",
+        "download/\u0443\u0440\u043e\u043a_#1.kum",
+        "\u0443\u0440\u043e\u043a_#1.kum",
+        "\u0443\u0440\u043e\u043a_#2.kum",
+        "\u0443\u0440\u043e\u043a_#3.kum"
       ]
     },
     {
       "repo": "Grunger/EGE",
       "sha": "79468da5553207ef7bf2e15f8d3d7690120ea268",
-      "paths": ["Пробные/2024/04/newfile.kum"]
+      "paths": ["\u041f\u0440\u043e\u0431\u043d\u044b\u0435/2024/04/newfile.kum"]
     },
     {
       "repo": "UmbrellaLeaf5/UmbrellaLeaf5",
@@ -4930,7 +4930,7 @@
         "days/2026-04-04/p2-06.kum",
         "days/2026-05-02/d-06-8494.kum",
         "days/2026-05-02/o-06-29338.kum",
-        "days/2026-05-23 - ЕКГР-18-04-2026/06-28927.kum",
+        "days/2026-05-23 - \u0415\u041a\u0413\u0420-18-04-2026/06-28927.kum",
         "days/2026-05-29 task/06-29959.kum",
         "tasks/06/06-demo.kum"
       ]
@@ -6209,7 +6209,7 @@
     {
       "repo": "charleszhao999/JiJi_Assets",
       "sha": "0bd99066ece3ef0d3cba1e6babb0c7b3db166dda",
-      "paths": ["文案/NewScript.nani"]
+      "paths": ["\u6587\u6848/NewScript.nani"]
     },
     {
       "repo": "vit2005/OctoGames_test_task",
@@ -7070,7 +7070,7 @@
         "source2022/maxbox4_0.RIP",
         "source2022/maxbox4_2.RIP",
         "source2022/maxbox4_5.RIP",
-        "source2022/ÈÜ·.RIP"
+        "source2022/\u00c8\u00dc\u00b7.RIP"
       ]
     },
     {
@@ -7471,38 +7471,6 @@
   ],
   "iecst": [
     {
-      "repo": "OpenSmalltalk/opensmalltalk-vm",
-      "sha": "b6e0a5aaec157af8cfa0d0c6bab0f9037e761511",
-      "paths": [
-        "image/BuildSpurTrunk64Image.st",
-        "image/FT2Constants.st",
-        "image/LoadReader.st",
-        "image/NukePreferenceWizardMorph.st",
-        "image/SaveAsSista.st",
-        "image/UpdateSqueakTrunkImage.st",
-        "image/old/BuildSqueak45VMMakerImage.st",
-        "image/old/BuildSqueak46TrunkCMakeVMMakerImage.st",
-        "image/old/BuildSqueakStandardVMMakerImage.st",
-        "image/old/FileDirectory-on-methods.st"
-      ]
-    },
-    {
-      "repo": "dolphinsmalltalk/Dolphin",
-      "sha": "d4883ea45be2fbfa3611552af24ddd983dfca958",
-      "paths": [
-        "Boot.st",
-        "Core/Contributions/Camp Smalltalk/Numerical Methods/DHB Numerical SUnits.st",
-        "Core/Contributions/IDB/IdbPrintingConstants.st",
-        "Core/Contributions/IDB/PrintingConstants.st",
-        "Core/Contributions/Solutions Software/HeaderViewConstants.st",
-        "Core/Object Arts/Dolphin/ActiveX/Components/SourceSafe/SourceSafeTypeLibConstants.st",
-        "Core/Object Arts/Dolphin/Base/Boot/Boot.st",
-        "Core/Object Arts/Dolphin/Base/DolphinClasses.st",
-        "Core/Object Arts/Dolphin/Web/Applets/NPDolphinConstants.st",
-        "Core/Object Arts/Dolphin/Web/Applets/PluginConstants.st"
-      ]
-    },
-    {
       "repo": "reeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee/reeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
       "sha": "d4c19e1e722018b366e0c18305ac218707929cee",
       "paths": ["reee.st"]
@@ -7548,54 +7516,6 @@
       ]
     },
     {
-      "repo": "pharo-project/pharo-launcher",
-      "sha": "9aa141c7968be967b7d1cf785522924a3b0d7a80",
-      "paths": [
-        "load-pl.st",
-        "src/PharoLauncher-CLI-Tests/PhLVMDeleteCliCommandTest.class.st",
-        "src/PharoLauncher-CLI/PhLProcessWrapper.extension.st",
-        "src/PharoLauncher-Core/PhLDownloadedTemplateGroup.class.st",
-        "src/PharoLauncher-Core/PhLQuitCommand.class.st",
-        "src/PharoLauncher-Core/ZnUrl.extension.st",
-        "src/PharoLauncher-Spec2/PhLDateAndTimeDisplayStrategy.class.st",
-        "src/PharoLauncher-SpecPatches/PhLSpecPatchFontStyleSharedFont.class.st",
-        "src/PharoLauncher-Tests-Commands/package.st",
-        "src/PharoLauncher-Tests-Download/PhLTestPullRequestTemplate.class.st"
-      ]
-    },
-    {
-      "repo": "mpw/Objective-Smalltalk",
-      "sha": "26f8411f04501a1ea7ab231722b165eb80773f9f",
-      "paths": [
-        "Documentation/objst.sited/Sources/DynamicSite.st",
-        "ExamplePrograms/NativeCompiler/HelloScript.st",
-        "ExamplePrograms/Sails/dynamic-blog.sited/Sources/Post.st",
-        "Sails/Resources/simple-dynamic.sited/Sources/DynamicSite.st",
-        "scripts/channels/listdirs.st",
-        "scripts/db/sqlitesh.st",
-        "scripts/http/piparse.st",
-        "scripts/misc/fizzbuzz.st",
-        "scripts/misc/s3rootdir.st",
-        "scripts/ui/gui2filebindings.st"
-      ]
-    },
-    {
-      "repo": "bonzini/smalltalk",
-      "sha": "b2b2166789b1eb0fb73ba594fabf3ccfd21cf03d",
-      "paths": [
-        "examples/Bench.st",
-        "kernel/IdentitySet.st",
-        "packages/blox/browser/PList.st",
-        "packages/gdbm/gdbmtests.st",
-        "packages/java/java_util_zip_Inflater.st",
-        "packages/sdl/libsdl/SDL.st",
-        "packages/sunit/SUnitScript.st",
-        "packages/visualgst/Commands/WorkspaceMenus/DeleteItemCommand.st",
-        "packages/visualgst/Notification/DoItEvent.st",
-        "packages/visualgst/Undo/RenameClassUndoCommand.st"
-      ]
-    },
-    {
       "repo": "johannesgerer/jburkardt-m",
       "sha": "1726deb4a34dd08a49c26359d44ef47253f006c1",
       "paths": [
@@ -7619,32 +7539,6 @@
         "Epos/new/blah.ST",
         "Epos/to_check_delay/delay.ST"
       ]
-    },
-    {
-      "repo": "svenvc/P3",
-      "sha": "52ee2e943208171194ec0fa5e0636ad9eea934f8",
-      "paths": [
-        "BaselineOfP3/BaselineOfP3.class.st",
-        "P3-Tests/P3ConnectionPoolTest.class.st",
-        "P3-Tests/P3SCRAMTest.class.st",
-        "P3/P3ArrayValueParser.class.st",
-        "P3/P3ConnectionClosedEvent.class.st",
-        "P3/P3ErrorOccurredEvent.class.st",
-        "P3/P3IntegerVectorValueParser.class.st",
-        "P3/P3MessageBuilder.class.st",
-        "P3/P3Polygon.class.st",
-        "P3/P3RetryConnectionEvent.class.st"
-      ]
-    },
-    {
-      "repo": "0x7CFE/llst",
-      "sha": "97ce220ca5b82d7a61c3fc114d7851606cf6666a",
-      "paths": ["image/disasm.st", "image/imageSource.st", "src/test.st"]
-    },
-    {
-      "repo": "pillar-markup/pillar",
-      "sha": "252c25cef42d2f990462596f91b27e10cd26913e",
-      "paths": ["preLoading.st", "src/Pillar-PetitPillar/PRParagraph.extension.st"]
     }
   ],
   "systemd": [
@@ -9373,7 +9267,7 @@
     {
       "repo": "ijibu/lnmp",
       "sha": "dcecd3c30c858c79f9d1bfa471c406223eec159e",
-      "paths": ["lnmp安装/init.d.nginx", "lnmp安装/nginx.conf"]
+      "paths": ["lnmp\u5b89\u88c5/init.d.nginx", "lnmp\u5b89\u88c5/nginx.conf"]
     },
     {
       "repo": "PacktPublishing/Odoo-15-Development-Essentials",
@@ -10064,16 +9958,16 @@
       "repo": "Rieksee/acbDecrypter",
       "sha": "9cc680f59df0d8f588aff1e24e7bd0b0d375642d",
       "paths": [
-        "acbToHca/AFS2アーカイブ.bat",
-        "acbToHca/先頭をカットして展開.bat",
-        "adxToWav/オプション指定デコード.bat",
-        "adxToWav/キーワードを特殊鍵に変換.bat",
-        "adxToWav/復号化.bat",
-        "adxToWav/復号鍵を特殊鍵に変換.bat",
-        "adxToWav/復号鍵指定デコード.bat",
-        "adxToWav/特殊鍵指定デコード.bat",
-        "adxToWav/特殊鍵解析.bat",
-        "hcaToWav/オプション指定デコード.bat"
+        "acbToHca/AFS2\u30a2\u30fc\u30ab\u30a4\u30d6.bat",
+        "acbToHca/\u5148\u982d\u3092\u30ab\u30c3\u30c8\u3057\u3066\u5c55\u958b.bat",
+        "adxToWav/\u30aa\u30d7\u30b7\u30e7\u30f3\u6307\u5b9a\u30c7\u30b3\u30fc\u30c9.bat",
+        "adxToWav/\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u7279\u6b8a\u9375\u306b\u5909\u63db.bat",
+        "adxToWav/\u5fa9\u53f7\u5316.bat",
+        "adxToWav/\u5fa9\u53f7\u9375\u3092\u7279\u6b8a\u9375\u306b\u5909\u63db.bat",
+        "adxToWav/\u5fa9\u53f7\u9375\u6307\u5b9a\u30c7\u30b3\u30fc\u30c9.bat",
+        "adxToWav/\u7279\u6b8a\u9375\u6307\u5b9a\u30c7\u30b3\u30fc\u30c9.bat",
+        "adxToWav/\u7279\u6b8a\u9375\u89e3\u6790.bat",
+        "hcaToWav/\u30aa\u30d7\u30b7\u30e7\u30f3\u6307\u5b9a\u30c7\u30b3\u30fc\u30c9.bat"
       ]
     },
     {
@@ -13703,16 +13597,16 @@
       "repo": "songshangru/BIT-CS-Learning",
       "sha": "d89b106ddb2144cc2c33be5a107b07c57f87971d",
       "paths": [
-        "大四/组成原理+汇编小学期/个人设计提交/单周期CPU源代码/SSR_CPU/single_cycle/single_cycle.cache/ip/2019.2/0a58b89f66623201/data_ram_sim_netlist.vhdl",
-        "大四/组成原理+汇编小学期/个人设计提交/单周期CPU源代码/SSR_CPU/single_cycle/single_cycle.ip_user_files/ip/data_ram/data_ram.vho",
-        "大四/组成原理+汇编小学期/个人设计提交/单周期CPU源代码/SSR_CPU/single_cycle/single_cycle.srcs/sources_1/new/ip/inst_rom/inst_rom.vho",
-        "大四/组成原理+汇编小学期/团队设计提交/接口控制器设计源代码/pipelinecpu/pipelinecpu.cache/ip/2019.2/37fd4037d4eb34d3/inst_rom_sim_netlist.vhdl",
-        "大四/组成原理+汇编小学期/团队设计提交/接口控制器设计源代码/pipelinecpu/pipelinecpu.cache/ip/2019.2/61ae6898a8c27183/inst_rom_sim_netlist.vhdl",
-        "大四/组成原理+汇编小学期/团队设计提交/接口控制器设计源代码/pipelinecpu/pipelinecpu.cache/ip/2019.2/8ac8f0097ac644dc/inst_rom_sim_netlist.vhdl",
-        "大四/组成原理+汇编小学期/团队设计提交/接口控制器设计源代码/pipelinecpu/pipelinecpu.cache/ip/2019.2/c45f5aa71cd83462/inst_rom_sim_netlist.vhdl",
-        "大四/组成原理+汇编小学期/团队设计提交/接口控制器设计源代码/pipelinecpu/pipelinecpu.cache/ip/2019.2/f8c64d91422e0ceb/inst_rom_sim_netlist.vhdl",
-        "大四/组成原理+汇编小学期/团队设计提交/接口控制器设计源代码/pipelinecpu/pipelinecpu.srcs/sources_1/new/ip/data_ram/data_ram_stub.vhdl",
-        "大四/组成原理+汇编小学期/团队设计提交/流水线CPU源代码/pipelinecpu_origin/pipelinecpu_origin.cache/ip/2019.2/e77f6459d38ac1e5/inst_rom_sim_netlist.vhdl"
+        "\u5927\u56db/\u7ec4\u6210\u539f\u7406+\u6c47\u7f16\u5c0f\u5b66\u671f/\u4e2a\u4eba\u8bbe\u8ba1\u63d0\u4ea4/\u5355\u5468\u671fCPU\u6e90\u4ee3\u7801/SSR_CPU/single_cycle/single_cycle.cache/ip/2019.2/0a58b89f66623201/data_ram_sim_netlist.vhdl",
+        "\u5927\u56db/\u7ec4\u6210\u539f\u7406+\u6c47\u7f16\u5c0f\u5b66\u671f/\u4e2a\u4eba\u8bbe\u8ba1\u63d0\u4ea4/\u5355\u5468\u671fCPU\u6e90\u4ee3\u7801/SSR_CPU/single_cycle/single_cycle.ip_user_files/ip/data_ram/data_ram.vho",
+        "\u5927\u56db/\u7ec4\u6210\u539f\u7406+\u6c47\u7f16\u5c0f\u5b66\u671f/\u4e2a\u4eba\u8bbe\u8ba1\u63d0\u4ea4/\u5355\u5468\u671fCPU\u6e90\u4ee3\u7801/SSR_CPU/single_cycle/single_cycle.srcs/sources_1/new/ip/inst_rom/inst_rom.vho",
+        "\u5927\u56db/\u7ec4\u6210\u539f\u7406+\u6c47\u7f16\u5c0f\u5b66\u671f/\u56e2\u961f\u8bbe\u8ba1\u63d0\u4ea4/\u63a5\u53e3\u63a7\u5236\u5668\u8bbe\u8ba1\u6e90\u4ee3\u7801/pipelinecpu/pipelinecpu.cache/ip/2019.2/37fd4037d4eb34d3/inst_rom_sim_netlist.vhdl",
+        "\u5927\u56db/\u7ec4\u6210\u539f\u7406+\u6c47\u7f16\u5c0f\u5b66\u671f/\u56e2\u961f\u8bbe\u8ba1\u63d0\u4ea4/\u63a5\u53e3\u63a7\u5236\u5668\u8bbe\u8ba1\u6e90\u4ee3\u7801/pipelinecpu/pipelinecpu.cache/ip/2019.2/61ae6898a8c27183/inst_rom_sim_netlist.vhdl",
+        "\u5927\u56db/\u7ec4\u6210\u539f\u7406+\u6c47\u7f16\u5c0f\u5b66\u671f/\u56e2\u961f\u8bbe\u8ba1\u63d0\u4ea4/\u63a5\u53e3\u63a7\u5236\u5668\u8bbe\u8ba1\u6e90\u4ee3\u7801/pipelinecpu/pipelinecpu.cache/ip/2019.2/8ac8f0097ac644dc/inst_rom_sim_netlist.vhdl",
+        "\u5927\u56db/\u7ec4\u6210\u539f\u7406+\u6c47\u7f16\u5c0f\u5b66\u671f/\u56e2\u961f\u8bbe\u8ba1\u63d0\u4ea4/\u63a5\u53e3\u63a7\u5236\u5668\u8bbe\u8ba1\u6e90\u4ee3\u7801/pipelinecpu/pipelinecpu.cache/ip/2019.2/c45f5aa71cd83462/inst_rom_sim_netlist.vhdl",
+        "\u5927\u56db/\u7ec4\u6210\u539f\u7406+\u6c47\u7f16\u5c0f\u5b66\u671f/\u56e2\u961f\u8bbe\u8ba1\u63d0\u4ea4/\u63a5\u53e3\u63a7\u5236\u5668\u8bbe\u8ba1\u6e90\u4ee3\u7801/pipelinecpu/pipelinecpu.cache/ip/2019.2/f8c64d91422e0ceb/inst_rom_sim_netlist.vhdl",
+        "\u5927\u56db/\u7ec4\u6210\u539f\u7406+\u6c47\u7f16\u5c0f\u5b66\u671f/\u56e2\u961f\u8bbe\u8ba1\u63d0\u4ea4/\u63a5\u53e3\u63a7\u5236\u5668\u8bbe\u8ba1\u6e90\u4ee3\u7801/pipelinecpu/pipelinecpu.srcs/sources_1/new/ip/data_ram/data_ram_stub.vhdl",
+        "\u5927\u56db/\u7ec4\u6210\u539f\u7406+\u6c47\u7f16\u5c0f\u5b66\u671f/\u56e2\u961f\u8bbe\u8ba1\u63d0\u4ea4/\u6d41\u6c34\u7ebfCPU\u6e90\u4ee3\u7801/pipelinecpu_origin/pipelinecpu_origin.cache/ip/2019.2/e77f6459d38ac1e5/inst_rom_sim_netlist.vhdl"
       ]
     }
   ],
@@ -13992,15 +13886,15 @@
       "sha": "9f3aa3489866d1357f7009976dd37b748b99c160",
       "paths": [
         "FFmpegFreeUI/ApplicationEvents.vb",
-        "FFmpegFreeUI/功能/Agent 智能体/Agent能力缓存_v6.vb",
-        "FFmpegFreeUI/功能/插件管理.vb",
-        "FFmpegFreeUI/功能/预设系统/开发者内置预设_v6.vb",
-        "FFmpegFreeUI/界面 v6 主页面/Form_v6_媒体信息.vb",
-        "FFmpegFreeUI/界面 v6 参数面板/Form_v6_参数面板_元数据.vb",
-        "FFmpegFreeUI/界面 v6 参数面板/Form_v6_参数面板_流自定义参数.Designer.vb",
-        "FFmpegFreeUI/界面 v6 参数面板/Form_v6_参数面板_视频帧服务器.vb",
-        "FFmpegFreeUI/界面 v6 参数面板/Form_v6_媒体流选择器.Designer.vb",
-        "FFmpegFreeUI/界面 v6 设置/Form_v6_设置_性能调度.Designer.vb"
+        "FFmpegFreeUI/\u529f\u80fd/Agent \u667a\u80fd\u4f53/Agent\u80fd\u529b\u7f13\u5b58_v6.vb",
+        "FFmpegFreeUI/\u529f\u80fd/\u63d2\u4ef6\u7ba1\u7406.vb",
+        "FFmpegFreeUI/\u529f\u80fd/\u9884\u8bbe\u7cfb\u7edf/\u5f00\u53d1\u8005\u5185\u7f6e\u9884\u8bbe_v6.vb",
+        "FFmpegFreeUI/\u754c\u9762 v6 \u4e3b\u9875\u9762/Form_v6_\u5a92\u4f53\u4fe1\u606f.vb",
+        "FFmpegFreeUI/\u754c\u9762 v6 \u53c2\u6570\u9762\u677f/Form_v6_\u53c2\u6570\u9762\u677f_\u5143\u6570\u636e.vb",
+        "FFmpegFreeUI/\u754c\u9762 v6 \u53c2\u6570\u9762\u677f/Form_v6_\u53c2\u6570\u9762\u677f_\u6d41\u81ea\u5b9a\u4e49\u53c2\u6570.Designer.vb",
+        "FFmpegFreeUI/\u754c\u9762 v6 \u53c2\u6570\u9762\u677f/Form_v6_\u53c2\u6570\u9762\u677f_\u89c6\u9891\u5e27\u670d\u52a1\u5668.vb",
+        "FFmpegFreeUI/\u754c\u9762 v6 \u53c2\u6570\u9762\u677f/Form_v6_\u5a92\u4f53\u6d41\u9009\u62e9\u5668.Designer.vb",
+        "FFmpegFreeUI/\u754c\u9762 v6 \u8bbe\u7f6e/Form_v6_\u8bbe\u7f6e_\u6027\u80fd\u8c03\u5ea6.Designer.vb"
       ]
     },
     {
@@ -15524,6 +15418,114 @@
         "08-fargate-app-deployment/tf-vpc/main.tf",
         "generic-infra-code/terraform/modules/ec2/main.tf"
       ]
+    }
+  ],
+  "smalltalk": [
+    {
+      "repo": "OpenSmalltalk/opensmalltalk-vm",
+      "sha": "b6e0a5aaec157af8cfa0d0c6bab0f9037e761511",
+      "paths": [
+        "image/BuildSpurTrunk64Image.st",
+        "image/FT2Constants.st",
+        "image/LoadReader.st",
+        "image/NukePreferenceWizardMorph.st",
+        "image/SaveAsSista.st",
+        "image/UpdateSqueakTrunkImage.st",
+        "image/old/BuildSqueak45VMMakerImage.st",
+        "image/old/BuildSqueak46TrunkCMakeVMMakerImage.st",
+        "image/old/BuildSqueakStandardVMMakerImage.st",
+        "image/old/FileDirectory-on-methods.st"
+      ]
+    },
+    {
+      "repo": "dolphinsmalltalk/Dolphin",
+      "sha": "d4883ea45be2fbfa3611552af24ddd983dfca958",
+      "paths": [
+        "Boot.st",
+        "Core/Contributions/Camp Smalltalk/Numerical Methods/DHB Numerical SUnits.st",
+        "Core/Contributions/IDB/IdbPrintingConstants.st",
+        "Core/Contributions/IDB/PrintingConstants.st",
+        "Core/Contributions/Solutions Software/HeaderViewConstants.st",
+        "Core/Object Arts/Dolphin/ActiveX/Components/SourceSafe/SourceSafeTypeLibConstants.st",
+        "Core/Object Arts/Dolphin/Base/Boot/Boot.st",
+        "Core/Object Arts/Dolphin/Base/DolphinClasses.st",
+        "Core/Object Arts/Dolphin/Web/Applets/NPDolphinConstants.st",
+        "Core/Object Arts/Dolphin/Web/Applets/PluginConstants.st"
+      ]
+    },
+    {
+      "repo": "pharo-project/pharo-launcher",
+      "sha": "9aa141c7968be967b7d1cf785522924a3b0d7a80",
+      "paths": [
+        "load-pl.st",
+        "src/PharoLauncher-CLI-Tests/PhLVMDeleteCliCommandTest.class.st",
+        "src/PharoLauncher-CLI/PhLProcessWrapper.extension.st",
+        "src/PharoLauncher-Core/PhLDownloadedTemplateGroup.class.st",
+        "src/PharoLauncher-Core/PhLQuitCommand.class.st",
+        "src/PharoLauncher-Core/ZnUrl.extension.st",
+        "src/PharoLauncher-Spec2/PhLDateAndTimeDisplayStrategy.class.st",
+        "src/PharoLauncher-SpecPatches/PhLSpecPatchFontStyleSharedFont.class.st",
+        "src/PharoLauncher-Tests-Commands/package.st",
+        "src/PharoLauncher-Tests-Download/PhLTestPullRequestTemplate.class.st"
+      ]
+    },
+    {
+      "repo": "mpw/Objective-Smalltalk",
+      "sha": "26f8411f04501a1ea7ab231722b165eb80773f9f",
+      "paths": [
+        "Documentation/objst.sited/Sources/DynamicSite.st",
+        "ExamplePrograms/NativeCompiler/HelloScript.st",
+        "ExamplePrograms/Sails/dynamic-blog.sited/Sources/Post.st",
+        "Sails/Resources/simple-dynamic.sited/Sources/DynamicSite.st",
+        "scripts/channels/listdirs.st",
+        "scripts/db/sqlitesh.st",
+        "scripts/http/piparse.st",
+        "scripts/misc/fizzbuzz.st",
+        "scripts/misc/s3rootdir.st",
+        "scripts/ui/gui2filebindings.st"
+      ]
+    },
+    {
+      "repo": "bonzini/smalltalk",
+      "sha": "b2b2166789b1eb0fb73ba594fabf3ccfd21cf03d",
+      "paths": [
+        "examples/Bench.st",
+        "kernel/IdentitySet.st",
+        "packages/blox/browser/PList.st",
+        "packages/gdbm/gdbmtests.st",
+        "packages/java/java_util_zip_Inflater.st",
+        "packages/sdl/libsdl/SDL.st",
+        "packages/sunit/SUnitScript.st",
+        "packages/visualgst/Commands/WorkspaceMenus/DeleteItemCommand.st",
+        "packages/visualgst/Notification/DoItEvent.st",
+        "packages/visualgst/Undo/RenameClassUndoCommand.st"
+      ]
+    },
+    {
+      "repo": "svenvc/P3",
+      "sha": "52ee2e943208171194ec0fa5e0636ad9eea934f8",
+      "paths": [
+        "BaselineOfP3/BaselineOfP3.class.st",
+        "P3-Tests/P3ConnectionPoolTest.class.st",
+        "P3-Tests/P3SCRAMTest.class.st",
+        "P3/P3ArrayValueParser.class.st",
+        "P3/P3ConnectionClosedEvent.class.st",
+        "P3/P3ErrorOccurredEvent.class.st",
+        "P3/P3IntegerVectorValueParser.class.st",
+        "P3/P3MessageBuilder.class.st",
+        "P3/P3Polygon.class.st",
+        "P3/P3RetryConnectionEvent.class.st"
+      ]
+    },
+    {
+      "repo": "0x7CFE/llst",
+      "sha": "97ce220ca5b82d7a61c3fc114d7851606cf6666a",
+      "paths": ["image/disasm.st", "image/imageSource.st", "src/test.st"]
+    },
+    {
+      "repo": "pillar-markup/pillar",
+      "sha": "252c25cef42d2f990462596f91b27e10cd26913e",
+      "paths": ["preLoading.st", "src/Pillar-PetitPillar/PRParagraph.extension.st"]
     }
   ]
 }
