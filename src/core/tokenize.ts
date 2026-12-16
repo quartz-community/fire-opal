@@ -113,6 +113,7 @@ function continueTokenizing(
   const list = newList();
   let node = list.head;
   for (const item of stream) node = addAfter(list, node, item);
+  const pending: Pending = [];
   matchGrammar(
     text,
     list,
@@ -121,8 +122,33 @@ function continueTokenizing(
     0,
     undefined,
     { map: undefined },
+    pending,
     firstType,
   );
+  return finish(list, pending);
+}
+
+/**
+ * Tokens whose `inside` grammar is still to run: Prism tokenizes a token's inside as soon as it
+ * is made (recursing once per level of nesting); here they wait in a list, so nesting costs no
+ * stack. The result is the same: an inside is tokenized on its own text alone, and the order
+ * doesn't matter.
+ */
+type Pending = Array<[token: Token, inside: Grammar]>;
+
+function tokenizeInto(text: string, grammar: Grammar, pending: Pending): TokenStream {
+  const list = newList();
+  addAfter(list, list.head, text);
+  matchGrammar(text, list, resolve(grammar), list.head, 0, undefined, { map: undefined }, pending);
+  return toArray(list);
+}
+
+/** `list` as a stream, after tokenizing every pending inside (and the insides those make). */
+function finish(list: List, pending: Pending): TokenStream {
+  for (let entry = pending.pop(); entry; entry = pending.pop()) {
+    const [token, inside] = entry;
+    token.content = tokenizeInto(token.content as string, inside, pending);
+  }
   return toArray(list);
 }
 
@@ -139,8 +165,9 @@ export function tokenize(text: string, grammar: Grammar): TokenStream {
 function tokenizeText(text: string, grammar: Grammar): TokenStream {
   const list = newList();
   addAfter(list, list.head, text);
-  matchGrammar(text, list, resolve(grammar), list.head, 0, undefined, { map: undefined });
-  return toArray(list);
+  const pending: Pending = [];
+  matchGrammar(text, list, resolve(grammar), list.head, 0, undefined, { map: undefined }, pending);
+  return finish(list, pending);
 }
 
 /**
@@ -163,6 +190,7 @@ function matchGrammar(
   startPos: number,
   rematch: Rematch | undefined,
   noMatchFrom: NoMatchFrom,
+  pending: Pending,
   firstType = 0,
 ): void {
   for (let t = firstType; t < grammar.length; t++) {
@@ -250,12 +278,8 @@ function matchGrammar(
 
         removeRange(list, removeFrom, removeCount);
 
-        const wrapped = new Token(
-          type,
-          inside ? tokenize(matchStr, inside) : matchStr,
-          alias,
-          matchStr,
-        );
+        const wrapped = new Token(type, matchStr, alias, matchStr);
+        if (inside) pending.push([wrapped, inside]);
         currentNode = addAfter(list, removeFrom, wrapped);
 
         if (after) addAfter(list, currentNode, after);
@@ -263,7 +287,16 @@ function matchGrammar(
         if (removeCount > 1) {
           // a token was swallowed (greedy patterns only): try the earlier types again
           const nestedRematch: Rematch = { cause: causes[j]!, reach };
-          matchGrammar(text, list, grammar, currentNode.prev!, pos, nestedRematch, noMatchFrom);
+          matchGrammar(
+            text,
+            list,
+            grammar,
+            currentNode.prev!,
+            pos,
+            nestedRematch,
+            noMatchFrom,
+            pending,
+          );
           if (rematch && nestedRematch.reach > rematch.reach) rematch.reach = nestedRematch.reach;
         }
       }

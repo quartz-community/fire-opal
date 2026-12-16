@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { c } from "../../src/languages/c";
+import { tokenizerFor } from "../../src/languages/index";
 import { growth } from "../growth-helper";
 import { corpus } from "./corpus";
 import { compareLanguage, rng } from "./fuzz";
@@ -101,6 +102,19 @@ describe("C: Prism's quadratic rematch cascades", () => {
         const r = compareLanguage(unit.repeat(n), c, "c");
         expect(r.ours).toBe(r.theirs);
       }
+    });
+  }
+});
+
+// `#a #b #c …` nests one macro (and its expression, C again) per `#`. Prism recurses once per
+// level and runs out of stack at about 1,000 to 1,300 levels (docs/languages/c.md, "Stack
+// depth"); ours must not run out first, and gives Prism's tokens where Prism has any.
+describe("C: deeply nested macros", () => {
+  for (const unit of ["#a ", "\t#endif", "#if #b(x) "]) {
+    it(`${JSON.stringify(unit)} repeated: Prism's tokens, no stack overflow`, () => {
+      const r = compareLanguage(unit.repeat(500), c, "c");
+      expect(r.ours).toBe(r.theirs);
+      expect(() => tokenizerFor("c")!(unit.repeat(5000))).not.toThrow();
     });
   }
 });

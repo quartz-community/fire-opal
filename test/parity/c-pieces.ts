@@ -170,6 +170,12 @@ export const PIECES = [
   "struct __attribute__ (x)",
   "struct __attribute__",
   "enum __attribute__((a)) )) b",
+  // `\s*` after the closing `))` crosses line breaks before the name
+  "struct __attribute__((a))\nb",
+  "struct __attribute__((a))\r\nb",
+  "enum __attribute__((x))\n  y {",
+  "struct __attribute__((a, b))\n\tS;",
+  "))\nd",
   ")) c",
   "))",
   ")))",
