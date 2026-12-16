@@ -12827,5 +12827,433 @@
         "test/group_initialization.jl"
       ]
     }
+  ],
+  "fortran": [
+    {
+      "repo": "Reference-LAPACK/lapack",
+      "sha": "dd5ca4f203c0f1c479ebf6b7d73f018f75843c7a",
+      "paths": [
+        "BLAS/SRC/DEPRECATED/icamax.f",
+        "SRC/cgerq2.f",
+        "SRC/csytri2x.f",
+        "SRC/dlasd6.f",
+        "SRC/sgetsls.f",
+        "SRC/ssyevx.f",
+        "SRC/zlaqr1.f",
+        "TESTING/EIG/ddrvst2stg.f",
+        "TESTING/LIN/chkxer.f",
+        "TESTING/LIN/sget03.f"
+      ]
+    },
+    {
+      "repo": "wrf-model/WRF",
+      "sha": "e209f84a1a811424990a8f2f373a0b77c0d35f0d",
+      "paths": [
+        "chem/KPP/kpp/kpp-2.1/drv/exact.f",
+        "chem/module_data_isrpia_kmc198.F",
+        "dyn_em/couple_or_uncouple_em.F",
+        "external/fftpack/fftpack5/dfft1b.F",
+        "external/io_grib2/g2lib/addfield.F",
+        "main/convert_em.F",
+        "phys/module_ltng_iccg.F",
+        "share/set_timekeeping.F",
+        "var/external/bufr/ishrdx.f",
+        "var/external/bufr/ufbmns.f"
+      ]
+    },
+    {
+      "repo": "ElmerCSC/elmerfem",
+      "sha": "d461e10debb86e8399163ae9c403f077f12f9e50",
+      "paths": [
+        "elmerice/Solvers/m1qn3.F",
+        "mathlibs/src/blas/sasum.f",
+        "mathlibs/src/lapack/chetd2.f",
+        "mathlibs/src/lapack/csysvx.f",
+        "mathlibs/src/lapack/dlagv2.f",
+        "mathlibs/src/lapack/dsbtrd.f",
+        "mathlibs/src/lapack/slacon.f",
+        "mathlibs/src/lapack/sppcon.f",
+        "mathlibs/src/lapack/zggrqf.f",
+        "mathlibs/src/lapack/zpptri.f"
+      ]
+    },
+    {
+      "repo": "cp2k/cp2k",
+      "sha": "2602bdb077fb7e33681afbdb81dc68379cbf488a",
+      "paths": [
+        "src/accint_weights_forces.F",
+        "src/common/timings_report.F",
+        "src/farming_types.F",
+        "src/input_cp2k_atprop.F",
+        "src/motion/cell_opt.F",
+        "src/nnp_environment_types.F",
+        "src/qmmm/qmmm_types.F",
+        "src/qs_linres_nmr_shift.F",
+        "src/ri_rs/ri_rs_api.F",
+        "src/tb/qs_dftb3_methods.F"
+      ]
+    },
+    {
+      "repo": "fortran-lang/fpm",
+      "sha": "e05162c9e3889ae0e96a0bd897fed36b4c240654",
+      "paths": [
+        "example_packages/free-form/app/main.f",
+        "example_packages/free-form/src/lib.f",
+        "example_packages/preprocess_cpp_suffix/src/preprocess_cpp.fpp"
+      ]
+    },
+    {
+      "repo": "OpenFAST/openfast",
+      "sha": "2895884d2be01862173c88d70f86b358d2f1a50a",
+      "paths": [
+        "modules/nwtc-library/src/NetLib/Dierckx_FitPack/dierckx_fitpack.f",
+        "modules/nwtc-library/src/NetLib/fftpack/fftpack4.1.f",
+        "modules/nwtc-library/src/NetLib/scalapack/dlasrt2.f",
+        "modules/nwtc-library/src/NetLib/scalapack/slasrt2.f",
+        "modules/nwtc-library/src/NetLib/slatec/aaaaaa.f",
+        "modules/nwtc-library/src/NetLib/slatec/d1mach.f",
+        "modules/nwtc-library/src/NetLib/slatec/dqk61.f",
+        "modules/nwtc-library/src/NetLib/slatec/fdump.f",
+        "modules/nwtc-library/src/NetLib/slatec/i1mach.f",
+        "modules/nwtc-library/src/NetLib/slatec/j4save.f"
+      ]
+    },
+    {
+      "repo": "firemodels/fds",
+      "sha": "1083064235826f4d804ddba5dc557e0316a95784",
+      "paths": ["Utilities/Misc/turb_init/ini_kim_new.f"]
+    },
+    {
+      "repo": "grimme-lab/xtb",
+      "sha": "f6b0206379c91842015ecb8aedb67a52dfaacf41",
+      "paths": [
+        "src/david.f",
+        "src/disp/dftd3.f",
+        "src/drsp.f",
+        "src/esp.f",
+        "src/gfnff/gfnff_rab.f",
+        "src/gfnff/math.f",
+        "src/stm.f",
+        "src/surfac.f"
+      ]
+    },
+    {
+      "repo": "pymc-devs/pymc2",
+      "sha": "6b1b51ddea1a74c50d9a027741252b30810b29e0",
+      "paths": [
+        "blas/BLAS/dasum.f",
+        "lapack/double/dbdsqr.f",
+        "lapack/double/dgesc2.f",
+        "lapack/double/dlaebz.f",
+        "lapack/double/dlansy.f",
+        "lapack/double/dlarrv.f",
+        "lapack/double/dlatzm.f",
+        "lapack/double/dpoequ.f",
+        "lapack/double/dspgvx.f",
+        "lapack/double/dtgevc.f"
+      ]
+    },
+    {
+      "repo": "mapmeld/fortran-machine",
+      "sha": "5e5e6bbdab353149047971a3f872238a2a4b716e",
+      "paths": [
+        "flibs-0.9/flibs/chksys/chkcomp.f",
+        "flibs-0.9/flibs/chksys/chksys.f",
+        "flibs-0.9/flibs/chksys/syqrout.f"
+      ]
+    },
+    {
+      "repo": "QEF/q-e",
+      "sha": "61569eb480231b649c47f631df9c5c83537df461",
+      "paths": ["QEHeat/examples/example_small_H20_trajectory/reference/traj/cp.for"]
+    },
+    {
+      "repo": "fommil/netlib-java",
+      "sha": "52b3a8beb23ee98d26eb66fa67d904c704e01e45",
+      "paths": [
+        "netlib/ARPACK/dgetv0.f",
+        "netlib/BLAS/scopy.f",
+        "netlib/LAPACK/dgeqr2.f",
+        "netlib/LAPACK/dlangb.f",
+        "netlib/LAPACK/dlatmr.f",
+        "netlib/LAPACK/dstebz.f",
+        "netlib/LAPACK/sgbsv.f",
+        "netlib/LAPACK/slaed4.f",
+        "netlib/LAPACK/slasd3.f",
+        "netlib/LAPACK/sptsv.f"
+      ]
+    },
+    {
+      "repo": "nwchemgit/nwchem",
+      "sha": "76542f62b6e2be35944dd3d55ff7e601d9469142",
+      "paths": [
+        "contrib/da_rec_size.f",
+        "src/diana/dia_alloc.F",
+        "src/nwpw/band/kbpp/integrate_kbpp_band_stress_ray.F",
+        "src/smd/graveyard/smd-new/smd_leapf.F",
+        "src/tce/ccsdt_alpha_new/OFFSET_ccsdt_lr_alpha2_9_28_1.F",
+        "src/tce/ccsdt_beta/OFFSET_ccsdt_lr_beta_2_8_29_1_1.F",
+        "src/tce/ccsdt_lambda/ccsdt_lambda2_18.F",
+        "src/tce/ccsdtq_alpha_offdiag/ccsdtq_lr_alpha_15_52_4_1.F",
+        "src/tce/ccsdtq_lambda/ccsdtq_lambda2_21_2.F",
+        "src/tce/eomccsdtq/eomccsdtq_x4_7.F"
+      ]
+    },
+    {
+      "repo": "nasa/NASTRAN-95",
+      "sha": "65e29e9db7b21a02bb42e723afa74fa7635ed765",
+      "paths": [
+        "bd/dpdcbd.f",
+        "mis/alg01.f",
+        "mis/cmcase.f",
+        "mis/dumod5.f",
+        "mis/fvrs1a.f",
+        "mis/is2d8d.f",
+        "mis/mred1c.f",
+        "mis/pstamg.f",
+        "mis/shfors.f",
+        "mis/ta1c.f"
+      ]
+    }
+  ],
+  "zig": [
+    {
+      "repo": "ghostty-org/ghostty",
+      "sha": "86836ac85f02af3443454f0731b176b1b73211bf",
+      "paths": [
+        "build.zig",
+        "pkg/fontconfig/error.zig",
+        "pkg/macos/foundation/type.zig",
+        "pkg/wuffs/src/error.zig",
+        "src/benchmark/CodepointWidth.zig",
+        "src/datastruct/untouched_pool.zig",
+        "src/inspector/Inspector.zig",
+        "src/renderer/Options.zig",
+        "src/terminal/c/io.zig",
+        "src/terminal/osc/parsers/kitty_color.zig"
+      ]
+    },
+    {
+      "repo": "ziglang/zig",
+      "sha": "18ce961fca33704095d3d09ddbc34703164812d0",
+      "paths": [
+        "build.zig",
+        "doc/langref/test_defer.zig",
+        "lib/c/wchar.zig",
+        "lib/compiler_rt/rem_pio2f.zig",
+        "lib/std/coff.zig",
+        "lib/std/heap/PageAllocator.zig",
+        "lib/std/os/uefi/tables/configuration_table.zig",
+        "src/codegen/spork8/CodeGen.zig",
+        "test/behavior/hasdecl.zig",
+        "test/standalone/dep_duplicate_module/build.zig"
+      ]
+    },
+    {
+      "repo": "lightpanda-io/browser",
+      "sha": "905e50e0e10fbafdf1893a13b14adc82cc276528",
+      "paths": [
+        "build.zig",
+        "src/browser/css/MediaQuery.zig",
+        "src/browser/parser/html5ever.zig",
+        "src/browser/webapi/Node.zig",
+        "src/browser/webapi/collections/node_live.zig",
+        "src/browser/webapi/element/html/Media.zig",
+        "src/browser/webapi/element/svg/Use.zig",
+        "src/browser/webapi/net/Request.zig",
+        "src/browser/webapi/webaudio/ConvolverNode.zig",
+        "src/network/adblock/domain.zig"
+      ]
+    },
+    {
+      "repo": "tigerbeetle/tigerbeetle",
+      "sha": "d5d023ae2604145ce32c869dcae6915f3bbe32ec",
+      "paths": [
+        "build.zig",
+        "src/clients/java/ci.zig",
+        "src/clients/rust/rust_conformance.zig",
+        "src/direction.zig",
+        "src/lsm/forest_table_iterator.zig",
+        "src/lsm/timestamp_range.zig",
+        "src/stdx/benchmark/bench.zig",
+        "src/stdx/prng.zig",
+        "src/testing/cluster/network.zig",
+        "src/tigerbeetle/libtb_client.zig"
+      ]
+    },
+    {
+      "repo": "blackboardsh/electrobun",
+      "sha": "55d83bcd5fcd5ab8bd2005367d967da47782d56c",
+      "paths": [
+        "kitchen/build.zig",
+        "package/src/core/navigation_rules.zig",
+        "package/src/extractor/linux_uninstall_prompt.zig",
+        "package/src/extractor/windows_command.zig",
+        "package/src/launcher/windows_spawn.zig",
+        "package/src/ui-core/src/css/properties.zig",
+        "package/src/ui-core/src/host/electrobun_app.zig",
+        "package/src/ui-core/src/inline.zig",
+        "package/src/ui-core/src/range.zig",
+        "package/src/ui-core/src/svg.zig"
+      ]
+    },
+    {
+      "repo": "nullclaw/nullclaw",
+      "sha": "5f1cade05c19b6ecdfb9565ae3305e892e484da9",
+      "paths": [
+        "build.zig",
+        "src/bootstrap/memory_provider.zig",
+        "src/channels/max_api.zig",
+        "src/config_paths.zig",
+        "src/memory/engines/clickhouse.zig",
+        "src/memory/retrieval/temporal_decay.zig",
+        "src/providers/api_error_details.zig",
+        "src/search_base_url.zig",
+        "src/tools/browser.zig",
+        "src/tools/memory_recall.zig"
+      ]
+    },
+    {
+      "repo": "vercel-labs/native",
+      "sha": "4d47c2cfcd256e7835a31342058cb321d5c75217",
+      "paths": [
+        "build.zig.zon",
+        "examples/webview/build.zig",
+        "src/primitives/canvas/control_command_policy.zig",
+        "src/primitives/canvas/text_document_policy.zig",
+        "src/primitives/canvas/widget_semantics_tests.zig",
+        "src/runtime/clock.zig",
+        "src/runtime/shell_coordination_policy.zig",
+        "src/updater/c_api.zig",
+        "tests/ts-core/host_input_regions_e2e_tests.zig",
+        "tests/ts-core/surface_layout_e2e_tests.zig"
+      ]
+    },
+    {
+      "repo": "fairyglade/ly",
+      "sha": "746cbf6c2df5d471ef3b9e0565aa4344e1d37654",
+      "paths": [
+        "build.zig",
+        "ly-core/build.zig.zon",
+        "ly-core/src/UidRange.zig",
+        "ly-ui/build.zig",
+        "ly-ui/src/TerminalBuffer.zig",
+        "ly-ui/src/components/Label.zig",
+        "ly-ui/src/components/bigLabelLocales/fa.zig",
+        "src/Environment.zig",
+        "src/animations/DurFile.zig",
+        "src/auth.zig"
+      ]
+    },
+    {
+      "repo": "roc-lang/roc",
+      "sha": "24baf3ba40970f3975b4d51cbe73184ea031329c",
+      "paths": [
+        "build.zig.zon",
+        "src/boxy_runtime/compiled.zig",
+        "src/check/checked_ids.zig",
+        "src/check/test/issue_12873_test.zig",
+        "src/collections/RekeyingHashMap.zig",
+        "src/compile/test/issue_11175_test.zig",
+        "src/compile/test/issue_13347_test.zig",
+        "src/eval/runtime_host.zig",
+        "src/lsp/handlers/completion.zig",
+        "src/postcheck/value_rules/mod.zig"
+      ]
+    },
+    {
+      "repo": "zigtools/zls",
+      "sha": "ceb8d3f6a070cfd7b596406f799fbb693c3c92ff",
+      "paths": [
+        ".github/workflows/prepare_release_payload.zig",
+        "src/TrigramStore.zig",
+        "src/bsp.zig",
+        "src/features/hover.zig",
+        "src/print_ast.zig",
+        "tests/analysis/array.zig",
+        "tests/analysis/either.zig",
+        "tests/analysis/pointer.zig",
+        "tests/lifecycle.zig",
+        "tests/lsp_features/references.zig"
+      ]
+    },
+    {
+      "repo": "NilsIrl/dockerc",
+      "sha": "18e03306a162654b40677b3a0e40dc60c61fb328",
+      "paths": [
+        "build.zig",
+        "build.zig.zon",
+        "src/common.zig",
+        "src/dockerc.zig",
+        "src/extract_squashfs.zig",
+        "src/main.zig",
+        "src/replace.zig",
+        "src/runtimes.zig"
+      ]
+    },
+    {
+      "repo": "hexops/mach",
+      "sha": "4be8e50fc89a532878887dba002f590cc50d8e89",
+      "paths": [
+        "build.zig",
+        "examples/glyphs/App.zig",
+        "src/core/iOS.zig",
+        "src/gfx/util.zig",
+        "src/sysaudio/backends.zig",
+        "src/sysgpu/d3d12.zig",
+        "src/sysgpu/shader/Air.zig",
+        "src/sysgpu/shader/print_air.zig",
+        "src/sysgpu/sysgpu/instance.zig",
+        "src/sysgpu/sysgpu/shared_texture_memory.zig"
+      ]
+    },
+    {
+      "repo": "zml/zml",
+      "sha": "0fbc0d5eb9224f4baa958c7136397d39b3f35995",
+      "paths": [
+        "bazel/bazel.zig",
+        "bin/zml-smi/tui/pages/detail.zig",
+        "dsl/metal/builder.zig",
+        "examples/llm/models/qwen3_5_moe/inference.zig",
+        "mlir/dialects/func/test.zig",
+        "mlir/dialects/vector/vector.zig",
+        "stdx/process.zig",
+        "zml/core/kernel/fly/fly.zig",
+        "zml/kernels/moe/cute/common/mxfp8.zig",
+        "zml/kernels/paged_attention/cute/cute.zig"
+      ]
+    },
+    {
+      "repo": "riverwm/river",
+      "sha": "1f036898f232acdd88b7139e4bd80269ac9447cf",
+      "paths": [
+        "build.zig",
+        "river/DragIcon.zig",
+        "river/InputRelay.zig",
+        "river/LayerSurface.zig",
+        "river/Output.zig",
+        "river/Seat.zig",
+        "river/TextInput.zig",
+        "river/WindowManager.zig",
+        "river/XdgPopup.zig",
+        "river/XkbKeyboard.zig"
+      ]
+    },
+    {
+      "repo": "vercel-labs/fx",
+      "sha": "73f22ffd36481b950f751a25755b81297399545b",
+      "paths": [
+        ".fx/skills/zig/references/examples.zig",
+        "src/core/app/app_control_runtime.zig",
+        "src/core/compactor/progress.zig",
+        "src/core/images/image_fit/jpeg_encode.zig",
+        "src/core/mcp_host/process_door.zig",
+        "src/core/session/draft_file.zig",
+        "src/core/shared/provider_order.zig",
+        "src/core/tooling/shell_result_notice.zig",
+        "src/hooks/match.zig",
+        "src/ui/render_engine.zig"
+      ]
+    }
   ]
 }
