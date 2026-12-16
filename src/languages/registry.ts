@@ -45,6 +45,7 @@ import { definition as lang_kotlin } from "./kotlin";
 import { definition as lang_less } from "./less";
 import { definition as lang_markdown } from "./markdown";
 import { definition as lang_markup_templating } from "./markup-templating";
+import { definition as lang_purescript } from "./purescript";
 import { definition as lang_ruby } from "./ruby";
 import { definition as lang_sass } from "./sass";
 import { definition as lang_scss } from "./scss";
@@ -99,6 +100,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["less"], definition: lang_less },
   { names: ["markdown", "md"], definition: lang_markdown },
   { names: ["markup-templating"], definition: lang_markup_templating },
+  { names: ["purescript", "purs"], definition: lang_purescript },
   { names: ["ruby", "rb"], definition: lang_ruby },
   { names: ["sass"], definition: lang_sass },
   { names: ["scss"], definition: lang_scss },

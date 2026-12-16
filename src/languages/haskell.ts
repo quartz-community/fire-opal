@@ -670,6 +670,19 @@ const constant: Matcher = (text, from) => {
   return null;
 };
 
+/** Haskell's matchers (PureScript extends Haskell and reuses them). */
+export const haskellMatchers = {
+  comment,
+  char,
+  string,
+  number,
+  infix,
+  operator,
+  hvariable,
+  constant,
+  moduleNameEnd,
+};
+
 const dot = (): Grammar => ({ punctuation: { match: literal(".") } });
 
 export const haskell: Grammar = {
