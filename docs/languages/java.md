@@ -80,9 +80,16 @@ Each planted alone, the suite run, the file restored from a copy:
 | text block's `[ \t]*` taking any whitespace                               | `triple-quoted-string[0]`, tokens with other whitespace      |
 | one memo for strings and text blocks (`"java-string"` for both)           | long random input                                            |
 | number: word skipped before its first digit is tested                     | `number[0]`, tokens, corpus                                  |
+| `{@code` without the `\s+` after it (`{@codex y}` a code section)         | `doc-comment > code-section[0]`, tokens                      |
+| `(?!<code>)` tested past whitespace (`<pre> <code>` skipped)              | `doc-comment > code-section[1]`, tokens                      |
+| javadoc `parameter`: jumping to the next line start past `\n` only        | `doc-comment > parameter[0]` (Java and TypeScript), tokens   |
 | one memo for `{@code}` bodies and code-line star runs                     | not caught: equivalent (different texts)                     |
 | one memo for lowercase and capital segment chains                         | not caught: equivalent (below)                               |
 | class-name[0]'s hand memo storing a segment's result before its own check | not caught: equivalent (below)                               |
+
+The first two survived a review (no piece had a non-space right after `{@code`, or whitespace
+between `<pre>` and `<code>`): pieces `{@codex y}`, `{@code{x} }`, `<pre> <code>x</code></pre>`,
+`<tt> <code>` were added and catch them now.
 
 The last three survive because they can't change a result:
 
@@ -97,7 +104,17 @@ The last three survive because they can't change a result:
 
 ## Growth
 
-`scripts/growth.ts java 8 400`: 0 of 811 inputs grow faster than 8x. Before the fix the search
+`scripts/growth.ts java 8 400`: 4 of 821 inputs grow faster than 8x, all Prism's rematch
+cascades (below), as quadratic in Prism and no slower than Prism (REVIEW in `check-language.ts`):
+
+```
+"\"\"\"\n\""                             ours  17.8x  1061 ms   Prism  53.0x 11472 ms
+"\"\"\"\n\"/**"                          ours  12.6x   132 ms   Prism  12.0x   115 ms
+"10l&#60;\"\"\"\n\"/**"                  ours  15.3x   124 ms   Prism  15.8x   114 ms
+"AB\"\"\"\n\"/**"                        ours  14.3x    87 ms   Prism  14.1x    86 ms
+```
+
+Before the cascade pieces were added it found 0 of 811. Before the number fix the search
 found `3d` (and `2f`, `10L`, …) repeated: a long word of numbers is one number at a time, each
 from a new fragment, and the number matcher skipped the whole word before testing its first
 digit (ours 16x, 148 ms at 16k; Prism linear). It tests first now.
@@ -135,19 +152,48 @@ rematch finds the next text block, the next string swallows it, and so on. The e
 Prism's algorithm step for step, so the number of matcher calls grows quadratically (160k →
 2.56M calls for `"""\n"` with text blocks and strings alone, 4k → 16k):
 
-| Input repeated | ours         | Prism          |
-| -------------- | ------------ | -------------- |
-| `"""\n"`       | 64 → 1094 ms | 266 → 12499 ms |
-| `"""\n'"`      | 45 → 793 ms  | 179 → 8593 ms  |
-| `"'"""\n`      | 36 → 612 ms  | 181 → 8573 ms  |
-| `"""\n"'`      | 36 → 620 ms  | 178 → 8892 ms  |
+| Input repeated     | ours         | Prism          |
+| ------------------ | ------------ | -------------- |
+| `"""\n"`           | 64 → 1094 ms | 266 → 12499 ms |
+| `"""\n'"`          | 45 → 793 ms  | 179 → 8593 ms  |
+| `"'"""\n`          | 36 → 612 ms  | 181 → 8573 ms  |
+| `"""\n"'`          | 36 → 620 ms  | 178 → 8892 ms  |
+| `"""\n" `          | 60 → 1087 ms | 316 → 12789 ms |
+| `"""\r\n"`         | 87 → 1510 ms | 430 → 14051 ms |
+| `"""\n"*/`         | 29 → 422 ms  | 167 → 8991 ms  |
+| `"""\n"/** <pre>x` | 63 → 1060 ms | 420 → 24671 ms |
+
+With a doc comment in the cascade, Prism is quadratic for a second reason: the doc comment (not
+greedy, the first token type) runs to the end of the text, a later text block or string swallows
+it, the rematch makes the next doc comment, again to the end of the text, and its javadoc is
+tokenized again each time. Tokenizing a suffix of the text again is Prism's algorithm, so ours is
+quadratic there too, as fast as Prism (tokens tested in `test/parity/java.test.ts`). Timings from
+one run on a busy machine, as are the last four rows above (in it, `"""\n"` took 49 → 866 ms,
+Prism 233 → 11548 ms), 4k → 16k, best of 3:
+
+| Input repeated       | ours        | Prism       |
+| -------------------- | ----------- | ----------- |
+| `"""\n"/**`          | 25 → 232 ms | 20 → 219 ms |
+| `"""\n"/**{@code a ` | 29 → 461 ms | 27 → 548 ms |
+| `"""\n"/** @see Ab.` | 49 → 838 ms | 46 → 745 ms |
+| `"/**"""\n`          | 16 → 225 ms | 15 → 218 ms |
+
+These were 2.5x slower than Prism (`"""\n"/**`: ours 18 → 279 ms, Prism 8.6 → 111 ms in
+the reviewer's run): javadoc's `parameter` (javadoclike's, in `typescript.ts`) tried every
+position of the doc comment through `search`; it jumps from one line start to the next now
+(80% of the time before, the same tokens).
+
+`scripts/growth.ts` repeats pieces and random pairs and triples of them: with about 450 pieces,
+a text block opener next to a lone `"` almost never came up, so it found none of these. The
+pieces `"""\n"` and `"""\n"/**` are there for it now (it reports them and the
+combinations they start: REVIEW, these cascades).
 
 ## Speed
 
 `scripts/check-language.ts java` (169 corpus files, 1.27 MB):
 
 ```
-{"language":"java","files":169,"chars":1271338,"coldMs":{"ours":140.3,"prism":72.5},"warmMs":{"ours":69.5,"prism":45},"warmRatio":1.54}
+{"language":"java","files":169,"chars":1271338,"coldMs":{"ours":127.7,"prism":73.5},"warmMs":{"ours":73.7,"prism":45.3},"warmRatio":1.63}
 ```
 
 Within 2x of Prism warm. Not profiled further.
@@ -156,6 +202,8 @@ Within 2x of Prism warm. Not profiled further.
 
 - `src/languages/typescript.ts`: `javadocParameter` is now exported (one word), so javadoc reuses
   javadoclike's `parameter` matcher instead of a copy.
+  It also jumps from one line start to the next instead of trying every position (see Growth:
+  same tokens, TypeScript's suite passes; a planted `\n`-only jump fails both suites).
 - javadoc is built in `java.ts` and not registered as a language (see above). A later `javadoc`
   module would register `javadoc` from here; Java's suite would then stop at it (its patterns
   would need that language's suite).

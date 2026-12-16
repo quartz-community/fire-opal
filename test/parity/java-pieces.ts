@@ -75,6 +75,11 @@ export const PIECES = [
   "{@code x }",
   "{@code {a} }",
   "{@code }",
+  // `\s+` after `@code`: a word character or a brace right after it is no code section
+  "/** {@codex y} */",
+  "{@codex y}",
+  "{@code{x} }",
+  "{@code",
   "{@literal x}",
   "{@link Foo}",
   "{@link #bar()}",
@@ -115,6 +120,11 @@ export const PIECES = [
   "<code><code>x</code>",
   "<pre>\n * int x;\n * </pre>",
   "<pre>{@code x}</pre>",
+  // `(?!<code>)` right after the tag: with whitespace between, `<code>` is the section's start
+  "/** <pre> <code>x</code></pre> */",
+  "<pre> <code>x</code></pre>",
+  "<pre>\n<code>x</code>\n</pre>",
+  "<tt> <code>",
   "<tt>Foo</tt>",
   "<tt>",
   "</tt>",
@@ -156,6 +166,9 @@ export const PIECES = [
   '"""\n\\\n"""',
   '"""\n\\',
   '"""\r\nx"""',
+  // Prism's rematch cascade (docs/languages/java.md, "Growth"): repeated by scripts/growth.ts
+  '"""\n"',
+  '"""\n"/**',
   // chars
   "'a'",
   "'\\n'",

@@ -74,7 +74,20 @@ describe("Java: tokenizing time grows linearly", () => {
 // block found before it, and the rematch finds the next text block, which the next string
 // swallows, and so on. The engine runs Prism's algorithm step for step, so these stay quadratic:
 // the tokens must be Prism's (timings in docs/languages/java.md, not tested here).
-const CASCADES = ['"""\n"', '"""\n\'"', '"\'"""\n', '"""\n"\''];
+// A doc comment (not greedy) in the cascade runs to the end of the text, so its javadoc is
+// tokenized again at each step: quadratic in Prism too.
+const CASCADES = [
+  '"""\n"',
+  '"""\n\'"',
+  '"\'"""\n',
+  '"""\n"\'',
+  '"""\n"/**',
+  '"""\n"/**{@code a ',
+  '"""\n"/** @see Ab.',
+  '"/**"""\n',
+  '"""\n"/** <pre>x',
+  '"""\r\n"',
+];
 
 describe("Java: Prism's quadratic rematch cascades", () => {
   for (const unit of CASCADES) {

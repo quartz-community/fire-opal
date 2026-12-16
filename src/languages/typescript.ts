@@ -11,12 +11,13 @@ import {
   isIdPartLoose,
   isIdStart,
   isLineStart,
+  isLineTerminator,
   isSpace,
   isWord,
   skipSpace,
 } from "../core/chars";
 import type { Grammar, Matcher, Pattern } from "../core/grammar";
-import { oneOf, search, words } from "../core/match";
+import { oneOf, words } from "../core/match";
 import { identEnd, jsMatchers as js } from "./javascript";
 import { tagKeyword, TS_KEYWORDS } from "./jsdoc";
 
@@ -41,28 +42,41 @@ export function angleEnd(text: string, i: number, depth = 3): number {
   }
 }
 
-/** javadoclike's `parameter`: `(^[\t ]*(?:\/{3}|\*|\/\*\*)\s*@(?:arg|arguments|param)\s+)\w+` (m) */
-export const javadocParameter: Matcher = (text, from) =>
-  search(text, from, (s) => {
-    if (!isLineStart(text, s)) return null;
+const PARAM_MARKERS = ["///", "*", "/**"];
+const PARAM_TAGS = ["arg", "arguments", "param"];
+
+/**
+ * javadoclike's `parameter`: `(^[\t ]*(?:\/{3}|\*|\/\*\*)\s*@(?:arg|arguments|param)\s+)\w+` (m).
+ * Only line starts can begin a match: the loop jumps from one to the next (a doc comment that
+ * runs to the end of the text is tokenized again at each step of a rematch cascade).
+ */
+export const javadocParameter: Matcher = (text, from) => {
+  const n = text.length;
+  for (let s = from; s <= n; s++) {
+    if (!isLineStart(text, s)) {
+      while (s < n && !isLineTerminator(text.charCodeAt(s))) s++;
+      if (s >= n) return null;
+      continue; // s + 1 is a line start
+    }
     let k = s;
-    while (k < text.length && (text.charCodeAt(k) === 0x20 || text.charCodeAt(k) === 0x09)) k++;
-    for (const marker of ["///", "*", "/**"]) {
+    while (k < n && (text.charCodeAt(k) === 0x20 || text.charCodeAt(k) === 0x09)) k++;
+    for (const marker of PARAM_MARKERS) {
       if (!text.startsWith(marker, k)) continue;
       const at_ = skipSpace(text, k + marker.length);
       if (!is(text, at_, "@")) continue;
-      for (const tag of ["arg", "arguments", "param"]) {
+      for (const tag of PARAM_TAGS) {
         if (!text.startsWith(tag, at_ + 1)) continue;
         const e = at_ + 1 + tag.length;
         if (!isSpace(at(text, e))) continue;
         const q = skipSpace(text, e);
         let w = q;
-        while (w < text.length && isWord(text.charCodeAt(w))) w++;
+        while (w < n && isWord(text.charCodeAt(w))) w++;
         if (w > q) return { index: q, length: w - q };
       }
     }
-    return null;
-  });
+  }
+  return null;
+};
 
 /** javadoclike (as TypeScript's doc comments have it). */
 const javadoclike: Grammar = {
