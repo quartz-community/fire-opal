@@ -11,6 +11,7 @@ import { jsx, jsxHook, tsx } from "./jsx";
 import { markup, xml } from "./markup";
 import { sql } from "./sql";
 import { typescript } from "./typescript";
+import type { LanguageDefinition } from "./definition";
 import { REGISTRY } from "./registry";
 
 /**
@@ -42,8 +43,8 @@ export const languages: Record<string, Grammar> = {
   tsx,
 };
 
-/** After-tokenize hooks of the languages in the registry, by every name of theirs. */
-const hooks: Record<string, (tokens: TokenStream) => void> = {};
+/** The definitions of the languages in the registry, by every name of theirs. */
+const definitions: Record<string, LanguageDefinition> = {};
 
 // the languages that are modules of their own (src/languages/registry.ts, generated), after
 // these: none of the above is built on them
@@ -51,7 +52,7 @@ for (const { names, definition } of REGISTRY) {
   for (const name of names) {
     if (Object.hasOwn(languages, name)) throw new Error(`language name "${name}" registered twice`);
     languages[name] = definition.grammar;
-    if (definition.hook) hooks[name] = definition.hook;
+    definitions[name] = definition;
   }
 }
 
@@ -66,8 +67,10 @@ export function grammarFor(name: string): Grammar | undefined {
  * JavaScript's and TypeScript's first stage runs in one pass (src/fast/javascript.ts).
  */
 export function tokenizeWithHooks(text: string, grammar: Grammar, language: string): TokenStream {
-  const tokens =
-    grammar === languages.javascript
+  const definition = Object.hasOwn(definitions, language) ? definitions[language] : undefined;
+  const tokens = definition?.tokenize
+    ? definition.tokenize(text, language)
+    : grammar === languages.javascript
       ? tokenizeJs(text)
       : grammar === languages.typescript
         ? tokenizeTs(text)
@@ -77,7 +80,7 @@ export function tokenizeWithHooks(text: string, grammar: Grammar, language: stri
     jsTemplates(tokens, { grammarFor, tokenizeWithHooks, javascript: languages.javascript! });
   }
   if (language === "jsx" || language === "tsx") jsxHook(tokens);
-  hooks[language]?.(tokens);
+  definition?.hook?.(tokens, language);
   return tokens;
 }
 

@@ -283,6 +283,26 @@ export function paritySuite(suite: Suite): void {
         check(mutateSpaces(random, randomText(random, pieces, length * 2)), "text", skipped);
     });
 
+    // every other name Prism knows the language by: hooks see the fence's name (`env.language`),
+    // so an alias can tokenize differently (markup-templating's placeholders apply to the id only)
+    const aliases = Object.keys(languages).filter(
+      (n) => n !== suite.prism && languages[n] === suite.grammar,
+    );
+    if (aliases.length) {
+      it(`under its other names (${aliases.join(", ")})`, () => {
+        const random = rng(45);
+        const pieces = suite.languagePieces ?? suite.pieces;
+        for (const alias of aliases) {
+          for (let n = 0; n < Math.max(200, cases / 10); n++) {
+            const text = randomText(random, pieces, length * 2);
+            const r = compareLanguage(text, suite.grammar, alias);
+            if (!r.same)
+              expect({ alias, text, tokens: r.ours }).toEqual({ alias, text, tokens: r.theirs });
+          }
+        }
+      });
+    }
+
     // long texts: the index and memoized scans only start on texts of 256 characters or more,
     // and record after 64 steps (shorter inputs never reach them)
     it("on long random input", () => {
