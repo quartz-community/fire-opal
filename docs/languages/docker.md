@@ -37,27 +37,38 @@ it has no hook and uses no other language. Two top-level patterns, both greedy w
 Each planted alone in a copy, the suite run, the file restored with `cp`
 (`--reporter=verbose`, failing tests listed):
 
-| Bug                                                                | Caught by                                                      |
-| ------------------------------------------------------------------ | -------------------------------------------------------------- |
-| backtracking: `HEALTHCHECK` without the `(?:OPT SP)*` before `CMD` | `keyword[0]`, tokens on random input, long input, corpus       |
-| lookbehind: `comment`'s `^[ \t]*` allowed to start before `from`   | `comment[0]`, `instruction > comment[0]`                       |
-| escape: `\\.` in a bare option value takes a line terminator       | `options[0]`, `options > string[1]`, tokens                    |
-| case folding: `AS` matched in upper case only                      | `keyword[1]`, tokens (and the corpus)                          |
-| line terminator: instruction body stops at U+2028/U+2029           | `instruction[0]`, tokens                                       |
-| one memo for both quote kinds                                      | tokens on random and long random input                         |
-| SP without its SBS after blanks                                    | `options[0]`, `keyword[0]`, `keyword[1]`, `keyword[2]`, tokens |
-| `\\(?:\r\n\|…)` taking only the `\r`                               | `string[0]` (both), `options[0]`, tokens                       |
-| no retry without `ONBUILD SP` in `^(?:ONBUILD SP)?`                | `options[0]`, tokens                                           |
-| `(?=\s)` tested as `[ \t]`                                         | `instruction[0]`, tokens                                       |
-| `${…}` body takes `\`                                              | `variable[0]`, tokens                                          |
-| SBS loop without nested `\\[\r\n]`                                 | `options[0]`, `keyword[0]`, tokens                             |
-| `FROM` without `(?!--)`                                            | `keyword[1]`, tokens                                           |
+| Bug                                                                    | Caught by                                                            |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| backtracking: `HEALTHCHECK` without the `(?:OPT SP)*` before `CMD`     | `keyword[0]`, tokens on random input, long input, corpus             |
+| lookbehind: `comment`'s `^[ \t]*` allowed to start before `from`       | `comment[0]`, `instruction > comment[0]`                             |
+| escape: `\\.` in a bare option value takes a line terminator           | `options[0]`, `options > string[1]`, tokens                          |
+| case folding: `AS` matched in upper case only                          | `keyword[1]`, tokens (and the corpus)                                |
+| line terminator: instruction body stops at U+2028/U+2029               | `instruction[0]`, tokens                                             |
+| one memo for both quote kinds                                          | tokens on random and long random input                               |
+| SP without its SBS after blanks                                        | `options[0]`, `keyword[0]`, `keyword[1]`, `keyword[2]`, tokens       |
+| `\\(?:\r\n\|…)` taking only the `\r`                                   | `string[0]` (both), `options[0]`, tokens                             |
+| no retry without `ONBUILD SP` in `^(?:ONBUILD SP)?`                    | `options[0]`, tokens                                                 |
+| `(?=\s)` tested as `[ \t]`                                             | `instruction[0]`, tokens                                             |
+| `${…}` body takes `\`                                                  | `variable[0]`, tokens                                                |
+| SBS loop without nested `\\[\r\n]`                                     | `options[0]`, `keyword[0]`, tokens                                   |
+| `FROM` without `(?!--)`                                                | `keyword[1]`, tokens                                                 |
+| `${…}` body takes `'`                                                  | `variable[0]`, tokens                                                |
+| case folding with Unicode `toLowerCase` (U+212A to `k`, U+0130 to `i`) | `instruction[0]`, `options[0]`, `keyword[0]` to `keyword[2]`, tokens |
 
-All were caught with the first set of pieces.
+All but the last two were caught with the first set of pieces. A review found those two
+surviving: no piece had an apostrophe inside `${`, and none had a non-ASCII letter that Unicode
+lowercases onto an ASCII one (`WOR\u212ADIR`, `ENTRYPO\u0130NT` are plain text in Prism, since
+`/i` without `u` folds ASCII only). Pieces `${a'}`, `${'}`, `${a'b}` and instruction words with
+U+212A or U+0130 in place of `K`/`I` (`HEALTHCHECK`, `ONBUILD`, `WORKDIR`, `ENTRYPOINT`,
+`MAINTAINER`, `STOPSIGNAL`) now catch both. `CMD`, `NONE` and `AS` have no `k` or `i`, so no
+other non-ASCII character can fold onto them under `toLowerCase` (U+017F folds only to itself).
 
 ## Growth
 
-- `check-language.ts` growth search: 0 of 586 inputs grow faster than 8x.
+- `check-language.ts` growth search: 0 of 586 inputs grow faster than 8x. With the review's
+  pieces (601 inputs), one run flagged `"'\\\nENV\n"` repeated (ours 9.0x, 7 ms at ~16k):
+  timer noise at that size; rechecked at 16k/64k/256k it is linear (ours 29.9/26.4/86.0 ms,
+  Prism 14.8/11.7/115.6 ms, best of three).
 - Hand probe 1: every unit of one to three of 22 atoms (`"`, `'`, `#`, `\n`, `\\`, `\\\n`,
   `RUN `, ` `, `$`, `${`, `--a=`, `=`, `FROM `, `HEALTHCHECK `, `a`, `\r`, U+2028, `\t`, ` #`,
   `\\\n#`, `--a="`, `AS`), alone and after `RUN ` / `\nRUN ` (32,922 units): tokens equal to
