@@ -28,5 +28,9 @@ describe("MATLAB: tokenizing time grows linearly", () => {
     // pattern over the rest of the line
     "parenthesized strings holding a percent sign": "('%')",
     "transposes, strings and percent signs": "a' '%",
+    // strings closed on a doubled quote's first half, then an unclosed block comment opener (Prism
+    // is about cubic) or a percent sign (quadratic)
+    "strings closed on a doubled quote and block comment openers": "'x''%{",
+    "strings closed on a doubled quote and percent signs": "'x''%",
   });
 });

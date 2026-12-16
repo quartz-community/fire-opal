@@ -156,4 +156,12 @@ export const PIECES = [
   "h = @(t) t.^2 ...\n  + 1;\n",
   "%{\n  multi\n%}\n",
   "for k = 1:numel(v)\n",
+  // long lines: the string scan's memo starts on texts of 256 characters or more and records
+  // after 64 steps, so a second scan reaches positions a first one recorded only on long lines
+  "a".repeat(70),
+  "'" + "a".repeat(70),
+  "''" + "b".repeat(70),
+  "'''" + "c".repeat(100),
+  " " + "d".repeat(70) + "''",
+  "%{'}% " + "e".repeat(70),
 ];

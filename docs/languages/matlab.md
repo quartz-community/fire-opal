@@ -48,9 +48,24 @@ run, and the file restored from the copy (`cp`, compared with `cmp`):
 | U+2028 ends a string (line-terminator rule: only CR and LF do)        | `string[0]`, random tokens (all three kinds)             |
 | exponent only with a lower-case `e` (case rule)                       | `number[0]`, random tokens (all three kinds), real files |
 
+A review planted more, in the string memo's hit path (a second scan reaching positions a first
+one recorded). The first pieces never reached it: a hit needs a text of 256 characters or more and
+two scans of over 64 steps on one line, and the pieces made short lines. Witnesses (each padded
+past 256 characters with `z ` repeated after a line break), all now caught by the long-line pieces
+at the end of `test/parity/matlab-pieces.ts`:
+
+| Bug (on a memo hit)                                                 | Witness                                                                                | Caught by                         |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------- |
+| H: the stored last doubled quote ignored (no fallback)              | `x %{'}% ` + 71 `a` + `''` + 70 `b` + `''c` (the comment hides the first scan's start) | long random tokens                |
+| I: the stored doubled quote taken even before the reader's position | `'''` + 100 `a`: empty string tokens after `''`                                        | random tokens (all three kinds)   |
+| K: a stored closing quote off by one (`close = v + 1`)              | H's witness with `'c` in place of `''c`                                                | random tokens (all three kinds)   |
+| J: H, with the memo from the first step instead of the 65th         | H's witness                                                                            | random tokens, long random tokens |
+
+The matcher test (`string[0]`) can't catch these: a hit needs two scans in one tokenize.
+
 ## Growth
 
-`scripts/growth.ts matlab` (via `check-language`): 0 of 546 inputs grow faster than 8x. Rematch
+`scripts/growth.ts matlab` (via `check-language`): 0 of 550 inputs grow faster than 8x. Rematch
 cascades probed by hand (openers of different kinds repeated), ours at 64k / 256k / 1M
 characters and Prism at 64k (ms, one run each, best of three):
 
@@ -68,11 +83,26 @@ characters and Prism at 64k (ms, one run each, best of three):
 | `'%'`      | 5.2 / 23.6 / 135.9   | 0.1       |
 | `'''`      | 2.9 / 14.6 / 77.5    | 0.1       |
 | `'%\n`     | 7.6 / 42.5 / 176.6   | 6.1       |
+| `'x''%{`   | 10.2 / 56.2 / 216.0  | see below |
+| `'x''%`    | 11.7 / 57.0 / 243.1  | 272.8     |
+| `'x''`     | 8.9 / 55.8 / 216.1   | 5.0       |
 
 All of ours are linear. Prism is quadratic on the unclosed `%{` ones (its lazy body scans to the
 end at each `%{`, and again in every rematch after a string swallows a comment) and on the
-strings that swallow line comments (`('%')`, `a' '%`): those are in `test/parity/matlab.test.ts`
-(`growth`).
+strings that swallow line comments (`('%')`, `a' '%`, `'x''%`): those are in
+`test/parity/matlab.test.ts` (`growth`).
+
+`'x''%{` repeated (a string closed on a doubled quote's first half, then an unclosed `%{`) is
+worse than quadratic in Prism, about cubic: 2k / 4k / 8k / 16k characters take 10.1 / 73.7 /
+508.6 / 4,055 ms (64k not measured). Each `%{` scans to the end, the line comment it leaves
+swallows the rest of the line, and the strings' rematches run both again. Ours is linear (16k:
+1.9 ms); it is in the growth test.
+
+`'x''` repeated grows a little faster than linear for us at the larger sizes (16k / 64k / 256k /
+1M: 2.6 / 8.9 / 55.8 / 216.1 ms, x3.4, x6.3, x3.9; a review measured x6.2, x5.7, x4.6), as `'x''%`
+does, while Prism is about linear on it (64k: 5.0 ms). Its strings are short (`'x'''`, never 64
+steps), so no memo is involved: it is the engine's per-token cost and the garbage collector at
+these sizes. Under the 8x gate and close to Prism's times; noted, not changed.
 
 `'%'` and `'''` repeated are one string token of the whole line, which Prism's regex finds in one
 native pass (0.1 ms); ours is linear but slower (the occurrence table of `'`, and the string
@@ -83,7 +113,7 @@ rematch cases.
 ## Speed
 
 `check-language` (225 real files, 110k characters):
-`warmMs: ours 4.1, prism 4.1, warmRatio 1.01` (cold: ours 24.6, prism 15.8).
+`warmMs: ours 4.4, prism 4.5, warmRatio 0.97` (cold: ours 21.5, prism 16.4).
 
 ## For a reviewer
 
