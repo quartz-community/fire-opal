@@ -7,6 +7,11 @@ import path from "node:path";
 // !important, operators, hex colours, colour names, rgb()/hsl(), escapes, units, numbers,
 // functions, punctuation, case, line breaks and U+00A0.
 export const PIECES = [
+  " i",
+  " S",
+  "a i",
+  '"u.png"',
+  "'v'",
   " ",
   "  ",
   "\t",

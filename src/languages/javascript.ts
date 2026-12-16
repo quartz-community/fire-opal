@@ -1322,6 +1322,14 @@ const consoleMatcher: Matcher = (text, from) => {
 
 export const javascript: Grammar = {};
 
+/** Parts the js-templates hook reuses (prism-js-templates.js reads them from the grammar). */
+export const templateParts = {
+  /** The interpolation pattern without its inside: `((?:^|[^\\])(?:\\{2})*)\$\{…\}`. */
+  interpolation: (text: string, from: number) => interpolation(text, from),
+  /** `^\$\{|\}$`, aliased `punctuation`. */
+  interpolationPunctuation: undefined as unknown as Pattern,
+};
+
 const interpolationGrammar: Grammar = {
   "interpolation-punctuation": { match: interpolationPunctuationMatcher(), alias: "punctuation" },
   rest: javascript,
@@ -1335,6 +1343,10 @@ function interpolationPunctuationMatcher(): Matcher {
     return last >= from && is(text, last, "}") ? { index: last, length: 1 } : null;
   };
 }
+
+templateParts.interpolationPunctuation = interpolationGrammar[
+  "interpolation-punctuation"
+] as Pattern;
 
 const templateLiteral: Pattern = {
   match: anywhere(templateEnd),

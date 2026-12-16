@@ -72,5 +72,8 @@ compares it with Obsidian's bundle (identical for all 400 language names).
 - JSON `/*/*"a` repeated is quadratic (a rematch cascade in Prism's algorithm itself: 64k
   characters, Prism 9.5 s, ours 88 ms). Fixing it needs a single-pass JSON stage that reproduces
   the cascade's result.
-- JavaScript's tagged templates (`` css`…` ``, `` html`…` ``, …) are highlighted with the
-  embedded language by the js-templates hook; that waits for CSS, markup, GraphQL and SQL.
+- JavaScript's tagged templates are highlighted with their language by the js-templates hook
+  (`src/languages/js-templates.ts`): CSS, HTML and SVG work; GraphQL and SQL wait for those
+  languages (their parity inputs are skipped and counted).
+- Inner patterns (inside tokens) are compared with their own regexes too: the suite walks our
+  grammar and Prism's side by side, and stops at another language (it has its own suite).

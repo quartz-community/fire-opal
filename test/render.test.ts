@@ -10,6 +10,11 @@ import { toHast } from "../src/render";
 import rehypeHighlight from "../src/rehype";
 import { oracle } from "./parity/oracle";
 import { randomText, rng } from "./parity/fuzz";
+import { tokenizerFor } from "../src/languages";
+import { hasToken } from "./parity/suite";
+import { PIECES as CSS } from "./parity/css-pieces";
+import { PIECES as MARKUP } from "./parity/markup-pieces";
+import { PIECES as JS } from "./parity/javascript-pieces";
 
 const parse = (html: string) => unified().use(rehypeParse, { fragment: true }).parse(html);
 
@@ -28,6 +33,28 @@ function ourHtml(code: string, language: string): string {
 }
 
 describe("rendering", () => {
+  for (const [language, pieces] of [
+    ["css", CSS],
+    ["markup", MARKUP],
+    ["javascript", JS],
+  ] as const) {
+    it(`writes the same HTML as Prism's highlight (${language})`, () => {
+      const random = rng(5);
+      const run = tokenizerFor(language)!;
+      for (let n = 0; n < 2000; n++) {
+        const code = randomText(random, pieces, 12);
+        // tagged templates wait for the js-templates hook
+        if (language === "javascript" && hasToken(run(code), "embedded-code")) continue;
+        const ours = toHtml(
+          parse(
+            toHtml({ type: "root", children: toHast(run(code), language, { tokenTypes: false }) }),
+          ),
+        );
+        expect({ code, html: ours }).toEqual({ code, html: prismHtml(code, language) });
+      }
+    });
+  }
+
   it("writes the same HTML as Prism's highlight", () => {
     const random = rng(1);
     const pieces = ['{"a": 1}', "[true, null]", "&", "<", " ", "//x\n", '"s"', " ", "\n"];

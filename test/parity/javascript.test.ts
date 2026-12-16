@@ -8,10 +8,11 @@ paritySuite({
   also: [["jsdoc", jsdoc]],
   pieces: PIECES,
   // without the tags: inputs with a tagged template are skipped
-  languagePieces: PIECES.slice(0, PIECES.indexOf("css`a{}`")),
+  // tagged templates in languages that aren't here yet (GraphQL, SQL) are left out
+  languagePieces: PIECES.filter((p) => !/\b(?:gql|graphql|sql)\b/.test(p)),
   files,
-  // tagged templates (css`…`, html`…`, …) are highlighted with the embedded language by a hook:
-  // left out until those languages are here
+  // tagged templates in a language that isn't here yet (gql`…`, sql`…`) keep their
+  // embedded-code token (Obsidian highlights them): left out until those languages are here
   skip: (tokens) => hasToken(tokens, "embedded-code"),
   cases: 10000,
 });

@@ -37,6 +37,14 @@ const CSS_CASES: Record<string, string> = {
   "an at-rule at every unit": "@a;",
 };
 
+const MARKUP_CASES: Record<string, string> = {
+  // an attribute name can hold `<`: without a `>`, every `<` started a tag scanning to the end
+  "tags without a >": "<a ",
+  "prologs without ?>": "<? ",
+  "comments without -->": " [ x ]<!--",
+  "CDATA without ]]>": "  <![CDATA[",
+};
+
 function growth(language: string, cases: Record<string, string>) {
   const run = tokenizerFor(language)!;
   for (const [name, unit] of Object.entries(cases)) {
@@ -61,4 +69,8 @@ describe("JavaScript: tokenizing time grows linearly on Prism's quadratic inputs
 
 describe("CSS: tokenizing time grows linearly on Prism's quadratic inputs", () => {
   growth("css", CSS_CASES);
+});
+
+describe("markup: tokenizing time grows linearly on Prism's quadratic inputs", () => {
+  growth("markup", MARKUP_CASES);
 });

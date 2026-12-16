@@ -4,7 +4,7 @@ export class Token {
   readonly length: number;
   constructor(
     readonly type: string,
-    readonly content: string | TokenStream,
+    public content: string | TokenStream,
     readonly alias: string | string[] | undefined,
     matched: string,
   ) {

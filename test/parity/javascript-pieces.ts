@@ -6,6 +6,22 @@ import path from "node:path";
 // strings, template strings with nested ${…}, regex literals with classes and flags, comments,
 // doc comments and their tags, parameters, imports and exports, operators, line breaks.
 export const PIECES = [
+  // TypeScript keywords (jsdoc's type expressions use them)
+  "keyof",
+  "readonly",
+  "declare",
+  "abstract",
+  "is",
+  "require",
+  "infer",
+  "asserts",
+  "namespace",
+  "module",
+  "type",
+  "type {",
+  "[a",
+  "[a.b=1]",
+  "=1]",
   " ",
   "  ",
   "\t",
@@ -183,6 +199,10 @@ export const PIECES = [
   ',"k":',
   // tagged templates (their matchers; the hook that highlights them waits for the languages)
   "css`a{}`",
+  "css`a{color:${c}}`",
+  "html`<p class=${x}>${y}</p>`",
+  "svg`<g>${`<a>`}</g>`",
+  "styled.p`${(p) => p.c};`",
   "styled.div`x`",
   "styled(B).attrs(a)`x`",
   "css.global`x`",

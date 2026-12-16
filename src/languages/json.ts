@@ -1,5 +1,5 @@
 // prism-json.js
-import { at, isBoundary, isDigit, isLineTerminator, lineEnd, skipSpace } from "../core/chars";
+import { at, isBoundary, isDigit, isLineTerminator, skipSpace } from "../core/chars";
 import type { Grammar, Matcher } from "../core/grammar";
 import { nextBlockClose, nextLineEnd } from "../core/textindex";
 import { afterStartOrAt, literal, oneOf, words } from "../core/match";

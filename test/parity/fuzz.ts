@@ -3,6 +3,7 @@
 import type { Grammar, Match, Pattern } from "../../src/core/grammar";
 import { Token, type TokenStream } from "../../src/core/token";
 import { tokenize } from "../../src/core/tokenize";
+import { grammarFor, tokenizerFor } from "../../src/languages";
 import { type Canonical, oracle, oracleTokens } from "./oracle";
 
 /** A small seeded PRNG (mulberry32), so a failing case can be reproduced from its seed. */
@@ -35,9 +36,16 @@ export function canonical(stream: TokenStream | string): Canonical[] {
   });
 }
 
-/** Ours and Obsidian's tokens for `code`, as JSON, and whether they agree. */
+/**
+ * Ours and Obsidian's tokens for `code`, as JSON, and whether they agree: with the hooks of the
+ * language name (as Quartz runs it), or with the engine alone for a grammar that isn't one.
+ */
 export function compareLanguage(code: string, grammar: Grammar, prismName: string) {
-  const ours = JSON.stringify(canonical(tokenize(code, grammar)));
+  const run =
+    grammarFor(prismName) === grammar
+      ? tokenizerFor(prismName)!
+      : (t: string) => tokenize(t, grammar);
+  const ours = JSON.stringify(canonical(run(code)));
   const theirs = JSON.stringify(oracleTokens(code, prismName));
   return { same: ours === theirs, ours, theirs };
 }

@@ -5,14 +5,11 @@ import { describe, expect, it } from "vitest";
 import type { Grammar, Pattern } from "../../src/core/grammar";
 import { Token, type TokenStream } from "../../src/core/token";
 import { tokenize } from "../../src/core/tokenize";
-import {
-  compareLanguage,
-  comparePattern,
-  prismMatch,
-  prismPatterns,
-  randomText,
-  rng,
-} from "./fuzz";
+import { compareLanguage, prismMatch, randomText, rng } from "./fuzz";
+import { oracle } from "./oracle";
+import { grammarFor, languages, tokenizerFor } from "../../src/languages";
+
+const LANGUAGES = new Set<Grammar>(Object.values(languages));
 
 /** How often each pattern's regex must match in its fuzz inputs. */
 const MIN_HITS = 1000;
@@ -44,35 +41,76 @@ export function hasToken(stream: TokenStream | string, type: string): boolean {
   );
 }
 
+interface PrismPattern {
+  pattern?: RegExp;
+  lookbehind?: boolean;
+  inside?: Record<string, unknown>;
+}
+
+/**
+ * Our patterns paired with Prism's, by type and index, through every `inside` (`rest` merged in
+ * as Prism does), each grammar once.
+ */
+function patternPairs(
+  ours: Grammar,
+  theirs: unknown,
+  path = "",
+  seen = new Set<Grammar>(),
+): Array<{ path: string; ours: Pattern; theirs: PrismPattern }> {
+  // another language has a suite of its own (with pieces for it)
+  if (seen.has(ours) || !theirs || (path !== "" && LANGUAGES.has(ours))) return [];
+  seen.add(ours);
+  const out: Array<{ path: string; ours: Pattern; theirs: PrismPattern }> = [];
+  const ownRest = ours.rest && !LANGUAGES.has(ours.rest) ? ours.rest : {};
+  const mergedOurs: Record<string, unknown> = { ...ours, ...ownRest };
+  const t = theirs as Record<string, unknown>;
+  const mergedTheirs: Record<string, unknown> = { ...t, ...((t.rest as object) ?? {}) };
+  for (const [type, value] of Object.entries(mergedOurs)) {
+    if (type === "rest" || !value) continue;
+    const list = (Array.isArray(value) ? value : [value]) as Pattern[];
+    const other = mergedTheirs[type];
+    const otherList = (Array.isArray(other) ? other : [other]).map((p) =>
+      p instanceof RegExp ? { pattern: p } : p,
+    ) as PrismPattern[];
+    list.forEach((pattern, j) => {
+      const name = `${path}${type}[${j}]`;
+      const prismPattern = otherList[j];
+      if (!prismPattern?.pattern) throw new Error(`no Prism pattern for ${name}`);
+      out.push({ path: name, ours: pattern, theirs: prismPattern });
+      if (pattern.inside)
+        out.push(...patternPairs(pattern.inside, prismPattern.inside, `${name} > `, seen));
+    });
+  }
+  return out;
+}
+
 export function paritySuite(suite: Suite): void {
   const cases = suite.cases ?? 20000;
   const length = suite.length ?? 16;
 
   for (const [prism, grammar] of [[suite.prism, suite.grammar] as const, ...(suite.also ?? [])]) {
     describe(`${prism}: each matcher finds what its Prism regex finds`, () => {
-      for (const [type, value] of Object.entries(grammar)) {
-        if (type === "rest" || !value) continue;
-        const patterns = (Array.isArray(value) ? value : [value]) as Pattern[];
-        patterns.forEach((pattern, j) => {
-          it(`${type}[${j}]`, () => {
-            // until the regex has matched often enough: a pattern the pieces never reach would
-            // pass without being tested
-            const random = rng(0x5eed + j * 7919 + type.length);
-            const prismPattern = prismPatterns(prism, type)[j]!;
-            let hits = 0;
-            let n = 0;
-            for (; n < cases * 50 && (n < cases || hits < MIN_HITS); n++) {
-              const text = randomText(random, suite.pieces, length);
-              const from = random() < 0.5 ? 0 : Math.floor(random() * (text.length + 1));
-              if (prismMatch(prismPattern, text, from)) hits++;
-              const r = comparePattern(pattern, prism, type, j, text, from);
-              if (!r.same)
-                expect({ text, from, match: r.mine }).toEqual({ text, from, match: r.theirs });
-            }
-            expect(hits, `${type}[${j}] matched in ${hits} of ${n} inputs`).toBeGreaterThanOrEqual(
-              MIN_HITS,
-            );
-          });
+      // the grammar and Prism's side by side, through every `inside` (each grammar once)
+      for (const { path, ours, theirs } of patternPairs(grammar, oracle().languages[prism])) {
+        it(path, () => {
+          // until the regex has matched often enough: a pattern the pieces never reach would
+          // pass without being tested
+          const random = rng(0x5eed + path.length * 7919);
+          let hits = 0;
+          let n = 0;
+          for (; n < cases * 50 && (n < cases || hits < MIN_HITS); n++) {
+            // some texts of one or two pieces: patterns anchored to the whole text need them
+            const text = randomText(random, suite.pieces, random() < 0.3 ? 2 : length);
+            const from = random() < 0.5 ? 0 : Math.floor(random() * (text.length + 1));
+            const expected = prismMatch(theirs, text, from);
+            if (expected) hits++;
+            const mine = ours.match(text, from);
+            if (JSON.stringify(mine) !== JSON.stringify(expected))
+              expect({ text, from, match: mine }).toEqual({ text, from, match: expected });
+          }
+          expect(hits, `${path} matched in ${hits} of ${n} inputs`).toBeGreaterThanOrEqual(
+            MIN_HITS,
+          );
         });
       }
     });
@@ -80,7 +118,11 @@ export function paritySuite(suite: Suite): void {
 
   describe(`${suite.prism}: tokens are Obsidian's`, () => {
     const check = (text: string, label: string, skipped: { n: number }) => {
-      if (suite.skip?.(tokenize(text, suite.grammar))) {
+      const run =
+        grammarFor(suite.prism) === suite.grammar
+          ? tokenizerFor(suite.prism)!
+          : (t: string) => tokenize(t, suite.grammar);
+      if (suite.skip?.(run(text))) {
         skipped.n++;
         return;
       }

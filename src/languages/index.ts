@@ -2,9 +2,11 @@ import type { Grammar } from "../core/grammar";
 import type { TokenStream } from "../core/token";
 import { tokenize } from "../core/tokenize";
 import { tokenizeJs } from "../fast/javascript";
+import { JS_TEMPLATE_LANGUAGES, jsTemplates } from "./js-templates";
 import { css } from "./css";
 import { javascript, jsdoc } from "./javascript";
 import { json } from "./json";
+import { markup, xml } from "./markup";
 
 /**
  * The languages we tokenize, by every name Prism (and so Obsidian) knows them by. A fence whose
@@ -17,6 +19,14 @@ export const languages: Record<string, Grammar> = {
   jsdoc,
   json,
   webmanifest: json,
+  markup,
+  html: markup,
+  mathml: markup,
+  svg: markup,
+  xml,
+  ssml: xml,
+  atom: xml,
+  rss: xml,
 };
 
 /** The grammar for a code fence's language name, if we have it. */
@@ -25,12 +35,21 @@ export function grammarFor(name: string): Grammar | undefined {
 }
 
 /**
- * How a code fence's language is tokenized, if we have it: a language with a single-pass first
- * stage (JavaScript) uses it, the others the pattern engine. The result is the same either way.
+ * Tokenizes `text` as `language`, then runs the after-tokenize hooks Obsidian's Prism has for
+ * that language name (js-templates in JavaScript and its relatives): `Prism.highlight`'s tokens.
+ * JavaScript's first stage runs in one pass (src/fast/javascript.ts).
  */
+export function tokenizeWithHooks(text: string, grammar: Grammar, language: string): TokenStream {
+  const tokens = grammar === languages.javascript ? tokenizeJs(text) : tokenize(text, grammar);
+  if (JS_TEMPLATE_LANGUAGES.has(language)) {
+    jsTemplates(tokens, { grammarFor, tokenizeWithHooks, javascript: languages.javascript! });
+  }
+  return tokens;
+}
+
+/** How a code fence's language is tokenized, if we have it. */
 export function tokenizerFor(name: string): ((text: string) => TokenStream) | undefined {
   const grammar = grammarFor(name);
   if (!grammar) return undefined;
-  if (grammar === languages.javascript) return tokenizeJs;
-  return (text) => tokenize(text, grammar);
+  return (text) => tokenizeWithHooks(text, grammar, name);
 }
