@@ -1,6 +1,5 @@
 import type { Element, ElementContent, Root, RootContent } from "hast";
-import { tokenize } from "./core/tokenize";
-import { grammarFor } from "./languages";
+import { tokenizerFor } from "./languages";
 import { type RenderOptions, toHast } from "./render";
 
 export interface HighlightOptions extends RenderOptions {}
@@ -45,9 +44,9 @@ export function highlightElement(
 ): boolean {
   const language = languageOf(code);
   if (!language) return false;
-  const grammar = grammarFor(language);
-  if (!grammar) return false;
-  code.children = toHast(tokenize(textOf(code.children), grammar), language, options);
+  const tokenizer = tokenizerFor(language);
+  if (!tokenizer) return false;
+  code.children = toHast(tokenizer(textOf(code.children)), language, options);
   addClass(pre, `language-${language}`);
   return true;
 }

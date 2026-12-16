@@ -84,6 +84,24 @@ function resolve(grammar: Grammar): ResolvedGrammar {
   return entries;
 }
 
+/**
+ * Continues Prism's tokenizing of `text` from `grammar`'s token type number `firstType` on, given
+ * `stream`: the tokens the types before it produced (from a single-pass lexer). Rematches still
+ * go over every type, as in Prism.
+ */
+export function tokenizeFrom(
+  text: string,
+  grammar: Grammar,
+  stream: TokenStream,
+  firstType: number,
+): TokenStream {
+  const list = newList();
+  let node = list.head;
+  for (const item of stream) node = addAfter(list, node, item);
+  matchGrammar(text, list, resolve(grammar), list.head, 0, undefined, new Map(), firstType);
+  return toArray(list);
+}
+
 /** Tokenizes `text` with `grammar`: Prism's `Prism.tokenize`. */
 export function tokenize(text: string, grammar: Grammar): TokenStream {
   const list = newList();
@@ -109,8 +127,10 @@ function matchGrammar(
   startPos: number,
   rematch: Rematch | undefined,
   noMatchFrom: NoMatchFrom,
+  firstType = 0,
 ): void {
-  for (const [type, patterns, causes] of grammar) {
+  for (let t = firstType; t < grammar.length; t++) {
+    const [type, patterns, causes] = grammar[t]!;
     for (let j = 0; j < patterns.length; ++j) {
       if (rematch && rematch.cause === causes[j]) return;
 
