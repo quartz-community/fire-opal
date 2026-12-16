@@ -1,0 +1,4 @@
+# Real Racket files on this machine (nixpkgs' Racket installer script, rainbow-delimiters' sample);
+# RosettaCode's Racket solutions come on top (corpus()).
+/nix/store/gw7fxaw8z5szcqlzyzcnrshzi60zj664-source/pkgs/by-name/ra/racket/configure-installation.rkt
+/nix/store/mmw1k9gblp9dy38nzr4rs9282gqsrmiq-rainbow-delimiters-nvim-a798325b/test/highlight/samples/racket/regular.rkt
