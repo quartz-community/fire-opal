@@ -78,13 +78,26 @@ was run and the file restored from the copy (`cp`):
 | class-name: a `.` accepted as the lookbehind character                                  | all three `class-name` matchers, random tokens (all kinds), files         |
 | class-name: after a failed start, skip past the prefix's last position (my first draft) | all three `class-name` matchers, random tokens (random, long, whitespace) |
 
-All were caught on the first run, so no pieces had to be added. The lookbehind-edge bug in
+A review planted two more:
+
+| Bug                                                                                                     | Caught by                                                     |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| string: a backslash before U+2029 continues the one-line string (only LF, CR and U+2028 stop it)        | `string-literal[0]`, random tokens (random, whitespace, long) |
+| interpolation: the `^` alternative only with no backslashes before the `$` (`'$a\\$b'`, the second `$`) | random tokens (random, whitespace, long), files               |
+
+The first survived the suite until pieces with a backslash before U+2029 and U+2028 (and CR)
+inside a string that closes on the same line were added (`'\<U+2029>'`, `"a\<U+2029>b"`). The
+second was caught only by the real files (which are skipped when `/nix/store` lacks them) until
+pieces with an even run of backslashes right after an interpolation were added (`'$a\\$b'`,
+`'${a}\\${b}'`): that run starts the fragment the next interpolation is searched in, so the
+lookbehind takes `^`. The matcher test doesn't catch it: in a whole text such a run never
+reaches the start. The original eight were caught on the first run. The lookbehind-edge bug in
 `interpolation` is caught only by the matcher test: the engine's non-greedy patterns always start
 at 0 in their fragment, so tokens can't show it.
 
 ## Growth
 
-`check-language.ts`'s growth search flagged none of its 718 inputs. A search by hand over all
+`check-language.ts`'s growth search flagged none of its 729 inputs. A search by hand over all
 pairs of 23 atoms (quotes, triple quotes, `r`, comment openers and closers, LF, backslashes,
 `${`, braces, `$`, `<`, `>`, letters, space, `.`, `@`, `(`, `;`) and all such pairs followed by
 one of 9 openers (5,192 units, ours only, 4k to 16k characters) flagged 21, all of them the
@@ -103,6 +116,7 @@ Prism's own rematch cascades: quadratic in Prism and in ours. Times at 4k and 16
 |                                                             | `'/*/*`       | 8.4 → 148 ms  | 7.8 → 130 ms   |
 |                                                             | `"""/*/*`     | 4.3 → 77 ms   | 4.5 → 67 ms    |
 |                                                             | `/*"/*`       | 8.8 → 147 ms  | 7.9 → 123 ms   |
+|                                                             | `/*'/*`       | 8.1 → 146 ms  | 8.0 → 133 ms   |
 |                                                             | `/*/*"`       | 8.4 → 149 ms  | 7.7 → 122 ms   |
 |                                                             | `*/*/"`       | 9.8 → 164 ms  | 9.3 → 122 ms   |
 |                                                             | `'/*/"`       | 8.6 → 147 ms  | 8.1 → 129 ms   |

@@ -59,6 +59,15 @@ export const PIECES = [
   "'\\\\'",
   '"\\',
   "'\\",
+  // a backslash before any line terminator fails the one-line string (`.` excludes CR, LF,
+  // U+2028 and U+2029); the bare U+2028 and U+2029 are body characters
+  "'\\ '",
+  '"a\\ b"',
+  "'\\ '",
+  '"a\\ b"',
+  "'\\\r'",
+  "' '",
+  " ",
   '"\\ "',
   "' '",
   '"a\'b"',
@@ -89,6 +98,11 @@ export const PIECES = [
   "'\\$a'",
   "'\\\\$a'",
   "'\\\\\\$a'",
+  // an even run of backslashes at the start of a fragment (after an interpolation token)
+  "'$a\\\\$b'",
+  "'${a}\\\\${b}'",
+  "'${a}\\\\$b'",
+  "'$a\\\\\\\\$b'",
   "'$1'",
   "'$_x'",
   "'$é'",
