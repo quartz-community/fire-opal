@@ -11903,5 +11903,247 @@
         "Room.elm"
       ]
     }
+  ],
+  "clojure": [
+    {
+      "repo": "tonsky/FiraCode",
+      "sha": "5374c782344b36eaf1dda39247f9140bc653aa98",
+      "paths": [
+        "clojure/fira_code/calt.clj",
+        "clojure/fira_code/checks.clj",
+        "clojure/fira_code/classes.clj",
+        "clojure/fira_code/coll.clj",
+        "clojure/fira_code/features.clj",
+        "clojure/fira_code/files.clj",
+        "clojure/fira_code/glyphs.clj",
+        "clojure/fira_code/main.clj",
+        "clojure/fira_code/not_space.clj",
+        "clojure/fira_code/spacers.clj"
+      ]
+    },
+    {
+      "repo": "penpot/penpot",
+      "sha": "fb8e9c92ca546a600556b1e1111cef2dfa806a9c",
+      "paths": [
+        ".clj-kondo/hooks/benches.clj",
+        "backend/src/app/util/services.clj",
+        "common/src/app/common/files/stats.cljc",
+        "common/test/common_tests/files_migrations_0038_test.cljc",
+        "frontend/performance/benches/render_wasm/node/catalog/entry.cljs",
+        "frontend/src/app/main/data/workspace/viewport.cljs",
+        "frontend/src/app/main/ui/inspect/styles/panels/shadow.cljs",
+        "frontend/src/app/main/ui/workspace/sidebar/options/menus/exports.cljs",
+        "frontend/src/app/util/i18n.cljs",
+        "frontend/test/frontend_tests/plugins/page_active_validation_test.cljs"
+      ]
+    },
+    {
+      "repo": "metabase/metabase",
+      "sha": "b6c7ab9a28cd076348f9908a25f6e719395c71e9",
+      "paths": [
+        ".clj-kondo/macros/metabase/collections_rest/api_test.clj",
+        "enterprise/backend/src/metabase_enterprise/mfa/routes.clj",
+        "enterprise/backend/test/metabase_enterprise/metabot/doctor/tools/question_test.clj",
+        "src/metabase/analytics/api.clj",
+        "src/metabase/indexes/reconcile.clj",
+        "src/metabase/native_query_snippets/schema.clj",
+        "src/metabase/sql_parsing/settings.clj",
+        "test/metabase/app_db/aws_iam_test.clj",
+        "test/metabase/mcp/query_guards_test.clj",
+        "test/metabase/sample_data/impl_test.clj"
+      ]
+    },
+    {
+      "repo": "logseq/logseq",
+      "sha": "7b80180ba1d07281ee27d7b22e689eeb4d8440dc",
+      "paths": [
+        ".clj-kondo/hooks/def_thread_api.clj",
+        "deps/db-sync/src/logseq/db_sync/malli_schema.cljs",
+        "deps/db/test/logseq/db/batch_transact_store_test.cljs",
+        "deps/shui/src/logseq/shui/util.cljs",
+        "src/main/frontend/components/class.cljs",
+        "src/main/frontend/extensions/video.cljs",
+        "src/main/frontend/modules/shortcut/data_helper.cljs",
+        "src/main/frontend/worker/ui_request.cljs",
+        "src/test/frontend/components/page_first_paint_test.cljs",
+        "src/test/frontend/reaction_test.cljs"
+      ]
+    },
+    {
+      "repo": "LightTable/LightTable",
+      "sha": "000cc9b308296461f4ca8f639e3acf74ae3a86eb",
+      "paths": [
+        "deploy/core/User/project.clj",
+        "src/lt/objs/app.cljs",
+        "src/lt/objs/clients/devtools.cljs",
+        "src/lt/objs/context.cljs",
+        "src/lt/objs/editor/file.cljs",
+        "src/lt/objs/keyboard.cljs",
+        "src/lt/objs/platform.cljs",
+        "src/lt/objs/sidebar/clients.cljs",
+        "src/lt/objs/thread.cljs",
+        "src/lt/util/cljs.cljs"
+      ]
+    },
+    {
+      "repo": "clojure/clojurescript",
+      "sha": "1cb6a9841bb9454a15ebb8d874e219006befcbac",
+      "paths": [
+        "ast-ref/gen-ref.clj",
+        "src/main/cljs/cljs/analyzer/passes/and_or.cljc",
+        "src/main/cljs/cljs/test.cljc",
+        "src/main/clojure/cljs/core.cljc",
+        "src/test/cljs/cljs/array_access/helper.clj",
+        "src/test/cljs/cljs/lite_collections_test.cljs",
+        "src/test/cljs/cljs/spec/test/test_macros.cljc",
+        "src/test/cljs/module_test/modules/a.cljs",
+        "src/test/cljs_build/foreign_libs_cljs_2249/core.cljs",
+        "src/test/clojure/cljs/analyzer/specs.cljc"
+      ]
+    },
+    {
+      "repo": "jepsen-io/jepsen",
+      "sha": "b44e6fe7ebec064221663b5d7d93eb53e0296fbf",
+      "paths": [
+        "antithesis/project.clj",
+        "jepsen/src/jepsen/adya.clj",
+        "jepsen/src/jepsen/control/clj_ssh.clj",
+        "jepsen/src/jepsen/db.clj",
+        "jepsen/src/jepsen/nemesis/membership.clj",
+        "jepsen/src/jepsen/print.clj",
+        "jepsen/src/jepsen/tests/bank.clj",
+        "jepsen/src/jepsen/util.clj",
+        "jepsen/test/jepsen/core_test.clj",
+        "jepsen/test/jepsen/nemesis/time_test.clj"
+      ]
+    },
+    {
+      "repo": "technomancy/leiningen",
+      "sha": "d35aef298829ef8191331ed8f9dc3c2d3aef77de",
+      "paths": [
+        "bin/issues.clj",
+        "leiningen-core/src/leiningen/core/ssl.clj",
+        "leiningen-core/test/resources/profiles.clj",
+        "src/leiningen/clean.clj",
+        "src/leiningen/retest.clj",
+        "test/leiningen/test/deploy.clj",
+        "test/leiningen/test/update_in.clj",
+        "test_projects/more-gen-classes/project.clj",
+        "test_projects/sample-failing/test/sample/unreadable.clj",
+        "test_projects/sample-reader-cond/test/selectors.clj"
+      ]
+    },
+    {
+      "repo": "omcljs/om",
+      "sha": "3a1fbe9c0e282646fc58550139b491ff9869f96d",
+      "paths": [
+        "build.boot",
+        "examples/hello/src/core.cljs",
+        "examples/multi/src/core.cljs",
+        "examples/state_bug/src/core.cljs",
+        "examples/update_props/src/core.cljs",
+        "script/repl.clj",
+        "src/devcards/om/devcards/core.cljs",
+        "src/main/deps.cljs",
+        "src/main/om/dom.cljs",
+        "src/main/om/next/protocols.cljc"
+      ]
+    },
+    {
+      "repo": "athensresearch/athens",
+      "sha": "b463a97a0d28cbc0a29bec55feebcbe54c20de54",
+      "paths": [
+        "dev/clj/dev.clj",
+        "src/clj/athens/self_hosted/web/datascript.clj",
+        "src/cljc/athens/common_events/resolver/order.cljc",
+        "src/cljs/athens/electron/boot.cljs",
+        "src/cljs/athens/events/linked_refs.cljs",
+        "src/cljs/athens/subs.cljs",
+        "src/cljs/athens/types/tasks/view/generic_textarea.cljs",
+        "src/cljs/athens/views/blocks/textarea_keydown.cljs",
+        "src/cljs/athens/views/pages/graph.cljs",
+        "test/athens/common_events/atomic_ops/composite_of_move_undo_test.cljc"
+      ]
+    },
+    {
+      "repo": "overtone/overtone",
+      "sha": "eb531784b32737b90a44576b169934c3553d817d",
+      "paths": [
+        "docs/config.clj",
+        "src/overtone/examples/compositions/piano_phase.clj",
+        "src/overtone/examples/synthesis/filters.clj",
+        "src/overtone/helpers/ref.clj",
+        "src/overtone/music/drums.clj",
+        "src/overtone/sc/cgens/berlach.clj",
+        "src/overtone/sc/info.clj",
+        "src/overtone/sc/machinery/ugen/metadata/extras/blackrain.clj",
+        "src/overtone/sc/machinery/ugen/metadata/trig.clj",
+        "src/overtone/studio/wavetable.clj"
+      ]
+    },
+    {
+      "repo": "tonsky/datascript",
+      "sha": "34915cf673c02cbc64779fe56e0288d70fea63f8",
+      "paths": [
+        "bench/datascript/bench/bench.cljc",
+        "src/data_readers.clj",
+        "src/datascript/impl/entity.cljc",
+        "src/datascript/pull_api.cljc",
+        "src/datascript/storage.cljs",
+        "test/datascript/test/conn.cljc",
+        "test/datascript/test/filter.cljc",
+        "test/datascript/test/lru.cljc",
+        "test/datascript/test/parser_where.cljc",
+        "test/datascript/test/query_fns.cljc"
+      ]
+    },
+    {
+      "repo": "day8/re-frame",
+      "sha": "1a1bf1df6570b17a148ebce70d500ec2da393cdc",
+      "paths": [
+        "docs/src/ns_to_markdown.clj",
+        "examples/todomvc/src/todomvc/subs.cljs",
+        "src/re_frame/core.cljc",
+        "src/re_frame/interceptor.cljc",
+        "src/re_frame/router.cljc",
+        "src/re_frame/utils.cljc",
+        "test/re_frame/event_test.cljs",
+        "test/re_frame/live_query_vs_test.clj",
+        "test/re_frame/router_test.clj",
+        "test/re_frame/tooling_test.cljc"
+      ]
+    },
+    {
+      "repo": "reagent-project/reagent",
+      "sha": "f1b8214fbed5d5e6173e0036dbc85035e0d2bdbd",
+      "paths": [
+        "bb/site_preview.clj",
+        "demo/reagentdemo/news.cljs",
+        "demo/reagentdemo/news/news060rc.cljs",
+        "demo/sitetools/markdown.clj",
+        "examples/react-transition-group/src/example/core.cljs",
+        "src/reagent/debug.clj",
+        "src/reagent/impl/input.cljs",
+        "src/reagent/ratom.cljs",
+        "test/reagenttest/bench/page.cljs",
+        "test/reagenttest/testratomasync.cljs"
+      ]
+    },
+    {
+      "repo": "babashka/babashka",
+      "sha": "64a835024fb854af36916c3dd1cc3e9199671e6b",
+      "paths": [
+        ".circleci/script/docker.clj",
+        "impl-java/src/babashka/impl/reify2/interfaces.clj",
+        "resources/src/babashka/clojure/tools/deps/tool.clj",
+        "script/bump_graal_version.clj",
+        "src/babashka/impl/clojure/tools/reader.clj",
+        "test-resources/babashka/src_for_classpath_test/reader.clj",
+        "test-resources/lib_tests/clj_commons/digest_test.clj",
+        "test-resources/lib_tests/hasch/test.cljc",
+        "test-resources/lib_tests/nrepl/core_test.clj",
+        "test-resources/task_test_scripts/task_test.clj"
+      ]
+    }
   ]
 }
