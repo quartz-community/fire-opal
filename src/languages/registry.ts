@@ -33,6 +33,7 @@ import { definition as lang_r } from "./r";
 import { definition as lang_rust } from "./rust";
 import { definition as lang_scheme } from "./scheme";
 import { definition as lang_swift } from "./swift";
+import { definition as lang_tcl } from "./tcl";
 import { definition as lang_toml } from "./toml";
 import { definition as lang_vim } from "./vim";
 import { definition as lang_yaml } from "./yaml";
@@ -92,6 +93,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["rust"], definition: lang_rust },
   { names: ["scheme"], definition: lang_scheme },
   { names: ["swift"], definition: lang_swift },
+  { names: ["tcl"], definition: lang_tcl },
   { names: ["toml"], definition: lang_toml },
   { names: ["vim"], definition: lang_vim },
   { names: ["yaml", "yml"], definition: lang_yaml },
