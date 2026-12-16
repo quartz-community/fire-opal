@@ -44,21 +44,24 @@ top-level `builtin` (the same regex object in Prism). No other file changed apar
 Each bug was planted alone in a copy of `protobuf.ts`, the suite (`test/parity/protobuf.test.ts`)
 run, and the file restored from the copy (`cp`):
 
-| Bug                                                                                 | Caught by                                                                                                  |
-| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `class-name[1]`: no fallback without `stream` (backtracking: `returns (stream)`)    | `class-name[1]`, random tokens, real files                                                                 |
-| `function`: the word right before `(` may continue before `from` (no `\b` check)    | `function[0]`                                                                                              |
-| `keyword`: `(?!\s*=\s*\d)` without the `\s*` after `=` (lookahead)                  | `keyword[0]`, random tokens, real files                                                                    |
-| `map`: `map` case-sensitive (`i` flag folding)                                      | survived at first; caught by `map[0]` and random tokens after adding `Map<…> m = 1;`, `MAP<a,b> x;` pieces |
-| `map` / `positional-class-name`: `\s+` before the field name not required           | `map[0]`, random tokens (all three kinds)                                                                  |
-| `positional-class-name`: a `.` after a word character accepted as `\B\.` (boundary) | `positional-class-name[0]`                                                                                 |
+| Bug                                                                                 | Caught by                                                                                                                                        |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `class-name[1]`: no fallback without `stream` (backtracking: `returns (stream)`)    | `class-name[1]`, random tokens, real files                                                                                                       |
+| `function`: the word right before `(` may continue before `from` (no `\b` check)    | `function[0]`                                                                                                                                    |
+| `keyword`: `(?!\s*=\s*\d)` without the `\s*` after `=` (lookahead)                  | `keyword[0]`, random tokens, real files                                                                                                          |
+| `map`: `map` case-sensitive (`i` flag folding)                                      | survived at first; caught by `map[0]` and random tokens after adding `Map<…> m = 1;`, `MAP<a,b> x;` pieces                                       |
+| `map` / `positional-class-name`: `\s+` before the field name not required           | `map[0]`, random tokens (all three kinds)                                                                                                        |
+| `positional-class-name`: a `.` after a word character accepted as `\B\.` (boundary) | `positional-class-name[0]`                                                                                                                       |
+| `class-name[1]`: `stream\s+` accepted as `stream\s*` (review)                       | survived at first; caught by `class-name[1]` and random tokens after adding `returns (streamX)`, `rpc A(streamReq)`, `returns (stream.a)` pieces |
+| `class-name[1]`: the leading `\.?` made `\.*` (review)                              | survived at first; caught by `class-name[1]` and random tokens after adding `returns (..a)`, `rpc A(..a.b)`, `(..x)` pieces                      |
 
 An equivalent change (restarting after a failed dotted name at its first part instead of its
 end) passes, as it should: every part of a dotted name ends where the name does.
 
 ## Growth
 
-The growth search (`scripts/growth.ts protobuf`): 0 of 606 inputs grow faster than 8x. Probed by
+The growth search (`scripts/growth.ts protobuf`): 0 of 613 inputs grow faster than 8x (one run under load flagged `\//`, `://` and
+`message Foo {`; probed at 4k to 256k characters they are linear). Probed by
 hand at 4k / 16k / 64k characters (CPU ms, best of three; Prism at 4k and 16k only):
 
 | Unit repeated | Ours 4k / 16k / 64k | Prism 4k / 16k |
@@ -75,6 +78,11 @@ hand at 4k / 16k / 64k characters (CPU ms, best of three; Prism at 4k and 16k on
 | `*/*"`        | 15 / 274 / 4583     | 12 / 211       |
 | `'/*/'`       | 25 / 468 / 8678     | 25 / 405       |
 | `"//*/\n`     | 22 / 445 / 6037     | 17 / 361       |
+| `"/*/'`       | 9.0 / 146 / 2561    | 10.1 / 185     |
+| `'/*/"`       | 9.5 / 157 / 2550    | 8.7 / 132      |
+| `'//*/"\n`    | 13.2 / 236 / 4574   | 25.5 / 240     |
+| `"//*/'\n`    | 13.2 / 244 / 4217   | 11.5 / 197     |
+| `*/*'`        | 15.5 / 237 / -      | 13.1 / 209     |
 
 - A dotted name with no field after it (`a.a.a…`): Prism's `positional-class-name` retries the
   name from every part (quadratic). Ours skips to the end of the name after one failure (every
@@ -86,6 +94,9 @@ hand at 4k / 16k / 64k characters (CPU ms, best of three; Prism at 4k and 16k on
   finds a token reaching into the unit after, and so on). The engine replays Prism's algorithm, so
   these are quadratic in both, ours at 1.0x to 1.3x Prism's time. Recorded, with a test that the
   tokens are Prism's (no timing test).
+- `"/*/'`, `'/*/"`, `'//*/"\n`, `"//*/'\n`, `*/*'`: the same families with the other quote (found
+  in review; the review's timings, tokens equal to Prism's at 1 to 1000 repeats). Quadratic in
+  both, never superlinear where Prism is linear; in the same cascade test.
 
 Also probed, linear in both: `a `, `a.b c`, `map<a,`, `map<a,b>`, `rpc a(`, `returns (a.`,
 `[ a `, `message a `, `f (`, `option =`, `stream `, `returns (stream `, and units with U+00A0 or
@@ -94,7 +105,7 @@ U+2028 in place of the space.
 ## Speed
 
 `scripts/check-language.ts protobuf` (241 files, 2.3M characters):
-`{"coldMs":{"ours":138.3,"prism":95.8},"warmMs":{"ours":88.4,"prism":60.9},"warmRatio":1.45}`.
+`{"coldMs":{"ours":143.6,"prism":84.7},"warmMs":{"ours":89.8,"prism":59.5},"warmRatio":1.51}`.
 Within 2x of Prism warm. Plain text of short words (`a a a …`, 16k characters: Prism 0.2 ms, ours
 about 2.7 ms) is where V8's regex scanning is fastest against ours; it is linear.
 

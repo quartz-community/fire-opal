@@ -36,7 +36,18 @@ describe("Protobuf: tokenizing time grows linearly", () => {
 // match swallows a token that ends inside the next unit, and so on to the end of the text. The
 // engine runs Prism's algorithm step for step, so these stay quadratic, as in Prism: the tokens
 // must be Prism's. No timing test (load varies).
-const CASCADES = ['"/*/"', '*/*"', "'/*/'", '"//*/\n'];
+const CASCADES = [
+  '"/*/"',
+  '*/*"',
+  "'/*/'",
+  '"//*/\n',
+  // the same families with the other quote
+  "\"/*/'",
+  "'/*/\"",
+  "'//*/\"\n",
+  "\"//*/'\n",
+  "*/*'",
+];
 
 describe("Protobuf: Prism's quadratic rematch cascades", () => {
   for (const unit of CASCADES) {
