@@ -1,0 +1,1990 @@
+{
+  "scss": [
+    {
+      "repo": "0froq/Qlean",
+      "sha": "686332c8d2d7cc681f13c473c52799deb97e507c",
+      "paths": ["theme.scss"]
+    },
+    {
+      "repo": "2chevskii/obsidian-theme-claudemd",
+      "sha": "db5ae9c07bad1ad6dd3c95496105118ddaff399f",
+      "paths": [
+        "src/_controls.scss",
+        "src/_fonts.scss",
+        "src/_foundation.scss",
+        "src/_integrations.scss",
+        "src/_markdown.scss",
+        "src/_overlays.scss",
+        "src/_responsive.scss",
+        "src/_settings.scss",
+        "src/_status-bar.scss",
+        "src/_tokens.scss",
+        "src/_typography.scss",
+        "src/_workspace.scss"
+      ]
+    },
+    {
+      "repo": "ameyxd/obsidian-isinglass",
+      "sha": "0a373d2da9accac754fef39804b1393b36f8fdc8",
+      "paths": [
+        "src/_a11y.scss",
+        "src/_components.scss",
+        "src/_editor.scss",
+        "src/_floating.scss",
+        "src/_glass.scss",
+        "src/_mobile.scss",
+        "src/_plugins.scss",
+        "src/_style-settings.scss",
+        "src/_tiers.scss",
+        "src/_tokens.scss",
+        "src/_typography.scss",
+        "src/theme.scss"
+      ]
+    },
+    {
+      "repo": "anotherlusitano/SpectrumPlus",
+      "sha": "953212445f2a6337f5ba8004cd39a0bafc620fbe",
+      "paths": [
+        "SCSS/Spectrum.scss",
+        "SCSS/_blocks/_eisenhower.scss",
+        "SCSS/_blocks/_images.scss",
+        "SCSS/_blocks/_listings/_lines.scss",
+        "SCSS/_blocks/_math/_inline-math.scss",
+        "SCSS/_blocks/_other-peoples-plugins/_dataview.scss",
+        "SCSS/_blocks/_other-peoples-plugins/_ttrpg-statblocks.scss",
+        "SCSS/_blocks/_textarea/_paragraph.scss",
+        "SCSS/_blocks/_textdecoration/_emphasis.scss",
+        "SCSS/_blocks/_textdecoration/_links.scss",
+        "SCSS/_blocks/_vault-launch-progress-bar.scss",
+        "SCSS/_blocks/_workspace/_header-container.scss"
+      ]
+    },
+    {
+      "repo": "antokeinanen/obsidian-sanctum-reborn",
+      "sha": "c8e323b7a2382bf4bd582333472a91c2903604d5",
+      "paths": [
+        "src/scss/components/buttons.scss",
+        "src/scss/components/inputs.scss",
+        "src/scss/features/asides.scss",
+        "src/scss/features/custom-icons.scss",
+        "src/scss/info/style-settings.scss",
+        "src/scss/obsidian/code-blocks.scss",
+        "src/scss/obsidian/file-navigator.scss",
+        "src/scss/obsidian/images.scss",
+        "src/scss/obsidian/menus.scss",
+        "src/scss/obsidian/properties.scss",
+        "src/scss/obsidian/settings.scss",
+        "src/scss/obsidian/tags.scss"
+      ]
+    },
+    {
+      "repo": "anubisnekhet/AnuPpuccin",
+      "sha": "a15aabc1cf14fea7f80c7ab5b348e31f5c213761",
+      "paths": [
+        "snippets/src/custom-rainbow-colors.scss",
+        "snippets/src/ext-colorschemes/gruvbox-dark.scss",
+        "snippets/src/ext-colorschemes/rosebox.scss",
+        "src/base.scss",
+        "src/modules/Core/colorschemes/macchiato.scss",
+        "src/modules/Features/Rainbow-File-Browser/simplerainbow.scss",
+        "src/modules/Features/metadata-button.scss",
+        "src/modules/Integrations/excalidraw.scss",
+        "src/modules/Integrations/make-md/index.scss",
+        "src/modules/Markdown-Elements/Callouts/styles/vanilla-normal.scss",
+        "src/modules/Markdown-Elements/lists.scss",
+        "src/modules/Workspace/Tabs/index.scss"
+      ]
+    },
+    {
+      "repo": "arden-kfc/obsidian-theme-animal-island",
+      "sha": "07e6512d96700313651dad8601acf414bbdd0bc6",
+      "paths": [
+        "src/scss/_bases.scss",
+        "src/scss/_canvas.scss",
+        "src/scss/_editor.scss",
+        "src/scss/_file-explorer.scss",
+        "src/scss/_markdown-rendering.scss",
+        "src/scss/_mobile.scss",
+        "src/scss/_notices.scss",
+        "src/scss/_platform.scss",
+        "src/scss/_search.scss",
+        "src/scss/_shared-ui-elements.scss",
+        "src/scss/_status-bar.scss",
+        "src/scss/_title-bar.scss"
+      ]
+    },
+    {
+      "repo": "baguma03/obsidian-theme-monograph",
+      "sha": "44f374c7e5ae5d86a4f9149997129b650bd9d298",
+      "paths": [
+        "src/_accent-tint.scss",
+        "src/_chrome.scss",
+        "src/_content.scss",
+        "src/_headings.scss",
+        "src/_mixins.scss",
+        "src/_page-title.scss",
+        "src/_print.scss",
+        "src/_properties.scss",
+        "src/_status-bar.scss",
+        "src/_tabs.scss",
+        "src/_tasks.scss",
+        "src/_tokens.scss"
+      ]
+    },
+    {
+      "repo": "benjaminezequiel/playground-theme",
+      "sha": "c51fcdd9e17f84f32458a6bb5509036de7b01822",
+      "paths": [
+        "src/components/callouts.scss",
+        "src/components/headers.scss",
+        "src/components/input.scss",
+        "src/components/menus.scss",
+        "src/components/properties.scss",
+        "src/components/tabs.scss",
+        "src/components/tasks.scss",
+        "src/foundations/colors/dark_theme.scss",
+        "src/foundations/surface.scss",
+        "src/foundations/type/space_grotesk.scss",
+        "src/overrides/general.scss",
+        "src/plugins/tasks-plugin.scss"
+      ]
+    },
+    {
+      "repo": "birneee/obsidian-adwaita-theme",
+      "sha": "75efcbbd6a89abc04265b467997fb60638de9157",
+      "paths": [
+        "generated/_adw_icons.scss",
+        "src/_adwaita_colors.scss",
+        "src/_adwaita_colors_dark.scss",
+        "src/_adwaita_colors_light.scss",
+        "src/theme.scss"
+      ]
+    },
+    {
+      "repo": "bladeacer/flexcyon",
+      "sha": "40c6959c282e32e4539be7a4ae641c3a8ab7d90b",
+      "paths": [
+        "scss/_flexcyon.scss",
+        "scss/flexcyon/callouts/callout-modules/_flashcard.scss",
+        "scss/flexcyon/callouts/callout-modules/_text.scss",
+        "scss/flexcyon/foundations/accessibility/_accessibility.scss",
+        "scss/flexcyon/foundations/drag_ghost/_drag_ghost.scss",
+        "scss/flexcyon/foundations/radius/_radius.scss",
+        "scss/flexcyon/horizontal_rule/_horizontal_rule.scss",
+        "scss/flexcyon/scrollbars/_scrollbars.scss",
+        "scss/flexcyon/style_settings/_style_settings_modes.scss",
+        "scss/foundations.scss",
+        "scss/modifiers/plugins/Diff/_diff.scss",
+        "scss/modifiers/plugins/Publish/_publish.scss"
+      ]
+    },
+    {
+      "repo": "bosselijah/bossidian",
+      "sha": "8be153b4aac5de479eaf1cc0182fe78c14723cfc",
+      "paths": [
+        "sass/code.scss",
+        "sass/headings.scss",
+        "sass/links.scss",
+        "sass/main.scss",
+        "sass/separator.scss",
+        "sass/tables.scss",
+        "sass/tasks-plugin.scss",
+        "sass/variables.scss"
+      ]
+    },
+    {
+      "repo": "carbonateb/obsidian-encore-theme",
+      "sha": "6b3d76d4309ab5738cb59091c0228faafcd61548",
+      "paths": [
+        "source/checklist-icons.scss",
+        "source/extensions/MAKE.md.scss",
+        "source/extensions/dataview.scss",
+        "source/extensions/grain.scss",
+        "source/main.scss",
+        "source/mobile.scss",
+        "source/themes/_custom-colours.scss",
+        "source/themes/atom.scss",
+        "source/themes/carbon.scss",
+        "source/themes/flexoki.scss",
+        "source/themes/iron.scss",
+        "source/themes/mercury.scss"
+      ]
+    },
+    {
+      "repo": "carnalmatrix/obsidian-mantle-zenith",
+      "sha": "1c1324a7c3517030904d54cebe9f6889cc557c06",
+      "paths": [
+        "src/_callouts.scss",
+        "src/_code.scss",
+        "src/_fonts.scss",
+        "src/_headings.scss",
+        "src/_lists.scss",
+        "src/_typography.scss",
+        "src/_ui.scss",
+        "src/_variables.scss",
+        "src/theme.scss"
+      ]
+    },
+    {
+      "repo": "catppuccin/obsidian",
+      "sha": "5f36251340fb442b94492f4ec7d8e5093e0b50ad",
+      "paths": [
+        "scss/base/_app-variables.scss",
+        "scss/base/_typography.scss",
+        "scss/components/_callouts.scss",
+        "scss/components/_icons.scss",
+        "scss/components/_links.scss",
+        "scss/components/_pdfs.scss",
+        "scss/components/_search.scss",
+        "scss/layout/_header.scss",
+        "scss/layout/_tabs.scss",
+        "scss/pages/_canvas.scss",
+        "scss/themes/_full-palette.scss",
+        "scss/vendors/_checklists.scss"
+      ]
+    },
+    {
+      "repo": "chillbok/obsidian-adwaita-flexoki",
+      "sha": "e36302710b7fd22702c105cc993cef2fd6c8f716",
+      "paths": [
+        "generated/_adw_icons.scss",
+        "src/_adwaita_colors.scss",
+        "src/_adwaita_colors_dark.scss",
+        "src/_adwaita_colors_light.scss",
+        "src/_flexoki_obsidian.scss",
+        "src/_flexoki_palette.scss",
+        "src/_fonts.scss",
+        "src/theme.scss"
+      ]
+    },
+    {
+      "repo": "coffeecheese/obsidian-pixel-theme",
+      "sha": "29ec8a1ffc37b0244c3f6847888a2ccfc48c581f",
+      "paths": [
+        "src/scss/accessibility/_preferences.scss",
+        "src/scss/app/_document-details.scss",
+        "src/scss/app/_new-tab.scss",
+        "src/scss/components/_code-copy.scss",
+        "src/scss/components/_controls.scss",
+        "src/scss/components/_native-controls.scss",
+        "src/scss/content/_markdown.scss",
+        "src/scss/content/_print.scss",
+        "src/scss/core-plugins/_context.scss",
+        "src/scss/core-plugins/_navigation.scss",
+        "src/scss/core-plugins/_spatial.scss",
+        "src/scss/foundations/_tokens.scss"
+      ]
+    },
+    {
+      "repo": "damiankorcz/Prism-Theme",
+      "sha": "d1b0b2fad28778b96a19777020e42961e293d90a",
+      "paths": [
+        "src/scss/Color Schemes/colorSchemeBird.scss",
+        "src/scss/Editor/progressBar.scss",
+        "src/scss/Plugins/Community/cMenu.scss",
+        "src/scss/Plugins/Community/hoverEditor.scss",
+        "src/scss/Plugins/Community/quickExplorer.scss",
+        "src/scss/Plugins/Core/audio.scss",
+        "src/scss/Plugins/Core/outgoingLinkBacklinks.scss",
+        "src/scss/Plugins/Theme/customIcons.scss",
+        "src/scss/User Interface/Accent Color/accentStyleBorderAndFilled.scss",
+        "src/scss/User Interface/Sidebar/tabHeader.scss",
+        "src/scss/User Interface/settings.scss",
+        "src/snippets/Prism Callouts/C_license.scss"
+      ]
+    },
+    {
+      "repo": "darioarzaba/Obsidian-Theme-Arzaba",
+      "sha": "3c6050c3fa7e4db27350c600e94223397bdfab8b",
+      "paths": [
+        "src/_base.scss",
+        "src/_components.scss",
+        "src/designs/_black-and-white.scss",
+        "src/designs/_future.scss",
+        "src/designs/_ivy.scss",
+        "src/designs/_past.scss",
+        "src/designs/_retro.scss",
+        "src/designs/_wiki.scss",
+        "src/theme.scss"
+      ]
+    },
+    {
+      "repo": "darkings/Obsidian-MonokaiSyntax",
+      "sha": "c42eca36e6740bd679b01d4bee5d2e3cb00487a3",
+      "paths": [
+        "src/scss/_base.scss",
+        "src/scss/_variables.scss",
+        "src/scss/components/_callout.scss",
+        "src/scss/components/_file-icons.generated.scss",
+        "src/scss/components/_index.scss",
+        "src/scss/components/_modals.scss",
+        "src/scss/components/_tabs.scss",
+        "src/scss/components/editor/_links.scss",
+        "src/scss/components/editor/_source.scss",
+        "src/scss/components/editor/_tokens.scss",
+        "src/scss/plugins/_canvas.scss",
+        "src/scss/plugins/_index.scss"
+      ]
+    },
+    {
+      "repo": "davidvkimball/obsidian-oxygen",
+      "sha": "17120cf9ab63945bbf32b69cf99029815097a308",
+      "paths": [
+        "src/scss/app/bases.scss",
+        "src/scss/app/title-bar.scss",
+        "src/scss/color-schemes/everforest.scss",
+        "src/scss/color-schemes/sky.scss",
+        "src/scss/components/tooltips.scss",
+        "src/scss/content/pdf.scss",
+        "src/scss/features/block-width.scss",
+        "src/scss/features/full-width-media.scss",
+        "src/scss/features/sidebar-notes.scss",
+        "src/scss/plugins-core/backlinks-outlinks.scss",
+        "src/scss/plugins/calendar.scss",
+        "src/scss/plugins/outliner.scss"
+      ]
+    },
+    {
+      "repo": "dbarenholz/halcyon-obsidian",
+      "sha": "b6d0c0c4d54a78a62002a9929016c26e5ef5da53",
+      "paths": [
+        "scss/_components.scss",
+        "scss/_window.scss",
+        "scss/components/_indentation-guides.scss",
+        "scss/components/_tabs.scss",
+        "scss/editor/_block.scss",
+        "scss/editor/_headings.scss",
+        "scss/editor/_table.scss",
+        "scss/extra/_fix-links-in-comments.scss",
+        "scss/extra/_fix-unresolved-markdown-links-hover.scss",
+        "scss/extra/_make-task-brackets-purple.scss",
+        "scss/foundations/_radiuses.scss",
+        "scss/publish/_index.scss"
+      ]
+    },
+    {
+      "repo": "ddspog/obsidian-ribbons-theme",
+      "sha": "654641eb43dfc5efe9aabf4a938a27ea2411062f",
+      "paths": [
+        "fonts.scss",
+        "src/callouts/decorative/_index.scss",
+        "src/callouts/options/_index.scss",
+        "src/embed/_headings.scss",
+        "src/embed/_text.scss",
+        "src/markdown/_index.scss",
+        "src/markdown/default/_heading-4.scss",
+        "src/markdown/default/_mobile.scss",
+        "src/markdown/item/_inline-title.scss",
+        "src/markdown/statblock/_inline-title.scss",
+        "src/tags/h/_index.scss",
+        "src/tags/tx/props/_row.scss"
+      ]
+    },
+    {
+      "repo": "def-peter/obsidian-aera-theme",
+      "sha": "71bc311d685757f2736b11646f47701fccfc81ac",
+      "paths": [
+        "src/components/_callouts.scss",
+        "src/components/_embeds.scss",
+        "src/components/_metadata.scss",
+        "src/components/_tables.scss",
+        "src/components/_tags.scss",
+        "src/editor/_code.scss",
+        "src/editor/_headings.scss",
+        "src/editor/_inline.scss",
+        "src/editor/_lists.scss",
+        "src/editor/_quotes.scss",
+        "src/foundations/_colors.scss",
+        "src/foundations/_spacing.scss"
+      ]
+    },
+    {
+      "repo": "devabdallahabdelrahim/atom-one-pro-obsidian",
+      "sha": "767e1ba4e946e20af690830d79eef0b91ca65935",
+      "paths": [
+        "src/scss/base/_reset.scss",
+        "src/scss/base/_variables.scss",
+        "src/scss/components/_settings.scss",
+        "src/scss/components/_sidebar.scss",
+        "src/scss/components/_status-bar.scss",
+        "src/scss/components/_tabs.scss",
+        "src/scss/editor/_callouts.scss",
+        "src/scss/editor/_gutters.scss",
+        "src/scss/editor/_headings.scss",
+        "src/scss/editor/_syntax.scss",
+        "src/scss/main.scss",
+        "src/scss/plugins/_dataview.scss"
+      ]
+    },
+    {
+      "repo": "ebullient/obsidian-theme-ebullientworks",
+      "sha": "dca4a313cdbf3041aa2b4472edbe79ff110415ac",
+      "paths": [
+        "src/fragments/_00-heading.scss",
+        "src/fragments/_01a-color-accents.scss",
+        "src/fragments/_03-core-theme-light.scss",
+        "src/fragments/_03d-graph-view.scss",
+        "src/fragments/_05-text-links.scss",
+        "src/fragments/_08-blockquote-callouts.scss",
+        "src/fragments/_12-calendar-day-planner-tracker.scss",
+        "src/fragments/_14-frontmatter.scss",
+        "src/fragments/_17-bases.scss",
+        "src/fragments/_29-publish-code.scss",
+        "src/fragments/extras/_menus.scss",
+        "src/fragments/extras/_scrollbars.scss"
+      ]
+    },
+    {
+      "repo": "elsatam/obsidian-fancy-a-story",
+      "sha": "9c59d86962dd8bd9030ff436ce6a58c248a9c43d",
+      "paths": [
+        "docs/_sass/color_schemes/dark-silver.scss",
+        "scss/canvas/_canvas.scss",
+        "scss/cssclasses/_no-title.scss",
+        "scss/editor/callouts/_callout-comic.scss",
+        "scss/editor/callouts/_callout-screen.scss",
+        "scss/editor/embeds/_embeds-mod-empty.scss",
+        "scss/editor/lists/tasks/_tasks-alternative-icons.scss",
+        "scss/foundations/colors/_dynamic_palette.scss",
+        "scss/plugins/community/_folder-note.scss",
+        "scss/publish/_h-stroke.scss",
+        "scss/shared/_workleaves.scss",
+        "scss/window/_fas-app-background-image.scss"
+      ]
+    },
+    {
+      "repo": "eugenesvk/Obsidian-Densy",
+      "sha": "54ba7417565507620af4ec91463b4c258b53d627",
+      "paths": ["src/cfg/cfg-root.scss", "src/cfg/cfg.scss"]
+    },
+    {
+      "repo": "flyingfolder/obsidian-glassive",
+      "sha": "1a362c3f5f5eaaa80c532e815a0ba8fab6d66140",
+      "paths": [
+        "main1.scss",
+        "main1/abstracts/_mixins-tab-views.scss",
+        "main1/base/_font.scss",
+        "main1/components/_modals.scss",
+        "main1/components/_sliders-toggles.scss",
+        "main1/editor/_callouts.scss",
+        "main1/pages/_corePlugin-canvas-UI.scss",
+        "main1/pages/_modal-file-browser-delete-attachments.scss",
+        "main1/pages/_plugin-style-settings.scss",
+        "main1/pages/base/_base-menu-components.scss",
+        "main1/pages/detailed-pages/_commander-macros.scss",
+        "main1/plugins/_plugin-iconic.scss"
+      ]
+    },
+    {
+      "repo": "foreverwelearn/obsidian-superflat",
+      "sha": "629f202db98463b285662454308d4d75929cd6a4",
+      "paths": ["theme.scss"]
+    },
+    {
+      "repo": "gnrlleclerc/Vanilla-Theme-Palettes",
+      "sha": "fa6bfa6a6abeba18ac2bf40b2fd82bd3b08ab004",
+      "paths": [
+        "src/snippets/themeSwitcher.scss",
+        "src/themes/commons.scss",
+        "src/themes/dark/catppuccinFrappe.scss",
+        "src/themes/dark/catppuccinMocha.scss",
+        "src/themes/dark/draculaSoft.scss",
+        "src/themes/dark/horizon.scss",
+        "src/themes/dark/kanagawaWave.scss",
+        "src/themes/dark/rosePine.scss",
+        "src/themes/dark/tokyoNight.scss",
+        "src/themes/dark/tokyoNightStorm.scss",
+        "src/themes/light/gruvboxLight.scss",
+        "src/themes/light/kanagawaLotus.scss"
+      ]
+    },
+    {
+      "repo": "gonzalo-d-sales/obsidian-velocity",
+      "sha": "5ddc6c2e0028baad1b98fb5586517ff520291e7a",
+      "paths": [
+        "src/00_elements/__root.scss",
+        "src/00_elements/_media.scss",
+        "src/10_colors/_light-extra-colors.scss",
+        "src/20_markdown/_checkboxes.scss",
+        "src/20_markdown/_headings.scss",
+        "src/30_interface/_document-search.scss",
+        "src/30_interface/_layout.scss",
+        "src/30_interface/_tabs.scss",
+        "src/40_modals/_confirmation-modal.scss",
+        "src/60_integrations/___plugins.scss",
+        "src/60_integrations/_autofit-tabs.scss",
+        "src/60_integrations/_style-settings.scss"
+      ]
+    },
+    {
+      "repo": "gustavosz124/Obsidian-Theme-Seamless-View",
+      "sha": "67204bc79eef01db25f594cf5183658a82c0d42b",
+      "paths": [
+        "scss/base/_body.scss",
+        "scss/base/_newlines.scss",
+        "scss/base/_theme-light.scss",
+        "scss/components/_embeddings.scss",
+        "scss/components/_lists.scss",
+        "scss/layouts/_canvas.scss",
+        "scss/layouts/_graph-view.scss",
+        "scss/layouts/_sidebars.scss",
+        "scss/plugins/_dataview.scss",
+        "scss/plugins/_list-callouts.scss",
+        "scss/utils/_functions.scss",
+        "scss/utils/_plugins.scss"
+      ]
+    },
+    {
+      "repo": "harmfulbreeze/obsidian-material-3-theme",
+      "sha": "94e4690d6e5408a07409ca0f7270c04b8b7fff7a",
+      "paths": [
+        "src/components/_chip.scss",
+        "src/components/_focus-ring.scss",
+        "src/components/_modal.scss",
+        "src/components/_sheet.scss",
+        "src/icons/_close.scss",
+        "src/icons/_index.scss",
+        "src/main.scss",
+        "src/tokens/_index.scss",
+        "src/tokens/_shape.scss",
+        "src/tokens/_typescale.scss",
+        "src/tokens/comp/_ripple.scss",
+        "src/tokens/comp/_sheet-bottom.scss"
+      ]
+    },
+    {
+      "repo": "harmtemolder/obsidian-ink",
+      "sha": "d0ea9ef3f8991565550946b5d950ec383132df53",
+      "paths": ["_colors.scss", "theme.scss"]
+    },
+    {
+      "repo": "harmtemolder/obsidian-solarized",
+      "sha": "11cc702755b912abcedbebb6328a32ffddc03eff",
+      "paths": ["_colors.scss", "_variables.scss", "theme.scss"]
+    },
+    {
+      "repo": "hungsu/typomagical-obsidian",
+      "sha": "bbd2f294891513874ab734578cc97c956a15b2db",
+      "paths": [
+        "src/_announcements.scss",
+        "src/_blockquote.scss",
+        "src/_footnotes.scss",
+        "src/_headings.scss",
+        "src/_image.scss",
+        "src/_links.scss",
+        "src/_lists.scss",
+        "src/_modal-settings.scss",
+        "src/_options-ui.scss",
+        "src/_table.scss",
+        "src/_type-scale.scss",
+        "src/fonts/_alegreya-sans-sc.scss"
+      ]
+    },
+    {
+      "repo": "ibehren1/obsidian-newsprint-theme",
+      "sha": "d64835f734bc4013e7b17364cb819b00a02bc48f",
+      "paths": [
+        "src/scss/app/backgrounds.scss",
+        "src/scss/app/buttons.scss",
+        "src/scss/app/file-navigator.scss",
+        "src/scss/app/icons.scss",
+        "src/scss/app/misc.scss",
+        "src/scss/app/properties.scss",
+        "src/scss/app/stacked-tabs.scss",
+        "src/scss/app/tables.scss",
+        "src/scss/app/ui-font-sizes.scss",
+        "src/scss/index.scss",
+        "src/scss/plugins/checklist.scss",
+        "src/scss/plugins/dataview.scss"
+      ]
+    },
+    {
+      "repo": "iwa/Sei",
+      "sha": "f1d48ece7abf6bfe9329a0d45d0c49e84c5fef04",
+      "paths": [
+        "src/app/animations.scss",
+        "src/app/mobile/image-viewer.scss",
+        "src/app/notice.scss",
+        "src/app/tabs.scss",
+        "src/colors/light.scss",
+        "src/components/frontmatter.scss",
+        "src/components/prompt.scss",
+        "src/plugins/core/core-backlinks.scss",
+        "src/plugins/core/core-webviewer.scss",
+        "src/plugins/folder-notes.scss",
+        "src/plugins/map-view.scss",
+        "src/plugins/quiz-generator.scss"
+      ]
+    },
+    {
+      "repo": "jdanielmourao/obsidian-sanctum",
+      "sha": "ac69e5992a66d2aeabb30d8c2d90c636d155fc25",
+      "paths": [
+        "src/scss/components/buttons.scss",
+        "src/scss/components/inputs.scss",
+        "src/scss/features/asides.scss",
+        "src/scss/features/custom-icons.scss",
+        "src/scss/info/style-settings.scss",
+        "src/scss/obsidian/code-blocks.scss",
+        "src/scss/obsidian/file-navigator.scss",
+        "src/scss/obsidian/icons.scss",
+        "src/scss/obsidian/lists.scss",
+        "src/scss/obsidian/popovers.scss",
+        "src/scss/obsidian/settings.scss",
+        "src/scss/obsidian/tags.scss"
+      ]
+    },
+    {
+      "repo": "k2ak3n/noesis",
+      "sha": "731d21105c8c41253565fe1581cac8e3089b3166",
+      "paths": [
+        "src/_callouts.scss",
+        "src/_density.scss",
+        "src/_editor.scss",
+        "src/_metadata.scss",
+        "src/_preset-groups.scss",
+        "src/_print.scss",
+        "src/_reading-modes.scss",
+        "src/_settings-views.scss",
+        "src/_sidebar.scss",
+        "src/_tasks.scss",
+        "src/_technical-callout-types.scss",
+        "src/_variables.scss"
+      ]
+    },
+    {
+      "repo": "kepano/obsidian-minimal",
+      "sha": "6d260b4e0ce60e9563b2d9a268310b88934d0384",
+      "paths": [
+        "src/scss/app/bases.scss",
+        "src/scss/app/title-bar.scss",
+        "src/scss/color-schemes/eink.scss",
+        "src/scss/color-schemes/sky.scss",
+        "src/scss/components/progress.scss",
+        "src/scss/content/links.scss",
+        "src/scss/dev/dev-block-width.scss",
+        "src/scss/features/colorful-active-states.scss",
+        "src/scss/features/image-filters.scss",
+        "src/scss/features/underline-headings.scss",
+        "src/scss/plugins-core/file-explorer.scss",
+        "src/scss/plugins/charts.scss"
+      ]
+    },
+    {
+      "repo": "lan-zk/obsidian-waitforit-theme",
+      "sha": "659cff48f29d363d8fe6fb327cc9d5507916039a",
+      "paths": [
+        "src/00-tokens/_assets-embedded.scss",
+        "src/00-tokens/_mineral-and-radii.scss",
+        "src/00-tokens/_typography.scss",
+        "src/20-workspace/_bare-chrome.scss",
+        "src/30-prose/_links.scss",
+        "src/30-prose/_selection-cm6.scss",
+        "src/40-blocks/_epigraph-and-callouts.scss",
+        "src/40-blocks/_tags-tasks-lists.scss",
+        "src/50-plugins/_core-views-and-pdf.scss",
+        "src/60-utilities/_mobile.scss",
+        "src/60-utilities/_style-settings-hooks.scss",
+        "src/snippets/wf-embed-and-media.scss"
+      ]
+    },
+    {
+      "repo": "lazercaveman/obsidian-firefly-theme",
+      "sha": "7fe833775db38b521b67bd12d24d93288fe8fe4d",
+      "paths": [
+        "scss/_colors.scss",
+        "scss/modules/editor/code.scss",
+        "scss/modules/editor/editor.scss",
+        "scss/modules/editor/lists.scss",
+        "scss/modules/editor/tags.scss",
+        "scss/modules/preview/code.scss",
+        "scss/modules/preview/headlines.scss",
+        "scss/modules/preview/preview-index.scss",
+        "scss/modules/preview/tags.scss",
+        "scss/modules/ui/document.scss",
+        "scss/modules/ui/settings.scss",
+        "scss/modules/ui/sidebar-right.scss"
+      ]
+    },
+    {
+      "repo": "leapsurge/Monkey-King",
+      "sha": "09c60f15c068021f360538ddb1ac4d80cc39307a",
+      "paths": [
+        "src/01. abstracts/_functions.scss",
+        "src/01. abstracts/_mixins.scss",
+        "src/02. config/_style-settings.scss",
+        "src/03. core/_generators.scss",
+        "src/04. components/base/_cursor.scss",
+        "src/04. components/base/_reset.scss",
+        "src/04. components/editor/blocks/_blockquotes.scss",
+        "src/04. components/editor/blocks/_hr.scss",
+        "src/04. components/editor/blocks/_paragraphs.scss",
+        "src/04. components/editor/inlines/_em.scss",
+        "src/04. components/editor/inlines/_link.scss",
+        "src/04. components/interface/_divider.scss"
+      ]
+    },
+    {
+      "repo": "lorens-osman-dev/Glass-Robo",
+      "sha": "12f9932f4a3e39a626c68afa16a82eceb9a2c1c0",
+      "paths": [
+        "src/partials/_general.scss",
+        "src/partials/_variables.scss",
+        "src/partials/general/_callout.scss",
+        "src/partials/general/_code-block.scss",
+        "src/partials/general/_icons.scss",
+        "src/partials/general/_meta-data-container.scss",
+        "src/partials/general/_tables.scss",
+        "src/partials/general/headers/_headers-all.scss",
+        "src/partials/is-mobile/_menu.scss",
+        "src/partials/is-mobile/_robot-gear.scss",
+        "src/partials/is-pc/_menu.scss",
+        "src/partials/is-pc/_settings-modal.scss"
+      ]
+    },
+    {
+      "repo": "lorenzopegorari/SimplyColorful",
+      "sha": "6ba8465dfbd12f1fa6fa189cb468d51edd2ea0b4",
+      "paths": [
+        "src/sass/components/_nav.scss",
+        "src/sass/components/_outline.scss",
+        "src/sass/editor/_bases.scss",
+        "src/sass/editor/_blockquotes.scss",
+        "src/sass/editor/_callouts.scss",
+        "src/sass/editor/_heading.scss",
+        "src/sass/editor/_properties.scss",
+        "src/sass/editor/_tables.scss",
+        "src/sass/editor/_tags.scss",
+        "src/sass/index.scss",
+        "src/sass/plugins/_advanced-tables.scss",
+        "src/sass/plugins/_calendar.scss"
+      ]
+    },
+    {
+      "repo": "loveminimal/obsidian-theme-virgo",
+      "sha": "60b9117734ac84c9be71f39aeea984637ba9f965",
+      "paths": ["theme.scss"]
+    },
+    {
+      "repo": "marcoluzi/obsidian-synthwave",
+      "sha": "d0f3ac2e17a682047631f496d6b790033b02a0b4",
+      "paths": [
+        "src/colors.scss",
+        "src/components/_components.scss",
+        "src/components/input.scss",
+        "src/components/modal.scss",
+        "src/components/scrollbar.scss",
+        "src/main.scss",
+        "src/typography.scss"
+      ]
+    },
+    {
+      "repo": "miaoziguan/obsidian-bamboo-china",
+      "sha": "149a8a27df04828449dcb54668942f33f72f8250",
+      "paths": [
+        "src/_mixins.scss",
+        "src/app/dialog.scss",
+        "src/app/mobile.scss",
+        "src/app/root.scss",
+        "src/app/sidedock.scss",
+        "src/app/style-settings.scss",
+        "src/color-schemes/_mood-tokens.scss",
+        "src/color-schemes/bamboo-china.scss",
+        "src/editor/callout.scss",
+        "src/editor/editor.scss",
+        "src/editor/table.scss",
+        "src/elements/bamboo-china-prompt.scss"
+      ]
+    },
+    {
+      "repo": "moyf/obsidian-gumroad-theme",
+      "sha": "af7c0282d5b2f2af0bd8bac6a698327f1829c791",
+      "paths": [
+        "src/_base.scss",
+        "src/_mixins.scss",
+        "src/_variables.scss",
+        "src/components/_obsidian.scss",
+        "src/main.scss"
+      ]
+    },
+    {
+      "repo": "mprojectscode/obsidian-focus-theme",
+      "sha": "08fd1959d88c7eaac29202e66c56c78a13cd9f17",
+      "paths": ["src/font.scss", "src/index.scss"]
+    },
+    {
+      "repo": "mprojectscode/obsidian-lemons-theme",
+      "sha": "2697fc0587475488c7c1ea40825ca0a1b1fef991",
+      "paths": [
+        "src/scss/_comment.scss",
+        "src/scss/_style-settings.scss",
+        "src/scss/components/_callout.scss",
+        "src/scss/components/_canvas.scss",
+        "src/scss/components/_file-tree.scss",
+        "src/scss/components/_graph-view.scss",
+        "src/scss/components/_line-numbers.scss",
+        "src/scss/components/_modal.scss",
+        "src/scss/components/_prompt.scss",
+        "src/scss/components/_status-bar.scss",
+        "src/scss/components/_suggester.scss",
+        "src/scss/components/_table.scss"
+      ]
+    },
+    {
+      "repo": "mulfok/obsidian-viridian",
+      "sha": "64f6525bcd0889be3e676fc7d7f959044a031dde",
+      "paths": [
+        "src/scss/abstracts/_version.scss",
+        "src/scss/colour-schemes/dark-oled.scss",
+        "src/scss/colour-schemes/default-light.scss",
+        "src/scss/colour-schemes/light-zenbones.scss",
+        "src/scss/features/clean-embed.scss",
+        "src/scss/features/float.scss",
+        "src/scss/features/monospace_source.scss",
+        "src/scss/index.scss",
+        "src/scss/obsidian/callouts.scss",
+        "src/scss/obsidian/fonts.scss",
+        "src/scss/obsidian/interface.scss",
+        "src/scss/obsidian/scrollbars.scss"
+      ]
+    },
+    {
+      "repo": "notnotnescap/NeoPpuccin",
+      "sha": "fde40b4bb40fb84d5b4ca849545f81bd6b9c7b00",
+      "paths": [
+        "src/base.scss",
+        "src/modules/Core/colorschemes/latte.scss",
+        "src/modules/Core/ext-colorschemes/coffee-dark.scss",
+        "src/modules/Core/ext-colorschemes/material-mint-dark.scss",
+        "src/modules/Core/ext-colorschemes/solarized-dark.scss",
+        "src/modules/Features/Rainbow-File-Browser/simplerainbow.scss",
+        "src/modules/Features/properties-card.scss",
+        "src/modules/Integrations/foldericons.scss",
+        "src/modules/Integrations/make-md/index.scss",
+        "src/modules/Markdown-Elements/Callouts/styles/vanilla-normal.scss",
+        "src/modules/Markdown-Elements/lists.scss",
+        "src/modules/Workspace/Tabs/index.scss"
+      ]
+    },
+    {
+      "repo": "primary-theme/obsidian",
+      "sha": "789c99e357d8c0049058ef358a906ea9b350fb09",
+      "paths": [
+        "src/scss/10_foundations/_custom-icons.scss",
+        "src/scss/20_window/_divider.scss",
+        "src/scss/20_window/_status-bar.scss",
+        "src/scss/30_components/_checkbox.scss",
+        "src/scss/30_components/_loading.scss",
+        "src/scss/30_components/_notice.scss",
+        "src/scss/30_components/_slider.scss",
+        "src/scss/30_components/_toggle.scss",
+        "src/scss/40_editor/_code.scss",
+        "src/scss/40_editor/_gutter.scss",
+        "src/scss/40_editor/_properties.scss",
+        "src/scss/50_core-plugins/_canvas.scss"
+      ]
+    },
+    {
+      "repo": "rhydlewis/obsidian-ember",
+      "sha": "2435b381f892a43171f6f14806085a3e718cfa1b",
+      "paths": [
+        "src/_base.scss",
+        "src/_callouts.scss",
+        "src/_chrome.scss",
+        "src/_code.scss",
+        "src/_dashboard.scss",
+        "src/_embeds.scss",
+        "src/_lists.scss",
+        "src/_mobile.scss",
+        "src/_plugins.scss",
+        "src/_print.scss",
+        "src/_properties.scss",
+        "src/_schemes.scss"
+      ]
+    },
+    {
+      "repo": "rifts-obsidian-laboratory/theme-elegance-froide",
+      "sha": "ee3a823704813458088da8348e1911958f67ba9c",
+      "paths": [
+        "src/application/_index.scss",
+        "src/application/editor/_index.scss",
+        "src/application/editor/_live-preview.scss",
+        "src/application/editor/_source.scss",
+        "src/base/_index.scss",
+        "src/components/_callouts.scss",
+        "src/components/_clickable-icon.scss",
+        "src/components/_index.scss",
+        "src/components/_inline-title.scss",
+        "src/components/_sidebar-toggle-button.scss",
+        "src/components/_tab_header.scss",
+        "src/components/workspace-leaves/_all-properties-pane.scss"
+      ]
+    },
+    {
+      "repo": "sakurastral/obsidian-march-theme",
+      "sha": "1cc17ceb92dd30c82fa482a1845fbc16c31a970e",
+      "paths": [
+        "src/editor/blockquotes.scss",
+        "src/editor/checkbox.scss",
+        "src/editor/cssclasses.scss",
+        "src/editor/formatted-text.scss",
+        "src/editor/heading.scss",
+        "src/editor/links.scss",
+        "src/index.scss",
+        "src/layout/animation.scss",
+        "src/layout/fonts.scss",
+        "src/layout/inline-title.scss",
+        "src/layout/scrollbar.scss",
+        "src/plugins/bases.scss"
+      ]
+    }
+  ],
+  "sass": [
+    {
+      "repo": "eugenesvk/Obsidian-Densy",
+      "sha": "54ba7417565507620af4ec91463b4c258b53d627",
+      "paths": ["src/phone/phone.sass", "src/theme.sass", "src/var/root.sass"]
+    },
+    {
+      "repo": "thisthethe/MicroMike",
+      "sha": "04dc1892e4109f40fb42c0a76f7c6dc44c9feabe",
+      "paths": [
+        "src/DTM08/index4.sass",
+        "src/Factorio/index5.sass",
+        "src/MMStyler/index3.sass",
+        "src/MicroMikeMinimal/Resizebars copy.sass",
+        "src/MicroMikeMinimal/Resizebars new old 1.sass",
+        "src/MicroMikeMinimal/Resizebars.sass",
+        "src/MicroMikeMinimal/Scrollbar.sass",
+        "src/MicroMikeMinimal/_baseColor.sass",
+        "src/MicroMikeMinimal/_config.sass",
+        "src/MicroMikeMinimal/_std.sass",
+        "src/MicroMikeMinimal/_themeTools.sass",
+        "src/MicroMikeMinimal/_v_noRadius.sass",
+        "src/MicroMikeMinimal/_v_simpleTag.sass",
+        "src/MicroMikeMinimal/backlinksOutgoing.sass",
+        "src/MicroMikeMinimal/backlinksTop.sass",
+        "src/MicroMikeMinimal/bodyOffset.sass",
+        "src/MicroMikeMinimal/cNoAnimations.sass",
+        "src/MicroMikeMinimal/cNoAnimations_displayPopFix1.sass",
+        "src/MicroMikeMinimal/cPreventVisCulling.sass",
+        "src/MicroMikeMinimal/cSidebarView.sass",
+        "src/MicroMikeMinimal/cTreeView-noCulling.sass",
+        "src/MicroMikeMinimal/cTreeView-tagRightAlign.sass",
+        "src/MicroMikeMinimal/cTreeView.sass",
+        "src/MicroMikeMinimal/canvas.sass",
+        "src/MicroMikeMinimal/dropDown.sass",
+        "src/MicroMikeMinimal/dropdownBlender.sass",
+        "src/MicroMikeMinimal/editorDashboard.sass",
+        "src/MicroMikeMinimal/editorText-lineLength.sass",
+        "src/MicroMikeMinimal/editorText-noCulling copy.sass",
+        "src/MicroMikeMinimal/editorText-noCulling.sass",
+        "src/MicroMikeMinimal/editorText.sass",
+        "src/MicroMikeMinimal/editorView.sass",
+        "src/MicroMikeMinimal/fileBrowser.sass",
+        "src/MicroMikeMinimal/fileBrowser2.sass",
+        "src/MicroMikeMinimal/index.sass",
+        "src/MicroMikeMinimal/miniMode.sass",
+        "src/MicroMikeMinimal/old/_std.sass",
+        "src/MicroMikeMinimal/old/editorText copy.sass",
+        "src/MicroMikeMinimal/old/fileBrowser copy.sass",
+        "src/MicroMikeMinimal/old/fileBrowser-copy copy.sass",
+        "src/MicroMikeMinimal/old/fileBrowser-copy.sass",
+        "src/MicroMikeMinimal/old/fileBrowser_noCulling copy 2.sass",
+        "src/MicroMikeMinimal/old/fileBrowser_noCulling copy.sass",
+        "src/MicroMikeMinimal/old/settings copy.sass",
+        "src/MicroMikeMinimal/old/sidebarButtonLeftHack.sass",
+        "src/MicroMikeMinimal/old/sidebarFastClose copy.sass",
+        "src/MicroMikeMinimal/outline.sass",
+        "src/MicroMikeMinimal/plugin/_std.sass",
+        "src/MicroMikeMinimal/plugin/fileTreeAlternate.sass",
+        "src/MicroMikeMinimal/plugin/index.sass",
+        "src/MicroMikeMinimal/plugin/paneRelief.sass",
+        "src/MicroMikeMinimal/plugin/quickExplorer.sass",
+        "src/MicroMikeMinimal/plugin/quietOutline.sass",
+        "src/MicroMikeMinimal/plugin/recentFiles.sass",
+        "src/MicroMikeMinimal/plugin/screenGarden.sass",
+        "src/MicroMikeMinimal/plugin/smartComposer.sass",
+        "src/MicroMikeMinimal/plugin/styleSettings.sass",
+        "src/MicroMikeMinimal/prompt.sass",
+        "src/MicroMikeMinimal/promptPositioning.sass",
+        "src/MicroMikeMinimal/propertiesDisable.sass",
+        "src/MicroMikeMinimal/ribbon.sass",
+        "src/MicroMikeMinimal/settings.sass",
+        "src/MicroMikeMinimal/settingsDense.sass",
+        "src/MicroMikeMinimal/settingsHoverPreview.sass",
+        "src/MicroMikeMinimal/settingsLeftAlignSettings.sass",
+        "src/MicroMikeMinimal/settingsPositioning.sass",
+        "src/MicroMikeMinimal/sideDockProfile.sass",
+        "src/MicroMikeMinimal/sidebarButtonLeft-ribbonOff.sass",
+        "src/MicroMikeMinimal/sidebarButtonLeft-tabBarAlign.sass",
+        "src/MicroMikeMinimal/sidebarButtonRight-alignment.sass",
+        "src/MicroMikeMinimal/sidebarButtonRight-alignment2.sass",
+        "src/MicroMikeMinimal/sidebarButtonRight-base.sass",
+        "src/MicroMikeMinimal/sidebarDashboard.sass",
+        "src/MicroMikeMinimal/sidebarFastClose.sass",
+        "src/MicroMikeMinimal/sidebarRightMinWidth.sass",
+        "src/MicroMikeMinimal/sidebarTabs.sass",
+        "src/MicroMikeMinimal/statusBar.sass",
+        "src/MicroMikeMinimal/suggestionContainer.sass",
+        "src/MicroMikeMinimal/tabs.sass",
+        "src/MicroMikeMinimal/tabsStacked.sass",
+        "src/MicroMikeMinimal/tagView.sass",
+        "src/MicroMikeMinimal/titleBar.sass",
+        "src/MicroMikeMinimal/vaultSwitcher.sass",
+        "src/Snippets/_std.sass",
+        "src/Snippets/ss_tabsStacked.sass",
+        "src/Twilight/index7.sass",
+        "src/Win7Layer/_iconswin7.sass",
+        "src/Win7Layer/index2.sass",
+        "src/theme.sass"
+      ]
+    }
+  ],
+  "less": [
+    {
+      "repo": "dragonwocky/obsidian-material-ocean",
+      "sha": "517c6bf371f066cda66324475fa2aff01c69e68e",
+      "paths": ["theme.less"]
+    },
+    {
+      "repo": "ethereontheme/obsidian",
+      "sha": "5ff4fbe3ba00e21deb6eb07ef6115befc619c745",
+      "paths": ["src/obsidian.less"]
+    }
+  ],
+  "latex": [
+    {
+      "repo": "brookzeng2023/obsidian-latex-studio",
+      "sha": "b20c654945c890c0656933c59e5ed497e4424d63",
+      "paths": ["examples/basic/main.tex"]
+    },
+    {
+      "repo": "danlingdan/fastMathJax",
+      "sha": "08a3ad0d1bee0bcb0955fd1cb8b184ab8ba16e1d",
+      "paths": ["benchmarks/preamble/benchmark-preamble.tex"]
+    },
+    {
+      "repo": "ichenh/obsidian-math-chords",
+      "sha": "744912cb72ee4245923b8a8100a86a4e256ec670",
+      "paths": [
+        "tests/fixtures/tikz-cjk-smoke.tex",
+        "tests/fixtures/tikz-greek-smoke.tex",
+        "tests/fixtures/tikz-portable-ellipse.tex",
+        "tests/fixtures/tikz-portable-flowchart.tex",
+        "tests/fixtures/tikz-portable-gravity-graphs.tex"
+      ]
+    },
+    {
+      "repo": "jackvinati/tikzjax-next",
+      "sha": "2ad35893a16683062f6baf199a53b565e2cda6cc",
+      "paths": [
+        "test/fixtures/tex/arrows-meta.tex",
+        "test/fixtures/tex/basic.tex",
+        "test/fixtures/tex/batchmode-errors.tex",
+        "test/fixtures/tex/batchmode-missing-file.tex",
+        "test/fixtures/tex/broken.tex",
+        "test/fixtures/tex/chemfig-scheme.tex",
+        "test/fixtures/tex/chemfig.tex",
+        "test/fixtures/tex/circuitikz.tex",
+        "test/fixtures/tex/dieresis.tex",
+        "test/fixtures/tex/documentclass.tex",
+        "test/fixtures/tex/empty-document.tex",
+        "test/fixtures/tex/expl3.tex",
+        "test/fixtures/tex/fatal-after-page.tex",
+        "test/fixtures/tex/feynhand.tex",
+        "test/fixtures/tex/filesize.tex",
+        "test/fixtures/tex/font-without-face.tex",
+        "test/fixtures/tex/forest-framed.tex",
+        "test/fixtures/tex/forest.tex",
+        "test/fixtures/tex/input-missing-batchmode.tex",
+        "test/fixtures/tex/input-missing-braced.tex",
+        "test/fixtures/tex/input-quoted-missing.tex",
+        "test/fixtures/tex/l-stroke.tex",
+        "test/fixtures/tex/mathfrak.tex",
+        "test/fixtures/tex/mathscr.tex",
+        "test/fixtures/tex/mathtools.tex",
+        "test/fixtures/tex/missing-package.tex",
+        "test/fixtures/tex/missing-pgfplots-library.tex",
+        "test/fixtures/tex/native-unicode.tex",
+        "test/fixtures/tex/nested-pictures.tex",
+        "test/fixtures/tex/omega-otimes.tex",
+        "test/fixtures/tex/pattern-tiles.tex",
+        "test/fixtures/tex/patterns.tex",
+        "test/fixtures/tex/pgfplots-axis.tex",
+        "test/fixtures/tex/pgfplots-fillbetween.tex",
+        "test/fixtures/tex/pgfplotstable.tex",
+        "test/fixtures/tex/rule-frac.tex",
+        "test/fixtures/tex/runaway-macro.tex",
+        "test/fixtures/tex/script-letters.tex",
+        "test/fixtures/tex/shading.tex",
+        "test/fixtures/tex/siunitx.tex",
+        "test/fixtures/tex/stress-forest-depth.tex",
+        "test/fixtures/tex/stress-nested-groups.tex",
+        "test/fixtures/tex/stress-plot-coordinates.tex",
+        "test/fixtures/tex/tikz-cd-empty-cell.tex",
+        "test/fixtures/tex/tikz-cd.tex",
+        "test/fixtures/tex/tilde.tex",
+        "test/fixtures/tex/ts1-currency.tex",
+        "test/fixtures/tex/ts1-small-caps.tex",
+        "test/fixtures/tex/ts1-symbols.tex",
+        "test/fixtures/tex/two-pictures.tex",
+        "test/fixtures/tex/unicode-bridge-probe.tex",
+        "test/fixtures/tex/unicode-names.tex",
+        "test/fixtures/tex/unicode-wrap.tex",
+        "test/fixtures/tex/utf8-names.tex",
+        "test/fixtures/tex/white-fill.tex",
+        "test/fixtures/tex/xargs-verbatim.tex",
+        "test/fixtures/tex/xparse.tex",
+        "test/fixtures/worker/unicode-broken-marker.tex",
+        "test/fixtures/worker/unicode-labels.tex"
+      ]
+    },
+    {
+      "repo": "mappedinfo/MarkTex",
+      "sha": "1a247cd5e83dcb4a7be2f60da72cedf04072fdb7",
+      "paths": [
+        "public/swiftlatex/SwiftLaTeX-20022022/pdftex.wasm/pdftexdir/tests/cnfline.tex",
+        "public/swiftlatex/SwiftLaTeX-20022022/pdftex.wasm/pdftexdir/tests/expanded.tex",
+        "public/swiftlatex/SwiftLaTeX-20022022/pdftex.wasm/pdftexdir/tests/pdfimage.tex",
+        "public/swiftlatex/SwiftLaTeX-20022022/pdftex.wasm/test.tex",
+        "public/swiftlatex/SwiftLaTeX-20022022/xetex.wasm/test.tex",
+        "public/swiftlatex/SwiftLaTeX-20022022/xetex.wasm/xetexdir/tests/bug73.tex",
+        "public/swiftlatex/SwiftLaTeX-20022022/xetex.wasm/xetexdir/tests/filedump.tex",
+        "public/swiftlatex/SwiftLaTeX-20022022/xetex.wasm/xetexdir/xewebmac.tex"
+      ]
+    },
+    {
+      "repo": "mariosgkmeng/Straightforward-Obsidian2Latex",
+      "sha": "2b2d65c46c6ed24beb982199475257b7b829bc10",
+      "paths": ["src/custom_latex_functions.tex", "src/essential_latex_functions.tex"]
+    },
+    {
+      "repo": "mriwan/obsidian-nope",
+      "sha": "468078ac15edd67cedaffe20ace2cae23d97eb5c",
+      "paths": [
+        "example-vault/minimal-latex/nope_minimal.tex",
+        "example-vault/placeholders/nope_placeholders.tex",
+        "example-vault/statblock/nope_statblock.tex",
+        "pipeline/app/template/eisvogel.tex",
+        "pipeline/app/template/nope_minimal.tex"
+      ]
+    },
+    {
+      "repo": "mscott99/Latex-Exporter",
+      "sha": "50c3d732ba390ec44839f74ae0cf2bc457c2c889",
+      "paths": [
+        "example/export/longform_note/header.tex",
+        "example/export/longform_note/longform_note_output.tex",
+        "example/export/longform_note/preamble.sty",
+        "example/vault/preamble.sty"
+      ]
+    },
+    {
+      "repo": "pan4ratte/obsidian-pandoc-gui",
+      "sha": "b017236dedff2cdf59871d4a2671cecde992d0b2",
+      "paths": [
+        "textemplate/dissertation.tex",
+        "textemplate/neurips.sty",
+        "textemplate/neurips.tex"
+      ]
+    },
+    {
+      "repo": "shuhuanxiang/scholar-bridge",
+      "sha": "6735534e91615b71025cb2ec25f38c7415e74a70",
+      "paths": [
+        "tests/fixtures/latex/algorithm.tex",
+        "tests/fixtures/latex/align.tex",
+        "tests/fixtures/latex/complex-roundtrip.tex",
+        "tests/fixtures/latex/equation.tex",
+        "tests/fixtures/latex/figure.tex",
+        "tests/fixtures/latex/inline_preservation.tex",
+        "tests/fixtures/latex/table_multirow.tex",
+        "tests/fixtures/latex/table_simple.tex",
+        "tests/fixtures/latex/unsupported-table-tail.tex"
+      ]
+    },
+    {
+      "repo": "wei2912/obsidian-latex",
+      "sha": "a55fb3b146636cbea2129e436253115acf8aeaba",
+      "paths": ["examples/stlc/preamble.sty"]
+    }
+  ],
+  "makefile": [
+    {
+      "repo": "3b1b/manim",
+      "sha": "fafa083a4fb274bba9cabde0b6e2f50ba6da0622",
+      "paths": ["docs/Makefile"]
+    },
+    {
+      "repo": "alacritty/alacritty",
+      "sha": "3eb15387addf2861e07fbc02c3aa628725199333",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "alesha-pro/llm.asm",
+      "sha": "0291abe36a44ee58d31a60a1fe11f33350285123",
+      "paths": [
+        "00-engine/Makefile",
+        "00-engine/kernels/sm86/multi-arch/Makefile",
+        "00-engine/targets/template.mk"
+      ]
+    },
+    {
+      "repo": "alibaba/open-code-review",
+      "sha": "539d12b532b8eab995ed6ca3b1027f83fc0d5d92",
+      "paths": ["Makefile", "acp/Makefile"]
+    },
+    {
+      "repo": "AlistGo/alist",
+      "sha": "9526e5193614c5d03d219fcc89b92985f634a507",
+      "paths": ["pkg/gowebdav/Makefile"]
+    },
+    {
+      "repo": "aria2/aria2",
+      "sha": "9e7273583f83e881e3ec067b523ba88724088d2f",
+      "paths": ["makerelease-osx.mk"]
+    },
+    {
+      "repo": "aristocratos/btop",
+      "sha": "d6bc536030fb0485a0cc944f47a18ee61c258aa3",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "asmvik/yabai",
+      "sha": "b96339d1f8c2bbb45387154da830e96c987a116c",
+      "paths": ["makefile", "tests/makefile"]
+    },
+    {
+      "repo": "below/HelloSilicon",
+      "sha": "45a4f1dde5a48c73182ac8087a6d4c8ed6691c24",
+      "paths": ["Chapter 01/makefile", "Chapter 05/makefile", "Chapter 11/makefile"]
+    },
+    {
+      "repo": "bevyengine/bevy",
+      "sha": "79896718fc4828751632b065e2c05da762d55c5a",
+      "paths": ["examples/mobile/Makefile", "examples/reflection/auto_register_static/Makefile"]
+    },
+    {
+      "repo": "bilibili/ijkplayer",
+      "sha": "30eb9441945da795079492041a791c121d2b8206",
+      "paths": [
+        "android/ijkplayer/ijkplayer-arm64/src/main/jni/Android.mk",
+        "android/ijkplayer/ijkplayer-armv7a/src/main/jni/ffmpeg/Android.mk",
+        "android/ijkplayer/ijkplayer-x86_64/src/main/jni/ffmpeg/Android.mk"
+      ]
+    },
+    {
+      "repo": "bitcoin/bitcoin",
+      "sha": "4832a03363ca1b796589556ec9ffce155dcddda3",
+      "paths": ["depends/Makefile", "depends/hosts/openbsd.mk", "depends/packages/libxkbcommon.mk"]
+    },
+    {
+      "repo": "bitdump/BLHeli",
+      "sha": "a5bcf99312e2c7c9e79ccd8051e4633f954f8a1a",
+      "paths": ["BLHeli_S SiLabs/Makefile"]
+    },
+    {
+      "repo": "cfenollosa/os-tutorial",
+      "sha": "8002382ee56f876119f77217220b8a5034e9bac1",
+      "paths": ["13-kernel-barebones/Makefile", "17-video-scroll/Makefile", "21-shell/Makefile"]
+    },
+    {
+      "repo": "cirosantilli/x86-bare-metal-examples",
+      "sha": "528ab2becc4992218ca0b7e297f3e1f1674268de",
+      "paths": ["Makefile", "multiboot/hello-world/Makefile", "no-linker-script/Makefile"]
+    },
+    {
+      "repo": "corkami/pics",
+      "sha": "669facbb0b6a977f959ae6473b8346e98cf23f53",
+      "paths": ["binary/class101/makefile", "binary/com101/makefile", "binary/macho101/makefile"]
+    },
+    {
+      "repo": "dani-garcia/vaultwarden",
+      "sha": "d181d2a2c5dcf0cb705194266463c32cd6fd56ee",
+      "paths": ["docker/Makefile"]
+    },
+    {
+      "repo": "debpalash/VoiceStudio",
+      "sha": "a9855fc026b9344b87f33d2ed39dc3a520329451",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "DeusData/codebase-memory-mcp",
+      "sha": "60263f0e6e70abfd5d2a8bd8d9bca36bc723f5bc",
+      "paths": [
+        "tests/fixtures/complexity/Bash/Makefile",
+        "tests/fixtures/complexity/Bash/common.mk"
+      ]
+    },
+    {
+      "repo": "duckdb/duckdb",
+      "sha": "91843abe6b86244aefe63c4820602215a456c309",
+      "paths": ["Makefile", "examples/embedded-c++/Makefile", "examples/embedded-c/Makefile"]
+    },
+    {
+      "repo": "dwelch67/raspberrypi",
+      "sha": "cbb3a102d83dfeb4586e503749111d1bfbf8fc88",
+      "paths": [
+        "armjtag/Makefile",
+        "boards/pi2/bootloader07/Makefile",
+        "boards/pizero/uart02/Makefile"
+      ]
+    },
+    {
+      "repo": "etcd-io/etcd",
+      "sha": "d70256ad182c882c2a5f143954ced2cb23ed8de9",
+      "paths": ["Makefile", "contrib/mixin/Makefile", "hack/tls-setup/Makefile"]
+    },
+    {
+      "repo": "ethereum/go-ethereum",
+      "sha": "6d3db943b561b39ee09c654c0d3c877d68a796b1",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "fatedier/frp",
+      "sha": "3df5f2f245c6dd3cbcbda0f4af5c0b51ad18ec91",
+      "paths": ["Makefile", "web/frpc/Makefile", "web/frps/Makefile"]
+    },
+    {
+      "repo": "FFmpeg/FFmpeg",
+      "sha": "bb656ea1c5eda6ad094645d9532b8623ac74c3a1",
+      "paths": ["Makefile", "libavcodec/wasm/hevc/Makefile", "libavutil/mips/Makefile"]
+    },
+    {
+      "repo": "FreeCAD/FreeCAD",
+      "sha": "47c851a2f753978dbb9c66560e531361787bba00",
+      "paths": ["src/Doc/sphinx/Makefile"]
+    },
+    {
+      "repo": "FuelLabs/fuel-core",
+      "sha": "0eb050349fba3a2b41699e524427c8b0eb6c0d1a",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "ggml-org/llama.cpp",
+      "sha": "cbb75a96b7249f211300db455ea02178a7859c14",
+      "paths": ["Makefile", "examples/batched.swift/Makefile", "examples/model-conversion/Makefile"]
+    },
+    {
+      "repo": "ggml-org/whisper.cpp",
+      "sha": "c331e9ca30b539cb5104150cabd654b6d6cd011c",
+      "paths": ["Makefile", "tests/earnings21/Makefile", "tests/librispeech-parakeet/eval.mk"]
+    },
+    {
+      "repo": "gin-gonic/gin",
+      "sha": "c46982bef4e631cd6e8af239a581325625c73dcc",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "git/git",
+      "sha": "2b8f67cf026274450a444a363100d33b45040298",
+      "paths": [
+        "Documentation/Makefile",
+        "contrib/credential/osxkeychain/Makefile",
+        "git-gui/Makefile"
+      ]
+    },
+    {
+      "repo": "go-gitea/gitea",
+      "sha": "255eee760ba28bb359ed871c4dee5facd8fd9e71",
+      "paths": ["Makefile", "contrib/grafana-monitoring-mixin/Makefile"]
+    },
+    {
+      "repo": "godotengine/godot",
+      "sha": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+      "paths": ["doc/Makefile"]
+    },
+    {
+      "repo": "gohugoio/hugo",
+      "sha": "5a7f3927d4f7f2367042ceed82455ef8a2a85e9b",
+      "paths": [
+        "internal/warpc/genavif/Makefile",
+        "internal/warpc/genwebp/Makefile",
+        "internal/warpc/genwebp/deps/clib/Makefile"
+      ]
+    },
+    {
+      "repo": "golang/go",
+      "sha": "f6846e899c5cd525adfaffd48e3550e1d1ebb959",
+      "paths": [
+        "lib/fips140/Makefile",
+        "src/cmd/vendor/golang.org/x/arch/s390x/s390xasm/Makefile",
+        "src/go/doc/Makefile"
+      ]
+    },
+    {
+      "repo": "google-ai-edge/mediapipe",
+      "sha": "63f3dd69da1ecc33cec79bd3913fd60ecc3532f4",
+      "paths": ["mediapipe/examples/coral/Makefile"]
+    },
+    {
+      "repo": "gorhill/uBlock",
+      "sha": "0bfe527faaf1a204d893c1431ee18e915055c173",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "grafana/grafana",
+      "sha": "bdc2040c213347c4477d5ea0971fd436169863ff",
+      "paths": [".citools/Variables.mk", "apps/dashvalidator/Makefile", "apps/sdk.mk"]
+    },
+    {
+      "repo": "grpc/grpc",
+      "sha": "10d0588124cf676cba1a963082992aebd355c89a",
+      "paths": [
+        "Makefile",
+        "examples/cpp/load_balancing/Makefile",
+        "examples/cpp/otel/ostream/Makefile"
+      ]
+    },
+    {
+      "repo": "hashcat/hashcat",
+      "sha": "dbf9cc894cd2b40bb897fb4214b69d626e63dba7",
+      "paths": ["Makefile", "src/bridges/bridge_fpga_bcrypt.mk", "src/fpga/Makefile"]
+    },
+    {
+      "repo": "hashicorp/terraform",
+      "sha": "ff79b3b490ca06ec4acc0003212f46a0e89c9008",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "helix-editor/helix",
+      "sha": "ffcec2edeb996a0169ca50e5d3e707cf1a1fb4b4",
+      "paths": ["tests/indent/make.mk"]
+    },
+    {
+      "repo": "herdrdev/herdr",
+      "sha": "fc0f99a5c54e40e60270c4f91c20ebaef03bb924",
+      "paths": ["vendor/libghostty-vt/Makefile"]
+    },
+    {
+      "repo": "huggingface/transformers",
+      "sha": "e048ff1e762579436d43cb6bc3b736d0702dad7c",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "hyprwm/Hyprland",
+      "sha": "67d56b3587535fb5b83f1c72a9c5652b314954bf",
+      "paths": ["Makefile", "hyprtester/plugin/Makefile"]
+    },
+    {
+      "repo": "infiniflow/ragflow",
+      "sha": "692a5a950a5791b2ea9e34fd4ee91314d546f63c",
+      "paths": ["internal/binding/cpp/Makefile"]
+    },
+    {
+      "repo": "jesseduffield/lazydocker",
+      "sha": "596fd59df6b088bb1e38c5bb08cd4fbf28b3ebfb",
+      "paths": [
+        "vendor/github.com/boz/go-throttle/Makefile",
+        "vendor/github.com/felixge/httpsnoop/Makefile",
+        "vendor/github.com/pkg/errors/Makefile"
+      ]
+    },
+    {
+      "repo": "jesseduffield/lazygit",
+      "sha": "94f5b54d1f434b8195311b9b2a27dc7b3b5a2ac3",
+      "paths": [
+        "Makefile",
+        "vendor/github.com/buger/jsonparser/Makefile",
+        "vendor/github.com/sahilm/fuzzy/Makefile"
+      ]
+    },
+    {
+      "repo": "junegunn/fzf",
+      "sha": "afbcb9450b2d2e644930ea4180ae054557fec324",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "juspay/hyperswitch",
+      "sha": "45af9ba06d13ff23c3e59130f0608cd62202568f",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "JustVugg/colibri",
+      "sha": "3f367b9bd0b426db1856948c0df94219e1b1a0b7",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "kanaka/mal",
+      "sha": "2bbfaa54cca4908efc90b4173b1406e260788e8a",
+      "paths": ["Makefile", "impls/java-truffle/Makefile", "impls/ocaml/Makefile"]
+    },
+    {
+      "repo": "kholia/OSX-KVM",
+      "sha": "4c378a4b5e0b219783683012bec680325eb40719",
+      "paths": ["Makefile", "scripts/bigsur/Makefile", "scripts/monterey/Makefile"]
+    },
+    {
+      "repo": "kingToolbox/WindTerm",
+      "sha": "a8336c1d1e3dd1a981500dae8ef9eb42066de95f",
+      "paths": ["src/Onigmo/win32/Makefile"]
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "sha": "c17b3148c88c1bbc4025bea47e08dc5ab1a0361f",
+      "paths": [
+        "Makefile",
+        "test/images/pets/zookeeper-installer/Makefile",
+        "vendor/github.com/gogo/protobuf/protoc-gen-gogo/plugin/Makefile"
+      ]
+    },
+    {
+      "repo": "langchain-ai/langchain",
+      "sha": "3ee2575da492966414032360e45f798945f730d2",
+      "paths": ["libs/Makefile", "libs/partners/deepseek/Makefile", "libs/partners/openai/Makefile"]
+    },
+    {
+      "repo": "langflow-ai/langflow",
+      "sha": "b9ba7fa3c00f41809ed0ba8e012e84b2f302e741",
+      "paths": ["Makefile", "src/lfx/Makefile", "src/sdk/Makefile"]
+    },
+    {
+      "repo": "langgenius/dify",
+      "sha": "0c286b85525a200998b46ee0b6562528d89b2105",
+      "paths": ["Makefile", "dify-agent-runtime/Makefile", "dify-agent/Makefile"]
+    },
+    {
+      "repo": "libuv/libuv",
+      "sha": "fee070d65da1b62af81f3bba0010efe4b5a8587f",
+      "paths": ["docs/Makefile"]
+    },
+    {
+      "repo": "lizongying/my-tv",
+      "sha": "d65ac508eb56d454d565d7a53df35fa4d5403720",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "mbadolato/iTerm2-Color-Schemes",
+      "sha": "5be21d223135ac95372ebf92d35dc41dbd2b460d",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "meta/zstd",
+      "sha": "44f70203ff6afd498f671106dbad6e569c24492d",
+      "paths": ["Makefile", "contrib/recovery/Makefile", "lib/install_oses.mk"]
+    },
+    {
+      "repo": "MHSanaei/3x-ui",
+      "sha": "f84ef15c1e4043490aefaebed22bfd564aa91e36",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "MichaelCade/90DaysOfDevOps",
+      "sha": "2941b895eaac2056ec9431a21f3d09a60a3752f8",
+      "paths": ["2022/Days/Go/makefile", "2022/es/Days/Go/makefile", "2022/ja/Days/Go/makefile"]
+    },
+    {
+      "repo": "microsoft/PowerToys",
+      "sha": "ac268cc71d8eaa32b391951ed4dfa5301fff6fe2",
+      "paths": ["src/modules/ZoomIt/ZoomIt/makefile"]
+    },
+    {
+      "repo": "minio/minio",
+      "sha": "7aac2a2c5b7c882e68c1ce017d8256be2feea27f",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "moby/moby",
+      "sha": "46c580e476b787d34f363b869eb691772806b65e",
+      "paths": [
+        "Makefile",
+        "vendor/github.com/felixge/httpsnoop/Makefile",
+        "vendor/github.com/moby/extensions/Makefile"
+      ]
+    },
+    {
+      "repo": "mudler/LocalAI",
+      "sha": "1c855fa68c961ec6245310722d2f6cd3ac160fb6",
+      "paths": [
+        "Makefile",
+        "backend/go/parakeet-cpp/Makefile",
+        "backend/python/kitten-tts/Makefile"
+      ]
+    },
+    {
+      "repo": "multica-ai/multica",
+      "sha": "b9df6ebbd45bb3f3a469806817809c198ebb51d2",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "nanochess/bootOS",
+      "sha": "e54fffe4243bb77e487798801a3bc4c3e60cb01e",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "nektos/act",
+      "sha": "9ae6f10002ba61c3af7112d2a2df1458e22d872a",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "nemasu/asmttpd",
+      "sha": "d5e441752b90d4380d05059c63bd36b38db037ed",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "netdata/netdata",
+      "sha": "4ca8ebf9c40a2e36b42b0255269a2a97948c752b",
+      "paths": [
+        "docs/diagrams/docs/Makefile",
+        "src/libnetdata/eval/re2c_lemon/Makefile",
+        "tests/profile/Makefile"
+      ]
+    },
+    {
+      "repo": "netwide-assembler/nasm",
+      "sha": "fbdc88565ccccfa0e8c69b21b1953d1eded02e89",
+      "paths": ["templates/template.mk"]
+    },
+    {
+      "repo": "nginx/nginx",
+      "sha": "8e0218bdefd627c6fee59a17ae58d1cc27ebf1b5",
+      "paths": ["docs/GNUmakefile", "misc/GNUmakefile", "src/event/quic/bpf/makefile"]
+    },
+    {
+      "repo": "nlohmann/json",
+      "sha": "46e8cf9927399d9c6d3c17b2cc8eccf490fe29c4",
+      "paths": ["Makefile", "docs/docset/Makefile", "docs/mkdocs/scripts/slideshow/Makefile"]
+    },
+    {
+      "repo": "nodejs/node",
+      "sha": "3c7dc029f7c56f199ca88da634ba5dd6a88c668e",
+      "paths": [
+        "Makefile",
+        "deps/v8/third_party/ittapi/src/ittnotify_refcol/Makefile",
+        "deps/zstd/lib/dll/example/Makefile"
+      ]
+    },
+    {
+      "repo": "nomic-ai/gpt4all",
+      "sha": "b666d16db5aeab8b91aaf7963adcee9c643734d7",
+      "paths": ["gpt4all-bindings/python/makefile"]
+    },
+    {
+      "repo": "nothings/stb",
+      "sha": "21866938dc8288aec83f31bb02e655a0d3847cd7",
+      "paths": ["tests/Makefile", "tests/local_fuzz/Makefile"]
+    },
+    {
+      "repo": "NousResearch/hermes-agent",
+      "sha": "de278fcc638939ec9a67058bfd6f251892f524f6",
+      "paths": ["optional-skills/research/research-paper-writing/templates/neurips2025/Makefile"]
+    },
+    {
+      "repo": "nvie/gitflow",
+      "sha": "d2eee63886e23c27a0c0418603c8264276a86340",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "nvm-sh/nvm",
+      "sha": "2c3c81460220c3164d991cfcd68f130dc85e25e2",
+      "paths": ["Makefile", "test/fixtures/fake-source-tarball/Makefile"]
+    },
+    {
+      "repo": "obsproject/obs-studio",
+      "sha": "c7d09b945cc7dd2d7484a806ee3868b22cb9ab73",
+      "paths": [
+        "deps/w32-pthreads/GNUmakefile",
+        "deps/w32-pthreads/Makefile",
+        "deps/w32-pthreads/tests/GNUmakefile"
+      ]
+    },
+    {
+      "repo": "ocornut/imgui",
+      "sha": "8dde375683cea5269785c31aa8f9e506f4ecce1d",
+      "paths": [
+        "examples/example_apple_metal/Makefile",
+        "examples/example_qnx_opengl3/common.mk",
+        "examples/example_qnx_vulkan/nto/x86_64/Makefile"
+      ]
+    },
+    {
+      "repo": "ohmyzsh/ohmyzsh",
+      "sha": "a43c581672d8e21b395d432388acf8bf86774da8",
+      "paths": ["plugins/zsh-navigation-tools/Makefile"]
+    },
+    {
+      "repo": "opencv/opencv",
+      "sha": "2ae1b54c56f078c78214bf8c55eeb7cc5ce8a666",
+      "paths": ["samples/cpp/example_cmake/Makefile"]
+    },
+    {
+      "repo": "openhwfoundation/cva6",
+      "sha": "2c4f9f45a50b283fd0f7346afd67f18b42f6135d",
+      "paths": [
+        "config/gen_from_riscv_config/Makefile",
+        "corev_apu/fpga/xilinx/xlnx_axi_quad_spi/Makefile",
+        "util/sanitize/Makefile"
+      ]
+    },
+    {
+      "repo": "openssl/openssl",
+      "sha": "779463afe2f9b2e911fa8576c525494c36dacbe3",
+      "paths": ["demos/Makefile", "demos/guide/Makefile", "demos/quic/poll-server/Makefile"]
+    },
+    {
+      "repo": "openwrt/openwrt",
+      "sha": "b46cd5b9d451a27891431e1f0dbfa0abb2313943",
+      "paths": [
+        "Makefile",
+        "package/network/ipv6/464xlat/src/Makefile",
+        "target/linux/kirkwood/modules.mk"
+      ]
+    },
+    {
+      "repo": "oven-sh/bun",
+      "sha": "9604beadf538a1d5abab96e2e8327d83df0992d2",
+      "paths": ["packages/h3blast/Makefile"]
+    },
+    {
+      "repo": "pbatard/rufus",
+      "sha": "639936e1b91c41d7a066c7c118d898d7a4662d6c",
+      "paths": ["res/mbr/Makefile"]
+    },
+    {
+      "repo": "php/php-src",
+      "sha": "6e6798b6105148784d74ae2096fbd3fe2926d0b4",
+      "paths": ["docs/Makefile", "tests/unit/Makefile", "win32/build/Makefile"]
+    },
+    {
+      "repo": "pjreddie/darknet",
+      "sha": "f6afaabcdf85f77e7aff2ec55c020c0e297c77f9",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "pocketbase/pocketbase",
+      "sha": "7f2773ec234b62d0b80ca47c508397cb3d0da3ea",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "pret/pokecrystal",
+      "sha": "96e5274b540c3b7f82be6622c18b6c419ea81f72",
+      "paths": ["Makefile", "gfx/lz.mk", "tools/Makefile"]
+    },
+    {
+      "repo": "pret/pokered",
+      "sha": "1982c0c7c5fee5ce28c6e3406cca1f4dc6b2b9c7",
+      "paths": ["Makefile", "tools/Makefile"]
+    },
+    {
+      "repo": "prometheus/prometheus",
+      "sha": "4c7f3f7a5141e879144af2e08935410c06e6308a",
+      "paths": [
+        "Makefile",
+        "documentation/examples/Makefile",
+        "documentation/examples/remote_storage/Makefile"
+      ]
+    },
+    {
+      "repo": "protocolbuffers/protobuf",
+      "sha": "a6dd65d2cd0a3c18e1d97ff822f7757a225d90c7",
+      "paths": [
+        "examples/Makefile",
+        "python/docs/Makefile",
+        "third_party/utf8_range/utf8_to_utf16/Makefile"
+      ]
+    },
+    {
+      "repo": "pyenv/pyenv",
+      "sha": "4b41ec01766864172a2840530c44fbec9e214ac0",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "pytorch/pytorch",
+      "sha": "e74e2a0255bdfcefa70acd5c5e00a46e5e94fb54",
+      "paths": ["Makefile", "benchmarks/dynamo/Makefile", "docs/Makefile"]
+    },
+    {
+      "repo": "QuantumNous/new-api",
+      "sha": "65e80c796ab47c42e0e37a27fddf6bf21c6f6b11",
+      "paths": ["makefile"]
+    },
+    {
+      "repo": "radareorg/radare2",
+      "sha": "d9034d3b53bc1eed1dacd219a1ec5045d0a6855e",
+      "paths": ["Makefile", "libr/asm/p/mips.mk", "libr/io/p/bits.mk"]
+    },
+    {
+      "repo": "raysan5/raylib",
+      "sha": "6c9da9b97a6788b92af094d6f527fa9c6e802e91",
+      "paths": ["examples/Makefile", "projects/VSCode/Makefile", "src/Makefile"]
+    },
+    {
+      "repo": "rclone/rclone",
+      "sha": "ef60470c51e7256375de14f0cf7276f2b32e230a",
+      "paths": ["Makefile", "fs/rc/js/Makefile", "librclone/ctest/Makefile"]
+    },
+    {
+      "repo": "redis/redis",
+      "sha": "3265c9f52ca35a0a8c8198073be947fb81a01b2a",
+      "paths": ["Makefile", "deps/linenoise/Makefile", "modules/Makefile"]
+    },
+    {
+      "repo": "robertdavidgraham/masscan",
+      "sha": "8e6b3b0c07a81e8ea61d557c06134a21a6881614",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "romkatv/powerlevel10k",
+      "sha": "00919c410b0b831044202028b0d77caa1a3a2f5a",
+      "paths": ["Makefile", "gitstatus/Makefile"]
+    },
+    {
+      "repo": "router-for-me/CLIProxyAPI",
+      "sha": "b2b8f863e3a867de90e219f162b455b4d41f7bae",
+      "paths": ["examples/plugin/Makefile"]
+    },
+    {
+      "repo": "ruvnet/RuView",
+      "sha": "ac573401e290f894bae13bf01d4b7cbda71b5995",
+      "paths": [
+        "Makefile",
+        "firmware/privshield/openwrt/Makefile",
+        "v2/crates/cog-pose-estimation/cog/Makefile"
+      ]
+    },
+    {
+      "repo": "sharkdp/bat",
+      "sha": "b6818f5a163832963cb0b9ce928c12c41956333a",
+      "paths": [
+        "tests/syntax-tests/highlighted/Makefile/Makefile",
+        "tests/syntax-tests/source/Makefile/Makefile"
+      ]
+    },
+    {
+      "repo": "Significant-Gravitas/AutoGPT",
+      "sha": "e4d7dee23e84a49a16044a880ffdcbb00fbe9a22",
+      "paths": ["autogpt_platform/Makefile"]
+    },
+    {
+      "repo": "SpinalHDL/VexRiscv",
+      "sha": "baf7dc82f855eddaf5b0a20a6802c526f127e38a",
+      "paths": [
+        "doc/gcdPeripheral/src/main/c/murax/gcd_world/makefile",
+        "src/main/c/emulator/makefile",
+        "src/test/cpp/raw/deleg/makefile"
+      ]
+    },
+    {
+      "repo": "syncthing/syncthing",
+      "sha": "f685b987280a4f07578ace610671947b80dd022d",
+      "paths": ["gui/default/vendor/HumanizeDuration.js/Makefile"]
+    },
+    {
+      "repo": "tensorflow/tensorflow",
+      "sha": "9d0a6695f9728d70b9b6449a8fbd7521ade4dd17",
+      "paths": ["tensorflow/lite/tools/pip_package/Makefile"]
+    },
+    {
+      "repo": "tmux/tmux",
+      "sha": "a2302ae0e74daa935401ad0134f65aaa2cdbd853",
+      "paths": ["bench/Makefile", "regress/Makefile"]
+    },
+    {
+      "repo": "torvalds/linux",
+      "sha": "db76e4b3b62c3466ba829ce49da26324be6ae1f2",
+      "paths": [
+        "Documentation/Makefile",
+        "drivers/clk/uniphier/Makefile",
+        "drivers/net/can/sja1000/Makefile"
+      ]
+    },
+    {
+      "repo": "traefik/traefik",
+      "sha": "80b1f12b3d148de757b62ea04b8e95b052e19f2e",
+      "paths": ["Makefile", "docs/Makefile"]
+    },
+    {
+      "repo": "tw93/Mole",
+      "sha": "0ce78f2b67c939f93c6e015082afd2ddba4d3c91",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "ValdikSS/GoodbyeDPI",
+      "sha": "f593a276f9ec753889f80208c6a7c5cf455df94a",
+      "paths": ["src/Makefile"]
+    },
+    {
+      "repo": "valkey-io/valkey",
+      "sha": "88694eae4fe932d008cc493bd72f1526b3563e40",
+      "paths": ["Makefile", "deps/libvalkey/examples/Makefile", "deps/lz4/Makefile"]
+    },
+    {
+      "repo": "ventoy/Ventoy",
+      "sha": "a54d7d296a4045dc019fee477dcf33eaa97ac7ef",
+      "paths": [
+        "LinuxGUI/Ventoy2Disk/Lib/xz-embedded/linux/lib/xz/Makefile",
+        "Unix/ventoy_unix_src/FreeBSD/geom_ventoy_src/10.x/sys/modules/geom/geom_ventoy/Makefile",
+        "Unix/ventoy_unix_src/FreeBSD/geom_ventoy_src/9.x/sys/modules/geom/geom_ventoy/Makefile"
+      ]
+    },
+    {
+      "repo": "vercel/next.js",
+      "sha": "935e403d80d8515f5b2c68dc173a4d28a4cdd4a8",
+      "paths": ["examples/with-docker-multi-env/Makefile"]
+    },
+    {
+      "repo": "vinta/awesome-python",
+      "sha": "f2af461e0d43c89e5999f8c9c4fc3671fe8b0f90",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "virtualagc/virtualagc",
+      "sha": "c21b03a8860b43d01211c02b8db6e221e2f1801e",
+      "paths": [
+        "ASM101S/ASM101Sa-src/Makefile",
+        "Luminary178/Makefile",
+        "XCOM-I/sim360-source/makefile"
+      ]
+    },
+    {
+      "repo": "wagoodman/dive",
+      "sha": "a998451ea66676a37ec7fe690e0256db0f839004",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "warpdotdev/warp",
+      "sha": "ba34fe6572ecfb0488d7ec203ac76af28f127ea3",
+      "paths": ["app/DockTilePlugin/Makefile"]
+    },
+    {
+      "repo": "wg/wrk",
+      "sha": "a211dd5a7050b1f9e8a9870b95513060e72ac4a0",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "xiaojieonly/Ehviewer_CN_SXJ",
+      "sha": "a0d498b43ac8622d60c759ee947c4edb4a6027df",
+      "paths": [
+        "app/src/main/cpp/jni/image/Android.mk",
+        "app/src/main/cpp/jni/libpng/libpng/contrib/pngminim/encoder/makefile",
+        "app/src/main/cpp/jni/libwebp/Android.mk"
+      ]
+    },
+    {
+      "repo": "yetone/magpie",
+      "sha": "36cb9dbb4d330c6f898165bfbd8a77d81ff7cb0b",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "yt-dlp/yt-dlp",
+      "sha": "484e9d210aa1133f5dd59c27276526089cdf71c2",
+      "paths": ["Makefile"]
+    },
+    {
+      "repo": "ytdl-org/youtube-dl",
+      "sha": "41b8560994f9c9a6d1591cd48e0b5d768634b100",
+      "paths": ["Makefile", "docs/Makefile"]
+    },
+    {
+      "repo": "zen-browser/desktop",
+      "sha": "bcca3ef867c54ba272c37b7de960f4844c5418f7",
+      "paths": ["tools/virustotal-checker/Makefile"]
+    },
+    {
+      "repo": "zsh-users/zsh-autosuggestions",
+      "sha": "85919cd1ffa7d2d5412f6d3fe437ebdbeeec4fc5",
+      "paths": ["Makefile"]
+    }
+  ]
+}

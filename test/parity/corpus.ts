@@ -1,4 +1,5 @@
-// Real files to compare on: RosettaCode's solutions in the language (scripts/fetch-corpus.ts),
+// Real files to compare on: RosettaCode's solutions and files from GitHub repositories in the
+// language (both fetched by scripts/fetch-corpus.ts),
 // and test/corpus/<language>.txt, which lists paths (one per line, `#` comments),
 // absolute or relative to the repository. Those missing on this machine are left out, so a
 // corpus of local files (/nix/store, /usr/share, …) only runs where they exist.
@@ -8,7 +9,26 @@ import path from "node:path";
 const root = path.join(import.meta.dirname, "../..");
 
 export function corpus(language: string): string[] {
-  return [...listed(language), ...rosetta(language)];
+  return [...listed(language), ...rosetta(language), ...github(language)];
+}
+
+/** Files from GitHub repositories (test/corpus/github.json; fetched into .corpus/github). */
+function github(language: string): string[] {
+  const dir = path.join(root, ".corpus/github", language);
+  if (!fs.existsSync(dir)) return [];
+  const found: string[] = [];
+  const walk = (d: string) => {
+    for (const e of fs
+      .readdirSync(d, { withFileTypes: true })
+      .sort((a, b) => (a.name < b.name ? -1 : 1))) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else found.push(p);
+    }
+  };
+  walk(dir);
+  const step = Math.max(1, Math.ceil(found.length / ROSETTA_MAX));
+  return found.filter((_, i) => i % step === 0);
 }
 
 function listed(language: string): string[] {

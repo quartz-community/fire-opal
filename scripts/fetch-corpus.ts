@@ -1,7 +1,11 @@
-// Fetches real code to compare on: RosettaCode's solutions (acmeism/RosettaCodeData, a pinned
-// commit), for the languages in test/corpus/rosetta.json (Prism id -> RosettaCode language), into
-// .corpus/rosetta (git-ignored; test/parity/corpus.ts reads it). A sparse, blob-filtered clone:
-// a few seconds and a few MB per language. Nothing of it is committed.
+// Fetches real code to compare on, into the git-ignored .corpus/ (test/parity/corpus.ts reads it;
+// nothing of it is committed):
+// - RosettaCode's solutions (acmeism/RosettaCodeData, a pinned commit), for the languages in
+//   test/corpus/rosetta.json (Prism id -> RosettaCode language): a sparse, blob-filtered clone
+//   into .corpus/rosetta, a few seconds and a few MB per language;
+// - files from GitHub repositories at pinned commits, listed in test/corpus/github.json (Prism id
+//   -> repositories, commits, paths: Obsidian themes' SCSS, LaTeX from Obsidian plugins, well-known
+//   projects' Makefiles), into .corpus/github/<id>/<repo>/<path>.
 // Usage: tsx scripts/fetch-corpus.ts [prism ids…]   (default: the mapped languages we have)
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -69,3 +73,38 @@ for (const name of names) {
   }
   console.log(`${name}: ${n} files`);
 }
+
+// ------------------------------------------------------------------------------- GitHub files
+
+const github = JSON.parse(
+  fs.readFileSync(path.join(root, "test/corpus/github.json"), "utf8"),
+) as Record<string, Array<{ repo: string; sha: string; paths: string[] }>>;
+const jobs: Array<{ url: string; file: string }> = [];
+for (const id of ids.length ? ids : Object.keys(github)) {
+  if (!ids.length && !fs.existsSync(path.join(root, "src/languages", `${id}.ts`))) continue;
+  for (const { repo, sha, paths } of github[id] ?? []) {
+    for (const p of paths) {
+      const file = path.join(root, ".corpus/github", id, repo, p);
+      if (fs.existsSync(file)) continue;
+      const url = `https://raw.githubusercontent.com/${repo}/${sha}/${p.split("/").map(encodeURIComponent).join("/")}`;
+      jobs.push({ url, file });
+    }
+  }
+}
+let failed = 0;
+async function worker() {
+  for (let job = jobs.pop(); job; job = jobs.pop()) {
+    try {
+      const res = await fetch(job.url, { signal: AbortSignal.timeout(60_000) });
+      if (!res.ok) throw new Error(String(res.status));
+      fs.mkdirSync(path.dirname(job.file), { recursive: true });
+      fs.writeFileSync(job.file, Buffer.from(await res.arrayBuffer()));
+    } catch (error) {
+      failed++;
+      console.warn(`${job.url}: ${String(error)}`);
+    }
+  }
+}
+const total = jobs.length;
+await Promise.all(Array.from({ length: 16 }, worker));
+console.log(`GitHub files: ${total - failed} fetched, ${failed} failed`);
