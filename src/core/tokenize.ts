@@ -5,6 +5,7 @@
 // sees the whole text and may swallow tokens found before it, after which the types tried before it
 // are tried again on what changed.
 import type { Grammar, Pattern } from "./grammar";
+import { enterTokenize, leaveTokenize, setFragment } from "./textindex";
 import { Token, type TokenStream } from "./token";
 
 interface Node {
@@ -95,6 +96,20 @@ export function tokenizeFrom(
   stream: TokenStream,
   firstType: number,
 ): TokenStream {
+  enterTokenize();
+  try {
+    return continueTokenizing(text, grammar, stream, firstType);
+  } finally {
+    leaveTokenize();
+  }
+}
+
+function continueTokenizing(
+  text: string,
+  grammar: Grammar,
+  stream: TokenStream,
+  firstType: number,
+): TokenStream {
   const list = newList();
   let node = list.head;
   for (const item of stream) node = addAfter(list, node, item);
@@ -104,6 +119,15 @@ export function tokenizeFrom(
 
 /** Tokenizes `text` with `grammar`: Prism's `Prism.tokenize`. */
 export function tokenize(text: string, grammar: Grammar): TokenStream {
+  enterTokenize();
+  try {
+    return tokenizeText(text, grammar);
+  } finally {
+    leaveTokenize();
+  }
+}
+
+function tokenizeText(text: string, grammar: Grammar): TokenStream {
   const list = newList();
   addAfter(list, list.head, text);
   matchGrammar(text, list, resolve(grammar), list.head, 0, undefined, new Map());
@@ -192,6 +216,7 @@ function matchGrammar(
           str = text.slice(pos, p);
           match = { index: match.index - pos, length: match.length };
         } else {
+          setFragment(str, text, pos);
           match = pattern.match(str, 0);
           if (!match) continue;
         }

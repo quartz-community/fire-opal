@@ -19,6 +19,7 @@ import {
 import type { Grammar, Match, Matcher, Pattern } from "../core/grammar";
 import { afterStartOrAt, literal, oneOf, search, words } from "../core/match";
 import { createJsdoc } from "./jsdoc";
+import { memo, nextBlockClose, nextLineEnd, nextOccurrence } from "../core/textindex";
 
 const BACKTICK = 0x60;
 const BACKSLASH = 0x5c;
@@ -276,16 +277,20 @@ const everything: Matcher = (text, from) =>
 // ------------------------------------------------------------------------------------- comments
 
 /** `(^|[^\\])\/\*\*[^/][\s\S]*?(?:\*\/|$)` */
-const docComment = afterStartOrAt(
-  "/",
-  (c) => c !== BACKSLASH,
-  (text, q) => {
-    if (!text.startsWith("/**", q) || q + 3 >= text.length || text.charCodeAt(q + 3) === 0x2f)
-      return -1;
-    const close = text.indexOf("*/", q + 4);
-    return close < 0 ? text.length : close + 2;
-  },
-);
+const docComment: Matcher = (text, from) => {
+  // the core can only start at `/**`: from one to the next by lookup
+  for (
+    let q = nextOccurrence(text, "/**", from === 0 ? 0 : from + 1);
+    q >= 0;
+    q = nextOccurrence(text, "/**", q + 1)
+  ) {
+    if (q > 0 && text.charCodeAt(q - 1) === BACKSLASH) continue;
+    if (q + 3 >= text.length || text.charCodeAt(q + 3) === 0x2f) continue;
+    const close = nextBlockClose(text, q + 4);
+    return { index: q, length: (close < 0 ? text.length : close + 2) - q };
+  }
+  return null;
+};
 
 /** `(^|[^\\])\/\*[\s\S]*?(?:\*\/|$)` */
 const blockComment = afterStartOrAt(
@@ -293,7 +298,7 @@ const blockComment = afterStartOrAt(
   (c) => c !== BACKSLASH,
   (text, q) => {
     if (!is(text, q + 1, "*")) return -1;
-    const close = text.indexOf("*/", q + 2);
+    const close = nextBlockClose(text, q + 2);
     return close < 0 ? text.length : close + 2;
   },
 );
@@ -302,7 +307,7 @@ const blockComment = afterStartOrAt(
 const lineComment = afterStartOrAt(
   "/",
   (c) => c !== BACKSLASH && c !== 0x3a,
-  (text, q) => (is(text, q + 1, "/") ? lineEnd(text, q + 2) : -1),
+  (text, q) => (is(text, q + 1, "/") ? nextLineEnd(text, q + 2) : -1),
 );
 
 /** `^#!.*` */
@@ -535,36 +540,31 @@ function flagsEnd(text: string, i: number): number {
  * so a line break among them is enough.
  */
 function regexFollows(text: string, i: number): boolean {
-  let k = i;
-  for (;;) {
-    if (k < text.length && isSpace(text.charCodeAt(k))) {
-      const c = text.charCodeAt(k);
-      if (c === 0x0d || c === 0x0a) return true;
-      k++;
-      continue;
-    }
-    if (text.startsWith("/*", k)) {
-      const close = text.indexOf("*/", k + 2);
-      if (close >= 0) {
-        k = close + 2;
-        continue;
+  // the spaces and comments skipped lead to the same answer from each position on the way
+  return (
+    memoized(memo(text, "regex-follows"), i, (k) => {
+      if (k < text.length && isSpace(text.charCodeAt(k))) {
+        const c = text.charCodeAt(k);
+        return c === 0x0d || c === 0x0a ? { done: 1 } : k + 1;
       }
-    }
-    break;
-  }
-  if (k >= text.length) return true;
-  const c = text.charCodeAt(k);
-  if (
-    c === 0x2c ||
-    c === 0x2e ||
-    c === 0x3b ||
-    c === 0x3a ||
-    c === 0x7d ||
-    c === 0x29 ||
-    c === 0x5d
-  )
-    return true;
-  return text.startsWith("//", k);
+      if (text.startsWith("/*", k)) {
+        const close = nextBlockClose(text, k + 2);
+        if (close >= 0) return close + 2;
+      }
+      if (k >= text.length) return { done: 1 };
+      const c = text.charCodeAt(k);
+      const ok =
+        c === 0x2c ||
+        c === 0x2e ||
+        c === 0x3b ||
+        c === 0x3a ||
+        c === 0x7d ||
+        c === 0x29 ||
+        c === 0x5d ||
+        text.startsWith("//", k);
+      return { done: ok ? 1 : 0 };
+    }) === 1
+  );
 }
 
 /** `\\.`: a backslash and a character other than a line terminator, at `i`. The end, or -1. */
@@ -579,64 +579,95 @@ function plain(c: number, also: string): boolean {
   return c !== BACKSLASH && c !== 0x0d && c !== 0x0a && !also.includes(String.fromCharCode(c));
 }
 
+/**
+ * Runs `step` from `start` until it gives a result, remembering the result for every position it
+ * passed: a scan whose outcome from a position doesn't depend on where it started. With `m`
+ * undefined (a short text) it just runs. `step(k)` returns the next position, or `{ done }`.
+ */
+function memoized(
+  m: Map<number, number> | undefined,
+  start: number,
+  step: (k: number) => number | { done: number },
+): number {
+  // short scans (all of them in ordinary code) neither look up nor record: a long one records
+  // its positions after the first MEMO_AFTER steps, so another scan reaching them stops there,
+  // at a cost of at most MEMO_AFTER steps each
+  let path: number[] | undefined;
+  let k = start;
+  let steps = 0;
+  let result: number;
+  for (;;) {
+    if (m && ++steps > MEMO_AFTER) {
+      const known = m.get(k);
+      if (known !== undefined) {
+        result = known;
+        break;
+      }
+      (path ??= []).push(k);
+    }
+    const next = step(k);
+    if (typeof next !== "number") {
+      result = next.done;
+      break;
+    }
+    k = next;
+  }
+  if (m && path) for (const p of path) m.set(p, result);
+  return result;
+}
+
+/** Steps a scan takes before it records its positions (see `memoized`). */
+const MEMO_AFTER = 64;
+
 /** `\[(?:[^\]\\\r\n]|\\.)*\]` at `i`. */
 function classEnd(text: string, i: number): number {
   if (!is(text, i, "[")) return -1;
-  let k = i + 1;
-  for (;;) {
-    if (k >= text.length) return -1;
+  // inside a class, from each position: the same end whichever `[` it started at
+  return memoized(memo(text, "class"), i + 1, (k) => {
+    if (k >= text.length) return { done: -1 };
     const c = text.charCodeAt(k);
-    if (c === 0x5d) return k + 1;
+    if (c === 0x5d) return { done: k + 1 };
     const e = escapeEnd(text, k);
-    if (e >= 0) k = e;
-    else if (plain(c, "]")) k++;
-    else return -1;
-  }
+    if (e >= 0) return e;
+    if (plain(c, "]")) return k + 1;
+    return { done: -1 };
+  });
 }
 
 /** The `v`-flag character class with up to three levels of nesting, at `i`. */
 function nestedClassEnd(text: string, i: number, depth: number): number {
   if (!is(text, i, "[")) return -1;
-  let k = i + 1;
-  for (;;) {
-    if (k >= text.length) return -1;
+  return memoized(memo(text, `class-v${depth}`), i + 1, (k) => {
+    if (k >= text.length) return { done: -1 };
     const c = text.charCodeAt(k);
-    if (c === 0x5d) return k + 1;
+    if (c === 0x5d) return { done: k + 1 };
     const e = escapeEnd(text, k);
-    if (e >= 0) k = e;
-    else if (plain(c, "[]")) k++;
-    else if (c === 0x5b && depth > 1) {
+    if (e >= 0) return e;
+    if (plain(c, "[]")) return k + 1;
+    if (c === 0x5b && depth > 1) {
       const inner = nestedClassEnd(text, k, depth - 1);
-      if (inner < 0) return -1;
-      k = inner;
-    } else return -1;
-  }
+      return inner < 0 ? { done: -1 } : inner;
+    }
+    return { done: -1 };
+  });
 }
 
 /** A regex literal's body and closing `/` at `i` (after the opening `/`): the end, or -1. */
 function regexBodyEnd(text: string, i: number, v: boolean): number {
-  let k = i;
-  for (;;) {
-    if (k >= text.length) break;
+  // the body needs at least one item
+  if (i >= text.length || is(text, i, "/")) return -1;
+  return memoized(memo(text, v ? "body-v" : "body"), i, (k) => {
+    if (k >= text.length) return { done: -1 };
     const c = text.charCodeAt(k);
     if (c === 0x5b) {
       const e = v ? nestedClassEnd(text, k, 3) : classEnd(text, k);
-      if (e < 0) break;
-      k = e;
-      continue;
+      return e < 0 ? { done: -1 } : e;
     }
     const e = escapeEnd(text, k);
-    if (e >= 0) {
-      k = e;
-      continue;
-    }
-    if (plain(c, "/[")) {
-      k++;
-      continue;
-    }
-    break;
-  }
-  return k > i && is(text, k, "/") ? k + 1 : -1;
+    if (e >= 0) return e;
+    if (plain(c, "/[")) return k + 1;
+    return { done: c === 0x2f ? k + 1 : -1 };
+  });
 }
 
 /** A regex literal at `q` (its opening `/`), with flags and what must follow: the end, or -1. */

@@ -1,6 +1,7 @@
 // prism-json.js
 import { at, isBoundary, isDigit, isLineTerminator, lineEnd, skipSpace } from "../core/chars";
 import type { Grammar, Matcher } from "../core/grammar";
+import { nextBlockClose, nextLineEnd } from "../core/textindex";
 import { afterStartOrAt, literal, oneOf, words } from "../core/match";
 
 const QUOTE = 0x22;
@@ -48,9 +49,9 @@ const string = afterStartOrAt('"', notBackslash, (text, i) => {
 const comment: Matcher = (text, from) => {
   for (let i = text.indexOf("/", from); i >= 0; i = text.indexOf("/", i + 1)) {
     const next = at(text, i + 1);
-    if (next === 0x2f) return { index: i, length: lineEnd(text, i + 2) - i };
+    if (next === 0x2f) return { index: i, length: nextLineEnd(text, i + 2) - i };
     if (next === 0x2a) {
-      const close = text.indexOf("*/", i + 2);
+      const close = nextBlockClose(text, i + 2);
       return { index: i, length: (close < 0 ? text.length : close + 2) - i };
     }
   }
