@@ -7,6 +7,7 @@ import { definition as lang_bash } from "./bash";
 import { definition as lang_batch } from "./batch";
 import { definition as lang_clike } from "./clike";
 import { definition as lang_clojure } from "./clojure";
+import { definition as lang_cobol } from "./cobol";
 import { definition as lang_diff } from "./diff";
 import { definition as lang_docker } from "./docker";
 import { definition as lang_elixir } from "./elixir";
@@ -64,6 +65,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["batch"], definition: lang_batch },
   { names: ["clike"], definition: lang_clike },
   { names: ["clojure"], definition: lang_clojure },
+  { names: ["cobol"], definition: lang_cobol },
   { names: ["diff"], definition: lang_diff },
   { names: ["docker", "dockerfile"], definition: lang_docker },
   { names: ["elixir"], definition: lang_elixir },
