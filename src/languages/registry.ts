@@ -34,6 +34,7 @@ import { definition as lang_swift } from "./swift";
 import { definition as lang_toml } from "./toml";
 import { definition as lang_vim } from "./vim";
 import { definition as lang_yaml } from "./yaml";
+import { definition as lang_zig } from "./zig";
 import { definition as lang_c } from "./c";
 import { definition as lang_csharp } from "./csharp";
 import { definition as lang_dart } from "./dart";
@@ -89,6 +90,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["toml"], definition: lang_toml },
   { names: ["vim"], definition: lang_vim },
   { names: ["yaml", "yml"], definition: lang_yaml },
+  { names: ["zig"], definition: lang_zig },
   { names: ["c", "cilk-c", "cilkc"], definition: lang_c },
   { names: ["csharp", "cs", "dotnet"], definition: lang_csharp },
   { names: ["dart"], definition: lang_dart },
