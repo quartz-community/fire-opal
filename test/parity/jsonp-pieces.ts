@@ -1,7 +1,7 @@
 // Pieces that reach every branch of the JSONP patterns: JSON's (quotes and escapes, line
 // terminators, number parts, comment delimiters, keywords and the characters around \b) and
 // JSONP's own (callee names before `(`, with spaces of every kind between, digits before them,
-// and the punctuation it adds).
+// the top of `\xA0-\uFFFF`, and the punctuation it adds).
 export const PIECES = [
   "{",
   "}",
@@ -70,6 +70,9 @@ export const PIECES = [
   "fn\n(",
   "_$(",
   "é(",
+  "\uffff",
+  "\uffff(",
+  "a\ufffe(",
   "1x(",
   "a.b(",
   "a1(",

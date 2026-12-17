@@ -36,7 +36,8 @@ regex again here (all pass).
   decides for the whole run, and a run that fails is skipped whole.
 - `(?!\s)` excludes U+00A0, U+3000, U+FEFF and other `\s` characters at or above U+00A0 from
   names, and `\s*` before `(` takes them, and line breaks (`fn` LF `(` and `fn` U+2028 `(` are
-  functions). Surrogate halves are name characters (`\xA0-￿` without `u`).
+  functions). Surrogate halves are name characters (`\xA0-￿` without `u`), and so are U+FFFE and
+  U+FFFF, the top of the class (`￿(` is a function).
 - `.`, `(`, `)` and `;` are punctuation (JSON's grammar has none of them).
 - JSON's rematch cascade (`/*/*"a` repeated, AGENTS.md "Known cases") comes along with JSON's
   patterns; see "Growth".
@@ -52,6 +53,15 @@ and the file restored from the copy (`cp`). All were caught:
 | `(?!\s)` dropped in the loop: U+00A0 and other spaces above U+00A0 taken as name characters     | `function[0]`, random tokens (all three)                     |
 | line terminators: only space and tab allowed between the name and `(` (no `\s*`)                | `function[0]`, random tokens (all three)                     |
 | character-class edge: `$` not accepted as a name character                                      | `function[0]`, random tokens (all three), real files         |
+| `.` dropped from punctuation                                                                    | (review) caught                                              |
+| punctuation ordered before `function` (the lookahead fails at a fragment's end)                 | (review) caught                                              |
+| class top edge: U+FFFF not a name character                                                     | `function[0]`, random tokens (all three)                     |
+| `function` made greedy (`é1(` swallows the number)                                              | (review) caught                                              |
+| surrogate halves (U+D800 to U+DFFF) not name characters                                         | (review) caught                                              |
+| a name directly after `.` rejected (`a.b(` loses `b`)                                           | (review) caught                                              |
+
+The U+FFFF plant first survived (the pieces reached only the lower edge, U+00A0 and the spaces
+above it); the pieces `￿`, `￿(` and `a￾(` were added for it, and the suite now fails on it.
 
 ## Growth
 
@@ -84,9 +94,14 @@ the next unit, and so on):
 | ------------- | ------------------- | -------------- |
 | `/*/*"a`      | 5.5 / 81 / 1294     | 166 / 9906     |
 | `/*/*"a(`     | 3.8 / 59 / 936      | 124 / 7117     |
+| `/*"*/`       | 26 / 424 / 7146     | 644 / 39468    |
+| `/*"/*`       | 8.2 / 130 / 2379    | 209 / 13254    |
+| `/*//"`       | 8.4 / 128 / 2146    | 212 / 13240    |
+| `x/*/*"a`     | 5.4 / 79 / 1300     | 108 / 6858     |
 
-Prism is worse than quadratic here, ours quadratic and 30x to 120x faster; the tokens are
-checked in the test file (no timing test).
+The last four rows were measured by the review. Prism is worse than quadratic here (49x to 63x
+per 4x), ours quadratic and 25x to 120x faster; `/*"*/` is the worst (7.1 s at 64k). The tokens of
+all six units are checked in the test file at 1, 2, 3, 5, 7, 50 and 300 repeats (no timing test).
 
 ## Speed
 

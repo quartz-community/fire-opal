@@ -28,9 +28,9 @@ describe("JSONP: tokenizing time grows linearly", () => {
 // JSON's rematch cascade (AGENTS.md "Known cases"), inherited with JSON's patterns: quadratic in
 // Prism's algorithm, so here too. The tokens must be Prism's; no timing test (load varies).
 describe("JSONP: Prism's quadratic rematch cascade", () => {
-  for (const unit of ['/*/*"a', '/*/*"a(']) {
+  for (const unit of ['/*/*"a', '/*/*"a(', '/*"*/', '/*"/*', '/*//"', 'x/*/*"a']) {
     it(`${JSON.stringify(unit)} repeated: Prism's tokens`, () => {
-      for (const n of [1, 2, 5, 300]) {
+      for (const n of [1, 2, 3, 5, 7, 50, 300]) {
         const r = compareLanguage(unit.repeat(n), jsonp, "jsonp");
         expect(r.ours).toBe(r.theirs);
       }
