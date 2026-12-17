@@ -204,4 +204,10 @@ export const PIECES = [
   "'" + "\\'".repeat(40) + "'",
   "/* " + "c".repeat(70) + " */",
   "x: " + "b".repeat(70),
+  // an expression stopping at `;` inside a comment that starts after it: repeated, each one
+  // swallows that comment and Prism rematches every later comment (quadratic in both: see
+  // docs/languages/qml.md, Known cases)
+  ":';/*/",
+  "v: 'x;/*/",
+  'v: "x:;/*/',
 ];

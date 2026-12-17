@@ -59,9 +59,15 @@ Each was planted alone and caught (restored from a copy afterwards):
 | `class-name`: `on` without its `\b`                      | `class-name[0]` matcher, tokens, real files              |
 | `[ \t]` taking `\v` too                                  | every lookbehind matcher, tokens with other whitespace   |
 | one memo shared by all nesting levels                    | tokens (random, other whitespace, real files)            |
+| expression loop sharing the level-4 item memo            | tokens                                                   |
+| one string memo for both quote kinds                     | tokens                                                   |
+| `\` at the end of the text taken as an escape item       | tokens                                                   |
+| lookbehind `^` only after `\n` (not `\r`, U+2028/9)      | tokens                                                   |
+| `//` item in groups ending only at `\n`/`\r`             | tokens                                                   |
 
-No pieces had to be added for these; long pieces (bodies over 64 steps) were added so the long
-random inputs exercise the memoized scans.
+The last five were planted by an independent reviewer (each caught by the suite). No pieces had
+to be added for these; long pieces (bodies over 64 steps) were added so the long random inputs
+exercise the memoized scans.
 
 ## Growth
 
@@ -75,6 +81,18 @@ A second run flagged a different dozen (the 16k times are 2-12 ms, where noise d
 ratio): `property :`, `: `, `x:\n`, `x:;`, `"s": (`, `{v: ]é`, `y: { } on ` and others; at 16k →
 64k → 256k → 1M every one is linear (`: ` 8.2 → 41 → 174 → 865 ms; `x:;` 4.7 → 22 → 109 →
 461 ms; `property :` 37 → 85 → 542 → 1283 ms). The REVIEW in check-language is these.
+
+Later runs flagged, besides the cascade under Known cases, `onClicked: {\n  a();\n  b()\n}v: [[[[]]]]`,
+`$\n"x\nb"` and `\nv: ]` (all under 10 ms at 16k). At 16k → 64k → 256k → 1M they are linear:
+21 → 29 → 148 → 664 ms (Prism 3 → 13 → 129 → 442 ms), 5 → 3 → 12 → 50 ms (Prism 0 → 1 → 3 →
+10 ms: a few-millisecond gap, our index set-up on a text with few tokens), 19 → 13 → 88 → 322 ms
+(Prism 6 → 15 → 99 → 421 ms). On a loaded machine the search flags dozens more at 10-40 ms
+(check-language prints the last 12 of the list, sorted by time, so the cascade family at its top
+is cut off there); those measured again at 16k → 64k → 256k → 1M are linear, e.g.
+`v: (/ 2)"a\"b"` 44 → 67 → 252 → 1234 ms, `1:\t` 20 → 74 → 311 → 1425 ms,
+`a.:function f() { '}' }` 21 → 41 → 231 → 1022 ms, `x:;Rectangle {v: (((a)))` 13 → 43 → 184 →
+756 ms, `v: (\))\nproperty int x: ` 9 → 41 → 171 → 672 ms. The REVIEW in check-language is the
+cascade family under Known cases (always) and, depending on noise, inputs like these.
 
 Probed by hand (mixing openers: unclosed comments, strings, groups after `:`): Prism is quadratic
 or worse on these, ours is linear; they are `growth()` cases in `test/parity/qml.test.ts`.
@@ -98,6 +116,39 @@ from other jobs.)
 Also linear in both: unclosed groups after `:` (`v: (`, `: (((((`, `:(((((x\n`), unclosed
 functions (`function f(`, `function f() {`, `function f(){/*`), strings with every later quote
 escaped (`x: "\\`), `"/*`, `/*"`, `x: '/*`.
+
+## Known cases
+
+**An expression that stops at `;` inside a comment that starts after it**, repeated:
+`:';/*/`, `: ';/*/`, `v: 'x;/*/`, `v: 'x:;/*/`, `v: "x:;/*/`, `v: 'unclosedx:;/*/` (and the
+growth search's mixes of these with other pieces). Quadratic in Prism and in ours, the same
+rematch cascade. The comment pass first makes comments that each start in one unit and end in the
+next (`/*/:';/*/`). Each `:` then starts an expression whose string runs to the next unit's
+quote, inside the comment that starts before it, and stops at the `;` there: the expression
+swallows that comment, and the rematched comment pattern makes new comments, each starting inside
+the old one and ending inside the next, to the end of the text (every comment boundary moves).
+That is one pass over the rest of the text per `:`. The tokens really change on every one of
+these passes, so being linear needs a stage that computes the cascade's result without replaying
+it (a change to the engine, not to qml.ts; as JSON's `/*/*"a`, see AGENTS.md). Without the `;`
+(`:'/*/`) the expression runs on to the end of the text: linear in ours, quadratic in Prism.
+
+Built package against Prism, CPU ms, best of three (4k / 16k / 64k characters):
+
+| Unit (repeated)      | ours            | Prism           |
+| -------------------- | --------------- | --------------- |
+| `:';/*/`             | 21 / 230 / 4140 | 17 / 208 / 3745 |
+| `: ';/*/`            | 9 / 153 / 3057  | 14 / 147 / 2751 |
+| `v: 'x;/*/`          | 11 / 165 / 2632 | 8 / 123 / 2218  |
+| `v: 'x:;/*/`         | 7 / 141 / 2201  | 7 / 107 / 1955  |
+| `: ':;/*/`           | 10 / 135 / 2031 | 10 / 131 / 2017 |
+| `v: "x:;/*/`         | 7 / 116 / 2120  | 6 / 100 / 1709  |
+| `v: 'unclosedx:;/*/` | 8 / 47 / 699    | 4 / 40 / 523    |
+| `:'/*/` (no `;`)     | 14 / 10 / 31    | 5 / 39 / 692    |
+
+Ours is 1.0-1.3x Prism's time on them (the time is the engine's rematch walk and the comment
+matcher, called once per comment per pass; the source run through tsx is about 2x slower than
+the build, which is where a 2x gap to Prism showed). `:';/*/`, `v: 'x;/*/` and `v: "x:;/*/` are
+fuzz pieces, so the growth search reports them (and their mixes) as REVIEW on every run.
 
 ## Speed
 
