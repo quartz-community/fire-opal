@@ -1,0 +1,3 @@
+# No Monkey sources (.monkey, .cxs, .monkey2) exist on this machine outside the corpus:
+# corpus("monkey") is RosettaCode's 1 solution, the 140 GitHub files in test/corpus/github.json
+# (Monkey X and Monkey2, 12 repositories) and Prism's fixtures.
