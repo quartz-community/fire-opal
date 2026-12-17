@@ -1,0 +1,2 @@
+# UO Razor scripts (.razor in Razor's Scripts folder) aren't on this machine, on RosettaCode or in
+# test/corpus/github.json: Prism's fixtures (.corpus/prism/uorazor) are the only real code.

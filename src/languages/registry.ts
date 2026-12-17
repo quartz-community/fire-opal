@@ -168,6 +168,7 @@ import { definition as lang_toml } from "./toml";
 import { definition as lang_turtle } from "./turtle";
 import { definition as lang_typoscript } from "./typoscript";
 import { definition as lang_unrealscript } from "./unrealscript";
+import { definition as lang_uorazor } from "./uorazor";
 import { definition as lang_uri } from "./uri";
 import { definition as lang_verilog } from "./verilog";
 import { definition as lang_vhdl } from "./vhdl";
@@ -430,6 +431,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["turtle", "trig"], definition: lang_turtle },
   { names: ["typoscript", "tsconfig"], definition: lang_typoscript },
   { names: ["unrealscript", "uc", "uscript"], definition: lang_unrealscript },
+  { names: ["uorazor"], definition: lang_uorazor },
   { names: ["uri", "url"], definition: lang_uri },
   { names: ["verilog"], definition: lang_verilog },
   { names: ["vhdl"], definition: lang_vhdl },
