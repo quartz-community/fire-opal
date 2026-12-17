@@ -1,0 +1,3 @@
+# No BBj sources exist on this machine (searched / for *.bbj, *.bbjt, *.bbx, December 2026), and
+# RosettaCode has no BBj category: corpus("bbj") is the GitHub files in test/corpus/github.json
+# (34, four of them Ghomala text under the same `bbj` code, not BBj) and Prism's fixtures.
