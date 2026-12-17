@@ -63,6 +63,15 @@ Each planted alone (from a saved copy, restored with `cp`); every one caught:
 | the user part takes U+00A0 (`\s` read as ASCII)                         | `command[0]`, `user[0]`, all token-level random tests   |
 | the `indexOf("\n")` fast path ignores U+2028                            | `command[0]`, `output[0]`, all token-level random tests |
 | the path prompt's run not memoized                                      | growth: `/a ` (17x) and `~/a b ` (16x) repeated         |
+| several `-` after `<<` accepted (`while` for `if`)                      | pieces `<<--E\n`, `cat <<--EOF\nx\nEOF`, `-`, `--`      |
+| heredoc tag found by an occurrence table per tag (`nextOccurrence`)     | growth: closed heredocs with distinct tags (11x+)       |
+
+A second review planted eight more (heredoc `\s*` only space/tab, `output` going on over U+2029,
+`\r` in the host class, the path prompt without `.`, an empty backtick pair in a string, either
+quote closing a quoted tag, the fast path ignoring U+2029, `;` dropped from the path stop
+class): all caught. Its ninth, `while` for `if` on the `-` after `<<`, survived because no piece
+put a second `-` there (Prism's `<<-?\s*…\w+` fails at it, so the command ends before `<<--`);
+the pieces above catch it now.
 
 ## Speed and growth
 
@@ -73,8 +82,18 @@ kept in the text index's memos), both jump with `indexOf("\n")`; otherwise they 
 and `output` looks a line's end up in the text index after 256 characters (a line ending in
 U+2028 gives one match per character, each looking for the same end). The scans of a
 double-quoted string, a `$'…'` string and a path prompt are memoized (each end doesn't depend on
-where the scan started); single quotes, `` ` ``, `)` and heredoc tags are found by
-`nextOccurrence`.
+where the scan started); single quotes, `` ` `` and `)` are found by `nextOccurrence`.
+
+A heredoc's closing tag is searched for directly (`indexOf` of the tag from the body's start,
+skipping hits without a `\r` or `\n` before them), so a closed heredoc costs the distance to its
+tag, as Prism's lazy `[\s\S]*?` does. The last answer per tag is kept on the whole text (it holds
+for any later start before the tag found, and for every later start when the tag is missing),
+so repeated heredocs with one missing tag search once. An earlier version used
+`nextOccurrence(text, "\n" + tag)`: an occurrence table over the whole text for every distinct
+tag, quadratic on closed heredocs with distinct tags where Prism is linear (256k characters:
+2104 ms against Prism's 88 ms). Now (best of 3, ms, ours / Prism): 16k 12.8 / 5.2, 64k 31.1 /
+18.8, 256k 134.4 / 110.8 (under load). `test/parity/shell-session.test.ts` tests it ("closed
+heredocs with distinct tags": `growth` repeats one unit, so that test builds its text itself).
 
 Linear here, quadratic in Prism (ms, ours / Prism, best of 3, built package; machine under load,
 so single numbers are noisy). These are the growth cases in `test/parity/shell-session.test.ts`:
@@ -92,6 +111,14 @@ Probed by hand (units mixing openers: `$ "'\n`, `$ '"\n`, `$ <<A"\n`, `$ $'"\n`,
 `$ "\`\n`, `$ $'\\\n`, `$ a #c `, `/a $ x\n`, `a `, `u@h:x `, …, at 4k, 16k,
 64k and 256k): all linear for us; `a `and`aaaa… ` (one output match per character)
 are superlinear in Prism only (64k → 256k: ours 24.6 → 80.5 ms, Prism 17.1 → 115.3 ms).
+
+### Known superlinear input: unclosed heredocs with distinct tags (as in Prism)
+
+`$ cat <<T0\nx\n`, `$ cat <<T1\nx\n`, … (each tag different, none closed): every heredoc
+searches the rest of the text for its own tag, in Prism as here (its lazy scan runs to the
+end). Ms, ours / Prism: 16k 9.3 / 18.3, 64k 65.9 / 167.1, 256k 693.9 / 1982.6. Linear would need
+a prefix index of the words after line breaks (a tag closes on any word it starts) answering
+"first such position after k"; not worth it for an input Prism takes 3x longer on.
 
 ### Known superlinear input (Bash's, inside a command)
 
@@ -114,10 +141,10 @@ Speed against Prism (`scripts/check-language.ts shell-session`, 151 files, 1.6M 
 last run:
 
 ```
-{"language":"shell-session","files":151,"chars":1594625,"coldMs":{"ours":543.3,"prism":351.9},"warmMs":{"ours":54.1,"prism":65.8},"warmRatio":0.82}
+{"language":"shell-session","files":151,"chars":1594625,"coldMs":{"ours":78.4,"prism":41.1},"warmMs":{"ours":9.1,"prism":7.2},"warmRatio":1.26}
 ```
 
-The runs before it gave warm ratios of 1.35 and (before the `indexOf("\n")` fast path, which
+The runs before it gave warm ratios of 0.82, 1.35 and (before the `indexOf("\n")` fast path, which
 matters because most of the corpus is output and Prism's `^` search is fast there) 1.93; the
 machine's load moves these numbers a lot.
 

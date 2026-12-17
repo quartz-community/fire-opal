@@ -117,11 +117,43 @@ function heredocEnd(text: string, k: number): number {
   }
   if (!isSpace(at(text, k))) return -1;
   k++;
-  const a = nextOccurrence(text, "\n" + tag, k);
-  const b = nextOccurrence(text, "\r" + tag, k);
-  const p = a < 0 ? b : b < 0 ? a : Math.min(a, b);
-  return p < 0 ? -1 : p + 1 + tag.length;
+  const p = tagAfterLineBreak(text, tag, k);
+  return p < 0 ? -1 : p + tag.length;
 }
+
+/**
+ * `[\s\S]*?[\r\n]tag` from `from`: where the first `tag` after a `\r` or `\n` (at `from` or
+ * later) starts, or -1. Searches for the tag itself, so a closed heredoc costs the distance to
+ * its tag, as Prism's lazy scan does (a table per tag would cost the whole text for every
+ * distinct tag). The last answer per tag is kept on the whole text: it holds for every start
+ * between the search's start and the tag found (for a missing tag, every later start), so
+ * heredocs with one tag that is missing or far away don't search the same stretch again.
+ */
+function tagAfterLineBreak(text: string, tag: string, from: number): number {
+  const [root, offset] = located(text);
+  const start = from + offset;
+  const m = memo(root, "shell-session:tag\n" + tag)();
+  // m: 0 → where the last search started, 1 → what it found (-1: nothing)
+  const searched = m?.get(0);
+  const found = m?.get(1);
+  let p: number;
+  if (
+    searched !== undefined &&
+    found !== undefined &&
+    start >= searched &&
+    (found < 0 || start < found)
+  ) {
+    p = found;
+  } else {
+    p = root.indexOf(tag, start + 1);
+    while (p >= 0 && !isLineBreak(root.charCodeAt(p - 1))) p = root.indexOf(tag, p + 1);
+    m?.set(0, start).set(1, p);
+  }
+  return p < 0 || p + tag.length > offset + text.length ? -1 : p - offset;
+}
+
+/** `[\r\n]` */
+const isLineBreak = (c: number) => c === 0x0a || c === 0x0d;
 
 /**
  * The command after the shell symbol, from `k`: `(?:[^\\\r\n \t'"<$]|[ \t](?:(?!#)|#.*$)|
