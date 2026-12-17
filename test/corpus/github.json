@@ -7504,6 +7504,11 @@
         "test/2011-err-array-oob-const.spl",
         "test/2041-err-lhs-array.spl"
       ]
+    },
+    {
+      "repo": "hharte/ez80_cpm",
+      "sha": "34622009fe94a99a5a008c704eb4ba28ea91b043",
+      "paths": ["Utils/MOUNT.SPL", "Utils/SHOWSEC.SPL", "Utils/XFORMAT.SPL"]
     }
   ],
   "iecst": [
@@ -38545,6 +38550,391 @@
         "language-server/tests/interactive/test_delegation.v",
         "language-server/tests/interactive/test_noproof.v",
         "language-server/tests/interactive/test_par.v"
+      ]
+    }
+  ],
+  "renpy": [
+    {
+      "repo": "renpy/renpy",
+      "sha": "03aaa9dd396d845400642676d1d4f6f8dd3b461b",
+      "paths": [
+        "gui/game/gui.rpy",
+        "launcher/game/tl/finnish/style.rpy",
+        "launcher/game/tl/malay/gui.rpy",
+        "launcher/game/tl/schinese/error.rpy",
+        "renpy/common/00barvalues.rpy",
+        "testcases/game/tests/test_atl.rpy",
+        "the_question/game/tl/korean/options.rpy",
+        "tutorial/game/tl/italian/indepth_character.rpy",
+        "tutorial/game/tl/piglatin/indepth_character.rpy",
+        "tutorial/game/tl/schinese/indepth_displayables.rpy"
+      ]
+    },
+    {
+      "repo": "Monika-After-Story/MonikaModDev",
+      "sha": "01f1906a10e79fffd3f9e69dd68721b635bec7ab",
+      "paths": [
+        "Monika After Story/game/0config.rpy",
+        "Monika After Story/game/dev/dev_check_scrollable_menu_test.rpy",
+        "Monika After Story/game/dev/dev_in_active_window_check.rpy",
+        "Monika After Story/game/dev/dev_python.rpy",
+        "Monika After Story/game/event-rules.rpy",
+        "Monika After Story/game/script-brbs.rpy",
+        "Monika After Story/game/script-python.rpy",
+        "Monika After Story/game/sprite-generator.rpy",
+        "Monika After Story/game/zz_dockingstation.rpy",
+        "Monika After Story/game/zz_music_selector.rpy"
+      ]
+    },
+    {
+      "repo": "CensoredUsername/unrpyc",
+      "sha": "3ae8334ed71a05535927dcc559663d3aca51215b",
+      "paths": [
+        "testcases/expected/the_question-8.2/gui.rpy",
+        "testcases/expected/tutorial-8.2/01example.rpy",
+        "testcases/expected/tutorial-8.2/indepth_minigame.rpy",
+        "testcases/expected/tutorial-8.2/options.rpy",
+        "testcases/expected/tutorial-8.2/tutorial_director.rpy",
+        "testcases/expected/tutorial-8.2/tutorial_screen_displayables.rpy",
+        "testcases/originals/the_question-8.2/screens.rpy",
+        "testcases/originals/tutorial-8.2/gui.rpy",
+        "testcases/originals/tutorial-8.2/indepth_text.rpy",
+        "testcases/originals/tutorial-8.2/script.rpy"
+      ]
+    },
+    {
+      "repo": "freeCodeCamp/LearnToCodeRPG",
+      "sha": "9ccf18c86e962ed25b946bb2d28aa6ac8c1ae9c1",
+      "paths": [
+        "game/gui.rpy",
+        "game/scripts/bonus_quiz.rpy",
+        "game/scripts/confirm_and_share.rpy",
+        "game/scripts/kinetic_text_tags.rpy",
+        "game/scripts/labels/hacker_space_story.rpy",
+        "game/scripts/player_stats.rpy",
+        "game/scripts/splashscreen.rpy",
+        "game/tl/english/screens.rpy",
+        "game/tl/english/scripts/code_snippet_example_screen.rpy",
+        "game/tl/english/scripts/labels/barista_story.rpy"
+      ]
+    },
+    {
+      "repo": "Jack-Cherish/AI-Digital-Human",
+      "sha": "504e7ceb363072513e7566347c62d84ebfab4a5c",
+      "paths": [
+        "hutao/game/gui.rpy",
+        "hutao/game/options.rpy",
+        "hutao/game/screens.rpy",
+        "hutao/game/script.rpy"
+      ]
+    },
+    {
+      "repo": "MewX/cross-channel_chinese-localization_project",
+      "sha": "814fea07f2cf3a7d158f1ce19d07c48dc8e5effb",
+      "paths": [
+        "AllPlatforms/options.rpy",
+        "AllPlatforms/scripts/cca/cca0022.rpy",
+        "AllPlatforms/scripts/ccb/ccb0015c.rpy",
+        "AllPlatforms/scripts/ccb/ccb1016.rpy",
+        "AllPlatforms/scripts/ccc/ccc0003a.rpy",
+        "AllPlatforms/scripts/ccc/ccc0022.rpy",
+        "AllPlatforms/scripts/ccc/ccc0043.rpy",
+        "AllPlatforms/scripts/ccc/ccc3024.rpy",
+        "AllPlatforms/scripts/ccc/ccc4024.rpy",
+        "AllPlatforms/scripts/ccd/ccd0019.rpy"
+      ]
+    },
+    {
+      "repo": "abse4411/projz_renpy_translation",
+      "sha": "a018cae1c161cb60ff9297dc98026f4a4efc5483",
+      "paths": [
+        "resources/codes/projz_i18n_inject.rpy",
+        "resources/tl/chinese/developer.rpy",
+        "resources/tl/finnish/error.rpy",
+        "resources/tl/german/screens.rpy",
+        "resources/tl/italian/common.rpy",
+        "resources/tl/korean/developer.rpy",
+        "resources/tl/piglatin/error.rpy",
+        "resources/tl/portuguese/screens.rpy",
+        "resources/tl/spanish/common.rpy",
+        "resources/tl/turkish/developer.rpy"
+      ]
+    },
+    {
+      "repo": "SecondThundeR/DokiDoki-RenPy",
+      "sha": "60cac160ddb06b85263f9ed8d5ff361937792332",
+      "paths": [
+        "ddlc-renpy-project/game/cgs.rpy",
+        "ddlc-renpy-project/game/definitions.rpy",
+        "ddlc-renpy-project/game/gui.rpy",
+        "ddlc-renpy-project/game/poems_special.rpy",
+        "ddlc-renpy-project/game/script-ch1.rpy",
+        "ddlc-renpy-project/game/script-ch20.rpy",
+        "ddlc-renpy-project/game/script-ch23.rpy",
+        "ddlc-renpy-project/game/script-ch4.rpy",
+        "ddlc-renpy-project/game/script-exclusives-natsuki.rpy",
+        "ddlc-renpy-project/game/script-exclusives2-natsuki.rpy"
+      ]
+    },
+    {
+      "repo": "kyouryuukunn/renpy-ActionEditor3",
+      "sha": "d6e85b8da49571bc412b5130b28828756a336567",
+      "paths": [
+        "00warper.rpy",
+        "ATL_functions.rpy",
+        "ActionEditor.rpy",
+        "ActionEditor_config.rpy",
+        "ActionEditor_screens.rpy",
+        "image_viewer.rpy",
+        "keymap.rpy",
+        "menu_screen.rpy",
+        "sound_viewer.rpy",
+        "tl/chinese/ActionEditor.rpy"
+      ]
+    },
+    {
+      "repo": "RuolinZheng08/renpy-rhythm",
+      "sha": "d0775044ab638b57d6eb5fc61ceed1fcd4ea5178",
+      "paths": [
+        "game/00-renpy-rhythm/rhythm_game_displayable.rpy",
+        "game/gui.rpy",
+        "game/options.rpy",
+        "game/screens.rpy",
+        "game/script.rpy"
+      ]
+    },
+    {
+      "repo": "NyashniyVladya/Translator3000",
+      "sha": "42fb89c7b7c84648cdbd7dbc321ab66c75a1a671",
+      "paths": [
+        "game/000translate_trigger.rpy",
+        "game/Translator3000Data/ingame_gui/imports.rpy",
+        "game/Translator3000Data/ingame_gui/styles.rpy",
+        "game/Translator3000Data/scripts/github_checker.rpy",
+        "game/Translator3000Data/scripts/preinit.rpy",
+        "game/build_creator/_build_creator.rpy",
+        "game/gui.rpy",
+        "game/screens.rpy",
+        "game/tl/english/000translate_trigger.rpy",
+        "game/tl/english/common.rpy"
+      ]
+    },
+    {
+      "repo": "luckykeeper/LOVE69_renpy_remaster",
+      "sha": "8007a8cad55ec510d4ee724dfb9adc21599d8c86",
+      "paths": [
+        "已完成的文档/bgm定义/bgm.rpy",
+        "已完成的文档/剧本（脚本）/scene02.rpy",
+        "已完成的文档/剧本（脚本）/scene04.rpy",
+        "已完成的文档/剧本（脚本）/scene06.rpy",
+        "已完成的文档/剧本（脚本）/scene08.rpy",
+        "已完成的文档/剧本（脚本）/scene11.rpy",
+        "已完成的文档/剧本（脚本）/scene14.rpy",
+        "已完成的文档/剧本（脚本）/scene16.rpy",
+        "已完成的文档/剧本（脚本）/scene18.rpy",
+        "已完成的文档/剧本（脚本）/scene20.rpy"
+      ]
+    },
+    {
+      "repo": "fleetingheart/ksre",
+      "sha": "dc09f031ec210f69a7f88c7d1a8544fc30d02f32",
+      "paths": [
+        "game/achievement.rpy",
+        "game/options.rpy",
+        "game/styles.rpy",
+        "game/tl/es/common.rpy",
+        "game/tl/fr/definitions.rpy",
+        "game/tl/it/images.rpy",
+        "game/tl/jp/labels.rpy",
+        "game/tl/pt_br/mods/pxt/pxt.rpy",
+        "game/tl/ru/mods/pxt/screens.rpy",
+        "game/tl/zh_hans/script-a1-monday.rpy"
+      ]
+    },
+    {
+      "repo": "zer0fixer/MAS-Extraplus",
+      "sha": "aa35cb0a602293b89c92a5cb725b1f30512c7aa7",
+      "paths": [
+        "code/Extra_Plus_21.rpy",
+        "code/Extra_Plus_Chibis.rpy",
+        "code/Extra_Plus_Go_to.rpy",
+        "code/Extra_Plus_Labels.rpy",
+        "code/Extra_Plus_Main.rpy",
+        "code/Extra_Plus_Misc.rpy",
+        "code/Extra_Plus_PSR.rpy",
+        "code/Extra_Plus_Shell_Game.rpy",
+        "code/Extra_Plus_TTT.rpy",
+        "code/zz_extra_plus_source_code_check.rpy"
+      ]
+    },
+    {
+      "repo": "Monika-After-Story/DDLCModTemplate",
+      "sha": "999d64559381e94effaae7cc5b1eddd767c8555d",
+      "paths": [
+        "game/advanced_scripts/cgs.rpy",
+        "game/advanced_scripts/glitchtext.rpy",
+        "game/advanced_scripts/transforms.rpy",
+        "game/monika_route_answer/T3.rpy",
+        "game/monika_route_answer/T8.rpy",
+        "game/script-example.rpy",
+        "original_story_scripts/script-ch0.rpy",
+        "original_story_scripts/script-ch21.rpy",
+        "original_story_scripts/script-ch4.rpy",
+        "original_story_scripts/script-exclusives-yuri.rpy"
+      ]
+    }
+  ],
+  "web-idl": [
+    {
+      "repo": "KhronosGroupArchives/WebGLNext-Proposals",
+      "sha": "9de91ceb03ffe92c655fc1670568e7e5fb05622f",
+      "paths": ["Obsidian-Mozilla/API.webidl"]
+    },
+    {
+      "repo": "WICG/indexed-db-observers",
+      "sha": "31655806a6598c2cc83f988a2244b77b7779fa9e",
+      "paths": ["IDBObservers.webidl"]
+    },
+    {
+      "repo": "wasm-bindgen/weedle",
+      "sha": "dfb9fef65352d1232f48a6f65986ac823140b268",
+      "paths": [
+        "tests/defs/dom.webidl",
+        "tests/defs/html.webidl",
+        "tests/defs/interface-constructor.webidl",
+        "tests/defs/mediacapture-streams.webidl",
+        "tests/defs/streams.webidl",
+        "tests/defs/webgpu.webidl"
+      ]
+    },
+    {
+      "repo": "seanpm2001/SNU_2D_ProgrammingTools_IDE_WebIDL",
+      "sha": "5fe09e42f85794c2bca7572d518b547b7e6314fb",
+      "paths": [
+        "LICENSE-GPL.webidl",
+        "LICENSE-GPL3.webidl",
+        "LICENSE.webidl",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.webidl",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.webidl",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.webidl",
+        "OldVersions/PROJECT_LANGUAGE/WebIDL/PROJECT_LANG_1_V1.webidl",
+        "PROJECT_LANG_1.webidl"
+      ]
+    },
+    {
+      "repo": "mild-times/html-sys",
+      "sha": "1ed8b221d79abc0fddb18df228aef854196c50bc",
+      "paths": [
+        "webidls/CDATASection.webidl",
+        "webidls/DocumentType.webidl",
+        "webidls/HTMLBodyElement.webidl",
+        "webidls/HTMLDivElement.webidl",
+        "webidls/HTMLHeadingElement.webidl",
+        "webidls/HTMLMapElement.webidl",
+        "webidls/HTMLOptionElement.webidl",
+        "webidls/HTMLScriptElement.webidl",
+        "webidls/HTMLTableRowElement.webidl",
+        "webidls/LinkStyle.webidl"
+      ]
+    },
+    {
+      "repo": "Dicky-Moe/6gtapi",
+      "sha": "5bfb208c9815e64cfd288e49dbfb7f21146631ef",
+      "paths": ["6gtapi.webidl", "6gtapi_line.webidl", "6gtapi_lll.webidl", "6gtapi_media.webidl"]
+    },
+    {
+      "repo": "seanpm2001/Learn-WebIDL",
+      "sha": "07ecde139226010a88b16be7495b16b26b604813",
+      "paths": [
+        "LICENSE-GPL.webidl",
+        "LICENSE-GPL3.webidl",
+        "LICENSE.webidl",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.webidl",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.webidl",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.webidl",
+        "OldVersions/PROJECT_LANGUAGE/WebIDL/PROJECT_LANG_1_V1.webidl",
+        "PROJECT_LANG_1.webidl"
+      ]
+    },
+    {
+      "repo": "seanpm2001/Bliss_Browser_WebIDL",
+      "sha": "41f41c5b02961a9059493addd09708bc563ea089",
+      "paths": [
+        "LICENSE-GPL.webidl",
+        "LICENSE-GPL3.webidl",
+        "LICENSE.webidl",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.webidl",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.webidl",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.webidl"
+      ]
+    },
+    {
+      "repo": "dlibby-/EditContext",
+      "sha": "d3bdf3b1038f06c15de1339b1488a9f9b530bccf",
+      "paths": ["editcontext.webidl"]
+    },
+    {
+      "repo": "serulian/request",
+      "sha": "1c9bdbc2be5be245874454f2bff3c59d0a0f8795",
+      "paths": ["xhr.webidl"]
+    },
+    {
+      "repo": "ginayeh/presentation-api",
+      "sha": "dd4f663a1c7225f344d5b1ee992ab3ae1af6305f",
+      "paths": [
+        "Presentation.webidl",
+        "PresentationAvailableEvent.webidl",
+        "PresentationMessageEvent.webidl",
+        "PresentationSession.webidl",
+        "PresentationSessionStateEvent.webidl"
+      ]
+    },
+    {
+      "repo": "strax/webidl2",
+      "sha": "98bd7789bf6e2253f63ca014428a8670ad8bbca6",
+      "paths": [
+        "test/baselines/DOM.webidl",
+        "test/baselines/async-iterable.webidl",
+        "test/baselines/getter-return-type.webidl",
+        "test/baselines/nullable.webidl",
+        "test/baselines/setlike.webidl",
+        "test/invalid/argument-dict-optional.webidl",
+        "test/invalid/dict-field-unterminated.webidl",
+        "test/invalid/id-underscored-number.webidl",
+        "test/invalid/nonempty-sequence.webidl",
+        "test/invalid/scopedname.webidl"
+      ]
+    },
+    {
+      "repo": "serulian/corelib",
+      "sha": "1b980d1828c353ef2de6269f5f847ff11e219262",
+      "paths": ["core.webidl", "internal.webidl", "promise.webidl", "test/jasmine.webidl"]
+    },
+    {
+      "repo": "aduros/webidl-externs",
+      "sha": "8940fcf3a86ee7b98d0caf19f0dc5c21102dab7e",
+      "paths": [
+        "webidl/events.webidl",
+        "webidl/mozilla/CSSPrimitiveValue.webidl",
+        "webidl/mozilla/DeviceOrientationEvent.webidl",
+        "webidl/mozilla/HTMLFrameSetElement.webidl",
+        "webidl/mozilla/IccCardLockError.webidl",
+        "webidl/mozilla/MozMessageDeletedEvent.webidl",
+        "webidl/mozilla/Performance.webidl",
+        "webidl/mozilla/SVGComponentTransferFunctionElement.webidl",
+        "webidl/mozilla/SVGStyleElement.webidl",
+        "webidl/mozilla/TVScanningStateChangedEvent.webidl"
+      ]
+    },
+    {
+      "repo": "sagudev/weedle4",
+      "sha": "7dd96eac546da66a99b2bf1abe8a13a977f60071",
+      "paths": [
+        "tests/defs/dom.webidl",
+        "tests/defs/html.webidl",
+        "tests/defs/interface-constructor.webidl",
+        "tests/defs/mediacapture-streams.webidl",
+        "tests/defs/streams.webidl"
       ]
     }
   ]
