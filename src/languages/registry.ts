@@ -50,6 +50,7 @@ import { definition as lang_nasm } from "./nasm";
 import { definition as lang_nginx } from "./nginx";
 import { definition as lang_nim } from "./nim";
 import { definition as lang_nix } from "./nix";
+import { definition as lang_nsis } from "./nsis";
 import { definition as lang_ocaml } from "./ocaml";
 import { definition as lang_pascal } from "./pascal";
 import { definition as lang_perl } from "./perl";
@@ -178,6 +179,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["nginx"], definition: lang_nginx },
   { names: ["nim"], definition: lang_nim },
   { names: ["nix"], definition: lang_nix },
+  { names: ["nsis"], definition: lang_nsis },
   { names: ["ocaml"], definition: lang_ocaml },
   { names: ["pascal", "objectpascal"], definition: lang_pascal },
   { names: ["perl"], definition: lang_perl },
