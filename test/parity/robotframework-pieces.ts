@@ -27,6 +27,8 @@ const HEADERS = [
   "***",
   "**",
   "*",
+  "****",
+  "\n**********",
 ];
 
 const BREAKS = ["\n", "\n", "\n", "\n", "\r\n", "\r", "\n ", "\n  ", "\n\t", "\n    ", "\n \t"];
@@ -75,6 +77,11 @@ export const PIECES = [
   "\n Documentation\tx",
   "\nDocumentation    #x",
   "\nDocumentation  \n...",
+  "\nDocumentation  a\u2029...",
+  "\nDocumentation  a\u2028  ...",
+  "\n  [Documentation]  a\u2029  ...",
+  "[Documentation]  a\u2028...",
+  "\u2029...",
   "documentation  x",
   "[Documentation]",
   "[Documentation]  ",
@@ -109,6 +116,12 @@ export const PIECES = [
   "${a{b}",
   "${a{b{c}}}",
   "${{",
+  "${a{b\nc}}",
+  "${{\r}}",
+  "${a{\r\n}}",
+  "${a\u2028b}",
+  "${a{\u2028}}",
+  "${a{b\u2029}c}",
   "${x",
   "$${x}",
   "\\${x}",

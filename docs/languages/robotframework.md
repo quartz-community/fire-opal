@@ -40,7 +40,8 @@ lookbehind). Each section's inner grammar is `section-header`, the section's own
   indent of two spaces or a tab.
 - **`variable`** (`((?:^|[^\\])(?:\\{2})*)[$@&%]\{(?:[^{}\r\n]|\{[^{}\r\n]*\})*\}`): the sigil
   after an even run of backslashes, which must start after a non-backslash or at the fragment's
-  start (`^` without `m`); one level of nested braces, on one line (U+2028 allowed inside).
+  start (`^` without `m`); one level of nested braces, on one line (a `\r` or `\n` ends the
+  outer braces and the nested ones alike; U+2028 and U+2029 are allowed inside both).
   Inside, `punctuation` is `^[$@&%]\{` and `\}$` of the token's text: after the first
   punctuation the rest is a new fragment, whose own end is checked (`${a}` gives `${`, `a`, `}`).
 - **`comment`** (`(^[ \t]*| {2}|\t)#.*`, `m`, greedy): a `#` at a line's first non-blank, or
@@ -53,24 +54,38 @@ lookbehind). Each section's inner grammar is `section-header`, the section's own
 
 Each planted alone from a saved copy (restored with `cp`):
 
-| Bug                                                               | Caught by                                                          |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `section-header`'s lazy `.+?` allowed to be empty (backtracking)  | all five `section-header[0]`, random input (all four comparisons)  |
-| comment's two-space lookbehind allowed to start one before `from` | all six `comment[0]`                                               |
-| an odd backslash run before a sigil accepted (escape rule)        | every `variable[0]`, random input, real files                      |
-| section names folded with `toLowerCase` (Unicode, not ASCII-only) | `settings[0]`, `keywords[0]`, `tasks[0]`, random input             |
-| section body continuing past U+2028 (line terminator)             | all five sections, random input with other whitespace, long random |
-| `\r\n` not one break in documentation continuations               | the four `documentation[0]`, random input, long random             |
-| names after any number of spaces (` ?` as ` *`)                   | `property[0]` (settings) and the three name types, random input    |
-| documentation allowed to start with `#` (lookahead)               | the four `documentation[0]`, random input                          |
-| a one-space indent accepted for `(?: {2}\|\t)`                    | `tag[0]`, `property[0]`, `documentation[0]` of several sections, … |
+| Bug                                                                | Caught by                                                          |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `section-header`'s lazy `.+?` allowed to be empty (backtracking)   | all five `section-header[0]`, random input (all four comparisons)  |
+| comment's two-space lookbehind allowed to start one before `from`  | all six `comment[0]`                                               |
+| an odd backslash run before a sigil accepted (escape rule)         | every `variable[0]`, random input, real files                      |
+| section names folded with `toLowerCase` (Unicode, not ASCII-only)  | `settings[0]`, `keywords[0]`, `tasks[0]`, random input             |
+| section body continuing past U+2028 (line terminator)              | all five sections, random input with other whitespace, long random |
+| `\r\n` not one break in documentation continuations                | the four `documentation[0]`, random input, long random             |
+| names after any number of spaces (` ?` as ` *`)                    | `property[0]` (settings) and the three name types, random input    |
+| documentation allowed to start with `#` (lookahead)                | the four `documentation[0]`, random input                          |
+| a one-space indent accepted for `(?: {2}\|\t)`                     | `tag[0]`, `property[0]`, `documentation[0]` of several sections, … |
+| nested braces in a variable allowed to hold `\r` and `\n`          | the seven `variable[0]`, random input (all four comparisons)       |
+| a variable's outer braces ending at U+2028 too                     | the seven `variable[0]`                                            |
+| documentation continuing across U+2029 (only U+2028 ends it)       | the four `documentation[0]`                                        |
+| comment's `^[ \t]*` walk going back past `from` (`a >= from` kept) | survives: equivalent                                               |
+
+The nested-braces and U+2028 variable bugs and the U+2029 documentation bug survived a first
+review (no piece had a line break or U+2028 inside braces, or `...` after a U+2029); pieces
+`${a{b\nc}}`, `${{\r}}`, `${a{\r\n}}`, `${a\u2028b}`, `${a{\u2028}}` and documentation followed
+by U+2028/U+2029 and `...` now catch them. The last two are caught at matcher level only, and
+can't change tokens: variables and documentation run only inside a section, whose body ends at
+U+2028/U+2029, or inside a name or property (`\S` runs). The comment walk is equivalent: the
+two walks differ only when blanks run back past `from`; the planted walk then ends before `from`
+and is rejected by `a >= from`, and the real one stops at `from` with a blank before it, so
+`from` is no line start and it is rejected too (at `from = 0` both stop alike).
 
 The case-folding bug needed pieces with the Kelvin sign and a dotted capital I
 (`*** Keywords ***`, `*** SETTİNGS ***`); they were added before planting.
 
 ## Growth
 
-`scripts/growth.ts` (through `check-language`): 0 of 524 inputs grow faster than 8x. Probed by
+`scripts/growth.ts` (through `check-language`): 0 of 545 inputs grow faster than 8x. Probed by
 hand, at 4k, 16k and 64k characters against Prism, then 16k/64k/256k for ours: unclosed
 variables (`${a `, `${a{`, `${`), backslash runs, comments overlapping variables (`  #${x}`,
 `\n  #${x}`, `${a}  #`, `\n  a  #${x} ${y}`, `${  #}`), `[Documentation]` and `Documentation`
@@ -81,14 +96,20 @@ test-cases section: ours 11.8 / 29.3 / 150.8 ms at 16k / 64k / 256k; Prism 10.2 
 16k / 64k). No growth test: nothing needed fixing. Every pattern but the comments is not greedy
 (one search per fragment, no rematch), and the comment's rematches stay within its line.
 
+A line of `*` outside any header (`***` repeated after `*** Test Cases ***\n`, one line) was
+slow but linear: each section matcher tried every overlapping `***` (82 ms at 256k characters,
+Prism 2 ms). A `***` that fails leaves no other candidate on its line (a candidate starts a line
+or follows a line start's space), so the search now goes on from the next line: 0.2 / 0.7 /
+4.1 ms at 16k / 64k / 256k (Prism 0.1 / 0.3 / 2.3 ms).
+
 Matchers jump to their required characters with `nextOccurrence` (`#`, `{`, `[`, `***`,
 `Documentation`, `[Documentation]`) and check lookbehinds backwards; the line-start patterns
 try each `\r`/`\n` in the fragment. No scan needed memoizing.
 
 ## Speed
 
-`check-language`: 142 files, 351,485 characters; warm ours 8.5 ms, Prism 6.3 ms (1.34x); cold
-46.2 ms against 22.6 ms.
+`check-language`: 142 files, 351,485 characters; warm ours 9.8 ms, Prism 6.7 ms (1.45x); cold
+60 ms against 27.1 ms (a busy machine: both slower than before).
 
 ## Corpus
 

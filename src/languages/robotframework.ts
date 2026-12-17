@@ -303,11 +303,14 @@ function section(name: string): Matcher {
     k = skipBlanks(text, k);
     return text.startsWith("***", k) ? k + 3 : -1;
   };
+  // A `***` that fails leaves no other candidate on its line: one starts a line or follows a
+  // line start's space, and the next `***` on the line (`****` overlapping) does neither. So the
+  // search goes on from the next line (a line of `*` costs one check, not one per `*`).
   return (text, from) => {
     for (
       let q = nextOccurrence(text, "***", from);
       q >= 0;
-      q = nextOccurrence(text, "***", q + 1)
+      q = nextOccurrence(text, "***", nextLineEnd(text, q) + 1)
     ) {
       let start: number;
       if (isLineStart(text, q)) start = q;
