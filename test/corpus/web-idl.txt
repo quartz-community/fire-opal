@@ -1,0 +1,42 @@
+# No Web IDL files on this machine (searched /nix/store, /usr/share, ~ for *.webidl, December 2026).
+# These are Microsoft IDL files from Wine's headers: not Web IDL, but the same family (interface,
+# attribute, typedef, const, enum, [extended attributes]) and real-world text for the grammar.
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/svcctl.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/asyncinfo.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/binres.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/cmdpre.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/comsvcs.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/d2d1_2.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/d3d10shader.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/dbccmd.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/dcomptypes.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/docobjectservice.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/dwrite.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/dxgitype.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/exdisp.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/htiframe.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/indexsrv.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/mfmediaengine.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/mmstream.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/msident.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/netlistmgr.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/oleidl.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/pstore.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/rowpos.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/rstnot.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/sesprp.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/systemmediatransportcontrolsinterop.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/txcoord.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/vmrender.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/wia_lh.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/windows.applicationmodel.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/windows.devices.haptics.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/windows.gaming.input.forcefeedback.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/windows.graphics.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/windows.media.mediaproperties.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/windows.perception.spatial.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/windows.security.isolation.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/windows.system.userprofile.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/windows.ui.xaml.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/wmsdkidl.idl
+/nix/store/sc74k7w9h24ydv0356frwdpjk1n5x0ll-wine-wow64-11.0/include/wine/windows/xaudio2fx.idl
