@@ -65,6 +65,15 @@ from a copy:
 | sql: body allowed to hold a `[` (the body rule)                                      | `sql[0]`, random input                                |
 | declarations: no skip past a chain whose lookahead failed                            | the growth tests "names separated by (spaced) dots"   |
 
+A reviewer planted ten more. Nine were caught (the `:` in the declaration lookahead, `[]` without
+inner spaces, an upper-case-only `L` suffix, no spaces in `get`'s lookahead, no `\s+` after `on`,
+a word start after a digit or `_`, a chain segment starting with a digit, no spaces after a cast's
+`)`, `.5` without the `\b` after it). The tenth, `trigger` as a prefix check instead of the
+whole word (`triggerx y` gave a `trigger` token; Prism gives none), survived: no piece had a
+longer word starting with `trigger` followed by spaces and a word. `triggers x`, `triggerX y`,
+`TriggerHandler` + LF + `h` and `triggerx y` were added; it is now caught by `trigger[0]` and the
+three random-input tests.
+
 The case-folding bug was first caught by the token comparison only; `after Insert`,
 `BEFORE Update` and `after _x` pieces were added, after which `keyword[0]` catches it too.
 
@@ -105,13 +114,28 @@ and 19.6 s. The others, ms at 2k / 8k characters:
 | `=["/*]`      | 21.5 / 180 | 61.5 / 2429 |
 | `=[ "] `      | 6.7 / 102  | 25.2 / 1215 |
 | `return ["]`  | 3.0 / 40   | 8.9 / 459   |
+| `{["]`        | 18.9 / 215 | 49.2 / 2313 |
+| `,[']`        | 14.0 / 195 | 49.6 / 2294 |
+| `'],[`        | 13.9 / 208 | 50.3 / 2324 |
 
 The strings `"]=["` are found first; the greedy `sql` then starts at the `=[` before each string
 and ends inside it (at the string's `]`), swallowing it, and `string` is tried again on the rest,
 where every following string now starts one quote earlier and is swallowed by the next bracket, to
 the end of the text. Ours replays Prism's passes (needed for the token boundaries), so it is
 quadratic too, without Prism's extra factor (Prism grows ~49x for 4x the text here). Fixing it
-would need a single-pass stage that reproduces the cascade's result.
+would need a single-pass stage that reproduces the cascade's result. Every lookbehind character
+(`=`, `,`, `(`, `{`, `:`) and `return`, with either quote, before or after the bracket, belongs
+to this family; `CASCADES` holds a unit with `{` and one with `,` as well.
+
+Apex's `comment` and `string` are clike's, with nothing before them in the grammar, so every
+comment/string cascade family in `docs/languages/clike.md` (Growth) applies to Apex unchanged:
+a string swallowing a block comment that ends in the next string, a line comment swallowing a
+block comment, a block comment and a string starting inside each other, a string swallowing a
+line comment that holds a block opener. Quadratic in Prism too, tokens equal; ms at 2k / 8k:
+`//*/` + LF ours 7.3 / 113, Prism 5.8 / 90; `'*/*/` ours 3.1 / 40, Prism 3.7 / 32; `"//*/` ours
+2.1 / 35, Prism 1.6 / 25 (1.1x–1.4x Prism, as in clike). `CASCADES` checks the tokens of these
+three at 1, 2, 5 and 300 repetitions. The linear `'/*`, `"//` and `"/*` below are different
+units: they open a comment or string that never closes.
 
 Probed by hand (2k and 8k, linear or no cascade): `"'`, `'"`, `/*'`, `=["`, `"=[]`, `"=["]`,
 `//=["]` + LF, `= [a `, `return [`, `( `, `(a.`, `x<a<b>`, `x< `, `new Foo<` (also to 1M).

@@ -117,6 +117,10 @@ export const PIECES = [
   "trigger on on x",
   "trigger ",
   "trigger x",
+  "triggers x",
+  "triggerX y",
+  "TriggerHandler\nh",
+  "triggerx y",
   // casts
   "(Integer)obj",
   "( Account ) sobject",

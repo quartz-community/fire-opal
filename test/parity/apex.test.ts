@@ -32,7 +32,22 @@ describe("Apex: tokenizing time grows linearly", () => {
 // string found inside it, the rematch finds the next string one quote earlier, which the next
 // bracket swallows, and so on. The engine runs Prism's algorithm step for step, so these stay
 // quadratic: the tokens must be Prism's (timings in docs/languages/apex.md, not tested here).
-const CASCADES = ['=["]', "=[']", "([']", ':["]', '"]=[', '=["/*]', '=[ "] ', 'return ["]'];
+const CASCADES = [
+  '=["]',
+  "=[']",
+  "([']",
+  ':["]',
+  '"]=[',
+  '=["/*]',
+  '=[ "] ',
+  'return ["]',
+  '{["]',
+  ",[']",
+  // clike's comment/string cascades (docs/languages/clike.md)
+  "//*/\n",
+  "'*/*/",
+  '"//*/',
+];
 
 describe("Apex: Prism's quadratic rematch cascades", () => {
   for (const unit of CASCADES) {
