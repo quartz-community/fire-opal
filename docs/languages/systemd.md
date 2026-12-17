@@ -51,6 +51,19 @@ Each planted alone (from a saved copy, restored with `cp` and checked with `cmp`
 | `(?!\S)` after a closing quote checks blanks and `\r\n` only                       | `value[0]`, `value > quoted[0]`, random input, long input      |
 | `boolean` ignores `from` (`^` without `m`)                                         | `value > boolean[0]`                                           |
 | the comment-line chain's memo removed (`commentLines` walks every chain again)     | the growth cases in `systemd.test.ts` (ran >13 min, not ~10 s) |
+| `quotedEnd` memoized under `systemd-value` (shares the value loop's memo)          | `memos on long texts` (2), random input, long input            |
+| `commentLines` records a position's outcome before its own long-run upgrade        | `memos on long texts` (3), random input, long input            |
+
+The two memo plants come from a review: before, the first survived (no input ran a quote's body
+and a value's loop more than 128 steps over the same positions) and the second was caught only by
+the long random input. `memos on long texts` in `systemd.test.ts` now has deterministic cases for
+both, and the pieces include the long runs (`="` + 10 × `\\\n` + `=z` + 200 × `\\\n` + `"y`, and
+`#=\\\n=\\\n#\n\n#`, where the value at `#=` is skipped and the next `=` walks the same chain).
+
+**Equivalent, not caught:** `DIRECT_STEPS` set to 2 (scans use the memo almost at once). `scan`
+only decides when a scan starts recording; every step function is pure and its result from a
+position doesn't depend on where the scan started, and each memo name belongs to one step
+function, so a recorded outcome is the one a direct run would reach. Only speed changes.
 
 ## Growth
 
@@ -82,6 +95,12 @@ engine's port of Prism's loop), not to a matcher. Ours / Prism, ms:
 | ---------------------------- | ---------- | ----------- | ------------- |
 | `=a \\\r\n# c\r\nb= yes\n[]` | 10.4 / 4.0 | 21.4 / 11.2 | 202.3 / 245.5 |
 | `=a \\\n\n# c\nb\n[]`        | 3.8 / 3.2  | 25.5 / 19.0 | 245.1 / 333.2 |
+| `=a \\\n# c\nb= "x"\n[]`     | 5.7 / 4.2  | 24.0 / 14.7 | 186.5 / 216.2 |
+| `= "a" \\\n\n# c\nb\n[]`     | 3.5 / 3.4  | 22.6 / 10.5 | 151.0 / 207.8 |
+
+A review measured the first at 32k / 128k / 256k: 174 / 115, 848 / 1210 and 6439 / 8371 ms
+(ours / Prism, machine under load), the same growth as Prism's. The last two rows (a quoted
+string in the value, before the continuation or on the next key line) are the same mechanism.
 
 Other units probed by hand at 4k / 16k / 64k (strings followed by continuations and comment
 openers, unclosed quotes, `\r` escapes, U+2028 line starts before comments, continuations into

@@ -6,7 +6,7 @@
 // runs of line breaks that have to give one back, a `\` that ends the text or precedes a non-line
 // break), the value's inner tokens (booleans as the whole value, quoted strings after whitespace,
 // `\` at line ends), and whitespace the classes treat differently (`[ \t]`, `\s`, `[\r\n]`, line
-// terminators).
+// terminators), and long scans that reach each memo from two sides.
 export const PIECES = [
   // blanks, line breaks and other whitespace
   " ",
@@ -205,4 +205,10 @@ export const PIECES = [
   "\nExecStart=/bin/a \\\n  --b \\\n  --c\n",
   "\nDescription=Foo; bar # baz\n",
   "\nKey=\n",
+  // long scans (memoized past 128 steps, on texts of 256 characters or more): a quoted body and a
+  // value's loop over the same run of escaped line breaks (their memos must stay apart), and a
+  // comment chain whose last long run is its first line, walked again from a second `=`
+  '="' + "\\\n".repeat(10) + "=z" + "\\\n".repeat(200) + '"y',
+  "#=\\\n=\\\n#\n\n#",
+  "#=\\\n=\\\n;\r\n\r\n# c",
 ];
