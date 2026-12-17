@@ -277,13 +277,18 @@ const range: Matcher = (text, from) => {
   return null;
 };
 
-/** `\$?[A-Z]+\$?\d+` (i flag) */
+/**
+ * `\$?[A-Z]+\$?\d+` (i flag). A start whose letters end at `l` without `\$?\d+` after them
+ * fails; every later start up to `l` ends its letters at `l` too and fails the same way, so the
+ * search goes on at `l` (linear on a long run of letters, where Prism is quadratic).
+ */
 const rangeCell: Matcher = (text, from) => {
   for (let s = from; s < text.length; s++) {
     const l = dollarLetters(text, s);
     if (l < 0) continue;
     const d = dollarDigits(text, l);
     if (d >= 0) return { index: s, length: d - s };
+    s = l - 1;
   }
   return null;
 };
