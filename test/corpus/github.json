@@ -44839,5 +44839,230 @@
         "gedFiles/normal.ged"
       ]
     }
+  ],
+  "rest": [
+    {
+      "repo": "godotengine/godot-docs",
+      "sha": "a272665d44635ec24da0d73835198b3273c58053",
+      "paths": [
+        "404.rst",
+        "classes/class_checkbox.rst",
+        "classes/class_gltfcamera.rst",
+        "classes/class_navigationpathqueryparameters2d.rst",
+        "classes/class_physicsserver3dmanager.rst",
+        "classes/class_skin.rst",
+        "classes/class_visualshadernodefloatop.rst",
+        "engine_details/development/compiling/compiling_for_macos.rst",
+        "tutorials/assets_pipeline/importing_3d_scenes/index.rst",
+        "tutorials/platform/android/resolving_crashes_on_android.rst"
+      ]
+    },
+    {
+      "repo": "python/peps",
+      "sha": "28335deee7de38c3aca2e76054e42355fc751917",
+      "paths": [
+        "CONTRIBUTING.rst",
+        "peps/pep-0244.rst",
+        "peps/pep-0322.rst",
+        "peps/pep-0400.rst",
+        "peps/pep-0477.rst",
+        "peps/pep-0554.rst",
+        "peps/pep-0631.rst",
+        "peps/pep-0703.rst",
+        "peps/pep-0780/appendix-tool-behavior-unknown-markers.rst",
+        "peps/pep-2026.rst"
+      ]
+    },
+    {
+      "repo": "odoo/documentation",
+      "sha": "141dc26589fcbe925d98114d19c1bdb97f4982be",
+      "paths": [
+        "content/administration.rst",
+        "content/applications/finance/accounting/taxes/avalara/avatax_use.rst",
+        "content/applications/general/iot/connect.rst",
+        "content/applications/hr/referrals/rewards.rst",
+        "content/applications/inventory_and_mrp/maintenance/maintenance_requests.rst",
+        "content/applications/marketing/social_marketing/social_posts.rst",
+        "content/applications/productivity/spreadsheet/insert/insert_pivot_table.rst",
+        "content/applications/sales/sales/products_prices/returns.rst",
+        "content/applications/websites/website/web_design/elements.rst",
+        "content/developer/reference/user_interface/view_architectures/button_attribute_string.rst"
+      ]
+    },
+    {
+      "repo": "rust-lang/fls",
+      "sha": "98e69a6fb99123a947ae6ad5cd83bee9193e1dc1",
+      "paths": [
+        "CONTRIBUTING.rst",
+        "src/associated-items.rst",
+        "src/changelog.rst",
+        "src/entities-and-resolution.rst",
+        "src/ffi.rst",
+        "src/generics.rst",
+        "src/index.rst",
+        "src/lexical-elements.rst",
+        "src/ownership-and-deconstruction.rst",
+        "src/statements.rst"
+      ]
+    },
+    {
+      "repo": "flatpak/flatpak-docs",
+      "sha": "5a6b0c1df0921e503b75b2f6e4bdf335404c0989",
+      "paths": [
+        "README.rst",
+        "docs/building-introduction.rst",
+        "docs/debugging.rst",
+        "docs/dotnet.rst",
+        "docs/first-build.rst",
+        "docs/flatpak-command-reference.rst",
+        "docs/guides.rst",
+        "docs/introduction.rst",
+        "docs/module-sources.rst",
+        "docs/portals.rst"
+      ]
+    },
+    {
+      "repo": "hobyst/flmidi-101",
+      "sha": "c8160f8b4b75ebf94e7a85752b485c226945eceb",
+      "paths": [
+        "index.rst",
+        "preamble/getting_started.rst",
+        "preamble/index.rst",
+        "preamble/introduction_to_midi.rst",
+        "preamble/know_your_device.rst",
+        "scripting/fl_midi_api.rst",
+        "scripting/index.rst",
+        "scripting/midi_input.rst",
+        "tutorials/index.rst",
+        "tutorials/midi/index.rst"
+      ]
+    },
+    {
+      "repo": "mgeier/homepage",
+      "sha": "9bc59c7451a133378a4c52544d67519f78752e1c",
+      "paths": [
+        "free_audio_data.rst",
+        "git-jupyter.rst",
+        "git.rst",
+        "importing-local-python-modules-from-jupyter-notebooks/index.rst",
+        "index.rst",
+        "latexmk.rst",
+        "licensing.rst",
+        "links.rst",
+        "make_tutorial/make_tutorial.rst",
+        "projects.rst"
+      ]
+    },
+    {
+      "repo": "nazunalika/linux-guide-and-hints",
+      "sha": "836d5214cf57cb22a55cab487967b66458d4410f",
+      "paths": [
+        "source/about/contributors.rst",
+        "source/el/openldap.rst",
+        "source/errata/removed.rst",
+        "source/fedora/cipc.rst",
+        "source/fedora/dns.rst",
+        "source/fedora/gcc.rst",
+        "source/fedora/iphone.rst",
+        "source/fedora/nvidia.rst",
+        "source/fedora/vim.rst",
+        "source/macos/image.rst"
+      ]
+    },
+    {
+      "repo": "SilverRainZ/silverrainz.github.io",
+      "sha": "dc7ca95b1c50c11357d08ae91039237c03aefddd",
+      "paths": [
+        "README.rst",
+        "src/blog/2025-09-chezetc.rst",
+        "src/blog/process-scheduler-1.rst",
+        "src/jour/2017/01.rst",
+        "src/jour/2022/04.rst",
+        "src/notes/books/relationship.rst",
+        "src/notes/man/ctf/path-travel.rst",
+        "src/notes/man/rst.rst",
+        "src/notes/writeups/wargame-bandit/index.rst",
+        "src/notes/zxsys/way-to-artist/stealing.rst"
+      ]
+    },
+    {
+      "repo": "godotengine/godot-contributing-docs",
+      "sha": "3b796d77fd56e2779ac756a9c32d4200a3f4f467",
+      "paths": [
+        "404.rst",
+        "development/documentation/docs_contribution_checklist.rst",
+        "development/documentation/manual/contributing_to_the_manual.rst",
+        "development/engine/cpp_usage_guidelines.rst",
+        "development/engine/optimization.rst",
+        "development/other/godot-cpp.rst",
+        "development/workflows/areas.rst",
+        "development/workflows/release_management/maintenance_releases.rst",
+        "development/workflows/triage/guidelines.rst",
+        "development/workflows/triage/workflow.rst"
+      ]
+    },
+    {
+      "repo": "TodokanaiTL/wa2-wine",
+      "sha": "401b4bb48668a11561c4c88050ea9ffca88fdb49",
+      "paths": [
+        "README.rst",
+        "src/_include/folder-zip.rst",
+        "src/_include/iso-mdf.rst",
+        "src/_include/locale.rst",
+        "src/_include/patch.rst",
+        "src/_include/wineprefix.rst",
+        "src/_include/winetricks.rst",
+        "src/index.rst",
+        "src/install-game.rst",
+        "src/install-gstreamer.rst"
+      ]
+    },
+    {
+      "repo": "geisa/specification",
+      "sha": "38d4a80700d12e489fca8bab2298c8e8deb370dc",
+      "paths": [
+        "source/abstract.rst",
+        "source/adm/device-management.rst",
+        "source/adm/registration.rst",
+        "source/api/architecture.rst",
+        "source/api/response-status.rst",
+        "source/contributors.rst",
+        "source/index-latex.rst",
+        "source/lee/core-services.rst",
+        "source/operations.rst",
+        "source/security/API.rst"
+      ]
+    },
+    {
+      "repo": "aidswidjaja/osu-mac",
+      "sha": "1ebc2d3a5513492dd030a0ffa07561bd260a0cc2",
+      "paths": [
+        "docs/_build/html/_sources/about/acknowledgements.rst.txt",
+        "docs/_build/html/_sources/advanced/silentcrash.rst.txt",
+        "docs/_build/html/_sources/install/silicon.rst.txt",
+        "docs/_build/html/_sources/issues/dualmonitor.rst.txt",
+        "docs/_build/html/_sources/issues/mouse.rst.txt",
+        "docs/_build/html/_sources/issues/wontclose.rst.txt",
+        "docs/about/license.rst",
+        "docs/install/10-15.rst",
+        "docs/issues/discord-10-15.rst",
+        "docs/issues/macos-agent.rst"
+      ]
+    },
+    {
+      "repo": "seanpm2001/SDE_PyCarousel_Docs",
+      "sha": "5492222270cf63d385f89520bcf8fef31bda2614",
+      "paths": [
+        "INSTALL.rst",
+        "LICENSE-GPL.rst",
+        "LICENSE-GPL3.rst",
+        "LICENSE.rst",
+        "OldVersions/INSTALL/English/1/1-100/INSTALL_V1.rst",
+        "OldVersions/INSTALL/English/1/1-100/README.rst",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.rst",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.rst",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.rst"
+      ]
+    }
   ]
 }
