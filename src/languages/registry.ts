@@ -118,6 +118,7 @@ import { definition as lang_csharp } from "./csharp";
 import { definition as lang_d } from "./d";
 import { definition as lang_dart } from "./dart";
 import { definition as lang_fsharp } from "./fsharp";
+import { definition as lang_gml } from "./gml";
 import { definition as lang_go } from "./go";
 import { definition as lang_gradle } from "./gradle";
 import { definition as lang_groovy } from "./groovy";
@@ -299,6 +300,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["d"], definition: lang_d },
   { names: ["dart"], definition: lang_dart },
   { names: ["fsharp"], definition: lang_fsharp },
+  { names: ["gml", "gamemakerlanguage"], definition: lang_gml },
   { names: ["go"], definition: lang_go },
   { names: ["gradle"], definition: lang_gradle },
   { names: ["groovy"], definition: lang_groovy },

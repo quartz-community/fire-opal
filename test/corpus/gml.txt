@@ -1,0 +1,2 @@
+# Real GameMaker Language files on this machine: none found (no .gml under /nix/store,
+# /usr/share or ~ outside the corpus). The corpus is RosettaCode, GitHub and Prism fixtures.
