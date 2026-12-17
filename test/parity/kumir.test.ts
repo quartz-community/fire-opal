@@ -19,5 +19,9 @@ describe("kumir: tokenizing time grows linearly", () => {
   growth("kumir", {
     "strings around prologs on one line": '"#"',
     "single-quoted strings around prologs on one line": "'#'",
+    // the same cause with other tokens between the strings
+    "punctuation before each string": '("#"',
+    "a boolean before each string": 'да "#"',
+    "names around each string": 'x "#" y',
   });
 });

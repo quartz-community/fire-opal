@@ -51,6 +51,13 @@ Each planted alone in a copy of the final `kumir.ts`, the suite run, the file re
 | name runs joined by any `\s` instead of `\x20`                         | 6 of 20       |
 | `арг`/`кон`/`цел` tails after any `\s` instead of `\x20`               | 7 of 20       |
 
+A review found three N plants the first pieces missed: backtick, `~` and control 0x1f each made
+an identifier character (`` `да``, `~да`, `\x1fда` became one name). The pieces held only the N
+punctuation the constructs use. They now hold every other ASCII N character (``%&?\^`{}~``),
+controls from both ends of 0x01-0x1f (`\x01`, `\x08`, `\x0e`, `\x1b`, `\x1f`, `\f`) and words
+next to them. Each plant then fails 12 of 20 tests (before the growth cases below were added), as
+do `\x01` and the last character of the `[-^` range removed; removing `?` fails 13.
+
 ## Growth
 
 `scripts/growth.ts kumir 8 400` reports at most one input over 8x per run, a different one each
@@ -63,8 +70,10 @@ characters), Prism is quadratic on one shape: a string around a prolog on one li
 `'#'` repeated. The prolog runs to the line's end; each string swallows it and the rematch
 searches the prolog to the line's end again. 64k characters: Prism 1,040 ms (`"#"`) and 988 ms
 (`'#'`), ours 21 ms and 19 ms (`nextLineEnd` and `nextOccurrence` are lookups); ours is linear up
-to 1M characters (452 ms). Both are in `test/parity/kumir.test.ts` as growth cases. Everything
-else probed is linear in both.
+to 1M characters (452 ms). The same cause makes Prism quadratic when other tokens sit between
+the strings: `("#"`, `да "#"`, `x "#" y` (64k characters: Prism 515, 370 and 292 ms, about 8x to
+13x for 4x the text; ours 15, 14 and 13 ms, and 372, 304 and 277 ms at 1M). All five units are
+in `test/parity/kumir.test.ts` as growth cases. Everything else probed is linear in both.
 
 ## Speed
 
