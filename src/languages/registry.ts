@@ -54,6 +54,7 @@ import { definition as lang_http } from "./http";
 import { definition as lang_icon } from "./icon";
 import { definition as lang_ignore } from "./ignore";
 import { definition as lang_ini } from "./ini";
+import { definition as lang_io } from "./io";
 import { definition as lang_j } from "./j";
 import { definition as lang_javastacktrace } from "./javastacktrace";
 import { definition as lang_jq } from "./jq";
@@ -242,6 +243,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["icon"], definition: lang_icon },
   { names: ["ignore", "gitignore", "hgignore", "npmignore"], definition: lang_ignore },
   { names: ["ini"], definition: lang_ini },
+  { names: ["io"], definition: lang_io },
   { names: ["j"], definition: lang_j },
   { names: ["javastacktrace"], definition: lang_javastacktrace },
   { names: ["jq"], definition: lang_jq },

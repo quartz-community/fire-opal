@@ -1,0 +1,2 @@
+# No Io files on this machine (searched /nix/store, /usr/share and ~ for *.io).
+# The corpus is RosettaCode's Io solutions and Prism's fixtures (scripts/fetch-corpus.ts).
