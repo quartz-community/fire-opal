@@ -1,0 +1,2 @@
+# Pure files on this machine: none were found (no Pure installation in /nix/store, /usr/share
+# or ~). The real code comes from RosettaCode, GitHub (test/corpus/github.json) and Prism.
