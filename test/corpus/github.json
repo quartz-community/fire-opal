@@ -18567,5 +18567,1246 @@
         "PSI-47_Experimental table_DAFT.csv"
       ]
     }
+  ],
+  "shell-session": [
+    {
+      "repo": "seanpm2001/Bliss_Browser_ShellSession",
+      "sha": "fd013e328af74febfcb0514ab6d068cc471b9c13",
+      "paths": [
+        "LICENSE-GPL.sh-session",
+        "LICENSE-GPL3.sh-session",
+        "LICENSE.sh-session",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.sh-session",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.sh-session",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.sh-session",
+        "OldVersions/LICENSE/GPL3/README.sh-session"
+      ]
+    },
+    {
+      "repo": "seanpm2001/SNU_2D_ProgrammingTools_IDE_ShellSession",
+      "sha": "c175701102aba2ca5a96c65458712d7563bd980a",
+      "paths": [
+        "LICENSE-GPL.sh-session",
+        "LICENSE-GPL3.sh-session",
+        "LICENSE.sh-session",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.sh-session",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.sh-session",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.sh-session",
+        "OldVersions/LICENSE/GPL3/README.sh-session"
+      ]
+    },
+    {
+      "repo": "seanpm2001/Learn-ShellSession",
+      "sha": "8615ebae5f82d20f651041be47311509acda9690",
+      "paths": [
+        "LICENSE-GPL.sh-session",
+        "LICENSE-GPL3.sh-session",
+        "LICENSE.sh-session",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.sh-session",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.sh-session",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.sh-session",
+        "OldVersions/LICENSE/GPL3/README.sh-session"
+      ]
+    },
+    {
+      "repo": "Unfix2310/SNU_2D_ProgrammingTools_IDE_ShellSession",
+      "sha": "97244616869007f57464a8c1810382a66d473493",
+      "paths": [
+        "LICENSE-GPL.sh-session",
+        "LICENSE-GPL3.sh-session",
+        "LICENSE.sh-session",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.sh-session",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.sh-session",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.sh-session",
+        "OldVersions/LICENSE/GPL3/README.sh-session"
+      ]
+    },
+    {
+      "repo": "slopus/happy",
+      "sha": "f46d9df1765fd7997e86f478bf731b4d3a1d1299",
+      "paths": ["packages/happy-android/tools/prism/corpus/sample.sh-session"]
+    },
+    {
+      "repo": "zedshaw/learn-python3-thw-code",
+      "sha": "bea1e954d52ed845c3ade7ed87d7bef7de1651ad",
+      "paths": ["ex47.sh-session"]
+    },
+    {
+      "repo": "zedshaw/learn-more-python-the-hard-way-solutions",
+      "sha": "7886c860f69d69739a41d6490b8dc3fa777f227b",
+      "paths": ["ex43_sql_alter/02_alter.sh-session"]
+    },
+    {
+      "repo": "MartinThoma/LaTeX-examples",
+      "sha": "f9236c5fe5d47f19822fcb11097df27355562314",
+      "paths": [
+        "presentations/Programmieren-Tutorium/Tutorium-03/Quiz-Answer.sh-session",
+        "presentations/Programmieren-Tutorium/Tutorium-04/javadoc.sh-session"
+      ]
+    },
+    {
+      "repo": "pngwn/twinkleplop",
+      "sha": "d3916c44e833aae414e400b4704d4bdf0f8aef8e",
+      "paths": [
+        "languages/shellsession/test/continuation.sh-session",
+        "languages/shellsession/test/debian.sh-session",
+        "languages/shellsession/test/fedora.sh-session",
+        "languages/shellsession/test/git_session.sh-session",
+        "languages/shellsession/test/macos_zsh.sh-session",
+        "languages/shellsession/test/output.sh-session",
+        "languages/shellsession/test/prompts.sh-session",
+        "languages/shellsession/test/unicode.sh-session",
+        "lib/_site/src/lib/explore/demos/shellsession.sh-session",
+        "lib/bench/perf/corpus/fixtures/shellsession.sh-session"
+      ]
+    },
+    {
+      "repo": "asimov-platform/asimov-cli",
+      "sha": "9c6da5bd560ffaf0632a7f0c81f28b8e3042dece",
+      "paths": [
+        "etc/readmer/asimov-module-install.sh-session",
+        "etc/readmer/asimov-remote-add.sh-session",
+        "etc/readmer/asimov-remote-list.sh-session",
+        "etc/readmer/asimov-remote-rename.sh-session",
+        "etc/readmer/asimov-resource-fetch.sh-session",
+        "etc/readmer/asimov-resource-read.sh-session",
+        "etc/readmer/asimov-resource-untrack.sh-session",
+        "etc/readmer/asimov.sh-session",
+        "etc/unstable/asimov-resource-snap-compact.sh-session",
+        "etc/unstable/asimov-resource-snap-log.sh-session"
+      ]
+    },
+    {
+      "repo": "artob/bitcache",
+      "sha": "4d04ec0c34e426eaa514e67381557074ca89fe91",
+      "paths": [
+        "data/readmer/bitcache-clear.sh-session",
+        "data/readmer/bitcache-compact.sh-session",
+        "data/readmer/bitcache-export.sh-session",
+        "data/readmer/bitcache-get.sh-session",
+        "data/readmer/bitcache-has.sh-session",
+        "data/readmer/bitcache-id.sh-session",
+        "data/readmer/bitcache-init.sh-session",
+        "data/readmer/bitcache-list.sh-session",
+        "data/readmer/bitcache-pull.sh-session",
+        "data/readmer/bitcache-push.sh-session"
+      ]
+    },
+    {
+      "repo": "seanpm2001/Git-Templates",
+      "sha": "fa84926e876b56fa3a3b67f247b9c2fe10bbbd8c",
+      "paths": [
+        "Git-Templates/Licenses/GPL3/S/ShellSession/LICENSE-GPL.sh-session",
+        "Git-Templates/Licenses/GPL3/S/ShellSession/LICENSE-GPL3.sh-session",
+        "Git-Templates/Licenses/GPL3/S/ShellSession/LICENSE.sh-session",
+        "Git-Templates/Licenses/GPL3/S/ShellSession/OldVersions/LICENSE-GPL3_V1.sh-session",
+        "Git-Templates/Licenses/GPL3/S/ShellSession/OldVersions/LICENSE-GPL_V1.sh-session",
+        "Git-Templates/Licenses/GPL3/S/ShellSession/OldVersions/LICENSE_V1.sh-session"
+      ]
+    },
+    {
+      "repo": "artob/edky",
+      "sha": "d0f18b8c8f8d29630cfc5d838a9fb1d8c97fcf2a",
+      "paths": [
+        ".config/readmer/edky-convert.sh-session",
+        ".config/readmer/edky-examples.sh-session",
+        ".config/readmer/edky-list.sh-session",
+        ".config/readmer/edky-parse.sh-session",
+        ".config/readmer/edky.sh-session"
+      ]
+    },
+    {
+      "repo": "artob/readmer",
+      "sha": "3e15a015ad93029cefa0756c733adef8e8a01c2d",
+      "paths": [
+        ".config/readmer/readmer-describe.sh-session",
+        ".config/readmer/readmer-init.sh-session",
+        ".config/readmer/readmer-render.sh-session",
+        ".config/readmer/readmer.sh-session"
+      ]
+    },
+    {
+      "repo": "asimov-modules/asimov-serpapi-module",
+      "sha": "36daa7b63a3e06a25d415459f24302add4f06dc2",
+      "paths": [
+        ".config/readmer/asimov-serpapi-fetcher.sh-session",
+        ".config/readmer/asimov-serpapi-importer.sh-session"
+      ]
+    },
+    {
+      "repo": "webhat/learn-prolog-the-hard-way",
+      "sha": "66d40d285a5fdbfcb4a3844940d1c59fcba5b0b6",
+      "paths": [
+        "code/ex0brew.sh-session",
+        "code/ex0debian.sh-session",
+        "code/ex0macports.sh-session",
+        "code/ex1b.sh-session",
+        "code/ex2a.sh-session",
+        "code/ex2b.sh-session",
+        "code/ex3b.sh-session",
+        "code/ex5.sh-session"
+      ]
+    },
+    {
+      "repo": "shamoons/linguist.js",
+      "sha": "6307bf6bf31f23682e5cdb1f41a53e3ee6573127",
+      "paths": [
+        "samples/ShellSession/dollar.sh-session",
+        "samples/ShellSession/gem-install.sh-session",
+        "samples/ShellSession/simple.sh-session"
+      ]
+    },
+    {
+      "repo": "polyrabbit/polyglot",
+      "sha": "e551e754852c6466c26c1c59838b8e1ad64794f3",
+      "paths": [
+        "corpus/ShellSession/dollar.sh-session",
+        "corpus/ShellSession/gem-install.sh-session",
+        "corpus/ShellSession/simple.sh-session"
+      ]
+    },
+    {
+      "repo": "asimov-modules/asimov-imap-module",
+      "sha": "f139d7b1c55a4fd30d193c7b8c194f083cfef916",
+      "paths": [
+        ".config/readmer/asimov-imap-fetcher.sh-session",
+        ".config/readmer/asimov-imap-lister.sh-session"
+      ]
+    },
+    {
+      "repo": "asimov-modules/asimov-signal-module",
+      "sha": "b39e1d0cbc4b527f039ee2233ab542990553ffa2",
+      "paths": [
+        ".config/readmer/asimov-signal-fetcher.sh-session",
+        ".config/readmer/asimov-signal-lister.sh-session",
+        ".config/readmer/asimov-signal-reader.sh-session"
+      ]
+    },
+    {
+      "repo": "muonium-ai/pygments-swift",
+      "sha": "392a6d686073567a8d2958e9d51ed6d8207491f6",
+      "paths": ["sample-code/fibonacci.sh-session"]
+    },
+    {
+      "repo": "johntiger1/rainbowlang",
+      "sha": "6b78e4f94369e7db5ba035eed3bdc43894da34cd",
+      "paths": ["yolo.sh-session"]
+    },
+    {
+      "repo": "artob/bitcache-reboot",
+      "sha": "0b0c9e3918a85e000e5cf2853f0502e992fbb0b9",
+      "paths": [".config/readmer/bitcache.sh-session"]
+    },
+    {
+      "repo": "artob/gitcache",
+      "sha": "85eac41d7d473d2385e7fbc93abdef0f32a0e458",
+      "paths": [".config/readmer/gitcache.sh-session"]
+    },
+    {
+      "repo": "artob/urlcache",
+      "sha": "53e1aef0596bcec5d7132c11cfbe5690ca6535de",
+      "paths": [".config/readmer/urlcache.sh-session"]
+    },
+    {
+      "repo": "wsmoses/Paper-MEng",
+      "sha": "4272960994d5b43a4959225d33999b59facfb1c3",
+      "paths": ["figures/llvmdiff.sh-session"]
+    },
+    {
+      "repo": "vpodaruev/computer-systems-and-asm",
+      "sha": "df1a2f54a8706b89d64ad800a021c1a86fdb0740",
+      "paths": ["projects/sem05/gdb.sh-session"]
+    },
+    {
+      "repo": "mhxy13867806343/front-end-navigation-bar",
+      "sha": "5891ba08bfbe5f9b524e57823ded674a37071480",
+      "paths": ["code/ShellSession/hello_world.sh-session"]
+    }
+  ],
+  "ignore": [
+    {
+      "repo": "seanpm2001/SNU_2D_ProgrammingTools_IDE_Ignore-List",
+      "sha": "680a87302f4d7dde2e14c8e21ab73f4b9f9e5053",
+      "paths": [
+        ".gitignore",
+        "LICENSE-GPL.gitignore",
+        "LICENSE-GPL3.gitignore",
+        "LICENSE.gitignore",
+        "OldVersions/GITIGNORE/1/1-100/V1.gitignore",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.gitignore",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.gitignore",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.gitignore",
+        "OldVersions/LICENSE/GPL3/README.gitignore"
+      ]
+    },
+    {
+      "repo": "seanpm2001/AI2001_Category-Source_Code-SC-Ignore-List",
+      "sha": "74d3acc2f8803571be2257b70c84fd15d1efa282",
+      "paths": [
+        ".gitignore",
+        "LICENSE-GPL.gitignore",
+        "LICENSE-GPL3.gitignore",
+        "LICENSE.gitignore",
+        "OldVersions/GITIGNORE/1/1-100/V1.gitignore",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.gitignore",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.gitignore",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.gitignore",
+        "OldVersions/LICENSE/GPL3/README.gitignore"
+      ]
+    },
+    {
+      "repo": "seanpm2001/Learn-Ignore-List",
+      "sha": "12e7cb439505f5c44079b935587a18ddce8e9f44",
+      "paths": [
+        ".gitignore",
+        "LICENSE-GPL.gitignore",
+        "LICENSE-GPL3.gitignore",
+        "LICENSE.gitignore",
+        "OldVersions/GITIGNORE/1/1-100/V1.gitignore",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.gitignore",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.gitignore",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.gitignore",
+        "OldVersions/LICENSE/GPL3/README.gitignore"
+      ]
+    },
+    {
+      "repo": "kbluck/project-template",
+      "sha": "daf0571fb031847f9383622315871eb16a3d22e1",
+      "paths": [".gitignore"]
+    },
+    {
+      "repo": "kbluck/dc-images",
+      "sha": "de96a9f378eddd555d05d6096a602a626745323c",
+      "paths": [".gitignore"]
+    },
+    {
+      "repo": "kbluck/dc-features",
+      "sha": "36520ac94257454fb069561765c3848a508f216d",
+      "paths": [".gitignore"]
+    },
+    {
+      "repo": "mrwirth/Configuration-References",
+      "sha": "66feb6c37747a74d16dc534e90c6b69b01244ff5",
+      "paths": [
+        ".gitignore",
+        "git.gitignore/Diff.gitignore",
+        "git.gitignore/IDE Associated/NetBeans.gitignore",
+        "git.gitignore/Language or Framework Associated/Clojure.gitignore",
+        "git.gitignore/Language or Framework Associated/Java.gitignore",
+        "git.gitignore/Language or Framework Associated/Node.gitignore",
+        "git.gitignore/Language or Framework Associated/Rails.gitignore",
+        "git.gitignore/Language or Framework Associated/Terraform.gitignore",
+        "git.gitignore/Text Editor Associated/Kate.gitignore",
+        "git.gitignore/UNSORTED/Elm.gitignore"
+      ]
+    },
+    {
+      "repo": "peter1591/hearthstone-ai",
+      "sha": "c868b2a532c23ec4ff77b4f88f2ae37208416e8a",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "Val-Zhang/blogs",
+      "sha": "5e12f1ffd4e513638b36ee1b1d33ecc05b6709c2",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "smartcontractkit/solana-starter-kit",
+      "sha": "d45967366d836fef284eb78a5c851086f5e16a25",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "orcasdli/SMCinROS",
+      "sha": "8a4fcb62e94f0584539e82dd5efc7be1bcfede56",
+      "paths": ["src/optitrack_motive_1.8_client/.gitignore"]
+    },
+    {
+      "repo": "IridiumIO/pyChart.js",
+      "sha": "d2c3271ad807a307a57de427ce5619331de87e4d",
+      "paths": [".GITIGNORE"]
+    },
+    {
+      "repo": "smallzhong/kernel_monitor",
+      "sha": "4f2c7b9306b75d21597f061f581fec9f652f89f1",
+      "paths": [".GITIGNORE"]
+    },
+    {
+      "repo": "boostcamp-2020/Project18-B-iOS-BoostRunClub",
+      "sha": "61a9e892e3a363ad381ee1ca12c4147c17947975",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "DavidBurkett/KRACK-Attack",
+      "sha": "a7cc8b77fbdeaee50ba2f19a20fe39f9799a020d",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "vCheckReport/vCheck-NSX",
+      "sha": "dfa703cc1b59fcd914defe6773c4c203263c9696",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "OneBadNinja/SOFASonix",
+      "sha": "b6a335cdfc10adc6b37c992ba85bb912e7882648",
+      "paths": [".GITIGNORE"]
+    },
+    {
+      "repo": "GLEON/GLMr",
+      "sha": "7576f9b5036fb6b0f1ca8a58b28a9231d0dc5094",
+      "paths": [".Gitignore"]
+    },
+    {
+      "repo": "Val-Zhang/webpack-demo",
+      "sha": "572a1642fe55b373b66aeeb706c0554200bae244",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "meabhisingh/socialmedia",
+      "sha": "fcfeccbb0546b3fc492f9c30da93b170867ee45e",
+      "paths": [".gitIgnore", "frontend/.gitignore"]
+    },
+    {
+      "repo": "Ray7788/JobAssembler_Website",
+      "sha": "6bc947d256aaa4c2a33d6946a0d7a05a50059f41",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "dipmizu914/ReSTIR_on_Vulkan",
+      "sha": "1d9ebbcb975c7993fb6251c2a1f0ad24a1ab18bc",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "intelliriffer/MPC-KeyGroupBuilder",
+      "sha": "c888401a5fcaa62b19e5418b8ae089d129e1d491",
+      "paths": [".GITIGNORE"]
+    },
+    {
+      "repo": "peter1591/tensorflow-prebuilt",
+      "sha": "d8ab33c965648514830ca7c9ce543d52890d98c1",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "Stephen842/alx_travel_app_0x02",
+      "sha": "05386009207e58290c267939691fbfde2e3222cd",
+      "paths": [".gitignore"]
+    },
+    {
+      "repo": "aubynsamuel/clipsync-windows",
+      "sha": "13460e45ac3d0b4771ed35bf75c9cebfeb822973",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "Nigel2392/wagtail_fedit",
+      "sha": "ce66d53b491f74ebd95caca697c6ead3ccf48683",
+      "paths": [".GITIGNORE"]
+    },
+    {
+      "repo": "ApprenticeFoundry/FoundryBlazor",
+      "sha": "67f647d96a0effdb80662c4fb62b0f4b0e7061d0",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "wlsdms0122/RVB",
+      "sha": "f3cb62126497a6197ac434834651a45a253baa7a",
+      "paths": [
+        ".gitIgnore",
+        "Sample/tictactoe/.gitignore",
+        "Sample/tictactoe/Package/App/.gitignore",
+        "Sample/tictactoe/Package/Core/Util/.gitignore",
+        "Sample/tictactoe/Package/Feature/Launch/.gitignore",
+        "Sample/tictactoe/Package/Feature/OnGame/.gitignore",
+        "Sample/tictactoe/Package/Feature/Root/.gitignore",
+        "Sample/tictactoe/Package/Feature/Scoreboard/.gitignore",
+        "Sample/tictactoe/Package/Feature/SignedOut/.gitignore",
+        "Sample/tictactoe/Package/Module/Game/.gitignore"
+      ]
+    },
+    {
+      "repo": "kjelloe/Yadda-NightwatchJS",
+      "sha": "9c140461d5c5cad2d57f66914834469adcbfd931",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "SoftCircuitFm/GamePulse",
+      "sha": "c176dcc6db334657ffa92a9845ee8fcda0c54034",
+      "paths": [".GITIGNORE", ".idea/.gitignore"]
+    },
+    {
+      "repo": "upJiang/jiang-langchain-project",
+      "sha": "ecf145aedc328bbc72ffeecbe3fb6a7969c4f500",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "lygztq/gomoku",
+      "sha": "c833d4234291b9518a9fc2e6893a1380d927261a",
+      "paths": [".GITIGNORE"]
+    },
+    {
+      "repo": "cwc-alive/cwc-chat",
+      "sha": "b9808f87b6a50bf4da94ad4d47dfa3bf7c948347",
+      "paths": [".gitignore"]
+    },
+    {
+      "repo": "BuiltRoot/BuiltRoot-Main",
+      "sha": "c085fba4420d88b15ac06eddd031267b1b88aa70",
+      "paths": [".gitignore"]
+    },
+    {
+      "repo": "KOSASIH/SolanaCore",
+      "sha": "f0f59c12713be31988937a61751645b7d44e436b",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "grantwilkins/energy-inference",
+      "sha": "5c2cfa4a9bdbccc6a037ece3d2eb64322db115ea",
+      "paths": [".GITIGNORE"]
+    },
+    {
+      "repo": "maojui/Crypto-CTF-Cheatsheet",
+      "sha": "186a1ed2d4097bd0b8ea6254aed6895fed6d9d9b",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "r3ds3ctor/HavocExtender",
+      "sha": "0aa4cac055cf267d11d019e530bc0393ecd6fa58",
+      "paths": [".Gitignore"]
+    },
+    {
+      "repo": "thegingermark/TravellingTim",
+      "sha": "628870ed96e1d649732009f7299e077ca32e4171",
+      "paths": [".GITIGNORE"]
+    },
+    {
+      "repo": "koerschner/Mirror.XYZ-Scraper",
+      "sha": "1468ce1a9e30740abcfebf1de8455305d0fc426f",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "peidevs/Scooter-User-Generator",
+      "sha": "83bb30ae5045ead76d931b991d19a878e22c1000",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "jhanvi857/coreHTTP",
+      "sha": "31f8aa80656ecf9701b7d044fb13a3003f793860",
+      "paths": [".gitIgnore", "documentation/nioflow/.gitignore"]
+    },
+    {
+      "repo": "tjk213/tk-dotfiles",
+      "sha": "4dd44ff683dcb244b7b9825ea52fac3f203ba3e0",
+      "paths": ["vcs/tk.gitignore"]
+    },
+    {
+      "repo": "fatukunda/user-registration-api",
+      "sha": "f7ef0526f425d3b9e0424d6539efdf34fbd1f865",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "Val-Zhang/terminal-lexicon",
+      "sha": "b150de823fd6b3842404c21411f5303130b9ce90",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "SilviaFerrari/snake",
+      "sha": "56a9821b7a777eaabe3f1a720e9ad337505f4eec",
+      "paths": ["esempio.gitignore"]
+    },
+    {
+      "repo": "xpherechain/Xphere-miner",
+      "sha": "6380ce8ada720854ab1287b3d72c41782212409d",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "capAcade/slotmachine",
+      "sha": "6080a6ee1a3bf3d8aea28620488fca582d8921b1",
+      "paths": [".gitIgnore", ".gitignore"]
+    },
+    {
+      "repo": "Muxi-Studio/ccnubox-h5",
+      "sha": "a8068512c7e8a18fefd87457db45d66c3fe215f0",
+      "paths": [".eslintignore", ".gitIgnore"]
+    },
+    {
+      "repo": "majorguidancesolutions-team/ultimate-default-web",
+      "sha": "b445762123824cb00b81385d42e1222fc2af687e",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "Nitish8800/Full_Stack_Ecommerce_Project",
+      "sha": "529de7c65e46781f69384d1600f491ebbc8a6f6a",
+      "paths": [".gitIgnore", "frontend/.gitignore"]
+    },
+    {
+      "repo": "kustomzone/nullchan",
+      "sha": "2150fadf7a688efa34ae19c7b45be59364d27071",
+      "paths": [".Gitignore"]
+    },
+    {
+      "repo": "Nigel2392/wagtail_feedback",
+      "sha": "33f75ea3b9b80660591be06e4165e81866fc6710",
+      "paths": [".GITIGNORE"]
+    },
+    {
+      "repo": "clutchcanada/hooks",
+      "sha": "e609ec9f2b61b41c37b268c2e0d402771f964e45",
+      "paths": [".gitIgnore", ".npmignore"]
+    },
+    {
+      "repo": "Ransomwave/Roblox-Stream-Donations",
+      "sha": "e11e3b35b182ec24d56aad7a9d51f551df1e6dfd",
+      "paths": [".GITIGNORE"]
+    },
+    {
+      "repo": "MORO-66/alx-zero_day",
+      "sha": "ebb49a3a21817dc330e31a1cd2b3f47d8026be2f",
+      "paths": [".gitignore", "0x03-git/.gitignore"]
+    },
+    {
+      "repo": "Muxi-Studio/freshman-h5",
+      "sha": "afbece9fac454fa3b425f05722a0221c256b8ffd",
+      "paths": [".eslintignore", ".gitIgnore"]
+    },
+    {
+      "repo": "agiledon/melt",
+      "sha": "6331ed9d52bc51154b5a471fb7a5fc0021ffdd5a",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "abbathaw/dynamoDb-partiQL-javascript",
+      "sha": "c7f3be0980825600e2969df9b1a64a5675abf376",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "meabhisingh/socket.io",
+      "sha": "50920dffcef00f6491fd4e3d1e9a67ff7820c38f",
+      "paths": [".gitIgnore", "client/.gitignore"]
+    },
+    {
+      "repo": "salehyahyaa/MarketDataSimulator",
+      "sha": "b9be76dc97ab1eb88ffe9377b6b56e87ad11e0cf",
+      "paths": [".gitIgnore", "Client/.gitignore", "Common/.gitignore", "Server/.gitIgnore"]
+    },
+    {
+      "repo": "muhammad-hassnain/cargo-guardian",
+      "sha": "b19143dfbbc17433ac1d4066f515ada97477836a",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "sahilrajput03/my_bin",
+      "sha": "05120afbc1009dd6420cc8a64fdaeb468b6eb74a",
+      "paths": [
+        ".gitignore",
+        "aliases/create-.gitignore",
+        "files/.prettierignore",
+        "sources/.gitignore"
+      ]
+    },
+    {
+      "repo": "pncodes10/Naukri-Automation",
+      "sha": "163b7592ff81bd969a4fdbd4b130187a8c33241b",
+      "paths": [".gitIgnore", ".npmignore"]
+    },
+    {
+      "repo": "dev-wooyeon/moamoa",
+      "sha": "6d2137b1664bc13f2acb19f985f7314afd0c6414",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "liam-ilan/monty-hall-problem",
+      "sha": "df6ab88c0a6f973e9029d2bdf532611f72482f19",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "antonio-ricardo/sql-node",
+      "sha": "a07fd6cfe0994677de64bf59bd74cfee7c67fb8b",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "hiseanchow/peppa-animate",
+      "sha": "82bcb3ddab1563212888d1facd07e18045a8b69d",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "koldcup92/seva-ai",
+      "sha": "a2f3d9728594fa36dc28d4e912c7939e940d1f22",
+      "paths": [".gitignore"]
+    },
+    {
+      "repo": "USGS-R/mda.lakes",
+      "sha": "eba6ddfba4d52c74e7b09fb1222772630dfa7f30",
+      "paths": [".Gitignore"]
+    },
+    {
+      "repo": "ajaymathur/project-bin-path",
+      "sha": "417b9e55396784ce89831b528d36871535a68270",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "N-Wither/N-Wither.github.io",
+      "sha": "e22a598962bfde3037012a5fcdd0581079ec603a",
+      "paths": [".GITIGNORE", "tools/fps-scoreboard/.gitignore"]
+    },
+    {
+      "repo": "GalvinPython/GalvinPython.github.io",
+      "sha": "5450ae9583e8d3ca6514772abc5f2c58e2b25515",
+      "paths": [".GITIGNORE"]
+    },
+    {
+      "repo": "Sinan0333/react-skeletonify",
+      "sha": "1251426d2906f0f88a80bad9e57e9df1a0ec2d87",
+      "paths": [".gitIgnore", ".npmignore"]
+    },
+    {
+      "repo": "Spunout/SpunoutAPI",
+      "sha": "c1dce378fff761723411239245f4067d25812c1a",
+      "paths": [".Gitignore"]
+    },
+    {
+      "repo": "DandyKang84/Student-Performance-Management-Program",
+      "sha": "c6a65a3af46642600da7fa08b2d1db021b28a1d5",
+      "paths": [".GitIgnore"]
+    },
+    {
+      "repo": "benhg/intro-to-hpc",
+      "sha": "087814ef7fae4145b9b59832a0401a9b7f8fcfd3",
+      "paths": [".GITIGNORE"]
+    },
+    {
+      "repo": "pratikbarjatya/covid19India",
+      "sha": "6887967a46554a7e9b066545e678ecd3f6a0bc17",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "platform9/ft-analyser-bot",
+      "sha": "371a2c0916a8c41ae803f95e325e6ceeda933734",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "enzomarin/rog-ally-gyro-dsu",
+      "sha": "349dd0e31c0a4723e04f571b9304aa80e0789a39",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "platform9/cloud-resources-analyser",
+      "sha": "cfafa4bb7763fc485fdf2185adc20869fdc7c4c2",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "mountainfirefly/react-redux-router-boilerplate",
+      "sha": "7e6cda27c6db82d304147173189253e5e0f20930",
+      "paths": [".gitIgnore"]
+    },
+    {
+      "repo": "linkedpipes/sparqledit",
+      "sha": "783a0332376774b10aa7a7714a15bbf2b468a497",
+      "paths": [".dockerignore", ".gitIgnore", "TestProject/.gitignore", "demoWeb/.gitignore"]
+    },
+    {
+      "repo": "yelabb/PhantomX",
+      "sha": "c701f1270f34766350ca67c64ca0f91f21b89cf0",
+      "paths": [".dockerignore", ".gitIgnore"]
+    }
+  ],
+  "editorconfig": [
+    {
+      "repo": "julianshapiro/velocity",
+      "sha": "767e35cac12120be526eef330e4d988b2c3cfc3c",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "winstonjs/winston",
+      "sha": "ff0b79de8562bb322c390fbc82fe71c11f373428",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "ngrx/platform",
+      "sha": "cd3af41297341804bccb52697da8cc066e547324",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "mas-cli/mas",
+      "sha": "6c5032dc8da74668c407b76d02463eea20b732a5",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "Guake/guake",
+      "sha": "0911ddfe25a0c4019d2516b90982854d192e91cd",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "madebymany/sir-trevor-js",
+      "sha": "8b5807a94f6e4486ee00ed815f898c3eb72ef19d",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "darold/pgbadger",
+      "sha": "0c04e60f3bb3e839b976ee1b657ae990097ae019",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "Aliucord/Aliucord",
+      "sha": "a3d80b8597ce502c6f9f198b5029956659e14062",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "SharpMap/SharpMap",
+      "sha": "1d0f0efc56a9c1f0478eaa3f1306877dcbfff32e",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "mootdx/mootdx",
+      "sha": "e99ae34382d970c68654c6d17c45512e728f130d",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "gbdev/rgbds",
+      "sha": "86d50615749d52b006c7c570dcc0e3d2c2a20f91",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "neherlab/covid19_scenarios",
+      "sha": "1e777abb069594dbffe3179ce941506e8961ceaa",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "antlr/stringtemplate4",
+      "sha": "06c44e70ed265671802799ba69ff05fa2610eac1",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "acejump/AceJump",
+      "sha": "cf4bb8b9ae01ffc04fb380d024050a9be38a0899",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "wasabeef/fresco-processors",
+      "sha": "465c39b2f0454e38f473bf9dbcbb6e0a0d8d1b53",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "cujojs/wire",
+      "sha": "4185eb115b64d19ada1ff22c11d04fa402198582",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "nikic/php-ast",
+      "sha": "208c2942859bc6f4e9a4dcb9ed82b4c1154447f2",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "istvan-ujjmeszaros/bootstrap-duallistbox",
+      "sha": "47f93ff63934c5464532dd5db58681dc47b42b3d",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "react-component/tooltip",
+      "sha": "76808c09727bb0813780c2d9f1bb4eb9d3a6d2a1",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "somowhere/albedo",
+      "sha": "c3c3dc8d2764fcb7bc2598be5ff1e9ddc69f541d",
+      "paths": [".editorconfig", "albedo-ui/.editorconfig"]
+    },
+    {
+      "repo": "reaqtive/reaqtor",
+      "sha": "873a8d1575b6d5d9b8866dcea196f8df818cb1ea",
+      "paths": [".editorconfig", "archive/.editorconfig"]
+    },
+    {
+      "repo": "cipchk/ngx-weui",
+      "sha": "d82fe1fd56208aeceabeba0a9a6ec4e4ba1dca18",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "Cysharp/csbindgen",
+      "sha": "b9eb1e84bb8185b78a4e8364fd948fee300329a7",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "infinitered/solidarity",
+      "sha": "e020420607c2c4baaa7eead062e85b148748b586",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "github-tools/github-release-notes",
+      "sha": "ff0ddae3938db3cfcca5ef317d74eee034c32cc5",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "mongojack/mongojack",
+      "sha": "f01fc16a1363877dca3d391347a99b2ca81cd87e",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "Venipa/ytmdesktop2",
+      "sha": "fd5c2f2c4265f0c82847d8a03b2a7a7a2969a519",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "fluttercommunity/flutter_workmanager",
+      "sha": "896c4c1122f5e267ed472b044219c884305246d3",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "fullstaq-ruby/server-edition",
+      "sha": "8eabf7c1957765926895a69e2cb16db3d44e6153",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "pug-php/pug",
+      "sha": "c70e0b96de0fd78a8eaf099a246c7c274f766c92",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "arunkumar9t2/scabbard",
+      "sha": "c82e8d510424223a264575a0081a91d2b2d289f3",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "mrSkortch/MissionScriptingTools",
+      "sha": "da53d53087677745443d5df9a7225eaff98438dc",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "htmlburger/wpemerge",
+      "sha": "2773fba0b4717f28d40dd3c2013b61385499f7e3",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "avito-tech/avito-android",
+      "sha": "5d43e0cfb346afe758960ebde462fcf5b6c5d7d5",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "microsoft/rayfin",
+      "sha": "0979439a7a0806abd0ee48c2619b37f297ae1324",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "melMass/comfy_mtb",
+      "sha": "b35b5d8a17c0d59e80a8b3627b679c2c1003d04f",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "cashapp/copper",
+      "sha": "3403c32bc25cdb64d8aa70aaa0dc33c81a0b8e9e",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "pavelkomarov/exportify",
+      "sha": "a461de305717b625495fa77ef1f462d8cfa2f8d5",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "DIPlib/diplib",
+      "sha": "e2ff00b0c2ef4bd246c2cff7c619dff88aebb5fe",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "acidicoala/UplayR2Unlocker",
+      "sha": "375d505083e709a756fafe44d852bba4dff6b245",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "jhipster/generator-jhipster-react-native",
+      "sha": "a802b71fd74e2806317c9a8f7cb670c2dd65413f",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "baratgabor/MyWarehouse",
+      "sha": "de151d03862a3f2d3bcf096076519f31e958913e",
+      "paths": [".editorconfig", "src/WebUI/.editorconfig"]
+    },
+    {
+      "repo": "saxix/django-concurrency",
+      "sha": "78c29416b4094cc665282c58be5349847ffd867e",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "flickr/flickr-sdk",
+      "sha": "4342fde249222c2c2f7ae7d10b783cab961266c1",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "caarlos0/starcharts",
+      "sha": "d41966ccb3984800d2da3cfb4f29dc32f0a29e54",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "jabrena/plinth",
+      "sha": "793bbde0d0a321f71f1a440b680a92377aac1b4d",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "smallrye/smallrye-reactive-messaging",
+      "sha": "f8e3a0a5bd444d36be305557605b9a46f741eb61",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "attzonko/mmpy_bot",
+      "sha": "e6f28531d0b71bffbf6b3a57945933f79c581226",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "mingdaocom/pd-openweb",
+      "sha": "bb06cccb84a1729100f5d2cae327f9ba809d63df",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "blitz3d-ng/package",
+      "sha": "d8d5d1be34dfac328e15d9e9b831d9572cde9d0f",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "BradenM/micropy-cli",
+      "sha": "793993d7881076818101a26d65dc6cd7b67e5be6",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "tinrab/meower",
+      "sha": "2efbf93cd6810fea11c9eeaeb0699f8f11cf5e63",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "jsbench/jsbench.github.io",
+      "sha": "9fc2a933f7b981dadfc4061c168f3b5d89baa14a",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "OpenCGSS/DereTore",
+      "sha": "c364976c6e38fb128dccab3aed1d3caf888114a8",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "ml-tooling/lazydocs",
+      "sha": "fc1b6fe66915d6ce610ebf51582d171df3ba5000",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "0install/0install-win",
+      "sha": "fb24d65cb281d19b765e8bf072aef3126bfca4f1",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "ividyon/WitchyBND",
+      "sha": "f09a1ad09c982e69b262c1abf9c503b0bc09b09b",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "asciidoctor-contrib/asciidoctor-latex",
+      "sha": "652176e5f94ad7972a0d0bb4cc6721ce7a35fe93",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "electh/ReactFlux",
+      "sha": "54a391c32b3886e2dce737be3dc3c3efb847f23c",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "sensepost/pipetap",
+      "sha": "3f230e3b7d48ebc8c02106cb2396225b6457a88f",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "antoniorodr/memo",
+      "sha": "ec3b520dc2e05ff9fe9c034fe40ad8e18a8b93a2",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "t9tio/tomato-pie",
+      "sha": "8120683401a2f295925c3044af77a4575673843a",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "informatici/openhospital-core",
+      "sha": "28df5e4b20d4a23640c251e0dcb717218b48eeb0",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "polypheny/Polypheny-DB",
+      "sha": "64a8bb940b4fd8e66940d62b14ee14843dc36cdb",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "YarnSpinnerTool/YarnSpinner-Rust",
+      "sha": "79e513eb5db52cc47211035077197ab3744e414a",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "artem-sedykh/mini-humidifier",
+      "sha": "1bbe2f07e82f442479fdb5f4c97c65f69162da36",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "winseros/pboman3",
+      "sha": "bb83782d1981b6e28167f2665301a0982cc28ee5",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "etkecc/baibot",
+      "sha": "df6e86058517d8e470a8b0e23e07954a6a7ca13a",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "codemonkey85/PKMDS-Blazor",
+      "sha": "9f0d9d9dcc7b7df7706369a285c1436d4b3f9fbd",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "Cudiph/cwcwm",
+      "sha": "4fda0f3c3af3ec6473c79f45c2cd911f462bd6c3",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "siper/Youamp",
+      "sha": "1be656dc6577bbe7c5a1f55770cf3601c8eb1ff7",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "aerialist7/kotlin-mui-showcase",
+      "sha": "fecf0e351aa8b284f065f9107cffe1f0b4e371d8",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "HereIamGosu/amnezia-config-gen",
+      "sha": "6ecacea028c5ba5f4c2cc7df5e9b7fcba38addf3",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "shaunabanana/intrigue",
+      "sha": "894e48a4b3e46bbecb8f8b166614e53563545fd3",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "gregorip02/restql",
+      "sha": "f0209acaebf7c1b384be1f951fb66ed5f8906c79",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "TresAmigosSD/SMV",
+      "sha": "e12257b5b07113d805e7fdd8de41cbcf72120ed7",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "lawmurray/doxide",
+      "sha": "9d0e63e9ed61db4d4107cfbe8047ab7e5e8e7ab2",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "Kentico/xperience-by-kentico-kentico-migration-tool",
+      "sha": "6d3df55db44d2da2ceb4fa7d768750568ce639dd",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "joelkanyi/sain",
+      "sha": "80da4dc4182ffea1405e678c42b7dd2a55b24635",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "RobotlegsJS/RobotlegsJS",
+      "sha": "72cd58c984a14ad1a8f7b4882b8edd862abd7990",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "public-convenience-ltd/toiletmap",
+      "sha": "9bd712d46ea979a45045599198fe5aa9e800fa20",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "naver/egjs-persist",
+      "sha": "0d06d5d918ac8ec8df4e974916aca38fa6725f28",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "LittleLittleCloud/StepWise",
+      "sha": "13f413937f8c47101ab2f4d4eb3592d6b05a0bed",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "mautrix/docs",
+      "sha": "79b8e7ebaea6e5e2b7867988d1d278a09e19d6b0",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "jellyfin/jellyfin-plugin-subtitleextract",
+      "sha": "8e7fd5a9c2628a1676229725a9175e34bc0a51a7",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "edgi-govdata-archiving/web-monitoring-ui",
+      "sha": "86eaebc3dcbf3684f2b3af2a3cfcd48de4239aca",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "fabiandev/css-animator",
+      "sha": "7c18009c1bc8938847ff5b2a423cad4ba2cb7a95",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "bvaughn/jasmine-promise-matchers",
+      "sha": "9214777863fd42e2292ba025ea0ffb3802a6ff21",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "marcelotto/sycamore",
+      "sha": "cb712faf7df12fde9b5f1cb7dfd9173aae9c449c",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "buddypress/wp-cli-buddypress",
+      "sha": "3a0617cda91b0138fdc3b102d2f7a9473b7643e3",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "terminalvelocity/seeds.js",
+      "sha": "141653230d32c1526703b287099214a81b4df5da",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "Corey600/zoodubbo",
+      "sha": "c5700687898c82c18d1326ecaccc33fa20269b72",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "bandlab/bandlab-android-intellij-plugin",
+      "sha": "a5e3bc3315660a6c5e2a3801bd182e4007020434",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "felixfbecker/sequelize-decorators",
+      "sha": "4d62ce3841f2d6fe4894ff8d0e458884a62a2122",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "g-plane/markup_fmt",
+      "sha": "98468a71f72980ff274038d7240e9659ed011109",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "AbsaOSS/atum",
+      "sha": "b023b2f70cb74601da10921327ba0f8eac8c0ac9",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "SamadhiFire/xinqingnian-maoxuan-skill",
+      "sha": "4382484d8a4867f0bf9a6d089e04939618943dfb",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "rluba/jaison",
+      "sha": "d891a9f25bcc423a02e0c1b81bb4e7eaf5a9f082",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "NotNite/Alpha",
+      "sha": "d488a30340fafa6024cb10affe7ddee8ae4f1843",
+      "paths": [".editorconfig"]
+    },
+    {
+      "repo": "bqbooster/dbt-bigquery-monitoring",
+      "sha": "6a041c4283355daa981f4349b957d2c831d3c126",
+      "paths": [".editorconfig"]
+    }
   ]
 }
