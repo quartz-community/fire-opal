@@ -60,11 +60,12 @@ Each run of `test/parity/sqf.test.ts` with one change, restored from a copy afte
 | `constant`: `D` of `DIK` matched case-sensitively (case folding)                            | `constant[0]`, random-token tests                                                       |
 | `string`: `"""` closes at the first quote instead of failing                                | `string[0]`, random-token tests                                                         |
 | `number`: `$` + hex accepted with a word character after the hex run (`\b`)                 | `number[0]`, random-token tests                                                         |
+| `number`: `x` of `0x` matched case-sensitively, so `0X1F` is not a number (review)          | `number[0]`, random-token tests (pieces `0X1F`, `0XFF;`, `X`)                           |
 | `string`: `""` at the very end of the text continues the loop instead of failing (survived) | equivalent: the next step finds no quote past the end and fails the string the same way |
 
 ## Growth
 
-`scripts/growth.ts sqf 8 400`: 0 of 576 inputs grow faster than 8x. Rematch cascades probed by
+`scripts/growth.ts sqf 8 400`: 0 of 581 inputs grow faster than 8x. Rematch cascades probed by
 hand (4k and 16k characters, then 64k and 256k), all linear here; Prism is quadratic on those
 where a greedy string swallows a comment opened inside it:
 
@@ -75,7 +76,12 @@ where a greedy string swallows a comment opened inside it:
 | `"a"""\n#b`                     | 11 → 39 ms       | 251 ms → 3.6 s (14x)  |
 | `'//`, `"//`, `'"/*` (4k → 16k) | 2–4x             | 11–14x                |
 
-These six are `growth()` cases in `test/parity/sqf.test.ts`. Other probed units (`"""'`, `'"`,
+A review probed more units of the same family between 256k and 1M characters, all linear here
+(3.7–4.6x) with token parity at 4k, Prism quadratic (10–18x from 4k to 16k): `'//`, `"//'`,
+`"""\n#a/*`, `\n#a"/*`, `\n#a/*'`, `"a"""\n#b'`, `"/*'`, `\n#a'//`, `\n#a//"`, `"""'/*`,
+`\n\t#A\\\n"/*`; e.g. `"'//` 9.1 ms (64k) → 62.7 ms (256k) → 282.8 ms (1M).
+
+The six units in the table are `growth()` cases in `test/parity/sqf.test.ts`. Other probed units (`"""'`, `'"`,
 `"a""`, `\n#a\`, `\n#a"`, `\n#a'`, `"\n#a`, `$ff`, `1.5x`, `DIK_A_ `, `abs `, …) are linear in
 both. The `"` string body is memoized (`sqf-dq`), as is the macro body (`sqf-macro-body`); every
 quote and `#` is found with `nextOccurrence`.
@@ -92,7 +98,7 @@ collection of the token arrays); none is quadratic at the next size up.
 
 ## Speed
 
-`check-language`: `{"language":"sqf","files":160,"chars":586866,"coldMs":{"ours":85,"prism":126.2},"warmMs":{"ours":28.7,"prism":31.8},"warmRatio":0.9}`
+`check-language`: `{"language":"sqf","files":160,"chars":586866,"coldMs":{"ours":79,"prism":112.3},"warmMs":{"ours":29.6,"prism":30.1},"warmRatio":0.98}`
 
 ## Corpus
 
