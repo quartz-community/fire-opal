@@ -60,8 +60,16 @@ function afterNonWord(text: string, from: number, p: number): boolean {
   return p - 1 >= from && !isWordDotDash(text.charCodeAt(p - 1));
 }
 
+/** Characters of a run scanned inline before its memo is used (see `runEnd`). */
+const RUN_INLINE = 64;
+
 /** A memoized run end in the text `text` is a fragment of: mapped back (clipped to the fragment). */
 function runEnd(text: string, i: number, name: string, inRun: (c: number) => boolean): number {
+  // the first characters inline (a memo records nothing in its first steps anyway): most runs
+  // are short, and the class-name loop asks for one per segment
+  const stop = Math.min(text.length, i + RUN_INLINE);
+  while (i < stop && inRun(text.charCodeAt(i))) i++;
+  if (i < stop || i === text.length) return i;
   const [root, offset] = located(text);
   const e = memoized(memo(root, name), i + offset, (k) =>
     k < root.length && inRun(root.charCodeAt(k)) ? k + 1 : { done: k },

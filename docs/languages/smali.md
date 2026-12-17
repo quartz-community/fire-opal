@@ -64,6 +64,13 @@ Each bug was planted alone in a copy of `smali.ts` (saved before, restored with 
 | number: case folded with `toLowerCase` (`İ` → `i`; case folding)                            | survived at first; after adding `İnfinity`, `İNFINITY`: `number[0]`, tokens   |
 | backticked names stopping at U+2028 too (line terminators: only CR and LF stop them)        | `class-name[0]`, random tokens with other whitespace, long random input       |
 | number: `[dflst]` kept without its lookahead (backtracking the optional suffix)             | `number[0]`, random tokens (three suites)                                     |
+| `wordDollarRunEnd` sharing the `smali-word-run` memo with `wordRunEnd` (memo names)         | survived at first (review); after adding the long-run pieces: random tokens   |
+
+The memo plant survived because no piece made a run long enough to be recorded: a run's first
+64 characters are scanned inline (`RUN_INLINE`) and its memo records only after 64 more steps, on
+texts of 256 characters or more. The `LONG` pieces in `test/parity/smali-pieces.ts` (200-character
+`\w`, `[\w$]` and backticked runs, e.g. `L` + 200 `a` + `$b;`, where a `\w` run recorded at the
+`$` would end the last part's `[\w$]` run there) now reach the memos in every random suite.
 
 Two more plants survived and are equivalent: run ends and backticked-name ends memoized on the
 whole text and not clipped to the fragment. A run (`\w`, `[\w$]`) can't go past a fragment's end,
@@ -73,7 +80,7 @@ the fragment leaves the lookahead or the `/` reading past the fragment's end, wh
 
 ## Growth
 
-The growth search (`scripts/growth.ts`, via `check-language`) finds nothing above 8x (659
+The growth search (`scripts/growth.ts`, via `check-language`) finds nothing above 8x (669
 inputs). Probed by hand at 16k → 64k characters (CPU ms, best of three); Prism is quadratic on
 these, ours linear (all four are in `test/parity/smali.test.ts`):
 
@@ -107,10 +114,25 @@ tokens). There is no rematch cascade (`string` is the only greedy pattern).
 
 ## Speed
 
-`check-language`: `{"language":"smali","files":146,"chars":896390,"coldMs":{"ours":181.9,"prism":88.2},"warmMs":{"ours":56.3,"prism":42.6},"warmRatio":1.32}`.
+`check-language`: `{"language":"smali","files":146,"chars":896390,"coldMs":{"ours":113.9,"prism":66.6},"warmMs":{"ours":56,"prism":39},"warmRatio":1.44}`.
 On inputs where nothing matches (`L`` ` repeated, `<$`, `0x1.`), ours is several times slower
 than Prism in absolute terms (a few ms at 64k): every matcher is a JavaScript loop where Prism
 runs a native regex search that fails fast. Linear in both.
+
+Segment chains without a `;` (a review note: `La/` repeated) are linear but cost more per
+character: every `L` runs the segment loop for up to 64 segments before the memo is looked up
+(`memoized`'s threshold), one run per segment. The runs are now scanned inline for their first
+64 characters instead of through the memo handle (`runEnd`), which halved the time. Best of three
+at 4k → 16k → 64k characters, load average 29 (ms, before → after; Prism at 4k and 16k):
+
+| Unit repeated | Before            | After             | Prism      |
+| ------------- | ----------------- | ----------------- | ---------- |
+| `La/`         | 7.2 → 21.7 → 97.8 | 3.0 → 11.5 → 46.6 | 12.3 → 213 |
+| `aLa/`        | 4.2 → 18.1 → 75.4 | 2.6 → 9.6 → 34.6  | 9.6 → 148  |
+| `La/a/`       | 3.4 → 15.3 → 59.2 | 1.8 → 7.4 → 32.8  | 7.8 → 124  |
+
+Warm, ours is faster than Prism from 4k characters on these; the review's 3 to 5x slower below
+8k was measured before this change.
 
 ## Corpus
 

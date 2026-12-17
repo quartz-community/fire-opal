@@ -296,4 +296,19 @@ const RARE = [
   "La$b/c;",
 ];
 
-export const PIECES = [...BASE, ...RARE, ...RARE];
+// word, dollar and backticked runs over 64 characters: the memoized run ends record only after
+// RUN_INLINE + 64 characters on texts of 256 characters or more (the long random input), and each run kind keeps
+// its own memo (a `\w` run recorded at a `$` must not end a `[\w$]` run there)
+const LONG = [
+  "L" + "a".repeat(200) + "$b;",
+  "La/" + "b".repeat(200) + "$c;",
+  "L" + "a".repeat(200) + "/b$c;",
+  "L" + "a$".repeat(200) + ";",
+  "L`" + "a ".repeat(200) + "`;",
+  "L`" + "a".repeat(200) + "`/b;",
+  "`" + "a".repeat(200),
+  "a".repeat(200) + "$",
+  "$" + "a".repeat(200),
+];
+
+export const PIECES = [...BASE, ...RARE, ...RARE, ...LONG];
