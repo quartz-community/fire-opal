@@ -3,7 +3,7 @@
 // first and inside a name), cut short or run on (`max-agex`, `preloads`), after a `\w` or a
 // non-word character, followed by each kind of `\s`, `;`, `=`, the end of the text, or something
 // else; `=` and `;` alone; values, quotes and the whitespace that separates directives (U+00A0,
-// \v, \f, U+2028, BOM).
+// \v, \f, U+2028, BOM) and the C0 controls that `\s` leaves out.
 export const PIECES = [
   // whitespace and line breaks
   " ",
@@ -26,6 +26,16 @@ export const PIECES = [
   " ",
   "​",
   "\u0085",
+  // C0 controls outside \s (U+0000-0008, U+000E-001F): no directive before them
+  "\u0000",
+  "\u0001",
+  "\u0008",
+  "\u000e",
+  "\u001f",
+  "max-age\u0008",
+  "preload\u0001",
+  "includeSubDomains\u001f",
+  "max-age\u0000",
   "é",
   "😀",
   // the names
