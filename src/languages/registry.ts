@@ -71,6 +71,7 @@ import { definition as lang_livescript } from "./livescript";
 import { definition as lang_llvm } from "./llvm";
 import { definition as lang_log } from "./log";
 import { definition as lang_lua } from "./lua";
+import { definition as lang_magma } from "./magma";
 import { definition as lang_makefile } from "./makefile";
 import { definition as lang_mata } from "./mata";
 import { definition as lang_matlab } from "./matlab";
@@ -279,6 +280,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["llvm"], definition: lang_llvm },
   { names: ["log"], definition: lang_log },
   { names: ["lua"], definition: lang_lua },
+  { names: ["magma"], definition: lang_magma },
   { names: ["makefile"], definition: lang_makefile },
   { names: ["mata"], definition: lang_mata },
   { names: ["matlab"], definition: lang_matlab },

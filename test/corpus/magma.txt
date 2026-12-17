@@ -1,0 +1,3 @@
+# No Magma files on this machine outside the GitHub corpus (searched /nix/store, /usr/share, ~
+# for *.mag, *.magma; *.m is MATLAB / Objective-C here), and RosettaCode has no Magma mapping in
+# test/corpus/rosetta.json: the GitHub files and Prism's fixtures are the real code.
