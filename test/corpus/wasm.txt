@@ -1,0 +1,7 @@
+# WebAssembly text files on this machine (searched /nix/store, /usr/share and ~ for .wat and
+# .wast): Nix's functional tests. RosettaCode (14) and GitHub (117) give the rest.
+/nix/store/pglxpzszi0i07zg39ixiz573m89xwyhb-source/tests/functional/bad-alloc.wat
+/nix/store/pglxpzszi0i07zg39ixiz573m89xwyhb-source/tests/functional/fib.wat
+/nix/store/pglxpzszi0i07zg39ixiz573m89xwyhb-source/tests/functional/apply.wat
+/nix/store/pglxpzszi0i07zg39ixiz573m89xwyhb-source/tests/functional/attrset.wat
+/nix/store/pglxpzszi0i07zg39ixiz573m89xwyhb-source/tests/functional/oob.wat
