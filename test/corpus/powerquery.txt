@@ -1,0 +1,2 @@
+# Power Query M: no local files on this machine (searched /nix/store, /usr/share, ~ for .pq, .pqm);
+# the corpus is the GitHub files in test/corpus/github.json and Prism's fixtures.
