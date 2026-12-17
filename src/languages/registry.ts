@@ -117,6 +117,7 @@ import { definition as lang_cfscript } from "./cfscript";
 import { definition as lang_csharp } from "./csharp";
 import { definition as lang_d } from "./d";
 import { definition as lang_dart } from "./dart";
+import { definition as lang_firestore_security_rules } from "./firestore-security-rules";
 import { definition as lang_fsharp } from "./fsharp";
 import { definition as lang_go } from "./go";
 import { definition as lang_gradle } from "./gradle";
@@ -298,6 +299,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["csharp", "cs", "dotnet"], definition: lang_csharp },
   { names: ["d"], definition: lang_d },
   { names: ["dart"], definition: lang_dart },
+  { names: ["firestore-security-rules"], definition: lang_firestore_security_rules },
   { names: ["fsharp"], definition: lang_fsharp },
   { names: ["go"], definition: lang_go },
   { names: ["gradle"], definition: lang_gradle },
