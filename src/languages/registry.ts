@@ -168,6 +168,7 @@ import { definition as lang_wgsl } from "./wgsl";
 import { definition as lang_wolfram } from "./wolfram";
 import { definition as lang_wren } from "./wren";
 import { definition as lang_yaml } from "./yaml";
+import { definition as lang_yang } from "./yang";
 import { definition as lang_zig } from "./zig";
 import { definition as lang_apex } from "./apex";
 import { definition as lang_birb } from "./birb";
@@ -419,6 +420,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["wolfram", "mathematica", "nb", "wl"], definition: lang_wolfram },
   { names: ["wren"], definition: lang_wren },
   { names: ["yaml", "yml"], definition: lang_yaml },
+  { names: ["yang"], definition: lang_yang },
   { names: ["zig"], definition: lang_zig },
   { names: ["apex"], definition: lang_apex },
   { names: ["birb"], definition: lang_birb },
