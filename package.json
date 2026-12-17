@@ -28,6 +28,9 @@
     "format": "prettier . --check",
     "parity": "tsx scripts/parity.ts",
     "bench": "tsx scripts/bench.ts",
+    "perf": "npm run build && tsx scripts/perf.ts run",
+    "perf:compare": "tsx scripts/perf.ts compare",
+    "perf:report": "tsx scripts/perf.ts report",
     "prepublishOnly": "npm run build",
     "release": "npm run build && changeset publish",
     "version-packages": "changeset version && npm install --package-lock-only --ignore-scripts --no-audit --no-fund"

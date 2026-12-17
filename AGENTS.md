@@ -5,6 +5,9 @@ expressions. Obsidian's reading view highlights with Prism 1.30.0 (its own `pris
 plugins); this package reproduces Prism's tokens, token for token, so Obsidian themes' `.token`
 rules apply unchanged.
 
+Speed against Prism is tracked over time with `npm run perf` / `npm run perf:compare`
+(`docs/performance.md`): run both around any change to `src/core/` or a shared matcher.
+
 ## How it works
 
 - `src/core/tokenize.ts` is Prism's tokenizer, step for step, with a **matcher function** in
