@@ -1,0 +1,3 @@
+# No Stata files on this machine (searched /nix/store, /usr/share and ~ for *.do and *.ado,
+# December 2026): the corpus is RosettaCode's solutions, the GitHub files in github.json and
+# Prism's fixtures.
