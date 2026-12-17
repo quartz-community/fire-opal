@@ -257,6 +257,7 @@ import { definition as lang_glsl } from "./glsl";
 import { definition as lang_haml } from "./haml";
 import { definition as lang_handlebars } from "./handlebars";
 import { definition as lang_hlsl } from "./hlsl";
+import { definition as lang_javadoc } from "./javadoc";
 import { definition as lang_liquid } from "./liquid";
 import { definition as lang_mongodb } from "./mongodb";
 import { definition as lang_n4js } from "./n4js";
@@ -531,6 +532,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["haml"], definition: lang_haml },
   { names: ["handlebars", "hbs", "mustache"], definition: lang_handlebars },
   { names: ["hlsl"], definition: lang_hlsl },
+  { names: ["javadoc"], definition: lang_javadoc },
   { names: ["liquid"], definition: lang_liquid },
   { names: ["mongodb"], definition: lang_mongodb },
   { names: ["n4js", "n4jsd"], definition: lang_n4js },
