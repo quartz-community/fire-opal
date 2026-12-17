@@ -1,0 +1,2 @@
+# No PeopleCode files on this machine (searched /, *.pcode, *.peoplecode, *.ppc): the corpus is
+# RosettaCode's solutions and Prism's fixtures (see docs/languages/peoplecode.md).
