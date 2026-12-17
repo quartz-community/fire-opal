@@ -1,0 +1,3 @@
+# Local JEXL files: none on this machine (searched /nix/store, /usr/share and ~ for *.jexl and
+# *jexl*: only Prism component copies). The corpus is GitHub's files (test/corpus/github.json)
+# and Prism's fixtures.

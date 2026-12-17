@@ -70,6 +70,7 @@ import { definition as lang_ini } from "./ini";
 import { definition as lang_io } from "./io";
 import { definition as lang_j } from "./j";
 import { definition as lang_javastacktrace } from "./javastacktrace";
+import { definition as lang_jexl } from "./jexl";
 import { definition as lang_jq } from "./jq";
 import { definition as lang_jsstacktrace } from "./jsstacktrace";
 import { definition as lang_julia } from "./julia";
@@ -303,6 +304,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["io"], definition: lang_io },
   { names: ["j"], definition: lang_j },
   { names: ["javastacktrace"], definition: lang_javastacktrace },
+  { names: ["jexl"], definition: lang_jexl },
   { names: ["jq"], definition: lang_jq },
   { names: ["jsstacktrace"], definition: lang_jsstacktrace },
   { names: ["julia"], definition: lang_julia },
