@@ -1,0 +1,2 @@
+# No PascaLIGO files (.ligo, .pligo) on this machine (searched /nix/store, /usr/share, ~):
+# the corpus is GitHub files and Prism fixtures (test/corpus/github.json, fetch-corpus).
