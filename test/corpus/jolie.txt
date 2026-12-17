@@ -1,0 +1,2 @@
+# No Jolie files (.ol, .iol) on this machine (searched /nix/store, /usr/share, ~), and RosettaCode
+# has no Jolie. GitHub's files (test/corpus/github.json) are the corpus.
