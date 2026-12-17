@@ -60,5 +60,11 @@ describe("CUE: tokenizing time grows linearly", () => {
     "multi-line strings holding //": '"""//"""; ',
     "interpolations holding //": '"\\(//)"; ',
     "strings in interpolations holding //": '"\\("//")"',
+    // an unclosed string holding // (to the end of the text): each comment is swallowed by the
+    // string that starts before it, and every string scans its body to the end of the text
+    // (ours: the body scan is memoized, so each scan stops where an earlier one ended)
+    "unclosed raw strings holding //": '#"//',
+    "unclosed raw multi-line strings holding //": '#"""//',
+    "strings followed by a quote holding //": '"a"\'//',
   });
 });
