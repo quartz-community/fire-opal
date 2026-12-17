@@ -99,6 +99,13 @@ const BASE = [
   "\\p{a{b}",
   "\\p",
   "\\pL",
+  // non-ASCII letters that fold onto ASCII ones under Unicode rules only (the i flag has no u)
+  "\\\u017f",
+  "\\\u212a",
+  "\\\u0130",
+  "\u017f",
+  "\u212a",
+  "[\\\u017f]",
   // anchors
   "^",
   "$",
@@ -244,4 +251,5 @@ export const PIECES = [
   ...BASE.filter((p) => p.includes("-") && p.startsWith("[")),
   ...BASE.filter((p) => p.startsWith("\\k") || p.startsWith("(?")),
   ...BASE.filter((p) => p.startsWith("\\p") || p.startsWith("\\P")),
+  ...BASE.filter((p) => /[\u017f\u212a\u0130]/.test(p)),
 ];

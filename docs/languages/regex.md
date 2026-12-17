@@ -51,6 +51,13 @@ and the file restored from the copy (`cp`). All were caught with the first set o
 | `backreference[0]`: the octal lookahead checks one digit instead of two                    | `backreference[0]`, random tokens                                                    |
 | `group-name`: the lookahead `[>']$` accepts the name ending one before the last character  | `group-name[0]` (in `backreference[1]` and `group[0]`)                               |
 
+A later review planted one more that the first pieces missed: `char-set` folding with
+JavaScript's full Unicode case mapping (`toUpperCase().toLowerCase()`) instead of ASCII-only
+(Prism's `i` flag has no `u`, so `\ſ` (U+017F) is an escape, not `\s`). No piece had a non-ASCII
+character that folds onto an ASCII letter; the pieces now have `\ſ`, `\K` (U+212A, Kelvin),
+`\İ` (U+0130), `ſ`, `K` and `[\ſ]`, and the plant fails `char-set[0]` (both) and random tokens
+(all three runs). The `| 0x20` fold is the only case-insensitive code in `regex.ts`.
+
 An equivalent change: trying only an escape's first alternative in `range` (no backtracking into
 the later ones). Every alternative's characters after the backslash are hex digits, octal digits
 or a letter, never `-`, so at most one of an escape's ends is followed by `-`, and it is the
@@ -61,8 +68,10 @@ first that matches.
 The growth search (`scripts/growth.ts regex`, in `check-language`) flags a different handful of
 token-dense units on each run, all at 8 to 20 ms for the larger text (first run: `(?[^a-z0-9_](?<`,
 `{2,5}?[^a-z0-9_]`; final run, on a loaded machine: 12 units such as `(?<>`, `(?i)`, `(?>`, `\D`,
-`(\w+)\s\1`, `(?<=a>`, `(?<!x>[\x41-\x5A]`; last run: `(` alone). Probed by hand at 16k to 1M characters (CPU ms, best
-of three) they are linear, and Prism's times are the same at 16k and 64k:
+`(\w+)\s\1`, `(?<=a>`, `(?<!x>[\x41-\x5A]`; a later run: `(` alone; a review: `[^a][\c-z]`;
+the run after it: `[\cA-\cZ]`, `\u{12\u{}(?:https?|ftp)://…` and 10 more). Probed by hand at
+16k to 1M characters (CPU ms, best of three) they are linear, and Prism's times are the same at
+16k and 64k:
 
 | Unit repeated                         | Ours 16k / 64k / 256k / 1M | Prism 16k / 64k |
 | ------------------------------------- | -------------------------- | --------------- |
@@ -75,6 +84,8 @@ of three) they are linear, and Prism's times are the same at 16k and 64k:
 | `(?<!x>[\x41-\x5A]`                   | 4.4 / 26 / 215 / 745       | 42 / 86         |
 | `\k<name>\k<\n>[a--b]`                | 13.2 / 23 / 143 / 586      | 2.5 / 38        |
 | `(?:https?\|ftp)://[^\s/$.?#].[^\s]*` | 6.8 / 41 / 123 / 579       | 4.4 / 30        |
+| `[^a][\c-z]`                          | 12.1 / 61 / 257 / 1146     | 58 / 170        |
+| `[\cA-\cZ]`                           | 17.1 / 56 / 244 / 1242     | 12.6 / 82       |
 
 Every unit there is one or more tokens, so these measure the engine's cost per token (list
 nodes, the garbage collector at 256k and up), not a scan: 4x the text in 4x to 8x the time between
