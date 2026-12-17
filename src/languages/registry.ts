@@ -3,6 +3,7 @@
 import type { LanguageDefinition } from "./definition";
 import { definition as lang_ada } from "./ada";
 import { definition as lang_apacheconf } from "./apacheconf";
+import { definition as lang_applescript } from "./applescript";
 import { definition as lang_awk } from "./awk";
 import { definition as lang_bash } from "./bash";
 import { definition as lang_batch } from "./batch";
@@ -73,6 +74,7 @@ import { definition as lang_scala } from "./scala";
 export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDefinition }> = [
   { names: ["ada"], definition: lang_ada },
   { names: ["apacheconf"], definition: lang_apacheconf },
+  { names: ["applescript"], definition: lang_applescript },
   { names: ["awk", "gawk"], definition: lang_awk },
   { names: ["bash", "sh", "shell"], definition: lang_bash },
   { names: ["batch"], definition: lang_batch },

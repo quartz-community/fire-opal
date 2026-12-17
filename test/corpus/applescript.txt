@@ -1,0 +1,2 @@
+/nix/store/0skhb15j2szcq05929gs9m1dbpiydhb7-clang-21.1.8/share/clang/clang-format-bbedit.applescript
+/nix/store/6q4n7ybfalyspinhji4bmy8rf7qkx4n5-tailwindcss-language-server-0.16.0/lib/tailwindcss-language-server/node_modules/.pnpm/vite@6.4.3_@types+node@18.19.43_jiti@2.6.0_yaml@2.5.0/node_modules/vite/bin/openChrome.applescript
