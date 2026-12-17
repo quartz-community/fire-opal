@@ -53,6 +53,7 @@ import { definition as lang_plant_uml } from "./plant-uml";
 import { definition as lang_powershell } from "./powershell";
 import { definition as lang_prolog } from "./prolog";
 import { definition as lang_properties } from "./properties";
+import { definition as lang_puppet } from "./puppet";
 import { definition as lang_python } from "./python";
 import { definition as lang_r } from "./r";
 import { definition as lang_regex } from "./regex";
@@ -169,6 +170,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["powershell"], definition: lang_powershell },
   { names: ["prolog"], definition: lang_prolog },
   { names: ["properties"], definition: lang_properties },
+  { names: ["puppet"], definition: lang_puppet },
   { names: ["python", "py"], definition: lang_python },
   { names: ["r"], definition: lang_r },
   { names: ["regex"], definition: lang_regex },
