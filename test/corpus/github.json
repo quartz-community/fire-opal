@@ -17085,5 +17085,630 @@
         "bin/lib/Functions.ahk"
       ]
     }
+  ],
+  "sas": [
+    {
+      "repo": "Cranial-XIX/llm-pddl",
+      "sha": "f5f897ccabfb19d5158e5a7ac4cb36517cd4c2e0",
+      "paths": [
+        "experiments/run0/plans/llm_ic_pddl/barman/p01.pddl.sas",
+        "experiments/run0/plans/llm_ic_pddl/barman/p20.pddl.sas",
+        "experiments/run0/plans/llm_ic_pddl/blocksworld/p19.pddl.sas",
+        "experiments/run0/plans/llm_ic_pddl/floortile/p18.pddl.sas",
+        "experiments/run0/plans/llm_ic_pddl/grippers/p17.pddl.sas",
+        "experiments/run0/plans/llm_ic_pddl/storage/p16.pddl.sas",
+        "experiments/run0/plans/llm_ic_pddl/termes/p15.pddl.sas",
+        "experiments/run0/plans/llm_ic_pddl/tyreworld/p14.pddl.sas",
+        "experiments/run1/plans/llm_ic_pddl/barman/p19.pddl.sas",
+        "experiments/run1/plans/llm_ic_pddl/grippers/p18.pddl.sas"
+      ]
+    },
+    {
+      "repo": "HHS-AHRQ/MEPS",
+      "sha": "02fbdd634959e97bd3584c3e9abdc62f84291d70",
+      "paths": [
+        "SAS/older_exercises_1996_to_2006/Employment_examples/EM1/EM1.sas",
+        "SAS/older_exercises_1996_to_2006/Estimation_examples/E4/E4.sas",
+        "SAS/older_exercises_1996_to_2006/Linking_examples/L1/L1.sas",
+        "SAS/older_exercises_1996_to_2006/Linking_examples/L5/L5.sas",
+        "SAS/older_exercises_1996_to_2006/Misc_examples/M3/M3.sas",
+        "SAS/older_exercises_1996_to_2006/Misc_examples/M8/M8.sas",
+        "SAS/summary_tables_examples/care_quality_2016.sas",
+        "SAS/summary_tables_examples/pmed_therapeutic_class_2016.sas",
+        "SAS/workshop_exercises/cond_mv_2020.sas",
+        "SAS/workshop_exercises/exercise_2a/Exercise2a.sas"
+      ]
+    },
+    {
+      "repo": "friendly/SAS-macros",
+      "sha": "fbb12ee1b4ae6f45a85f3b5310af41c846581916",
+      "paths": [
+        "Mondriaan.sas",
+        "caliscmp.sas",
+        "csmpower.sas",
+        "expgrid.sas",
+        "greset.sas",
+        "jpg.sas",
+        "mpower.sas",
+        "power2x2.sas",
+        "rwlisrel.sas",
+        "sunplot.sas"
+      ]
+    },
+    {
+      "repo": "scottbass/SAS",
+      "sha": "8a51b0ba4a8d26e6dc481659bdc7bdfdfb52308e",
+      "paths": [
+        "Macro/@TEMPLATE.sas",
+        "Macro/attrib.sas",
+        "Macro/date_impute.sas",
+        "Macro/execute_macro.sas",
+        "Macro/export_stata.sas",
+        "Macro/get_parameters.sas",
+        "Macro/kill.sas",
+        "Macro/max_decimals.sas",
+        "Macro/realloc_concat_libs.sas",
+        "Macro/stp_session.sas"
+      ]
+    },
+    {
+      "repo": "sascommunities/sas-prog-for-r-users",
+      "sha": "d68fee4f3276c8828bba7488b10103cb71285984",
+      "paths": [
+        "code/SP4R00d00.sas",
+        "code/SP4R02e05.sas",
+        "code/SP4R03s03.sas",
+        "code/SP4R04s01.sas",
+        "code/SP4R05d02.sas",
+        "code/SP4R05s02.sas",
+        "code/SP4R06d05.sas",
+        "code/SP4R06s04.sas",
+        "code/SP4R07d02.sas",
+        "code/SP4R07s01.sas"
+      ]
+    },
+    {
+      "repo": "yabwon/SAS_PACKAGES",
+      "sha": "1f09936a6e8fbfb823f14b4f26688cb6758f4e64",
+      "paths": [
+        "SPF/Documentation/LePetitSASpackage/le_petit_SAS_package.sas",
+        "SPF/Documentation/Paper_1079-2021/myPackage/001_libname/mylib.sas",
+        "SPF/Documentation/Paper_1079-2021/myPackage/003_formats/infnum.sas",
+        "SPF/Documentation/Paper_1079-2021/myPackage/006_macro/mcrtwo.sas",
+        "SPF/Macros/extendpackagesfileref.sas",
+        "SPF/Macros/ispackagesfilerefok.sas",
+        "SPF/Macros/loadpackages.sas",
+        "SPF/Macros/saspackagesframeworknotes.sas",
+        "SPF/Macros/spfint_gnpckg_tests.sas",
+        "SPF/Macros/verifypackage.sas"
+      ]
+    },
+    {
+      "repo": "sasjs/core",
+      "sha": "cf675abcb07cc54b0602957ec4b4dabfd9a9ffcf",
+      "paths": [
+        "base/mf_abort.sas",
+        "base/mf_wordsinstr1andstr2.sas",
+        "base/mp_gitlog.sas",
+        "ddl/mddl_derivedvars.sas",
+        "meta/mm_tree.sas",
+        "tests/base/mf_getplatform.test.sas",
+        "tests/base/mp_chop.test.sas",
+        "tests/base/mp_jsonout.test.3.sas",
+        "tests/sas9only/mm_spkexport.test.sas",
+        "tests/viyaonly/mv_jobflow.test.2.sas"
+      ]
+    },
+    {
+      "repo": "phuse-org/phuse-scripts",
+      "sha": "398a6d33ced9359ffb58c46650a6d488811176b1",
+      "paths": [
+        "Figure_11_1.sas",
+        "contributed/Demographics/Utility Programs/data_checks.sas",
+        "contributed/Nonclinical/SAS/Utilities/SEND3.0-to-xls-v0.3.sas",
+        "contributed/scriptathon2014/scripts/target14.sas",
+        "lang/SAS/report/sas2xlsx/src/sas2xlsx.sas",
+        "tested/SAS/ZZ_Utilities/data_checks.sas",
+        "whitepapers/WPCT/WPCT-F.07.01-sas92-QCshewhart.sas",
+        "whitepapers/qualification/test_assert_unique_keys.sas",
+        "whitepapers/scriptathons/demographics/disposition_b1.sas",
+        "whitepapers/utilities/assert_dset_exist.sas"
+      ]
+    },
+    {
+      "repo": "sassoftware/enlighten-apply",
+      "sha": "ea40fab73fa656db58b7263dbcc6fe32da75cd10",
+      "paths": [
+        "BayesianNetwork/SGF_HPBNET_example.sas",
+        "SAS_EM_ML_examples/digit_recognizer.sas",
+        "SAS_EM_SGF2015_CCPDS/ccp-ds.sas",
+        "SAS_GWU_examples/2_data_sets_hashes_lists.sas",
+        "SAS_GWU_examples/4_graphs.sas",
+        "SAS_Neural_PatternRecognition/digit_classifier_advanced.sas",
+        "SAS_Py_Patches_PatternRecognition/make_clusters.sas",
+        "SAS_UE_Random_Projections/random_projections.sas",
+        "SAS_UE_TidyData/tidy1.sas",
+        "SAS_UE_TidyData/tidy3.sas"
+      ]
+    },
+    {
+      "repo": "wyp1125/SAS-Clinical-Trials-Toolkit",
+      "sha": "1ee7c85fbe1968d0e81e6f16b0ebee7442333c18",
+      "paths": [
+        "adam_adae.sas",
+        "adam_adsl.sas",
+        "ae.sas",
+        "dm.sas",
+        "dtc2dt.sas",
+        "make_define.sas",
+        "make_sdtm_dy2.sas",
+        "mergsupp.sas",
+        "sdtm_ae.sas",
+        "sdtm_ex.sas"
+      ]
+    },
+    {
+      "repo": "sassoftware/sas-studio-custom-steps",
+      "sha": "6370b14456c720fa6d87565567681244a9481c65",
+      "paths": [
+        "Airflow - Generate DAG/extras/Airflow - Add Task.sas",
+        "CV - Load Images/extras/CV - Load Images .sas",
+        "Data Synthesis with Faker/extras/Python - Add python path.sas",
+        "Export Flow Code/extras/Export Flow Code.sas",
+        "Git - List Local Repo Changes/extras/Git - List Local Repo Changes.sas",
+        "LLM - Azure OpenAI In-context Learning/extras/LLM - Azure OpenAI In-context Learning.sas",
+        "NLP - Profile Text/extras/NLP - Profile Text.sas",
+        "Python Virtual environments/extras/Python - Revert to Original Environment.sas",
+        "SAS Packages Framework Steps/extras/Unload SAS Package.sas",
+        "Update column labels/extras/Update column labels.sas"
+      ]
+    },
+    {
+      "repo": "yubin-park/hcuppy",
+      "sha": "a2e9b8d4405a8ccbe710f94013a19fd96b8ee044",
+      "paths": [
+        "hcuppy/data/CMR_Index_Program_v2022-1.sas",
+        "hcuppy/data/CMR_Index_Program_v2023-1.sas",
+        "hcuppy/data/CMR_Mapping_Program_v2022-1.sas",
+        "hcuppy/data/CMR_Mapping_Program_v2023-1.sas"
+      ]
+    }
+  ],
+  "stata": [
+    {
+      "repo": "brycewang-stanford/Auto-Empirical-Research-Skills",
+      "sha": "0e0f2dbd209cf618e54194a6473dc4ebf93fb469",
+      "paths": [
+        "demo-notebooks/Stata_skill_lalonde_full_pipeline.do",
+        "skills/18-jusi-aalto-stata-accounting-research/references/JAR_56_en.do",
+        "skills/18-jusi-aalto-stata-accounting-research/references/JAR_57_lm.do",
+        "skills/18-jusi-aalto-stata-accounting-research/references/JAR_59_dess.do",
+        "skills/18-jusi-aalto-stata-accounting-research/references/JAR_60_duguay.do",
+        "skills/18-jusi-aalto-stata-accounting-research/references/JAR_61_ccm.do",
+        "skills/18-jusi-aalto-stata-accounting-research/references/JAR_61_lszz.do",
+        "skills/18-jusi-aalto-stata-accounting-research/references/JAR_62_4_bd_breuer_dehaan.do",
+        "skills/18-jusi-aalto-stata-accounting-research/references/JAR_62_5_lw_li_wang.do",
+        "skills/50-brycewang-aer-skills/examples/replication-package-skeleton/code/02_descriptives.do"
+      ]
+    },
+    {
+      "repo": "brycewang-stanford/Awesome-Journal-Skills",
+      "sha": "9ee9df24ca6d20e0286018a4f53fc9a2ec06aa5f",
+      "paths": [
+        "AEJ-Applied-Economics-Skills/resources/code/stata/00_master.do",
+        "American-Political-Science-Review-Skills/resources/code/stata/07_mechanism.do",
+        "Econometrica-Skills/resources/code/stata/04_iv.do",
+        "Information-Systems-Research-Skills/resources/code/stata/01_clean.do",
+        "Journal-of-Development-Economics-Skills/resources/code/stata/08_robustness.do",
+        "Journal-of-Human-Resources-Skills/resources/code/stata/05_rdd.do",
+        "Journal-of-Marketing-Research-Skills/resources/code/stata/05_rdd.do",
+        "Journal-of-Risk-and-Uncertainty-Skills/resources/code/stata/02_descriptive.do",
+        "Organization-Science-Skills/resources/code/stata/09_tables.do",
+        "Review-of-Economic-Studies-Skills/resources/code/stata/06_dml.do"
+      ]
+    },
+    {
+      "repo": "vikjam/mostly-harmless-replication",
+      "sha": "f723b1369b4261b606f0a800b7502ae72fb43408",
+      "paths": [
+        "02 The Experimental Ideal/Table 2-2-1.do",
+        "03 Making Regression Make Sense/Figure 3-1-3.do",
+        "03 Making Regression Make Sense/Table 3-3-3.do",
+        "04 Instrumental Variables in Action/Figure 4-6-1.do",
+        "04 Instrumental Variables in Action/Table 4-1-2.do",
+        "04 Instrumental Variables in Action/Table 4-6-2.do",
+        "05 Fixed Effects, DD and Panel Data/Table 5-2-1.do",
+        "05 Fixed Effects, DD and Panel Data/Table 5-2-3.do",
+        "06 Getting a Little Jumpy/Figure 6-1-2.do",
+        "06 Getting a Little Jumpy/Table 6-2-1.do"
+      ]
+    },
+    {
+      "repo": "maxwell2732/codex-stata-for-economists",
+      "sha": "89559254db74eaabb4e7b224c338c31454c2f027",
+      "paths": [
+        "dofiles/00_master.do",
+        "explorations/charls_t2dm_survival/dofiles/01_charls_t2dm_survival.do",
+        "explorations/chns_height_premium/dofiles/01_height_premium.do",
+        "explorations/cox_hazard_ratio_simulation/dofiles/07_cox_hazard_ratio.do",
+        "explorations/educwages_tutorial/dofiles/01_tutorial.do",
+        "explorations/hsb2_teaching_demo/dofiles/00_inspect.do",
+        "explorations/hsb2_teaching_demo/dofiles/01_demo.do",
+        "explorations/mroz_tutorial/dofiles/01_mroz_analysis.do",
+        "explorations/staggered_did_simulation/dofiles/00_check_csdid.do",
+        "explorations/staggered_did_simulation/dofiles/01_csdid_simulation.do"
+      ]
+    },
+    {
+      "repo": "KMueller-Lab/Global-Macro-Database",
+      "sha": "2930dade4a9afefee614eb79091b6de3d90933e3",
+      "paths": [
+        "code/0_master.do",
+        "code/clean/aggregators/Grimm.do",
+        "code/clean/aggregators/Mitchell/Africa_stocks.do",
+        "code/clean/aggregators/Mitchell/Canada_trade.do",
+        "code/clean/aggregators/Mitchell/Oceania_money_supply.do",
+        "code/clean/country_level/AUS_1.do",
+        "code/clean/country_level/SWE_1.do",
+        "code/combine/govrev.do",
+        "code/download/aggregators/IDCM.do",
+        "code/functions/gmdmakedoc_cs.ado"
+      ]
+    },
+    {
+      "repo": "franklee16/academic-research-skills",
+      "sha": "9a4b2db21fc4b217136ae4a0e6faad42d179ca03",
+      "paths": [
+        "Awesome-Journal-Skills-main/AER-Skills-main/examples/replication-package-skeleton/code/00_globals.do",
+        "Awesome-Journal-Skills-main/AER-Skills-main/templates/stata/02_descriptives.do",
+        "Awesome-Journal-Skills-main/Journal-of-Management-World-Skills/examples/replication-skeleton/run_all.do",
+        "data-analysis/stata-accounting-research-master/references/JAR_56_granja.do",
+        "data-analysis/stata-accounting-research-master/references/JAR_58_bsz.do",
+        "data-analysis/stata-accounting-research-master/references/JAR_60_abkp.do",
+        "data-analysis/stata-accounting-research-master/references/JAR_60_fhl.do",
+        "data-analysis/stata-accounting-research-master/references/JAR_61_cdss.do",
+        "data-analysis/stata-accounting-research-master/references/JAR_61_os.do",
+        "data-analysis/stata-accounting-research-master/references/JAR_62_4_cc_cadman_carrizosa.do"
+      ]
+    },
+    {
+      "repo": "sergiocorreia/reghdfe",
+      "sha": "29b2b203f534413369d675d0c0f674d61291f536",
+      "paths": [
+        "benchmark/v5/areg_xtreg.do",
+        "benchmark/v6/technique_tests_sergio.do",
+        "current-code/Solution.mata",
+        "historical-code/reghdfe5.mata",
+        "misc/old-Benchmarks/benchy.do",
+        "misc/quick_chaos.do",
+        "src/reghdfe_estat.ado",
+        "test/part1/cluster-string.do",
+        "test/part1/options.do",
+        "test/part1/trim_cons.ado"
+      ]
+    },
+    {
+      "repo": "worldbank/ietoolkit",
+      "sha": "72642255fe082ef3a52c84d6722eb1eb11bf0d83",
+      "paths": [
+        "src/ado/iebaltab.ado",
+        "src/ado/iedropone.ado",
+        "src/ado/iegraph.ado",
+        "src/ado/iesave.ado",
+        "src/sthlp/iebaltab.sthlp",
+        "src/sthlp/iedropone.sthlp",
+        "src/sthlp/iegraph.sthlp",
+        "src/sthlp/iesave.sthlp",
+        "src/tests/ieboilstart/ieboilstart.do",
+        "src/tests/iefolder/iefolder.do"
+      ]
+    },
+    {
+      "repo": "andybhall/vbm-replication-extension",
+      "sha": "9462554a8728de2c26c3b3ffaf37de894d81c371",
+      "paths": [
+        "original/code/data_collection/prep_voter_files_sherlock.do",
+        "original/code/make_composition_robustness_plots.do",
+        "original/code/make_participation_descriptives.do",
+        "original/code/make_participation_table.do",
+        "original/code/make_partisan_effects_state_by_state_table.do",
+        "original/code/make_partisan_turnout_table_ca_and_ut.do",
+        "original/code/make_pov_turnout_table.do",
+        "original/code/make_race_turnout_table.do",
+        "original/code/make_statewide_vote_shares_by_vbm.do",
+        "original/code/prep_citizen_voting_age_pop.do"
+      ]
+    },
+    {
+      "repo": "asjadnaqvi/stata-schemepack",
+      "sha": "580187ca3cd1101a17da6518a258b8ac533f7c5e",
+      "paths": ["data/scheme_test.do", "installation/schemepack.sthlp"]
+    },
+    {
+      "repo": "DHSProgram/DHS-Indicators-Stata",
+      "sha": "807ddaa0ccea0d0a6226eebb4a5383295795ed2f",
+      "paths": [
+        "Chap02_PH/!PHmain.do",
+        "Chap03_RC/DHS8/!RCmain.do",
+        "Chap05_FE/DHS8/FE_RATES.do",
+        "Chap07_FP/DHS8/FP_DISCONT.do",
+        "Chap08_CM/DHS8/CM_CHILD.do",
+        "Chap10_CH/CH_STOOL.do",
+        "Chap11_NT/DHS8/NT_MN_NUT.do",
+        "Chap12_ML/DHS8/ML_NETS_HH.do",
+        "Chap13_HK/DHS8/HK_TEST_CONSL.do",
+        "Chap15_WE/!WEmain.do"
+      ]
+    },
+    {
+      "repo": "borusyak/did_imputation",
+      "sha": "767c8d6670a751170910d419bbafd323df92ef08",
+      "paths": [
+        "did_imputation.ado",
+        "did_imputation.sthlp",
+        "event_plot.ado",
+        "event_plot.sthlp",
+        "five_estimators_example.do"
+      ]
+    },
+    {
+      "repo": "mcaceresb/stata-gtools",
+      "sha": "8b1dc0501345220848c69fac7255dd0c5d381a96",
+      "paths": [
+        "docs/benchmarks/quick.do",
+        "docs/examples/gstats_hdfe.do",
+        "docs/stata/generic.sthlp",
+        "docs/stata/gstats_residualize.sthlp",
+        "src/ado/gcollapse.ado",
+        "src/ado/greshape.ado",
+        "src/github-issues/40/test.do",
+        "src/github-issues/78/test.do",
+        "src/github-issues/debug-4/test_replace.do",
+        "src/github-issues/email-13/example.do"
+      ]
+    },
+    {
+      "repo": "asjadnaqvi/The-Stata-Guide",
+      "sha": "fb3f105f99ddcc74e63d1be55e7cbce016d70d6a",
+      "paths": [
+        "dofiles/01_setup.do",
+        "dofiles/02_graphs.do",
+        "dofiles/geoplot_oslo2024_public.do",
+        "presentations/PORTO2023/dofiles/01_population.do",
+        "presentations/PORTO2023/dofiles/02_GDP.do",
+        "presentations/PORTO2023/dofiles/03_GDP_percapita.do",
+        "presentations/PORTO2023/dofiles/04_IO_full.do",
+        "presentations/PORTO2023/dofiles/05_IO_reduced.do",
+        "webinar files/Maps_in_Stata_101_Feb2022/intro_to_maps_Feb2022_session.do",
+        "webinar files/Maps_in_Stata_101_Jan2022/intro_to_maps_Jan22_session.do"
+      ]
+    }
+  ],
+  "abap": [
+    {
+      "repo": "abapGit/abapGit",
+      "sha": "ace6f8b93dec72c6b60258a5aedcf9e4aae6e026",
+      "paths": [
+        "deps/seop.type.abap",
+        "src/git/zcl_abapgit_git_branch_utils.clas.abap",
+        "src/objects/aff/zcl_abapgit_aff_injector.clas.abap",
+        "src/objects/ecatt/zcl_abapgit_ecatt_data_upload.clas.abap",
+        "src/objects/zcl_abapgit_object_aqqu.clas.abap",
+        "src/objects/zcl_abapgit_object_pdts.clas.testclasses.abap",
+        "src/objects/zcl_abapgit_objects_bridge.clas.abap",
+        "src/repo/zcl_abapgit_statistics.clas.abap",
+        "src/ui/lib/zcl_abapgit_gui_picklist.clas.abap",
+        "src/ui/routing/zcl_abapgit_services_repo.clas.abap"
+      ]
+    },
+    {
+      "repo": "SAP-samples/abap-cheat-sheets",
+      "sha": "b788ac7aba759c262465b6d41ada4cf3c1e8994d",
+      "paths": [
+        "src/zbp_demo_abap_rap_draft_m.clas.abap",
+        "src/zbp_demo_abap_rap_ro_m_as.clas.locals_imp.abap",
+        "src/zcl_demo_abap_builtin_func.clas.abap",
+        "src/zcl_demo_abap_date_time.clas.abap",
+        "src/zcl_demo_abap_internal_tables.clas.abap",
+        "src/zcl_demo_abap_objects_misc.clas.abap",
+        "src/zcl_demo_abap_oo_inheritance_3.clas.abap",
+        "src/zcl_demo_abap_rap_evt_handler.clas.abap",
+        "src/zcl_demo_abap_regex.clas.abap",
+        "src/zcl_demo_abap_unit_dataprov.clas.abap"
+      ]
+    },
+    {
+      "repo": "abap2xlsx/abap2xlsx",
+      "sha": "ec592a416f3876d96f9d815f6478cce267297d16",
+      "paths": [
+        "src/not_cloud/zcl_excel_converter.clas.abap",
+        "src/not_cloud/zcl_excel_ole.clas.abap",
+        "src/zcl_excel_collection.clas.testclasses.abap",
+        "src/zcl_excel_drawing.clas.abap",
+        "src/zcl_excel_legacy_palette.clas.abap",
+        "src/zcl_excel_reader_huge_file.clas.locals_imp.abap",
+        "src/zcl_excel_style_borders.clas.abap",
+        "src/zcl_excel_styles_cond.clas.abap",
+        "src/zcl_excel_theme_font_scheme.clas.abap",
+        "src/zcl_excel_writer_xlsm.clas.abap"
+      ]
+    },
+    {
+      "repo": "SAP/code-pal-for-abap",
+      "sha": "0fce18a7e574054d427551f1f2e256b8ec8c4812",
+      "paths": [
+        "src/categories/y_category_code_pal.clas.abap",
+        "src/checks/y_check_comment_type.clas.abap",
+        "src/checks/y_check_deprecated_key_words.clas.testclasses.abap",
+        "src/checks/y_check_is_interface_in_class.clas.testclasses.abap",
+        "src/checks/y_check_num_output_parameter.clas.abap",
+        "src/checks/y_check_prefer_case_to_elseif.clas.testclasses.abap",
+        "src/checks/y_check_receiving_usage.clas.abap",
+        "src/examples/y_demo_failures.clas.abap",
+        "src/foundation/y_exemption_of_function_group.clas.abap",
+        "src/profiles/y_alv_events.clas.abap"
+      ]
+    },
+    {
+      "repo": "Azure/logicapps",
+      "sha": "7200414e9d4644ec921cabff738cd7357e10b742",
+      "paths": [
+        "agentic-sap-workflows/ABAP/Z_CREATE_ONLINE_ORDER_IDOC_ABAPCODE.abap",
+        "agentic-sap-workflows/ABAP/Z_GET_ORDERS_ANALYSIS_ABAPCODE.abap",
+        "agentic-sap-workflows/ABAP/Z_GET_ORDERS_ANALYSIS_EXCEPTIONMESSAGE_ABAPCODE.abap",
+        "agentic-sap-workflows/ABAP/Z_GET_ORDERS_ANALYSIS_NAMEDEXCEPTION_ABAPCODE.abap",
+        "agentic-sap-workflows/abapgitexported/src/z_create_onlineorder_idoc.abap",
+        "agentic-sap-workflows/abapgitexported/src/z_get_orders_analysis.abap"
+      ]
+    },
+    {
+      "repo": "ABAP-Logger/ABAP-Logger",
+      "sha": "1c644a68444a786d8404edd34dd569426d4c8920",
+      "paths": [
+        "src/zcl_logger.clas.abap",
+        "src/zcl_logger.clas.locals_def.abap",
+        "src/zcl_logger.clas.locals_imp.abap",
+        "src/zcl_logger.clas.testclasses.abap",
+        "src/zcl_logger_collection.clas.abap",
+        "src/zcl_logger_display_profile.clas.abap",
+        "src/zcl_logger_factory.clas.abap",
+        "src/zcl_logger_injector.clas.abap",
+        "src/zcl_logger_manifest.clas.abap",
+        "src/zcl_logger_settings.clas.abap"
+      ]
+    },
+    {
+      "repo": "SAP-samples/abap-platform-rap-workshops",
+      "sha": "6538781106f932d2c225e2a8f14ab8b41266d133",
+      "paths": [
+        "src/z_online_shop_mcrsft1/zbp_r_onlineshop_ms1.clas.abap",
+        "src/z_online_shop_mcrsft1/zbp_r_onlineshop_ms1.clas.locals_imp.abap",
+        "src/z_online_shop_mcrsft1/zcl_fill_items.clas.abap",
+        "src/z_online_shop_mcrsft1/zcl_mcrsft1_hello_world.clas.abap",
+        "src/z_online_shop_mcrsft1/zcl_raise_event.clas.abap",
+        "src/z_onlineshop_000/zbp_r_onlineshop_000.clas.abap",
+        "src/z_onlineshop_000/zbp_r_onlineshop_000.clas.locals_imp.abap",
+        "src/z_onlineshop_000/zcl_test_i_purchase_req_000.clas.abap",
+        "src/z_onlineshop_000/zcl_test_i_purchase_req_000_2.clas.abap",
+        "src/zrap100_000/zcl_flight_data_generator.clas.abap"
+      ]
+    },
+    {
+      "repo": "larshp/abapOpenChecks",
+      "sha": "e811304f32fc453535b1661d5c888b7cd992dc9d",
+      "paths": [
+        "src/checks/zcl_aoc_category.clas.abap",
+        "src/checks/zcl_aoc_check_102.clas.locals_def.abap",
+        "src/checks/zcl_aoc_check_19.clas.abap",
+        "src/checks/zcl_aoc_check_31.clas.testclasses.abap",
+        "src/checks/zcl_aoc_check_45.clas.abap",
+        "src/checks/zcl_aoc_check_57.clas.testclasses.abap",
+        "src/checks/zcl_aoc_check_70.clas.abap",
+        "src/checks/zcl_aoc_check_83.clas.testclasses.abap",
+        "src/checks/zcl_aoc_check_98.clas.testclasses.abap",
+        "src/ui/zaoc_naming.fugr.lzaoc_namingf02.abap"
+      ]
+    },
+    {
+      "repo": "SAP-archive/fiori-elements-opensap",
+      "sha": "9b24557de887cb3d8f4e5a261f86a5209586c86a",
+      "paths": ["src/#dmo#cl_fe_travel_generator.clas.abap"]
+    },
+    {
+      "repo": "keremkoseoglu/ABAP-Library",
+      "sha": "eff4fc68f9732d79dfe9d5b646b611093716b6e8",
+      "paths": [
+        "abap_oo/zcl_bc_abap_class.abap",
+        "basis/class/number_range/zcl_bc_nr_facade.abap",
+        "communication/zcl_bc_sbcs_reorg_job_app.abap",
+        "date_time/zcl_bc_date_interval.abap",
+        "functional/co/zcl_im_util.abap",
+        "functional/mm/zcl_mm_mat_uom_hist_set.abap",
+        "functional/pp/class/ZCL_PP_BOM.abap",
+        "functional/sd/class/zcl_sd_shipment.abap",
+        "job/zcl_bc_single_job_enforcer.abap",
+        "transport/zcl_bc_req_obj_list.abap"
+      ]
+    },
+    {
+      "repo": "SAP-samples/abap-oo-basics",
+      "sha": "11a712ba92f35fd3098c21b51ecca207168421f5",
+      "paths": [
+        "src/zabap_oo_patterns/zcl_1_basic_class.clas.abap",
+        "src/zabap_oo_patterns/zcl_2_static_and_inst_tester.clas.abap",
+        "src/zabap_oo_patterns/zcl_4_singleton_tester_1.clas.abap",
+        "src/zabap_oo_patterns/zcl_5_composite_other.clas.abap",
+        "src/zcl_abap_to_json.clas.abap",
+        "src/zcl_fs_ref_perf_testing.clas.abap",
+        "src/zcl_json_to_xml.clas.abap",
+        "src/zcl_oo_tutorial_2.clas.abap",
+        "src/zcl_oo_tutorial_4_tester.clas.abap",
+        "src/zcl_oo_tutorial_6_747.clas.abap"
+      ]
+    },
+    {
+      "repo": "microsoft/ABAP-SDK-for-Azure",
+      "sha": "054dee79e337a556dd117fada2532df9235fbaa7",
+      "paths": [
+        "src/zadf/zadf_azopenai/zadf_azureopenai_demo.prog.abap",
+        "src/zadf/zadf_config_view/zadf_configfg.fugr.viewframe_zrest_v_conf_mis.abap",
+        "src/zadf/zadf_graph/zif_adf_service_graph.intf.abap",
+        "src/zadf/zadf_service_blob/zcl_adf_service_blob.clas.abap",
+        "src/zadf/zadf_ztvarvc/zadf_ztvarvc.fugr.tableframe_zadf_ztvarvc.abap",
+        "src/zadf/zehubpolicy.fugr.lzehubpolicyt00.abap",
+        "src/zadf_demo/zadf_demo_azure_aad.prog.abap",
+        "src/zrest/zgroup_values.fugr.tableproc_zgroup_values.abap",
+        "src/zrest/zrest.fugr.zsave_rest_log.abap",
+        "src/zssf_con/z_register.fugr.lz_registert00.abap"
+      ]
+    },
+    {
+      "repo": "mauriciolauffer/ABAP",
+      "sha": "e0116d1a1e195f37d04024c1b219f4c6e8f235f5",
+      "paths": [
+        "ALV/alv_grid_events.abap",
+        "ALV/alv_grid_most_simple.abap",
+        "ALV/alv_grid_report_cl_salv_table.abap",
+        "ALV/alv_save_variant.abap",
+        "ALV/z_alv_from_cds_view.abap",
+        "Email/appointment_sap_outlook.abap",
+        "Email/send_email.abap",
+        "Email/send_email_with_attachment.abap",
+        "Performance/nested_looping.abap",
+        "Utilities/Gateway_Extract_BOR_ID_From_Workflow.abap"
+      ]
+    },
+    {
+      "repo": "fidley/falv",
+      "sha": "b779336b6cbc3a4f470cb40886f8f3b2c21fc1d0",
+      "paths": [
+        "CODE/zcl_falv.clas.abap",
+        "CODE/zcl_falv_layout.clas.abap",
+        "CODE/zdemo_falv03.prog.abap",
+        "CODE/zdemo_falv07.prog.abap",
+        "CODE/zdemo_falv11.prog.abap",
+        "CODE/zdemo_falv14.prog.abap",
+        "CODE/zdemo_falv17.prog.abap",
+        "CODE/zdemo_falv21.prog.abap",
+        "CODE/zdemo_falv25.prog.abap",
+        "CODE/zfalv.fugr.lzfalvoim.abap"
+      ]
+    },
+    {
+      "repo": "moreus/ABAPDesignPattern",
+      "sha": "6364ee315167372fbbebb97b3eba02cdedf166c1",
+      "paths": [
+        "zdp_abstractfactory.abap",
+        "zdp_adapter.abap",
+        "zdp_builder.abap",
+        "zdp_command.abap",
+        "zdp_composite2.abap",
+        "zdp_facade.abap",
+        "zdp_factorymethod2.abap",
+        "zdp_flyweight.abap",
+        "zdp_iterator.abap",
+        "zdp_memento.abap"
+      ]
+    }
   ]
 }
