@@ -101,6 +101,17 @@ the copy (`cp`):
 | line memos: `preprocessor` shares `comment`'s memo name                    | long random input (both long-input tests)                   |
 | run memos: dots share the dashes' memo name                                | not caught: equivalent (below)                              |
 
+A review planted four more, each removing one `keyword[0]` alternative (`merge` and `title` from
+`end\s+(…)`, the plain keywords `robust` and `nwdiag`), and all four survived: neither the pieces
+nor the corpus had those words at a line start (36 of the 93 plain keywords and 6 of the 8 `end`
+forms were missing). Two things catch them now: pieces with those words at line starts, and the
+test "every keyword[0] alternative, against Prism", which reads the alternatives from Prism's
+own regex (so a missing or misspelt word shows up as well) and tries each, its `\s+` as a space,
+a line break and a space-tab-space run, at a line start, after indentation and mid-line, followed
+by the end, spaces, line terminators, U+00A0, `\v`, a word character, `-`, `/` and `(`. All four
+re-planted bugs fail it (and the random-input tests), as do removing `hexagon` or misspelling
+`storage`, which no piece has.
+
 The equivalent one: a memo maps a position to the end of the run that contains it, and the only
 key outside a run is the run's end (a different character). A run of the other character never
 starts there and looks up only positions 65 and more into itself, all of its own character, so
@@ -138,6 +149,17 @@ The final run (load average 27) flagged `-/!` (9.9x) and LF `!include x` LF LF
 25.8, 195 ms) and 5.7, 9.3, 20.1, 70 ms (Prism 1.0, 1.0, 6.2, 31 ms), linear. Each run on this
 machine flags a different handful near the 8x line; none has held up when re-timed.
 
+The run after the review (load average 15) flagged `/-/` (8.4x); re-timed: 20.5, 12.5, 76.0,
+351 ms (Prism 13.8, 9.0, 56.7, 396 ms), linear in both.
+
+A review re-timed two more flags of the growth search, `a<--` (8.6x) and `(x->` (8.1x), on the
+built package: linear in both.
+
+| Unit repeated | Ours (4k, 16k, 64k, 256k) | Prism (4k, 16k, 64k) |
+| ------------- | ------------------------- | -------------------- |
+| `a<--`        | 1.4, 5.4, 16.1, 75.6 ms   | 0.4, 1.7, 18.6 ms    |
+| `(x->`        | 1.0, 4.5, 21.0, 74.0 ms   | 0.4, 1.7, 20.1 ms    |
+
 `<-[` LF `skinparam ` is quadratic in Prism (`text`'s scan to the end from each `[`) and is a
 growth test too. The second is linear but about 7 times slower than Prism: one
 divider per two lines leaves a fragment per line, and each of the patterns that aren't greedy
@@ -169,8 +191,34 @@ line-start patterns are memoized per line start. At 16k, 64k and 256k characters
 linear on all of them (for example `[` LF: 17, 49, 303 ms; LF `/'`: 5, 22, 122 ms; the larger
 steps include garbage collection).
 
+The review found more rematch cascades, quadratic or worse in Prism and linear in ours (re-timed
+on the built package, best of three; Prism not run past 16k on the first, which takes 5 minutes
+at 64k). A string swallows the line-start tokens between its quotes (a preprocessor line, a line
+comment, a text block's opener, a delimiter); the rematch runs the earlier patterns again to the
+end of the text, where the block comment's `[\s\S]*?'\/` and `text`'s `[^\]]*` scan to the end
+from every unclosed opener, and those matches swallow tokens in turn:
+
+| Unit repeated          | Ours (4k, 16k, 64k, 256k) | Prism (4k, 16k, 64k)     |
+| ---------------------- | ------------------------- | ------------------------ |
+| `"` LF `!` LF `/'`     | 3.4, 6.5, 28.2, 136 ms    | 74.5, 4,893, ~308,000 ms |
+| `"` LF `'x"`           | 2.2, 4.6, 15.2, 83 ms     | 6.6, 86.4, 1,499 ms      |
+| `"` LF `[` LF          | 2.0, 6.0, 28.4, 136 ms    | 5.7, 74.3, 1,217 ms      |
+| `[` LF `"` LF `/'`     | 2.5, 6.6, 29.6, 136 ms    | 3.8, 83.5, 1,161 ms      |
+| LF `'-[` LF            | 2.0, 9.0, 36.1, 135 ms    | 3.9, 67.8, 1,037 ms      |
+| `"` LF `/'` LF `!`     | 1.0, 4.9, 25.1, 146 ms    | 4.5, 23.3, 349 ms        |
+| `"` LF `/'x'/`         | 1.0, 2.5, 13.8, 59 ms     | 2.8, 38.3, 557 ms        |
+| `-["]->"`              | 3.7, 4.5, 20.8, 93 ms     | 4.4, 24.5, 324 ms        |
+| `"-[a]->"`             | 0.7, 3.1, 13.8, 63 ms     | 1.8, 19.3, 266 ms        |
+| LF `@startuml"` LF `'` | 1.4, 2.3, 15.5, 60 ms     | 1.6, 15.7, 228 ms        |
+
+(Prism's 64k time for the first is the review's.) The first three rows and LF `'-[` LF are
+`growth("plant-uml", …)` cases. Some linear inputs are several times slower in ours than in
+Prism, for example `"` LF `-[`: 1.1, 4.4, 21.5, 92 ms against 0.3, 0.6, 2.6 ms (each string ends
+at the next line's `"` and leaves fragments that the patterns that aren't greedy each pay a fixed
+cost on); the speed gate measures the corpus only, where ours is within 2x.
+
 Other probes that stayed linear in both, or in ours where Prism is faster but linear: strings
-mixed with every greedy opener before them (`"->`, `"` LF `'x`, `"` LF `!a`, `"` LF `class `,
+mixed with every greedy opener before them (`"->`, `"` LF `'x` without a closing quote, `"` LF `!a`, `"` LF `class `,
 `"` LF `==a==` LF, `"@1`, `"]`, `"/'`, `-"`, `-"-`, `"-"->`, `<-"`, `-[a]->"`), unclosed
 attributes and runs (`-[`, `-[a`, `--[`, `-[` LF `]-`, `-`, `.`, `<-`, `-l`, `-l-`, `.l.`,
 `[a]-`, `-[]-`, `-[a-[b]->]`), comments with quotes (LF `'"`, LF `'/"`, `[` LF `'`), keywords at
@@ -180,7 +228,7 @@ cascade where both are quadratic was found.
 ## Speed
 
 From `scripts/check-language.ts plant-uml`, on 111 corpus files (867 k characters):
-`{"coldMs":{"ours":109.3,"prism":47.1},"warmMs":{"ours":42.1,"prism":27.1},"warmRatio":1.55}`.
+`{"coldMs":{"ours":131,"prism":53.8},"warmMs":{"ours":48.4,"prism":30.4},"warmRatio":1.59}`.
 
 ## For a reviewer
 
