@@ -49,13 +49,16 @@ Each planted alone (from a saved copy, restored with `cp`):
 | quoted text: `\` before the quote allowed (escape rule)              | `string[0]`, `identifier[0]`, random input (all kinds)      |
 | line comment ends only at `\n` (line-terminator rule)                | `comment[0]`, random input (all kinds), real files          |
 | Kelvin sign U+212A folds to `k` (case folding)                       | `keyword[0]`, random input (all kinds), after adding pieces |
+| number: hex `0x` case-sensitive (`0X1F` read as `0` + `X1F`)         | `number[0]`, random input (all kinds), after adding pieces  |
+| label: name `\w+` also takes `é` (`\w` is ASCII only)                | `label[0]`, random input (all kinds), after adding pieces   |
+| comment memo: a remembered match one character too long              | random input (long: the memo is only used from 256 chars)   |
 
 The Kelvin-sign plant first survived: no piece had a non-ASCII letter inside a keyword. Pieces
 `liKe`, `LOCK`, `bulK`, `ſet`, `ıf`, `İN`, … were added.
 
 ## Growth
 
-`check-language`'s growth search: 0 of 570 inputs grow faster than 8x. Rematch cascades probed by
+`check-language`'s growth search: 0 of 579 inputs grow faster than 8x. Rematch cascades probed by
 hand (ms, best of 3, 16k → 64k characters):
 
 | Unit              | Ours               | Prism                  |
@@ -73,10 +76,49 @@ quadratic in Prism's own algorithm (each greedy identifier/string swallows the n
 start and the rematch repeats), and quadratic here too, but about 30x faster than Prism at 64k
 characters. It is not in the growth tests.
 
+### Quadratic rematch cascades (as in Prism, not in the growth tests)
+
+Found by a reviewer, not by the growth search (its pairs and triples of pieces don't build
+these units). All are quadratic in Prism's algorithm: a greedy string, identifier or comment
+swallows the next unit's opener, and the rematch that follows runs to the end of the text, once
+per unit. Ours follows the same rematches (the engine walks every text node up to the rematch's
+reach), so ours is quadratic too. Not linear, so they can't be in `growth`; recorded here.
+
+Two block-comment openers and a quote (ms, best of 2; Prism and ours at the same sizes):
+
+| Unit              | Ours 4k → 16k → 64k | Prism 4k → 16k → 64k |
+| ----------------- | ------------------- | -------------------- |
+| `/*/*'`           | 25.9 → 190 → 4057   | 10.7 → 150 → 2931    |
+| `/*/*"`           | 11.4 → 174 → 5860   | 7.9 → 144 → 3733     |
+| `` /*/*` ``       | 15.7 → 189 → 4560   | 11.7 → 140 → —       |
+| `/*/*'` + newline | 7.7 → 133 → 2970    | 6.6 → 93 → —         |
+| `/*/*a'`          | 7.6 → 164 → 3053    | 8.0 → 106 → —        |
+
+Here ours was 2-2.4x Prism: each rematch asks the comment matcher again from the same
+positions, three index lookups each (`/*`, `--`, `*/`). The comment matcher now remembers its
+answer by position on a long text (`memo(text, "plsql-comment")`), which brought it to 1.2-1.6x
+Prism; the rest is the engine's walk over the text nodes (`matchGrammar`), shared by every
+language.
+
+Mixed string and identifier quotes (ms, best of 2):
+
+| Unit                | Ours 1k → 4k → 16k | Prism 1k → 4k → 16k |
+| ------------------- | ------------------ | ------------------- |
+| `` '"` ``           | 19.4 → 43.8 → 985  | 5.7 → 135 → 7499    |
+| `` a'b"c` ``        | 3.9 → 18.9 → 399   | 4.6 → 55 → 2559     |
+| ``"'`--`` + newline | 4.6 → 27.3 → 532   | 4.1 → 47.7 → 1921   |
+| ``"'`/*``           | 5.1 → 25.0 → 486   | 24.9 → 5694 → —     |
+| ``'"`/*``           | 1.3 → 28.1 → 439   | 26.5 → 5445 → —     |
+
+Ours is quadratic and faster than Prism (which is quadratic to cubic on these: the `/*` ones
+take Prism over 5 s at 4k characters). The time is in the engine's rematch walk, not in a
+matcher.
+
 ## Speed
 
 `check-language` (185 real files, 1.03 M characters):
-`{"coldMs":{"ours":100.4,"prism":47.9},"warmMs":{"ours":41.9,"prism":26.4},"warmRatio":1.59}`.
+`{"coldMs":{"ours":128,"prism":71},"warmMs":{"ours":46.2,"prism":39.9},"warmRatio":1.16}`
+(with the comment memo; before it, on a less busy machine: warm 41.9 against 26.4, 1.59).
 
 ## For a reviewer
 

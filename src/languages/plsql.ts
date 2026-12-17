@@ -8,8 +8,8 @@
 // that jump (to the next quote, from word to word) instead of trying every position: SQL's were
 // most of the time on PL/SQL's corpus (2.6x Prism's).
 import { at, isBoundary, isDigit, isSpace, isWord } from "../core/chars";
-import type { Grammar, Matcher, Pattern } from "../core/grammar";
-import { nextBlockClose, nextLineEnd, nextOccurrence } from "../core/textindex";
+import type { Grammar, Match, Matcher, Pattern } from "../core/grammar";
+import { memo, nextBlockClose, nextLineEnd, nextOccurrence } from "../core/textindex";
 import type { LanguageDefinition } from "./definition";
 import { quotedEnd, sql } from "./sql";
 
@@ -17,7 +17,7 @@ import { quotedEnd, sql } from "./sql";
  * `\/\*[\s\S]*?\*\/|--.*` (greedy): the first block comment that has its `*\/`, or line comment.
  * A block comment without a close means none after it has one either: only `--` is left then.
  */
-const comment: Matcher = (text, from) => {
+function findComment(text: string, from: number): Match | null {
   const block = nextOccurrence(text, "/*", from);
   const line = nextOccurrence(text, "--", from);
   if (block >= 0 && (line < 0 || block < line)) {
@@ -26,6 +26,26 @@ const comment: Matcher = (text, from) => {
   }
   if (line < 0) return null;
   return { index: line, length: nextLineEnd(text, line + 2) - line };
+}
+
+/**
+ * `findComment`, remembered by position for a long text: a rematch cascade (`/*\/*'` repeated)
+ * walks every text node to the end of the text once per rematch, asking from the same positions
+ * each time (three lookups each otherwise; 2x Prism's time before this).
+ */
+const comment: Matcher = (text, from) => {
+  const starts = memo(text, "plsql-comment")();
+  if (!starts) return findComment(text, from);
+  const known = starts.get(from);
+  if (known !== undefined) {
+    return known < 0
+      ? null
+      : { index: known, length: memo(text, "plsql-comment-end")()!.get(from)! - known };
+  }
+  const found = findComment(text, from);
+  starts.set(from, found ? found.index : -1);
+  if (found) memo(text, "plsql-comment-end")()!.set(from, found.index + found.length);
+  return found;
 };
 
 // prism-plsql.js's keyword alternatives (i flag: lower case here), in the order its regex tries
