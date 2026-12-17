@@ -13,6 +13,7 @@ import { definition as lang_clike } from "./clike";
 import { definition as lang_clojure } from "./clojure";
 import { definition as lang_cmake } from "./cmake";
 import { definition as lang_cobol } from "./cobol";
+import { definition as lang_csv } from "./csv";
 import { definition as lang_diff } from "./diff";
 import { definition as lang_docker } from "./docker";
 import { definition as lang_elixir } from "./elixir";
@@ -95,6 +96,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["clojure"], definition: lang_clojure },
   { names: ["cmake"], definition: lang_cmake },
   { names: ["cobol"], definition: lang_cobol },
+  { names: ["csv"], definition: lang_csv },
   { names: ["diff"], definition: lang_diff },
   { names: ["docker", "dockerfile"], definition: lang_docker },
   { names: ["elixir"], definition: lang_elixir },
