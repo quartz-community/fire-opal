@@ -1,0 +1,195 @@
+/home/saberzero1/Documents/My Games/Skyrim Special Edition/SKSE/skse64_loader.log
+/home/saberzero1/.wine/drive_c/users/saberzero1/AppData/Local/Temp/dd_vcredist_x86_20260104212406_001_vcRuntimeAdditional_x86.log
+/home/saberzero1/.wine/drive_c/users/saberzero1/AppData/Local/Temp/dd_vcredist_amd64_20260104212417_001_vcRuntimeAdditional_x64.log
+/home/saberzero1/.wine/drive_c/users/saberzero1/AppData/Local/Temp/dd_vcredist_x86_20260104212406_000_vcRuntimeMinimum_x86.log
+/home/saberzero1/.wine/drive_c/users/saberzero1/AppData/Local/Temp/dd_vcredist_amd64_20260104212417_000_vcRuntimeMinimum_x64.log
+/home/saberzero1/.wine/drive_c/users/saberzero1/AppData/LocalLow/Flametorch/LastEvil/Player.log
+/home/saberzero1/.var/app/com.nvidia.geforcenow/.local/state/NVIDIA/GeForceNOW/gfn-download.log
+/home/saberzero1/.var/app/com.nvidia.geforcenow/.local/state/NVIDIA/GeForceNOW/GeForceNOW.log
+/home/saberzero1/.var/app/com.nvidia.geforcenow/.local/state/NVIDIA/GeForceNOW/logs/MessageBusBroadcast.log
+/home/saberzero1/.var/app/com.nvidia.geforcenow/.local/state/NVIDIA/GeForceNOW/logs/MessageBus_202.log
+/home/saberzero1/.var/app/com.nvidia.geforcenow/.local/state/NVIDIA/GeForceNOW/logs/NvContainer/GeForceNOWContainer.log
+/home/saberzero1/.var/app/com.nvidia.geforcenow/.local/state/NVIDIA/GeForceNOW/logs/MessageBus_219.log
+/home/saberzero1/.var/app/com.nvidia.geforcenow/.local/state/NVIDIA/GeForceNOW/logs/MessageBus_217.log
+/home/saberzero1/.npm/_logs/2026-11-20T11_38_41_960Z-debug-0.log
+/home/saberzero1/.npm/_logs/2026-11-20T11_38_35_814Z-debug-0.log
+/home/saberzero1/.npm/_logs/2026-11-20T11_38_23_700Z-debug-0.log
+/home/saberzero1/.npm/_logs/2026-11-20T11_38_21_812Z-debug-0.log
+/home/saberzero1/Downloads/NightofRevenge_HellGate1.2.6/BepInEx/LogOutput.log
+/home/saberzero1/Downloads/Pepe006's Bepinex that mod requires 21 1.0 2026-09-26T13-54Z rDnpFroul/BepInEx/LogOutput.log
+/home/saberzero1/.cache/logs/gearlever.log
+/home/saberzero1/.cache/lua-language-server/log/service.log
+/home/saberzero1/.cache/helix/helix.log
+/home/saberzero1/.cache/lutris/lutris.log.1
+/home/saberzero1/.cache/lutris/lutris.log
+/home/saberzero1/.omo/codegraph/projects/obsidian-linter-4900023e5bac2b90/daemon.log
+/home/saberzero1/.omo/codegraph/projects/quartz-syncer-a7d51464cc0c2e61/daemon.log
+/home/saberzero1/.omo/codegraph/projects/obsidian-october-survey-0d74f42d5bde6d99/daemon.log
+/home/saberzero1/.omo/codegraph/projects/community-workers-126a9c565ec7c67f/daemon.log
+/home/saberzero1/.omo/codegraph/projects/obsidian-workflows-86170f2f588b0a3c/daemon.log
+/home/saberzero1/.omo/codegraph/projects/motions-cbaa2af3020eedec/daemon.log
+/home/saberzero1/.omo/codegraph/projects/croire-9164d6e23eedd2d7/daemon.log
+/home/saberzero1/.omo/codegraph/projects/codemirror-vim-c4dc122980c83462/daemon.log
+/home/saberzero1/.config/wordcraft/logs/wordcraft.1.log
+/home/saberzero1/.config/wordcraft/logs/wordcraft.2.log
+/home/saberzero1/.config/wordcraft/logs/wordcraft.log
+/home/saberzero1/.config/gridcraft/logs/gridcraft.log
+/home/saberzero1/.config/gridcraft/logs/gridcraft.2.log
+/home/saberzero1/.config/discord/module_data/crashlogs/5_22_2026__10_12_07_PM_GMT_2-0-events.log
+/home/saberzero1/.config/discord/logs/discord_utils.log
+/home/saberzero1/.config/bitburner/logs/main.log
+/home/saberzero1/.config/unity3d/Loolust/GoblinDungeons/Player-prev.log
+/home/saberzero1/.config/unity3d/nonogames/SinfulSurvivors/Player.log
+/home/saberzero1/Repos/dev-mode/repos/note-properties/.turbo/turbo-lint.log
+/home/saberzero1/Repos/dev-mode/repos/note-properties/.turbo/turbo-build.log
+/home/saberzero1/Repos/dev-mode/repos/note-properties/.turbo/turbo-test.log
+/home/saberzero1/Repos/dev-mode/repos/description/.turbo/turbo-lint.log
+/home/saberzero1/Repos/dev-mode/repos/description/.turbo/turbo-build.log
+/home/saberzero1/Repos/dev-mode/repos/description/.turbo/turbo-test.log
+/home/saberzero1/Repos/dev-mode/repos/bases-page/.turbo/turbo-build.log
+/home/saberzero1/Repos/dev-mode/repos/bases-page/.turbo/turbo-test.log
+/home/saberzero1/Repos/dev-mode/repos/remove-draft/.turbo/turbo-lint.log
+/home/saberzero1/Repos/dev-mode/repos/remove-draft/.turbo/turbo-build.log
+/home/saberzero1/Repos/dev-mode/repos/remove-draft/.turbo/turbo-test.log
+/home/saberzero1/Repos/dev-mode/repos/favicon/.turbo/turbo-lint.log
+/home/saberzero1/Repos/dev-mode/.dev/trace/trace-bug-repro/build.log
+/home/saberzero1/Repos/dev-mode/.dev/trace/trace-base-url-site/build.log
+/home/saberzero1/Repos/dev-mode/.dev/obsidian-link-probe.log
+/home/saberzero1/Repos/dev-mode/.dev/logs/build-bp-q7-views.log
+/home/saberzero1/Repos/dev-mode/.dev/logs/build-repro-triage-2595-pele-theme.log
+/home/saberzero1/Repos/dev-mode/.dev/logs/build-dir-theme-minimal.log
+/home/saberzero1/Repos/dev-mode/.dev/logs/build-repro-bases-11-publish-filters.log
+/home/saberzero1/Repos/motions/.omo/table-probe/reveal-spike-run.log
+/home/saberzero1/Repos/quartz/.playwright-mcp/console-2026-04-16T14-25-48-306Z.log
+/home/saberzero1/Repos/quartz/.playwright-mcp/console-2026-05-25T23-37-59-136Z.log
+/home/saberzero1/Repos/quartz/.playwright-mcp/console-2026-05-25T23-37-00-568Z.log
+/home/saberzero1/Repos/quartz/.playwright-mcp/console-2026-05-26T16-31-50-458Z.log
+/home/saberzero1/Repos/quartz-themes (Copy)/.playwright-mcp/console-2026-04-23T10-39-54-698Z.log
+/home/saberzero1/Repos/quartz-themes (Copy)/.playwright-mcp/console-2026-04-23T10-40-26-279Z.log
+/home/saberzero1/Repos/quartz-themes (Copy)/.playwright-mcp/console-2026-04-06T08-54-50-921Z.log
+/home/saberzero1/Repos/quartz-themes (Copy)/.playwright-mcp/console-2026-04-06T08-59-08-341Z.log
+/home/saberzero1/Repos/quartz-themes (Copy)/ingest.log
+/home/saberzero1/Repos/quartz-themes/.git/lfs/logs/20260516T233042.511840993.log
+/home/saberzero1/Repos/quartz-themes/fidelity/out/layout/run-1.log
+/home/saberzero1/Repos/quartz-themes/fidelity/out/layout/run-3.log
+/home/saberzero1/Repos/quartz-themes/fidelity/out/layout/run-2.log
+/home/saberzero1/Repos/quartz-themes/fidelity/out/fidelity/cached-2.log
+/home/saberzero1/Repos/quartz-themes/fidelity/out/fidelity/cached-4.log
+/home/saberzero1/Repos/quartz-themes/fidelity/out/fidelity/cached-5.log
+/home/saberzero1/Repos/quartz-themes/fidelity/out/fidelity/check.log
+/home/saberzero1/Repos/quartz-themes/fidelity/out/fidelity/ss-configs/ss-config-06.log
+/home/saberzero1/Repos/quartz-themes/fidelity/out/fidelity/ss-configs/ss-config-17.cached.log
+/home/saberzero1/Repos/quartz-themes/fidelity/out/fidelity/ss-configs/ss-config-14.cached.log
+/home/saberzero1/Repos/quartz-themes/fidelity/out/fidelity/ss-configs/ss-config-20.log
+/home/saberzero1/Repos/quartz-themes/ingest.log
+/home/saberzero1/Repos/bitburner-scripts/tools/dnet-sim/out/cross-v2-l6-frontier-difficulty.log
+/home/saberzero1/Repos/bitburner-scripts/tools/dnet-sim/out/cross-v2-l4-frontier-difficulty.log
+/home/saberzero1/Repos/bitburner-scripts/tools/corp-sim/out/sw6_B_WA05-2.log
+/home/saberzero1/Repos/bitburner-scripts/tools/corp-sim/out/sw4_O2-2.log
+/home/saberzero1/Repos/obsidian-october-survey/.next/dev/logs/next-development.log
+/home/saberzero1/Repos/Kaede-modded/debug.log
+/home/saberzero1/.local/share/artcraft-launcher/logs/artcraft-launcher.1.log
+/home/saberzero1/.local/share/artcraft-launcher/logs/artcraft-launcher.log
+/home/saberzero1/.local/share/opencode/log/2026-07-28T093252.log
+/home/saberzero1/.local/share/opencode/log/2026-07-27T084712.log
+/home/saberzero1/.local/share/opencode/log/2026-07-28T093251.log
+/home/saberzero1/.local/share/opencode/log/2026-07-27T084711.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Team Fortress 2/tf_linux64_d3d9.log
+/home/saberzero1/.local/share/Steam/steamapps/common/MELFIAS －Azure and Crimson Verge－/debug.log
+/home/saberzero1/.local/share/Steam/steamapps/common/VoidBound/debug.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Cursed Armor 2/debug.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Deathblight Jormungandr/debug.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Gnomes/log/game_2026-09-28T12-35-44.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Gnomes/log/game_2026-09-27T19-11-20.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Gnomes/log/game_2026-09-27T21-42-38.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Gnomes/log/game_2026-09-28T13-55-05.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Mind-controlling Magic Device Monster Black Market/debug.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Do Disciplinary Committee Members Dream of Succubi/debug.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Cute, Broke, and Dungeon Bound/debug.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Elise and the Spellbinding Marionette/debug.log
+/home/saberzero1/.local/share/Steam/steamapps/common/NTR Adventurer Riena/debug.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Ambrosia/debug.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Detective Girl of the Steam City/www/logs/ProgressCalcMV_20190422_071243.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Detective Girl of the Steam City/www/logs/RPGMaker_MV_PatcherV2_20190428_071749.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Detective Girl of the Steam City/www/logs/ProgressCalcMV_20190506_190947.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Detective Girl of the Steam City/www/logs/AnalyzeGameFlow_20190419_162057.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Tunnel Escape Fates Entwined/debug.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Kaede/debug.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Gehenna/debug.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Rafica and Sealing Wedge/debug.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Star Knightess Aura/debug.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Manga Club Advisor/debug.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Deep Rock Survivor/BepInEx/LogOutput.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Tunnel Escape/debug.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Everything is Crab/MelonLoader/Latest.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Everything is Crab/MelonLoader/Logs/26-12-14_15-35-37.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Everything is Crab/MelonLoader/Logs/26-12-9_18-28-19.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Everything is Crab/MelonLoader/Logs/26-12-9_18-31-40.log
+/home/saberzero1/.local/share/Steam/steamapps/common/Everything is Crab/MelonLoader/Logs/26-12-14_20-13-34.log
+/home/saberzero1/.local/share/Steam/steamapps/common/诅咒铠甲/debug.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/4344980/pfx/drive_c/users/steamuser/AppData/LocalLow/SaikeyStudios/Rina's Undercover Train Operation/Player-prev.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/4344980/pfx/drive_c/users/steamuser/AppData/LocalLow/SaikeyStudios/Rina's Undercover Train Operation/Player.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/2262990/pfx/drive_c/windows/DirectX.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/2262990/pfx/drive_c/users/steamuser/AppData/Local/Temp/dd_vcredist_x86_20260928230946_1_vcRuntimeAdditional_x86.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/2262990/pfx/drive_c/users/steamuser/AppData/Local/Temp/dd_vcredist_x86_20260928230949_000_vcRuntimeMinimum_x86.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/2262990/pfx/drive_c/users/steamuser/AppData/Local/Temp/dd_vcredist_x86_20260928230948_0_vcRuntimeMinimum_x86.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/2262990/pfx/drive_c/users/steamuser/AppData/Local/Temp/dd_vcredist_x86_20260928230948.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/2455140/pfx/drive_c/users/steamuser/AppData/Local/Temp/RamenCatStudio/WingsOfSeduction/Crashes/Crash_2026-11-29_214431591/Player.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/2455140/pfx/drive_c/users/steamuser/AppData/LocalLow/RamenCatStudio/WingsOfSeduction/Player-prev.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/2455140/pfx/drive_c/users/steamuser/AppData/LocalLow/RamenCatStudio/WingsOfSeduction/Player.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/2458210/pfx/drive_c/users/steamuser/AppData/LocalLow/PixelBee/TamerVale/Player.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/2633991458/pfx/drive_c/users/steamuser/AppData/LocalLow/DefaultCompany/Yakuzarogue/Player.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/2060160/pfx/drive_c/users/steamuser/AppData/LocalLow/TheFarmerWasReplaced/TheFarmerWasReplaced/Player-prev.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/2060160/pfx/drive_c/users/steamuser/AppData/LocalLow/TheFarmerWasReplaced/TheFarmerWasReplaced/Player.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/3477582911/pfx/drive_c/users/steamuser/AppData/LocalLow/ApplePie/MonsterBlackMarket/Player-prev.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/3477582911/pfx/drive_c/users/steamuser/AppData/LocalLow/ApplePie/MonsterBlackMarket/Player.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/3628950/pfx/drive_c/users/steamuser/AppData/LocalLow/RamenCatStudio/SuccubusSuccessor/Player-prev.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/2841385762/pfx/drive_c/ProgramData/Microsoft/EdgeUpdate/Log/MicrosoftEdgeUpdate.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/2841385762/pfx/drive_c/users/steamuser/AppData/Local/Temp/dd_vcredist_x86_20260103202510.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/3106526627/pfx/drive_c/users/steamuser/AppData/LocalLow/メタモルフォーゼ/SaintGearForce/Player.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/3265700/pfx/drive_c/users/steamuser/AppData/LocalLow/Nosebleed Interactive/Vampire Crawlers/Player.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/4150720/pfx/drive_c/windows/DirectX.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/4150720/pfx/drive_c/users/steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261208234903_001_vcRuntimeAdditional_x64.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/4150720/pfx/drive_c/users/steamuser/AppData/Local/Temp/dd_vcredist_x86_20261208234902_000_vcRuntimeMinimum_x86.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/4150720/pfx/drive_c/users/steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261208234903.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/4150720/pfx/drive_c/users/steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261208234903_000_vcRuntimeMinimum_x64.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/5236390/pfx/drive_c/users/steamuser/AppData/LocalLow/OttersideGames/CharmedSouls-Demo/Player-prev.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/5236390/pfx/drive_c/users/steamuser/AppData/LocalLow/OttersideGames/CharmedSouls-Demo/Player.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/3394893640/pfx/drive_c/users/steamuser/AppData/LocalLow/ScarletPaper/ThornSin/Player-prev.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/2300660/pfx/drive_c/users/steamuser/AppData/LocalLow/PinkySoul/LustyGod/Player.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/3593520/pfx/drive_c/users/steamuser/AppData/Roaming/Godot/app_userdata/Lust Arcanum/logs/godot2026-03-14T15.15.49.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/3593520/pfx/drive_c/users/steamuser/AppData/Roaming/Godot/app_userdata/Lust Arcanum/logs/godot.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/3593520/pfx/drive_c/users/steamuser/AppData/Roaming/Godot/app_userdata/Lust Arcanum/logs/godot2026-03-14T16.02.16.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/3593520/pfx/drive_c/users/steamuser/AppData/Roaming/Godot/app_userdata/Lust Arcanum/logs/godot2026-03-14T12.18.23.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/2178330/pfx/drive_c/users/steamuser/AppData/LocalLow/nupuryu/Daisenka/Player-prev.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/3526710/pfx/drive_c/users/steamuser/AppData/Local/Temp/Microsoft_.NET_Runtime_-_6.0.36_(x64)_20261209182820.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/3526710/pfx/drive_c/users/steamuser/AppData/Local/Temp/Microsoft_.NET_Runtime_-_6.0.36_(x64)_20261209182820_001_dotnet_hostfxr_6.0.36_win_x64.msi.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/3526710/pfx/drive_c/users/steamuser/AppData/Local/Temp/Microsoft_.NET_Runtime_-_6.0.36_(x64)_20261209182820_002_dotnet_host_6.0.36_win_x64.msi.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/3400350/pfx/drive_c/users/steamuser/AppData/Local/Temp/Anduo Games/Third Crisis Neon Nights/Crashes/Crash_2026-06-09_202608401/Player.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/3400350/pfx/drive_c/users/steamuser/AppData/Local/Temp/Anduo Games/Third Crisis Neon Nights/Crashes/Crash_2026-06-09_202531857/Player.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/1812820/pfx/drive_c/users/steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261115020820_001_vcRuntimeAdditional_x64.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/1812820/pfx/drive_c/users/steamuser/AppData/Local/Temp/dd_vcredist_x86_20261115020819_000_vcRuntimeMinimum_x86.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/1812820/pfx/drive_c/users/steamuser/AppData/Local/Temp/dd_vcredist_x86_20261115020819_001_vcRuntimeAdditional_x86.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/1812820/pfx/drive_c/users/steamuser/AppData/Local/Temp/dd_vcredist_x86_20261115020819.log
+/home/saberzero1/.local/share/Steam/steamapps/compatdata/1812820/pfx/drive_c/users/steamuser/AppData/Roaming/bitburner/logs/main.log
+/home/saberzero1/.local/share/godot/app_userdata/Chrono Gear- Warden of Time/logs/godot.log
+/home/saberzero1/.local/share/qBittorrent/logs/qbittorrent.log
+/home/saberzero1/.local/state/nvim/nvim.log
+/home/saberzero1/.local/state/btop.log
+/home/saberzero1/.local/state/NexusMods.App/Logs/nexusmods.app.slim.current.log
+/home/saberzero1/.local/state/NexusMods.App/Logs/nexusmods.app.main.current.log
+/home/saberzero1/.local/state/Larian Studios/Baldur's Gate 3/logs/network.2025-11-14T08-42-47-345960.log
+/home/saberzero1/.local/state/Larian Studios/Baldur's Gate 3/logs/gold.2025-11-14T08-42-47-346879.log
+/nix/store/cqifhrz38a85nfxhc0j7sbhi6a0ljngx-ghc-9.10.3-doc/share/doc/ghc/html/users_guide/.log
+/nix/store/pj5vsz70xki5ha7jswaw0vjxbiapsvjk-source/packages/storybook/debug-storybook.log
+/nix/store/5vdl76jg2gmgigviri9sikd7bz5f9r9z-source/packages/storybook/debug-storybook.log
+/nix/store/9k3fyqhx82d72hnpvk39jylhn4lf4rh8-ghc-9.10.3-doc/share/doc/ghc/html/users_guide/.log
+/nix/store/hzjki7c5yr4sqv1xfgbqr8ypg7v37zs1-ghc-9.10.3-doc/share/doc/ghc/html/users_guide/.log
+/nix/store/l1ywymgprq1z8krzflbpykdyx9s4f1v6-node-client-5.5.0/lib/node_modules/neovim/node_modules/simple-swizzle/node_modules/is-arrayish/yarn-error.log
+/nix/store/6q4n7ybfalyspinhji4bmy8rf7qkx4n5-tailwindcss-language-server-0.16.0/lib/tailwindcss-language-server/node_modules/.pnpm/spdx-satisfies@4.0.1/node_modules/spdx-satisfies/test.log
+/nix/store/6ajnnrv0kblbygccsawqzcbp4y1ww1gf-node-client-5.5.0/lib/node_modules/neovim/node_modules/simple-swizzle/node_modules/is-arrayish/yarn-error.log
+/nix/store/lkjcfvg5gd892bi1zxywh56wayr9sk98-pub-analyzer-10.1.0/test_fail.log
+/nix/store/maqv5c7s4rs0r50b08b3s9bjl4bq7gj4-node-client-5.4.0/lib/node_modules/neovim/node_modules/simple-swizzle/node_modules/is-arrayish/yarn-error.log
+/nix/store/q2pyda7hrwj0d5bpbd7wzwdhdnibzx45-tailwindcss-language-server-0.14.29/lib/tailwindcss-language-server/node_modules/.pnpm/spdx-satisfies@4.0.1/node_modules/spdx-satisfies/test.log
+/nix/store/c115c542xkl3q21nkrgm81l1xcndw9zd-mermaid-cli-11.16.0/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/@zenuml/core/firebase-debug.log
+/nix/store/lkjcfvg5gd892bi1zxywh56wayr9sk98-pub-analyzer-10.1.0/test_fail.log
