@@ -60,6 +60,19 @@ The `{1,5}` bug at first survived everything but the real files: the pieces had 
 exactly six hex digits (`'\U0001F600'` has eight, so is no char). `'\U01F600'`, `'\x123456'` and
 the like were added.
 
+A reviewer's planted bugs (each alone): `0h` with 12 hex digits, a nested `*/` searched from the
+`/*`'s second character, CR not ending a `//` comment, `0` dropped from a char's `[0Uux]`, `\b`
+dropped after `_`, and `[ \t]*` after the second `:` of a procedure definition were caught. Two
+survived:
+
+- `symbol`: `\[1-7]` followed by two octal digits taken as an octal escape (only `\0[0-7]{2}`
+  is one). The pieces had no backslash before a digit 1 to 7. `\177`, `\7`, `"\177 \701"`,
+  `"\101\7\00"` and `'\177'` were added; it is now caught by `char[0] > symbol[0]`,
+  `string[1] > symbol[0]` and random input (all three).
+- `string` (`quotedEnd`): the check for a backslash at the end of the text removed. Equivalent:
+  `isLineTerminator` of the missing character is false, so the step returns `k + 2`, past the
+  end, and the next step returns no match, as the check does. Not a bug.
+
 Odin has no case folding (no `i` flag anywhere) and no lookbehinds; the `\B` edge and the
 whitespace class took their place.
 
@@ -79,30 +92,61 @@ whitespace class took their place.
   (`odin-block`): 16k 24 ms, 64k 73 ms, 256k 249 ms (single cold runs). In the growth tests.
 - **Recorded, Prism's own rematch cascade (worse in Prism)**: one line of greedy openers of
   different kinds that swallow each other, so that each greedy match removes the previous one and
-  the earlier patterns are tried again on the rest:
+  the earlier patterns are tried again on the rest (CPU ms, one cold run each, a loaded machine):
 
-  | Unit repeated | 4k ours / Prism   | 16k ours / Prism     | 64k ours  |
-  | ------------- | ----------------- | -------------------- | --------- |
-  | `` "` ``      | 96 ms / 817 ms    | 1,676 ms / 49,673 ms | (not run) |
-  | `` `'" ``     | 39 ms / 329 ms    | 683 ms / 20,648 ms   | 14,505 ms |
-  | `` `"' ``     | 42 ms / 636 ms    | 884 ms / 54,658 ms   | 32,170 ms |
-  | `"'`          | 214 ms / 1,228 ms | (8k: 1,785 / 9,813)  | (not run) |
+  | Unit repeated | 4k ours / Prism | 8k ours / Prism | 16k ours | 32k ours |
+  | ------------- | --------------- | --------------- | -------- | -------- |
+  | `'"`          | 227 / 1,449     | 1,286 / 5,235   | 6,861    | 28,990   |
+  | `"'`          | 176 / 1,030     | 976 / 4,573     | 5,366    | 23,860   |
+  | `` '` ``      | 157 / 812       | 629 / 3,856     | 6,306    | 22,602   |
+  | `` `' ``      | 148 / 926       | 535 / 4,066     | 5,829    | 23,598   |
+  | `` `'\ ``     | 104 / 625       | 289 / 1,450     | 2,496    | 9,961    |
+  | ``\`'``       | 98 / 479        | 244 / 1,593     | 2,459    | 10,116   |
+  | `` "` ``      | 178 / 1,066     | 544 / 5,404     | 2,085    | 8,270    |
+  | `` `'" ``     | 100 / 917       | 266 / 3,181     | 955      | 3,598    |
+  | `` `"' ``     | 106 / 771       | 276 / 2,953     | 830      | 3,717    |
 
-  Prism grows about 60x for 4x the text (cubic), ours about 17x (quadratic). A profile of ours
-  (`"'` at 8k, `` "` `` at 16k) is the engine's rematch loop (`matchGrammar`, list removal) and
+  Prism grows about 4x to 5x for 2x the text (cubic). Ours is quadratic in the end (about 4x from
+  16k to 32k), but the units with a `'` grow 40x to 60x from 4k to 16k: most of it between 8k and
+  16k (5x to 10x), where the engine's rematch lists and the garbage collector get expensive.
+  Prism stays 4x to 10x slower wherever both were measured. A profile of ours (`'"` at 16k,
+  `"'` at 8k, `` "` `` at 16k) is the engine's rematch loop (`matchGrammar`, list removal) and
   the garbage collector, 80% or more; the matchers are constant time per call there (a char is
   at most ten characters, the `"` body is memoized, backticks are looked up). Making it linear
   needs a change to the shared engine (or a single-pass stage for Odin), not to this module. They
   need a whole file on one line of nothing but quotes of different kinds.
 
-- Everything else probed (each piece, the growth search's pairs and triples, and by hand: string
-  openers before comment openers, unclosed strings and comments before other openers, at 4k to
-  256k) is linear.
+- **Recorded, the same cascade with block comments (quadratic in both, ours about 2x slower)**:
+  one line of `*/*/"` repeated. Each `/*/"*/` is a block comment, and the `"` before it opens a
+  greedy string `"*/*/"` that overlaps it: the string removes the comment and the patterns run
+  again on the rest, one comment and string at a time. Also `"*/*/`, `*/"*/`, `*/*/"\` and the
+  raw-string form ``*/`*/``. CPU ms, ours / Prism:
+
+  | Unit repeated | 4k      | 16k       | 64k           |
+  | ------------- | ------- | --------- | ------------- |
+  | `*/*/"`       | 96 / 27 | 507 / 250 | 5,381 / 2,964 |
+  | `"*/*/`       | 83 / 32 | 476 / 235 | 5,438 / 3,015 |
+  | `*/"*/`       | 92 / 30 | 586 / 247 |               |
+  | `*/*/"\`      | 78 / 20 | 378 / 183 |               |
+  | ``*/`*/``     | 85 / 28 | 512 / 216 |               |
+
+  A profile (`*/*/"` at 32k) is again `matchGrammar` and the lookups it makes per rematch
+  (`nextOccurrence`, each constant time): the number of rematches is quadratic, as in Prism. The
+  growth tests can't hold it (Prism is quadratic too, ours no worse in growth); linear needs the
+  same engine change. It needs a whole line of comment closers and quotes.
+
+- Everything else probed (each piece, the growth search's pairs and triples, and by hand:
+  unclosed strings and comments before other openers, at 4k to 256k) is linear.
 
 ## Speed
 
 `scripts/check-language.ts odin` (235 files, 1.45M characters):
 `{"coldMs":{"ours":131.1,"prism":80},"warmMs":{"ours":78.3,"prism":58.3},"warmRatio":1.34}`.
+After the review (a loaded machine):
+`{"coldMs":{"ours":433.5,"prism":216.6},"warmMs":{"ours":142.7,"prism":103.8},"warmRatio":1.37}`.
+Its growth search then listed a few units (`}`, `{`, `'\u00e9'`, `.5\177&`) at 8x to 10x
+between 4k and 16k, all at 6 ms or less: timed at 16k, 64k and 256k (best of five) they grow 4x
+to 7x per step (`}` 11, 17, 113 ms), linear with collector noise.
 
 ## Corpus
 
@@ -112,6 +156,8 @@ other `.odin` files).
 
 ## For a reviewer
 
-- The cascade table above: those inputs are quadratic in ours (cubic in Prism).
+- The two cascade tables above: the quote cascades are quadratic in ours (with a steep step
+  between 8k and 16k) and cubic in Prism; the comment/string cascade is quadratic in both, ours
+  about 2x slower.
 - `number`'s backtracking analysis (`decimalEnd`, `tailEnd`) argues that only the longest digit
   runs can succeed; the fuzz checks it against the regex, with the planted bugs above.
