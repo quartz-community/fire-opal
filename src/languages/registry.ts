@@ -26,6 +26,7 @@ import { definition as lang_cmake } from "./cmake";
 import { definition as lang_cobol } from "./cobol";
 import { definition as lang_csp } from "./csp";
 import { definition as lang_csv } from "./csv";
+import { definition as lang_cue } from "./cue";
 import { definition as lang_cypher } from "./cypher";
 import { definition as lang_dax } from "./dax";
 import { definition as lang_dhall } from "./dhall";
@@ -212,6 +213,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["cobol"], definition: lang_cobol },
   { names: ["csp"], definition: lang_csp },
   { names: ["csv"], definition: lang_csv },
+  { names: ["cue"], definition: lang_cue },
   { names: ["cypher"], definition: lang_cypher },
   { names: ["dax"], definition: lang_dax },
   { names: ["dhall"], definition: lang_dhall },
