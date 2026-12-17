@@ -25777,5 +25777,615 @@
         "Magistrale/Primo Anno/Architetture Dati/ese/neo4j/3/query.cyp"
       ]
     }
+  ],
+  "puppet": [
+    {
+      "repo": "vagrantpress/vagrantpress",
+      "sha": "73ee80b86bac04dfefc0084e6767bf45e0401263",
+      "paths": [
+        "puppet/manifests/init.pp",
+        "puppet/modules/apache2/manifests/init.pp",
+        "puppet/modules/composer/manifests/init.pp",
+        "puppet/modules/git/manifests/init.pp",
+        "puppet/modules/mariadb/manifests/init.pp",
+        "puppet/modules/php5/manifests/init.pp",
+        "puppet/modules/php7/manifests/init.pp",
+        "puppet/modules/phpmyadmin/manifests/init.pp",
+        "puppet/modules/phpqa/manifests/init.pp",
+        "puppet/modules/subversion/manifests/init.pp"
+      ]
+    },
+    {
+      "repo": "turbot/steampipe-mod-aws-compliance",
+      "sha": "c652ac6e183e31be662b9b0b4dbc2b29f21e2e4a",
+      "paths": [
+        "acsc_essential_eight/acsc_essential_eight.pp",
+        "all_controls/networkfirewall.pp",
+        "cis_v130/section_3.pp",
+        "conformance_pack/appsync.pp",
+        "conformance_pack/s3.pp",
+        "foundational_security/acm.pp",
+        "foundational_security/ssm.pp",
+        "hipaa_final_omnibus_security_rule_2013/164_314/164_314_b_2.pp",
+        "nist_800_171_rev_2/ra.pp",
+        "nydfs_23/500_08.pp"
+      ]
+    },
+    {
+      "repo": "jordansissel/puppet-examples",
+      "sha": "79c7a86e25cb2c1e4d1a54ee1c541c78fb13c73c",
+      "paths": [
+        "disks-and-directories/manifests/site.pp",
+        "disks-and-directories/modules/hadoop/manifests/basedir.pp",
+        "disks-and-directories/modules/hadoop/manifests/disk.pp",
+        "exported-expiration/manifests/site.pp",
+        "exported-expiration/modules/example/manifests/expiringhost.pp",
+        "exported-expiration/modules/example/manifests/exported/expiringhost.pp",
+        "inheritless-override/example.pp",
+        "masterless/manifests/site.pp",
+        "masterless/modules/os/manifests/init.pp",
+        "nodeless-puppet/manifests/site.pp"
+      ]
+    },
+    {
+      "repo": "FOSSASIA-Web/mw-vagrant-temp",
+      "sha": "cd1fa97c49c6b6423729aea1d08c2e71b53e8b2f",
+      "paths": [
+        "puppet/manifests/site.pp",
+        "puppet/modules/apache/manifests/mod/wsgi_py3.pp",
+        "puppet/modules/git/manifests/install.pp",
+        "puppet/modules/motd/manifests/init.pp",
+        "puppet/modules/role/manifests/babel.pp",
+        "puppet/modules/role/manifests/geodata.pp",
+        "puppet/modules/role/manifests/mathoid.pp",
+        "puppet/modules/role/manifests/poolcounter.pp",
+        "puppet/modules/role/manifests/torblock.pp",
+        "puppet/modules/ruby/manifests/default.pp"
+      ]
+    },
+    {
+      "repo": "puppetlabs/puppetlabs-apache",
+      "sha": "a12dbe0aa0be6134f95b3976d2d669d58834bf4f",
+      "paths": [
+        "examples/apache.pp",
+        "manifests/balancer.pp",
+        "manifests/mod/auth_basic.pp",
+        "manifests/mod/autoindex.pp",
+        "manifests/mod/dumpio.pp",
+        "manifests/mod/jk.pp",
+        "manifests/mod/pagespeed.pp",
+        "manifests/mod/proxy_wstunnel.pp",
+        "manifests/mod/suexec.pp",
+        "manifests/params.pp"
+      ]
+    },
+    {
+      "repo": "dev-sec/puppet-os-hardening",
+      "sha": "b7bc6c31e4a5155db5a86e3dd375b743fe988d9e",
+      "paths": [
+        "manifests/blacklist_files.pp",
+        "manifests/grub.pp",
+        "manifests/init.pp",
+        "manifests/limits.pp",
+        "manifests/login_defs.pp",
+        "manifests/minimize_access.pp",
+        "manifests/modules.pp",
+        "manifests/pam.pp",
+        "manifests/profile.pp",
+        "manifests/securetty.pp"
+      ]
+    },
+    {
+      "repo": "hilverd/vagrant-ubuntu-oracle-xe",
+      "sha": "af2dc5c0874d5b0629b1e718fb579263807924b4",
+      "paths": ["manifests/base.pp", "modules/oracle/manifests/init.pp"]
+    },
+    {
+      "repo": "wikimedia/operations-puppet",
+      "sha": "af682a99f0c0145354b0e2e06268cf79f672065d",
+      "paths": [
+        "manifests/realm.pp",
+        "modules/diffscan/manifests/instance.pp",
+        "modules/keyholder/manifests/agent.pp",
+        "modules/openstack/manifests/nova/fullstack/service.pp",
+        "modules/profile/manifests/crm.pp",
+        "modules/profile/manifests/mediawiki/maintenance/refreshlinks.pp",
+        "modules/profile/manifests/puppetserver/volatile.pp",
+        "modules/prometheus/manifests/node_intel_microcode.pp",
+        "modules/role/manifests/mediabackup/new_storage.pp",
+        "modules/systemd/types/timer/datetime.pp"
+      ]
+    },
+    {
+      "repo": "irmantas/symfony2-vagrant",
+      "sha": "971615eff089e0535e7b3cc76d63b9ef8e296fe7",
+      "paths": ["puppet/manifests/default.pp"]
+    },
+    {
+      "repo": "blt04/puppet-rvm",
+      "sha": "6b5591f297b1a46fc19e110e9c1031d80a326dce",
+      "paths": [
+        "Modulefile",
+        "manifests/dependencies.pp",
+        "manifests/dependencies/centos.pp",
+        "manifests/dependencies/oraclelinux.pp",
+        "manifests/dependencies/ubuntu.pp",
+        "manifests/init.pp",
+        "manifests/passenger/apache.pp",
+        "manifests/passenger/apache/centos/post.pp",
+        "manifests/passenger/apache/centos/pre.pp",
+        "manifests/passenger/apache/ubuntu/post.pp"
+      ]
+    },
+    {
+      "repo": "TryGhost/Ghost-Vagrant",
+      "sha": "3c89fbd0973551e403368cb76ae14890e4b66447",
+      "paths": [
+        "manifests/base.pp",
+        "site-modules/ghost/manifests/casperjs.pp",
+        "site-modules/ghost/manifests/essentials.pp",
+        "site-modules/ghost/manifests/init.pp",
+        "site-modules/ghost/manifests/mysql.pp",
+        "site-modules/ghost/manifests/nginx.pp",
+        "site-modules/ghost/manifests/nvm.pp",
+        "site-modules/ghost/manifests/postgresql.pp",
+        "site-modules/ghost/manifests/upstart.pp"
+      ]
+    },
+    {
+      "repo": "elasticdog/puppet-sandbox",
+      "sha": "818f7878937136808d5ffb88fb9aa6b7adde4b93",
+      "paths": [
+        "modules/helloworld/manifests/init.pp",
+        "provision/manifests/default.pp",
+        "provision/modules/networking/manifests/init.pp",
+        "provision/modules/puppet/files/nodes.pp",
+        "provision/modules/puppet/files/site.pp",
+        "provision/modules/puppet/manifests/apt_pin.pp",
+        "provision/modules/puppet/manifests/init.pp",
+        "provision/modules/puppet/manifests/params.pp",
+        "provision/modules/puppet/manifests/server.pp",
+        "provision/modules/repos/manifests/apt.pp"
+      ]
+    },
+    {
+      "repo": "cmoore4/phalcon-rest",
+      "sha": "ceb4cee9e4b278e8fae8a0b2658009580320a22b",
+      "paths": [
+        "vagrant-phalcon-rest/manifests/default.pp",
+        "vagrant-phalcon-rest/modules/apache/tests/vhost.pp",
+        "vagrant-phalcon-rest/modules/apt/manifests/release.pp",
+        "vagrant-phalcon-rest/modules/apt/tests/release.pp",
+        "vagrant-phalcon-rest/modules/git/tests/init.pp",
+        "vagrant-phalcon-rest/modules/php/manifests/augeas.pp",
+        "vagrant-phalcon-rest/modules/php/manifests/pecl/module.pp",
+        "vagrant-phalcon-rest/modules/puppi/manifests/init.pp",
+        "vagrant-phalcon-rest/modules/puppi/manifests/project/git.pp",
+        "vagrant-phalcon-rest/modules/puppi/manifests/todo.pp"
+      ]
+    },
+    {
+      "repo": "MarcelloDuarte/hexagonal-symfony",
+      "sha": "6524566160d34d4d43ec0a9acc1aff2a2451a370",
+      "paths": [
+        "manifests/default.pp",
+        "modules/apt/manifests/backports.pp",
+        "modules/apt/tests/builddep.pp",
+        "modules/mysql/manifests/backup.pp",
+        "modules/mysql/tests/backup.pp",
+        "modules/php/manifests/ini.pp",
+        "modules/puppi/manifests/dependencies.pp",
+        "modules/puppi/manifests/netinstall.pp",
+        "modules/puppi/manifests/project/y4maven.pp",
+        "modules/stdlib/tests/has_ip_address.pp"
+      ]
+    },
+    {
+      "repo": "goodrobots/maverick",
+      "sha": "d99aa431b51c8e2df1e5f0830fbe33f84a5adf8c",
+      "paths": [
+        "manifests/custom-modules/sample_sitl_swarm/manifests/init.pp",
+        "manifests/maverick-modules/maverick_vision/manifests/init.pp",
+        "manifests/puppet-modules/apache/manifests/mod/geoip.pp",
+        "manifests/puppet-modules/apt/examples/unattended_upgrades.pp",
+        "manifests/puppet-modules/collectd/manifests/plugin/amqp1.pp",
+        "manifests/puppet-modules/collectd/manifests/plugin/postgresql/query.pp",
+        "manifests/puppet-modules/collectd/types/table/result.pp",
+        "manifests/puppet-modules/lm_sensors/manifests/chipset.pp",
+        "manifests/puppet-modules/openldap/manifests/server/globalconf.pp",
+        "manifests/puppet-modules/stdlib/types/compat/string.pp"
+      ]
+    }
+  ],
+  "rego": [
+    {
+      "repo": "Checkmarx/kics",
+      "sha": "65ff306ad2d7322e73c4a91940b9df46d103f326",
+      "paths": [
+        "assets/libraries/ansible.rego",
+        "assets/queries/ansible/config/privilege_escalation_using_become_plugin_in_defaults/query.rego",
+        "assets/queries/cloudFormation/aws/ec2_sensitive_port_is_publicly_exposed/query.rego",
+        "assets/queries/cloudFormation/aws_bom/kinesis/query.rego",
+        "assets/queries/k8s/image_without_digest/query.rego",
+        "assets/queries/openAPI/3.0/parameter_object_incorrect_ref/query.rego",
+        "assets/queries/terraform/alicloud/rds_instance_tde_status_disabled/query.rego",
+        "assets/queries/terraform/aws/iam_user_with_access_to_console/query.rego",
+        "assets/queries/terraform/azure/aks_private_cluster_disabled/query.rego",
+        "assets/queries/terraform/gcp/logs_and_alerts_missing_custom_role_changes/query.rego"
+      ]
+    },
+    {
+      "repo": "Azure/azure-policy",
+      "sha": "f00a11fea9d0ed9db48f9eed7d1fa04ff7a9810e",
+      "paths": [
+        "built-in-references/KubernetesService/container-allowed-images/limited-preview/gatekeeperpolicy.rego",
+        "built-in-references/KubernetesService/container-allowed-ports/limited-preview/gatekeeperpolicy.rego",
+        "built-in-references/KubernetesService/container-no-privilege/limited-preview/gatekeeperpolicy.rego",
+        "built-in-references/KubernetesService/container-resource-limits/limited-preview/gatekeeperpolicy.rego",
+        "built-in-references/KubernetesService/ingress-hostnames-conflict/limited-preview/gatekeeperpolicy.rego",
+        "built-in-references/KubernetesService/ingress-https-only/limited-preview/gatekeeperpolicy.rego",
+        "built-in-references/KubernetesService/loadbalancer-no-publicips/limited-preview/gatekeeperpolicy.rego",
+        "built-in-references/KubernetesService/pod-enforce-labels/limited-preview/gatekeeperpolicy.rego",
+        "built-in-references/KubernetesService/service-allowed-ports/limited-preview/gatekeeperpolicy.rego"
+      ]
+    },
+    {
+      "repo": "fugue/regula",
+      "sha": "259c10a6a746e3c1eb84857d9f548cca463034af",
+      "paths": [
+        "rego/conftest/regula.rego",
+        "rego/rules/arm/postgresql/connection_throttling.rego",
+        "rego/rules/tf/aws/cloudtrail/log_validation.rego",
+        "rego/rules/tf/aws/security_groups/ingress_2379.rego",
+        "rego/rules/tf/azurerm/storage/network_access_trust_microsoft.rego",
+        "rego/tests/lib/fugue_resource_view_arm_test.rego",
+        "rego/tests/rules/arm/postgresql/no_inbound_all_test.rego",
+        "rego/tests/rules/cfn/s3/block_public_access_test.rego",
+        "rego/tests/rules/k8s/host_network_namespace/inputs/valid_example_yaml.rego",
+        "rego/tests/rules/tf/aws/security_group/inputs/ingress_anywhere_infra_tf.rego"
+      ]
+    },
+    {
+      "repo": "Azure/Community-Policy",
+      "sha": "85ab276bb4b75094792637c035697313f968212c",
+      "paths": [
+        "policyDefinitions/Kubernetes/allowed-external-ips/rego/src.rego",
+        "policyDefinitions/Kubernetes/allowed-host-paths/rego/src.rego",
+        "policyDefinitions/Kubernetes/allowed-proc-mount-types/rego/src.rego",
+        "policyDefinitions/Kubernetes/allowed-seccomp-profiles/rego/src.rego",
+        "policyDefinitions/Kubernetes/allowed-users/rego/src.rego",
+        "policyDefinitions/Kubernetes/allowed-volume-types/rego/src.rego",
+        "policyDefinitions/Kubernetes/container-allowed-capabilities/rego/src.rego",
+        "policyDefinitions/Kubernetes/container-disallowed-capabilities/rego/src.rego",
+        "policyDefinitions/Kubernetes/enforce-apparmor-profile/rego/src.rego",
+        "policyDefinitions/Kubernetes/flexvolume-drivers/rego/src.rego"
+      ]
+    },
+    {
+      "repo": "open-policy-agent/gatekeeper-library",
+      "sha": "f4600c5c3b520f7285d7e430b013eb0eac51605a",
+      "paths": [
+        "src/general/allowedrepos/src.rego",
+        "src/general/block-wildcard-ingress/src_test.rego",
+        "src/general/disallowanonymous/src_test.rego",
+        "src/general/externalip/src_test.rego",
+        "src/general/requiredannotations/src.rego",
+        "src/general/verifydeprecatedapi/src_test.rego",
+        "src/pod-security-policy/flexvolume-drivers/src_test.rego",
+        "src/pod-security-policy/host-network-ports/lib_exempt_container.rego",
+        "src/pod-security-policy/privileged-containers/src_test.rego",
+        "src/pod-security-policy/seccompv2/src_test.rego"
+      ]
+    },
+    {
+      "repo": "gbrindisi/dockerfile-security",
+      "sha": "831cb881ddff0e6b8f47a2473c10ec224cf940e4",
+      "paths": ["dockerfile-security.rego"]
+    },
+    {
+      "repo": "scribe-public/gitgat",
+      "sha": "7075e94a9064131e3e19bd2eb91194c2aa40a3c8",
+      "paths": [
+        "github/admins.rego",
+        "github/commits.rego",
+        "github/github.rego",
+        "github/repos.rego",
+        "github/state/admins.rego",
+        "github/state/deploy_keys.rego",
+        "github/state/teams.rego",
+        "github/test/commits.rego",
+        "github/test/repos.rego",
+        "github/test/utils.rego"
+      ]
+    },
+    {
+      "repo": "Cigna/confectionery",
+      "sha": "32ecb2817980b72d0466563e2147cba2107d1bd8",
+      "paths": [
+        "examples/code-snippets/display_deny_resource.rego",
+        "rules/terraform/aws/eks/eks_version.rego",
+        "rules/terraform/aws/rds/rds_publicly_accessible.rego",
+        "rules/terraform/aws/vpc/vpc_igw_creation_block.rego",
+        "rules/terraform/azure/log-analytics/log_analytics_disable_internet_queries.rego",
+        "rules/terraform/utilities/regula/lib/cfn/lambda_library.rego",
+        "test-files/terraform/aws/cloudtrail/cloudtrail_creation_test.rego",
+        "test-files/terraform/aws/load-balancer/alb_access_logs_test.rego",
+        "test-files/terraform/aws/security-group/security_group_ingress_port_range_test.rego",
+        "test-files/terraform/azure/front-door/front_door_waf_enabled_test.rego"
+      ]
+    },
+    {
+      "repo": "ashpearce/GRC-Playground",
+      "sha": "6d6eb61055218fd845f41e4a4e67df999a855808",
+      "paths": [
+        "Policy-As-Code/IAM-Policy-Audits/policy/iam.rego",
+        "Policy-As-Code/Lab 01-Deny-Public-S3/deny-public-s3.rego",
+        "Policy-As-Code/Lab 02-Block-Open-Security-Groups/policy/deny-open-sg.rego",
+        "Policy-As-Code/ac-12/ac-12.rego"
+      ]
+    },
+    {
+      "repo": "Scalr/sample-tf-opa-policies",
+      "sha": "b13e045616000a658c69d821e5749f5534815380",
+      "paths": [
+        "aws/enforce_aws_iam_and_workspace/enforce_aws_iam_and_workspace.rego",
+        "aws/enforce_ebs_del_on_term/enforce_ebs_del_on_term.rego",
+        "aws/enforce_kms_key_names/enforce_kms_key_names.rego",
+        "aws/enforce_s3_buckets_encryption/enforce_s3_buckets_encryption.rego",
+        "cost/limit_monthly_cost/limit_monthly_cost.rego",
+        "management/denied_provisioners/denied_provisioners.rego",
+        "management/instance_types/instance_types.rego",
+        "management/whitelist_ami_mock/whitelist_ami.rego",
+        "management/workspace_name/workspace_name.rego",
+        "modules/required_modules/required_modules.rego"
+      ]
+    },
+    {
+      "repo": "fluxcd/multi-tenancy",
+      "sha": "2a5c9dae9eb97f5681da4d29f80bea1ceb00ea4c",
+      "paths": [".github/policy/kubernetes.rego", ".github/policy/rules.rego"]
+    },
+    {
+      "repo": "raspbernetes/k8s-security-policies",
+      "sha": "39e822e5dc6c19adb50bdb123dec6b8b3cba5ca8",
+      "paths": [
+        "policies/CIS.1.2.1/CIS.1.2.1.rego",
+        "policies/CIS.1.2.15/CIS.1.2.15.rego",
+        "policies/CIS.1.2.3/CIS.1.2.3.rego",
+        "policies/CIS.1.2.9/CIS.1.2.9.rego",
+        "policies/CIS.1.3.6/CIS.1.3.6.rego",
+        "policies/CIS.2.3/CIS.2.3.rego",
+        "policies/CIS.5.1.2/CIS.5.1.2.rego",
+        "policies/CIS.5.2.3/CIS.5.2.3.rego",
+        "policies/K.SEC.02/K.SEC.02.rego",
+        "policies/K.SEC.08/K.SEC.08.rego"
+      ]
+    },
+    {
+      "repo": "trustoncloud/threatmodel-for-aws-s3",
+      "sha": "e5ff895f200ef5b88ebd679d1a96ac7f6b571a7f",
+      "paths": [
+        "wiz_custom_rules/Cloud_Configuration_Rules/S3.C106_C110_allowlist/cloud/access_point_restriction.rego",
+        "wiz_custom_rules/Cloud_Configuration_Rules/S3.C134_C87_allowlist/cloud/replication_source_check.rego",
+        "wiz_custom_rules/Cloud_Configuration_Rules/S3.C135_C95_allowlist/terraform/notification_receiver_check.rego",
+        "wiz_custom_rules/Cloud_Configuration_Rules/S3.C138_C92_allowlist/cloud/replication_role_check.rego",
+        "wiz_custom_rules/Cloud_Configuration_Rules/S3.C150_C151_allowlist/terraform/bucket_policy_principal_check.rego",
+        "wiz_custom_rules/Cloud_Configuration_Rules/S3.C167_C168_allowlist/cloud/ssec_conditional_blocking.rego",
+        "wiz_custom_rules/Cloud_Configuration_Rules/S3.C174_C177_universal/cloud/account_regional_namespace.rego",
+        "wiz_custom_rules/Cloud_Configuration_Rules/S3.C19_C20_universal/terraform/vpc_endpoint_org_restriction.rego",
+        "wiz_custom_rules/Cloud_Configuration_Rules/S3.C34_C36_universal/terraform/vpc_endpoint_block_public_acl.rego",
+        "wiz_custom_rules/Cloud_Configuration_Rules/S3.C66_C67_allowlist/cloud/bucket_enforce_kms_key.rego"
+      ]
+    },
+    {
+      "repo": "krishph/secure-k8s-cicd",
+      "sha": "cc283adb08dbf06f6a5ee7f8768a29718531dfb0",
+      "paths": ["policies/kubernetes.rego", "policies/kubernetes_test.rego"]
+    },
+    {
+      "repo": "ossf/alpha-omega",
+      "sha": "e6810a20d10619ad13b782f396c3f918ff05faf5",
+      "paths": [
+        "omega/oaf/omega/assertion/policy/builtin/autogenerated/cwe/cwe-1004.rego",
+        "omega/oaf/omega/assertion/policy/builtin/autogenerated/cwe/cwe-1115.rego",
+        "omega/oaf/omega/assertion/policy/builtin/autogenerated/cwe/cwe-1277.rego",
+        "omega/oaf/omega/assertion/policy/builtin/autogenerated/cwe/cwe-154.rego",
+        "omega/oaf/omega/assertion/policy/builtin/autogenerated/cwe/cwe-257.rego",
+        "omega/oaf/omega/assertion/policy/builtin/autogenerated/cwe/cwe-348.rego",
+        "omega/oaf/omega/assertion/policy/builtin/autogenerated/cwe/cwe-454.rego",
+        "omega/oaf/omega/assertion/policy/builtin/autogenerated/cwe/cwe-554.rego",
+        "omega/oaf/omega/assertion/policy/builtin/autogenerated/cwe/cwe-652.rego",
+        "omega/oaf/omega/assertion/policy/builtin/autogenerated/cwe/cwe-788.rego"
+      ]
+    }
+  ],
+  "wgsl": [
+    {
+      "repo": "alphastrata/shadplay",
+      "sha": "06bd3b23caeebfdb1f0595e0304656973d26dc5f",
+      "paths": ["all_wgsl.wgsl", "assets/shaders/myshader.wgsl", "assets/shaders/myshader_2d.wgsl"]
+    },
+    {
+      "repo": "PistonDevelopers/piston-examples",
+      "sha": "22fab7690df7be0ac147800412310cf8d8ca3124",
+      "paths": ["assets/basic_shading.wgsl", "assets/colored_cube.wgsl"]
+    },
+    {
+      "repo": "chenmozhijin/NijiLucid",
+      "sha": "1c9309bac94c991848c1b501eb34ce6642afdabf",
+      "paths": [
+        "src/core/shared-effects/shaders/downscale-fragment.wgsl",
+        "src/engines/acnet/generated/acnet_f8b8_box_hdn/shaders/stage8.tiled.wgsl",
+        "src/engines/acnet/generated/arnet_f8b16_box_hdn/shaders/stage2.wgsl",
+        "src/engines/acnet/generated/arnet_f8b32_box/shaders/stage102.wgsl",
+        "src/engines/acnet/generated/arnet_f8b32_hdn/shaders/stage101.wgsl",
+        "src/engines/acnet/generated/arnet_f8b64/shaders/stage221.wgsl",
+        "src/engines/acnet/generated/arnet_f8b64_box/shaders/stage226.wgsl",
+        "src/engines/acnet/generated/arnet_f8b64_box_hdn/shaders/stage230.wgsl",
+        "src/engines/acnet/generated/arnet_f8b64_hdn/shaders/stage235.wgsl",
+        "src/engines/anime4k/pipelines/restore/CNNL/shaders/conv2d1tf1.wgsl"
+      ]
+    },
+    {
+      "repo": "Anime4KWebBoost/Anime4K-WebGPU",
+      "sha": "ad1ef0c010fd0d69371d0e2a340ab1bffc38d24b",
+      "paths": [
+        "src/pipelines/deblur/DoG/shaders/deblurDoGApply.wgsl",
+        "src/pipelines/restore/CNNSoftM/shaders/output.wgsl",
+        "src/pipelines/restore/CNNUL/shaders/conv2d4tf1.wgsl",
+        "src/pipelines/restore/CNNVL/shaders/conv2d7tf1.wgsl",
+        "src/pipelines/upscale/CNNx2M/shaders/conv2dlasttf.wgsl",
+        "src/pipelines/upscale/CNNx2VL/shaders/conv2d2tf.wgsl",
+        "src/pipelines/upscale/DenoiseCNNx2VL/shaders/conv2dlasttf1.wgsl",
+        "src/pipelines/upscale/GANx3L/shaders/conv2d9tf0.wgsl",
+        "src/pipelines/upscale/GANx4UUL/shaders/conv2d16tf.wgsl",
+        "src/pipelines/upscale/GANx4UUL/shaders/conv2d3tf1.wgsl"
+      ]
+    },
+    {
+      "repo": "Ludicon/spark.js",
+      "sha": "b9ea643a08cb9eef3a9ddc64564089bdd6fd0daf",
+      "paths": [
+        "src/shaders/spark_astc_rgb.wgsl",
+        "src/shaders/spark_astc_rgba.wgsl",
+        "src/shaders/spark_bc1_rgb.wgsl",
+        "src/shaders/spark_bc4_r.wgsl",
+        "src/shaders/spark_bc5_rg.wgsl",
+        "src/shaders/spark_bc7_rgb.wgsl",
+        "src/shaders/spark_bc7_rgba.wgsl",
+        "src/shaders/spark_eac_r.wgsl",
+        "src/shaders/spark_eac_rg.wgsl",
+        "src/shaders/spark_etc2_rgb.wgsl"
+      ]
+    },
+    {
+      "repo": "octopus7/rustlab",
+      "sha": "87ede4ee19c52bc41bd80ef0ffe1dff2d383757a",
+      "paths": [
+        "sfxlab/effects/absolution/effect.wgsl",
+        "sfxlab/effects/catalyst-flare/effect.wgsl",
+        "sfxlab/effects/dream-kite/effect.wgsl",
+        "sfxlab/effects/geode-heart/effect.wgsl",
+        "sfxlab/effects/koi-current/effect.wgsl",
+        "sfxlab/effects/muse-box/effect.wgsl",
+        "sfxlab/effects/prism-drake/effect.wgsl",
+        "sfxlab/effects/seed-barrier/effect.wgsl",
+        "sfxlab/effects/starling-flock/effect.wgsl",
+        "sfxlab/effects/torch-ii/effect.wgsl"
+      ]
+    },
+    {
+      "repo": "FL33TW00D/wgpu-mm",
+      "sha": "3b08e2d0935ad70b5366272ffe05afd99ea193eb",
+      "paths": [
+        "raw_tfjs_gemm.wgsl",
+        "shaders/gemv/gemv_2.wgsl",
+        "shaders/hgemm/hgemm_1.wgsl",
+        "shaders/hgemv/hgemv_1.wgsl",
+        "shaders/qgemm/qgemm_int8_tiled.wgsl",
+        "shaders/sgemm/bram.wgsl",
+        "shaders/sgemm/gemm_macro.wgsl",
+        "shaders/sgemm/sgemm_1.wgsl",
+        "shaders/sgemm/sgemm_3.wgsl",
+        "shaders/sgemm/sgemm_6.wgsl"
+      ]
+    },
+    {
+      "repo": "kirillsurkov/bevy-clipmap",
+      "sha": "9758aea85694b2260c0279aa4157183f9abfc5a7",
+      "paths": ["src/terrain.wgsl"]
+    },
+    {
+      "repo": "bonsairobo/bevy_triplanar_splatting",
+      "sha": "6a080bf6fab037ab37f8af773e5b17e40a451526",
+      "paths": [
+        "src/shaders/biplanar.wgsl",
+        "src/shaders/triplanar.wgsl",
+        "src/shaders/triplanar_material_frag.wgsl",
+        "src/shaders/triplanar_material_vert.wgsl"
+      ]
+    },
+    {
+      "repo": "Lowband21/bevy_audioviz",
+      "sha": "fe903b499b31cbfb13d05635300e09d51b3cdebe",
+      "paths": [
+        "assets/shaders/bar_fragment.wgsl",
+        "assets/shaders/polygon_fragment.wgsl",
+        "assets/shaders/wave_fragment.wgsl",
+        "exports/linux/assets/shaders/audio_vertex.wgsl",
+        "exports/linux/assets/shaders/polygon_fragment.wgsl",
+        "exports/macos/BevyAudioviz.app/Contents/MacOS/assets/shaders/audio_fragment.wgsl",
+        "exports/macos/BevyAudioviz.app/Contents/MacOS/assets/shaders/circle_split_fragment.wgsl",
+        "exports/macos/BevyAudioviz.app/Contents/MacOS/assets/shaders/string_fragment.wgsl",
+        "exports/windows/assets/shaders/audio_vertex.wgsl",
+        "exports/windows/assets/shaders/polygon_fragment.wgsl"
+      ]
+    },
+    {
+      "repo": "byronzr/learn_bevy",
+      "sha": "1e9e609f351f70ca922b2f1068380fb404af97e3",
+      "paths": [
+        "assets/shaders/custom/annulus.wgsl",
+        "assets/shaders/custom/dither.wgsl",
+        "assets/shaders/custom/effect_01.wgsl",
+        "assets/shaders/custom/effect_02.wgsl",
+        "assets/shaders/custom/effect_03.wgsl",
+        "assets/shaders/custom/effect_04.wgsl",
+        "assets/shaders/custom/effect_05.wgsl",
+        "assets/shaders/custom/effect_06.wgsl",
+        "assets/shaders/custom/noise_distortion_1d.wgsl",
+        "assets/shaders/custom/noise_distortion_2d.wgsl"
+      ]
+    },
+    {
+      "repo": "Gold18K/WebGPU-WGSL-64bit-BigInt",
+      "sha": "3af5e4ed0ea6f44be2d331966749e6166127164c",
+      "paths": [
+        "src/2^06 (64bit).wgsl",
+        "src/2^07 (128bit).wgsl",
+        "src/2^08 (256bit).wgsl",
+        "src/2^09 (512bit).wgsl",
+        "src/2^10 (1024bit).wgsl",
+        "src/2^11 (2048bit).wgsl",
+        "src/2^12 (4096bit).wgsl",
+        "src/2^13 (8192bit).wgsl",
+        "src/2^14 (16384bit).wgsl",
+        "src/2^15 (32768bit).wgsl"
+      ]
+    },
+    {
+      "repo": "kaosat-dev/bevy-fun-examples",
+      "sha": "ab0ccb44db8f8266a10d83e283827b882b78b17e",
+      "paths": ["assets/shaders/fish-wave.wgsl"]
+    },
+    {
+      "repo": "schani/winword-shader",
+      "sha": "b47f17ff7e58d8a29243b45b65cd8e654115103f",
+      "paths": [
+        "shaders/common.wgsl",
+        "shaders/fonts.wgsl",
+        "shaders/init.wgsl",
+        "shaders/layout.wgsl",
+        "shaders/pdf_export.wgsl",
+        "shaders/render.wgsl",
+        "shaders/update.wgsl"
+      ]
+    },
+    {
+      "repo": "sinchichou/WGFX",
+      "sha": "0aed126915785fa6d00b5196d0051d7e0ac4d64c",
+      "paths": [
+        "effects/Anime4K/Anime4K_3D_AA_Upscale_US.wgsl",
+        "effects/Anime4K/Anime4K_Restore_Soft_VL.wgsl",
+        "effects/CAS/CAS.wgsl",
+        "effects/CuNNy/CuNNy-6x8C-NVL.wgsl",
+        "effects/FSR/FSR_EASU.wgsl",
+        "effects/NNEDI3/NNEDI3_nns16_win8x4.wgsl",
+        "effects/RAVU/RAVU_Lite_AR_R2.wgsl",
+        "effects/RAVU/RAVU_R4_RGB.wgsl",
+        "effects/SMAA/SMAA_Medium.wgsl",
+        "effects/Sharpen/LumaSharpen.wgsl"
+      ]
+    }
   ]
 }
