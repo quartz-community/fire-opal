@@ -66,6 +66,7 @@ import { definition as lang_javastacktrace } from "./javastacktrace";
 import { definition as lang_jq } from "./jq";
 import { definition as lang_jsstacktrace } from "./jsstacktrace";
 import { definition as lang_julia } from "./julia";
+import { definition as lang_keepalived } from "./keepalived";
 import { definition as lang_kusto } from "./kusto";
 import { definition as lang_latex } from "./latex";
 import { definition as lang_lisp } from "./lisp";
@@ -284,6 +285,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["jq"], definition: lang_jq },
   { names: ["jsstacktrace"], definition: lang_jsstacktrace },
   { names: ["julia"], definition: lang_julia },
+  { names: ["keepalived"], definition: lang_keepalived },
   { names: ["kusto"], definition: lang_kusto },
   { names: ["latex", "context", "tex"], definition: lang_latex },
   { names: ["lisp", "elisp", "emacs", "emacs-lisp"], definition: lang_lisp },
