@@ -3211,6 +3211,11 @@
         "demo/Tooltips.bbj",
         "demo/enhanced/ContextMenu.bbj"
       ]
+    },
+    {
+      "repo": "mRFWq7LwNPZjaVv5v6eo/cihna-dictattorshrip-8",
+      "sha": "dc9884711356ebfe3da729c516dd7e2e555b4419",
+      "paths": ["hello-world/b/BitBitJump.bbj"]
     }
   ],
   "birb": [
@@ -43821,6 +43826,738 @@
         "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.cook",
         "OldVersions/LICENSE/GPL3/LICENSE_V1.cook",
         "OldVersions/LICENSE/GPL3/README.cook"
+      ]
+    }
+  ],
+  "bro": [
+    {
+      "repo": "FoxIO-LLC/ja4",
+      "sha": "97a6b51e0ca1d8b0ee9861c7a43e7501940724ef",
+      "paths": [
+        "zeek/scripts/__load__.zeek",
+        "zeek/scripts/fingerprints/ja4d/__load__.zeek",
+        "zeek/scripts/fingerprints/ja4l/main.zeek",
+        "zeek/scripts/fingerprints/ja4ssh/__load__.zeek",
+        "zeek/scripts/fingerprints/ja4x/main.zeek",
+        "zeek/testing/tests/ja4-conn-ipv6.zeek",
+        "zeek/testing/tests/ja4-tls.zeek",
+        "zeek/testing/tests/ja4n-conn-max.zeek",
+        "zeek/testing/tests/ja4n-ospf-ipv6-arkime-golden.zeek",
+        "zeek/testing/tests/ja4s-disabled.zeek"
+      ]
+    },
+    {
+      "repo": "mitre-attack/bzar",
+      "sha": "59bae4a0e7849a75fa5ea86a206f10f3ce8dbe22",
+      "paths": [
+        "scripts/__load__.zeek",
+        "scripts/bzar_config_options.zeek",
+        "scripts/bzar_dce-rpc_consts.zeek",
+        "scripts/bzar_dce-rpc_detect.zeek",
+        "scripts/bzar_dce-rpc_report.zeek",
+        "scripts/bzar_files.zeek",
+        "scripts/bzar_smb1_detect.zeek",
+        "scripts/bzar_smb2_detect.zeek",
+        "scripts/bzar_smb_consts.zeek",
+        "scripts/bzar_smb_report.zeek"
+      ]
+    },
+    {
+      "repo": "CriticalPathSecurity/Zeek-Intelligence-Feeds",
+      "sha": "a43c6505770a5c628b865660a04f309c32026b3d",
+      "paths": ["__load__.zeek", "main.zeek"]
+    },
+    {
+      "repo": "certego/PcapMonkey",
+      "sha": "5e631f203ae6101a968b1607f2d7eed28a4602b4",
+      "paths": [
+        "config/zeek/site/bitcoin/__load__.zeek",
+        "config/zeek/site/certego/__load__.zeek",
+        "config/zeek/site/file-extraction/__load__.zeek",
+        "config/zeek/site/file-extraction/file-extensions.zeek",
+        "config/zeek/site/file-extraction/plugins/extract-all-files.zeek",
+        "config/zeek/site/file-extraction/plugins/extract-common-exploit-types.zeek",
+        "config/zeek/site/file-extraction/plugins/extract-linux-types.zeek",
+        "config/zeek/site/file-extraction/plugins/extract-pdf.zeek",
+        "config/zeek/site/file-extraction/plugins/store-files-by-md5.zeek",
+        "config/zeek/site/file-extraction/plugins/store-files-by-sha256.zeek"
+      ]
+    },
+    {
+      "repo": "CrowdStrike/cs-bro",
+      "sha": "fc4f66294e8cbbfb00460e5b1bb136f218293d39",
+      "paths": [
+        "bro-scripts/adversaries/hurricane-panda/rogue-dns/dynamic/detect-rogue-dns.bro",
+        "bro-scripts/dce-rpc/__load__.bro",
+        "bro-scripts/extensions/__load__.bro",
+        "bro-scripts/extensions/http/__load__.bro",
+        "bro-scripts/intel-extensions/main.bro",
+        "bro-scripts/intel-extensions/seen/dns-answers.bro",
+        "bro-scripts/intel-extensions/seen/smtp-subject.bro",
+        "bro-scripts/msb/detect-ms15-034.bro",
+        "bro-scripts/sinkholes/__load__.bro",
+        "bro-scripts/ssdp/main.bro"
+      ]
+    },
+    {
+      "repo": "michalpurzynski/bro-gramming",
+      "sha": "3c0e84e0307c80f725560a9535a1e7d98af05759",
+      "paths": [
+        "__load__.bro",
+        "conn_bad_subnet.bro",
+        "dlp_input.bro",
+        "filter_noise_dns.bro",
+        "filter_noise_intel.zeek",
+        "find_non_aes_clients.bro",
+        "intel-ext/__load__.bro",
+        "livecheck.bro",
+        "sqli.bro",
+        "sslverlong.bro"
+      ]
+    },
+    {
+      "repo": "blacktop/docker-bro",
+      "sha": "d7be809bf9ef0e4c2cc3e1cc87cf5a15cdae73eb",
+      "paths": [
+        "2.4/local.bro",
+        "2.5/local.bro",
+        "elastic/local.bro",
+        "geoip/local.bro",
+        "kafka/local.bro",
+        "master/local.bro",
+        "pkg/local.bro",
+        "redis/local.bro",
+        "scripts/conn-add-geodata.bro",
+        "scripts/extract-files.bro"
+      ]
+    },
+    {
+      "repo": "tylabs/dovehawk",
+      "sha": "edf733bfc7c8dec5f1bbd818b5e7834529adbbaa",
+      "paths": [
+        "__load__.zeek",
+        "config.zeek",
+        "scripts/dovehawk.zeek",
+        "scripts/dovehawk_expire.zeek"
+      ]
+    },
+    {
+      "repo": "LiamRandall/bro-scripts",
+      "sha": "06f5caba14e9e4d7a581867b977b8678b65ecc95",
+      "paths": [
+        "extract-files/extract-files.bro",
+        "fire-scripts/dns-fire-count.bro",
+        "fire-scripts/http-fire-count.bro",
+        "fire-scripts/http-fire.bro",
+        "fire-scripts/ssl-tls-fire.bro",
+        "http/detect-bruteforce/http-status-codes-with-client.bro",
+        "ssl/expiring-certs.bro",
+        "ssl/known-certs.bro",
+        "ssl/lucky-13/detect-lucky-13-threshold.bro",
+        "ssl/lucky-13/detection-exploration.bro"
+      ]
+    },
+    {
+      "repo": "Information-Warfare-Center/CSI-SIEM",
+      "sha": "8f1f76015352ae9df55bdf87207b54890e868fbb",
+      "paths": [
+        "sensor-iso/config/includes.chroot/opt/zeek/share/zeek/site/extractor.zeek",
+        "sensor-iso/interface/sensor_ctl/extractor_override.interesting.zeek",
+        "zeek/config/cryptomining/__load__.zeek",
+        "zeek/config/dir-mod.zeek",
+        "zeek/config/exfil-detection-framework/app-exfil-after_hours.zeek",
+        "zeek/config/extractor_override.interesting.zeek",
+        "zeek/config/http-basic-auth.zeek",
+        "zeek/config/login.zeek",
+        "zeek/config/rdp/__load__.zeek",
+        "zeek/config/smtp/smtp-decode-encoded.zeek"
+      ]
+    },
+    {
+      "repo": "hosom/file-extraction",
+      "sha": "a8f214c9f4aad1282e9f525daf4cdcf2b8864a16",
+      "paths": [
+        "scripts/__load__.zeek",
+        "scripts/config.zeek",
+        "scripts/file-extensions.zeek",
+        "scripts/main.zeek",
+        "scripts/plugins/extract-all-files.zeek",
+        "scripts/plugins/extract-archive.zeek",
+        "scripts/plugins/extract-common-exploit-types.zeek",
+        "scripts/plugins/extract-java.zeek",
+        "scripts/plugins/extract-ms-office.zeek",
+        "scripts/plugins/extract-pdf.zeek"
+      ]
+    },
+    {
+      "repo": "salesforce/bro-sysmon",
+      "sha": "926a93c287a74d4b8aa80a35ee52707ded8e2808",
+      "paths": [
+        "bro/__load__.bro",
+        "bro/createRemoteThread.bro",
+        "bro/fileCreate.bro",
+        "bro/fingerprint_mapping/__load__.bro",
+        "bro/fingerprint_mapping/mapJA3_Proc.bro",
+        "bro/fingerprint_mapping/trackNewPid.bro",
+        "bro/mapHASSH.bro",
+        "bro/networkConnection.bro",
+        "bro/procChangeFileTime.bro",
+        "bro/processAccess.bro"
+      ]
+    },
+    {
+      "repo": "blacktop/docker-zeek",
+      "sha": "02ee0c51d79f99c1d37c5e1bc89d322c1640bb8b",
+      "paths": [
+        "3.0/local.zeek",
+        "3.1/local.zeek",
+        "3.2/local.zeek",
+        "4.0/local.zeek",
+        "4.1/local.zeek",
+        "5.1/local.zeek",
+        "elastic/local.zeek",
+        "kafka/local.zeek",
+        "scripts/conn-add-geodata.zeek",
+        "scripts/local.bro"
+      ]
+    },
+    {
+      "repo": "sooshie/bro-scripts",
+      "sha": "42cbbabcc40959466fd7c716370eb3d7617ce9fc",
+      "paths": [
+        "2.3-scripts/ffluxDNS.bro",
+        "2.4-scripts/dns-bad_behavior.bro",
+        "2.4-scripts/ffluxDNS.bro",
+        "2.4-scripts/largeUpload.bro",
+        "2.4-scripts/tor2web.bro",
+        "dynamic_dns/dyndns.bro",
+        "exploitkit/exploitkit.bro",
+        "misc/dns-filter.bro",
+        "misc/largeUpload.bro",
+        "misc/multi-user-agent.bro"
+      ]
+    },
+    {
+      "repo": "LiamRandall/BroMalware-Exercise",
+      "sha": "fbcd69a988ae8dd553b9ee855cda5a86a6f687d2",
+      "paths": [
+        "solutions/asn-ip.bro",
+        "solutions/download-by-java.bro",
+        "solutions/extract-all-files.bro",
+        "solutions/extract-files.bro",
+        "solutions/extract-header-names-and-values.bro",
+        "solutions/geo-ip.bro",
+        "solutions/header-names-print.bro",
+        "solutions/identify-headers.bro",
+        "solutions/lurk0/__load__.bro",
+        "solutions/lurk0/lurk0.bro"
+      ]
+    }
+  ],
+  "dataweave": [
+    {
+      "repo": "mulesoft-catalyst/metrics-toolkit",
+      "sha": "64c5da1a1957458b7d794596b1c3a9c9ceefde76",
+      "paths": [
+        "src/main/resources/dw/aggregation/build-orgs-aggregation.dwl",
+        "src/main/resources/dw/aggregation/set-errors-var.dwl",
+        "src/main/resources/dw/anypoint/mq-aggregate-metrics-per-region.dwl",
+        "src/main/resources/dw/apikit/error-not-acceptable.dwl",
+        "src/main/resources/dw/common/set-collectors-from-props-var.dwl",
+        "src/main/resources/dw/loader/loader-csv-build-structure.dwl",
+        "src/main/resources/dw/loader/modules/loaderBenefitsBasicStructure.dwl",
+        "src/main/resources/dw/sdlc/azure-convert-repo-list.dwl",
+        "src/test/resources/dw/mock-loader-benefits-strategy-payload-am.dwl",
+        "src/test/resources/dw/mock-loader-strategy-payload-csv.dwl"
+      ]
+    },
+    {
+      "repo": "ZitaoTech/HackberryPi-4B",
+      "sha": "aab04853cfc5f33b9f5cd32f82d9fa0e7c5e6017",
+      "paths": ["Mechanical Drawing/HackberryPi_4B.dwl"]
+    },
+    {
+      "repo": "alexandramartinez/dataweave-scripts",
+      "sha": "0304817091fa23acf6a907a330d9ebc91f6d67c1",
+      "paths": [
+        "functions/addIndexTailRecursive/transform.dwl",
+        "functions/clean-html/transform.dwl",
+        "functions/containsEmptyValues/transform.dwl",
+        "functions/daysUntil/transform.dwl",
+        "functions/extractPathWithFilters/transform.dwl",
+        "functions/flattenNestedArrays/transform.dwl",
+        "functions/getChildren/transform.dwl",
+        "functions/getDatesArray/transform.dwl",
+        "functions/infiniteCountFrom/transform.dwl",
+        "functions/maskFields/transform.dwl"
+      ]
+    },
+    {
+      "repo": "shakarbisetty/mulesoft-cookbook",
+      "sha": "123e8173b235ee8dc98b9a6f149c39431609498e",
+      "paths": [
+        "dataweave/modules/dw-api-utils/src/main/resources/modules/ApiUtils.dwl",
+        "dataweave/patterns/01-array-manipulation/group-by-field.dwl",
+        "dataweave/patterns/02-object-transformation/rename-keys.dwl",
+        "dataweave/patterns/05-xml-handling/cdata-handling.dwl",
+        "dataweave/patterns/07-error-handling/default-values.dwl",
+        "dataweave/patterns/09-advanced-patterns/metadata-annotation.dwl",
+        "dataweave/patterns/11-security-encoding/base64-encoding.dwl",
+        "dataweave/patterns/12-api-response-patterns/hateoas-links.dwl",
+        "dataweave/patterns/15-performance-optimization/lazy-evaluation.dwl",
+        "dataweave/patterns/19-ai-integration/ai-response-parser.dwl"
+      ]
+    },
+    {
+      "repo": "mulesoft-catalyst/error-handler-plugin",
+      "sha": "de0fec691ff2293b70ee6f125eda42794c2c7a2f",
+      "paths": [
+        "examples/customErrors.dwl",
+        "src/main/resources/module_error_handler_plugin/common.dwl",
+        "src/main/resources/module_error_handler_plugin/defaultErrors.dwl"
+      ]
+    },
+    {
+      "repo": "PacktPublishing/MuleSoft-for-Salesforce-Developers",
+      "sha": "2ae6cd3fc6117cf69a60f5a0382a0e4bca4ffd44",
+      "paths": [
+        "Chapter6/01/basic-script.dwl",
+        "Chapter6/02/chained-if-else.dwl",
+        "Chapter6/02/index-selector.dwl",
+        "Chapter6/02/lambda-in-var.dwl",
+        "Chapter6/02/multi-value-selector.dwl",
+        "Chapter6/02/simple-fun-with-args.dwl",
+        "Chapter6/02/simple-var.dwl",
+        "Chapter6/02/var-with-lambda.dwl",
+        "Chapter7/02/log.dwl",
+        "Chapter7/02/then.dwl"
+      ]
+    },
+    {
+      "repo": "manikmagar/mule4-examples",
+      "sha": "ab7f42ffab14975999a57e7280f9af1c62e49da4",
+      "paths": ["mule4-dw2-avro-support/src/test/resources/sample_data/unknown.dwl"]
+    },
+    {
+      "repo": "ThomasDavid0/Placebo_F3A",
+      "sha": "72ccb9d103d89a31660562ecf5357f1dcd49b48f",
+      "paths": ["PlaceboRP/wing_sheet_1_2off.dwl"]
+    },
+    {
+      "repo": "mulesoft/data-weave-tutorial",
+      "sha": "4ad17310fd0a08bc83f45d2d8bb078e0df2b22e5",
+      "paths": [
+        "scripts/transform.dwl",
+        "src/main/docs/2 - Creating Data/2.1 - Strings/initial.dwl",
+        "src/main/docs/2 - Creating Data/2.4 - Arrays/transform.dwl",
+        "src/main/docs/3 - Reading Data/3.2 - Index Selector/transform.dwl",
+        "src/main/docs/3 - Reading Data/3.6 - Challenge/initial.dwl",
+        "src/main/docs/4 - Variables & Logical Operators/4.3 - Challenge/transform.dwl",
+        "src/main/docs/6 - Functions/6.1 - Named functions/initial.dwl",
+        "src/main/docs/6 - Functions/6.4 - Infix notation/transform.dwl",
+        "src/main/docs/7 - Working with Arrays/7.3 - distinct by/initial.dwl",
+        "src/main/docs/7 - Working with Arrays/7.6 - Challenge/transform.dwl"
+      ]
+    },
+    {
+      "repo": "shyamrajprasad/dataweave-fun",
+      "sha": "f99fc41b1b6fdfaf162aa961587e289963a7d51f",
+      "paths": [
+        "dw-playground/--/transform.dwl",
+        "src/main/dw/core/Binaries/toBase64.dwl",
+        "src/main/dw/core/Objects/valueSet.dwl",
+        "src/main/dw/core/Strings/leftPad.dwl",
+        "src/main/dw/core/Types/functionParamTypes.dwl",
+        "src/main/dw/core/arrays/take.dwl",
+        "src/main/dw/core/mapObject.dwl",
+        "src/main/dw/core/typeOf.dwl",
+        "src/main/practice/arrays/mergeArrays.dwl",
+        "src/main/practice/helpForums/childParentExample.dwl"
+      ]
+    },
+    {
+      "repo": "arch-jn/github-actions-mule-cicd-demo",
+      "sha": "2a4e24a04a3e73a7a2ab5856b881b4820b6c30fa",
+      "paths": [
+        "src/test/resources/getrandomquotetest/assert_expression_payload.dwl",
+        "src/test/resources/getrandomquotetest/mock_attributes.dwl",
+        "src/test/resources/getrandomquotetest/mock_payload.dwl",
+        "src/test/resources/getrandomquotetest/set-event_attributes.dwl",
+        "src/test/resources/getrandomquotetest/set-event_payload.dwl"
+      ]
+    },
+    {
+      "repo": "mulesoft-labs/data-weave-sample-module",
+      "sha": "624c655ec60fc51e35594e3984b27fa2f0c59d61",
+      "paths": [
+        "src/main/resources/org/mule/commons/StringUtils.dwl",
+        "src/test/dwtest/org/mule/commons/StringUtilsTest.dwl"
+      ]
+    },
+    {
+      "repo": "mulesoft/docs-dataweave",
+      "sha": "6034bd046e3068f41b02bc620decc8dc4ee3dc7f",
+      "paths": [
+        "modules/ROOT/pages/_partials/cookbook-dw/add-and-subtract-time/transform.dwl",
+        "modules/ROOT/pages/_partials/cookbook-dw/defaults-ex4/transform.dwl",
+        "modules/ROOT/pages/_partials/cookbook-dw/extract-data-ex05/transform.dwl",
+        "modules/ROOT/pages/_partials/cookbook-dw/extract-data-ex14/transform.dwl",
+        "modules/ROOT/pages/_partials/cookbook-dw/extract-data-ex24/transform.dwl",
+        "modules/ROOT/pages/_partials/cookbook-dw/format-dates-ex02/transform.dwl",
+        "modules/ROOT/pages/_partials/cookbook-dw/map-and-flatten/transform.dwl",
+        "modules/ROOT/pages/_partials/cookbook-dw/parse-dates-ex1/transform.dwl",
+        "modules/ROOT/pages/_partials/cookbook-dw/regroup-fields-ex2/transform.dwl",
+        "modules/ROOT/pages/_partials/cookbook-dw/select-xml-element-ex04/transform.dwl"
+      ]
+    },
+    {
+      "repo": "mulesoft-labs/data-weave-custom-data-format",
+      "sha": "d70c11fb3dbb6019b7c9bc87fb0cfb47bfa02d84",
+      "paths": [
+        "src/main/resources/META-INF/dw-extensions.dwl",
+        "src/main/resources/org/mule/weave/simplefixedwidth/FixedWidth.dwl",
+        "src/test/dwtest/org/mule/weave/simplefixedwidth/FixedWidthTest.dwl"
+      ]
+    }
+  ],
+  "dns-zone-file": [
+    {
+      "repo": "seanpm2001/Bliss_Browser_DNS-Zone",
+      "sha": "c80f359df58002b7ac700b5e2962ca010448cd31",
+      "paths": [
+        "LICENSE-GPL.zone",
+        "LICENSE-GPL3.zone",
+        "LICENSE.zone",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.zone",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.zone",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.zone",
+        "OldVersions/LICENSE/GPL3/README.zone"
+      ]
+    },
+    {
+      "repo": "seanpm2001/SNU_2D_ProgrammingTools_IDE_DNS-Zone",
+      "sha": "3db9e82b7a0eae54099f4d1743c72e1ec6387cce",
+      "paths": [
+        "LICENSE-GPL.zone",
+        "LICENSE-GPL3.zone",
+        "LICENSE.zone",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.zone",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.zone",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.zone",
+        "OldVersions/LICENSE/GPL3/README.zone"
+      ]
+    },
+    {
+      "repo": "seanpm2001/Learn-DNS-Zone",
+      "sha": "745a846e591bd6501db097d49d487607be7f9a2a",
+      "paths": [
+        "LICENSE-GPL.zone",
+        "LICENSE-GPL3.zone",
+        "LICENSE.zone",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.zone",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.zone",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.zone",
+        "OldVersions/LICENSE/GPL3/README.zone"
+      ]
+    },
+    {
+      "repo": "mandatoryprogrammer/NorthKoreaDNSLeak",
+      "sha": "3e389d2a495fdf4c25515fa61d550d5a6834c4b6",
+      "paths": [
+        "all_domains_any_query.zone",
+        "axfr_arpa_range.zone",
+        "co.kp.zone",
+        "com.kp.zone",
+        "edu.kp.zone",
+        "gov.kp.zone",
+        "kp.zone",
+        "net.kp.zone",
+        "org.kp.zone",
+        "rep.kp.zone"
+      ]
+    },
+    {
+      "repo": "Seifert69/DikuMUD3",
+      "sha": "4278174d7c4e2f02bbc55f6f479925e11cb7b076",
+      "paths": ["vme/scripts/convert.zone"]
+    },
+    {
+      "repo": "CHIZI-0618/box4magisk",
+      "sha": "6ff4307060d43dc7be0f1ffc599d9f78c951c18a",
+      "paths": ["box/run/cn.zone", "box/run/cn_ipv6.zone"]
+    },
+    {
+      "repo": "mandatoryprogrammer/RussiaDNSLeak",
+      "sha": "06a7137dcd1fb25f7209e2db7af38bfbb77af900",
+      "paths": ["tatar.zone", "дети.zone"]
+    },
+    {
+      "repo": "essele/illumos-qemu-port",
+      "sha": "f85a8d0ffee85fc416d39c4aaf6de5c9441f132b",
+      "paths": ["startvm.zone"]
+    },
+    {
+      "repo": "cleverca22/nixos-configs",
+      "sha": "b516281b8be699b7aadc76c9291860949f47ce7f",
+      "paths": ["rpi.zone"]
+    },
+    {
+      "repo": "illusionsec/DDOS-archive",
+      "sha": "d5d25d42a516124b051b9b253870135ca9761a13",
+      "paths": ["leaks/ua.zone", "leaks/ve.zone"]
+    },
+    {
+      "repo": "darkk/where-is-resolver",
+      "sha": "4caf7dcc16c1d502a2cf98d42fe75fdaef2684f5",
+      "paths": [
+        "1x1512.com.zone",
+        "1x1513.com.zone",
+        "common.zone",
+        "cool-sino.com.zone",
+        "diplom-lipetsk.com.zone",
+        "kisa54.com.zone",
+        "random-zapret-info.zone",
+        "rnd.darkk.net.ru.zone",
+        "zenitbet66.com.zone"
+      ]
+    },
+    {
+      "repo": "salt-formulas/salt-formula-bind",
+      "sha": "f39b07fa002fa0e6a45570091e312c16d8298799",
+      "paths": ["bind/files/db.zone"]
+    },
+    {
+      "repo": "parseword/nolovia",
+      "sha": "f99d02af540127e327eadbecd5ac721b4882d2c1",
+      "paths": ["blackhole.zone"]
+    },
+    {
+      "repo": "nshalman/qemu-smartos-build",
+      "sha": "30774e2aeafcd8a3c25fa098adba28e92c71d2b0",
+      "paths": ["startvm.zone"]
+    },
+    {
+      "repo": "SolveMedia/ginsing",
+      "sha": "021349322ea708f3ffc005ead7b2a9ee1e715f6c",
+      "paths": ["eg/example.zone"]
+    },
+    {
+      "repo": "monoidic/TLDR2",
+      "sha": "01b13ff52a84b342297850b788b8e5c7ff901f35",
+      "paths": [
+        "archives/0.4.1.0.0.2.ip6.arpa/0.4.1.0.0.2.ip6.arpa.zone",
+        "archives/7.1.1.0.0.2.ip6.arpa/7.1.1.0.0.2.ip6.arpa.zone",
+        "archives/asso.gp/asso.gp.zone",
+        "archives/coop.mw/coop.mw.zone",
+        "archives/firenet.ch/firenet.ch.zone",
+        "archives/jp.eu.org/jp.eu.org.zone",
+        "archives/mw/chambo.sdnp.org.mw.zone",
+        "archives/org.do/org.do.zone",
+        "archives/tcp4.me/tcp4.me.zone",
+        "walks/bt.zone"
+      ]
+    },
+    {
+      "repo": "boldleadsdevelopment/lockdown-lists",
+      "sha": "d6fcbfd545d597254c8d567d6a18dad4eda30d9a",
+      "paths": [
+        "countries/ad.zone",
+        "countries/bi.zone",
+        "countries/co.zone",
+        "countries/fo.zone",
+        "countries/hu.zone",
+        "countries/ky.zone",
+        "countries/mo.zone",
+        "countries/om.zone",
+        "countries/se.zone",
+        "countries/to.zone"
+      ]
+    },
+    {
+      "repo": "moses-smt/mosesdecoder",
+      "sha": "08e782040189e0abb3b43a4ec9245e6179e39eca",
+      "paths": ["lm/test.arpa", "lm/test_nounk.arpa", "moses/LM/backward.arpa"]
+    },
+    {
+      "repo": "libreswan/libreswan",
+      "sha": "2877455c113c87f2cf8549ae8c40e2b638a76070",
+      "paths": [
+        "testing/dnssec/0.192.in-addr.arpa",
+        "testing/dnssec/1.0.192.in-addr.arpa",
+        "testing/dnssec/1.192.in-addr.arpa",
+        "testing/dnssec/192.in-addr.arpa",
+        "testing/dnssec/2.0.192.in-addr.arpa",
+        "testing/dnssec/2.1.192.in-addr.arpa",
+        "testing/dnssec/3.0.192.in-addr.arpa",
+        "testing/dnssec/3.1.192.in-addr.arpa",
+        "testing/dnssec/4.1.192.in-addr.arpa"
+      ]
+    },
+    {
+      "repo": "gdnsd/gdnsd",
+      "sha": "1a2c72ebbe28966e6f57f4dee44b7c71c2988d51",
+      "paths": ["t/002simple/etc/zones/0@27.2.0.192.in-addr.arpa"]
+    },
+    {
+      "repo": "feynmanliang/bachbot",
+      "sha": "6656e866ea67a1092a1a450117a7766c9baf88d0",
+      "paths": ["languagemodel/bach_kenlm.arpa"]
+    },
+    {
+      "repo": "inex/IXP-Manager",
+      "sha": "5fcbe5317789405013c414562e062b20a45e0c01",
+      "paths": ["tools/runtime/as112/zones/db.hostname.as112.arpa"]
+    },
+    {
+      "repo": "NicTool/NicTool",
+      "sha": "a8c0a04de2f894c8c0cb966a5644ad3036b245e1",
+      "paths": ["server/t/fixtures/1.0.10.in-addr.arpa", "server/t/fixtures/138.80.85.in-addr.arpa"]
+    },
+    {
+      "repo": "ccheng16/correction",
+      "sha": "56f0056897a76f2688c5c727d8ba993eb57d7076",
+      "paths": [
+        "kenlm/lm/common/test_data/toy0.arpa",
+        "kenlm/lm/common/test_data/toy1.arpa",
+        "kenlm/lm/test.arpa",
+        "kenlm/lm/test_nounk.arpa",
+        "kenmodels/zhwiki_bigram.arpa",
+        "kenmodels/zhwiki_trigram.arpa"
+      ]
+    },
+    {
+      "repo": "vinyldns/vinyldns",
+      "sha": "ef7bf5764defad2052b65628133d02926b01fe22",
+      "paths": [
+        "quickstart/bind9/zones/_template/0.0.0.1.1.9.e.f.c.c.7.2.9.6.d.f.ip6.arpa",
+        "quickstart/bind9/zones/_template/10.10.in-addr.arpa",
+        "quickstart/bind9/zones/_template/2.0.192.in-addr.arpa",
+        "quickstart/bind9/zones/partition1/0.0.0.1.1.9.e.f.c.c.7.2.9.6.d.f.ip6.arpa",
+        "quickstart/bind9/zones/partition1/10.10.in-addr.arpa",
+        "quickstart/bind9/zones/partition1/2.0.192.in-addr.arpa",
+        "quickstart/bind9/zones/partition2/1.9.e.f.c.c.7.2.9.6.d.f.ip6.arpa",
+        "quickstart/bind9/zones/partition2/192^30.2.0.192.in-addr.arpa",
+        "quickstart/bind9/zones/partition3/0.0.0.1.1.9.e.f.c.c.7.2.9.6.d.f.ip6.arpa",
+        "quickstart/bind9/zones/partition3/10.10.in-addr.arpa"
+      ]
+    },
+    {
+      "repo": "claritylab/djinn",
+      "sha": "d4029adf63325aae6fdb209b434266d63213eef1",
+      "paths": [
+        "tonic-suite/asr/src/lm/input.arpa",
+        "tonic-suite/asr/src/lm/missing_backoffs.arpa",
+        "tonic-suite/asr/src/lm/unused_backoffs.arpa"
+      ]
+    },
+    {
+      "repo": "sreecodeslayer/ml-am-lm-cmusphinx",
+      "sha": "c5c4e1845250b6cbc3429c33c259def2f7e2c791",
+      "paths": ["samsaaram.arpa"]
+    },
+    {
+      "repo": "freifunkMUC/ffmuc-salt-public",
+      "sha": "c04022e80e52c69e2119dd1a029b5ed627899bfc",
+      "paths": [
+        "dns-auth/db.1.0.a.0.8.0.6.0.1.0.0.2.ip6.arpa",
+        "dns-auth/db.8.10.in-addr.arpa",
+        "dns-auth/db.80.10.in-addr.arpa",
+        "dns-auth/db.resolver.arpa"
+      ]
+    },
+    {
+      "repo": "wangzheng422/docker_env",
+      "sha": "2db0fe638a652cce3c26a90c699ef68fe7844c19",
+      "paths": [
+        "redhat/ocp4/4.5/rhtr/kni-bm/scripts/named/0.20.10.in-addr.arpa",
+        "redhat/ocp4/4.5/rhtr/kni-bm/scripts/named/dynamic.opentlc.com.zone"
+      ]
+    },
+    {
+      "repo": "VoicenterTeam/openimss",
+      "sha": "9ea3c246a69b568dd3d98ce3d4a216064e329ad7",
+      "paths": ["dns/e164.arpa"]
+    },
+    {
+      "repo": "vimalmanohar/old-kaldi-git",
+      "sha": "efec92b145261d65482e6dd6102f16a57d5a407a",
+      "paths": ["src/lm/input.arpa", "src/lm/missing_backoffs.arpa", "src/lm/unused_backoffs.arpa"]
+    },
+    {
+      "repo": "isir/greta",
+      "sha": "ec228eb3d46d7727332d10f8fe1cf568aefcfe04",
+      "paths": [
+        "bin/NVBG/data/VHBuilder/Scenarios/ExampleScenario/lm.arpa",
+        "bin/NVBG/data/VHBuilder/Scenarios/ToolkitDefaultScenario/lm.arpa",
+        "bin/NVBG/data/pocketsphinx/TABGFY13/ASR/lmTAB2013.arpa",
+        "bin/NVBG/data/pocketsphinx/TABGFY13/ASR/lmTAB2013_APPEND.arpa",
+        "bin/NVBG/data/pocketsphinx/lm.arpa"
+      ]
+    },
+    {
+      "repo": "i3thuan5/tai5-uan5_gian5-gi2_kang1-ku7",
+      "sha": "69716fafb5cacbc2c2b6f3ac4b6931a8a6ed95b6",
+      "paths": ["試驗/整合試驗/語言模型/我愛阿媠.arpa", "試驗/語音合成/語言模型/我愛阿媠.arpa"]
+    },
+    {
+      "repo": "redhat-cop/agnosticd",
+      "sha": "6d5d1422819ba95c977c2aa2c0c4013394ebcda6",
+      "paths": [
+        "ansible/configs/archive/hands-on-with-openshift-virtualization/files/0.20.10.in-addr.arpa",
+        "ansible/configs/archive/hands-on-with-openshift-virtualization/files/example.com.zone"
+      ]
+    },
+    {
+      "repo": "cjac/cmusphinx",
+      "sha": "244226b9f08d13b0c838ed411c0cb1f91675716a",
+      "paths": [
+        "sphinx3/model/lm/an4/an4.tg.phone.arpa",
+        "sphinx4/tests/linguist/language/RM.unigram.arpa",
+        "sphinx_fsttools/data/toy.2g.arpa",
+        "sphinx_fsttools/data/toy.3g.arpa"
+      ]
+    },
+    {
+      "repo": "ocf/dns",
+      "sha": "25fe2bbb3312a3771e055a8d058402b697c5b600",
+      "paths": [
+        "etc/zones/db.0.0.0.0.1.0.8.8.0.4.1.f.7.0.6.2.ip6.arpa",
+        "etc/zones/db.226.229.169.in-addr.arpa"
+      ]
+    },
+    {
+      "repo": "wikimedia/operations-dns",
+      "sha": "22d7c295df4b7e185960b20956a15d50c333b87c",
+      "paths": [
+        "templates/0.0.5.e.2.f.d.0.1.0.0.2.ip6.arpa",
+        "templates/0.6.8.0.0.0.0.0.0.2.6.2.ip6.arpa",
+        "templates/1.6.8.0.0.0.0.0.0.2.6.2.ip6.arpa",
+        "templates/138.71.185.in-addr.arpa",
+        "templates/153.80.208.in-addr.arpa",
+        "templates/155.80.208.in-addr.arpa",
+        "templates/174.198.91.in-addr.arpa",
+        "templates/20.172.in-addr.arpa",
+        "templates/27.35.198.in-addr.arpa",
+        "templates/31.172.in-addr.arpa"
+      ]
+    },
+    {
+      "repo": "libressl-zz/libressl",
+      "sha": "ba04546060b835e279c0e8a26261e73a1964927c",
+      "paths": ["src/etc/bind/db.loopback6.arpa"]
+    },
+    {
+      "repo": "bitrig/bitrig-ports",
+      "sha": "7b73f9b5ce388d6c9eb705d2b19e60ea19758be2",
+      "paths": ["net/isc-bind/files/loopback6.arpa"]
+    },
+    {
+      "repo": "emfcamp/emfnoc",
+      "sha": "efe8508e0e075b141853c559425339227161d6b6",
+      "paths": [
+        "archives/2012/zones/1.a.0.2.c.7.6.0.1.0.0.2.ip6.arpa",
+        "archives/2014/zones/225.45.94.in-addr.arpa",
+        "archives/2014/zones/46.216.151.in-addr.arpa"
       ]
     }
   ]
