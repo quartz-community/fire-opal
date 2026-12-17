@@ -26,6 +26,34 @@ const VERBATIM = [
   "}",
 ];
 
+// Delimiters longer than 32 characters: the closing string is found by its head (`]` + the first
+// 31 characters) and checked in place for the rest; these differ right after the head, in the
+// last character, or lack the `"`, and some delimiters are exactly 32 / 33 characters.
+const D40 = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMN";
+const D32 = D40.slice(0, 32);
+const D33 = D40.slice(0, 33);
+const LONG_VERBATIM = [
+  `"${D40}[`,
+  `]${D40}"`,
+  `"${D40}[`,
+  `]${D40}"`,
+  `"${D40}{`,
+  `}${D40}"`,
+  `]${D40.slice(0, 31)}_${D40.slice(32)}"`,
+  `]${D40.slice(0, 39)}_"`,
+  `]${D40}`,
+  `]${D40}x`,
+  `"${D40}[ body ]${D40}"`,
+  `"${D40}[ ]${D40.slice(0, 31)}_${D40.slice(32)}" ]${D40}"`,
+  `"${D32}[`,
+  `]${D32}"`,
+  `"${D33}[`,
+  `]${D33}"`,
+  `"${D33}[ ]${D32}" ]${D33}"`,
+  D40,
+  `"${D40}`,
+];
+
 const LINE_STRINGS = [
   '"',
   '"',
@@ -285,6 +313,7 @@ const LINES = [
 
 export const PIECES = [
   ...VERBATIM,
+  ...LONG_VERBATIM,
   ...LINE_STRINGS,
   ...CHARS,
   ...WORDS,

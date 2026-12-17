@@ -44,17 +44,28 @@ grammar.
 
 Each planted alone into a saved copy (restored with `cp`), the parity suite run:
 
-| Bug                                                                       | Caught by                                               |
-| ------------------------------------------------------------------------- | ------------------------------------------------------- |
-| backtracking: no fallback to `\b\d…\b\.?` after a failed fraction (`1.x`) | `number[1]`, random input (all three kinds), real files |
-| `\b` before a decimal's integer part dropped (`a1.5` → `1.5`)             | `number[1]`, random input (all three kinds), real files |
-| escape rule: `%` + space taken as an escape in a line string (`"a% "`)    | `string[2]`, random input (all three kinds)             |
-| line terminator: `%` + U+2028 taken as a `%.` escape in a char            | `char[0]`, random input (all three kinds)               |
-| case folding: only lower-case `0x`/`0c`/`0b` prefixes                     | `number[0]`, random input (all three kinds)             |
+| Bug                                                                       | Caught by                                                |
+| ------------------------------------------------------------------------- | -------------------------------------------------------- |
+| backtracking: no fallback to `\b\d…\b\.?` after a failed fraction (`1.x`) | `number[1]`, random input (all three kinds), real files  |
+| `\b` before a decimal's integer part dropped (`a1.5` → `1.5`)             | `number[1]`, random input (all three kinds), real files  |
+| escape rule: `%` + space taken as an escape in a line string (`"a% "`)    | `string[2]`, random input (all three kinds)              |
+| line terminator: `%` + U+2028 taken as a `%.` escape in a char            | `char[0]`, random input (all three kinds)                |
+| case folding: only lower-case `0x`/`0c`/`0b` prefixes                     | `number[0]`, random input (all three kinds)              |
+| long delimiter: the rest after the head compared one character short      | random input (all three kinds)                           |
+| long delimiter: the closing `"` not checked                               | `string[0]`, random input (all three kinds)              |
+| long delimiter: fit check off by one (`>` → `>=`)                         | `string[0]`, `string[1]`, random input (all three kinds) |
+| the original cached needle per long delimiter                             | the 256 MB heap test (out of memory)                     |
+
+Equivalent plants that survive: the head one character shorter, and 32-character delimiters
+taken by the head path instead of the whole needle (both find the same first match, only with
+more candidates); a char's `%` as the text's last character continuing the loop (no closing `'`
+can follow either way, and the next `indexOf` finds nothing). `LONG_VERBATIM` in the pieces has
+delimiters of 32, 33 and 40 characters, closers that differ right after the head or in the last
+character, and closers without their `"` or cut off by the end of the text.
 
 ## Growth
 
-`check-language`'s growth search: 0 of 652 inputs grow faster than 8x. A first run flagged
+`check-language`'s growth search: 0 of 670 inputs grow faster than 8x. A first run flagged
 seven inputs built on `"--[ a ]-"` (a line string whose `--` starts a comment, on one line):
 
 | Unit              | Ours before 16k / 64k / 256k (ms) | Ours after 16k / 64k / 256k (ms) | Prism 16k (ms) |
@@ -84,16 +95,40 @@ Probed by hand at 16k / 64k / 256k (all linear for ours): `"{--`, `"%--`, `"--{ 
 `--"[]"`, `"--[ a ]-"\n`, `"--["--{`, `"--%"`, `"--" "%`, `"--x[a]x"`, `"%"--[ a ]-"`,
 `"[`, `"[\n]""`, `"[x]""{x}""`, `"%"""[`.
 
+### Many quotes before one far `[`
+
+Each quote's delimiter runs to the `[`. Measured (one process, ms / RSS; before: out of memory
+from n = 128k on):
+
+| Input (n = 256k)                          | Before            | After                         | Prism (n = 16k) |
+| ----------------------------------------- | ----------------- | ----------------------------- | --------------- |
+| `"`×n + `[` + `x`×n                       | out of memory     | 420 / 200 MB                  | 3,639           |
+| `"a`×(n/2) + `[` + `x`×n                  | out of memory     | 290 / 180 MB                  |                 |
+| `"{`×(n/2) + `[` + `x`×n                  | out of memory     | 500 / 190 MB                  |                 |
+| `"`×n + `[` + `]x`×n                      | (memory as above) | 1,050                         |                 |
+| `"`×n + `[` + `""`×n                      | (memory as above) | 1,340                         | 6,490           |
+| `"`×n + `[` + (`]` + `"`×40 + `x`)×(n/42) |                   | 986 at n = 16k, 11,467 at 64k | 4,099 (n = 16k) |
+
+Before, time grew only ~5x per 4x of text (V8's `indexOf` is fast; memory was the cost), so a
+time ratio doesn't show it: `eiffel.test.ts` tokenizes the first input at 256k characters in a
+child process with a 256 MB heap (fails before, 0.4 s after), and checks the time ratio of the
+others (16k → 64k quotes). Two searches tried on the way were correct but slow: walking every
+`]` after the `[` (28 s for `"`×16k + `[` + `]x`×16k) and an uncached `indexOf` of the whole needle
+(44 s at 256k for the first input). The last input defeats the head (every block matches its 31
+characters) and stays quadratic, as Prism is, and ~4x faster than Prism.
+
 ## Speed
 
 From `check-language` (236 corpus files, 227,180 characters):
-`warmMs {"ours":13,"prism":10.6}`, ratio 1.23; cold 37.5 ms against 26.4 ms.
+`warmMs {"ours":15.6,"prism":12}`, ratio 1.3; cold 56.9 ms against 49.1 ms (machine under load).
 
 ## For a reviewer
 
-- `verbatimEnd` slices the delimiter to build the closing needle; a delimiter that can't fit in
-  the rest of the text is rejected before slicing. A text with many quotes and one `[` far after
-  them (not periodic, so not in the growth search) still builds one long needle per quote, as
-  Prism scans `[^[]*` per quote (both quadratic there).
+- `verbatimEnd` builds the closing string (`]` + delimiter + `"`) and looks it up (cached per
+  needle) only for delimiters up to 32 characters. A longer one is found by its head (`]` + the
+  delimiter's first 31 characters, looked up), each occurrence checked in place for the rest and
+  the `"`. Before, every delimiter became a cached needle: with many quotes before one far `[`
+  (not periodic, so not in the growth search) the needles' lengths added up quadratically, 2.2 GB
+  at 128k characters and out of memory (a fatal, uncatchable error) at 256k. See Growth.
 - The corpus is RosettaCode's Eiffel solutions (227) plus Prism's fixtures; there are no other
   Eiffel sources on this machine and `test/corpus/github.json` lists none for Eiffel.

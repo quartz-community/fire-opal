@@ -33,8 +33,38 @@ function verbatimEnd(text: string, q: number, open: string, close: string): numb
   const length = b - q - 1;
   // the closing `C` + delimiter + `"` doesn't fit (no slice of a long delimiter)
   if (b + 1 + length + 2 > text.length) return -1;
-  const e = nextOccurrence(text, close + text.slice(q + 1, b) + '"', b + 1);
-  return e < 0 ? -1 : e + length + 2;
+  if (length <= SHORT_DELIMITER) {
+    // looked up (cached per needle): `"[` repeated searches for `]"` once
+    const e = nextOccurrence(text, close + text.slice(q + 1, b) + '"', b + 1);
+    return e < 0 ? -1 : e + length + 2;
+  }
+  // A long delimiter isn't made a needle: many quotes before one far `[` would cache one per
+  // quote, their lengths adding up quadratically (out of memory at 256k characters). Its head
+  // (`C` + the delimiter's first characters, bounded) is looked up instead, and each occurrence
+  // checked in place for the rest of the delimiter and the `"`.
+  const head = close + text.slice(q + 1, q + SHORT_DELIMITER);
+  for (let c = nextOccurrence(text, head, b + 1); c >= 0; c = text.indexOf(head, c + 1)) {
+    if (c + length + 2 > text.length) return -1;
+    if (
+      text.charCodeAt(c + 1 + length) === 0x22 &&
+      sameText(text, q + SHORT_DELIMITER, c + SHORT_DELIMITER, length - SHORT_DELIMITER + 1)
+    )
+      return c + length + 2;
+  }
+  return -1;
+}
+
+/**
+ * Delimiters up to this length make the whole closing needle (cached); a longer one's first
+ * `SHORT_DELIMITER - 1` characters, after the `C`, make its head.
+ */
+const SHORT_DELIMITER = 32;
+
+/** `text[a, a + length)` equals `text[c, c + length)`. */
+function sameText(text: string, a: number, c: number, length: number): boolean {
+  for (let i = 0; i < length; i++)
+    if (text.charCodeAt(a + i) !== text.charCodeAt(c + i)) return false;
+  return true;
 }
 
 /** The first verbatim string from `from` on (greedy: searched again after every match). */
