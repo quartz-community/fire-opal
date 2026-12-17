@@ -143,6 +143,7 @@ import { definition as lang_vala } from "./vala";
 import { definition as lang_vbnet } from "./vbnet";
 import { definition as lang_xquery } from "./xquery";
 import { definition as lang_actionscript } from "./actionscript";
+import { definition as lang_bison } from "./bison";
 import { definition as lang_coffeescript } from "./coffeescript";
 import { definition as lang_cpp } from "./cpp";
 import { definition as lang_crystal } from "./crystal";
@@ -311,6 +312,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["vbnet"], definition: lang_vbnet },
   { names: ["xquery"], definition: lang_xquery },
   { names: ["actionscript"], definition: lang_actionscript },
+  { names: ["bison"], definition: lang_bison },
   { names: ["coffeescript", "coffee"], definition: lang_coffeescript },
   { names: ["cpp", "cilk", "cilk-cpp", "cilkcpp"], definition: lang_cpp },
   { names: ["crystal"], definition: lang_crystal },
