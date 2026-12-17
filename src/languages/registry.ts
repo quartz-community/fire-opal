@@ -4,6 +4,7 @@ import type { LanguageDefinition } from "./definition";
 import { definition as lang_abap } from "./abap";
 import { definition as lang_abnf } from "./abnf";
 import { definition as lang_ada } from "./ada";
+import { definition as lang_agda } from "./agda";
 import { definition as lang_antlr4 } from "./antlr4";
 import { definition as lang_apacheconf } from "./apacheconf";
 import { definition as lang_apl } from "./apl";
@@ -204,6 +205,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["abap"], definition: lang_abap },
   { names: ["abnf"], definition: lang_abnf },
   { names: ["ada"], definition: lang_ada },
+  { names: ["agda"], definition: lang_agda },
   { names: ["antlr4", "g4"], definition: lang_antlr4 },
   { names: ["apacheconf"], definition: lang_apacheconf },
   { names: ["apl"], definition: lang_apl },
