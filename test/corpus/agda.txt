@@ -1,0 +1,3 @@
+# Agda is rare on this machine: only NixOS's Agda test file. RosettaCode's and GitHub's files
+# (test/corpus/github.json) are the main corpus.
+/nix/store/22wgynxys0wkin1s3g38y9fghidikm0w-source/nixos/tests/agda/files/HelloWorld.agda
