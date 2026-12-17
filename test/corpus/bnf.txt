@@ -1,0 +1,4 @@
+# Only two distinct .bnf files on this machine (semver's range.bnf, two versions); the rest of
+# the corpus is the GitHub files in test/corpus/github.json and Prism's fixtures.
+/nix/store/7whan4770j2xszy0ncpjkbbcjwxngr2i-pnpm-10.33.4/libexec/pnpm/dist/node_modules/semver/range.bnf
+/nix/store/6crizgqnh1vmm7ax82y4as6p5f3pcp13-nodejs-slim-24.18.0-npm/lib/node_modules/npm/node_modules/semver/range.bnf

@@ -14,6 +14,7 @@ import { definition as lang_bash } from "./bash";
 import { definition as lang_basic } from "./basic";
 import { definition as lang_batch } from "./batch";
 import { definition as lang_bicep } from "./bicep";
+import { definition as lang_bnf } from "./bnf";
 import { definition as lang_brainfuck } from "./brainfuck";
 import { definition as lang_clike } from "./clike";
 import { definition as lang_clojure } from "./clojure";
@@ -192,6 +193,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["basic"], definition: lang_basic },
   { names: ["batch"], definition: lang_batch },
   { names: ["bicep"], definition: lang_bicep },
+  { names: ["bnf", "rbnf"], definition: lang_bnf },
   { names: ["brainfuck"], definition: lang_brainfuck },
   { names: ["clike"], definition: lang_clike },
   { names: ["clojure"], definition: lang_clojure },
