@@ -16,6 +16,7 @@ import { definition as lang_cmake } from "./cmake";
 import { definition as lang_cobol } from "./cobol";
 import { definition as lang_csp } from "./csp";
 import { definition as lang_csv } from "./csv";
+import { definition as lang_cypher } from "./cypher";
 import { definition as lang_diff } from "./diff";
 import { definition as lang_docker } from "./docker";
 import { definition as lang_dot } from "./dot";
@@ -132,6 +133,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["cobol"], definition: lang_cobol },
   { names: ["csp"], definition: lang_csp },
   { names: ["csv"], definition: lang_csv },
+  { names: ["cypher"], definition: lang_cypher },
   { names: ["diff"], definition: lang_diff },
   { names: ["docker", "dockerfile"], definition: lang_docker },
   { names: ["dot", "gv"], definition: lang_dot },
