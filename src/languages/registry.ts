@@ -16,6 +16,7 @@ import { definition as lang_asm6502 } from "./asm6502";
 import { definition as lang_asmatmel } from "./asmatmel";
 import { definition as lang_autohotkey } from "./autohotkey";
 import { definition as lang_autoit } from "./autoit";
+import { definition as lang_avisynth } from "./avisynth";
 import { definition as lang_awk } from "./awk";
 import { definition as lang_bash } from "./bash";
 import { definition as lang_basic } from "./basic";
@@ -227,6 +228,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["asmatmel"], definition: lang_asmatmel },
   { names: ["autohotkey"], definition: lang_autohotkey },
   { names: ["autoit"], definition: lang_autoit },
+  { names: ["avisynth", "avs"], definition: lang_avisynth },
   { names: ["awk", "gawk"], definition: lang_awk },
   { names: ["bash", "sh", "shell"], definition: lang_bash },
   { names: ["basic"], definition: lang_basic },

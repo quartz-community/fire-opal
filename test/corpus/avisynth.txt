@@ -1,0 +1,3 @@
+# No AviSynth sources (.avs, .avsi) exist on this machine (searched /nix/store, /usr/share and ~):
+# RosettaCode has no AviSynth, so corpus("avisynth") is the 63 GitHub files in
+# test/corpus/github.json and Prism's fixtures.
