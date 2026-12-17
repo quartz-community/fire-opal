@@ -1,0 +1,2 @@
+# No Bro/Zeek scripts on this machine (no zeek in /nix/store, /usr/share or ~); the corpus
+# is the GitHub files listed in test/corpus/github.json and Prism's fixtures.
