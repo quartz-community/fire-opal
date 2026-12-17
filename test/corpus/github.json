@@ -32674,5 +32674,439 @@
         "Main.idr"
       ]
     }
+  ],
+  "lilypond": [
+    {
+      "repo": "MutopiaProject/MutopiaProject",
+      "sha": "f0ea248460277d69abe497f962c492d35886b1d4",
+      "paths": [
+        "collections/blakeop2/blakeop2-lys/blake_bio.ly",
+        "ftp/BeethovenLv/O67/Symphony5_1/Symphony5_1-lys/basso.ly",
+        "ftp/ChopinFF/O25/PS-chopin-25-02/PS-chopin-25-02-lys/a4-PS-chopin-25-02-i.ly",
+        "ftp/HandelGF/HWV17/giulio-cesare/giulio-cesare-lys/BDDsesto/score-reduction.ily",
+        "ftp/HandelGF/HWV56/Messiah/Messiah-lys/Haendel/Oratorio/Messiah/BRchorus/violino2.ily",
+        "ftp/LullyJB/LWV22/LWV22LesPlaisirsDeLIleEnchantee/LWV22LesPlaisirsDeLIleEnchantee-lys/Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BKBritournelle/global.ily",
+        "ftp/LullyJB/LWV61/LWV61Phaeton/LWV61Phaeton-lys/Lully/Opera/LWV61Phaeton/BGBrondeau/score-voix.ily",
+        "ftp/LullyJB/LWV71/lwv71/lwv71-lys/LWV71/FABarmideRenaud/score-basse-continue.ily",
+        "ftp/MozartWA/KV620/magicflute-04-aria/magicflute-04-aria-lys/cornib.ily",
+        "ftp/RameauJP/HippolyteEtAricie/HippolyteEtAricie-lys/common/common16.ily"
+      ]
+    },
+    {
+      "repo": "grame-cncm/libmusicxml",
+      "sha": "525399683cd9165c483bc20e2459b4149efcd809",
+      "paths": ["files/samples/musicxml/jianpu/jianpu10a.ly"]
+    },
+    {
+      "repo": "cellist/Lilypond-Sheet-Music",
+      "sha": "5f90ea198812d7884497b96545e2687c862df963",
+      "paths": [
+        "Eh, Vl, Vl, Vla, Vlc/Bolstad, Gary/Indian Summer/bolstad_indian_summer.ly",
+        "Git, Vl, Vlc/Bach, Johann Sebastian/Prelude in F/v2.ily",
+        "Ob, Eh, Vl, Vlc/Rognoni Taeggio, Francesco/Canzon/v3.ily",
+        "Vl, Vl, Vla, Vlc/Traditional/Believe Me/v4.ily",
+        "Vl, Vl, Vlc, Vlc/Piel, Peter/Panis Caelice/v4.ily",
+        "Vl, Vla, Vlc/Elgar, Edward/Wand of Youth/elgar_wand_of_youth.ly",
+        "Vlc, Kl/Schumann, Robert/Lied/v3.ily",
+        "Vlc, Vlc, Vlc, Vlc/Delibes, Leo/Blumenduett/delibes_blumenduett.ly",
+        "Vlc, Vlc, Vlc, Vlc/Sweelinck, Jan Pieterszoon/Miserere II/sweelinck_miserere.ly",
+        "Vlc, Vlc, Vlc/Prokofjew, Sergei Sergejewitsch/Marsch/v1.ily"
+      ]
+    },
+    {
+      "repo": "openlilylib/snippets",
+      "sha": "63858cdaf121935a6a2d835058bf24e2cea81a5a",
+      "paths": [
+        "custom-music-fonts/smufl/definitions.ily",
+        "editorial-tools/git-commands/definitions.ily",
+        "general-tools/includeHelper/definitions.ily",
+        "input-shorthands/optional-chord/definitions.ily",
+        "ly/comptools/unit-tests/partial-compilation-04.ly",
+        "ly/scholarly/annotate/sort.ily",
+        "ly/tablature/bending.ily",
+        "notation-snippets/compound-slurs/example-flat-slur.ly",
+        "notation-snippets/metricmod-function/example.ly",
+        "simple-examples/using-tie-configuration-property.ly"
+      ]
+    },
+    {
+      "repo": "CMAA/nova-organi-harmonia",
+      "sha": "5f7bd8dd1c94a3bd1d09685335faeb3664dfe065",
+      "paths": [
+        "noh.ily",
+        "volume-1/gr_angelis_suis.csv.ly",
+        "volume-1/in_omnis_terra.csv.ly",
+        "volume-2/al_haec_dies_quam_fecit.csv.ly",
+        "volume-2/gr_haec_dies_v_dicant_nunc.csv.ly",
+        "volume-3/al_assumpta_est.csv.ly",
+        "volume-3/al_tota_pulchra_es.csv.ly",
+        "volume-3/gr_egredietur_virga.csv.ly",
+        "volume-3/of_confessio.csv.ly",
+        "volume-5/missa-ii/benedicamus_II.ly"
+      ]
+    },
+    {
+      "repo": "wbsoft/lilymusic",
+      "sha": "ecf7415b6e006ad9f8516e0cac6f5f3683e24827",
+      "paths": [
+        "arcadelt/o-lord.ly",
+        "bach/organ-mass/07-vater-unser.ly",
+        "goudimel/psalms/10.ly",
+        "goudimel/psalms/123.ly",
+        "goudimel/psalms/147.ly",
+        "goudimel/psalms/35.ly",
+        "goudimel/psalms/59.ly",
+        "goudimel/psalms/82.ly",
+        "hauptmann/hoor-mijn-gebed.ly",
+        "reubke/psalm94/1-grave.ly"
+      ]
+    },
+    {
+      "repo": "horndude77/open-scores",
+      "sha": "2cd51fc8b9e5957bfa1aa56976f92c8babf044ef",
+      "paths": [
+        "BachBMinorMass/bass.ily",
+        "BerliozLeJeune/piano_dynamics_above.ily",
+        "BrahmsOp17/mvt2/outline.ily",
+        "ChabrierLarghetto/part.ily",
+        "HaydnHornConcerto1/oboe2.ly",
+        "KoppraschEtudesOp6/kopp07.ily",
+        "MozartHornConcerto1/violin1.ly",
+        "NielsenCantoSerioso/outline.ily",
+        "SchumannAdagioAndAllegro/defs.ily",
+        "StraussTill/horn7.ly"
+      ]
+    },
+    {
+      "repo": "OpenLilyPondFonts/lilyjazz",
+      "sha": "8fa7d5548ec553eea9b2189a652e089e1eec4209",
+      "paths": [
+        "examples/AllOfMe.ly",
+        "examples/dorothy.ly",
+        "stylesheet/jazzchords.ily",
+        "stylesheet/jazzextras.ily",
+        "stylesheet/lilyjazz.ily"
+      ]
+    },
+    {
+      "repo": "nsceaux/nenuvar",
+      "sha": "bcc510ffdf736acd9f73773a7996a8cbbe620048",
+      "paths": [
+        "Boismortier/SuitesADeuxMusettes/AAallemande/global.ily",
+        "Couperin/Clavecin/lArtDeToucherLeClavecin/prelude1/main-droite.ily",
+        "Haendel/Opera/GiulioCesare/DCArecit/global.ily",
+        "Lully/Ballet/LWV08AmourMalade/ACritournelle/taille.ily",
+        "Lully/Fete/LWV22LesPlaisirsDeLIleEnchantee/BEAdialogue/moron.ily",
+        "Lully/Opera/LWV56Psyche/CBCvulcain/global.ily",
+        "Lully/Opera/LWV61Phaeton/EBBsoleil/voix.ily",
+        "Rameau/Opera/HippolyteEtAricie/AAAouverture/dessus.ily",
+        "Rameau/Opera/IndesGalantes1735/BAFosman/paroles.ily",
+        "Rameau/Opera/IndesGalantes1736/BFBduo/paroles.ily"
+      ]
+    },
+    {
+      "repo": "lemuelinchrist/hymnsforandroid",
+      "sha": "09dfdebd0c1eeaf8495561c0aaf3f17020a407cc",
+      "paths": [
+        "tools/svg-to-lilypond/experiments/E1_opus_variant.ly",
+        "tools/svg-to-lilypond/ly/piano/CH169.ly",
+        "tools/svg-to-lilypond/ly/piano/CS613.ly",
+        "tools/svg-to-lilypond/ly/piano/E1195.ly",
+        "tools/svg-to-lilypond/ly/piano/E275.ly",
+        "tools/svg-to-lilypond/ly/piano/E581.ly",
+        "tools/svg-to-lilypond/ly/piano/E888.ly",
+        "tools/svg-to-lilypond/ly/piano/NS1123.ly",
+        "tools/svg-to-lilypond/ly/piano/NS384.ly",
+        "tools/svg-to-lilypond/ly/piano/NS691.ly"
+      ]
+    },
+    {
+      "repo": "magdalenesacredmusic/English-Hymns",
+      "sha": "a0d3277be2467e186fdc7c86d4b8d5cc6bfddbec",
+      "paths": [
+        "A-C/A Child is born in Bethlehem (PUER NATUS IN BETHLEHEM).ly",
+        "A-C/Body of God, All Hail! (SONG 4).ly",
+        "D-H/Father of Spirits, Whose Divine Control (OLD 124TH).ly",
+        "D-H/Humbly I adore thee (ADORO TE).ly",
+        "I-N/Lift up your heads, ye mighty gates (TRURO).ly",
+        "O/O Christ, Redeemer of our race (VOM HIMMEL HOCH).ly",
+        "O/O kind Creator, bow thine ear (LUCIS CREATOR).ly",
+        "Office Hymns/O Christ, our hope, our hearts' desire (METZLER'S REDHEAD NO. 66).ly",
+        "P-S/Sing my tongue, the Savior's glory (Plainsong).ly",
+        "T-Z/Thee, Lord of every age, we sing (REX GLORIOSE).ly"
+      ]
+    },
+    {
+      "repo": "bbloomf/christmas-carols",
+      "sha": "67e39a8e9b337b0cb474259e9e33454764c7da65",
+      "paths": [
+        "ly/8.5garamond/001-Contents.ly",
+        "ly/8.5garamond/040-Hymn for Christmas Day.ly",
+        "ly/8.5garamond/084-Christmas Day.ly",
+        "ly/8.5garamond/122-Corde Natus.ly",
+        "ly/8.5garamond/168-The Story of the Shepherd.ly",
+        "ly/unmapped/Alma Redemptoris Mater.ly",
+        "ly/unmapped/Congaudeat turba fidelium.ly",
+        "ly/unmapped/Il est né le divin Enfant.ly",
+        "ly/unmapped/O Du Fröhliche.ly",
+        "ly/unmapped/The Coventry Carol-Stainer.ly"
+      ]
+    },
+    {
+      "repo": "madrisan/open-scores",
+      "sha": "ae12fa76bb26014b91df036662feea458eb4e6b7",
+      "paths": [
+        "lyinit/include/logo.ly",
+        "src/domenico-scarlatti/sonata-k141/Domenico-Scarlatti-Sonata-k141.ly",
+        "src/franz-liszt/late-works/trauervorspiel-und-trauermarsch-s.206/global.ly",
+        "src/johann-sebastian-bach/chorale-preludes/BWV668-ruoshi-sun/header.ily",
+        "src/johann-sebastian-bach/die-kunst-der-fuge-BWV1080/macros.ly",
+        "src/johann-sebastian-bach/goldberg-variationen-BWV988/parts/bach-goldberg-variationen-05-variatio.ly",
+        "src/johann-sebastian-bach/italienisches-konzert-BWV971/global.ly",
+        "src/johann-sebastian-bach/partitas/BWV829/parts/bach-partita-5-6-passepied.ly",
+        "src/johann-sebastian-bach/praludien/sechs-kleine-praludien-BWV933-938/parts/sechs-kleine-praludien-BWV936.ly",
+        "src/johann-sebastian-bach/suites-anglaises/JS-Bach-BWV806-811-Suites-Anglaises.ly"
+      ]
+    },
+    {
+      "repo": "pianomanfrazier/lilypond-in-markdown",
+      "sha": "2cf5b399294808aff480825eab4db282d9e956b9",
+      "paths": [
+        "_lilycode/11a7c79a04c78a6460cea06e120695d4.ly",
+        "_lilycode/c6abde39c3deb1ff04d7e508cdae7707.ly",
+        "_lilycode/dd7df5f9704e34526ba39c4ad2120b51.ly",
+        "_lilypond/0fe1b096ff7882e5ea5ee93ef1667dbd.ly",
+        "_lilypond/2ffa0d24270c10de0fde924ff5695d36.ly",
+        "_lilypond/45ee8cb467ab52a4f270cdd2f398327f.ly",
+        "_lilypond/77601fbaf704016217d486055f418e03.ly",
+        "_lilypond/a5013dff1051d28d4d32564263c88c05.ly",
+        "_lilypond/c73922285cfde78c177d2a497a63f97c.ly",
+        "_lilypond/cb626c524249f8fad6b40c2f39335713.ly"
+      ]
+    },
+    {
+      "repo": "svenax/bagpipemusic",
+      "sha": "293913809b04174be947f09e63f8d08fea84007a",
+      "paths": [
+        "!collections/!all_2-4_marches.ly",
+        "2-4_marches/25th_kosb.ly",
+        "2-4_marches/teribus.ly",
+        "6-8_marches/macneils_of_ugadale.ly",
+        "airs/pipers_weird.ly",
+        "jigs/angus_john_macneil_of_barra.ly",
+        "jigs/thunderhead.ly",
+        "piobaireachd/corrienessan.ly",
+        "reels/grey_bob.ly",
+        "strathspeys/captain_colin_campbell.ly"
+      ]
+    }
+  ],
+  "xquery": [
+    {
+      "repo": "GuntherRademacher/rr",
+      "sha": "9951e552171686594eddafbdb1cfdd6a7b85c92b",
+      "paths": [
+        "src/main/resources/de/bottlecaps/railroad/xq/ast-to-ebnf.xq",
+        "src/main/resources/de/bottlecaps/railroad/xq/ast-to-svg.xq",
+        "src/main/resources/de/bottlecaps/railroad/xq/basic-interface.xq",
+        "src/main/resources/de/bottlecaps/railroad/xq/color.xq",
+        "src/main/resources/de/bottlecaps/railroad/xq/cst-to-ast.xq",
+        "src/main/resources/de/bottlecaps/railroad/xq/disassemble.xq",
+        "src/main/resources/de/bottlecaps/railroad/xq/ebnf-parser.xquery",
+        "src/main/resources/de/bottlecaps/railroad/xq/eliminate-recursion.xq",
+        "src/main/resources/de/bottlecaps/railroad/xq/html-to-ebnf.xq",
+        "src/main/resources/de/bottlecaps/railroad/xq/normalize-ast.xq"
+      ]
+    },
+    {
+      "repo": "marklogic-community/roxy",
+      "sha": "457fe50add5f24107bb890af88ac724bdf443bd2",
+      "paths": [
+        "deploy/lib/templates/controller-function.xqy",
+        "deploy/lib/templates/view.xqy",
+        "src/app/views/appbuilder/main.html.xqy",
+        "src/roxy/error.xqy",
+        "src/roxy/lib/soap-lib.xqy",
+        "src/test/suites/CPF/suite-setup.xqy",
+        "src/test/suites/Framework Tests/test-data/layout-with-bad-import.html.xqy",
+        "src/test/suites/Framework Tests/test-data/view-that-returns-the-input.html.xqy",
+        "src/test/suites/Unit Test Tests/assert-not-equal.xqy",
+        "src/test/suites/pager-lib/paginate.xqy"
+      ]
+    },
+    {
+      "repo": "eeditiones/tei-publisher-app",
+      "sha": "efa4c250c987311af388a254c695fd78ee7c55f9",
+      "paths": [
+        "controller.xql",
+        "modules/custom-api.xql",
+        "modules/generate-pm-config.xql",
+        "modules/lib/api-dba.xql",
+        "modules/lib/api/collection.xql",
+        "modules/lib/api/odd.xql",
+        "modules/lib/pages.xql",
+        "modules/navigation-tei.xql",
+        "modules/query-db.xql",
+        "modules/templates/browse.xqm"
+      ]
+    },
+    {
+      "repo": "PerseusDL/canonical-latinLit",
+      "sha": "ec4cd4eacc2fb15239e769bb45e8cc4770ee2412",
+      "paths": ["pre-install.xql"]
+    },
+    {
+      "repo": "Clear-Bible/macula-greek",
+      "sha": "8423afe47b9e8f24b7772e808af45c7159a6fe7e",
+      "paths": [
+        "Nestle1904/nodes/oc-o2-by-verb.xquery",
+        "mappings/greek-lowfat-to-tsv.xq",
+        "mappings/lowfat-macula-greek.xquery",
+        "mappings/precis-nodes.xquery",
+        "mappings/precis.xquery"
+      ]
+    },
+    {
+      "repo": "microsoft/Dynamics365FO-AppChecker",
+      "sha": "07124ead370a3da60a1065852d6737d3aee78fe1",
+      "paths": [
+        "Sample rules/C#/Classes.xq",
+        "Sample rules/X++/CSV Extractors/ExtractClassAttributesCSV.xq",
+        "Sample rules/X++/CSV Extractors/ExtractTablesCSV.xq",
+        "Sample rules/X++/EditAndDisplayMethods.xq",
+        "Sample rules/X++/InternalMethods.xq",
+        "Sample rules/X++/Neo4j Extractors/Class_EXTENSIONOF_Map.xq",
+        "Sample rules/X++/Neo4j Extractors/Interface_INHERITS_Interface.xq",
+        "Sample rules/X++/NonPrivateQueryFields.xq",
+        "Sample rules/X++/Prolog Extractors/ExtractQueryDefProlog.xq",
+        "Sample rules/X++/TypeDependencies.xq"
+      ]
+    },
+    {
+      "repo": "ntra00/marc2bibframe",
+      "sha": "41cd42cd0c0abb339046d691f113081f20852ac2",
+      "paths": [
+        "modules/module.ErrorCodes.xqy",
+        "modules/module.MARCXML-2-MADSRDF.xqy",
+        "modules/module.MARCXML-2-RecordInfoRDF.xqy",
+        "modules/module.MARCXMLAUTH-2-BIBFRAME.xqy",
+        "modules/module.MARCXMLBIB-2-BIBFRAME.xqy",
+        "modules/module.MARCXMLBIB-BFUtils.xqy",
+        "modules/module.MBIB-Default-2-BF.xqy",
+        "modules/module.MBIB-NotatedMusic-2-BF.xqy",
+        "modules/module.MODSXML-2-BIBFRAME.xqy",
+        "modules/module.RDFXML-2-ExhibitJSON.xqy"
+      ]
+    },
+    {
+      "repo": "CliffordAnderson/XQuery4Humanists",
+      "sha": "d2b80a66460f7395528af91a61b7a9bb41cb9b36",
+      "paths": [
+        "code/count-word-tokens.xqy",
+        "code/get-book-subjects.xqy",
+        "code/graph-tei.xqy",
+        "code/list-appearances.xqy",
+        "code/pig-latin-example-1.xqy",
+        "code/senses.xqy",
+        "code/title-lookup.xqy"
+      ]
+    },
+    {
+      "repo": "robwhitby/xray",
+      "sha": "82379fef28971583767c616399826280f4cfdbc4",
+      "paths": [
+        "index.xqy",
+        "src/modules-database.xqy",
+        "src/modules.xqy",
+        "src/xray.xqy",
+        "test/error-handling.xqy",
+        "test/more-tests/module-import-relative.xqy",
+        "test/setup-teardown-multiple.xqy",
+        "test/skip-non-xray-modules.xqy",
+        "test/tests.xqy",
+        "test/utils.xqy"
+      ]
+    },
+    {
+      "repo": "yangchenyun/dbclass-exercises",
+      "sha": "2a60f4b57cbf12e617ac3acdfd31ffc4f9e40c17",
+      "paths": [
+        "3.xml-exercise/countries-xml/countries-challenging.xq",
+        "3.xml-exercise/countries-xml/countries-core.xq",
+        "3.xml-exercise/countries-xml/countries-extra.xq",
+        "3.xml-exercise/courses-xml/courses-challenge.xq",
+        "3.xml-exercise/courses-xml/courses-core.xq",
+        "3.xml-exercise/courses-xml/courses-extra.xq"
+      ]
+    },
+    {
+      "repo": "erlangen-crm/ecrm",
+      "sha": "8f44be0426f60a48fa4a4b39007c43f0ef1eb464",
+      "paths": ["ecrm-simplify.xq"]
+    },
+    {
+      "repo": "cfoster/xqrs",
+      "sha": "28a71cfc25025bfa633aafd0a13054888e63f46e",
+      "paths": [
+        "optional-libraries/restxq-function-module.xq",
+        "optional-libraries/xqrs-functions.xq",
+        "test-suite/xqy/annotations/unmapped-sequence-parameters.xq",
+        "test-suite/xqy/http-request-matching/media-type-preference.xq",
+        "test-suite/xqy/marklogic/errors.xq",
+        "test-suite/xqy/marklogic/session-testing.xq",
+        "test-suite/xqy/resource/function/constraints/consumes-annotation.xq",
+        "test-suite/xqy/resource/function/constraints/produces-annotation.xq",
+        "test-suite/xqy/resource/function/parameters/form-parameters-alternative.xq",
+        "test-suite/xqy/resource/function/parameters/header-parameters.xq"
+      ]
+    },
+    {
+      "repo": "marklogic-community/commons",
+      "sha": "875714edb546c79702b5424e0ffa63502e3b2401",
+      "paths": [
+        "dates/date-parser-tests.xqy",
+        "http/cookies.xqy",
+        "http/rapid-app-demo/src/example-columns.xqy",
+        "http/rapid-app-demo/src/get-expfile.xqy",
+        "http/rapid-app-demo/src/modules/display.xqy",
+        "http/rapid-app-demo/src/modules/lib-search-custom.xqy",
+        "http/rapid-app-demo/src/modules/page-layout-demo.xqy",
+        "http/rapid-app-demo/src/modules/test-lib-parser.xqy",
+        "http/rapid-app-demo/src/search-help.xqy",
+        "http/search-ui/search-ui.xqy"
+      ]
+    },
+    {
+      "repo": "xquery/xquerydoc",
+      "sha": "7ed5fdfe02431c9f7da5af7435559ea8cca83ce1",
+      "paths": [
+        "src/lib/test.xqy",
+        "src/tests/examples/default.xqy",
+        "src/tests/examples/get-code.xqy",
+        "src/tests/examples/get-module.xqy",
+        "src/tests/examples/json.xqy",
+        "src/tests/examples/sample.xqy",
+        "src/tests/examples/xqdoc-display.xqy",
+        "src/tests/unit/marklogic/output-html.xqy",
+        "src/tests/unit/marklogic/simple.xqy",
+        "src/xquery/ml-utils.xq"
+      ]
+    },
+    {
+      "repo": "marklogic-community/Corona",
+      "sha": "a5178fccc91a5e68e98e9dfb56587329a6f7dd10",
+      "paths": [
+        "config/endpoints.xqy",
+        "config/site/search.xqy",
+        "corona/lib/analyze-string.xqy",
+        "corona/lib/index-config.xqy",
+        "corona/lib/rest/rest-impl.xqy",
+        "corona/lib/string-query.xqy",
+        "corona/manage/geo.xqy",
+        "corona/manage/schemas.xqy",
+        "corona/search.xqy",
+        "test/xq/isomorphic.xqy"
+      ]
+    }
   ]
 }
