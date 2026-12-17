@@ -28,6 +28,10 @@ export const PIECES = [
   "(**)",
   "(* x",
   "(* (* x",
+  // bodies past 64 characters (where the comment scans are memoized), nested and unclosed
+  `(* (* ${"x ".repeat(35)}(* y *) *)`,
+  `(* ${"x ".repeat(35)}(* ${"y ".repeat(35)}*) *)`,
+  `(* (* ${"z ".repeat(35)}`,
   "(* \n *)",
   // strings and characters
   '"',
@@ -60,6 +64,9 @@ export const PIECES = [
   ": ((a)(b)) c",
   ": (a (b (c)))",
   ": (a",
+  // a group that closes inside a string (Prism's rematch cascade, when repeated)
+  '"b)',
+  ': ("b)',
   ": {a: int, b: real}",
   ": {x: {y: int}}",
   ": {x",

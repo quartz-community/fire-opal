@@ -66,28 +66,65 @@ Each planted alone (from a saved copy, restored with `cp`):
 | word lists: a word at the search's start skipped                               | random input (all kinds), real files                               |
 | word lists: keyword kinds compared case-sensitively (`FUN f`)                  | random input (all kinds), real files                               |
 
-All were caught with the first set of pieces.
+All were caught with the first set of pieces. A review planted more (a `'` accepted before a
+variable, the `#` before a string taken from before `from`, `<NOT-LAST>` without its `\s*`, only
+space and tab after a keyword, `::` giving a type, a case-sensitive exponent `e` or `0wX`, two
+levels of type groups, `: 'a, 'b t` requiring `<NOT-LAST>`, one character of space before a
+following long id): all caught. One, the nested comment's memo sharing the outer one's name
+(`sml-comment`), was caught only by random input with other whitespace and long random input; the
+long comment pieces and "SML: comment memos" now catch it in five tests.
 
 ## Growth
 
-`scripts/growth.ts` (628 inputs): none grows faster than 8x. Rematch cascades probed by hand
-(16k and 64k characters, then 64k and 256k), mixing the greedy openers with each other and with
-comment openers: `"(*`, `(*"`, `: (`, `: {`, `: ("`, `"a: (`, `: (*`, `"(*(*`, `: ("(*`,
+`scripts/growth.ts` (628 inputs at first): none grows faster than 8x. Rematch cascades probed by
+hand (16k and 64k characters, then 64k and 256k), mixing the greedy openers with each other and
+with comment openers: `"(*`, `(*"`, `: (`, `: {`, `: ("`, `"a: (`, `: (*`, `"(*(*`, `: ("(*`,
 `(* (* *) a: b`, `: a, (`, `a: (b: (c)) `, `: (a(b)` and more. All are linear in Prism and ours.
 
-One input is quadratic in Prism and linear here (in `test/parity/sml.test.ts`):
+Two inputs are quadratic in Prism and linear here (`growth` cases in `test/parity/sml.test.ts`):
 
-| Repeated | Prism 16k → 64k   | Prism 64k → 256k   | Ours 16k → 64k   | Ours 64k → 256k |
-| -------- | ----------------- | ------------------ | ---------------- | --------------- |
-| `"\`     | 81.7 ms → 1272 ms | 1452 ms → 17981 ms | 6.2 ms → 24.1 ms | 16 ms → 96 ms   |
+| Repeated | Prism 4k → 16k → 64k    | Ours 4k → 16k → 64k    |
+| -------- | ----------------------- | ---------------------- |
+| `"\`     | 81.7 ms (16k) → 1272 ms | 6.2 ms (16k) → 24.1 ms |
+| `: (\"`  | 5.3 → 78.6 → 1214.8 ms  | 1.9 → 12.8 → 37.6 ms   |
 
-Every later quote is escaped, so each quote's string scans to the end of the text; the string
-body scan is memoized (`sml-string`). The comment bodies are memoized too (`sml-comment`,
-`sml-comment-nested`), per fragment.
+(`"\` at 64k → 256k: Prism 1452 → 17981 ms, ours 16 → 96 ms.) Every later quote is escaped, so
+each quote's string scans to the end of the text (in `: (\"` the same, between type groups that
+each stop at the next `(`); the string body scan is memoized (`sml-string`). The comment bodies are
+memoized too (`sml-comment`, `sml-comment-nested`), per text; "SML: comment memos" in the test
+file checks that the two memos stay apart (nested and unclosed comments with bodies past the 64
+steps after which a scan records).
+
+### Known quadratic: a type group that closes inside a string
+
+`: ("b)` repeated is quadratic in Prism and in ours, with the same tokens (a review found it;
+`growth.ts` had missed it, as no piece closed a group right after a quote: `"b)` and `: ("b)` are
+pieces now). The strings pair the quotes `"b) : ("`; the type annotation's group `("b)` closes
+inside such a string, the greedy `class-name` swallows it, and the rematch of `comment` and
+`string` on the rest pairs every later quote the other way, to the end of the text. The next type
+does the same again. The number of matcher calls is itself quadratic (16k characters: 594k
+string matches against 37k at 4k), each one memoized, so it is Prism's algorithm and not a scan:
+the engine follows it step by step. A fix would need a single-pass stage that reproduces the
+cascade's result. Times (CPU, best of 3; ours then Prism):
+
+| Repeated  | 4k             | 16k              | 64k                 |
+| --------- | -------------- | ---------------- | ------------------- |
+| `: ("b)`  | 22.2 / 19.0 ms | 297.1 / 290.0 ms | 4957.8 / 5481.3 ms  |
+| `: {"b}`  | 20.3 / 16.1 ms | 292.0 / 285.0 ms | 3764.9 / 4122.7 ms  |
+| `"b) : (` | 23.2 / 19.8 ms | 416.3 / 356.6 ms | 8105.1 / 10937.3 ms |
+
+The reviewer measured `: ("b) ` (7050 / 8349 ms at 64k), `: (a "b)`, `: (a, "b)` and
+`: (a, "b) c` as the same family. `CASCADES` in `test/parity/sml.test.ts` checks the tokens of all
+seven at 1, 2, 5 and 300 repetitions, with no timing test (load varies). With the two new pieces,
+`growth.ts` finds this family (its pairs of `: (`, `"b)` and the like) and reports them, so the
+growth gate shows REVIEW for these. (633 inputs, 4 flagged, all this family: `: ("b)`,
+`=: ("b)`, `FUN g: ("b)` and `: ("b)type ('a, 'b) pair = 'a * 'b`, ours 15.4x to 17.6x for 4x the
+text, Prism 15.3x to 19.3x, ours 1.1x to 1.3x Prism's time at 16k).
 
 ## Speed
 
-From `check-language` (121 corpus files, 829,927 characters): warm ours 42.7 ms,
+From `check-language` (121 corpus files, 829,927 characters): warm ours 39.8 ms, Prism
+22.7 ms (1.76x); cold ours 87.2 ms, Prism 53.3 ms. Before: warm ours 42.7 ms,
 Prism 22.2 ms (1.92x); cold ours 89.3 ms, Prism 53.7 ms. Earlier runs: warm 39.6 / 23.1 ms
 (1.72x), 43.6 / 23.9 ms (1.83x). Load on this machine varies between runs.
 
