@@ -55,6 +55,7 @@ import { definition as lang_fsharp } from "./fsharp";
 import { definition as lang_go } from "./go";
 import { definition as lang_groovy } from "./groovy";
 import { definition as lang_java } from "./java";
+import { definition as lang_json5 } from "./json5";
 import { definition as lang_kotlin } from "./kotlin";
 import { definition as lang_less } from "./less";
 import { definition as lang_markdown } from "./markdown";
@@ -131,6 +132,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["go"], definition: lang_go },
   { names: ["groovy"], definition: lang_groovy },
   { names: ["java"], definition: lang_java },
+  { names: ["json5"], definition: lang_json5 },
   { names: ["kotlin", "kt", "kts"], definition: lang_kotlin },
   { names: ["less"], definition: lang_less },
   { names: ["markdown", "md"], definition: lang_markdown },
