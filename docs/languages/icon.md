@@ -47,31 +47,48 @@ and the file restored from the copy (`cp`):
 | string: `_` before `\r\n` takes only the `\r` (line-terminator rule)    | `string[0]`, random tokens (all three kinds)   |
 | operator: `[+-]:(?!=)` without its lookahead                            | `operator[0]`, random tokens (all three kinds) |
 
+An independent review planted nine more, all caught: a bare U+2028 failing the string, `&e_`
+matching (`[A-Za-z0-9]` for `\w`), `function`'s `\s*` skipping only ASCII spaces, `~===` capped
+at three characters, `\b` required before `.5`, `_` taking the string's own quote, a function
+word starting with a digit, `:=:` giving `:=`, and an exponent without its `-` sign.
+
 ## Growth
 
 `scripts/growth.ts icon`: 0 of 645 inputs grow faster than 8x for 4x the text.
 
-Probed by hand (string openers mixed with comment openers, unclosed strings, continuations): the
-one-line rematch cascades where each string swallows the comment running to the line's end are
-quadratic in Prism and linear here (`nextLineEnd` and the memoized string scans, one memo per
-quote):
+Probed by hand (string openers mixed with comment openers, unclosed strings, continuations), and
+by an independent review:
+
+- Unclosed runs of escaped quotes (`"\` or `'\` repeated): Prism's worst Icon input. Every quote
+  starts a string that the regex scans to the end of the text before it fails, so Prism's own
+  scanning is quadratic, without any rematch. Linear here only through the memoized string body
+  (one memo per quote): with the memo dropped, ours goes from 26 to 464 ms for 4k to 16k, and the
+  `growth()` case fails.
+- One-line rematch cascades, where each string swallows the comment running to the line's end and
+  the comment is matched again on the rest: quadratic in Prism, linear here (`nextLineEnd` and the
+  memoized string scans).
 
 | Unit repeated | 16k: Prism / ours | 64k: Prism / ours |
 | ------------- | ----------------- | ----------------- |
+| `"\`          | 163 / 8.5 ms      | 2648 / 35 ms      |
+| `'\`          | 164 / 8.1 ms      | 2711 / 35 ms      |
 | `'_'#`        | 15.7 / 1.8 ms     | 247 / 12 ms       |
 | `"\"#`        | 15.2 / 1.7 ms     | 230 / 10 ms       |
 | `'\'#`        | 33.6 / 4.5 ms     | 492 / 25 ms       |
 | `"_"#`        | 27.9 / 3.3 ms     | 479 / 28 ms       |
 | `'a_'#'`      | 20.8 / 2.9 ms     | 338 / 14 ms       |
 | `'_"#"`       | 24.0 / 2.2 ms     | 408 / 14 ms       |
+| `"a'#"`       | 11.7 / 1.3 ms     | 178 / 9.5 ms      |
+| `'_"_'#"`     | 9.0 / 1.8 ms      | 134 / 7.9 ms      |
+| `"\"'\'#`     | 9.1 / 1.4 ms      | 136 / 6.9 ms      |
 
-They are `growth()` cases in `test/parity/icon.test.ts`. Multi-line variants (`'_\n'#`,
+All are `growth()` cases in `test/parity/icon.test.ts`; Prism's tokens are matched on each. Multi-line variants (`'_\n'#`,
 `"_\r\n"#`) are linear in both (1M characters: Prism 453 / 383 ms, ours 604 / 427 ms).
 
 ## Speed
 
-`check-language`: 258 files, 203,293 characters; warm: ours 9.2 ms, Prism 8.4 ms (ratio 1.09);
-cold: ours 47.7 ms, Prism 28.7 ms.
+`check-language`: 258 files, 203,293 characters; warm: ours 8.7 ms, Prism 8.1 ms (ratio 1.08);
+cold: ours 46.8 ms, Prism 20.3 ms.
 
 ## Corpus
 
