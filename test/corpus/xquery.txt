@@ -1,0 +1,3 @@
+# No XQuery sources exist on this machine outside the corpus (no .xq, .xqy, .xquery, .xql or .xqm
+# files in /nix/store, /usr/share or ~): corpus("xquery") is RosettaCode's 25 solutions, the 120
+# GitHub files in test/corpus/github.json and Prism's fixtures.
