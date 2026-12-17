@@ -28767,5 +28767,864 @@
         "tests/ios_selectors.test.robot"
       ]
     }
+  ],
+  "sml": [
+    {
+      "repo": "CakeML/cakeml",
+      "sha": "dee75059e2bea25a5787582f924c5c0637e816cc",
+      "paths": [
+        "basis/ArrayProgScript.sml",
+        "candle/standard/monadic/holKernelPmatchScript.sml",
+        "compiler/backend/dataLangScript.sml",
+        "compiler/backend/semantics/stackSemScript.sml",
+        "compiler/bootstrap/translation/from_wordProgScript.sml",
+        "compiler/repl/evaluate_skipScript.sml",
+        "examples/deflate/ringBufferScript.sml",
+        "examples/pseudo_bool/cp_encoding/array/cpProgScript.sml",
+        "pancake/decompiler/examples/initSharedArrayScript.sml",
+        "translator/ml_sptreeLib.sml"
+      ]
+    },
+    {
+      "repo": "Chingyim/Clack-Clack",
+      "sha": "09e7df7f7112e7be2ca41cdbbc737ccdbf05490e",
+      "paths": ["latest.json.sig"]
+    },
+    {
+      "repo": "MLton/mlton",
+      "sha": "4906345074e3d1c494c6772ca60a0acbcb31493e",
+      "paths": [
+        "basis-library/arrays-and-vectors/array-slice.sig",
+        "basis-library/libs/basis-2002/top-level/overloads.sml",
+        "basis-library/text/string-global.sml",
+        "lib/mlton/basic/append-list.sml",
+        "lib/mlton/basic/property.fun",
+        "lib/stubs/common/basis/unsafe.sig",
+        "mlton/backend/objptr-tycon.sig",
+        "mlton/ssa/inline.sig",
+        "regression/conversion.sml",
+        "regression/int-inf.compare.sml"
+      ]
+    },
+    {
+      "repo": "AuditProject/truecrypt-verified-mirror",
+      "sha": "abb6d7d953c9b792d85fa812d41893d1acfd197c",
+      "paths": [
+        "Linux/truecrypt-7.1a-linux-console-x64.tar.gz.sig",
+        "Linux/truecrypt-7.1a-linux-console-x86.tar.gz.sig",
+        "Linux/truecrypt-7.1a-linux-x64.tar.gz.sig",
+        "Linux/truecrypt-7.1a-linux-x86.tar.gz.sig",
+        "OSX/TrueCrypt 7.1a Mac OS X.dmg.sig",
+        "Source/TrueCrypt 7.1a Source.tar.gz.sig",
+        "Source/TrueCrypt 7.1a Source.zip.sig",
+        "Windows/TrueCrypt Setup 7.1a.exe.sig"
+      ]
+    },
+    {
+      "repo": "urweb/urweb",
+      "sha": "55a881ff9b50d9e5c3b2fd564f5cd44a5cc5e6bc",
+      "paths": [
+        "src/bg_thread.dummy.sml",
+        "src/core_env.sig",
+        "src/effectize.sig",
+        "src/errormsg.sml",
+        "src/filecache.sml",
+        "src/list_key_fn.sml",
+        "src/mono_opt.sml",
+        "src/pathcheck.sig",
+        "src/search.sml",
+        "src/sqlcache.sml"
+      ]
+    },
+    {
+      "repo": "HOL-Theorem-Prover/HOL",
+      "sha": "232a7fac72cc956f2a3d7c09c6da436bcb12ce6b",
+      "paths": [
+        "Manual/Tools/gen_chap_lists.sml",
+        "examples/algebra/field_certificates/pairingQuadraticFieldsScript.sml",
+        "examples/dev/sw/working/0.2/util/Stack.sig",
+        "examples/lambda/barendregt/head_reductionLib.sml",
+        "examples/pgcl/examples/verification.sml",
+        "src/HolRefute/Refute_Gen.sml",
+        "src/experimental-kernel/Term.sig",
+        "src/num/reduce/src/BoolconvContextScript.sml",
+        "src/postkernel/prooftrace/PFTEmit.sig",
+        "src/thm/Compute.sml"
+      ]
+    },
+    {
+      "repo": "jichangtuijian-cheap/cheap-airports",
+      "sha": "783e2c45d322911003d7d365d1109c27a202d53d",
+      "paths": ["assets/star-history/.star-history.sig"]
+    },
+    {
+      "repo": "miaoermua/CatWrt",
+      "sha": "49e8003f14f70823cfa165053f9cb3430a127c06",
+      "paths": [
+        "aarch64_generic/base/Packages.sig",
+        "aarch64_generic/packages/Packages.sig",
+        "aarch64_generic/telephony/Packages.sig",
+        "mt7621/luci/Packages.sig",
+        "mt7621/routing/Packages.sig",
+        "mt798x/base/Packages.sig",
+        "mt798x/packages/Packages.sig",
+        "mt798x/telephony/Packages.sig",
+        "targets/mt7621/packages/Packages.sig",
+        "targets/rockchip/armv8/packages/Packages.sig"
+      ]
+    },
+    {
+      "repo": "polyml/polyml",
+      "sha": "412cdd063ab888a0fc185121e6fb489c727bfdc3",
+      "paths": [
+        "RootArm64.ML",
+        "Tests/Fail/Test063.ML",
+        "Tests/Succeed/Test037.ML",
+        "Tests/Succeed/Test100.ML",
+        "Tests/Succeed/Test163.ML",
+        "Tests/Succeed/TestRecordUpdate001.ML",
+        "basis/PackReal.sml",
+        "mlsource/MLCompiler/BUILTINS.sml",
+        "mlsource/MLCompiler/CodeTree/X86Code/X86ICODEGENERATE.sig",
+        "mlsource/MLCompiler/SIGNATURES.sml"
+      ]
+    },
+    {
+      "repo": "composer/getcomposer.org",
+      "sha": "e3a2d967807a92797f5d145ad04b961682eae177",
+      "paths": [
+        "web/download/1.0.0-alpha1/composer.phar.sig",
+        "web/download/1.10.1/composer.phar.sig",
+        "web/download/1.10.6/composer.phar.sig",
+        "web/download/1.5.5/composer.phar.sig",
+        "web/download/1.9.3/composer.phar.sig",
+        "web/download/2.1.10/composer.phar.sig",
+        "web/download/2.2.0-RC1/composer.phar.sig",
+        "web/download/2.2.3/composer.phar.sig",
+        "web/download/2.3.9/composer.phar.sig",
+        "web/download/2.7.1/composer.phar.sig"
+      ]
+    },
+    {
+      "repo": "pegasus-ps5/pegasus-dl",
+      "sha": "b0017bc99b3850ac4ccb1e56300465ab8929e450",
+      "paths": ["config/diagnostics.sig", "updates/native/stable.sig"]
+    },
+    {
+      "repo": "minoki/LunarML",
+      "sha": "ec4e3b3673be4abdaf37962ed6b01c1e36300ac9",
+      "paths": [
+        "cm/cm-analyzer.sml",
+        "lib/lunarml/ml/basis/js-common/real-prim.sml",
+        "lib/lunarml/ml/basis/lua/real-prim.sml",
+        "lib/lunarml/ml/basis/os-path-windows.sml",
+        "lib/lunarml/ml/basis/widetext-8.sml",
+        "src/message.sml",
+        "test/mlbasis/should_run/exn-name.sml",
+        "test/mlbasis/should_run/word64.sml",
+        "test/should_not_compile/ref.sml",
+        "test/should_run/functor2.sml"
+      ]
+    },
+    {
+      "repo": "MPLLang/mpl",
+      "sha": "1928961be293dae5ab22f3c00dd9f38a3a93d07c",
+      "paths": [
+        "basis-library/arrays-and-vectors/array-slice.sig",
+        "basis-library/libs/basis-1997/top-level/infixes.sml",
+        "basis-library/real/real-global.sml",
+        "lib/mlton/basic/dir.sml",
+        "lib/mlton/basic/ring.sig",
+        "lib/stubs/mlton-stubs/random.sig",
+        "mlton/backend/runtime.fun",
+        "mlton/match-compile/match-compile.sig",
+        "regression/circular.sml",
+        "regression/generate/all-overloads.sml"
+      ]
+    },
+    {
+      "repo": "kfl/mosml",
+      "sha": "13c581aec46eea134e478f2e2b6456278e36ecce",
+      "paths": [
+        "examples/calc/calc.sml",
+        "src/compiler.cminusminus/Buffcode.sml",
+        "src/compiler.cminusminus/Printexc.sml",
+        "src/compiler/Infixst.sml",
+        "src/compiler/test/A.sml",
+        "src/dynlibs/interface/smlside.sml",
+        "src/mosmllib/Char.sig",
+        "src/mosmllib/Obj.sml",
+        "src/mosmllib/Weak.sig",
+        "src/mosmllib/test/word8vectorslice.sml"
+      ]
+    }
+  ],
+  "smali": [
+    {
+      "repo": "AhMyth/AhMyth-Android-RAT",
+      "sha": "97465b123d08f42c433c68d6a7b51acd36891ec3",
+      "paths": [
+        "AhMyth-Server/app/app/Factory/Ahmyth/smali/ahmyth/mine/king/ahmyth/BuildConfig.smali",
+        "AhMyth-Server/app/app/Factory/Ahmyth/smali/io/socket/client/Manager$12.smali",
+        "AhMyth-Server/app/app/Factory/Ahmyth/smali/io/socket/engineio/client/Socket$12.smali",
+        "AhMyth-Server/app/app/Factory/Ahmyth/smali/io/socket/engineio/client/transports/Polling$3.smali",
+        "AhMyth-Server/app/app/Factory/Ahmyth/smali/io/socket/parser/Binary.smali",
+        "AhMyth-Server/app/app/Factory/Ahmyth/smali/okhttp3/CookieJar$1.smali",
+        "AhMyth-Server/app/app/Factory/Ahmyth/smali/okhttp3/WebSocket.smali",
+        "AhMyth-Server/app/app/Factory/Ahmyth/smali/okhttp3/internal/http/RealResponseBody.smali",
+        "AhMyth-Server/app/app/Factory/Ahmyth/smali/okhttp3/internal/http2/Http2Stream$FramedDataSource.smali",
+        "AhMyth-Server/app/app/Factory/Ahmyth/smali/okhttp3/internal/ws/WebSocketWriter.smali"
+      ]
+    },
+    {
+      "repo": "phhusson/treble_experimentations",
+      "sha": "b061bfc0405368c66fef2633e6db2dbc4552d783",
+      "paths": [
+        "vendor-HAL/Huawei/fingerprint-nav/out/Test.smali",
+        "vendor-HAL/Huawei/fingerprint-nav/out/android/hardware/biometrics/fingerprint/V2_1/FingerprintAcquiredInfo.smali",
+        "vendor-HAL/Huawei/fingerprint-nav/out/android/hardware/biometrics/fingerprint/V2_1/FingerprintEnroll.smali",
+        "vendor-HAL/Huawei/fingerprint-nav/out/android/hardware/biometrics/fingerprint/V2_1/FingerprintFingerId.smali",
+        "vendor-HAL/Huawei/fingerprint-nav/out/android/hardware/biometrics/fingerprint/V2_1/FingerprintMsgType.smali",
+        "vendor-HAL/Huawei/fingerprint-nav/out/android/hardware/biometrics/fingerprint/V2_1/IBiometricsFingerprint$Stub.smali",
+        "vendor-HAL/Huawei/fingerprint-nav/out/android/hardware/biometrics/fingerprint/V2_1/IBiometricsFingerprintClientCallback$Proxy.smali",
+        "vendor-HAL/Huawei/fingerprint-nav/out/android/hardware/biometrics/fingerprint/V2_1/IBiometricsFingerprintClientCallback.smali",
+        "vendor-HAL/Huawei/fingerprint-nav/out/android/hidl/base/V1_0/DebugInfo$Architecture.smali",
+        "vendor-HAL/Huawei/fingerprint-nav/out/android/hidl/base/V1_0/IBase$Proxy.smali"
+      ]
+    },
+    {
+      "repo": "qidian55/bilibilitv1.6.6-repair",
+      "sha": "29d49c29a64c68d4fda03fe9a45f109029d4a747",
+      "paths": [
+        "bv0/smali/a.smali",
+        "bv0/smali/bl/amx.smali",
+        "bv0/smali/bl/bls.smali",
+        "bv0/smali/com/alibaba/fastjson/parser/Feature.smali",
+        "bv0/smali/com/google/protobuf/GeneratedMessageLite$d.smali",
+        "mybv/smali/android/support/v4/media/MediaBrowserCompat$f.smali",
+        "mybv/smali/bl/aqh.smali",
+        "mybv/smali/bl/id$d.smali",
+        "mybv/smali/com/bilibili/lib/media/resource/PlayerCodecConfig.smali",
+        "mybv/smali/com/tencent/bugly/proguard/m.smali"
+      ]
+    },
+    {
+      "repo": "Producdevity/gamehub-lite",
+      "sha": "9de742e3b53b3a2111e082cd5bca3c0ac3474064",
+      "paths": [
+        "patches/new_files/smali_classes10/bin/mt/file/content/MTDataFilesProvider.smali",
+        "patches/new_files/smali_classes4/com/xj/app/SplashActivity$IntroVideoTimer.smali",
+        "patches/new_files/smali_classes4/com/xj/winemu/PcEmuSetupDialog$1.smali",
+        "patches/new_files/smali_classes4/com/xj/winemu/sidebar/RtsGestureConfigDialog$AppPopupDismissListener.smali",
+        "patches/new_files/smali_classes4/com/xj/winemu/sidebar/RtsGestureConfigDialog$DismissListener.smali",
+        "patches/new_files/smali_classes4/com/xj/winemu/sidebar/RtsGestureConfigDialog$PendingClickListener.smali",
+        "patches/new_files/smali_classes4/com/xj/winemu/sidebar/RtsGestureConfigDialog$ResetClickListener.smali",
+        "patches/new_files/smali_classes4/com/xj/winemu/sidebar/RtsGestureConfigDialog$WidgetPopupDismissListener.smali",
+        "patches/new_files/smali_classes4/com/xj/winemu/sidebar/RtsGestureSettingsClickListener.smali",
+        "patches/new_files/smali_classes4/com/xj/winemu/view/RtsTouchOverlayView$RightClickReleaseRunnable.smali"
+      ]
+    },
+    {
+      "repo": "Morsmalleo/AhMyth",
+      "sha": "968ff70c59f1e01d950232f15acc526229b2eb1b",
+      "paths": [
+        "AhMyth-Server/app/app/Factory/Ahmyth/smali/a/a/a/a/a.smali",
+        "AhMyth-Server/app/app/Factory/Ahmyth/smali/android/arch/lifecycle/ReflectiveGenericLifecycleObserver.smali",
+        "AhMyth-Server/app/app/Factory/Ahmyth/smali/android/support/v4/graphics/drawable/IconCompatParcelizer.smali",
+        "AhMyth-Server/app/app/Factory/Ahmyth/smali/b/a/b/e$b$b.smali",
+        "AhMyth-Server/app/app/Factory/Ahmyth/smali/b/a/d/a/c$r.smali",
+        "AhMyth-Server/app/app/Factory/Ahmyth/smali/b/a/d/a/e/c$b.smali",
+        "AhMyth-Server/app/app/Factory/Ahmyth/smali/c/e0.smali",
+        "AhMyth-Server/app/app/Factory/Ahmyth/smali/c/g0/h/a$f.smali",
+        "AhMyth-Server/app/app/Factory/Ahmyth/smali/c/g0/j/a$a.smali",
+        "AhMyth-Server/app/app/Factory/Ahmyth/smali/c/q.smali"
+      ]
+    },
+    {
+      "repo": "XploitWizer-Community/XploitSPY",
+      "sha": "edc4e93f622657a12563564041216eaa9a0bd297",
+      "paths": [
+        "server/app/factory/decompiled/smali/a/a/a/a/a.smali",
+        "server/app/factory/decompiled/smali/b/a/b/a.1.smali",
+        "server/app/factory/decompiled/smali/b/a/b/z.smali",
+        "server/app/factory/decompiled/smali/b/a/d/a/a/l.smali",
+        "server/app/factory/decompiled/smali/b/a/d/a/w.smali",
+        "server/app/factory/decompiled/smali/c/a/a/d$a.smali",
+        "server/app/factory/decompiled/smali/c/a/e/c.smali",
+        "server/app/factory/decompiled/smali/c/a/f/a.smali",
+        "server/app/factory/decompiled/smali/c/f.1.smali",
+        "server/app/factory/decompiled/smali/com/remote/app/MainService.smali"
+      ]
+    },
+    {
+      "repo": "slickdaddyy/gamehub-oss",
+      "sha": "e795454bac99c202b88d4bf879b98febc788f945",
+      "paths": [
+        "lite_resources/smali_classes10/bin/mt/file/content/MTDataFilesProvider.smali",
+        "lite_resources/smali_classes10/bin/mt/file/content/MTDataFilesWakeUpActivity.smali",
+        "lite_resources/smali_classes4/com/xj/app/SplashActivity$IntroVideoTimer.smali",
+        "lite_resources/smali_classes5/com/xj/landscape/launcher/ui/gamedetail/GameVideoActivity$$ExternalSyntheticLambda0.smali"
+      ]
+    },
+    {
+      "repo": "rianlu/smartisan-launcher-maintained",
+      "sha": "e1fe4a6830df2b337527c438518402907d96f8c8",
+      "paths": [
+        "smali/android/app/SmartisanProgressDialog.smali",
+        "smali/android/support/v4/media/MediaBrowserServiceCompatApi24.smali",
+        "smali/android/support/v4/view/accessibility/AccessibilityRecordCompat$AccessibilityRecordIcsImpl.smali",
+        "smali/android/support/v7/widget/RecyclerView$2.smali",
+        "smali/com/fasterxml/jackson/databind/deser/UnresolvedId.smali",
+        "smali/com/loc/a$1.smali",
+        "smali/com/smartisan/pullToRefresh/CubicInterpolator$3.smali",
+        "smali/com/smartisanos/launcher/actions/MultiUninstallDialog$3.smali",
+        "smali/com/smartisanos/launcher/view/Page$5.smali",
+        "smali/org/apache/commons/codec/BinaryEncoder.smali"
+      ]
+    },
+    {
+      "repo": "efxtv/L3MON",
+      "sha": "7fff3f144fa2b908c2da9a83742c6b977cd88c12",
+      "paths": [
+        "app/factory/decompiled/smali/com/etechd/l3mon/AppInstaller.smali",
+        "app/factory/decompiled/smali/io/socket/client/Manager$1$5.smali",
+        "app/factory/decompiled/smali/io/socket/emitter/Emitter.smali",
+        "app/factory/decompiled/smali/io/socket/engineio/client/Transport.smali",
+        "app/factory/decompiled/smali/io/socket/engineio/parser/Parser$EncodeCallback.smali",
+        "app/factory/decompiled/smali/okhttp3/ConnectionPool$1.smali",
+        "app/factory/decompiled/smali/okhttp3/ResponseBody$1.smali",
+        "app/factory/decompiled/smali/okhttp3/internal/http/HttpCodec.smali",
+        "app/factory/decompiled/smali/okhttp3/internal/http2/Http2Connection$ReaderRunnable.smali",
+        "app/factory/decompiled/smali/okhttp3/internal/ws/RealWebSocket$Streams.smali"
+      ]
+    },
+    {
+      "repo": "WhiteMAX-Mod/whitemaxmod",
+      "sha": "1d0749f0012c745b8cd68aca8a97c4cd814324cc",
+      "paths": [
+        "26.24.0-1.5.1.1/smali/a08.smali",
+        "26.24.0-1.5.1.1/smali_classes2/androidx/camera/camera2/compat/quirk/ExtraSupportedOutputSizeQuirk.smali",
+        "26.24.0-1.5.1.1/smali_classes2/g9k.smali",
+        "26.24.0-1.5.1.1/smali_classes3/c6d.smali",
+        "26.24.0-1.5.1.1/smali_classes3/org/bouncycastle/i18n/MissingEntryException.smali",
+        "26.24.0-1.5.1.1/smali_classes3/z71.smali",
+        "26.24.0-1.5.1/smali/v1d.smali",
+        "26.24.0-1.5.1/smali_classes2/com/huawei/wisesecurity/kfs/validation/constrains/validator/notempty/array/KfsNotEmptyValidatorForCharArray.smali",
+        "26.24.0-1.5.1/smali_classes2/y3k.smali",
+        "26.24.0-1.5.1/smali_classes3/n63.smali"
+      ]
+    },
+    {
+      "repo": "vtosters/lite",
+      "sha": "7dd646e72be1b344617a41dd7e2c75e72b2b9440",
+      "paths": [
+        "smali/bolts/AggregateException.smali",
+        "smali/smali/com/facebook/v/a/c/AnimationListener.smali",
+        "smali/smali/com/google/zxing/aztec/AztecReader.smali",
+        "smali/smali_classes2/com/vk/auth/terms/TermsPresenter.smali",
+        "smali/smali_classes2/com/vk/dto/market/cart/MarketOrderSettings3.smali",
+        "smali/smali_classes3/com/vk/im/ui/components/chat_settings/ChatSettingsComponent$c.smali",
+        "smali/smali_classes3/com/vk/market/picker/GoodsPickerView$adapterPickListener$1.smali",
+        "smali/smali_classes4/com/vk/notifications/settings/CommunityNotificationSettingsFragment$onCreateView$$inlined$also$lambda$1.smali",
+        "smali/smali_classes4/com/vk/stories/editor/multi/CameraReplyDelegate$a$b.smali",
+        "smali/smali_classes4/com/vtosters/lite/general/fragments/WebViewFragment$b$a.smali"
+      ]
+    },
+    {
+      "repo": "sensepost/kwetza",
+      "sha": "0e5027203ab80c488a280eca983691fede9a35f4",
+      "paths": [
+        "payload/AssistActivity.smali",
+        "payload/AssistActivity1.smali",
+        "payload/HttpsActivity.smali",
+        "payload/HttpsActivity1.smali",
+        "payload/PayloadTrustManager.smali"
+      ]
+    },
+    {
+      "repo": "Hax4us/haxRat",
+      "sha": "902007acdeb9c70f3eb61d687fbf31122029fc77",
+      "paths": [
+        "server/app/factory/decompiled/smali/adrt/ADRTLogCatReader.smali",
+        "server/app/factory/decompiled/smali/io/socket/engineio/client/Socket$16$1.smali",
+        "server/app/factory/decompiled/smali/kotlin/MathKt__BigIntegersKt.smali",
+        "server/app/factory/decompiled/smali/kotlin/collections/CollectionsKt__IteratorsJVMKt.smali",
+        "server/app/factory/decompiled/smali/kotlin/internal/Exact.smali",
+        "server/app/factory/decompiled/smali/kotlin/jvm/internal/ByteSpreadBuilder.smali",
+        "server/app/factory/decompiled/smali/kotlin/reflect/KClass.smali",
+        "server/app/factory/decompiled/smali/kotlin/text/DelimitedRangesSequence.smali",
+        "server/app/factory/decompiled/smali/okhttp3/Response$Builder.smali",
+        "server/app/factory/decompiled/smali/okhttp3/internal/tls/DistinguishedNameParser.smali"
+      ]
+    },
+    {
+      "repo": "The412Banner/BannerHub",
+      "sha": "3b9ca26853b15d95902c42de4a953c2337961e01",
+      "paths": [
+        "component-manager-patch/patches/smali_classes16/com/xj/landscape/launcher/ui/menu/ComponentDownloadActivity$1.smali",
+        "component-manager-patch/patches/smali_classes16/com/xj/landscape/launcher/ui/menu/ComponentManagerActivity$1.smali",
+        "patches/smali_classes10/com/xj/landscape/launcher/launcher/strategy/SteamGameByPcEmuLaunchStrategy$execute$3.smali",
+        "patches/smali_classes16/com/xj/landscape/launcher/ui/menu/ComponentDownloadActivity$4.smali",
+        "patches/smali_classes16/com/xj/landscape/launcher/ui/menu/ComponentManagerActivity$2.smali",
+        "patches/smali_classes16/com/xj/landscape/launcher/ui/menu/WcpExtractor.smali",
+        "patches/smali_classes16/com/xj/winemu/sidebar/BhHudExtraDetailListener.smali",
+        "patches/smali_classes16/com/xj/winemu/sidebar/BhRootGrantHelper.smali",
+        "patches/smali_classes16/com/xj/winemu/sidebar/RtsGestureConfigDialog$ActionClickListener.smali",
+        "patches/smali_classes16/com/xj/winemu/sidebar/RtsGestureSettingsClickListener.smali"
+      ]
+    }
+  ],
+  "gcode": [
+    {
+      "repo": "kliment/Printrun",
+      "sha": "ecd260f14adf7e659eff92c4326240f0bb282e25",
+      "paths": [
+        "testfiles/PCB-milling-and-(comment).gcode",
+        "testfiles/arc_test.gcode",
+        "testfiles/layer-detect.gcode",
+        "testfiles/layer-detect2.gcode",
+        "testfiles/pause-restore-rel-e.gcode",
+        "testfiles/quick-test.gcode",
+        "testfiles/quicktest.gcode"
+      ]
+    },
+    {
+      "repo": "CarlosGS/Cyclone-PCB-Factory",
+      "sha": "f52a931c822810e7403c5b08df1176d761a6db48",
+      "paths": [
+        "Software/PythonScripts/GcodeGenerators/pyGerber2Gcode_CUI/out/4LDR_Board_drill.gcode",
+        "Software/PythonScripts/GcodeGenerators/pyGerber2Gcode_CUI/out/4LDR_Board_etch.gcode",
+        "Software/PythonScripts/GcodeGenerators/pyGerber2Gcode_CUI/out/4LDR_Board_etch3pass.gcode",
+        "Software/PythonScripts/GcodeGenerators/pyGerber2Gcode_CUI/out/DTMF_Shield_edge.gcode",
+        "Software/PythonScripts/GcodeGenerators/pyGerber2Gcode_CUI/out/DTMF_Shield_etch2pass.gcode",
+        "Software/PythonScripts/GcodeGenerators/pyGerber2Gcode_CUI/out/Encoder_Board_drill.gcode",
+        "Software/PythonScripts/GcodeGenerators/pyGerber2Gcode_CUI/out/Encoder_Board_etch.gcode",
+        "Software/PythonScripts/GcodeGenerators/pyGerber2Gcode_CUI/out/Encoder_Board_etch3pass.gcode",
+        "Software/PythonScripts/GcodeGenerators/pyGerber2Gcode_CUI/out/GNBoard_edge.gcode",
+        "Software/PythonScripts/GcodeGenerators/pyGerber2Gcode_CUI/out/GNBoard_etch2pass.gcode"
+      ]
+    },
+    {
+      "repo": "Reiten966/Polyformer",
+      "sha": "dfcd8c67a7c0b1bfdecdf3df79f6e28a24877c7f",
+      "paths": ["User_Mods/cn#4916/Pulltruder_gcode/polyformer.gcode"]
+    },
+    {
+      "repo": "jyjblrd/Core-R-Theta-4-Axis-Printer",
+      "sha": "107e2c18c54876eb778aa79ff77700f9dcc31d49",
+      "paths": [
+        "reprap firmware config/config.g",
+        "reprap firmware config/homeall.g",
+        "reprap firmware config/homeb.g",
+        "reprap firmware config/homec.g",
+        "reprap firmware config/homex.g",
+        "reprap firmware config/homey.g",
+        "reprap firmware config/homez.g",
+        "reprap firmware config/to4axis.g",
+        "reprap firmware config/topolar.g"
+      ]
+    },
+    {
+      "repo": "synthetos/TinyG",
+      "sha": "84dd591620ad89e0daeaa9a1090d02a18616ab02",
+      "paths": [
+        "gcode_samples/FordEmblem_TRUNCATED.gcode",
+        "gcode_samples/_no line numbers/braid_600mm.gcode",
+        "gcode_samples/_untested/miller.gcode",
+        "gcode_samples/alpha_03_mcodes_001.gcode",
+        "gcode_samples/braid_1800mm.gcode",
+        "gcode_samples/braid_3500mm.gcode",
+        "gcode_samples/braid_800mm.gcode",
+        "gcode_samples/hacdc.gcode",
+        "gcode_samples/mudflap_25in.gcode",
+        "gcode_samples/spiro_002.gcode"
+      ]
+    },
+    {
+      "repo": "notmahi/dobb-e",
+      "sha": "8cb0216ee3580811bdcb2824f10df5c57a31f22a",
+      "paths": [
+        "hardware/robotClamp/hexnutBorder/hexnutBorder_prusaMK3S.gcode",
+        "hardware/robotClamp/robotClamp_insert/robotClamp_insert_prusaMK3S.gcode"
+      ]
+    },
+    {
+      "repo": "Phil1988/FreeDi",
+      "sha": "bebe12e222bcb327a187dc453e96e0a87b4386d9",
+      "paths": [
+        "presliced_z-offset_calibration_files/Plus4/z-offset_calibration_Plus4_PLA_4m4s.gcode",
+        "presliced_z-offset_calibration_files/Q1_Pro/z-offset_calibration_Q1_Pro_PLA_4m6s.gcode",
+        "presliced_z-offset_calibration_files/X-Max3/z-offset_calibration_X-Max3_PLA_8m46s.gcode",
+        "presliced_z-offset_calibration_files/X-Plus3/z-offset_calibration_X-Plus3_PLA_4m4s.gcode",
+        "presliced_z-offset_calibration_files/X-Smart3/z-offset_calibration_X-Smart3_PLA_8m38s.gcode"
+      ]
+    },
+    {
+      "repo": "gap-system/gap",
+      "sha": "4207d3a8c80fa8a8696fd3c382702f8ee134d817",
+      "paths": [
+        "benchmark/grpauto/test1.g",
+        "dev/manualutils.g",
+        "hpcgap/demo/debugview.g",
+        "hpcgap/demo/parorbit/seqorbit.g",
+        "hpcgap/lib/distributed/work_stealing.g",
+        "lib/flag.g",
+        "lib/read2.g",
+        "tst/mockpkg/gap/extension2.g",
+        "tst/testspecial/64bit/low-mem-plist-2.g",
+        "tst/testspecial/hidden-imp-empty-requirement.g"
+      ]
+    },
+    {
+      "repo": "dstogov/php-ffi",
+      "sha": "92d1c39e2650cf5f9c66c4cfae69a3874a7eabba",
+      "paths": ["ffi.g"]
+    },
+    {
+      "repo": "jplevyak/dparser",
+      "sha": "bdc073657c312b691cde8e1390921dc5ead93b40",
+      "paths": [
+        "4calc.g",
+        "rust/integration_tests/grammars/g25_whitespace.g",
+        "rust/integration_tests/grammars/python2_indent.g",
+        "test_attr.g",
+        "tests/g10.test.g",
+        "tests/g19.test.g",
+        "tests/g27.rust.g",
+        "tests/g34.test.g",
+        "tests/g42.include.g",
+        "tests/g5.test.g"
+      ]
+    },
+    {
+      "repo": "esa/opengeode",
+      "sha": "04b69824647da15de6d48082a34b27d7fba79968",
+      "paths": ["sdl92.g"]
+    },
+    {
+      "repo": "UserNobody14/tree-sitter-dart",
+      "sha": "0038280b774b65c1b89ba7fec50624d8baed9fe1",
+      "paths": ["Dart.g"]
+    },
+    {
+      "repo": "brendangregg/PerfModels",
+      "sha": "8612f83119869e510e29196c6c49743445ae4559",
+      "paths": ["amdahl.g", "linear.g", "usl.g"]
+    },
+    {
+      "repo": "gap-packages/qpa",
+      "sha": "aef41dea06ab4e3c7df2fe19ea706f1aca01b9c8",
+      "paths": [
+        "PackageInfo.g",
+        "examples/examples_AR-theory.g",
+        "examples/examples_brauer_configuration_algebras.g",
+        "examples/examples_chain_complexes.g",
+        "examples/examples_degorderfinitetype.g",
+        "examples/examples_groebner_bases.g",
+        "examples/examples_homological_algebra.g",
+        "examples/examples_homomorphisms.g",
+        "examples/examples_introduction.g",
+        "examples/examples_path_algebras.g"
+      ]
+    },
+    {
+      "repo": "digraphs/Digraphs",
+      "sha": "58a7c965518f9b56ccf7a2bc2310f982a7f5b080",
+      "paths": [
+        "PackageInfo.g",
+        "data/named-digraphs-main-database.g",
+        "data/named-digraphs-test-database.g",
+        "gap/digraphs.g",
+        "gap/nauty.g",
+        "init.g",
+        "makedoc.g",
+        "read.g",
+        "tst/github_actions/examples.g",
+        "tst/github_actions/extreme.g"
+      ]
+    },
+    {
+      "repo": "semigroups/Semigroups",
+      "sha": "8a141819925c812aa381c6044ab430d7614d6869",
+      "paths": [
+        "PackageInfo.g",
+        "ci/run-gap-testinstall.g",
+        "gap/julia.g",
+        "gap/oscar.g",
+        "gapbind14/demo/init.g",
+        "gapbind14/demo/read.g",
+        "init.g",
+        "read.g",
+        "tst/github_actions/extreme.g",
+        "tst/github_actions/libsemigroups.g"
+      ]
+    },
+    {
+      "repo": "linkeddata/swap",
+      "sha": "7a71cfd27e48aa79b1c111053d2ca58c2051a782",
+      "paths": [
+        "LX/language/basicOtter.g",
+        "SemEnglish.g",
+        "kifExpr.g",
+        "kifForm.g",
+        "rdfn3.g",
+        "relaxNG.g"
+      ]
+    },
+    {
+      "repo": "GrammarSoft/cg3",
+      "sha": "ed7ec39be0d1f9dadb334066ac85d394d16cccc6",
+      "paths": ["cg3.g"]
+    },
+    {
+      "repo": "ideawu/cpy",
+      "sha": "f014d1af0b99a0fdfe1e12a9876d8e8ba6b48b66",
+      "paths": ["Eval.g", "Expr.g"]
+    },
+    {
+      "repo": "KevinMar1/Pebble_Wiper",
+      "sha": "139cb96ce7d39e99f7b68350f5eb0c91ad7d5bd5",
+      "paths": ["RRF3_Height_Adjustable_config.g", "RRF3_config.g", "homea.g"]
+    },
+    {
+      "repo": "paviad/GoSharp",
+      "sha": "d8ad09ab00e8cb82360e0417fda148b43b74c9e1",
+      "paths": ["GoSharpCore/sgf.g", "sgf.g"]
+    },
+    {
+      "repo": "brentjohnson/xconq",
+      "sha": "d3ca7c5a07ac468c2d6c4562ed1db562c97e9167",
+      "paths": [
+        "lib/1756.g",
+        "lib/bitrot/greek.g",
+        "lib/dukla.g",
+        "lib/lhsunit.g",
+        "lib/ng-european.g",
+        "lib/panzer.g",
+        "lib/t-battles.g",
+        "lib/u-battles-2.g",
+        "lib/wizard.g",
+        "test/cond.g"
+      ]
+    },
+    {
+      "repo": "plum-umd/pasket",
+      "sha": "37ba5b5f503a485c1057caaa6b57061898f05955",
+      "paths": ["Java.g"]
+    },
+    {
+      "repo": "gap-packages/sgpdec",
+      "sha": "c96ccea392a8082757fc9d0aee9f16ebfc63c462",
+      "paths": [
+        "PackageInfo.g",
+        "examples/namedsemigroups.g",
+        "generalized-dependencies/orbit-classes/tests/generators/genius_jumps.g",
+        "generalized-dependencies/orbit-classes/tests/test_genius_jumps_generator.g",
+        "generalized-dependencies/orbit-classes/tests/test_orbit_classes.g",
+        "generalized-dependencies/tests/examples.g",
+        "generalized-dependencies/tests/test_generalized.g",
+        "init.g",
+        "read.g",
+        "tst/test.g"
+      ]
+    },
+    {
+      "repo": "developeron29/P2JTrans",
+      "sha": "baa7a3f8d3234a375406aff01f78418377a245ac",
+      "paths": ["PLSQL3.g"]
+    },
+    {
+      "repo": "gap-packages/io",
+      "sha": "bbff36003821689e195de4c7f9965c0b95972873",
+      "paths": [
+        "PackageInfo.g",
+        "example/fork.g",
+        "example/parlist2.g",
+        "example/partakefirst2.g",
+        "example/serverTCP.g",
+        "gap/forkparallel.g",
+        "gap/unavailable.g",
+        "read.g",
+        "tst/exitcheck.g",
+        "tst/pickle.g"
+      ]
+    },
+    {
+      "repo": "gap-packages/JupyterKernel",
+      "sha": "9498c66264b14fdadfd65c9f25007ed9c25cf52d",
+      "paths": ["PackageInfo.g", "init.g", "makedoc.g", "read.g"]
+    }
+  ],
+  "nsis": [
+    {
+      "repo": "bmatzelle/gow",
+      "sha": "c033136df2532a7573bea6fd9403e0403faa1211",
+      "paths": ["setup/Gow.nsi"]
+    },
+    {
+      "repo": "da2x/EdgeDeflector",
+      "sha": "23ab3f6c12f3dd56be629a93d247fbe5a4fe62a6",
+      "paths": ["EdgeDeflector/resources/nsis_installer.nsi"]
+    },
+    {
+      "repo": "itsmattkc/dotnet9x",
+      "sha": "e7086ddc74a7f92ea12bc6f480a3637337fd5c71",
+      "paths": [
+        "setup/nsis/Contrib/Language files/Afrikaans.nsh",
+        "setup/nsis/Contrib/Language files/Estonian.nsh",
+        "setup/nsis/Contrib/Language files/Kurdish.nsh",
+        "setup/nsis/Contrib/Language files/SerbianLatin.nsh",
+        "setup/nsis/Contrib/Modern UI 2/Localization.nsh",
+        "setup/nsis/Examples/AdvSplash/Example.nsi",
+        "setup/nsis/Examples/Modern UI/HeaderBitmap.nsi",
+        "setup/nsis/Examples/VersionInfo.nsi",
+        "setup/nsis/Examples/primes.nsi",
+        "setup/nsis/Include/Sections.nsh"
+      ]
+    },
+    {
+      "repo": "vim/vim-win32-installer",
+      "sha": "52a65f529eeb146f6f9468f269bf27f831d28083",
+      "paths": [
+        "nsis/auxiliary.nsh",
+        "nsis/gvim.nsi",
+        "nsis/lang/danish.nsi",
+        "nsis/lang/dutch.nsi",
+        "nsis/lang/english.nsi",
+        "nsis/lang/french.nsi",
+        "nsis/lang/german.nsi",
+        "nsis/lang/greek.nsi",
+        "nsis/lang/italian.nsi",
+        "nsis/lang/japanese.nsi"
+      ]
+    },
+    {
+      "repo": "cristianzsh/forensictools",
+      "sha": "31a07155da9cbcfb07d8b471fcf3f6d2f9e85c53",
+      "paths": [
+        "src/forensictools.nsi",
+        "src/sections/binaryanalysis/ilspy.nsh",
+        "src/sections/binaryanalysis/x64dbg.nsh",
+        "src/sections/diskforensics/sleuthkit.nsh",
+        "src/sections/mailforensics/mxray.nsh",
+        "src/sections/networkforensics/nc.nsh",
+        "src/sections/utilities/dd.nsh",
+        "src/sections/utilities/steghide.nsh",
+        "src/sections/windowsartifacts/hayabusa.nsh",
+        "src/sections/windowsartifacts/rdpcachestitcher.nsh"
+      ]
+    },
+    {
+      "repo": "sihorton/appjs-deskshell",
+      "sha": "5d820d8b3e84d4eeb8916785d395561a37719ea2",
+      "paths": [
+        "installer/win/common/config.nsi",
+        "sys-apps/win-exe-compiler/NSIS/Contrib/Inetc/redirect.nsi",
+        "sys-apps/win-exe-compiler/NSIS/Contrib/Language files/Galician.nsh",
+        "sys-apps/win-exe-compiler/NSIS/Contrib/Language files/Polish.nsh",
+        "sys-apps/win-exe-compiler/NSIS/Contrib/Language files/Welsh.nsh",
+        "sys-apps/win-exe-compiler/NSIS/Examples/DialogsEx/InputPwdBox-1.nsi",
+        "sys-apps/win-exe-compiler/NSIS/Examples/EmbeddedLists/TreeView_Basic.nsi",
+        "sys-apps/win-exe-compiler/NSIS/Examples/Modern UI/HeaderBitmap.nsi",
+        "sys-apps/win-exe-compiler/NSIS/Examples/VersionInfo.nsi",
+        "sys-apps/win-exe-compiler/NSIS/Include/MUI.nsh"
+      ]
+    },
+    {
+      "repo": "SwiftForWindows/SwiftForWindows",
+      "sha": "908c68d93170140ecd932527c4d76bf9f7a8f21f",
+      "paths": ["SwiftForWIndows.nsi"]
+    },
+    {
+      "repo": "devkitPro/installer",
+      "sha": "5d820f47efb0a7802d71bfcb0249b5ff80c8b759",
+      "paths": ["nsis/devkitPro.nsi"]
+    },
+    {
+      "repo": "ugetdm/uget-integrator",
+      "sha": "94a13a7c10e88ea6860cf4866038ca90d38c9091",
+      "paths": ["install/windows/uget-integrator.nsi"]
+    },
+    {
+      "repo": "kaylh/old-RetroBat-obsolete",
+      "sha": "b6e68741216a660c17ff2eabc2b5895865a93ad3",
+      "paths": [
+        "buildtools/nsis/Contrib/Language files/Afrikaans.nsh",
+        "buildtools/nsis/Contrib/Language files/Estonian.nsh",
+        "buildtools/nsis/Contrib/Language files/Latvian.nsh",
+        "buildtools/nsis/Contrib/Language files/Slovak.nsh",
+        "buildtools/nsis/Contrib/Modern UI 2/Pages/Components.nsh",
+        "buildtools/nsis/Examples/Inetc/auth_dlg.nsi",
+        "buildtools/nsis/Examples/Library.nsi",
+        "buildtools/nsis/Examples/TextFuncTest.nsi",
+        "buildtools/nsis/Examples/nsExec/test.nsi",
+        "buildtools/nsis/Include/MultiUser.nsh"
+      ]
+    },
+    {
+      "repo": "hilanmiao/NSIS-UI",
+      "sha": "9c08fea279fe7f8bbeacbb6e6a89201244adb489",
+      "paths": [
+        "Niuniu_NSIS_SetupSkin/NSIS/Contrib/Language files/Afrikaans.nsh",
+        "Niuniu_NSIS_SetupSkin/NSIS/Contrib/Language files/Danish.nsh",
+        "Niuniu_NSIS_SetupSkin/NSIS/Contrib/Language files/Hebrew.nsh",
+        "Niuniu_NSIS_SetupSkin/NSIS/Contrib/Language files/Luxembourgish.nsh",
+        "Niuniu_NSIS_SetupSkin/NSIS/Contrib/Language files/Serbian.nsh",
+        "Niuniu_NSIS_SetupSkin/NSIS/Contrib/Language files/Ukrainian.nsh",
+        "Niuniu_NSIS_SetupSkin/NSIS/Contrib/Modern UI 2/Pages/InstallFiles.nsh",
+        "Niuniu_NSIS_SetupSkin/NSIS/Include/InstallOptions.nsh",
+        "Niuniu_NSIS_SetupSkin/NSIS/Include/TextFunc.nsh",
+        "Niuniu_NSIS_SetupSkin/NSIS/Include/WinVer.nsh"
+      ]
+    },
+    {
+      "repo": "evshiron/nwjs-builder-phoenix",
+      "sha": "e9c26b61669589e599da95ee82ac3bb489c6dd04",
+      "paths": [
+        "assets/nsis/Contrib/Language files/Afrikaans.nsh",
+        "assets/nsis/Contrib/Language files/Corsican.nsh",
+        "assets/nsis/Contrib/Language files/Galician.nsh",
+        "assets/nsis/Contrib/Language files/Korean.nsh",
+        "assets/nsis/Contrib/Language files/Polish.nsh",
+        "assets/nsis/Contrib/Language files/Spanish.nsh",
+        "assets/nsis/Contrib/Modern UI 2/Interface.nsh",
+        "assets/nsis/Contrib/Modern UI 2/Pages/Welcome.nsh",
+        "assets/nsis/Include/MUI2.nsh",
+        "assets/nsis/Include/Win/WinDef.nsh"
+      ]
+    },
+    {
+      "repo": "ajay9634/Ajay-prefix",
+      "sha": "2b2b6575282c2636aea9b3e5b9342504cfbc0d1c",
+      "paths": [
+        "Ajay Prefix Pro v1.9/Installer nsi Scripts/Ajay_Prefix_Pro_v1.9.1_Only_Prefix.nsi",
+        "Ajay Prefix Pro v1.9/Installer nsi Scripts/Ajay_Prefix_Pro_v1.9.1_offline_Installer.nsi",
+        "Ajay Prefix Pro v1.9/Installer nsi Scripts/Ajay_Prefix_Pro_v1.9_Only_Prefix_DriveD_Silent.nsi"
+      ]
+    },
+    {
+      "repo": "coolstar/driverinstallers",
+      "sha": "f8934bb69c809ac747380de2b253be27238d9ee6",
+      "paths": [
+        "cbtable/cbtable.nsi",
+        "cr50/cr50.nsi",
+        "crosec/crosec.nsi",
+        "crosfingerprint/crosfingerprint.nsi",
+        "crostouchpad/crostouchpad.nsi",
+        "crostouchscreen/crostouchscreen.nsi",
+        "csaudioacp2x/csaudioacp2x.nsi",
+        "csaudioacp3x/csaudioacp3x.nsi",
+        "csaudiosstcatpt/csaudiosstcatpt.nsi",
+        "gmbusi2c/gmbusi2c.nsi"
+      ]
+    },
+    {
+      "repo": "daemondevin/GitHubDesktopPortable",
+      "sha": "f746d2f3f9c904b90c0c2925422a2b2499bc9e9f",
+      "paths": [
+        "App/AppInfo/Launcher/custom.nsh",
+        "Other/Source/PortableApps.comInstallerCustom.nsh"
+      ]
+    }
   ]
 }
