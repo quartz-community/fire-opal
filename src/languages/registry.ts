@@ -105,6 +105,7 @@ import { definition as lang_hlsl } from "./hlsl";
 import { definition as lang_liquid } from "./liquid";
 import { definition as lang_objectivec } from "./objectivec";
 import { definition as lang_php } from "./php";
+import { definition as lang_pug } from "./pug";
 import { definition as lang_scala } from "./scala";
 import { definition as lang_stata } from "./stata";
 import { definition as lang_twig } from "./twig";
@@ -214,6 +215,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["liquid"], definition: lang_liquid },
   { names: ["objectivec", "objc"], definition: lang_objectivec },
   { names: ["php"], definition: lang_php },
+  { names: ["pug"], definition: lang_pug },
   { names: ["scala"], definition: lang_scala },
   { names: ["stata"], definition: lang_stata },
   { names: ["twig"], definition: lang_twig },
