@@ -87,6 +87,7 @@ import { definition as lang_inform7 } from "./inform7";
 import { definition as lang_ini } from "./ini";
 import { definition as lang_io } from "./io";
 import { definition as lang_j } from "./j";
+import { definition as lang_javadoclike } from "./javadoclike";
 import { definition as lang_javastacktrace } from "./javastacktrace";
 import { definition as lang_jexl } from "./jexl";
 import { definition as lang_jq } from "./jq";
@@ -251,12 +252,14 @@ import { definition as lang_cshtml } from "./cshtml";
 import { definition as lang_django } from "./django";
 import { definition as lang_ejs } from "./ejs";
 import { definition as lang_erb } from "./erb";
+import { definition as lang_etlua } from "./etlua";
 import { definition as lang_flow } from "./flow";
 import { definition as lang_ftl } from "./ftl";
 import { definition as lang_glsl } from "./glsl";
 import { definition as lang_haml } from "./haml";
 import { definition as lang_handlebars } from "./handlebars";
 import { definition as lang_hlsl } from "./hlsl";
+import { definition as lang_javadoc } from "./javadoc";
 import { definition as lang_liquid } from "./liquid";
 import { definition as lang_mongodb } from "./mongodb";
 import { definition as lang_n4js } from "./n4js";
@@ -269,11 +272,13 @@ import { definition as lang_scala } from "./scala";
 import { definition as lang_smarty } from "./smarty";
 import { definition as lang_soy } from "./soy";
 import { definition as lang_stata } from "./stata";
+import { definition as lang_t4_cs } from "./t4-cs";
 import { definition as lang_t4_vb } from "./t4-vb";
 import { definition as lang_twig } from "./twig";
 import { definition as lang_arduino } from "./arduino";
 import { definition as lang_chaiscript } from "./chaiscript";
 import { definition as lang_latte } from "./latte";
+import { definition as lang_phpdoc } from "./phpdoc";
 
 export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDefinition }> = [
   { names: ["abap"], definition: lang_abap },
@@ -362,6 +367,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["ini"], definition: lang_ini },
   { names: ["io"], definition: lang_io },
   { names: ["j"], definition: lang_j },
+  { names: ["javadoclike"], definition: lang_javadoclike },
   { names: ["javastacktrace"], definition: lang_javastacktrace },
   { names: ["jexl"], definition: lang_jexl },
   { names: ["jq"], definition: lang_jq },
@@ -526,12 +532,14 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["django", "jinja2"], definition: lang_django },
   { names: ["ejs", "eta"], definition: lang_ejs },
   { names: ["erb"], definition: lang_erb },
+  { names: ["etlua"], definition: lang_etlua },
   { names: ["flow"], definition: lang_flow },
   { names: ["ftl"], definition: lang_ftl },
   { names: ["glsl"], definition: lang_glsl },
   { names: ["haml"], definition: lang_haml },
   { names: ["handlebars", "hbs", "mustache"], definition: lang_handlebars },
   { names: ["hlsl"], definition: lang_hlsl },
+  { names: ["javadoc"], definition: lang_javadoc },
   { names: ["liquid"], definition: lang_liquid },
   { names: ["mongodb"], definition: lang_mongodb },
   { names: ["n4js", "n4jsd"], definition: lang_n4js },
@@ -544,9 +552,11 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["smarty"], definition: lang_smarty },
   { names: ["soy"], definition: lang_soy },
   { names: ["stata"], definition: lang_stata },
+  { names: ["t4-cs", "t4"], definition: lang_t4_cs },
   { names: ["t4-vb"], definition: lang_t4_vb },
   { names: ["twig"], definition: lang_twig },
   { names: ["arduino", "ino"], definition: lang_arduino },
   { names: ["chaiscript"], definition: lang_chaiscript },
   { names: ["latte"], definition: lang_latte },
+  { names: ["phpdoc"], definition: lang_phpdoc },
 ];

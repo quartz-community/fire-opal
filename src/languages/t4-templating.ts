@@ -1,42 +1,38 @@
-// T4 text templates as Obsidian has them: prism-t4-templating.js's `createT4`, which T4 (C#),
-// T4 (VB) and their aliases are built with (`createT4('csharp')`, `createT4('vbnet')`). Its
-// `Prism.languages['t4-templating']` has no token types (only the non-enumerable `createT4`), so
-// it is no language of its own here: only the builder, ported pattern for pattern. Every pattern
-// is not greedy; `block` runs on the code, the others on a block's text.
-import { at, isSpace, isWord } from "../core/chars";
+// T4 text templates as Obsidian has them: prism-t4-templating.js's `createT4(insideLang)`, which
+// t4-cs (C#) and t4-vb (VB.NET) build their grammars with. A pure function of the inner language:
+// a `block` (`<# … #>`) holds a directive (`<#@ … #>`, attributes), an expression (`<#= … #>`), a
+// class feature (`<#+ … #>`) or a standard block (`<# … #>`); each has its delimiters (alias
+// `important`) and its content, the last three in the inner language (alias `language-<lang>`).
+// Every pattern is not greedy, so each runs on the text between tokens.
+import { isSpace, isWord } from "../core/chars";
 import type { Grammar, Matcher, Pattern } from "../core/grammar";
 import { nextOccurrence } from "../core/textindex";
 
-const QUOTE = 0x22;
-const APOSTROPHE = 0x27;
-const BACKSLASH = 0x5c;
-const EQUALS = 0x3d;
-const GT = 0x3e;
+/** `<#[\s\S]+?#>`: a `<#`, at least one character, the first `#>` after it. */
+const block: Matcher = (text, from) => {
+  const s = text.indexOf("<#", from);
+  if (s < 0) return null;
+  // a later `<#` has no `#>` after it either
+  const close = nextOccurrence(text, "#>", s + 3);
+  return close < 0 ? null : { index: s, length: close + 2 - s };
+};
 
-/**
- * `<#` + `prefix` + `[\s\S]*?#>` (`min` 0) or `<#[\s\S]+?#>` (`min` 1): the first opener at `from`
- * or later, closed by the first `#>` that starts `min` characters or more after it (a `#>`
- * overlapping the opener doesn't close it). If the first opener has no `#>` after it, no later
- * one has.
- */
-function delimited(open: string, min: number): Matcher {
+/** `<#<prefix>[\s\S]*?#>` */
+function opened(open: string): Matcher {
   return (text, from) => {
-    const q = nextOccurrence(text, open, from);
-    if (q < 0) return null;
-    const close = nextOccurrence(text, "#>", q + open.length + min);
-    return close < 0 ? null : { index: q, length: close + 2 - q };
+    const s = text.indexOf(open, from);
+    if (s < 0) return null;
+    const close = nextOccurrence(text, "#>", s + open.length);
+    return close < 0 ? null : { index: s, length: close + 2 - s };
   };
 }
 
-/**
- * `^<#X|#>$` (no `m` flag): the opener at the start of the fragment, else a `#>` that ends it.
- * After a match the rest is a new fragment, whose start is `^` again (`<#<#` gives two openers).
- */
+/** `^<#<prefix>|#>$` (no `m` flag: the fragment's start and end) */
 function delimiter(open: string): Matcher {
   return (text, from) => {
     if (from === 0 && text.startsWith(open)) return { index: 0, length: open.length };
-    const close = text.length - 2;
-    return close >= from && text.endsWith("#>") ? { index: close, length: 2 } : null;
+    const e = text.length - 2;
+    return e >= from && text.endsWith("#>") ? { index: e, length: 2 } : null;
   };
 }
 
@@ -44,129 +40,106 @@ function delimiter(open: string): Matcher {
 const content: Matcher = (text, from) =>
   from < text.length ? { index: from, length: text.length - from } : null;
 
-/** The end of `[^\s'">=]+` from `i`, or `i` where it can't start. */
-function bareValueEnd(text: string, i: number): number {
-  const n = text.length;
-  while (i < n) {
-    const c = text.charCodeAt(i);
-    if (c === QUOTE || c === APOSTROPHE || c === GT || c === EQUALS || isSpace(c)) break;
-    i++;
-  }
-  return i;
-}
+const isQuote = (c: number) => c === 0x22 || c === 0x27;
 
-/**
- * The end of `(?:\\[\s\S]|(?!\1)[^\\])*\1` after the quote `q` (its character `quote`), or -1. The
- * loop takes an escape (a backslash and any character) or any character but the quote and a
- * backslash: it stops at the quote (which closes) or at the end (or a backslash that ends the
- * text). Giving iterations back never helps: no earlier iteration ends before the quote.
- */
-function quotedEnd(text: string, q: number, quote: number): number {
-  const n = text.length;
-  for (let i = q + 1; i < n;) {
-    const c = text.charCodeAt(i);
-    if (c === quote) return i + 1;
-    if (c === BACKSLASH) {
-      if (i + 1 >= n) return -1;
-      i += 2;
-    } else i++;
-  }
-  return -1;
-}
-
-/**
- * `=(?:("|')(?:\\[\s\S]|(?!\1)[^\\])*\1|[^\s'">=]+)`: at each `=`, a quoted value; where none
- * closes, the bare value can't start either (a quote follows the `=`).
- */
+/** `=(?:("|')(?:\\[\s\S]|(?!\1)[^\\])*\1|[^\s'">=]+)` */
 const attrValue: Matcher = (text, from) => {
-  for (let e = text.indexOf("=", from); e >= 0; e = text.indexOf("=", e + 1)) {
-    const c = at(text, e + 1);
-    if (c === QUOTE || c === APOSTROPHE) {
-      const end = quotedEnd(text, e + 1, c);
-      if (end >= 0) return { index: e, length: end - e };
+  const n = text.length;
+  for (let i = text.indexOf("=", from); i >= 0; i = text.indexOf("=", i + 1)) {
+    const q = i + 1 < n ? text.charCodeAt(i + 1) : -1;
+    if (isQuote(q)) {
+      // each character has one way through the loop: it ends at the first quote not escaped,
+      // or at a backslash with nothing after it (no match; the other branch takes no quote)
+      let k = i + 2;
+      while (k < n) {
+        const c = text.charCodeAt(k);
+        if (c === q) return { index: i, length: k + 1 - i };
+        if (c === 0x5c) {
+          if (k + 1 >= n) break;
+          k += 2;
+        } else k++;
+      }
       continue;
     }
-    const end = bareValueEnd(text, e + 1);
-    if (end > e + 1) return { index: e, length: end - e };
+    let k = i + 1;
+    while (k < n) {
+      const c = text.charCodeAt(k);
+      if (isSpace(c) || isQuote(c) || c === 0x3e || c === 0x3d) break;
+      k++;
+    }
+    if (k > i + 1) return { index: i, length: k - i };
   }
   return null;
 };
 
-/** The end of the run of word characters at `i`. */
-function wordEnd(text: string, i: number): number {
-  const n = text.length;
-  while (i < n && isWord(text.charCodeAt(i))) i++;
-  return i;
-}
+/** `^=|^["']|["']$` */
+const attrValuePunctuation: Matcher = (text, from) => {
+  if (from === 0 && text.length > 0) {
+    const c = text.charCodeAt(0);
+    if (c === 0x3d || isQuote(c)) return { index: 0, length: 1 };
+  }
+  const e = text.length - 1;
+  return e >= from && isQuote(text.charCodeAt(e)) ? { index: e, length: 1 } : null;
+};
 
-/**
- * `\b\w+(?=\s)` (`space` true) or `\b\w+`: a whole word (`\b` before `\w` needs no word character
- * before it), followed by a space where asked for (giving characters back leaves a word character
- * next, never a space).
- */
-function word(space: boolean): Matcher {
+/** `\b\w+`, then `follows(end)`: the first word (from its start) that passes. */
+function word(follows: (text: string, end: number) => boolean): Matcher {
   return (text, from) => {
     const n = text.length;
     for (let i = from; i < n; i++) {
       if (!isWord(text.charCodeAt(i))) continue;
-      const e = wordEnd(text, i + 1);
-      if (!isWord(at(text, i - 1)) && (!space || (e < n && isSpace(text.charCodeAt(e)))))
-        return { index: i, length: e - i };
-      i = e;
+      // `\b` at a word character: none before it; inside a word, `\w+` can only end before a
+      // word character, where `\s` isn't
+      let k = i + 1;
+      while (k < n && isWord(text.charCodeAt(k))) k++;
+      if ((i === 0 || !isWord(text.charCodeAt(i - 1))) && follows(text, k))
+        return { index: i, length: k - i };
+      i = k;
     }
     return null;
   };
 }
 
-/** `^=|^["']|["']$` */
-const valuePunctuation: Matcher = (text, from) => {
-  const n = text.length;
-  if (from === 0 && n > 0) {
-    const c = text.charCodeAt(0);
-    if (c === EQUALS || c === QUOTE || c === APOSTROPHE) return { index: 0, length: 1 };
-  }
-  const last = text.charCodeAt(n - 1);
-  return n - 1 >= from && (last === QUOTE || last === APOSTROPHE)
-    ? { index: n - 1, length: 1 }
-    : null;
-};
+/** `\b\w+(?=\s)` */
+const keyword = word((text, end) => end < text.length && isSpace(text.charCodeAt(end)));
+/** `\b\w+` */
+const attrName = word(() => true);
 
-/** createBlock: `<#` + prefix + a lazy body + `#>`, its delimiters and its content. */
-function createBlock(prefix: string, inside: Grammar, contentAlias?: string): Pattern {
-  const open = "<#" + prefix;
+/** Prism's `createBlock(prefix, inside, contentAlias)`. */
+function createBlock(open: string, inside: Grammar, contentAlias?: string): Pattern {
   return {
-    match: delimited(open, 0),
+    match: opened(open),
     alias: "block",
     inside: {
       delimiter: { match: delimiter(open), alias: "important" },
-      content: { match: content, inside, alias: contentAlias },
+      content: contentAlias
+        ? { match: content, inside, alias: contentAlias }
+        : { match: content, inside },
     },
   };
 }
 
 /**
- * createT4: a T4 grammar with `inner` (Prism's `Prism.languages[insideLang]`, the same object)
- * in its code blocks, whose content has the alias `language-<insideLang>`.
+ * Prism's `createT4(insideLang)`: the T4 grammar over `grammar`, the language `insideLang` (its
+ * Prism id, which names the content's alias). A new grammar each call, as in Prism.
  */
-export function createT4(inner: Grammar, insideLang: string): Grammar {
+export function createT4(grammar: Grammar, insideLang: string): Grammar {
   const className = "language-" + insideLang;
-  // the directive's attributes (`<#@ template language="VB" #>`)
-  const directive: Grammar = {
-    "attr-value": {
-      match: attrValue,
-      inside: { punctuation: { match: valuePunctuation } },
-    },
-    keyword: { match: word(true) },
-    "attr-name": { match: word(false) },
-  };
   return {
     block: {
-      match: delimited("<#", 1),
+      match: block,
       inside: {
-        directive: createBlock("@", directive),
-        expression: createBlock("=", inner, className),
-        "class-feature": createBlock("+", inner, className),
-        standard: createBlock("", inner, className),
+        directive: createBlock("<#@", {
+          "attr-value": {
+            match: attrValue,
+            inside: { punctuation: { match: attrValuePunctuation } },
+          },
+          keyword: { match: keyword },
+          "attr-name": { match: attrName },
+        }),
+        expression: createBlock("<#=", grammar, className),
+        "class-feature": createBlock("<#+", grammar, className),
+        standard: createBlock("<#", grammar, className),
       },
     },
   };

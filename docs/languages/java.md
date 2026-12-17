@@ -12,7 +12,7 @@ effective grammar.
 - **javadoc lives in `java.ts`** (exported as `javadoc`), not as a language of its own: it
   contains Java (`{@code …}` and `<code>`/`<pre>`/`<tt>` sections are tokenized with Java) and
   Java's doc comments contain it, so the two grammars are built together. `javadoc` fences are
-  not registered (that would be a separate language with its own suite). Its `tag` and `entity`
+  registered by `src/languages/javadoc.ts` with this object, and the javadoc suite tests it. Its `tag` and `entity`
   are markup's pattern objects (the suite checks Prism's are alike: "inside, Prism has markup's
   tag[0]"), its `keyword` is jsdoc's `tagKeyword`, its `parameter` is javadoclike's matcher from
   `typescript.ts` (**exported there for this: the one change to another language's file**).
