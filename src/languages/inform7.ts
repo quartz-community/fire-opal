@@ -48,6 +48,7 @@ const bracketed: Matcher = (text, from) => {
 };
 
 const TITLES = ["book", "chapter", "part", "section", "table", "volume"];
+const TITLE_FIRST = new Set(TITLES.map((t) => t.charCodeAt(0)));
 
 /** `^[ \t]*(?:book|chapter|part(?! of)|section|table|volume)\b.+` (i, m flags) */
 const title: Matcher = (text, from) => {
@@ -62,16 +63,21 @@ const title: Matcher = (text, from) => {
   for (;;) {
     let k = line;
     while (k < n && (text.charCodeAt(k) === 0x20 || text.charCodeAt(k) === 0x09)) k++;
-    for (const t of TITLES) {
-      if (!startsWithI(text, t, k)) continue;
-      const e = k + t.length;
-      if (t === "part" && startsWithI(text, " of", e)) continue;
-      // \b (the word ends with a letter) and `.+`: at least one character before the line's end
-      if (e < n && !isWord(text.charCodeAt(e)) && !isLineTerminator(text.charCodeAt(e)))
-        return { index: line, length: nextLineEnd(text, e) - line };
+    if (k >= n) return null;
+    const c = text.charCodeAt(k);
+    // the words' first letters, without the u flag's folding: b, c, p, s, t, v in either case
+    if (TITLE_FIRST.has(c | 0x20)) {
+      for (const t of TITLES) {
+        if (!startsWithI(text, t, k)) continue;
+        const e = k + t.length;
+        if (t === "part" && startsWithI(text, " of", e)) continue;
+        // \b (the word ends with a letter) and `.+`: at least one character before the line's end
+        if (e < n && !isWord(text.charCodeAt(e)) && !isLineTerminator(text.charCodeAt(e)))
+          return { index: line, length: nextLineEnd(text, e) - line };
+      }
     }
-    if (line >= n) return null;
-    const end = nextLineEnd(text, line);
+    // an empty or indent-only line ends at `k` (no lookup)
+    const end = isLineTerminator(c) ? k : nextLineEnd(text, k);
     if (end >= n) return null;
     line = end + 1;
   }

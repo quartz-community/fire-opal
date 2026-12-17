@@ -13,6 +13,16 @@ const STRUCTURE = [
   "x",
   "_",
   "é",
+  // Non-ASCII letters that fold onto ASCII ones with `iu` (İ to i, Kelvin sign to k): `/i`
+  // without `u` keeps them apart, so none of these is a word or a title.
+  "\u0130",
+  "\u212a",
+  "th\u0130ng",
+  "l\u0130t",
+  "\u0130s",
+  "boo\u212a x",
+  "Boo\u212a x",
+  "wor\u212a",
   "-",
   "-",
   "--",
