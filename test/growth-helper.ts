@@ -48,8 +48,10 @@ export function growth(language: string, cases: Record<string, string>) {
         };
         let [a, b] = measure(size);
         // over the limit: once more at 4x the size. Load on the machine (the whole suite runs in
-        // parallel) can push one measurement over; a quadratic input is ~16x again.
-        if (b / Math.max(a, 0.5) >= 10) [a, b] = measure(size * 4);
+        // parallel) can push one measurement over; a quadratic input is ~16x again. Only while the
+        // large run is short: one already over a second is no timer noise, and measuring a
+        // quadratic input at 4x the size again would take minutes instead of failing.
+        if (b / Math.max(a, 0.5) >= 10 && b < 1000) [a, b] = measure(size * 4);
         expect(b / Math.max(a, 0.5), `${a.toFixed(1)} ms -> ${b.toFixed(1)} ms`).toBeLessThan(10);
       },
       180_000,
