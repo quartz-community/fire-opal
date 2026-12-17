@@ -31,6 +31,7 @@ import { definition as lang_hpkp } from "./hpkp";
 import { definition as lang_hsts } from "./hsts";
 import { definition as lang_ignore } from "./ignore";
 import { definition as lang_ini } from "./ini";
+import { definition as lang_j } from "./j";
 import { definition as lang_julia } from "./julia";
 import { definition as lang_latex } from "./latex";
 import { definition as lang_livescript } from "./livescript";
@@ -133,6 +134,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["hsts"], definition: lang_hsts },
   { names: ["ignore", "gitignore", "hgignore", "npmignore"], definition: lang_ignore },
   { names: ["ini"], definition: lang_ini },
+  { names: ["j"], definition: lang_j },
   { names: ["julia"], definition: lang_julia },
   { names: ["latex", "context", "tex"], definition: lang_latex },
   { names: ["livescript"], definition: lang_livescript },
