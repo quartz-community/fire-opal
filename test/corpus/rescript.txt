@@ -1,0 +1,4 @@
+/nix/store/76hmzzpfiq9fac7c99s6r1la1wi13slz-vimplugin-nvim-treesitter-0.10.0-unstable-2026-10-19/tests/indent/rescript/basic.res
+/nix/store/76hmzzpfiq9fac7c99s6r1la1wi13slz-vimplugin-nvim-treesitter-0.10.0-unstable-2026-10-19/tests/indent/rescript/complex.res
+/nix/store/76hmzzpfiq9fac7c99s6r1la1wi13slz-vimplugin-nvim-treesitter-0.10.0-unstable-2026-10-19/tests/indent/rescript/conditional.res
+/nix/store/dpy0lv12w4sgycv7vpmwghvlsjzjk787-nvim-ts-autotag-88c1453d/sample/index.res
