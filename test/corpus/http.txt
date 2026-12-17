@@ -1,0 +1,7 @@
+/nix/store/76hmzzpfiq9fac7c99s6r1la1wi13slz-vimplugin-nvim-treesitter-0.10.0-unstable-2026-10-19/tests/query/highlights/http/test.http
+/nix/store/76hmzzpfiq9fac7c99s6r1la1wi13slz-vimplugin-nvim-treesitter-0.10.0-unstable-2026-10-19/tests/query/injections/http/injections.http
+/nix/store/qplbn7ls85ffar98q2p9nrkk4d9v08pf-vimplugin-nvim-treesitter-0.10.0-unstable-2026-09-19/tests/query/highlights/http/test.http
+/nix/store/qplbn7ls85ffar98q2p9nrkk4d9v08pf-vimplugin-nvim-treesitter-0.10.0-unstable-2026-09-19/tests/query/injections/http/injections.http
+/nix/store/0ns18jlhips4gsgpqma9rdxykfj6fp61-vimplugin-nvim-treesitter-0.10.0-unstable-2026-07-26/tests/query/highlights/http/test.http
+/nix/store/0ns18jlhips4gsgpqma9rdxykfj6fp61-vimplugin-nvim-treesitter-0.10.0-unstable-2026-07-26/tests/query/injections/http/injections.http
+/home/saberzero1/Repos/community-workers/src/Manifest-validate.http
