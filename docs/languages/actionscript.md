@@ -58,11 +58,22 @@ Each bug was planted alone in a copy of `actionscript.ts`, the suite
 | whitespace rule: attribute spacing takes only ASCII space, tab, LF (`\s`) | `xml[0]`, random tokens with other whitespace, long random |
 | backtracking/alternation: `>>>` not taken (`>>?` only)                    | `operator[0]`, random tokens (all three), real files       |
 | both quote kinds share one attribute-value memo                           | random tokens (all three), after adding the long pieces    |
+| `/` accepted in an attribute name (`<a x/="v">` becomes XML)              | `xml[0]`, random tokens (all three), after adding pieces   |
+| whitespace skipped after the self-closing `/` (`<a/ >` becomes XML)       | `xml[0]`, random tokens (all three), after adding pieces   |
+| tag name also takes `-` (`<a-b>` becomes XML)                             | `xml[0]`, random tokens (all three), after adding pieces   |
 
 The shared-memo plant survived at first: a memoized scan looks up and records positions only
 after 64 steps, so it needs a long value of one quote kind inside a long value of the other.
 Three long pieces (`<a b="…<c d='…' >"z`, its mirror, and one with escaped quotes) were added; it
 is caught with them, and the suite is green without the plant.
+
+A review planted three more. The first two survived the whole suite and the third was caught only
+by "random input with other whitespace": no piece put `/=` after an attribute name, `/` then
+whitespace before `>`, or a non-word character right after the tag name. The pieces `<a x/="v">`,
+`<a b/='c'>`, `<a b/c="d">`, `<a/ >`, `<a / >`, `<a b="c"/ >`, `<a/\n>`, `/ >`, `<a-b>`,
+`<a-b c="d"/>`, `<a.b c="d">`, `<a$b>` and `<a#b>` were added. Each of the three plants now fails
+`xml[0]` and all three random-token tests, and the suite is green without them. (The matcher
+itself was right on all of these inputs: they are no XML in Prism either.)
 
 ## Growth
 
@@ -80,8 +91,9 @@ pattern runs on fragments that the greedy patterns keep cutting. It isn't needed
 on any input found (each value's scan ends at the next opener of its quote kind, so the scans
 don't overlap), but it costs nothing on short values.
 
-**Known quadratic: the template/string cascade of JavaScript.** A backtick and a double quote
-repeated (`` `" ``, also `` `<a b=" ``, `` `x" ``) is the same rematch cascade as in JavaScript
+**Known quadratic: the template/string cascade of JavaScript.** A backtick and a quote repeated
+(`` `" ``, also `` `<a b=" ``, `` `x" ``, and with either quote kind or order: `` `' ``, `` '` ``,
+`` "` ``, `` `<a b=' ``, `` <a b="` ``, `` `'<a b=" ``) is the same rematch cascade as in JavaScript
 and TypeScript (each greedy string swallows the template after it, each template rematch
 re-cuts the strings). Prism is worse than quadratic on it; ours is quadratic, as our JavaScript
 and TypeScript are on it (their single-pass stage gives up there):
@@ -91,6 +103,21 @@ and TypeScript are on it (their single-pass stage gives up there):
 | `` `" ``            | 22 ms / 122 ms   | 82 ms / 645 ms    | 336 ms / 4,371 ms |
 | `` `<a b=" ``       | 2.5 ms / 9.2 ms  | 9.3 ms / 53 ms    | 35 ms / 334 ms    |
 | JavaScript `` `" `` | 37 ms / 283 ms   | 141 ms / 1,591 ms | 574 ms / 9,980 ms |
+
+The other quote kind and the reversed orders, measured later (same process, one run each):
+
+| Input          | 2k: ours / Prism | 4k: ours / Prism | 8k: ours / Prism  |
+| -------------- | ---------------- | ---------------- | ----------------- |
+| `` `' ``       | 48 ms / 455 ms   | 163 ms / 889 ms  | 519 ms / 5,144 ms |
+| `` '` ``       | 31 ms / 141 ms   | 131 ms / 738 ms  | 430 ms / 4,740 ms |
+| `` "` ``       | 32 ms / 115 ms   | 111 ms / 785 ms  | 468 ms / 4,987 ms |
+| `` `<a b=' ``  | 12 ms / 10 ms    | 17 ms / 80 ms    | 91 ms / 360 ms    |
+| `` <a b="` ``  | 4.5 ms / 10 ms   | 16 ms / 58 ms    | 78 ms / 378 ms    |
+| `` `'<a b=" `` | 9.2 ms / 16 ms   | 21 ms / 81 ms    | 90 ms / 463 ms    |
+
+A reviewer measured `` `" `` at 16k and 32k: 2,635 / 10,744 ms ours (JavaScript's: 4,105 /
+16,264 ms); the single-quote and reversed forms are about 3 s at 16k ours, Prism above 3 s
+already at 16k for the `` `<a b=' `` forms.
 
 No `growth()` cases: no superlinear input was fixed (the cascade above is not linear, so it
 can't be one).
