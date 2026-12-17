@@ -50,6 +50,7 @@ import { definition as lang_ocaml } from "./ocaml";
 import { definition as lang_pascal } from "./pascal";
 import { definition as lang_perl } from "./perl";
 import { definition as lang_plant_uml } from "./plant-uml";
+import { definition as lang_powerquery } from "./powerquery";
 import { definition as lang_powershell } from "./powershell";
 import { definition as lang_prolog } from "./prolog";
 import { definition as lang_properties } from "./properties";
@@ -166,6 +167,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["pascal", "objectpascal"], definition: lang_pascal },
   { names: ["perl"], definition: lang_perl },
   { names: ["plant-uml", "plantuml"], definition: lang_plant_uml },
+  { names: ["powerquery", "mscript", "pq"], definition: lang_powerquery },
   { names: ["powershell"], definition: lang_powershell },
   { names: ["prolog"], definition: lang_prolog },
   { names: ["properties"], definition: lang_properties },
