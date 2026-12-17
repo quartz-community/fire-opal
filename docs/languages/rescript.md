@@ -110,11 +110,10 @@ slower (`` `/*/ ``, up to ~1.9x), the cost is the engine replaying Prism's remat
 {"language":"rescript","files":196,"chars":952837,"coldMs":{"ours":119.5,"prism":75.7},"warmMs":{"ours":52.1,"prism":42.8},"warmRatio":1.22}
 ```
 
-The final run was on a loaded machine (timings about twice the run before); its growth search
-listed a dozen inputs at 8.1x to 9.2x with 6 to 7 ms runs, Prism's equally noisy. Each measured
-again at 16k, 64k and 256k characters grows linearly in ours (`"/*"`, `'\n'`, `0X1f</`, `${a}}`,
-`typex t#é`, …). The run before had one REVIEW, ``'\abc`x/*/`` (ours 16.0x, 94 ms; Prism 13.1x, 55 ms): a
-rematch cascade of Prism's, in the table above.
+The growth search's one REVIEW is ``'\abc`x/*/`` (ours 17.2x, 69 ms; Prism 10.4x, 47 ms): a
+rematch cascade of Prism's, in the table above. One run on a loaded machine listed a dozen more
+inputs at 8.1x to 9.2x with 6 to 7 ms runs (Prism's equally noisy); each, measured again at 16k,
+64k and 256k characters, grows linearly here (`"/*"`, `'\n'`, `0X1f</`, `${a}}`, `typex t#é`, …).
 
 ## For a reviewer
 
