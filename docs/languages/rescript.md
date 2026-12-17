@@ -107,7 +107,7 @@ slower (`` `/*/ ``, up to ~1.9x), the cost is the engine replaying Prism's remat
 `scripts/check-language.ts rescript` (196 real files, 952,837 characters):
 
 ```
-{"language":"rescript","files":196,"chars":952837,"coldMs":{"ours":132.7,"prism":83},"warmMs":{"ours":64.6,"prism":50.6},"warmRatio":1.28}
+{"language":"rescript","files":196,"chars":952837,"coldMs":{"ours":119.5,"prism":75.7},"warmMs":{"ours":52.1,"prism":42.8},"warmRatio":1.22}
 ```
 
 The final run was on a loaded machine (timings about twice the run before); its growth search
