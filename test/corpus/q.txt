@@ -1,0 +1,3 @@
+# No q files on this machine (searched /nix/store, /usr/share and ~ for .q and .k): the corpus is
+# RosettaCode's Q solutions (65), the q files test/corpus/github.json lists (110) and Prism's
+# fixtures.
