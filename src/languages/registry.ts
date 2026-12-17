@@ -147,6 +147,7 @@ import { definition as lang_scheme } from "./scheme";
 import { definition as lang_smali } from "./smali";
 import { definition as lang_smalltalk } from "./smalltalk";
 import { definition as lang_sml } from "./sml";
+import { definition as lang_solution_file } from "./solution-file";
 import { definition as lang_splunk_spl } from "./splunk-spl";
 import { definition as lang_stylus } from "./stylus";
 import { definition as lang_supercollider } from "./supercollider";
@@ -398,6 +399,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["smali"], definition: lang_smali },
   { names: ["smalltalk"], definition: lang_smalltalk },
   { names: ["sml", "smlnj"], definition: lang_sml },
+  { names: ["solution-file", "sln"], definition: lang_solution_file },
   { names: ["splunk-spl"], definition: lang_splunk_spl },
   { names: ["stylus"], definition: lang_stylus },
   { names: ["supercollider", "sclang"], definition: lang_supercollider },
