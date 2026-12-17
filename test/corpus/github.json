@@ -37052,5 +37052,166 @@
       "sha": "eb1d2a2a32c7976015bf60b9e98e94afc2e450b7",
       "paths": ["lib/QuantumCode.qs", "lib/QuantumCodeSimplified.qs", "tests/UnitTests.qs"]
     }
+  ],
+  "asmatmel": [
+    {
+      "repo": "nanochess/bootOS",
+      "sha": "e54fffe4243bb77e487798801a3bc4c3e60cb01e",
+      "paths": ["counter.asm", "os.asm", "patch/mine.asm", "patch/snake.asm", "patch/sokoban.asm"]
+    },
+    {
+      "repo": "adamsmasher/sokobanDOS",
+      "sha": "6217d6c80083fad0176ff678b3a3c1e4acae56e0",
+      "paths": [
+        "board.asm",
+        "boxes.asm",
+        "boxshv.asm",
+        "draw.asm",
+        "kb.asm",
+        "lesson1/boxshv.asm",
+        "lesson1/video.asm",
+        "lesson2/boxshv.asm",
+        "lesson2/kb.asm",
+        "lesson2/video.asm"
+      ]
+    },
+    {
+      "repo": "TritonDataCenter/syslinux",
+      "sha": "b78ed9f973e228e886229ccd9ab41dc228cb81b6",
+      "paths": [
+        "com32/gfxboot/realmode_callback.asm",
+        "core/bios.inc",
+        "core/common.inc",
+        "core/extern.inc",
+        "core/init.inc",
+        "core/ldlinux.asm",
+        "core/pm.inc",
+        "core/runkernel.inc",
+        "core/writedec.inc",
+        "dosutil/eltorito.asm"
+      ]
+    },
+    {
+      "repo": "geneC/syslinux",
+      "sha": "5e426532210bb830d2d7426eb8d8c154d9dfcba6",
+      "paths": [
+        "com32/gfxboot/realmode_callback.asm",
+        "core/bcopyxx.inc",
+        "core/config.inc",
+        "core/head.inc",
+        "core/kernel.inc",
+        "core/macros.inc",
+        "core/pxeisr.inc",
+        "core/timer.inc",
+        "diag/geodsp/geodsplib.inc",
+        "memdisk/memdisk.inc"
+      ]
+    },
+    {
+      "repo": "perrada69/CalmCommander",
+      "sha": "40da03d4b1a151fe921b2a38e11bc65423f30549",
+      "paths": [
+        "constants.i.asm",
+        "functions/compare.asm",
+        "functions/dir_info_late.asm",
+        "functions/rename.asm",
+        "functions/texts.asm",
+        "plugin/bookmarks.asm",
+        "plugin/nxi.asm",
+        "plugin/settings.asm",
+        "plugin/stctest.asm",
+        "plugin/tap.asm"
+      ]
+    },
+    {
+      "repo": "dan4thewin/FreeForth2",
+      "sha": "2f54223f524abb57c1f47f141c7775ff7a83d7e3",
+      "paths": [
+        "archive/exp/001-hello64/hello64.asm",
+        "archive/exp/004-subrthread64/subrthread64.asm",
+        "archive/exp/007-minicompiler64/minicompiler64.asm",
+        "archive/exp/010-flowcontrol64/nameddef64.asm",
+        "archive/exp/013-fileio64/fileio64.asm",
+        "archive/exp/016-inline64/inline64.asm",
+        "archive/exp/019-cmpinline64/cmpinline64.asm",
+        "archive/exp/022-backtick64/backtick64.asm",
+        "archive/exp/106-static-elf64/hello.asm",
+        "ff64.asm"
+      ]
+    },
+    {
+      "repo": "LIJI32/superbomberman",
+      "sha": "6b9d0721952a3dff6eb145ba11b8e81b07782e33",
+      "paths": [
+        "bank0.asm",
+        "bank7.asm",
+        "config/prototype.asm",
+        "enemies/bakuda.asm",
+        "enemies/bosses/mecha_onita.asm",
+        "enemies/dengurin.asm",
+        "enemies/kinkaru.asm",
+        "enemies/missile.asm",
+        "enemies/senshiyan.asm",
+        "macros.asm"
+      ]
+    },
+    {
+      "repo": "leanchess/leanchess",
+      "sha": "3d0e2f156993526c529321b217bd98fbd2984702",
+      "paths": ["LC.ASM"]
+    },
+    {
+      "repo": "tablacus/LSX-Dodgers",
+      "sha": "676336b102e31059b8e9ce438343b7b6713266b4",
+      "paths": [
+        "88.ASM",
+        "88SUB.ASM",
+        "LDFILE2.ASM",
+        "M7DISK2.ASM",
+        "MSXDISK.ASM",
+        "X1CCP.ASM",
+        "cmd/boot88/BOOT88.ASM",
+        "cmd/gcv/GCV.ASM",
+        "cmd/makebpb/MAKEBPB.ASM",
+        "cmd/rl/RLC.ASM"
+      ]
+    },
+    {
+      "repo": "byteworksinc/ORCALib",
+      "sha": "58c95ff0070a2c61b286485ed7c7a9fcd2f40830",
+      "paths": [
+        "assert.asm",
+        "cc.asm",
+        "ctype.asm",
+        "equates.asm",
+        "fcntl.asm",
+        "int64.asm",
+        "locale.asm",
+        "orca.asm",
+        "setjmp.asm",
+        "signal.asm"
+      ]
+    },
+    {
+      "repo": "Yibo-Li/assembly-exercises",
+      "sha": "6ffa0f0aee058fcd9ae1761be85c66e40b2c8905",
+      "paths": [
+        "01.asm",
+        "02.asm",
+        "03.asm",
+        "04-1.asm",
+        "04-2.asm",
+        "05.asm",
+        "06.asm",
+        "07.asm",
+        "08.asm",
+        "09.asm"
+      ]
+    },
+    {
+      "repo": "ronaaron/reva",
+      "sha": "edc8cbef27219ecf8ff00ad9afdf92687796e7a2",
+      "paths": ["sha/sha1transform.asm", "sha1hash/dialog.asm", "src/common.asm", "src/macosx.asm"]
+    }
   ]
 }

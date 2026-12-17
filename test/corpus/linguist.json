@@ -1,45 +1,4 @@
 {
-  "markup": {
-    "language": "HTML",
-    "extensions": [".html", ".hta", ".htm", ".html.hl", ".inc", ".xht", ".xhtml"],
-    "filenames": []
-  },
-  "css": {
-    "language": "CSS",
-    "extensions": [".css"],
-    "filenames": []
-  },
-  "javascript": {
-    "language": "JavaScript",
-    "extensions": [
-      ".js",
-      "._js",
-      ".bones",
-      ".cjs",
-      ".es",
-      ".es6",
-      ".frag",
-      ".gs",
-      ".jake",
-      ".javascript",
-      ".jsb",
-      ".jscad",
-      ".jsfl",
-      ".jslib",
-      ".jsm",
-      ".jspre",
-      ".jss",
-      ".jsx",
-      ".mjs",
-      ".njs",
-      ".pac",
-      ".sjs",
-      ".ssjs",
-      ".xsjs",
-      ".xsjslib"
-    ],
-    "filenames": ["Jakefile"]
-  },
   "abap": {
     "language": "ABAP",
     "extensions": [".abap"],
@@ -95,9 +54,19 @@
     "extensions": [".applescript", ".scpt"],
     "filenames": []
   },
+  "aql": {
+    "language": null,
+    "extensions": [".aql"],
+    "filenames": []
+  },
   "arduino": {
     "language": "C++",
     "extensions": [".ino"],
+    "filenames": []
+  },
+  "arff": {
+    "language": null,
+    "extensions": [".arff"],
     "filenames": []
   },
   "armasm": {
@@ -108,6 +77,11 @@
   "asciidoc": {
     "language": "AsciiDoc",
     "extensions": [".asciidoc", ".adoc", ".asc"],
+    "filenames": []
+  },
+  "asmatmel": {
+    "language": null,
+    "extensions": [".asm", ".inc"],
     "filenames": []
   },
   "aspnet": {
@@ -219,14 +193,29 @@
     "extensions": [".bbcode"],
     "filenames": []
   },
+  "bbj": {
+    "language": null,
+    "extensions": [".bbj"],
+    "filenames": []
+  },
   "bicep": {
     "language": "Bicep",
     "extensions": [".bicep", ".bicepparam"],
     "filenames": []
   },
+  "birb": {
+    "language": null,
+    "extensions": [".birb"],
+    "filenames": []
+  },
   "bison": {
     "language": "Bison",
     "extensions": [".bison"],
+    "filenames": []
+  },
+  "bnf": {
+    "language": null,
+    "extensions": [".bnf"],
     "filenames": []
   },
   "bqn": {
@@ -249,45 +238,24 @@
     "extensions": [".zeek", ".bro"],
     "filenames": []
   },
+  "bsl": {
+    "language": null,
+    "extensions": [".bsl", ".os"],
+    "filenames": []
+  },
   "c": {
     "language": "C",
     "extensions": [".c", ".cats", ".h", ".h.in", ".idc"],
     "filenames": []
   },
-  "csharp": {
-    "language": "C#",
-    "extensions": [".cs", ".cake", ".cs.pp", ".csx", ".linq"],
-    "filenames": []
-  },
-  "cpp": {
-    "language": "C++",
-    "extensions": [
-      ".cpp",
-      ".c++",
-      ".cc",
-      ".cp",
-      ".cppm",
-      ".cxx",
-      ".h",
-      ".h++",
-      ".hh",
-      ".hpp",
-      ".hxx",
-      ".inc",
-      ".inl",
-      ".ino",
-      ".ipp",
-      ".ixx",
-      ".re",
-      ".tcc",
-      ".tpp",
-      ".txx"
-    ],
-    "filenames": []
-  },
   "cfscript": {
     "language": "ColdFusion CFC",
     "extensions": [".cfc"],
+    "filenames": []
+  },
+  "chaiscript": {
+    "language": null,
+    "extensions": [".chai"],
     "filenames": []
   },
   "cil": {
@@ -326,6 +294,11 @@
     "extensions": [".coffee", "._coffee", ".cake", ".cjsx", ".coffee.erb", ".iced"],
     "filenames": ["Cakefile"]
   },
+  "concurnas": {
+    "language": null,
+    "extensions": [".conc"],
+    "filenames": []
+  },
   "cooklang": {
     "language": "Cooklang",
     "extensions": [".cook"],
@@ -336,9 +309,50 @@
     "extensions": [".v", ".coq"],
     "filenames": []
   },
+  "cpp": {
+    "language": "C++",
+    "extensions": [
+      ".cpp",
+      ".c++",
+      ".cc",
+      ".cp",
+      ".cppm",
+      ".cxx",
+      ".h",
+      ".h++",
+      ".hh",
+      ".hpp",
+      ".hxx",
+      ".inc",
+      ".inl",
+      ".ino",
+      ".ipp",
+      ".ixx",
+      ".re",
+      ".tcc",
+      ".tpp",
+      ".txx"
+    ],
+    "filenames": []
+  },
   "crystal": {
     "language": "Crystal",
     "extensions": [".cr"],
+    "filenames": []
+  },
+  "csharp": {
+    "language": "C#",
+    "extensions": [".cs", ".cake", ".cs.pp", ".csx", ".linq"],
+    "filenames": []
+  },
+  "cshtml": {
+    "language": "HTML+Razor",
+    "extensions": [".cshtml", ".razor"],
+    "filenames": []
+  },
+  "css": {
+    "language": "CSS",
+    "extensions": [".css"],
     "filenames": []
   },
   "csv": {
@@ -446,29 +460,34 @@
     "extensions": [".erl", ".app", ".app.src", ".es", ".escript", ".hrl", ".xrl", ".yrl"],
     "filenames": ["Emakefile", "rebar.config", "rebar.config.lock", "rebar.lock"]
   },
-  "fsharp": {
-    "language": "F#",
-    "extensions": [".fs", ".fsi", ".fsx"],
-    "filenames": []
-  },
   "factor": {
     "language": "Factor",
     "extensions": [".factor"],
     "filenames": [".factor-boot-rc", ".factor-rc"]
+  },
+  "firestore-security-rules": {
+    "language": null,
+    "extensions": [],
+    "filenames": ["firestore.rules"]
+  },
+  "flow": {
+    "language": null,
+    "extensions": [".js.flow"],
+    "filenames": []
   },
   "fortran": {
     "language": "Fortran",
     "extensions": [".f", ".f77", ".for", ".fpp"],
     "filenames": []
   },
+  "fsharp": {
+    "language": "F#",
+    "extensions": [".fs", ".fsi", ".fsx"],
+    "filenames": []
+  },
   "ftl": {
     "language": "FreeMarker",
     "extensions": [".ftl", ".ftlh"],
-    "filenames": []
-  },
-  "gml": {
-    "language": "Game Maker Language",
-    "extensions": [".gml"],
     "filenames": []
   },
   "gap": {
@@ -535,15 +554,15 @@
     ],
     "filenames": []
   },
+  "gml": {
+    "language": "Game Maker Language",
+    "extensions": [".gml"],
+    "filenames": []
+  },
   "gn": {
     "language": "GN",
     "extensions": [".gn", ".gni"],
     "filenames": [".gn"]
-  },
-  "linker-script": {
-    "language": "Linker Script",
-    "extensions": [".ld", ".lds", ".x"],
-    "filenames": ["ld.script"]
   },
   "go": {
     "language": "Go",
@@ -613,6 +632,11 @@
   "idris": {
     "language": "Idris",
     "extensions": [".idr", ".lidr"],
+    "filenames": []
+  },
+  "iecst": {
+    "language": null,
+    "extensions": [".st", ".iecst"],
     "filenames": []
   },
   "ignore": {
@@ -708,6 +732,42 @@
     "extensions": [".java", ".jav", ".jsh"],
     "filenames": []
   },
+  "javascript": {
+    "language": "JavaScript",
+    "extensions": [
+      ".js",
+      "._js",
+      ".bones",
+      ".cjs",
+      ".es",
+      ".es6",
+      ".frag",
+      ".gs",
+      ".jake",
+      ".javascript",
+      ".jsb",
+      ".jscad",
+      ".jsfl",
+      ".jslib",
+      ".jsm",
+      ".jspre",
+      ".jss",
+      ".jsx",
+      ".mjs",
+      ".njs",
+      ".pac",
+      ".sjs",
+      ".ssjs",
+      ".xsjs",
+      ".xsjslib"
+    ],
+    "filenames": ["Jakefile"]
+  },
+  "jexl": {
+    "language": null,
+    "extensions": [".jexl"],
+    "filenames": []
+  },
   "jolie": {
     "language": "Jolie",
     "extensions": [".ol", ".iol"],
@@ -773,14 +833,39 @@
     "extensions": [".json5"],
     "filenames": []
   },
+  "jsonp": {
+    "language": null,
+    "extensions": [".jsonp"],
+    "filenames": []
+  },
+  "jsx": {
+    "language": "JavaScript",
+    "extensions": [".jsx"],
+    "filenames": []
+  },
   "julia": {
     "language": "Julia",
     "extensions": [".jl"],
     "filenames": []
   },
+  "keepalived": {
+    "language": null,
+    "extensions": [],
+    "filenames": ["keepalived.conf"]
+  },
+  "keyman": {
+    "language": null,
+    "extensions": [".kmn"],
+    "filenames": []
+  },
   "kotlin": {
     "language": "Kotlin",
     "extensions": [".kt", ".ktm", ".kts"],
+    "filenames": []
+  },
+  "kumir": {
+    "language": null,
+    "extensions": [".kum"],
     "filenames": []
   },
   "kusto": {
@@ -823,6 +908,11 @@
     "extensions": [".ly", ".ily"],
     "filenames": []
   },
+  "linker-script": {
+    "language": "Linker Script",
+    "extensions": [".ld", ".lds", ".x"],
+    "filenames": ["ld.script"]
+  },
   "liquid": {
     "language": "Liquid",
     "extensions": [".liquid"],
@@ -843,6 +933,11 @@
     "extensions": [".ll"],
     "filenames": []
   },
+  "log": {
+    "language": null,
+    "extensions": [".log"],
+    "filenames": []
+  },
   "lolcode": {
     "language": "LOLCODE",
     "extensions": [".lol"],
@@ -852,6 +947,11 @@
     "language": "Lua",
     "extensions": [".lua", ".fcgi", ".nse", ".p8", ".pd_lua", ".rbxs", ".rockspec", ".wlua"],
     "filenames": [".luacheckrc"]
+  },
+  "magma": {
+    "language": null,
+    "extensions": [".magma", ".mag"],
+    "filenames": []
   },
   "makefile": {
     "language": "Makefile",
@@ -890,6 +990,16 @@
     ],
     "filenames": ["contents.lr"]
   },
+  "markup": {
+    "language": "HTML",
+    "extensions": [".html", ".hta", ".htm", ".html.hl", ".inc", ".xht", ".xhtml"],
+    "filenames": []
+  },
+  "mata": {
+    "language": null,
+    "extensions": [".mata"],
+    "filenames": []
+  },
   "matlab": {
     "language": "MATLAB",
     "extensions": [".matlab", ".m"],
@@ -898,6 +1008,11 @@
   "maxscript": {
     "language": "MAXScript",
     "extensions": [".ms", ".mcr"],
+    "filenames": []
+  },
+  "mel": {
+    "language": null,
+    "extensions": [".mel"],
     "filenames": []
   },
   "mermaid": {
@@ -910,6 +1025,11 @@
     "extensions": [".mf"],
     "filenames": []
   },
+  "mizar": {
+    "language": null,
+    "extensions": [".miz"],
+    "filenames": []
+  },
   "monkey": {
     "language": "Monkey",
     "extensions": [".monkey", ".monkey2"],
@@ -920,6 +1040,26 @@
     "extensions": [".moon"],
     "filenames": []
   },
+  "n1ql": {
+    "language": null,
+    "extensions": [".n1ql"],
+    "filenames": []
+  },
+  "n4js": {
+    "language": null,
+    "extensions": [".n4js", ".n4jsd"],
+    "filenames": []
+  },
+  "nand2tetris-hdl": {
+    "language": null,
+    "extensions": [".hdl"],
+    "filenames": []
+  },
+  "naniscript": {
+    "language": null,
+    "extensions": [".nani"],
+    "filenames": []
+  },
   "nasm": {
     "language": "Assembly",
     "extensions": [".asm", ".nasm"],
@@ -928,6 +1068,11 @@
   "neon": {
     "language": "NEON",
     "extensions": [".neon"],
+    "filenames": []
+  },
+  "nevod": {
+    "language": null,
+    "extensions": [".np"],
     "filenames": []
   },
   "nginx": {
@@ -983,6 +1128,16 @@
   "pascal": {
     "language": "Pascal",
     "extensions": [".pas", ".dfm", ".dpr", ".inc", ".lpr", ".pascal", ".pp"],
+    "filenames": []
+  },
+  "pascaligo": {
+    "language": null,
+    "extensions": [".ligo"],
+    "filenames": []
+  },
+  "pcaxis": {
+    "language": null,
+    "extensions": [".px"],
     "filenames": []
   },
   "perl": {
@@ -1053,6 +1208,11 @@
     "extensions": [".pl", ".plt", ".pro", ".prolog", ".yap"],
     "filenames": []
   },
+  "promql": {
+    "language": null,
+    "extensions": [".promql"],
+    "filenames": []
+  },
   "properties": {
     "language": "Java Properties",
     "extensions": [".properties"],
@@ -1061,6 +1221,11 @@
   "protobuf": {
     "language": "Protocol Buffer",
     "extensions": [".proto"],
+    "filenames": []
+  },
+  "psl": {
+    "language": null,
+    "extensions": [".psl"],
     "filenames": []
   },
   "pug": {
@@ -1072,6 +1237,11 @@
     "language": "Puppet",
     "extensions": [".pp"],
     "filenames": ["Modulefile"]
+  },
+  "pure": {
+    "language": null,
+    "extensions": [".pure"],
+    "filenames": []
   },
   "purebasic": {
     "language": "PureBasic",
@@ -1107,11 +1277,6 @@
     ],
     "filenames": [".gclient", "DEPS", "SConscript", "SConstruct", "wscript"]
   },
-  "qsharp": {
-    "language": "Q#",
-    "extensions": [".qs"],
-    "filenames": []
-  },
   "q": {
     "language": "q",
     "extensions": [".q"],
@@ -1122,6 +1287,16 @@
     "extensions": [".qml", ".qbs"],
     "filenames": []
   },
+  "qore": {
+    "language": null,
+    "extensions": [".qm", ".qtest", ".ql"],
+    "filenames": []
+  },
+  "qsharp": {
+    "language": "Q#",
+    "extensions": [".qs"],
+    "filenames": []
+  },
   "r": {
     "language": "R",
     "extensions": [".r", ".rd", ".rhistory", ".rsx"],
@@ -1130,21 +1305,6 @@
   "racket": {
     "language": "Racket",
     "extensions": [".rkt", ".rktd", ".rktl", ".scrbl"],
-    "filenames": []
-  },
-  "cshtml": {
-    "language": "HTML+Razor",
-    "extensions": [".cshtml", ".razor"],
-    "filenames": []
-  },
-  "jsx": {
-    "language": "JavaScript",
-    "extensions": [".jsx"],
-    "filenames": []
-  },
-  "tsx": {
-    "language": "TSX",
-    "extensions": [".tsx"],
     "filenames": []
   },
   "reason": {
@@ -1175,6 +1335,16 @@
   "rest": {
     "language": "reStructuredText",
     "extensions": [".rst", ".rest", ".rest.txt", ".rst.txt"],
+    "filenames": []
+  },
+  "rip": {
+    "language": null,
+    "extensions": [".rip"],
+    "filenames": []
+  },
+  "roboconf": {
+    "language": null,
+    "extensions": [".graph", ".instances"],
     "filenames": []
   },
   "robotframework": {
@@ -1249,11 +1419,6 @@
     "extensions": [".sass"],
     "filenames": []
   },
-  "scss": {
-    "language": "SCSS",
-    "extensions": [".scss"],
-    "filenames": []
-  },
   "scala": {
     "language": "Scala",
     "extensions": [".scala", ".kojo", ".mill", ".sbt", ".sc"],
@@ -1262,6 +1427,11 @@
   "scheme": {
     "language": "Scheme",
     "extensions": [".scm", ".sch", ".sld", ".sls", ".sps", ".ss"],
+    "filenames": []
+  },
+  "scss": {
+    "language": "SCSS",
+    "extensions": [".scss"],
     "filenames": []
   },
   "shell-session": {
@@ -1309,6 +1479,11 @@
     "extensions": [".sparql", ".rq"],
     "filenames": []
   },
+  "splunk-spl": {
+    "language": null,
+    "extensions": [".spl"],
+    "filenames": []
+  },
   "sqf": {
     "language": "SQF",
     "extensions": [".sqf", ".hqf"],
@@ -1349,6 +1524,16 @@
     "extensions": [".swift"],
     "filenames": []
   },
+  "systemd": {
+    "language": null,
+    "extensions": [".service", ".socket", ".timer", ".mount", ".target", ".path"],
+    "filenames": []
+  },
+  "tap": {
+    "language": null,
+    "extensions": [".tap"],
+    "filenames": []
+  },
   "tcl": {
     "language": "Tcl",
     "extensions": [".tcl", ".adp", ".sdc", ".tcl.in", ".tm", ".xdc"],
@@ -1374,6 +1559,16 @@
       "uv.lock"
     ]
   },
+  "tremor": {
+    "language": null,
+    "extensions": [".tremor", ".troy"],
+    "filenames": []
+  },
+  "tsx": {
+    "language": "TSX",
+    "extensions": [".tsx"],
+    "filenames": []
+  },
   "turtle": {
     "language": "Turtle",
     "extensions": [".ttl"],
@@ -1387,6 +1582,11 @@
   "typescript": {
     "language": "TypeScript",
     "extensions": [".ts", ".cts", ".mts"],
+    "filenames": []
+  },
+  "typoscript": {
+    "language": null,
+    "extensions": [".typoscript", ".tsconfig"],
     "filenames": []
   },
   "unrealscript": {
@@ -1434,6 +1634,11 @@
     "extensions": [".vb", ".vbhtml"],
     "filenames": []
   },
+  "warpscript": {
+    "language": null,
+    "extensions": [".mc2"],
+    "filenames": []
+  },
   "wasm": {
     "language": "WebAssembly",
     "extensions": [".wast", ".wat"],
@@ -1473,6 +1678,11 @@
   "wren": {
     "language": "Wren",
     "extensions": [".wren"],
+    "filenames": []
+  },
+  "xeora": {
+    "language": null,
+    "extensions": [".xeora"],
     "filenames": []
   },
   "xojo": {
@@ -1528,210 +1738,5 @@
     "language": "Zig",
     "extensions": [".zig", ".zig.zon"],
     "filenames": []
-  },
-  "aql": {
-    "language": null,
-    "extensions": [".aql"],
-    "filenames": []
-  },
-  "arff": {
-    "language": null,
-    "extensions": [".arff"],
-    "filenames": []
-  },
-  "bbj": {
-    "language": null,
-    "extensions": [".bbj"],
-    "filenames": []
-  },
-  "birb": {
-    "language": null,
-    "extensions": [".birb"],
-    "filenames": []
-  },
-  "bnf": {
-    "language": null,
-    "extensions": [".bnf"],
-    "filenames": []
-  },
-  "bsl": {
-    "language": null,
-    "extensions": [".bsl", ".os"],
-    "filenames": []
-  },
-  "chaiscript": {
-    "language": null,
-    "extensions": [".chai"],
-    "filenames": []
-  },
-  "concurnas": {
-    "language": null,
-    "extensions": [".conc"],
-    "filenames": []
-  },
-  "flow": {
-    "language": null,
-    "extensions": [".js.flow"],
-    "filenames": []
-  },
-  "jexl": {
-    "language": null,
-    "extensions": [".jexl"],
-    "filenames": []
-  },
-  "jsonp": {
-    "language": null,
-    "extensions": [".jsonp"],
-    "filenames": []
-  },
-  "keyman": {
-    "language": null,
-    "extensions": [".kmn"],
-    "filenames": []
-  },
-  "kumir": {
-    "language": null,
-    "extensions": [".kum"],
-    "filenames": []
-  },
-  "log": {
-    "language": null,
-    "extensions": [".log"],
-    "filenames": []
-  },
-  "magma": {
-    "language": null,
-    "extensions": [".magma", ".mag"],
-    "filenames": []
-  },
-  "mata": {
-    "language": null,
-    "extensions": [".mata"],
-    "filenames": []
-  },
-  "mel": {
-    "language": null,
-    "extensions": [".mel"],
-    "filenames": []
-  },
-  "mizar": {
-    "language": null,
-    "extensions": [".miz"],
-    "filenames": []
-  },
-  "n1ql": {
-    "language": null,
-    "extensions": [".n1ql"],
-    "filenames": []
-  },
-  "n4js": {
-    "language": null,
-    "extensions": [".n4js", ".n4jsd"],
-    "filenames": []
-  },
-  "nand2tetris-hdl": {
-    "language": null,
-    "extensions": [".hdl"],
-    "filenames": []
-  },
-  "naniscript": {
-    "language": null,
-    "extensions": [".nani"],
-    "filenames": []
-  },
-  "pascaligo": {
-    "language": null,
-    "extensions": [".ligo"],
-    "filenames": []
-  },
-  "psl": {
-    "language": null,
-    "extensions": [".psl"],
-    "filenames": []
-  },
-  "pcaxis": {
-    "language": null,
-    "extensions": [".px"],
-    "filenames": []
-  },
-  "promql": {
-    "language": null,
-    "extensions": [".promql"],
-    "filenames": []
-  },
-  "pure": {
-    "language": null,
-    "extensions": [".pure"],
-    "filenames": []
-  },
-  "qore": {
-    "language": null,
-    "extensions": [".qm", ".qtest", ".ql"],
-    "filenames": []
-  },
-  "rip": {
-    "language": null,
-    "extensions": [".rip"],
-    "filenames": []
-  },
-  "roboconf": {
-    "language": null,
-    "extensions": [".graph", ".instances"],
-    "filenames": []
-  },
-  "splunk-spl": {
-    "language": null,
-    "extensions": [".spl"],
-    "filenames": []
-  },
-  "iecst": {
-    "language": null,
-    "extensions": [".st", ".iecst"],
-    "filenames": []
-  },
-  "systemd": {
-    "language": null,
-    "extensions": [".service", ".socket", ".timer", ".mount", ".target", ".path"],
-    "filenames": []
-  },
-  "tap": {
-    "language": null,
-    "extensions": [".tap"],
-    "filenames": []
-  },
-  "tremor": {
-    "language": null,
-    "extensions": [".tremor", ".troy"],
-    "filenames": []
-  },
-  "typoscript": {
-    "language": null,
-    "extensions": [".typoscript", ".tsconfig"],
-    "filenames": []
-  },
-  "warpscript": {
-    "language": null,
-    "extensions": [".mc2"],
-    "filenames": []
-  },
-  "xeora": {
-    "language": null,
-    "extensions": [".xeora"],
-    "filenames": []
-  },
-  "nevod": {
-    "language": null,
-    "extensions": [".np"],
-    "filenames": []
-  },
-  "firestore-security-rules": {
-    "language": null,
-    "extensions": [],
-    "filenames": ["firestore.rules"]
-  },
-  "keepalived": {
-    "language": null,
-    "extensions": [],
-    "filenames": ["keepalived.conf"]
   }
 }
