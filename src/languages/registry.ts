@@ -273,6 +273,7 @@ import { definition as lang_smarty } from "./smarty";
 import { definition as lang_soy } from "./soy";
 import { definition as lang_stata } from "./stata";
 import { definition as lang_t4_cs } from "./t4-cs";
+import { definition as lang_t4_vb } from "./t4-vb";
 import { definition as lang_tt2 } from "./tt2";
 import { definition as lang_twig } from "./twig";
 import { definition as lang_arduino } from "./arduino";
@@ -553,6 +554,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["soy"], definition: lang_soy },
   { names: ["stata"], definition: lang_stata },
   { names: ["t4-cs", "t4"], definition: lang_t4_cs },
+  { names: ["t4-vb"], definition: lang_t4_vb },
   { names: ["tt2"], definition: lang_tt2 },
   { names: ["twig"], definition: lang_twig },
   { names: ["arduino", "ino"], definition: lang_arduino },
