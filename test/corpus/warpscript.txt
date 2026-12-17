@@ -1,0 +1,2 @@
+# No WarpScript files (.mc2) on this machine (searched /nix/store, /usr/share, ~): the real
+# code is GitHub's (test/corpus/github.json, 76 files) and Prism's fixtures.
