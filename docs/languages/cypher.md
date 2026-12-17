@@ -55,8 +55,27 @@ Each planted alone from a saved copy (restored with `cp`):
 | backtick identifiers accept a backslash                             | `identifier[0]`, `relationship[0]`, random input (all three)             |
 | string scans without their memo                                     | the `"\` and `'\` growth cases (time out the 4x ratio)                   |
 
-Survivor, equivalent: `ORDER`'s `\s+` accepting no space. The keyword is a whole word run, so
-the character after it is no word character and can't be the `b` of `by`.
+A review's plants, also each alone:
+
+| Bug                                                          | Caught by                                                                                                                            |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `ORDER`'s lookahead checks only the `b` of `by` (`ORDER Bx`) | `keyword[0]`, random input (all three) — pieces `ORDER Bx`, `order bar`, `ORDER B`, `ORDER`LF`b`, `b`, `B` (it survived before them) |
+| exponent sign `-` only                                       | the suite                                                                                                                            |
+| backtick body stops at U+2028 / U+2029                       | the suite                                                                                                                            |
+| `class-name`'s `\s*` only ASCII space, tab, LF               | the suite                                                                                                                            |
+| hex accepts `0X`                                             | the suite                                                                                                                            |
+| after a failed quote the next search starts at `s + 2`       | the suite                                                                                                                            |
+| `relationship`'s `\|` needs `:` right after it               | the suite                                                                                                                            |
+| `function` without its leading `\b`                          | the suite                                                                                                                            |
+| comment `.*` ends only at LF / CR                            | the suite                                                                                                                            |
+
+Survivors, equivalent:
+
+- `ORDER`'s `\s+` accepting no space. The keyword is a whole word run, so the character after
+  it is no word character and can't be the `b` of `by`.
+- `number` trying the fraction-only end before the fraction+exponent end. When a valid exponent
+  follows the fraction, the character after the fraction is `e`/`E`, a word character, so the
+  fraction-only end fails the closing `\b` whichever order they are tried in.
 
 ## Growth
 
@@ -65,6 +84,12 @@ machine (other sessions' jobs) single inputs at ~10 ms come out above 8x, a diff
 run: ``|: ON:`T x` {`` at 11.6x and `"'"-[:` at 11.3x. By hand both are linear (best of 3, ms, 4k
 / 16k / 64k / 256k characters): ``|: ON:`T x` {`` ours 2.5 / 2.1 / 10.2 / 39.4, Prism 1.8 / 1.1 /
 7.2 / 48.8; `"'"-[:` ours 4.0 / 15.9 / 16.0 / 52.2, Prism 9.0 / 1.8 / 20.5 / 50.6.
+
+With the review's `ORDER`/`b` pieces the search has 631 inputs (the random pairs and triples
+change). On a busy run it flagged 11: ``"`"`` is the rematch cascade below (Prism 19.5x too); the
+other ten were 5 to 12 ms, and by hand (best of 5, ms, ours, 4k / 16k / 64k / 256k) all are linear,
+e.g. ` ``\ ` 6.1 / 3.0 / 14.1 / 65.2, `"s"ANDIS` 0.8 / 1.6 / 6.8 / 33.2, `^<=1.` 0.6 / 2.1 /
+17.5 / 94.1, ``:Person-[`r`: T]`` 2.0 / 7.5 / 11.7 / 66.7.
 
 Repeat units probed by hand, mixing openers (string quotes of both kinds, backticks, comments,
 `:`, `-[`, `|`), best of 3, ms, built package, 4k / 16k characters:
@@ -92,7 +117,10 @@ backtick an identifier needs; the identifier `` `"` `` then swallows the string,
 finds a string from the swallowed one's rest that reaches into the next unit, which swallows the
 next identifier, and so on to the end of the text. The engine runs Prism's algorithm step for
 step, so it is as quadratic; the tokens are Prism's (`CASCADES` in the test file, checked at 300
-repetitions). Ours is 1.3x to 2x Prism's time on them. About 23 other units mixing the openers
+repetitions). Ours is 1.3x to 2x Prism's time on them. The six are examples, not the whole
+set: the cascade applies to any unit holding both a quote and a backtick (a review's exhaustive
+probe of three-symbol units found 118, all quadratic in both, e.g. ``"`$``: ours 40.1 / 820.3,
+Prism 27.1 / 530.8; ``'`1``: ours 39.0 / 757.0, Prism 30.4 / 550.6). About 23 other units mixing the openers
 (`"'`, `"//"` and a line break, a colon, `-[` or `|:` before a backtick, `-[a:"`, `"|:a"`,
 `$a"`, spaces after `-[`, `|`, `ORDER`, …) are linear in both.
 
