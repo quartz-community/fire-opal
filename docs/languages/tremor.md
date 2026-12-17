@@ -85,6 +85,11 @@ scan's end on the whole text as the fragment's). `interpolation` is the first pa
 string token's grammar, so every fragment it sees runs to the end of the token's text: an end
 past the fragment can't happen.
 
+A reviewer's plant also survived and is equivalent: **the heredoc accepting a backslash at the end
+of the text as a unit** (`tripleEnd` returning `j + 2` without checking `j + 1 < n`). The next
+step starts at `n + 1 >= n` and returns `{ done: -1 }`, the same failure the check gives, so no
+input can tell them apart. Every other reviewer plant (14) was caught by 1 to 7 tests.
+
 ## Growth
 
 Linear where Prism is quadratic (in `test/parity/tremor.test.ts` as `growth()` cases; 16k →
@@ -97,13 +102,19 @@ Linear where Prism is quadratic (in `test/parity/tremor.test.ts` as `growth()` c
 
 (At 256k: 106 against 4,899 ms and 145 against 7,265 ms.)
 
-**Quadratic in both (Prism's own rematch cascade)**, from the growth search and by hand: an
-extractor or an identifier that swallows part of a string or of each other. In `a|"|` repeated the
-strings are found first (`"|a|"`), then the extractor `a|"|` at the start swallows half of the
-first string; the rematch moves every string after it (`"|a|"` now starts one quote later), and
-the next extractor does it again, a cascade over the rest of the text for each extractor.
-`` a|` `` and `` `a| `` do the same between extractors and identifiers. Ours replays the cascades
-(the engine is Prism's algorithm), as a loop, and is as fast or faster than Prism:
+**Quadratic in both (Prism's own rematch cascade)**, from the growth search, by hand and from
+review: two greedy patterns of different types (a string or heredoc, an `extractor`, an
+`identifier`) whose matches overlap with a period offset. In `a|"|` repeated the strings are found
+first (`"|a|"`), then the extractor `a|"|` at the start swallows half of the first string; the
+rematch moves every string after it (`"|a|"` now starts one quote later), and the next extractor
+does it again, a cascade over the rest of the text for each extractor. `` a|` `` and `` `a| `` do
+the same between extractors and identifiers, ``"""`"`` between heredocs (or the empty `""` of
+an unclosed `"""`) and identifiers, and the three-way mixes (``"""`a|``, ``a|`"``) chain both.
+Ours replays the cascades (the engine is Prism's algorithm), as a loop. Its growth is Prism's,
+but it is **not** always as fast: on the `a|"|` and `` a|` `` families it is as fast or faster, on
+the heredoc/identifier mixes it is up to about 2x slower (each rematch reruns our matchers, memo
+bookkeeping included, where Prism's regexes fail natively). Times at 4k → 16k characters, best of
+3 on a busy machine (load average 14–24):
 
 | Unit (4k → 16k)       | Ours            | Prism            |
 | --------------------- | --------------- | ---------------- |
@@ -116,9 +127,26 @@ the next extractor does it again, a cascade over the rest of the text for each e
 | `a\|"\|define`        | 15.0x, 369 ms   | 16.7x, 440 ms    |
 | `` a\|` ``            | 20.7x, 2,316 ms | 40.4x, 13,726 ms |
 | `` `a\| ``            | 25.9x, 1,769 ms | 45.2x, 14,232 ms |
+| ``"""`"``             | 18.7x, 1,593 ms | 19.5x, 1,337 ms  |
+| ``"""`a\|``           | 30.3x, 4,470 ms | 16.2x, 2,251 ms  |
+| ``a\|`"``             | 18.5x, 2,221 ms | 22.4x, 1,862 ms  |
+| `` `"""" ``           | 14.2x, 1,723 ms | 23.3x, 1,282 ms  |
+| ``"`"""``             | 18.9x, 1,588 ms | 25.7x, 1,253 ms  |
+| `"""a\|"`             | 17.9x, 1,116 ms | 20.8x, 812 ms    |
+| `a\|""""`             | 17.9x, 1,127 ms | 19.2x, 750 ms    |
+| `` "a\|` ``           | 21.5x, 2,423 ms | 22.4x, 1,694 ms  |
+| `` `a\|" ``           | 9.3x, 2,519 ms  | 7.7x, 1,508 ms   |
+| ``"`a\|``             | 16.3x, 2,345 ms | 13.6x, 1,497 ms  |
+| ``a\|`"""``           | 16.3x, 471 ms   | 16.6x, 281 ms    |
+| `` `"\|a\| ``         | 19.1x, 2,206 ms | 18.6x, 1,348 ms  |
+| ``\|`a"``             | 16.8x, 1,134 ms | 18.4x, 798 ms    |
 
-(Times are for the 16k text.) These are not `growth()` cases (ours is quadratic). Making them
-linear needs a single-pass stage that computes where the cascades leave the tokens.
+(Times are for the 16k text; the first nine rows are an earlier run. The reviewer measured
+``"""`a|`` at 32k as 21,231 against 9,673 ms on one run and 7,057 against 4,723 ms on a rerun,
+``"""`"`` at 32k as 4,090 against 2,332 ms.) Tokens match Prism on all of them, at 300 and 3,000
+characters with seven different endings each. These are not `growth()` cases (ours is
+quadratic). Making them linear, or as fast as Prism, needs a single-pass stage that computes
+where the cascades leave the tokens.
 
 Other mixes probed by hand at 4k and 16k (and 64k, 256k where the small sizes were noisy), linear
 in ours: `""""`, `"""x"`, `"""#{`, `"#{`, `"#{"`, `"#{{`, `""""#{`, `"""` + backtick, backtick +
