@@ -1,0 +1,161 @@
+# plant-uml
+
+`src/languages/plant-uml.ts`: prism-plant-uml.js as Obsidian loads it. No other component modifies
+it, it is built on no other language, and it has no hook. The effective grammar
+(`scripts/dump-grammar.ts plant-uml 3`) is prismjs 1.30.0's file. Prism knows it as `plant-uml`
+and `plantuml` (the registry has both).
+
+`arrow > expression` (the text in an arrow's `[…]`) tokenizes with PlantUML itself
+(prism-plant-uml.js sets its `inside` to `Prism.languages['plant-uml']`); `plant-uml.ts` does the
+same with its own grammar object.
+
+## Line-start patterns
+
+`comment`, `preprocessor`, `delimiter`, `keyword[0]` and `divider` are `^…` with the `m` flag and
+greedy. Each is tried at every line start from `from` on (position 0 or after LF, CR, U+2028,
+U+2029; between CR and LF too); its result there doesn't depend on `from`, so `byLine` memoizes
+the first matching line start per line start (one memo per pattern). The lookbehind group
+`(^[ \t]*)` takes only spaces and tabs (not U+00A0, `\v`): giving one back leaves a space or tab
+where the pattern needs `'`, `/'`, `!`, `@` or a letter, so it is taken whole.
+
+- `comment`: `'.*` to the line's end, or `/'` and the first `'/` after it (`/'/` is no comment:
+  `'/` has to start after the `/'`). An unclosed `/'` is no comment, and the line's other
+  alternative can't match either.
+- `delimiter`: `@enduml` / `@startuml` and no word character after (`@startuml_` is none).
+- `keyword[0]`: the alternatives in the regex's order, each with its own choices, the first one
+  followed by `\s` or the text's end (`(?=\s|$)`, and `\s` already holds every line terminator):
+  `end note` before `end`, `end notex ` falls back to `end`; `fork again` before `fork`,
+  `fork againx` gives `fork`; `else` fails before `elseif`; `usecase/`. `abstract\s+class` and
+  `end\s+…` cross line breaks (`\s+`).
+- `divider` `^==.+==$`: `.+` runs to the line's end and gives back until `==` ends the line, which
+  can only be the last two characters: at least five characters (`====` is none).
+
+## arrow
+
+```
+(^|[^-.<>?|\\[\]ox]) PREFIX (?:BODY RIGHT | LEFT BODY RIGHT?) SUFFIX (?![-.<>?|\\\]ox])
+PREFIX = [[?]?[ox]?                 SUFFIX = [ox]?[\]?]?
+BODY   = -+D-+ | \.+D\.+ | -+(?:ATTR-*)? | ATTR-+ | \.+(?:ATTR\.*)? | ATTR\.+
+D      = [drlu]|do|down|le|left|ri|right|up              ATTR = \[[^[\]]*\]
+LEFT   = <{1,2}|\/{1,2}|\\{1,2}|<\||[#*^+}xo]     RIGHT = >{1,2}|\/{1,2}|\\{1,2}|\|>|[#*^+{xo]
+```
+
+`arrowAt` walks the regex's choices in its order (PREFIX's optional parts taken first, then not;
+each BODY alternative's ends; `{1,2}` two then one; RIGHT before no RIGHT in the second form; the
+SUFFIX parts taken, then not), and returns the first end where the lookahead holds. Runs of `-`
+and `.` are taken whole: what can follow one (D, RIGHT, SUFFIX, the lookahead) never accepts a
+`-` or `.`, so giving one back can't succeed. Where backtracking decides:
+
+- `-//-`: RIGHT `//`, then the lookahead sees `-`; RIGHT gives back to `/`, and `/` is not in the
+  lookahead's set: the arrow is `-/`. (`\\` gives back to no avail: `\` is in the set.)
+- `<-[a` (an unclosed ATTR): `-+(?:ATTR-*)?` drops the ATTR, and `[` is not in the lookahead's
+  set: `<-` (while `<-[a]x` is one arrow, RIGHT `x`). `[a]->`: PREFIX takes the `[`, nothing fits, and without it the BODY is
+  `ATTR-+`.
+- `<|--`: `<{1,2}` first (BODY fails at `|`), then `<\|`.
+- `a -l-x` is an arrow (`-l-` and RIGHT `x`); `a -l-` is none (the first form needs a RIGHT, the
+  second a LEFT).
+- `^` has no `m`: only the text's start (the lookbehind character is optional there only). The
+  lookbehind character can't be `o`, `x`, `?`, `[` or `]`, which PREFIX takes instead: `bo->`
+  is `o->` after `b`.
+
+The search: every BODY starts with `-`, `.` or `[` at most four characters after the arrow's start
+(PREFIX and LEFT take at most two each), so starts are tried in order in the windows before those
+characters (`nextOccurrence`), each once. ATTR's `]` and the next `[` are found by lookup; long
+runs of `-` and `.` are memoized.
+
+Inside: `expression` `(\[)[^[\]]+(?=\])` (one or more, then `]`), `punctuation`
+`\[(?=$|\])|^\]` (no `m`: `$` and `^` are the arrow's text's ends: the `[` of an unclosed ATTR at
+the end, and a `]` at the start of what the expression leaves).
+
+## Other Prism quirks reproduced
+
+- `text` `(\[[ \t]*[\r\n]+(?![\r\n]))[^\]]*(?=\])`: the runs are taken whole (the lookahead after
+  `[\r\n]+` forbids giving one back); only CR and LF count (U+2028 is no line break here); the
+  content runs to the first `]` (it may hold `[` and line breaks) and may be empty (`[\n]`). With
+  no `]` after the line break, no later `[` can have one either.
+- `keyword[1]` `\b(?:elseif|equals|not|while)(?=\s*\()`: no `\b` after the word (`not(` but not
+  `notx(`), `\s*` across line breaks.
+- `time` (i flag, ASCII-only folding): `@1:2:3` and `@2000/12/31` need exactly two more parts and
+  a boundary; `@1:2x` falls back to `@1` (`[+-]?\d+\b`), `@12a` is none. `@:name` takes `[+-]\d+`
+  only when a boundary follows (`@:x+6a` is `@:x`); `@:Start` matches (`[a-z]` with `i`).
+- `color` (no `i`): `[a-z_]+` then `\b`, else `[a-fA-F0-9]+` then `\b`: `#abc` the first, `#ABC`
+  the second, `#abcG` and `#gold1` none (no boundary after either run).
+- `variable`: `$` and word characters, or `%` lower-case letters `%` (`%Page%` is none).
+- `punctuation`: one of `:,;()[]{}`, or `...`.
+
+## Planted bugs
+
+Each bug was planted alone in a copy of `plant-uml.ts`, the suite run, and the file restored from
+the copy (`cp`):
+
+| Bug                                                                        | Caught by                                                   |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| RIGHT `/{1,2}` doesn't give back (`-//-` → `-/`; backtracking)             | `arrow[0]`, random tokens (all kinds), alias                |
+| arrow: the lookbehind character may lie at `from` itself (lookbehind edge) | `arrow[0]`, random tokens (all kinds), alias                |
+| `[ \t]*` also takes `\v` and U+00A0 (whitespace rule)                      | `preprocessor`, `delimiter`, `text`, `keyword[0]`, other ws |
+| `time`: `[a-z]` without the `i` flag's folding (`@:Start`; case folding)   | `time[0]`, random tokens (all kinds), alias                 |
+| `text`: U+2028 counts as a line break in `[\r\n]+` (line terminator)       | `text[0]`, random with other whitespace, long random        |
+| arrow: with an ATTR found, BODY doesn't fall back to the bare run (`<-[a`) | `arrow[0]`, random tokens (all kinds), alias                |
+| block comment: `'/` searched from right after `/` (`/'/` an empty comment) | `comment[0]`, random tokens (all kinds), alias              |
+| the start window before a BODY character is 3 wide, not 4 (`[x<<-`)        | `arrow[0]`, random tokens, long random                      |
+| line memos: `preprocessor` shares `comment`'s memo name                    | long random input (both long-input tests)                   |
+| run memos: dots share the dashes' memo name                                | not caught: equivalent (below)                              |
+
+The equivalent one: a memo maps a position to the end of the run that contains it, and the only
+key outside a run is the run's end (a different character). A run of the other character never
+starts there and looks up only positions 65 and more into itself, all of its own character, so
+the two runs' keys never meet.
+
+## Growth
+
+`check-language.ts`' growth search (650 inputs) flags nothing. Its first run flagged
+`"\n  !define $v %page% x"` at 9.9x and 5 ms; re-timed at 4k, 16k and 64k characters it was
+2.0, 2.7 and 5.3 ms (Prism 0.6, 0.7, 2.3 ms): timer noise.
+
+Probing by hand (units repeated to 4k and 16k characters, best of three, ours from the built
+package, then Prism):
+
+Prism is quadratic and ours linear; these are `growth("plant-uml", …)` cases:
+
+| Unit repeated       | Ours (4k → 16k) | Prism (4k → 16k) | Why Prism is quadratic                                    |
+| ------------------- | --------------- | ---------------- | --------------------------------------------------------- |
+| `[` LF              | 2.4 → 8.3 ms    | 12.7 → 219 ms    | `text`'s `[^\]]*` scans to the end from every `[`         |
+| `[` LF `a`          | 1.8 → 6.3 ms    | 8.0 → 130 ms     | the same                                                  |
+| `[` LF `"`          | 4.1 → 6.5 ms    | 11.1 → 192 ms    | the same                                                  |
+| `"[` LF             | 1.5 → 6.4 ms    | 9.0 → 126 ms     | the same                                                  |
+| `[` LF `'`          | 1.8 → 8.5 ms    | 8.1 → 131 ms     | the same                                                  |
+| LF `/'`             | 1.2 → 5.0 ms    | 2.7 → 39.5 ms    | the block comment's `[\s\S]*?'\/` from every line start   |
+| LF `/'"`            | 0.9 → 3.9 ms    | 1.8 → 21.5 ms    | the same                                                  |
+| `"` LF `@enduml` LF | 2.0 → 4.2 ms    | 5.4 → 41.4 ms    | each string swallows a delimiter; the rematch searches on |
+
+In ours `text` stops at the first `[` without a `]` after it, `'/` is found by lookup, and the
+line-start patterns are memoized per line start. At 16k, 64k and 256k characters ours stays
+linear on all of them (for example `[` LF: 17, 49, 303 ms; LF `/'`: 5, 22, 122 ms; the larger
+steps include garbage collection).
+
+Other probes that stayed linear in both, or in ours where Prism is faster but linear: strings
+mixed with every greedy opener before them (`"->`, `"` LF `'x`, `"` LF `!a`, `"` LF `class `,
+`"` LF `==a==` LF, `"@1`, `"]`, `"/'`, `-"`, `-"-`, `"-"->`, `<-"`, `-[a]->"`), unclosed
+attributes and runs (`-[`, `-[a`, `--[`, `-[` LF `]-`, `-`, `.`, `<-`, `-l`, `-l-`, `.l.`,
+`[a]-`, `-[]-`, `-[a-[b]->]`), comments with quotes (LF `'"`, LF `'/"`, `[` LF `'`), keywords at
+line starts (LF `end `, LF `fork `, LF `abstract`), times, colors and variables. No rematch
+cascade where both are quadratic was found.
+
+## Speed
+
+From `scripts/check-language.ts plant-uml`, on 111 corpus files (867 k characters):
+`{"coldMs":{"ours":109.3,"prism":47.1},"warmMs":{"ours":42.1,"prism":27.1},"warmRatio":1.55}`.
+
+## For a reviewer
+
+- The corpus is thin on local files: RosettaCode has no PlantUML, and this machine has one
+  PlantUML file (sdbus-c++'s class diagram in `/nix/store`). The 111 files are 99 from GitHub
+  (`test/corpus/github.json`: C4-PlantUML and its copies, themes galleries, course diagrams),
+  Prism's 11 fixtures and that one file. Many of the GitHub files are C4-PlantUML macros (mostly
+  preprocessor lines), so sequence, activity and timing diagrams are less covered by real code
+  than by the pieces.
+- `arrowAt` is the part to read: it relies on "runs are taken whole" (argued above) and enumerates
+  every other choice. The matcher test compares it with the regex on 10,000+ random inputs that
+  have every LEFT, RIGHT, D, ATTR, PREFIX and SUFFIX form and the lookahead's characters after
+  them.
+- No shared file changed apart from `registry.ts` (generated).
