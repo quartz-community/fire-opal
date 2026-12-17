@@ -67,6 +67,7 @@ compared with `cmp`), and `test/parity/squirrel.test.ts` run:
 | char: `\X` + hex digits accepted (case, `[xuU]`)                        | `char[0]`, random tokens (all three kinds)                |
 | number: exponent without a `-` sign                                     | `number[0]`, random tokens (all three kinds), real files  |
 | operator: `<<=` as one token                                            | `operator[0]`, random tokens (all three kinds)            |
+| lambda: `@ (` (a space before the `(`) accepted (lookahead)             | `lambda[0]`, random tokens                                |
 | no memo for the verbatim string's body                                  | not caught: equivalent (see below)                        |
 | one memo for both string kinds                                          | not caught: equivalent (see below)                        |
 
@@ -90,6 +91,9 @@ The growth search (`check-language`) flags one input, which Prism has too (its r
 | ------------- | --------------------- | --------------------- |
 | `*/"a\nb"://` | 11.5 / 174.8 / 2389.7 | 11.1 / 150.5 / 2982.8 |
 | `*/"a"://`    | 13.2 / 284.9 / 4528.0 | 12.6 / 253.8 / 5181.0 |
+| `*/"a"\//`    | 13.4 / 162.7 / 2749.2 | 13.5 / 189.5 / 3418.6 |
+| `*/@"a\n"://` | 7.3 / 146.9 / 1917.2  | 9.9 / 124.6 / 2286.7  |
+| `*/@"a"://`   | 9.2 / 167.0 / 3210.8  | 12.0 / 192.7 / 4116.4 |
 
 (ms, best of three, Prism and ours from source via tsx.) The cause is Prism's rematch cascade:
 `//*/` starts a block comment at its second `/` (the `//` after `:` is no line comment), which
@@ -98,7 +102,15 @@ and swallows it, and the rematch finds the next block comment from the rest, whi
 the next string, and so on to the end of the text. Each string starts such a cascade: Prism calls
 the block comment's regex 40,200 times on 4k characters, ours its matcher 40,001 times. Like
 SQL's `` `a``b`>=''' `` and JSON's `/_/_"a`, fixing it needs a pass that reproduces the cascade's
-result; ours is within 1.3x of Prism on it.
+result; ours is within 1.3x of Prism on it. The variants in the table's last three rows (found in
+review; at 64k one run each) are the same cascade: `\` stops the line comment as `:` does (`\//*/`), and a verbatim string `@"…"`
+(with or without a line break) swallows the block comment as a regular string does. They are
+not in `test/parity/squirrel.test.ts` (`growth` checks linear growth, which neither Prism nor
+ours has on them).
+
+`check-language`'s growth search also flagged `'"a"E` as REVIEW once: it is noise (a few
+milliseconds at 16k). Measured again, it is linear: Prism / ours 2.2 / 3.6, 1.4 / 1.8, 5.3 / 8.5,
+22.3 / 51.1 ms at 4k / 16k / 64k / 256k characters.
 
 Probed by hand (units mixing openers: `"`, `@"`, `'`, `/*`, `//`, `#`, unclosed ones, `\`, line
 breaks), at 4k / 16k / 64k characters, and ours-only up to 1M characters: everything else is
