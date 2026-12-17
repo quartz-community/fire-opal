@@ -49,9 +49,21 @@ Each planted alone (from a saved copy, restored with `cp`):
 | a `\r` without `\n` doesn't stop a triple-quoted body               | `string[0]`, all three random-input runs                                                                                 |
 | `(?:\.\d*)?` takes only all the digits (no backing off)             | not caught: equivalent. Every shorter choice leaves a digit next, which no later part or lookahead accepts               |
 
+A reviewer's plants, later (each planted alone):
+
+| Bug                                                                      | Caught by                                                                                                                                                                                                                         |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `lower()` folds U+017F (ſ) to `s` (non-ASCII case fold, `i` without `u`) | first nothing (a lone `ſ` piece, no word needing it); after adding `yeſ`, `falſe`, `YEſ`, `faLſe`: `boolean[0]` and all three random-input runs                                                                                   |
+| `\\.` takes U+2029 (line-terminator set without U+2029)                  | first nothing (U+2029 came only from `mutateSpaces`, never right after a backslash in a string); after adding `"\`+U+2029 (closed and not), likewise U+2028: `string[0]` and all three random-input runs                          |
+| one memo for `'''` and `"""` bodies (memo name without the quote)        | first nothing (no text had both kinds of body over 64 lines, where the memo records); after adding the long-bodies test in `neon.test.ts` (100-line bodies of both kinds, both orders, closed or not, `\n` and `\r\n`): that test |
+| `key`'s `\s*` takes only space, tab and `\n`                             | caught                                                                                                                                                                                                                            |
+| `fraction()` never backs off to a bare `.`                               | caught                                                                                                                                                                                                                            |
+| datetime's ` +` separator accepts tabs                                   | caught                                                                                                                                                                                                                            |
+| a literal's `[:-]` second-character class accepts `[`                    | caught                                                                                                                                                                                                                            |
+
 ## Growth
 
-`check-language`'s growth search: 0 of 585 inputs grow faster than 8x. The triple-quoted body
+`check-language`'s growth search: 0 of 592 inputs grow faster than 8x. The triple-quoted body
 scan (`neon-triple-'` / `neon-triple-"`) and the double-quoted scan (`neon-double`) are
 memoized; quotes and line breaks are found with `nextOccurrence`, comments' ends with
 `nextLineEnd`.
@@ -71,6 +83,11 @@ a rematch); ours is linear. They are the growth cases in `test/parity/neon.test.
 Other units probed (linear in both): `'''\n"`, `"""\n'`, `'''\n#`, ` "#`, ` '#`, ` "\\`,
 ` '\n`, `'''\n x\n`, ` "a" "`, ` 'a' '`, `a: `, `a b `, `2016-06-03 19:00:00.1111 `,
 ` 1111111111x`, `'''\n'''\n`, ` '"\n`, ` "'\n`, `\n'''`, `("`, `"""\n#\n`, `'''\n"""\n`.
+
+A reviewer measured two more (linear, slower than Prism, not blocking): ` 1` repeated (each `1` a
+number) 64k characters warm 22.3 ms against Prism's 11.9 ms; ` 0x` repeated (one literal over the
+whole text; every `0` is tried by `datetime`, `key` and `number` first) 96k characters warm 13.0
+ms against 1.7 ms (bench.ts, src).
 
 On texts with few tokens (` '\n`, `a b `, ` 1111111111x` repeated) Prism's single failing native
 regex run is much faster than our per-position loops (64k: 0.7 / 1.2 / 1.4 ms against 9.2 / 7.0 /
@@ -100,7 +117,8 @@ input so far measured linear.
 `check-language` (174 files, 893,640 characters). First run, before the first-character tables
 in the shared lookbehind search: warm ours 107.5 ms / Prism 67.9 ms (ratio 1.58). After: cold
 139.1 / 92.5 ms, warm 58.9 / 42.5 ms (ratio 1.39). Final run: cold 172.6 / 96.2 ms, warm 51.8 /
-39.4 ms (ratio 1.31).
+39.4 ms (ratio 1.31). After the review fixes (tests only): cold 75.9 / 49.0 ms, warm 39.3 / 32.9 ms
+(ratio 1.19).
 
 ## For a reviewer
 

@@ -123,6 +123,11 @@ export const PIECES = [
   "nulls",
   "ſ",
   "K",
+  // non-ASCII letters that fold to ASCII only with `u` (U+017F to s, U+212A to k): no boolean
+  "yeſ",
+  "falſe",
+  "YEſ",
+  "faLſe",
   // strings
   "'",
   '"',
@@ -136,6 +141,11 @@ export const PIECES = [
   '"\\',
   '"\\ "',
   '"\\\r"',
+  // `.` after a backslash excludes every line terminator, U+2028 and U+2029 alike
+  '"\\\u2029"',
+  '"\\\u2029',
+  '"\\\u2028"',
+  '"\\\u2028',
   "'a\nb'",
   "' '",
   '"a\rb"',
