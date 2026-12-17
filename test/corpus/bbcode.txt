@@ -1,0 +1,3 @@
+# No BBCode files on this machine (searched /nix/store, /usr/share and ~ for *.bbcode, *.bbc and
+# files with [url=…], [/quote], [/color]): the corpus is GitHub's (test/corpus/github.json) and
+# Prism's fixture.
