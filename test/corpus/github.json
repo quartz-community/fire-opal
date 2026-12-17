@@ -39570,5 +39570,207 @@
       "sha": "30c649ea9a19415f1df27ed4e52ad9746517de97",
       "paths": ["manifest.mf"]
     }
+  ],
+  "supercollider": [
+    {
+      "repo": "musikinformatik/SuperDirt",
+      "sha": "650a1d6429245e0d1b4afa3312863394c1520004",
+      "paths": [
+        "classes/DirtError.sc",
+        "classes/DirtSoundLibrary.sc",
+        "classes/extSuperDirtStartup.sc",
+        "hacks/core-synth-hacks-02.scd",
+        "hacks/function-hacks.scd",
+        "hacks/posting-tidal-parameters.scd",
+        "library/default-synths-extra.scd",
+        "scripts/safety-limits.scd",
+        "superdirt_startup.scd",
+        "synths/try-load-extra-synths.scd"
+      ]
+    },
+    {
+      "repo": "everythingwillbetakenaway/DX7-Supercollider",
+      "sha": "1128e24c5f68a3bc2586927d2b8bbdeb311852ca",
+      "paths": ["CC_update.scd", "DX7.scd", "example.scd"]
+    },
+    {
+      "repo": "sofakid/Skoarcery",
+      "sha": "e4fece84792e1979bdac8abaeb76a117ad8f3965",
+      "paths": [
+        "SuperCollider/Skoar/apparatus.sc",
+        "SuperCollider/Skoar/fairy.sc",
+        "SuperCollider/Skoar/minstrel.sc",
+        "SuperCollider/Skoar/rdpp.sc",
+        "SuperCollider/Skoar/skoarpuscles.sc",
+        "SuperCollider/Testing/dev.scd",
+        "SuperCollider/Testing/noaty.scd",
+        "SuperCollider/Testing/regex.scd",
+        "SuperCollider/Testing/unittests.sc",
+        "SuperCollider/examples/synthdefs.scd"
+      ]
+    },
+    {
+      "repo": "SCLOrkHub/SCLOrkSynths",
+      "sha": "6730c745971aa45c95d9b4cddfb4d5ca342774b3",
+      "paths": [
+        "SCLOrkSynths.sc",
+        "SynthDefs/drums/kick1.scd",
+        "SynthDefs/keyboards/defaultB.scd",
+        "SynthDefs/organ/organTonewheel4.scd",
+        "in-process/Completed/acid_oto309.scd",
+        "in-process/Completed/kraftySnr.scd",
+        "in-process/plugins/PianoMda.scd",
+        "pbind-demos/everythingRhodes-demo-extras.scd",
+        "pbind-demos/marimba1-demo.scd",
+        "pbind-demos/purpleNoise-Demo.scd"
+      ]
+    },
+    {
+      "repo": "geikha/tidal-drum-machines",
+      "sha": "6577395a4d05031728ced2ec3e5637fa89d8be48",
+      "paths": ["tdm-sc-boot.scd"]
+    },
+    {
+      "repo": "sluicebox/sci-scripts",
+      "sha": "870a8015b689474484bf3d8b41416956d4315432",
+      "paths": [
+        "brain1-amiga-1.000/src/Actor.sc",
+        "eco2-dos-french-1.000.000/src/rm880.sc",
+        "gk2-dos-1.0/src/ROsc.sc",
+        "gk2-mac-1.000.000/src/MCyc.sc",
+        "hoyle5-laptop-win-1995-11-04/src/n758.sc",
+        "kq5-amiga-1.000.000/src/rm012.sc",
+        "kq6-dos-french-1.000/src/Inset.sc",
+        "lighthouse-dos-1.0c/src/DCIcon.sc",
+        "lsl3-amiga-1.027/src/rm41.sc",
+        "lsl6-hires-dos-1.000.000/src/GraphMenuBar.sc"
+      ]
+    },
+    {
+      "repo": "marcinpiet/nuPG_1.0",
+      "sha": "1711ff9e6b9a0c765b16f5cdef95c7ae766b71c8",
+      "paths": [
+        "downloaded_quarks/Conductor/classes/CV/CV.sc",
+        "downloaded_quarks/Conductor/classes/CV/ConnectCVToViews.sc",
+        "downloaded_quarks/Conductor/classes/CV/Touch.sc",
+        "downloaded_quarks/Conductor/classes/GUI/GUIEvent.sc",
+        "downloaded_quarks/Conductor/classes/extView.sc",
+        "nuPG_2024_release/DATA/NuPG_DataN.sc",
+        "nuPG_2024_release/GUI/NuPG_GUI_Definitions.sc",
+        "nuPG_2024_release/GUI/NuPG_GUI_Main.sc",
+        "nuPG_2024_release/GUI/NuPG_GUI_Presets_View.sc",
+        "nuPG_2024_release/GUI/NuPG_GUI_Table_View.sc"
+      ]
+    },
+    {
+      "repo": "spluta/TimeStretch",
+      "sha": "e8b7ab3a0ffb3152380c6be38515410fd6afa00a",
+      "paths": [
+        "supercollider/Classes/SignalExtensions.sc",
+        "supercollider/Classes/TimeStretch.sc",
+        "supercollider/Classes/TimeStretch2.sc"
+      ]
+    },
+    {
+      "repo": "thgrund/tidal-looper",
+      "sha": "d345821606e7a3d966848e248f51169844b2ea83",
+      "paths": ["classes/PianoKeyboard.sc", "classes/TidalLooper.sc", "synths/standard.scd"]
+    },
+    {
+      "repo": "danielmkarlsson/SuperClean",
+      "sha": "147d25106737c995f5762defb0d532ff4bcb1aab",
+      "paths": [
+        "classes/CleanAux.sc",
+        "classes/CleanModule.sc",
+        "classes/GlobalCleanEffect.sc",
+        "classes/SuperCleanUGens.sc",
+        "hacks/adding-a-compressor.scd",
+        "hacks/chunk-recorder.scd",
+        "hacks/cross-aux-rounting.scd",
+        "hacks/pitch-model.scd",
+        "hacks/sclang-clean.scd",
+        "sfq.scd"
+      ]
+    },
+    {
+      "repo": "alikthename/Musical-Design-in-Supercollider",
+      "sha": "038bfe78162b1ae84221bea1b2de7c64543762e6",
+      "paths": [
+        "10_reverb_sound_image_of_space-recursive_filters.sc",
+        "12_rever_sound_image_of_space_FDN.sc",
+        "14_microsound_time_pitch_filters.sc",
+        "16_compression.sc",
+        "19_midi_2-phrase-sampler.sc",
+        "20-midi-3-oneshot-sampler.sc",
+        "22_midi-5-tdef_grain_reverb.sc",
+        "25_microsound_granular_compressor.sc",
+        "3_fm_pulsar.sc",
+        "5_wavetables.sc"
+      ]
+    },
+    {
+      "repo": "neilcosgrove/LNX_Studio",
+      "sha": "a6b4c05b7eed6e710487c417b3b9115ddcdcc4e5",
+      "paths": [
+        "SCClassLibrary/LNX_Studio Library/1. LNX_Studio/1. LNX_Studio.sc",
+        "SCClassLibrary/LNX_Studio Library/10. by others/ProcessTools/ProcessTools.sc",
+        "SCClassLibrary/LNX_Studio Library/10. by others/wslib_reduced/GUI/Drawing/extEnv-asPolyLine.sc",
+        "SCClassLibrary/LNX_Studio Library/10. by others/wslib_reduced/GUI/Views/RoundButton.sc",
+        "SCClassLibrary/LNX_Studio Library/10. by others/wslib_reduced/SimpleMIDIFile/extSimpleMIDIFile-asEvents.sc",
+        "SCClassLibrary/LNX_Studio Library/10. by others/wslib_reduced/Various/extTempoClock-bigNew.sc",
+        "SCClassLibrary/LNX_Studio Library/2. Instruments/8. LNX_SimpleSeq.sc",
+        "SCClassLibrary/LNX_Studio Library/6. Buffers/1. LNX_SampleBank GUI.sc",
+        "SCClassLibrary/LNX_Studio Library/7. MVC/MVC_Icon.sc",
+        "SCClassLibrary/LNX_Studio Library/7. MVC/MVC_ProgramChangeMain.sc"
+      ]
+    },
+    {
+      "repo": "ModalityTeam/Modality-toolkit",
+      "sha": "382d3cc7907b0740b81bd40b9259b141844e97fd",
+      "paths": [
+        "Modality/Classes/Additions/SystemOverwrites/extDict.sc",
+        "Modality/Classes/MIDI/MIDIAnalysis.sc",
+        "Modality/Classes/MKtl/extReload.sc",
+        "Modality/DeviceExamples/linnstrument_8chan.scd",
+        "Modality/MKtlDescriptions/beatstep/arturia-beatstep.desc.scd",
+        "Modality/MKtlDescriptions/faderfox_ec4/faderfox_ec4_basic.desc.scd",
+        "Modality/MKtlDescriptions/keith-mcmillen-quneo_preset1.desc.scd",
+        "Modality/MKtlDescriptions/nordDrum2.desc.scd",
+        "Modality/MKtlDescriptions/sensestage-minibee1-xpree.desc.scd",
+        "Modality/MKtlDescriptions/thrustmaster-run-n-drive.desc.scd"
+      ]
+    },
+    {
+      "repo": "flucoma/flucoma-sc",
+      "sha": "98c1d3c61b84941ac5f0dee6d531e7061c146554",
+      "paths": [
+        "release-packaging/Classes/FluidAmpFeature.sc",
+        "release-packaging/Classes/FluidBufHPSS.sc",
+        "release-packaging/Classes/FluidBufPitch.sc",
+        "release-packaging/Classes/FluidBufToKr.sc",
+        "release-packaging/Classes/FluidHPSS.sc",
+        "release-packaging/Classes/FluidMelBands.sc",
+        "release-packaging/Classes/FluidPCA.sc",
+        "release-packaging/Classes/FluidStandardize.sc",
+        "release-packaging/Examples/Guides/Dimensionality Reduction (2D sound browsing).scd",
+        "release-packaging/Examples/dataset/1-learning examples/9-regressor-comparison.scd"
+      ]
+    },
+    {
+      "repo": "ambisonictoolkit/atk-sc3",
+      "sha": "b4dd8ca5eeac4558690d71697a5f9e3bf8ba2fe0",
+      "paths": [
+        "Classes/ATK.sc",
+        "Classes/AtkFoa.sc",
+        "Classes/FoaMatrix.sc",
+        "Classes/FoaXformDisplay.sc",
+        "Classes/HoaLm.sc",
+        "Classes/HoaOrder.sc",
+        "Classes/NFECoeffs.sc",
+        "Classes/Tests/TestHoaMatrixRotation.sc",
+        "Classes/Tests/TestWaveNumber.sc",
+        "Classes/extArrayedCollection.sc"
+      ]
+    }
   ]
 }
