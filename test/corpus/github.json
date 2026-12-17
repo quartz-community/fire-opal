@@ -30226,5 +30226,442 @@
       "sha": "62ce2b5ce33d213fe372b168d53ee620ebad75c4",
       "paths": ["RunAsTI.au3", "RunFromToken.au3"]
     }
+  ],
+  "qml": [
+    {
+      "repo": "Swordfish90/cool-retro-term",
+      "sha": "1394ce82fa53d2a87d5adc4d99f9eeba598ea53d",
+      "paths": [
+        "app/qml/AboutDialog.qml",
+        "app/qml/BurnInEffect.qml",
+        "app/qml/ColorButton.qml",
+        "app/qml/InsertNameDialog.qml",
+        "app/qml/SettingsAdvancedTab.qml",
+        "app/qml/SettingsGeneralTab.qml",
+        "app/qml/SettingsWindow.qml",
+        "app/qml/SimpleSlider.qml",
+        "app/qml/Storage.qml",
+        "app/qml/TerminalFrame.qml"
+      ]
+    },
+    {
+      "repo": "end-4/dots-hyprland",
+      "sha": "cbd6bd02f80547431d0e68b095f1d3ae4aeab201",
+      "paths": [
+        "dots/.config/quickshell/ii/GlobalStates.qml",
+        "dots/.config/quickshell/ii/modules/common/widgets/Box.qml",
+        "dots/.config/quickshell/ii/modules/common/widgets/NotificationListView.qml",
+        "dots/.config/quickshell/ii/modules/common/widgets/WindowDialogTitle.qml",
+        "dots/.config/quickshell/ii/modules/ii/cheatsheet/ElementTile.qml",
+        "dots/.config/quickshell/ii/modules/ii/sessionScreen/SessionScreen.qml",
+        "dots/.config/quickshell/ii/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidScreenSnipToggle.qml",
+        "dots/.config/quickshell/ii/modules/waffle/actionCenter/wifi/WifiControl.qml",
+        "dots/.config/quickshell/ii/modules/waffle/looks/WSwitch.qml",
+        "dots/.config/quickshell/ii/modules/waffle/startMenu/startPage/StartUserButton.qml"
+      ]
+    },
+    {
+      "repo": "caelestia-dots/shell",
+      "sha": "e2548b68985bd4f5103e58b34c1eb519b9192842",
+      "paths": [
+        "components/AnchorAnim.qml",
+        "components/controls/StyledProgressBar.qml",
+        "daemons/GameMode.qml",
+        "modules/bar/popouts/ActiveWindow.qml",
+        "modules/dashboard/media/CoverVisualiser.qml",
+        "modules/launcher/services/Actions.qml",
+        "modules/nexus/WindowFactory.qml",
+        "modules/nexus/pages/BluetoothPage.qml",
+        "modules/nexus/pages/services/NotificationsPage.qml",
+        "modules/utilities/toasts/ToastItem.qml"
+      ]
+    },
+    {
+      "repo": "duxlabs-dev/dux-shell",
+      "sha": "af24c026f207166f2491748c88747564df4c8c39",
+      "paths": [
+        ".agents/skills/dms-plugin-dev/assets/templates/daemon/Daemon.qml",
+        "quickshell/Modals/KeybindsContent.qml",
+        "quickshell/Modules/DBar/BarSegment.qml",
+        "quickshell/Modules/DDash/Overview/SystemMonitorCard.qml",
+        "quickshell/Modules/Frame/FrameInstance.qml",
+        "quickshell/Modules/ProcessList/ChartCard.qml",
+        "quickshell/Modules/Settings/KeybindRow.qml",
+        "quickshell/Modules/Settings/Widgets/SettingsControlledBy.qml",
+        "quickshell/PLUGINS/ExampleDesktopClock/DesktopClockSettings.qml",
+        "quickshell/Widgets/ClockContent.qml"
+      ]
+    },
+    {
+      "repo": "ilyamiro/serpantinum",
+      "sha": "1ffcdfd26ebe586b63292eebc5884b5b44d1e7e1",
+      "paths": [
+        "config/sddm/themes/material-you/Main.qml",
+        "src/quickshell/calendar/CalendarChristmasUnder.qml",
+        "src/quickshell/guide/display/DisplayMonitorCard.qml",
+        "src/quickshell/guide/wallpaper/TransitionTile.qml",
+        "src/quickshell/media/MusicBlurCrossfader.qml",
+        "src/quickshell/notifications/weather/WxWaves.qml",
+        "src/quickshell/reusables/display/LiquidGlass.qml",
+        "src/quickshell/singletons/audio/Lyrics.qml",
+        "src/quickshell/singletons/widgetcontrols/SideMusicController.qml",
+        "src/quickshell/widgets/faces/christmas/WidgetTwinkleStars.qml"
+      ]
+    },
+    {
+      "repo": "mylinuxforwork/dotfiles",
+      "sha": "a1df21b48f07961c8fb2cd55e70d7ffb1a06c74f",
+      "paths": [
+        "dotfiles/.config/matugen/templates/quickshell-overview.qml",
+        "dotfiles/.config/quickshell/CustomTheme/Theme.qml",
+        "dotfiles/.config/quickshell/SidebarApp/SidebarWindow.qml",
+        "dotfiles/.config/quickshell/StatusbarApp/BatteryModule.qml",
+        "dotfiles/.config/quickshell/StatusbarApp/ClockModule.qml",
+        "dotfiles/.config/quickshell/StatusbarApp/PowerModule.qml",
+        "dotfiles/.config/quickshell/StatusbarApp/SwayncModule.qml",
+        "dotfiles/.config/quickshell/StatusbarApp/UpdatesModule.qml",
+        "dotfiles/.config/quickshell/WallpaperApp/WallpaperCarousel.qml",
+        "dotfiles/.config/quickshell/WelcomeApp/WelcomeWindow.qml"
+      ]
+    },
+    {
+      "repo": "AhmadHassan-BTed/LichArch",
+      "sha": "5ca13ab04247415b67d9dbbe75e8416a6fed59a2",
+      "paths": [
+        "configs/plasma/look-and-feel/Red-pastel/contents/components/ActionButton.qml",
+        "configs/plasma/look-and-feel/Red-pastel/contents/components/Clock.qml",
+        "configs/plasma/look-and-feel/Red-pastel/contents/components/SessionManagementScreen.qml",
+        "configs/plasma/look-and-feel/Red-pastel/contents/components/UserList.qml",
+        "configs/plasma/look-and-feel/Red-pastel/contents/components/WallpaperFader.qml",
+        "configs/plasma/look-and-feel/Red-pastel/contents/lockscreen/LockScreen.qml",
+        "configs/plasma/look-and-feel/Red-pastel/contents/lockscreen/MainBlock.qml",
+        "configs/plasma/look-and-feel/Red-pastel/contents/lockscreen/config.qml",
+        "configs/plasma/look-and-feel/Red-pastel/contents/logout/LogoutButton.qml",
+        "configs/plasma/look-and-feel/Red-pastel/contents/osd/OsdItem.qml"
+      ]
+    },
+    {
+      "repo": "pctrade/end4-pC",
+      "sha": "fdbcc083bc524ee8ec14251916740892ec7676c5",
+      "paths": [
+        "GlobalStates.qml",
+        "modules/common/widgets/AttachedFileIndicator.qml",
+        "modules/common/widgets/HyprOptionSwitch.qml",
+        "modules/common/widgets/StyledIndeterminateProgressBar.qml",
+        "modules/ii/background/widgets/clock/ClockWidget.qml",
+        "modules/ii/bar/LiveWallpaper.qml",
+        "modules/ii/overlay/volumeMixer/VolumeMixer.qml",
+        "modules/ii/settings/Settings.qml",
+        "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidColorPickerToggle.qml",
+        "services/EasyEffects.qml"
+      ]
+    },
+    {
+      "repo": "Keyitdev/sddm-astronaut-theme",
+      "sha": "abb3163c724935af888ba5ea9ac0c4f22afd8048",
+      "paths": [
+        "Components/Clock.qml",
+        "Components/Input.qml",
+        "Components/LoginForm.qml",
+        "Components/SessionButton.qml",
+        "Components/SystemButtons.qml",
+        "Components/VirtualKeyboard.qml",
+        "Components/VirtualKeyboardButton.qml",
+        "Main.qml"
+      ]
+    },
+    {
+      "repo": "Darkkal44/qylock",
+      "sha": "4bf1400a0383695fb6d3e12b28c35f996a3db9a4",
+      "paths": [
+        "quickshell-lockscreen/imports/QtGraphicalEffects/Blend.qml",
+        "quickshell-lockscreen/imports/QtGraphicalEffects/FastBlur.qml",
+        "quickshell-lockscreen/imports/QtGraphicalEffects/OpacityMask.qml",
+        "quickshell-lockscreen/imports/QtMultimedia/Video.qml",
+        "themes/Genshin/GenshinFrame.qml",
+        "themes/enfield/BackgroundVideo.qml",
+        "themes/material-you/Main.qml",
+        "themes/paper-mario/Exit.qml",
+        "themes/pixel-emerald/Main.qml",
+        "themes/pixel-sakura/BackgroundVideo.qml"
+      ]
+    },
+    {
+      "repo": "nicknisi/dotfiles",
+      "sha": "1bbf54f34dfad8c5ed78774170fd75456f0c5afb",
+      "paths": [
+        "config/quickshell/AppearanceMenu.qml",
+        "config/quickshell/Hosts/AnchoredFrame.qml",
+        "config/quickshell/Island/NotifLayer.qml",
+        "config/quickshell/Kit/Slider.qml",
+        "config/quickshell/NotificationState.qml",
+        "config/quickshell/Panels/Sheets/SheetFrame.qml",
+        "config/quickshell/Ui/Button.qml",
+        "config/quickshell/launcher/providers/Registry.qml",
+        "config/quickshell/launcher/tests/tst_units.qml",
+        "config/quickshell/tests/net-sheet.qml"
+      ]
+    },
+    {
+      "repo": "catsout/wallpaper-engine-kde-plugin",
+      "sha": "ca50d24388718964ae7e6ab25a438f79a5a74aaa",
+      "paths": [
+        "plugin/contents/ui/Common.qml",
+        "plugin/contents/ui/Pyext.qml",
+        "plugin/contents/ui/WallpaperListModel.qml",
+        "plugin/contents/ui/backend/InfoShow.qml",
+        "plugin/contents/ui/backend/QtMultimedia.qml",
+        "plugin/contents/ui/backend/Scene.qml",
+        "plugin/contents/ui/components/IconSvg.qml",
+        "plugin/contents/ui/components/OptionItem.qml",
+        "plugin/contents/ui/main.qml",
+        "plugin/contents/ui/page/SettingPage.qml"
+      ]
+    },
+    {
+      "repo": "papyros/qml-material",
+      "sha": "80e0294cec30fd9ca794ed0c545d3e4be511291c",
+      "paths": [
+        "demo/BottomSheetDemo.qml",
+        "demo/ProgressBarDemo.qml",
+        "fonts/MaterialFontLoader.qml",
+        "src/components/ThinDivider.qml",
+        "src/controls/Slider.qml",
+        "src/core/PlatformExtensions.qml",
+        "src/listitems/BaseListItem.qml",
+        "src/popups/Dropdown.qml",
+        "src/styles/RadioButtonStyle.qml",
+        "src/window/NavigationDrawer.qml"
+      ]
+    },
+    {
+      "repo": "Ryoku-dev/ryoku",
+      "sha": "0a9ecf49b13ee1a2f64b31ac0aa74f59e993f6f9",
+      "paths": [
+        "ryoku/apps/ryostore/backend/testdata/extras/plugins/market/SidebarLeft.qml",
+        "ryoku/shell/quickshell/inir/modules/cheatsheet/Cheatsheet.qml",
+        "ryoku/shell/quickshell/inir/modules/iris/stage/IrisWatchingCard.qml",
+        "ryoku/shell/quickshell/shell/modules/ask/AskModeStrip.qml",
+        "ryoku/shell/quickshell/shell/modules/bar/barstyles/python/guide/wellbeing/WellbeingLimitOverlay.qml",
+        "ryoku/shell/quickshell/shell/modules/bar/framebars/widgets/LayoutControl.qml",
+        "ryoku/shell/quickshell/shell/modules/dock/ii/settings/ContentSection.qml",
+        "ryoku/shell/quickshell/shell/modules/sidebar/MixerRow.qml",
+        "ryoku/shell/quickshell/stage/modules/ii/background/widgets/clock/DialClock.qml",
+        "ryoku/shell/quickshell/stage/services/PresetTransition.qml"
+      ]
+    },
+    {
+      "repo": "43PR/dotfiles",
+      "sha": "67e73f533ef8d1afe1224fe1c4b71ead3ae19ef4",
+      "paths": [
+        ".config/quickshell/components/BackgroundImage.qml",
+        ".config/quickshell/components/Theme.qml",
+        ".config/quickshell/modules/colorpicker/ColorPicker.qml",
+        ".config/quickshell/modules/lock/LockHost.qml",
+        ".config/quickshell/modules/osd/RecorderOSD.qml",
+        ".config/quickshell/modules/powermenu/PowerMenuSettings.qml",
+        ".config/quickshell/modules/settings/pages/AudioPage.qml",
+        ".config/quickshell/modules/settings/pages/KeybindsPage.qml",
+        ".config/quickshell/modules/settings/pages/ThemesPage.qml",
+        ".config/quickshell/modules/wallpapers/reactive.qml"
+      ]
+    }
+  ],
+  "wasm": [
+    {
+      "repo": "AssemblyScript/assemblyscript",
+      "sha": "14096d0aff9f941a0fa3f88556afa6c28dd358c6",
+      "paths": [
+        "tests/allocators/default/debug.wat",
+        "tests/compiler/call-inferred.debug.wat",
+        "tests/compiler/do.debug.wat",
+        "tests/compiler/features/gc.debug.wat",
+        "tests/compiler/indexof-valueof.debug.wat",
+        "tests/compiler/issues/2825.debug.wat",
+        "tests/compiler/named-export-default.debug.wat",
+        "tests/compiler/resolve-access.debug.wat",
+        "tests/compiler/rt/runtime-incremental-export.debug.wat",
+        "tests/compiler/std/operator-overloading.debug.wat"
+      ]
+    },
+    {
+      "repo": "WebAssembly/binaryen",
+      "sha": "223dc62eb443a71d3d55f2d464662574c75b30b5",
+      "paths": [
+        "scripts/benchmarking/bench.wat",
+        "test/lit/basic/table-operations.wast",
+        "test/lit/fuzz-preserve-imports-exports.wast",
+        "test/lit/passes/code-folding-eh.wast",
+        "test/lit/passes/gufa-tnh.wast",
+        "test/lit/passes/optimize-instructions-exceptions.wast",
+        "test/lit/passes/simplify-locals-eh-legacy.wast",
+        "test/lit/validation/array-new-fixed.wast",
+        "test/metadce/ref-func.wast",
+        "test/spec/i32.load64_u.fail.wast"
+      ]
+    },
+    {
+      "repo": "WebAssembly/spec",
+      "sha": "c92c47aa986f7e88a1bf355a17aaeeaa401f23ca",
+      "paths": [
+        "spectec/test-interpreter/sample.wast",
+        "spectec/test-interpreter/spec-test-1/loop.wast",
+        "spectec/test-interpreter/spec-test-2/fac.wast",
+        "spectec/test-interpreter/spec-test-2/simd/simd_f64x2.wast",
+        "spectec/test-interpreter/spec-test-2/switch.wast",
+        "test/core/custom.wast",
+        "test/core/int_literals.wast",
+        "test/core/multi-memory/data_drop0.wast",
+        "test/core/relaxed-simd/relaxed_dot_product.wast",
+        "test/core/simd/simd_load16_lane.wast"
+      ]
+    },
+    {
+      "repo": "iden3/circom",
+      "sha": "9b4b23331644e17868c90a85768826ed3bcba59f",
+      "paths": [
+        "code_producers/src/wasm_elements/bls12377/fr-data.wat",
+        "code_producers/src/wasm_elements/bls12377/fr-types.wat",
+        "code_producers/src/wasm_elements/bls12381/fr-data.wat",
+        "code_producers/src/wasm_elements/bls12381/fr-types.wat",
+        "code_producers/src/wasm_elements/bn128/fr-code.wat",
+        "code_producers/src/wasm_elements/bn128/fr-data.wat",
+        "code_producers/src/wasm_elements/bn128/fr-types.wat",
+        "code_producers/src/wasm_elements/goldilocks/fr-code.wat",
+        "code_producers/src/wasm_elements/goldilocks/fr-data.wat",
+        "code_producers/src/wasm_elements/goldilocks/fr-types.wat"
+      ]
+    },
+    {
+      "repo": "WebAssembly/component-model",
+      "sha": "6dc9ecfe6ff795c9a14a167d441ac3559c8c3d72",
+      "paths": [
+        "test/async/async-calls-sync.wast",
+        "test/async/cancel-subtask.wast",
+        "test/async/drop-stream.wast",
+        "test/async/during-sync-scheduling-candidates.wast",
+        "test/async/passing-resources.wast",
+        "test/async/trap-if-done.wast",
+        "test/binary/binary.wast",
+        "test/validation/abi.wast",
+        "test/validation/instantiation.wast",
+        "test/values/alignment.wast"
+      ]
+    },
+    {
+      "repo": "mdn/webassembly-examples",
+      "sha": "49a0e4ce800c64f5365e56745b53163bc252c25a",
+      "paths": [
+        "js-api-examples/fail.wat",
+        "js-api-examples/global.wat",
+        "js-api-examples/memory.wat",
+        "js-api-examples/simple.wat",
+        "js-api-examples/table.wat",
+        "js-api-examples/table2.wat",
+        "js-builtin-examples/log-concat.wat",
+        "other-examples/simple-name-section.wat",
+        "understanding-text-format/add.wat",
+        "understanding-text-format/call.wat"
+      ]
+    },
+    {
+      "repo": "WebAssembly/gc",
+      "sha": "756060f5816c7e2159f4817fbdee76cf52f9c923",
+      "paths": [
+        "test/core/address.wast",
+        "test/core/conversions.wast",
+        "test/core/gc/array.wast",
+        "test/core/gc/type-subtyping-invalid.wast",
+        "test/core/local_set.wast",
+        "test/core/ref_is_null.wast",
+        "test/core/simd/simd_f64x2_rounding.wast",
+        "test/core/simd/simd_i64x2_arith.wast",
+        "test/core/simd/simd_load_extend.wast",
+        "test/core/table_copy.wast"
+      ]
+    },
+    {
+      "repo": "wasmlang/awesome-wasm-zh",
+      "sha": "e52c6ee31404b85c98f1303e4ce3911ff8600aaf",
+      "paths": ["simple.wat"]
+    },
+    {
+      "repo": "turbolent/w2c2",
+      "sha": "b0df88f5f877aed16eae32b1699c55cd0b4d2027",
+      "paths": [
+        "examples/dino-cocoa/dino.wat",
+        "tests/gen/align.30.wat",
+        "tests/gen/block.9.wat",
+        "tests/gen/const.177.wat",
+        "tests/gen/float_literals.23.wat",
+        "tests/gen/float_literals.71.wat",
+        "tests/gen/if.113.wat",
+        "tests/gen/load.2.wat",
+        "tests/left-to-right.wast",
+        "tests/simd_i32x4_cmp.wast"
+      ]
+    },
+    {
+      "repo": "WebAssembly/threads",
+      "sha": "cc535ada1aa21cfaa3cabf3ac73b89acef78a0a0",
+      "paths": [
+        "test/core/address.wast",
+        "test/core/custom.wast",
+        "test/core/func_ptrs.wast",
+        "test/core/local_set.wast",
+        "test/core/ref_null.wast",
+        "test/core/simd/simd_i16x8_arith2.wast",
+        "test/core/simd/simd_i64x2_arith.wast",
+        "test/core/simd/simd_load64_lane.wast",
+        "test/core/store.wast",
+        "test/core/threads/MP_atomic.wast"
+      ]
+    },
+    {
+      "repo": "WebAssembly/interface-types",
+      "sha": "806a226e557d1bb28ba74e27fadd1f92da1f6f26",
+      "paths": [
+        "test/core/address.wast",
+        "test/core/br_table.wast",
+        "test/core/conversions.wast",
+        "test/core/f64_bitwise.wast",
+        "test/core/forward.wast",
+        "test/core/i64.wast",
+        "test/core/labels.wast",
+        "test/core/memory_trap.wast",
+        "test/core/set_local.wast",
+        "test/core/tee_local.wast"
+      ]
+    },
+    {
+      "repo": "remko/waforth",
+      "sha": "280073c7722018f42a4e3fa37f4e123f7a236d94",
+      "paths": ["scripts/word.wat", "src/waforth.wat", "src/web/benchmarks/sieve/sieve.wat"]
+    },
+    {
+      "repo": "WebAssembly/simd",
+      "sha": "a78b98a6899c9e91a13095e560767af6e99d98fd",
+      "paths": [
+        "test/core/address.wast",
+        "test/core/conversions.wast",
+        "test/core/forward.wast",
+        "test/core/linking.wast",
+        "test/core/names.wast",
+        "test/core/simd/simd_conversions.wast",
+        "test/core/simd/simd_i32x4_cmp.wast",
+        "test/core/simd/simd_i8x16_sat_arith.wast",
+        "test/core/simd/simd_store16_lane.wast",
+        "test/core/table_get.wast"
+      ]
+    },
+    {
+      "repo": "libraries/pywasm",
+      "sha": "f27a5fced9af1d663615a73b9f9b8c5b9fb99b9a",
+      "paths": [
+        "example/fibonacci/bin/fibonacci.wat",
+        "example/fibonacci_env/bin/fibonacci_env.wat",
+        "example/pi/bin/pi.wat"
+      ]
+    }
   ]
 }
