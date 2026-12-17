@@ -36,6 +36,7 @@ import { definition as lang_nginx } from "./nginx";
 import { definition as lang_nim } from "./nim";
 import { definition as lang_nix } from "./nix";
 import { definition as lang_ocaml } from "./ocaml";
+import { definition as lang_pascal } from "./pascal";
 import { definition as lang_perl } from "./perl";
 import { definition as lang_powershell } from "./powershell";
 import { definition as lang_prolog } from "./prolog";
@@ -119,6 +120,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["nim"], definition: lang_nim },
   { names: ["nix"], definition: lang_nix },
   { names: ["ocaml"], definition: lang_ocaml },
+  { names: ["pascal", "objectpascal"], definition: lang_pascal },
   { names: ["perl"], definition: lang_perl },
   { names: ["powershell"], definition: lang_powershell },
   { names: ["prolog"], definition: lang_prolog },
