@@ -89,7 +89,8 @@ With the review's `ORDER`/`b` pieces the search has 631 inputs (the random pairs
 change). On a busy run it flagged 11: ``"`"`` is the rematch cascade below (Prism 19.5x too); the
 other ten were 5 to 12 ms, and by hand (best of 5, ms, ours, 4k / 16k / 64k / 256k) all are linear,
 e.g. ` ``\ ` 6.1 / 3.0 / 14.1 / 65.2, `"s"ANDIS` 0.8 / 1.6 / 6.8 / 33.2, `^<=1.` 0.6 / 2.1 /
-17.5 / 94.1, ``:Person-[`r`: T]`` 2.0 / 7.5 / 11.7 / 66.7.
+17.5 / 94.1, ``:Person-[`r`: T]`` 2.0 / 7.5 / 11.7 / 66.7. The next run flagged 9 others (`(`, `%`, `1.`, `` :`T` ``, …: ``"`"`` again the only real
+one); by hand `(` 0.3 / 1.2 / 8.5 / 48.5, `1.` 0.5 / 1.1 / 4.5 / 34.4, `` :`T` `` 1.9 / 1.3 / 6.5 / 38.1.
 
 Repeat units probed by hand, mixing openers (string quotes of both kinds, backticks, comments,
 `:`, `-[`, `|`), best of 3, ms, built package, 4k / 16k characters:
