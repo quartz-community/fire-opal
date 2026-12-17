@@ -42,6 +42,7 @@ import { definition as lang_ignore } from "./ignore";
 import { definition as lang_ini } from "./ini";
 import { definition as lang_j } from "./j";
 import { definition as lang_jq } from "./jq";
+import { definition as lang_jsstacktrace } from "./jsstacktrace";
 import { definition as lang_julia } from "./julia";
 import { definition as lang_kusto } from "./kusto";
 import { definition as lang_latex } from "./latex";
@@ -186,6 +187,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["ini"], definition: lang_ini },
   { names: ["j"], definition: lang_j },
   { names: ["jq"], definition: lang_jq },
+  { names: ["jsstacktrace"], definition: lang_jsstacktrace },
   { names: ["julia"], definition: lang_julia },
   { names: ["kusto"], definition: lang_kusto },
   { names: ["latex", "context", "tex"], definition: lang_latex },
