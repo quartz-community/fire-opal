@@ -81,6 +81,24 @@ checked with `cmp`), and the suite run:
 | `string`: `\\` + `\r\n` taken as `\\` + `\r` (no `\r\n` alternative)           | escape       | every `string[0]` matcher test and tokens on random input (7 tests)              |
 | `property-declaration`: `$` before U+2028 only, not U+2029, inside the run     | line end     | `property-declaration[0]` and tokens with other whitespace and on long input (3) |
 | `url`: `url` matched case-sensitively                                          | case folding | every `url[0]` matcher test (9 tests)                                            |
+| `string`: one memo for both quotes (`stylus-dq` for `'` too)                   | memo         | tokens on random input (3 tests), after the review (see below)                   |
+
+The shared string memo survived the first suite: its pieces only made short string bodies, so no
+scan ran past the memo threshold (64 steps) over a quote of the other kind. A review found it
+(`"` + 70 `a` + `'` + 100 `b` + `'`: Prism has the string `'bbb…'`, the plant none); the pieces now
+have string bodies over 64 characters with the other quote inside (both kinds), and the plant
+fails 3 tests.
+
+Equivalent (kept, but no input separates it): in `selectorLine`'s memo hit, dropping
+`if (l >= e) last = l`. A hit with `l >= e` needs an earlier scan, in the same memo, that passed
+`e` and then a completing unit (`l >= e`, so `alt > c`). That makes its line, and every line
+before it in that `selectorFrom` call, resolve to an end (a shorter line's `,$` or `{` always
+completes), so the selector matches at that call's first line, ending at or after `l + 1 > e`.
+`selector` is not greedy, so Prism goes on in the fragment after the match, which is a shorter
+string with its own memos and can't reach `e`; a later fragment with the same content makes the
+same `selectorFrom` calls in the same order and hits the `stylus-selector` memo first, before any
+`selectorLine` scan. The guard stays: it is what a hit means, and it costs nothing. The review's
+3,000 long fuzz inputs (with doubled texts) and hand-built repeated fragments did not separate it.
 
 ## Growth
 
@@ -133,6 +151,10 @@ overflow. `stylus: deeply nested calls` in `test/parity/stylus.test.ts` checks P
 with a line break, so the growth search doesn't repeat a lone call on one line (Prism overflowing
 on such a unit made `scripts/growth.ts` crash, which `check-language` reports as a growth FAIL);
 pairs of pieces can still build nests, which are the four REVIEW inputs above.
+After the review (machine load average 25), `check-language` listed `$a-xurl(a.png)` and
+`trueishurl(a.png)` (ours 13.8x / 14.4x, Prism 6.8x / 5.0x): nested calls on one line again
+(`url(a.png)` is a call whose line holds the next one). A run before it, under the same load,
+listed twelve units at 6 ms with Prism under 1 ms, none of them in the next run: timer noise.
 
 Two changes made nesting cheaper: `url` looks up `l(`/`L(` instead of every `(` (418 → 129 ms at
 4,000 levels), and `func`'s `.*` finds the line end by a native lookup per terminator instead of
@@ -143,7 +165,7 @@ Two changes made nesting cheaper: `url` looks up `l(`/`L(` instead of every `(` 
 
 From `scripts/check-language.ts stylus`, on 164 corpus files (334k characters):
 `{"language":"stylus","files":164,"chars":334340,"coldMs":{"ours":126.7,"prism":67.6},"warmMs":{"ours":57.9,"prism":40.9},"warmRatio":1.42}`.
-Earlier runs gave 1.35 and 1.38.
+Earlier runs gave 1.35 and 1.38; after the review, 1.35 (load average 25).
 
 ## Corpus
 

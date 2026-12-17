@@ -43,6 +43,13 @@ export const PIECES = [
   " ",
   " ",
   "\v",
+  // long string bodies with the other quote inside: the scan of one quote runs past the memo
+  // threshold (64 steps) over a quote of the other kind, whose own scan starts inside it, so the
+  // two quotes' memos must not be shared
+  `"${"a".repeat(70)}'${"b".repeat(80)}'`,
+  `'${"a".repeat(70)}"${"b".repeat(80)}"`,
+  `"${"a".repeat(70)}'`,
+  `'${"a".repeat(70)}"`,
   // names and words
   "a",
   "a",
