@@ -1,0 +1,3 @@
+# No ABAP sources exist on this machine outside the corpus (the only .abap files are copies of
+# RosettaCode's in ~/Repos/highlighter/.corpus): corpus("abap") is RosettaCode's 85 solutions,
+# the 137 GitHub files in test/corpus/github.json and Prism's fixtures.
