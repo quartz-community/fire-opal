@@ -55,6 +55,8 @@ the file restored from the copy (`cp`, compared with `cmp`):
 | `extern`/`global`/`section`: case folded with `toUpperCase` (`ſ` → `S`, `ı` → `I`; case folding) | survived at first; after adding `ſection`/`sectıon` pieces: `keyword[1]`, tokens |
 | comment: `.*` stopping only at `\n` (line terminators)                                           | `comment[0]`, `keyword[3]`, random tokens, real files                            |
 | string: a memoized end past the fragment taken (fragment edge)                                   | long random input                                                                |
+| register: the `mm` of `[xyz]mm\d\d?` compared case-sensitively (`XMM0`; case of later letters)   | survived at first; after adding `XMM0`/`xMm3` pieces: `register[0]`, tokens      |
+| register: the `r` of `[cdt]r\d` compared case-sensitively (`CR0`)                                | real files only at first; after adding `CR0`/`Tr6` pieces: `register[0]`, tokens |
 
 Two more plants turned out equivalent and were not kept: a check that a label's name run goes on
 before `from` (the whitespace check already fails there: no line start follows a name character;
