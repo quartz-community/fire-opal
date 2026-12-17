@@ -39772,5 +39772,783 @@
         "Classes/extArrayedCollection.sc"
       ]
     }
+  ],
+  "avisynth": [
+    {
+      "repo": "realfinder/AVS-Stuff",
+      "sha": "8e85292e7a0d655082c03112a760f68bba158e67",
+      "paths": [
+        "Others/SmoothGradPlus.avsi",
+        "avs 2.5 and up/BlindDeHalo3_mt2.avsi",
+        "avs 2.5 and up/EdgeCleaner.avsi",
+        "avs 2.5 and up/GrainFactory3mod.avsi",
+        "avs 2.5 and up/LimitedSharpen2.avsi",
+        "avs 2.5 and up/Santiag.avsi",
+        "avs 2.5 and up/YAHRR.avsi",
+        "avs 2.5 and up/oSmoothLevels.avsi",
+        "avs 2.6 and up/QTGMC.avsi",
+        "avs 2.6 and up/maa2.avsi"
+      ]
+    },
+    {
+      "repo": "flossy83/QTGMC",
+      "sha": "920d19ad19797d008d26f1ee39b2babfbab0265b",
+      "paths": ["QTGMC.avsi"]
+    },
+    {
+      "repo": "berkacunas/berkacunas.github.io",
+      "sha": "f550ecfdc592e1755df2439e3843cee23c2b7119",
+      "paths": ["assets/scripts/encoding/LimitedSharpen.avsi"]
+    },
+    {
+      "repo": "Lake1059/FFmpegFreeUI",
+      "sha": "3b3cedd4a7ef6d77770ecea3a73ddc0542e80b45",
+      "paths": ["FFmpegFreeUI/AviSynth.avs"]
+    },
+    {
+      "repo": "nrnrnr/noweb",
+      "sha": "66b8e183e5e700625b819a2aecb9d015f96fbb54",
+      "paths": ["contrib/avs/jrtex12a.avs"]
+    },
+    {
+      "repo": "Beatrice-Raws/encode-scripts",
+      "sha": "980dd8dc458a0695c5dc53d330cb240d61c31988",
+      "paths": [
+        "91 Days/Vol 1/01.avs",
+        "91 Days/Vol 5/00014.avs",
+        "Ghost in the Shell - Stand Alone Complex/05/05-1.avs",
+        "Ghost in the Shell - Stand Alone Complex/19/19-2.avs",
+        "M3 - Sono Kuroki Hagane/15.avs",
+        "Netsuzou Trap - NTR/NCED05.avs",
+        "ReLIFE/10.avs",
+        "Sora yori mo Tooi Basho/Vol 3/ep09.avs",
+        "White Album 2/NCOP2_720.avs",
+        "White Album 2/ep13.avs"
+      ]
+    },
+    {
+      "repo": "erazortt/DoViBaker",
+      "sha": "ab31fededf474fd209f659fafa3a751db1d0f493",
+      "paths": [
+        "scripts/BetterGrayscale.avsi",
+        "scripts/LumScaleComparison.avs",
+        "scripts/LumScaleHelper.avs",
+        "scripts/StatsFileCreator.avs",
+        "scripts/example.avs"
+      ]
+    },
+    {
+      "repo": "github-linguist/linguist",
+      "sha": "ebda35ed17a8c60935e25f0a9845507b1417e479",
+      "paths": [
+        "samples/AviSynth/DoomDelogo.avsi",
+        "samples/AviSynth/Logo.avsi",
+        "samples/AviSynth/LumScaleComparison.avs",
+        "samples/AviSynth/example_1.avs",
+        "samples/AviSynth/example_2.avs"
+      ]
+    },
+    {
+      "repo": "FFMS/ffms2",
+      "sha": "3af2ef2ae47bc30b64597c9e419e5b19c4bda7d8",
+      "paths": ["etc/FFMS2.avsi"]
+    },
+    {
+      "repo": "UniversalMediaServer/UniversalMediaServer",
+      "sha": "8491a40895ab97ca249c6ddf3a754716bab2ac99",
+      "paths": [
+        "src/main/external-resources/windows/avisynth/CropResize/CropResize.avsi",
+        "src/main/external-resources/windows/avisynth/convert2dto3d.avsi",
+        "src/main/external-resources/windows/avisynth/ffms2/FFMS2.avsi"
+      ]
+    },
+    {
+      "repo": "Dogway/Avisynth-Scripts",
+      "sha": "c6a837107afbf2aeffecea182d021862e9c2fc36",
+      "paths": [
+        "EX mods/DeStripe.avsi",
+        "EX mods/FillMissing.avsi",
+        "EX mods/LSFplus.avsi",
+        "EX mods/SantiagMod.avsi",
+        "FilmGrain+.avsi",
+        "MIX mods/ChromaReconstructorMod.avsi",
+        "MIX mods/LSFplus.avsi",
+        "MIX mods/SharpenersPack.avsi",
+        "ResizersPack.avsi",
+        "Stabilization Tools Pack.avsi"
+      ]
+    },
+    {
+      "repo": "Alexkral/AviSynthAiUpscale",
+      "sha": "d04cf8154e4ba9914f3ead0dec9f7a4a7df7369f",
+      "paths": ["AiUpscale.avsi"]
+    },
+    {
+      "repo": "mysteryx93/AviSynthShader",
+      "sha": "06cd0f27163caf00d7c72bbe97935a2b6f5c682c",
+      "paths": ["Shader.avsi"]
+    },
+    {
+      "repo": "introspected/AutoOverlay",
+      "sha": "27a1a608293dac5a1bd620a66ccd42a861825ab9",
+      "paths": ["OverlayUtils.avsi", "sample/script.avs"]
+    },
+    {
+      "repo": "Asd-g/AviSynthPlus-Scripts",
+      "sha": "c3b97fac6cb1dad4814ca94dfdfa0438298f6d63",
+      "paths": [
+        "AddBordersMod.avsi",
+        "ChubbyRain2_.avsi",
+        "Fixer.avsi",
+        "HDR10_Content_Metadata_chunks/chunk2.avs",
+        "IQA_downsample.avsi",
+        "RoundHalfToEven.avsi",
+        "band_det/sc.avs",
+        "debandmask_.avsi",
+        "getnative/getnative_chunk2.avs",
+        "lfdeband.avsi"
+      ]
+    },
+    {
+      "repo": "mysteryx93/FrameRateConverter",
+      "sha": "21fb7654e4c1b4899894692ab4ad24063643c496",
+      "paths": ["FrameRateConverter.avsi"]
+    }
+  ],
+  "bbcode": [
+    {
+      "repo": "guobao2333/MT-syntax-highlight",
+      "sha": "118c3036095f3b1749ff07bd87878e91d8d2853c",
+      "paths": ["preview/bbcode/preview.bbcode"]
+    },
+    {
+      "repo": "casoon/pine-scripts",
+      "sha": "0751c34cf771538b48cc499caf1bfac27aea46d4",
+      "paths": [
+        "archive/indicators/adaptive_fair_value_cloud/DESCRIPTION_TV.bbcode",
+        "archive/indicators/market_memory_decay_oscillator/DESCRIPTION_TV.bbcode",
+        "archive/indicators/regime_detector/DESCRIPTION_TV.bbcode",
+        "archive/indicators/time_to_react_volatility_time/DESCRIPTION_TV.bbcode",
+        "indicators/composite/signal_quality_engine/DESCRIPTION_TV.bbcode",
+        "indicators/market_structure/elliott_wave_radar/DESCRIPTION_TV.bbcode",
+        "indicators/market_structure/smc_structure_expectation/DESCRIPTION_TV.bbcode",
+        "indicators/market_structure/wolfe_wave_scanner_pro/DESCRIPTION_TV.bbcode",
+        "indicators/momentum/oscillator_divergence_zones/DESCRIPTION_TV.bbcode",
+        "indicators/trend_direction/adaptive_arithmetic_candles/DESCRIPTION_TV.bbcode"
+      ]
+    },
+    {
+      "repo": "Yagisan/The-Bustling-Valley",
+      "sha": "7254e47dd3e07a1d663f1687f2528adedcb8ae53",
+      "paths": ["nexus_page.bbcode"]
+    },
+    {
+      "repo": "Alexedishi/Gates-of-the-Bosphorus",
+      "sha": "661b65d9dc9e9b306a0849fc06b89a39c07e76f2",
+      "paths": ["STEAM_PAGE.bbcode"]
+    },
+    {
+      "repo": "MasterOfGrey/Grey-Victoria3-Reworks",
+      "sha": "20698ee303e6b8f30282fa36024e6b1c90685139",
+      "paths": [
+        "Anti-Trust Patch/STEAM_PAGE.bbcode",
+        "Industries Rework - Food/STEAM_PAGE.bbcode",
+        "Industries Rework - Ranches/STEAM_PAGE.bbcode",
+        "Populist Legal Power/STEAM_PAGE.bbcode",
+        "SPA BITC/STEAM_PAGE.bbcode",
+        "Smarter Private Construction/STEAM_PAGE.bbcode",
+        "Soft Pop Adjustments/STEAM_PAGE.bbcode",
+        "Tweaked Map Resources/STEAM_PAGE.bbcode",
+        "USU LLWA/STEAM_PAGE.bbcode",
+        "Urban Synergy Unleashed/STEAM_PAGE.bbcode"
+      ]
+    },
+    {
+      "repo": "anzai249/moh-china-flavour",
+      "sha": "6fec6c0d2c6718137edf1fca54abe2674f34a3e2",
+      "paths": ["STEAM_PAGE.bbcode", "STEAM_PAGE_zh_cn.bbcode", "STEAM_PAGE_zh_tw.bbcode"]
+    },
+    {
+      "repo": "Victoria-3-Modding-Co-op/Expanded-Topbar-Framework",
+      "sha": "0332503197cd00d9473eb8f97ae18c81a3c78770",
+      "paths": ["STEAM_PAGE.bbcode"]
+    },
+    {
+      "repo": "qcargile/Chrome-Blood",
+      "sha": "d2d6b993aad7e8b42d85bfe968cf1e7c15c69e65",
+      "paths": ["Modlist/NexusPage.bbcode"]
+    },
+    {
+      "repo": "LordR19/Community-Outfit-Mod",
+      "sha": "c33e4729beb1c920d41fe592b7bec64e2e58355f",
+      "paths": ["STEAM_PAGE.bbcode"]
+    },
+    {
+      "repo": "Zara-s-CK3-Mods/zz_variations_of_cultural_incest_agot",
+      "sha": "4b3d0fbe5fbe5b0f908d77dd4357e3c369dbf2f5",
+      "paths": ["steam/changelog.bbcode", "steam/description.bbcode"]
+    },
+    {
+      "repo": "Zara-s-CK3-Mods/zz_education_tweak",
+      "sha": "62e904cd1b011b78c76d18746dede661e9423c80",
+      "paths": ["steam/changelog.bbcode", "steam/description.bbcode"]
+    },
+    {
+      "repo": "draconas1/stellaris-mods",
+      "sha": "c533d6d7e53375db41a0406bbc2be9627f131a55",
+      "paths": [
+        "all-ascension/steam-description.bbcode",
+        "artifact-qol/steam-description.bbcode",
+        "auto-colossus/steam-description.bbcode",
+        "build-your-own-gpm/steam-description.bbcode",
+        "buldose-planets/steam-description.bbcode",
+        "cyber-creed-synod/steam-description.bbcode",
+        "election-popup/steam-description.bbcode",
+        "evolve-hyperlanes/steam-description.bbcode",
+        "leader-academy/steam-description.bbcode",
+        "mj2024-cp/steam-description.bbcode"
+      ]
+    },
+    {
+      "repo": "Jaojao00/TNHoppers",
+      "sha": "cde9a2b6c84c741695764356da516b26b1f107ed",
+      "paths": ["DESCRIPTION_SPIGOTMC.bbcode"]
+    },
+    {
+      "repo": "nattadasu/nattadasu",
+      "sha": "0f049826a95c456dc25d694b005867f36c0bd149",
+      "paths": [
+        "assets/mal-achievements/blog.bbcode",
+        "assets/mal-banner/tnc-032020.bbcode",
+        "assets/mal-banner/tnc-042020.bbcode",
+        "assets/mal-banner/tnc-052020.bbcode",
+        "assets/mal-banner/tnc-062020.bbcode",
+        "assets/mal-banner/tnc-072020-a.bbcode",
+        "assets/mal-profile-page/v2/layout.bbcode",
+        "assets/mal-profile-page/v3/layout.bbcode",
+        "assets/mal-profile-page/v4/layout.bbcode",
+        "assets/mal-sig/v1/code.bbcode"
+      ]
+    },
+    {
+      "repo": "hmlendea/stellaris-ui-planet-modifiers",
+      "sha": "64110f6d9161ea5e44cc69f864452e8b4e74e8a7",
+      "paths": ["description/steam-workshop.bbcode"]
+    },
+    {
+      "repo": "valheimPlus/ValheimPlus",
+      "sha": "24fd70709f5b48affcb337a9ddb1d185330e4d3a",
+      "paths": ["README.bbcode"]
+    },
+    {
+      "repo": "centminmod/centminmod",
+      "sha": "4e7aec8585c6ad169773d1a77df17f560e4e0d71",
+      "paths": ["changelog-140.00beta01.bbcode"]
+    },
+    {
+      "repo": "faisalkindi/DLSS5oneclick",
+      "sha": "3e9d052f70f2931168f61a05c27bc7a539f85d87",
+      "paths": ["nexus/description.bbcode"]
+    },
+    {
+      "repo": "jgm/pandoc-templates",
+      "sha": "ac5db3d8c52678dd74fe76efe2d2417969e61e90",
+      "paths": ["default.bbcode"]
+    },
+    {
+      "repo": "crschnick/pdx_unlimiter",
+      "sha": "61de2ed321f40f6c170ad48f378a9c4e538201eb",
+      "paths": ["misc/mod/eu5/content.bbcode"]
+    },
+    {
+      "repo": "elyukai/optolith-client",
+      "sha": "3c779bc0adce2c0ac7017cc5b8dfc40f72712924",
+      "paths": ["app/Docs/de-DE/CHANGELOG.bbcode", "app/Docs/en-US/CHANGELOG.bbcode"]
+    },
+    {
+      "repo": "nclarius/tile-gaps",
+      "sha": "e8929caf284662ad8a53ec8591f8fc5ba5eccc56",
+      "paths": ["README.bbcode"]
+    },
+    {
+      "repo": "Valheim-Modding/Jotunn",
+      "sha": "88ac222067fbd5aad1c021ccae6ad5bc8444a0ee",
+      "paths": ["README.bbcode"]
+    },
+    {
+      "repo": "guillaumeboehm/Nordzy-cursors",
+      "sha": "c7fc485e9e4fd974c4f4ff9f5f14610fa7835e7b",
+      "paths": ["PLING.bbcode"]
+    },
+    {
+      "repo": "Flupp/sticky-window-snapping",
+      "sha": "9781ac5b4d7af2a69d1f21a47571df1e4ffc20a5",
+      "paths": ["CHANGELOG.BBCode", "README.BBCode"]
+    },
+    {
+      "repo": "AmusementClub/OKP",
+      "sha": "2002f7f8d6646fa77b32b47c487dc7bc09be460a",
+      "paths": ["OKP.Core/example/acgrip.bbcode"]
+    },
+    {
+      "repo": "terry-haire/fnv-to-fo4",
+      "sha": "5740cc90419bf629582f5119f30e9d06faabf110",
+      "paths": ["nexus.bbcode"]
+    },
+    {
+      "repo": "DockerizedCraft/Core",
+      "sha": "65a6ae9c75e075870ecbf850678d7da6edf9140d",
+      "paths": ["docs/README.bbcode"]
+    },
+    {
+      "repo": "sakoula/XiaoMi-Air-6200U",
+      "sha": "bb2b3e60b0f0efe7d5a32fec8a8ee66a8301e547",
+      "paths": ["README.bbcode"]
+    },
+    {
+      "repo": "pablo67340/GUIShop",
+      "sha": "d4593c0c7b8420ee48457c971f6b5cb484b60912",
+      "paths": ["spigot.bbcode"]
+    },
+    {
+      "repo": "OneCDOnly/sherpa",
+      "sha": "b7ed0940581503ba7130eaa3978ea379b5de4757",
+      "paths": ["docs/QNAP-forum-announcement.bbcode"]
+    },
+    {
+      "repo": "RobertHeim/phpbb-ext-topictags",
+      "sha": "74f90bad2315def84e5d8710bba2218829d6833e",
+      "paths": ["readme.bbcode"]
+    },
+    {
+      "repo": "Southclaws/vscode-pawn",
+      "sha": "748913cd015700b5bea2fb88decbf823e38c02c4",
+      "paths": ["README.bbcode"]
+    },
+    {
+      "repo": "cnrd/GA-Z170X-UD3-OSX",
+      "sha": "9f40cf61b85724966e36978d6d2da2763610597b",
+      "paths": ["guide/guide.10.11.bbcode", "guide/guide.10.12.bbcode"]
+    },
+    {
+      "repo": "nclarius/Plasma-window-decorations",
+      "sha": "02058699173f5651816d4cb31960d08b45553255",
+      "paths": [
+        "ActiveAccentDark/CHANGELOG.bbcode",
+        "ActiveAccentDark/README.bbcode",
+        "ActiveAccentDawn/CHANGELOG.bbcode",
+        "ActiveAccentDawn/README.bbcode",
+        "ActiveAccentDusk/CHANGELOG.bbcode",
+        "ActiveAccentDusk/README.bbcode",
+        "ActiveAccentFrame/CHANGELOG.bbcode",
+        "ActiveAccentFrame/README.bbcode",
+        "ActiveAccentLight/CHANGELOG.bbcode",
+        "ActiveAccentLight/README.bbcode"
+      ]
+    },
+    {
+      "repo": "evandrocoan/MultiModServer",
+      "sha": "5073cacd70da48a52953e8f9d9a39ec2d5fadd62",
+      "paths": [
+        "installers/Addons_zz_info.bbcode",
+        "installers/galileo.bbcode",
+        "installers/galileo_translation_request.bbcode",
+        "installers/multimod_manager.bbcode"
+      ]
+    },
+    {
+      "repo": "fesily/DontStarveLuaJIT2",
+      "sha": "a9295418bd2f90c1c8cd76ce85bf26268268bde4",
+      "paths": [".steam/workshop/ch.bbcode", ".steam/workshop/en.bbcode"]
+    },
+    {
+      "repo": "evandrocoan/ITE",
+      "sha": "2aa7712be73ee961925f06320815e65c59d86285",
+      "paths": ["SublimeStudio.bbcode"]
+    },
+    {
+      "repo": "ddormer/valheim-serverside",
+      "sha": "0c56d8df83f897c12959e8d373739a627dd38cd2",
+      "paths": ["README.bbcode"]
+    },
+    {
+      "repo": "GreenXenith/luantigamejam",
+      "sha": "bc3c8eb3f83a71e96d194cbc9061d67146b7fae0",
+      "paths": ["2022/FORUM.bbcode"]
+    },
+    {
+      "repo": "Sgt-Imalas/Sgt_Imalas-Oni-Mods",
+      "sha": "e2ac5eadc1fd8af2a380691e457e17d4ab6b3444",
+      "paths": ["ShapeProjector/steamdesc.bbcode"]
+    },
+    {
+      "repo": "mccreery/better-hud",
+      "sha": "9963457f95e5ff1c1e43542f9411203442fbd395",
+      "paths": ["docs/posts/description.bbcode", "docs/posts/pmc-footer.bbcode"]
+    },
+    {
+      "repo": "saizai/gloomhaven_tts",
+      "sha": "2483e42484ed1701fd55dd6146c2affd2658c7c2",
+      "paths": ["changelog.bbcode", "current/workshop text.bbcode"]
+    },
+    {
+      "repo": "nclarius/kwin-application-switcher",
+      "sha": "f501ece32d9b0ccf8bd19b630c91deeedbb5a2d6",
+      "paths": ["README.bbcode"]
+    },
+    {
+      "repo": "AcmeProject/WildernessTp",
+      "sha": "235d4854c1d0c4c5de8a638eb1edbc99dc4308db",
+      "paths": ["docs/old.bbcode"]
+    },
+    {
+      "repo": "Victoria-3-Modding-Co-op/Community-Mod-Framework",
+      "sha": "6693294c760bc8d32ca7aecf0509d4e843c27532",
+      "paths": ["STEAM_PAGE.bbcode"]
+    },
+    {
+      "repo": "nclarius/floating-tiles",
+      "sha": "6123e3e452278b8239daa8d1ce2614a4a80c14dd",
+      "paths": ["CHANGELOG.bbcode", "README.bbcode"]
+    },
+    {
+      "repo": "SpikeHimself/XPortal",
+      "sha": "5a2daeea24206b9794dfaa9acc8a607dd67c7f76",
+      "paths": ["Docs/README.Nexus.bbcode"]
+    },
+    {
+      "repo": "Ghawken/HomeKitLink-Siri",
+      "sha": "f8481288c5a3a34123358a84cdd0a64380db471e",
+      "paths": ["README.bbcode"]
+    },
+    {
+      "repo": "coderanger/farmrpg-ext",
+      "sha": "250c40e6f1245e1a8ba15b160588356ddf578b70",
+      "paths": ["wiki/autocrafting.bbcode", "wiki/gold_crops.bbcode"]
+    },
+    {
+      "repo": "m00nyONE/LibCustomNames",
+      "sha": "dbb8c18484a18c475f1ad5c0ed1c3093904886b1",
+      "paths": ["README_ESOUI.bbcode"]
+    },
+    {
+      "repo": "kirbycope/cobblemon-bedrock",
+      "sha": "a4f63cc15d2b7ea95ffda99c4cd302020ac1efc4",
+      "paths": ["docs/planetminecraft.bbcode"]
+    },
+    {
+      "repo": "tkurtbond/Minimal-OpenD6",
+      "sha": "883b69e9d26eac9c9c9ad6d43651e317e0684723",
+      "paths": ["ANNOUNCE.bbcode"]
+    },
+    {
+      "repo": "RisingInIris2017/Tadokoro-Teatime",
+      "sha": "6be6baf043510cd7e94766f74ff9e4e475cd43b7",
+      "paths": [
+        "BBCodes/信息暗室.bbcode",
+        "BBCodes/如何在服务器上使用你心爱的多世界模组.bbcode",
+        "BBCodes/对反馈版建议帖子的回复.bbcode",
+        "BBCodes/解决OpenJDK打不开HMCL启动器问题.bbcode",
+        "BBCodes/谈MOD服发展的个人观点.bbcode",
+        "BBCodes/酒来.bbcode",
+        "BBCodes/铁幕演说——聊一聊MC圈子分裂的现象.bbcode",
+        "Minecraft-related/植魔作者Vazkii：我是这样制作整合包的.bbcode"
+      ]
+    },
+    {
+      "repo": "Gu-ZT/AnvilCraft-DataPack",
+      "sha": "7c539f7ea1da09927cf85855f1b3a0006e68288d",
+      "paths": ["readme.bbcode"]
+    },
+    {
+      "repo": "ericoporto/agstoolbox",
+      "sha": "eac008c3aba1757b42c2104acd1a14e0d47c8d62",
+      "paths": ["README.BBCode"]
+    },
+    {
+      "repo": "PZ-HorseTeam/HorseMod",
+      "sha": "0ec85f04abb6aa0af92aa8e77d497f851b6f0fa3",
+      "paths": [
+        "Steam/addons.bbcode",
+        "Steam/description.bbcode",
+        "Steam/faq.bbcode",
+        "Steam/patch_notes/1.0.2.bbcode",
+        "Steam/patch_notes/1.0.3.bbcode",
+        "Steam/patch_notes/1.0.4.bbcode",
+        "Steam/patch_notes/1.0.5.bbcode",
+        "Steam/patch_notes/1.0.6.bbcode",
+        "Steam/patch_notes/1.0.7.bbcode",
+        "Steam/patch_notes/1.1.0.bbcode"
+      ]
+    },
+    {
+      "repo": "MaxYari/OpenMWLuaPhysics",
+      "sha": "4f6b36bc8bf3dfc0be1471c4899195432134b161",
+      "paths": ["README.nexus.bbcode"]
+    },
+    {
+      "repo": "SPGoding/mczwlt-threads",
+      "sha": "9e9533f673a0be4b97e740901063bc69c9d9794d",
+      "paths": [
+        "translations/1.14.bbcode",
+        "translations/block-friday-sale.bbcode",
+        "translations/meet-bat.bbcode",
+        "translations/meet-blaze.bbcode",
+        "translations/meet-nitwit.bbcode",
+        "translations/meet-stray.bbcode",
+        "translations/new-books--woodsword-chronicles/thread.bbcode",
+        "translations/pandas-cats-and-new-add-features-beta.bbcode",
+        "translations/scripting-api-now-public-beta.bbcode",
+        "translations/taking-inventory--bell.bbcode"
+      ]
+    },
+    {
+      "repo": "dilithion/dilithion",
+      "sha": "c4771b50798ef7be7c3bf8d7355187d7f5f417c2",
+      "paths": ["docs/BITCOINTALK-ANN.bbcode"]
+    },
+    {
+      "repo": "nclarius/KWin-window-geometry-scripts",
+      "sha": "1dfc7b0027471391ad0669f4931d6a6af2bfe29c",
+      "paths": [
+        "step-move/CHANGELOG.bbcode",
+        "step-move/README.bbcode",
+        "step-regrid/CHANGELOG.bbcode",
+        "step-regrid/README.bbcode",
+        "step-resize/CHANGELOG.bbcode"
+      ]
+    }
+  ],
+  "brightscript": [
+    {
+      "repo": "rokudev/samples",
+      "sha": "35f8dcb7a1e0840f950920e7a635e45542c94d01",
+      "paths": [
+        "advertising/CSASAdSample/components/MainScene.brs",
+        "getting started/NewDeveloperOnboardingSample-master/SampleRSGChannel/components/EventsAndObservers/EventObserver/EventObserverExample.brs",
+        "getting started/SceneGraphDeveloperExtensions-master/samples/1_Setup+and+HelloWorld/components/SGDEX/Handlers/RAFHandler.brs",
+        "getting started/SceneGraphDeveloperExtensions-master/samples/3_Grid/components/SGDEX/Views/CategoryListView/ContentManager.brs",
+        "getting started/SceneGraphDeveloperExtensions-master/samples/5_Video/components/SGDEX/Views/DetailsView/DetailsView.brs",
+        "getting started/SceneGraphDeveloperExtensions-master/samples/7_EpisodePickerScreen/components/SGDEX/Views/CustomView/CustomView.brs",
+        "getting started/SceneGraphDeveloperExtensions-master/samples/9_Bookmarks/components/SGDEX/Handlers/RAFHandler.brs",
+        "getting started/SceneGraphDeveloperExtensions-master/samples/video_preloading/components/SGDEX/Scenes/BaseScene.brs",
+        "roku pay/auth-linking-channel/source/main.brs",
+        "ux components/lists and grids/CheckListExample/source/main.brs"
+      ]
+    },
+    {
+      "repo": "worldreboot/twitch-reloaded-roku",
+      "sha": "61afe43137cd6ca01e3ab6ae65c7b045f9848e3f",
+      "paths": [
+        "components/BrowseCategoryItem.brs",
+        "components/ChannelPage.brs",
+        "components/ChatKeyboard.brs",
+        "components/GetAuth.brs",
+        "components/GetClips.brs",
+        "components/GetStatus.brs",
+        "components/GetToken.brs",
+        "components/HomeScene.brs",
+        "components/LoginPrompt.brs",
+        "components/PubSub.brs"
+      ]
+    },
+    {
+      "repo": "learnroku/crash-course",
+      "sha": "cefd182af6372cf0bebb0d185cb97ffd5fdcb403",
+      "paths": [
+        "lesson_1/source/main.brs",
+        "lesson_3/components/home_scene.brs",
+        "lesson_3/source/main.brs",
+        "lesson_4/components/screens/content_screen.brs",
+        "lesson_5/components/home_scene.brs",
+        "lesson_5/components/screens/details_screen.brs",
+        "lesson_6/components/home_scene.brs",
+        "lesson_6/components/screens/details_screen.brs",
+        "lesson_7/components/home_scene.brs",
+        "lesson_7/components/screens/details_screen.brs"
+      ]
+    },
+    {
+      "repo": "rokudev/SceneGraphDeveloperExtensions",
+      "sha": "f7efef649ea937b828a69053aed51738ff759984",
+      "paths": [
+        "extensions/SGDEX.brs",
+        "samples/2_Basic+Channel/components/SGDEX/Views/CategoryListView/MarkupListWithRewFF.brs",
+        "samples/4_DetailsScreen/components/SGDEX/Views/OtherNodes/ItemComponents/DefaultRowTitleComponent/DefaultRowTitleComponent.brs",
+        "samples/6_Endcards/components/SGDEX/Views/OtherNodes/Views/StyledPoster/StyledPoster.brs",
+        "samples/8_Custom+Screen/components/SGDEX/Views/TimeGridView/TimeGridChannelItemComponent/TimeGridChannelItemComponent.brs",
+        "samples/ButtonBar_MultiStack/components/content/GridHandler.brs",
+        "samples/CustomTimeGrid_ContentManager/components/SGDEX/ComponentController/ComponentController.brs",
+        "samples/ParagraphView/components/SGDEX/Handlers/EntitlementHandler.brs",
+        "samples/Roku_Recommends/components/SGDEX/Views/MediaView/NowPlayingView/CustomAudioNode.brs",
+        "samples/TimeGridView/components/SGDEX/Views/OtherNodes/ItemComponents/TitleUnderItemAndPosterGridItemComponent/TitleUnderItemAndPosterGridItemComponent.brs"
+      ]
+    },
+    {
+      "repo": "rokudev/scenegraph-master-sample",
+      "sha": "b054637f0478f7be53eff90ca8fbb19d6aae87ea",
+      "paths": [
+        "DeepLinking/components/DetailsScreen/DetailsScreen.brs",
+        "DeepLinking/components/UILogic/EpisodesScreenLogic.brs",
+        "DeepLinking/source/utils.brs",
+        "DetailsScreen/components/tasks/MainLoaderTask.brs",
+        "EpisodesScreen/components/UILogic/DetailsScreenLogic.brs",
+        "GridScreen/components/RowListItemComponent/RowListItemComponent.brs",
+        "Subscriptions/components/MainScene.brs",
+        "Subscriptions/components/tasks/MainLoaderTask.brs",
+        "VideoAds/components/UILogic/ContentTaskLogic.brs",
+        "VideoAds/source/utils.brs"
+      ]
+    },
+    {
+      "repo": "ljunkie/rarflix",
+      "sha": "c0d98a3521ecf2ab280c8f3bcb7e00739e3eab9b",
+      "paths": [
+        "Plex/source/Analytics.brs",
+        "Plex/source/BaseScreen.brs",
+        "Plex/source/GDM.brs",
+        "Plex/source/LogUtils.brs",
+        "Plex/source/ParagraphScreen.brs",
+        "Plex/source/PosterScreen.brs",
+        "Plex/source/SecurityPin.brs",
+        "Plex/source/VideoPlayer.brs",
+        "Plex/source/libScreensaver.brs",
+        "Plex/source/rarflix_nowPlaying.brs"
+      ]
+    },
+    {
+      "repo": "lvcabral/Prince-of-Persia-Roku",
+      "sha": "751d612b1a51a2112e6e2d77e876ee61e80857e7",
+      "paths": [
+        "source/charActor.brs",
+        "source/charMouse.brs",
+        "source/gameMods.brs",
+        "source/gameSpecial.brs",
+        "source/level.brs",
+        "source/libCanvas.brs",
+        "source/libListScreen.brs",
+        "source/sceneCredits.brs",
+        "source/tileBase.brs",
+        "source/tileGate.brs"
+      ]
+    },
+    {
+      "repo": "chtaylo2/Roku-GooglePhotos",
+      "sha": "69c7ffdc7f7352fb8620e1b038eb81cddbedc62e",
+      "paths": [
+        "components/AuthLinking/ExpiredPopup.brs",
+        "components/GooglephotosMainScene.brs",
+        "components/LocalContent/ContentReader.brs",
+        "components/Screensaver/Screensaver.brs",
+        "components/Search/Search.brs",
+        "components/Slideshow/Albums/Albums.brs",
+        "components/Slideshow/DisplayPhotos/DisplayPhotos.brs",
+        "components/Slideshow/DynamicAlbums/DynamicAlbums.brs",
+        "components/Slideshow/ShufflePhotos/ShufflePhotos.brs",
+        "components/StatusPopup/StatusPopup.brs"
+      ]
+    },
+    {
+      "repo": "MediaBrowser/Emby.Roku",
+      "sha": "0908e13f68433284c1b411f094a1be62cf781ec4",
+      "paths": [
+        "source/AudioPlayer.brs",
+        "source/ChannelScreen.brs",
+        "source/FolderScreen.brs",
+        "source/KeyboardScreen.brs",
+        "source/LoginScreen.brs",
+        "source/NowPlayingManager.brs",
+        "source/PosterScreen.brs",
+        "source/ServerUtils.brs",
+        "source/VideoMetadata.brs",
+        "source/capabilities.brs"
+      ]
+    },
+    {
+      "repo": "rokudev/unit-testing-framework",
+      "sha": "bead2f9597767fe1a9c4efd813190c75104fc654",
+      "paths": [
+        "UnitTestFramework.brs",
+        "samples/RSGTestsExample/components/Nodes/ItemComponent/VideoItem.brs",
+        "samples/RSGTestsExample/components/Panels/Search/SearchPanel.brs",
+        "samples/RSGTestsExample/components/tests/Hud/Init.brs",
+        "samples/SimpleTestApp/source/main.brs",
+        "samples/SimpleTestApp_Annotation/source/Utils.brs",
+        "samples/SimpleTestApp_SelectiveRuns/components/BaseScene.brs",
+        "samples/SimpleTestApp_SelectiveRuns/source/tests/Test__Main.brs",
+        "samples/SlidingPanelsDataPassingExample/components/Nodes/ItemComponent/VerticalItem.brs",
+        "samples/SlidingPanelsDataPassingExample/components/Panels/MarkupListStubPanel/MarkupListStubPanel.brs"
+      ]
+    },
+    {
+      "repo": "brightsign/BrightAuthor-Plugins",
+      "sha": "687d715e16ea4abb63327ee7f629b88d48cdd266",
+      "paths": [
+        "4K-Image-Playback/4K-Image-Plugin.brs",
+        "Blank-Plugin-Template/blankPlugin.brs",
+        "Download-and-Play/downplay.brs",
+        "HTMLZoneMessage/htmlZoneMessage.brs",
+        "PDF-Printer/printPDFplugin.brs",
+        "Publish-Node/unzipNode.brs",
+        "Screenshot-and-Playback/Screenshot_and_Playback.brs",
+        "Set-Video-Mode/videomode_plugin.brs",
+        "System-Log-Saver/klog.brs",
+        "Touch-Audio-Feedback/touch_audio_feedback.brs"
+      ]
+    },
+    {
+      "repo": "computmaxer/roku-hdhomerun",
+      "sha": "a92c1f9fae46f9ee212ee00614250de972d3812e",
+      "paths": [
+        "source/appMain.brs",
+        "source/gridScreen.brs",
+        "source/settingsScreen.brs",
+        "source/utils.brs",
+        "source/videoScreen.brs",
+        "source/wallopClient.brs"
+      ]
+    },
+    {
+      "repo": "juliomalves/roku-libs",
+      "sha": "450b0c27c28d3aab65892819aa0f2515cc837e14",
+      "paths": [
+        "source/libs/google-analytics.brs",
+        "source/libs/http-request.brs",
+        "source/main.brs",
+        "source/testFramework/UnitTestFramework.brs",
+        "source/tests/helpers/mock-server.brs",
+        "source/tests/libs/Test__GoogleAnalytics.brs",
+        "source/tests/libs/Test__HttpRequest.brs",
+        "source/tests/utils/Test__Array.brs",
+        "source/tests/utils/Test__Cache.brs",
+        "source/tests/utils/Test__Math.brs"
+      ]
+    },
+    {
+      "repo": "olumalia/SimpleIPTVRoku",
+      "sha": "5a763c7e96c642ea93dbfe68627b64902408df91",
+      "paths": [
+        "components/MainScene/MainScene.brs",
+        "components/get_channel_list/get_channel_list.brs",
+        "components/save_feed_url/save_feed_url.brs",
+        "source/main.brs"
+      ]
+    },
+    {
+      "repo": "thetrime/trimeplay",
+      "sha": "0137e444ff7c8a756367aee3cafa223b1b920dc3",
+      "paths": [
+        "source/bplist.brs",
+        "source/http.brs",
+        "source/http_reply.brs",
+        "source/http_reverse.brs",
+        "source/mac.brs",
+        "source/mdns.brs",
+        "source/media.brs",
+        "source/mp4.brs",
+        "source/mpegurl.brs",
+        "source/mpz.brs"
+      ]
+    }
   ]
 }
