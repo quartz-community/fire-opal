@@ -67,6 +67,14 @@ export const PIECES = [
   "\n\\ ",
   " \\\n",
   "\n\\x",
+  // two multi-line comment starts over the same run of `\` lines that don't close them, both
+  // failed by a U+2028 / U+2029 (or a closing `\` line): the second reads the first one's
+  // memoized walk (long texts only, past BLOCK_MEMO_AFTER lines), and a failed walk must not
+  // read back as "runs to the end of the text"
+  "\n/\n\\l x\n/\n\\l x\n\\l x\n\\l x\n\\l x\n\\l x\na b\n",
+  "\r/\r\\l x\r/\r\\l x\r\\l x\r\\l x\r\\l x\r\\l x\r \r\n",
+  "\n/\n\\l\n/\n\\l\n\\l\n\\l\n\\l\n\\l\n\\\n",
+  "\\l x\n",
   "#!",
   "#!/usr/bin/q",
   "\n#!q",

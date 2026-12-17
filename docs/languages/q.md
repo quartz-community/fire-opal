@@ -68,6 +68,23 @@ empty line before `\n`), is equivalent: the empty line before `\n` is never a `\
 the comment ends at the same place. (The current matcher doesn't step line by line any more: it
 looks up the closing `\` lines and U+2028 / U+2029.)
 
+Review round (planted by an independent reviewer): eight more bugs were caught (`[dz]` after a
+datetime's `m`, `:\S+` treating U+00A0 as non-space, the string's fragment-end check off by one,
+`\B\.\B` checking one side, `0W` taking `e`, keyword without `\b` before, comment[1]'s line
+break at `from - 1`, the shebang stopping only at CR/LF). Two touched `blockEnd`'s memo:
+
+- Storing a failed walk (-1, a U+2028 / U+2029 before any closing `\` line) as -2 ("the end of
+  the text") survived: no test read a failed walk back from the memo (it only starts past
+  `BLOCK_MEMO_AFTER` `\` lines, on texts of 256 characters or more, inside a tokenize). Pieces
+  now have two `/` lines over the same run of `\l x` lines failed by a U+2028 / U+2029 (LF and
+  CR), and the long-random and other-whitespace tests catch it: with the plant, the second `/`
+  became a comment running to the end of the text.
+- Storing -2 as -1 survives and is equivalent. A walk ending in -2 has no closing `\` line and no
+  U+2028 / U+2029 after it, so if the text ends in CR or LF it matches, and its comment runs to
+  the end of the text: a later walk through the memoized positions starts inside that token, or
+  would itself have been the leftmost match. If the text doesn't end in CR or LF, -2 already
+  means -1. (12k fuzz inputs heavy in `\` lines showed no difference.)
+
 ## Growth
 
 `check-language`'s growth search: 0 to a few of 627 inputs flagged per run, each a different
