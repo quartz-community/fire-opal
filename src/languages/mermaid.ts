@@ -78,7 +78,13 @@ function nextOf(text: string, needles: readonly string[]): (from: number) => num
     let best = -1;
     for (let i = 0; i < needles.length; i++) {
       let n = next[i]!;
-      if (n !== -1 && n < from) next[i] = n = nextOccurrence(text, needles[i]!, from);
+      if (n !== -1 && n < from) {
+        // the first search by lookup (a needle missing from the rest of the text would otherwise
+        // be searched to the end on every call of a greedy pattern); later ones in this call run
+        // only to the next occurrence, and the lookup costs more than that for `-` or `.`
+        next[i] = n =
+          n === -2 ? nextOccurrence(text, needles[i]!, from) : text.indexOf(needles[i]!, from);
+      }
       if (n >= 0 && (best < 0 || n < best)) best = n;
     }
     return best;

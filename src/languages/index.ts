@@ -1,7 +1,6 @@
 import type { Grammar } from "../core/grammar";
 import type { TokenStream } from "../core/token";
 import { tokenize } from "../core/tokenize";
-import { tokenizeJs, tokenizeTs } from "../fast/javascript";
 import { JS_TEMPLATE_LANGUAGES, jsTemplates } from "./js-templates";
 import { css } from "./css";
 import { javascript, jsdoc } from "./javascript";
@@ -69,17 +68,15 @@ export function grammarFor(name: string): Grammar | undefined {
 /**
  * Tokenizes `text` as `language`, then runs the after-tokenize hooks Obsidian's Prism has for
  * that language name (js-templates in JavaScript and its relatives, then JSX's plain text): `Prism.highlight`'s tokens.
- * JavaScript's and TypeScript's first stage runs in one pass (src/fast/javascript.ts).
+ * JavaScript and TypeScript go through the engine too: their one-pass first stage
+ * (src/fast/javascript.ts, still exported) has been slower than the engine since the engine's text
+ * index and memos (2026-12: JavaScript 131 vs 115 ms, TypeScript 44 vs 21 ms on their corpora).
  */
 export function tokenizeWithHooks(text: string, grammar: Grammar, language: string): TokenStream {
   const definition = Object.hasOwn(definitions, language) ? definitions[language] : undefined;
   const tokens = definition?.tokenize
     ? definition.tokenize(text, language)
-    : grammar === languages.javascript
-      ? tokenizeJs(text)
-      : grammar === languages.typescript
-        ? tokenizeTs(text)
-        : tokenize(text, grammar);
+    : tokenize(text, grammar);
   if (language === "graphql") graphqlHook(tokens);
   if (JS_TEMPLATE_LANGUAGES.has(language)) {
     jsTemplates(tokens, { grammarFor, tokenizeWithHooks, javascript: languages.javascript! });

@@ -1,6 +1,6 @@
 // SQL as Obsidian has it: prism-sql.js. Token types in Obsidian's order.
 import { at, isBoundary, isDigit, isSpace, isWord } from "../core/chars";
-import type { Grammar, Matcher } from "../core/grammar";
+import type { Grammar, Match, Matcher } from "../core/grammar";
 import { oneOf } from "../core/match";
 import { memo, nextBlockClose, nextLineEnd, nextOccurrence } from "../core/textindex";
 import { SQL_KEYWORDS } from "./sql-keywords";
@@ -135,28 +135,58 @@ export function quotedEnd(text: string, i: number, q: string): number {
   return close >= 0 ? close : lastDoubled >= 0 ? lastDoubled + 1 : -1;
 }
 
-/** `(^|[^@\\])` + a quoted text in one of `quotes` */
+/**
+ * `(^|[^@\\])` + a quoted text in one of `quotes`. Only a quote can start one, so the search goes
+ * from quote to quote (the regex tries every start in order; the others fail at once). A quote at
+ * `q` needs the character before it at `from` or later and not `@` or `\`, or `q` = 0 = `from`.
+ */
 function quoted(quotes: string): Matcher {
+  const chars = [...quotes];
   return (text, from) => {
-    for (let s = from; s <= text.length; s++) {
-      const tryAt = (q: number): number => {
-        const c = text[q];
-        return c !== undefined && quotes.includes(c) ? quotedEnd(text, q, c) : -1;
-      };
-      if (s === 0) {
-        const end = tryAt(0);
-        if (end >= 0) return { index: 0, length: end };
-      }
-      if (s < text.length) {
-        const c = text.charCodeAt(s);
-        if (c !== 0x40 && c !== 0x5c) {
-          const end = tryAt(s + 1);
-          if (end >= 0) return { index: s + 1, length: end - s - 1 };
+    // the next quote of each kind at or after a position
+    const next = chars.map((c) => text.indexOf(c, from));
+    for (;;) {
+      let q = -1;
+      let k = -1;
+      for (let j = 0; j < next.length; j++) {
+        if (next[j]! >= 0 && (q < 0 || next[j]! < q)) {
+          q = next[j]!;
+          k = j;
         }
       }
+      if (q < 0) return null;
+      next[k] = text.indexOf(chars[k]!, q + 1);
+      if (q === 0 ? from !== 0 : q - 1 < from) continue;
+      if (q > 0) {
+        const b = text.charCodeAt(q - 1);
+        if (b === 0x40 || b === 0x5c) continue;
+      }
+      const end = quotedEnd(text, q, chars[k]!);
+      if (end >= 0) return { index: q, length: end - q };
     }
-    return null;
   };
+}
+
+/**
+ * The first word start at or after `from` (a word character with no word character before it)
+ * whose `at` gives a match; the rest of each word is skipped (`\b` can't hold inside a word).
+ */
+function atWordStarts(
+  text: string,
+  from: number,
+  at: (s: number, c: number) => Match | null,
+): Match | null {
+  const n = text.length;
+  for (let s = from; s < n; s++) {
+    const c = text.charCodeAt(s);
+    if (!isWord(c)) continue;
+    if (s === 0 || !isWord(text.charCodeAt(s - 1))) {
+      const m = at(s, c);
+      if (m) return m;
+    }
+    while (s + 1 < n && isWord(text.charCodeAt(s + 1))) s++;
+  }
+  return null;
 }
 
 /** `^`|`$` */
@@ -184,52 +214,61 @@ const FUNCTIONS = [
   "ucase",
 ];
 
-/** `\b(?:AVG|…|UCASE)(?=\s*\()` (i flag) */
-const fn: Matcher = (text, from) => {
-  for (let s = from; s < text.length; s++) {
-    const c = lower(text.charCodeAt(s));
-    if (c < 0x61 || c > 0x7a || !isBoundary(text, s)) continue;
-    for (const f of FUNCTIONS) {
+/** Words (lower case) by their first letter, in the regex's order; every one starts with a-z. */
+function byFirstLetter(list: readonly string[]): Array<readonly string[] | undefined> {
+  const by: string[][] = [];
+  for (const w of list) (by[w.charCodeAt(0)] ??= []).push(w);
+  return by;
+}
+
+const FUNCTIONS_BY_FIRST = byFirstLetter(FUNCTIONS);
+
+/**
+ * `\b(?:AVG|…|UCASE)(?=\s*\()` (i flag). Every name starts with a letter, so only word starts can
+ * match (a `\b` before a letter is a word start).
+ */
+const fn: Matcher = (text, from) =>
+  atWordStarts(text, from, (s, c) => {
+    const candidates = FUNCTIONS_BY_FIRST[lower(c)];
+    if (!candidates) return null;
+    for (const f of candidates) {
       if (!startsWithI(text, f, s)) continue;
       let k = s + f.length;
       while (k < text.length && isSpace(text.charCodeAt(k))) k++;
       if (is(text, k, "(")) return { index: s, length: f.length };
     }
-  }
-  return null;
-};
+    return null;
+  });
 
 // the keywords by first letter, in the regex's order
-const KEYWORDS_BY_FIRST = new Map<number, string[]>();
-for (const k of SQL_KEYWORDS) {
-  const c = k.charCodeAt(0);
-  KEYWORDS_BY_FIRST.set(c, [...(KEYWORDS_BY_FIRST.get(c) ?? []), k]);
-}
+const KEYWORDS_BY_FIRST = byFirstLetter(SQL_KEYWORDS);
 
-/** `\b(?:KEYWORDS)\b` (i flag): the first keyword, in the regex's order, ending at a `\b`. */
-const keyword: Matcher = (text, from) => {
-  for (let s = from; s < text.length; s++) {
-    const candidates = KEYWORDS_BY_FIRST.get(lower(text.charCodeAt(s)));
-    if (!candidates || !isBoundary(text, s)) continue;
+/**
+ * `\b(?:KEYWORDS)\b` (i flag): the first keyword, in the regex's order, ending at a `\b`. Every
+ * keyword starts with a letter: only word starts can match.
+ */
+const keyword: Matcher = (text, from) =>
+  atWordStarts(text, from, (s, c) => {
+    const candidates = KEYWORDS_BY_FIRST[lower(c)];
+    if (!candidates) return null;
     for (const k of candidates) {
       if (startsWithI(text, k, s) && isBoundary(text, s + k.length))
         return { index: s, length: k.length };
     }
-  }
-  return null;
-};
+    return null;
+  });
 
-/** `\b(?:FALSE|NULL|TRUE)\b` (i flag) */
-const boolean: Matcher = (text, from) => {
-  for (let s = from; s < text.length; s++) {
-    if (!isBoundary(text, s)) continue;
-    for (const w of ["false", "null", "true"]) {
+const BOOLEANS_BY_FIRST = byFirstLetter(["false", "null", "true"]);
+
+/** `\b(?:FALSE|NULL|TRUE)\b` (i flag): only word starts can match. */
+const boolean: Matcher = (text, from) =>
+  atWordStarts(text, from, (s, c) => {
+    for (const w of BOOLEANS_BY_FIRST[lower(c)] ?? []) {
       if (startsWithI(text, w, s) && isBoundary(text, s + w.length))
         return { index: s, length: w.length };
     }
-  }
-  return null;
-};
+    return null;
+  });
 
 const isHex = (c: number) => isDigit(c) || (lower(c) >= 0x61 && lower(c) <= 0x66);
 
@@ -277,31 +316,63 @@ const WORD_OPERATORS = [
   "xor",
 ];
 
-/** prism-sql.js's operator alternatives at `s`: the length, or 0. */
-function operatorLength(text: string, s: number): number {
-  const c = text[s]!;
-  if ("-+*/=%^~".includes(c)) return 1;
-  const n = text[s + 1];
-  if (c === "&") return n === "&" ? 2 : 1;
-  if (c === "|") return n === "|" ? 2 : 1;
-  if (c === "!") return n === "=" ? 2 : 1;
-  if (c === "<") {
-    if (n === "=") return text[s + 2] === ">" ? 3 : 2;
-    return n === "<" || n === ">" ? 2 : 1;
-  }
-  if (c === ">") return n === ">" || n === "=" ? 2 : 1;
-  if (isBoundary(text, s)) {
-    for (const w of WORD_OPERATORS) {
-      if (startsWithI(text, w, s) && isBoundary(text, s + w.length)) return w.length;
+const WORD_OPERATORS_BY_FIRST = byFirstLetter(WORD_OPERATORS);
+
+/** prism-sql.js's symbol operators at `s` (character `c`): the length, or 0. */
+function symbolLength(text: string, s: number, c: number): number {
+  switch (c) {
+    case 0x2d: // - + * / = % ^ ~
+    case 0x2b:
+    case 0x2a:
+    case 0x2f:
+    case 0x3d:
+    case 0x25:
+    case 0x5e:
+    case 0x7e:
+      return 1;
+    case 0x26: // &
+      return at(text, s + 1) === 0x26 ? 2 : 1;
+    case 0x7c: // |
+      return at(text, s + 1) === 0x7c ? 2 : 1;
+    case 0x21: // !
+      return at(text, s + 1) === 0x3d ? 2 : 1;
+    case 0x3c: {
+      // <
+      const n = at(text, s + 1);
+      if (n === 0x3d) return at(text, s + 2) === 0x3e ? 3 : 2;
+      return n === 0x3c || n === 0x3e ? 2 : 1;
     }
+    case 0x3e: {
+      // >
+      const n = at(text, s + 1);
+      return n === 0x3e || n === 0x3d ? 2 : 1;
+    }
+    default:
+      return 0;
   }
-  return 0;
 }
 
+/**
+ * prism-sql.js's operator alternatives, leftmost: a symbol anywhere, or a word operator at a word
+ * start (they all start with a letter; a `\b` before a letter is a word start). Inside a word there
+ * is neither, so the rest of a word is skipped.
+ */
 const operator: Matcher = (text, from) => {
-  for (let s = from; s < text.length; s++) {
-    const length = operatorLength(text, s);
-    if (length) return { index: s, length };
+  const n = text.length;
+  for (let s = from; s < n; s++) {
+    const c = text.charCodeAt(s);
+    if (!isWord(c)) {
+      const length = symbolLength(text, s, c);
+      if (length) return { index: s, length };
+      continue;
+    }
+    if (s === 0 || !isWord(text.charCodeAt(s - 1))) {
+      for (const w of WORD_OPERATORS_BY_FIRST[lower(c)] ?? []) {
+        if (startsWithI(text, w, s) && isBoundary(text, s + w.length))
+          return { index: s, length: w.length };
+      }
+    }
+    while (s + 1 < n && isWord(text.charCodeAt(s + 1))) s++;
   }
   return null;
 };
