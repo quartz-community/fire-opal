@@ -74,12 +74,21 @@ Each bug was planted alone in a copy of `mongodb.ts`, then the suite
 | escape rule: a backslash in a quoted property takes only `\r` of `\r\n`               | `property[0]`, random tokens (all three)                             |
 | case folding: the top-level part takes lower-case letters only (no `i`)               | `string[0] > url[0]`, random tokens (all three)                      |
 | line terminators/whitespace: `(?=\s*:)` skips only space, tab, `\n`, `\r`             | `property[0]`, random tokens (all three)                             |
+| host characters: `isHostChar` drops `~`                                               | `string[0] > url[0]`, random tokens (all three), after adding pieces |
+| quantifier bound: the host takes up to 257 characters (`r - a <= 256`)                | `string[0] > url[0]`, random tokens (all three), after adding pieces |
 
 The backtracking plant survived at first: no piece had a host whose last dot fails and an
 earlier one works. `"http://a.b.c_"`, `"http://a.com.cdefghi/x"` and `'http://h.io.x_y'` were
 added; it is caught with them, and the suite is green without the plant. The `entity` plant is
 caught only by the matcher test: whole tokenizing never searches a string's inside from
 anywhere but the string's start.
+
+A reviewer's two plants survived at first too. No piece put `~` in a host (`"http://a~b.c"`: Prism
+gives a url, the plant none), and the long hosts (255 and 256 `a`s, then `.b`) end the same with a
+257-character host, as the path takes back what the host misses. `"http://a~b.c"`,
+`'http://a+b~c%d#e=f@g-h.io'`, `"https://~1.2.3.4Z"` and hosts of 257 and 300 `a`s and of 256 `a`s
+then `~` (a `.` only after the 256th character: no url in Prism) were added; both plants are
+caught with them.
 
 ## Growth
 
@@ -148,11 +157,33 @@ hosts, `"1.1.1.1.1…`): all linear.
    (`` `${ `` 64k → 256k → 1M: 21, 156, 1,768 ms) and in Prism (`` `${": `` 4k / 16k: 5.2 / 53
    ms). It is JavaScript's matcher, so it is not fixed here.
 
+4. **Quoted properties and strings, no template string** (MongoDB's own cascade): the greedy
+   quoted `property` and the greedy `string` take turns. In `'a":` repeated, `property` takes
+   `":'a"` (a quote, then `:`), the string `'a":'` that starts before it swallows it, and the
+   rematch finds the next `property` one unit further on, to the end of the text. Prism is
+   quadratic here and so are we: the time is in the engine's token-list walk (`matchGrammar`,
+   Prism's algorithm), not in a matcher (in a profile of `'a":` at 16k no matcher comes near it).
+   Our JavaScript is linear on the same inputs (it has no `property`), so a fix needs a
+   single-pass stage for MongoDB, as in case 2. Tokens are Prism's (parity holds). Times from the
+   review (wall clock, best of two):
+
+   | Input     | ours 4k / 16k / 64k     | Prism 4k / 16k  |
+   | --------- | ----------------------- | --------------- |
+   | `'a":`    | 104 / 2,219 / 40,111 ms | 858 / 34,700 ms |
+   | `"""':`   | 63 / 1,130 / 26,316 ms  | 498 / 26,640 ms |
+   | `'''": `  | 55 / 900 / 19,282 ms    | 338 / 18,912 ms |
+   | `"$gt': ` | 134 / 1,881 / 22,112 ms | 306 / 12,230 ms |
+
+   Measured again here (wall clock, best of two, 4k / 16k): 100 / 1,476, 57 / 1,018, 40 / 695
+   and 30 / 472 ms. The template-quote inputs ` ```' ` and ` ```" ` belong to case 1
+   (here 125 / 2,865 and 128 / 2,651 ms; in the review 64k took 86 and 70 s, Prism at 16k 77
+   and 50 s), growing like `` `" ``.
+
 ## Speed
 
 From `check-language` (188 files, 1.27M characters; same process, alternating):
 `{"coldMs":{"ours":842.3,"prism":397.1},"warmMs":{"ours":450.3,"prism":312.1},"warmRatio":1.44}`
-(an earlier run: warm 552.5 / 388.1 ms, 1.42).
+(earlier runs: warm 552.5 / 388.1 ms, 1.42; 273.1 / 201.8 ms, 1.35).
 The engine runs every pattern (no single-pass stage), so MongoDB is slower than our JavaScript on
 the same files.
 
@@ -166,5 +197,6 @@ the same files.
   Prism's 6 fixtures that makes 188 files. GitHub code search for `db.getCollection(` would give
   real scripts.
 - The quadratic cases above are Prism's own cascades. Cases 2 and 3 come from the engine and
-  JavaScript's matchers, not from this module. Fixing case 2 needs a single-pass stage for
-  MongoDB (or a JavaScript stage that knows `property`).
+  JavaScript's matchers, not from this module; case 4 from the engine's token-list walk on
+  MongoDB's grammar (its matchers are linear there). Fixing case 2 or 4 needs a single-pass stage
+  for MongoDB (or a JavaScript stage that knows `property`).

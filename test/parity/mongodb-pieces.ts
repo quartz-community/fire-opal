@@ -97,9 +97,17 @@ export const PIECES = [
     '"http://a.b.c_"',
     '"http://a.com.cdefghi/x"',
     "'http://h.io.x_y'",
+    // every host character that isn't a word character (`-@:%.+~#=`), and around a number
+    '"http://a~b.c"',
+    "'http://a+b~c%d#e=f@g-h.io'",
+    '"https://~1.2.3.4Z"',
   ),
   `"http://${"a".repeat(255)}.b"`,
   `"http://${"a".repeat(256)}.b"`,
+  // a host longer than 256 characters whose only `.` comes after the 256th: no url
+  `"http://${"a".repeat(257)}.b"`,
+  `"http://${"a".repeat(256)}~.b"`,
+  `"http://${"a".repeat(300)}.com/x"`,
   `"http://${"a.".repeat(140)}com"`,
   // strings with IPv4 addresses: every octet form, out of range, with word characters around
   ...weight(
