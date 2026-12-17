@@ -108,7 +108,22 @@ the two runs' keys never meet.
 
 ## Growth
 
-`check-language.ts`' growth search (650 inputs) flags nothing. Its first run flagged
+`check-language.ts`' growth search (650 inputs) flags nothing on a quiet machine. On a loaded one
+(the last run) it flagged three, all linear when re-timed at 4k, 16k, 64k and 256k characters:
+
+| Unit repeated                        | Ours (4k, 16k, 64k, 256k) | Prism (4k, 16k, 64k, 256k) |
+| ------------------------------------ | ------------------------- | -------------------------- |
+| `-down->[o->`                        | 6.8, 9.9, 22.9, 118 ms    | 2.1, 1.6, 12.5, 66 ms      |
+| LF `notes ` LF `==a==`               | 4.5, 7.9, 19.3, 74 ms     | 0.7, 0.7, 2.9, 11 ms       |
+| LF `@startuml` LF `"a bwhile` LF `(` | 1.6, 3.3, 16.1, 69 ms     | 2.5, 19.8, 330, 10,969 ms  |
+
+The last is quadratic in Prism (each string swallows the next delimiter and the rematch searches
+to the end) and is a growth test. The second is linear but about 7 times slower than Prism: one
+divider per two lines leaves a fragment per line, and each of the patterns that aren't greedy
+pays a fixed cost per fragment (lookups through `located`) where Prism's regexes run natively.
+The corpus speed below is within 2x.
+
+The first run flagged
 `"\n  !define $v %page% x"` at 9.9x and 5 ms; re-timed at 4k, 16k and 64k characters it was
 2.0, 2.7 and 5.3 ms (Prism 0.6, 0.7, 2.3 ms): timer noise.
 
