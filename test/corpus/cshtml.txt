@@ -1,0 +1,3 @@
+# Razor files on this machine: none found (/nix/store, /usr/share, ~ searched for .cshtml and
+# .razor). The corpus is the GitHub files in test/corpus/github.json (Razor views, Razor pages,
+# Blazor components) and Prism's fixtures; RosettaCode has no Razor solutions.
