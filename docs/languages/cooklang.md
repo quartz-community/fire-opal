@@ -47,12 +47,20 @@ Each planted alone from a saved copy (restored with `cp`); every one was caught:
 | `--` comment ends only at `\n` (line terminators)                                  | 4            |
 | timer unit: `\s*` stops at U+00A0                                                  | 4            |
 | timer unit compared case-insensitively (case folding)                              | 4            |
+| one-word name: range from U+0081, not U+0080 (lower edge of `\x80-￿`; review)      | 5            |
 
 The case-folding plant survived at first: no piece had an upper-case unit. The pieces now have
 `%H`, `%Min`, `~{2%H}`, `~{5%MINUTES}`, `~{1% Hrs}`, `H`, `M`, and it is caught. The lookbehind
 plant fails only the matcher's own test against its regex (which searches from every position):
 in a tokenize the amount matcher runs first in its group, on the whole `{…}` from 0, so a start
 one before `from` never arises in token streams.
+
+A review planted the U+0081 bug and it survived: no piece held U+0080 (Prism makes `#\u0080` a
+`cookware-group`, `#\u007f` plain text). The pieces now have `#\u0080`, `@\u0080`,
+`~\u0080{1}`, `#a\u0080b`, `\u007f`, `#\u007f`, `@\u007f`, and it is caught (5 tests). The
+review's adversarial run (~90k crafted inputs and 9k corpus mutations against `oracleTokens`)
+found no token differences, and its growth timings (62 units, 4k-256k) found nothing
+superlinear beyond what is described below.
 
 ## Growth
 
