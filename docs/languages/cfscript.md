@@ -50,6 +50,13 @@ Each bug was planted alone in a copy of `cfscript.ts`, the suite
 | whitespace rule: a name can't start with whitespace above U+009F (`isIdStart`)        | `function-variable[0]`, random tokens (all four)       |
 | whitespace rule: the memoized `\s*` before `[=:]` takes only ASCII space, tab, CR, LF | `function-variable[0]`, random tokens (all four)       |
 | line-terminator rule: an annotation's `[^.]` doesn't take a line break                | `comment[0] > annotation[0]`, random tokens (all four) |
+| range edge: a name's first character stops below U+FFFF (`c < 0xffff`)                | `function-variable[0]`, random tokens (all four)       |
+| memo: the lookahead after `=` / `:` is not memoized (the version before the fix)      | the shaped growth tests (time only; tokens alike)      |
+
+A review then planted six more (`parensEnd` one nesting level deeper, the `spaceEnd` memo without
+U+FEFF, `!>` as one operator, the annotation's lookbehind edge `>` for `>=`, the keyword's
+`(?!\s*=)` with ASCII whitespace only, and the U+FFFF edge above); all but the U+FFFF edge were
+caught. The pieces `\uffff = function`, `\uffff` and `x\uffff = function` now catch it.
 
 "Random tokens (all four)" is random input, random input with other whitespace, the `cfc` alias
 and long random input. The lookbehind-edge plant can't show in tokens: the block comment comes
@@ -92,13 +99,44 @@ A later `check-language` growth search flagged 2 of 689 inputs (the final run: 0
 a token per character pair, the collector decides); `>` + 70 spaces + `= function\r\n`: 1.4 /
 0.3, 1.8 / 0.6, 3.8 / 1.2, 11.3 / 4.2 at 4k / 16k / 64k / 256k.
 
+A review found a fourth quadratic input, not one unit repeated: a run of U+00A0 (each a
+one-character name) before one `=` or `:` whose lookahead scans far. The `\s*` before `[=:]` was
+memoized, but everything after the `=` (the `\s*`, the parameter list, the name, the `\s*` before
+`=>`) was scanned again for every name in the run. It doesn't depend on the name, so it is now
+memoized per position after the `=` / `:` (`cfscript-value`). Tokens matched Prism's before and
+after. Ours / Prism, ms, at n = 4k / 16k / 64k (the reviewer's measurements before; ours after, one
+run each, single process):
+
+| Input (A = U+00A0)    | before                                 | after (ours)       |
+| --------------------- | -------------------------------------- | ------------------ |
+| A^n `=` spaces^n `x`  | 55.7 / 45.2, 343 / 559, 8,140 / 15,260 | 6.6 / 20.6 / 73.8  |
+| A^n `=(` `a`^n `)`    | 44.6 / 86.6, 605 / 628, 8,107 / 17,641 | 5.7 / 23.6 / 80.4  |
+| A^n `=b` spaces^n `x` | 40.6 / 16.2, 714 / 247, 8,600 / 5,854  | 5.0 / 27.3 / 108.2 |
+
+Rematch cascades and unclosed or repeated constructs the review probed were linear here, several
+of them quadratic in Prism (`"//'` 5.8 ms ours / 97 ms Prism at 16k, `"a\\` 13 / 248 ms,
+`'*/'/*` 3.8 / 31 ms).
+
+The `check-language` run after that fix flagged `f = ((a)) =>'//'/**/` (ours 11.4x, Prism 13.5x for
+4x the text). It is quadratic in Prism's algorithm itself, as Prism is, and the core of it is
+`'//'/**/` repeated on one line (ours, ms: 150 / 3,343 at 8k / 32k): the block comments come
+first, the line comment in the first string swallows every token to the end of the line, the
+string then swallows that comment, and the rematch after the string reaches the end of the text,
+so every `/**/` after it is made again, for each string in turn. The tokens made grow with the
+square of the text, so no matcher change helps (like JSON's `/*/*"a` in AGENTS.md's known cases).
+`f = ((a)) =>'//'/**/` (ours / Prism, ms): 7.1 / 9.1, 89.4 / 69.2, 1,671 / 1,211 at 4k / 16k /
+64k; ours 44,691 at 256k.
+
 `test/parity/cfscript.test.ts` has `growth()` cases for the three fixed inputs and three more
-where Prism is quadratic (`'/*'`, `"'//`, `1e5`). No input is known where ours is superlinear.
+where Prism is quadratic (`'/*'`, `"'//`, `1e5`), and shaped growth tests (with Prism's tokens at
+small sizes) for the run of names before `=` / `:`. No input is known where ours is superlinear
+and Prism is not; the one quadratic input known here is Prism's own rematch cascade (above).
 
 ## Speed
 
 From `check-language` (156 files, 1.37M characters; same process, alternating):
-`{"coldMs":{"ours":220.8,"prism":158.2},"warmMs":{"ours":84.8,"prism":78.5},"warmRatio":1.08}`.
+`{"coldMs":{"ours":168.2,"prism":110.8},"warmMs":{"ours":76.9,"prism":68.5},"warmRatio":1.12}`
+(after the review fix; before it 1.05 to 1.08).
 
 ## For a reviewer
 

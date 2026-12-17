@@ -109,6 +109,10 @@ export const PIECES = [
   "\u2028f = function",
   "\ufefff = function",
   "\u3000 = function",
+  // the end of the first character's range (`\xA0-\uFFFF`)
+  "\uffff = function",
+  "\uffff",
+  "x\uffff = function",
   "\ud835\udc9c = function",
   "f = \ud835\udc9c =>",
   "\u0085f = function",
@@ -306,6 +310,10 @@ export const PIECES = [
   // long runs (memoized scans record after 64 steps, on texts of 256 characters or more)
   "\u00a0".repeat(70) + "= function",
   " ".repeat(70) + ": x =>",
+  // the lookahead after `=` / `:` (memoized per position) reached from a run of names
+  "\u00a0".repeat(70) + "= (a) =>",
+  "\u00a0".repeat(70) + ":" + " ".repeat(70) + "x =>",
+  "\u00a0".repeat(70) + "=b" + " ".repeat(70) + "=>",
   "f" + " ".repeat(70) + "= function",
   "/* " + "@a.b ".repeat(20) + "*/",
 ];

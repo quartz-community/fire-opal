@@ -120,10 +120,27 @@ function arrowAfter(text: string, i: number): boolean {
  * the `\b` before `function` holds (a `=`, `:` or whitespace precedes it).
  */
 function functionValueAfter(text: string, i: number): boolean {
-  let k = spaceEnd(text, i);
+  const k = spaceEnd(text, i);
   const c = at(text, k);
-  if (c !== 0x3d && c !== 0x3a) return false;
-  k = skipSpace(text, k + 1);
+  return (c === 0x3d || c === 0x3a) && valueAfter(text, k + 1);
+}
+
+/**
+ * `\s*(?:\bfunction\b|(?:\((?:[^()]|\([^()]*\))*\)|IDENT)\s*=>)` at `k` (right after the `=` or
+ * `:`). Memoized per position: it doesn't depend on the name before, and a run of names (U+00A0
+ * repeated) reaches the same `=` from each of them.
+ */
+function valueAfter(text: string, k: number): boolean {
+  const known = memo(text, "cfscript-value")();
+  const r = known?.get(k);
+  if (r !== undefined) return r === 1;
+  const result = valueAt(text, skipSpace(text, k));
+  known?.set(k, result ? 1 : 0);
+  return result;
+}
+
+/** `\bfunction\b|(?:\((?:[^()]|\([^()]*\))*\)|IDENT)\s*=>` at `k`. */
+function valueAt(text: string, k: number): boolean {
   if (text.startsWith("function", k) && isBoundary(text, k + 8)) return true;
   const p = parensEnd(text, k);
   if (p >= 0) return arrowAfter(text, p);
