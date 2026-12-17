@@ -6,6 +6,7 @@ import { definition as lang_ada } from "./ada";
 import { definition as lang_apacheconf } from "./apacheconf";
 import { definition as lang_apl } from "./apl";
 import { definition as lang_applescript } from "./applescript";
+import { definition as lang_armasm } from "./armasm";
 import { definition as lang_arturo } from "./arturo";
 import { definition as lang_asciidoc } from "./asciidoc";
 import { definition as lang_autohotkey } from "./autohotkey";
@@ -188,6 +189,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["apacheconf"], definition: lang_apacheconf },
   { names: ["apl"], definition: lang_apl },
   { names: ["applescript"], definition: lang_applescript },
+  { names: ["armasm", "arm-asm"], definition: lang_armasm },
   { names: ["arturo", "art"], definition: lang_arturo },
   { names: ["asciidoc", "adoc"], definition: lang_asciidoc },
   { names: ["autohotkey"], definition: lang_autohotkey },
