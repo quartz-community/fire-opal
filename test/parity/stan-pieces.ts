@@ -29,6 +29,9 @@ const BASE = [
   "2.5i",
   "1.5ix",
   "3I",
+  "2İ",
+  "1.5e3İ",
+  "1İ5",
   ".5",
   ".5e2",
   ".5_1",
@@ -83,6 +86,8 @@ const BASE = [
   '"\\n"',
   '"tab\there"',
   '"é"',
+  '"a\x7fb"',
+  '"\x7f"',
   '""',
   '"unclosed',
   "\\",
@@ -243,6 +248,9 @@ const RARE = [
   ".5i",
   "1.5e",
   "1.x",
+  '"a\x7fb"',
+  "2İ",
+  "1.5e3İ",
 ];
 
 export const PIECES = [...BASE, ...RARE, ...RARE, ...RARE];

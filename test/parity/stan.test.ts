@@ -17,5 +17,10 @@ describe("stan: linear growth", () => {
     "an unclosed /* then a quote": '/*"',
     "escaped quotes before //": '"\\"//',
     "strings holding // on one line": '"//"; ',
+    "an escaped quote before #": '"\\"#',
+    "a string holding a tab before #": '"\t"#',
+    "a non-ASCII string before //": '"é"//',
+    "an assignment of // before <": 'x="//"<',
+    "strings holding # then /*": '"#"/*',
   });
 });
