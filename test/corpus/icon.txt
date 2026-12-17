@@ -1,0 +1,2 @@
+# Icon source files on this machine: none found (no *.icn under /nix/store, /usr/share or ~,
+# December 2026). The corpus is RosettaCode's Icon solutions (300 of 750) and Prism's fixtures.
