@@ -29,7 +29,8 @@ others.
   between is `property` (`[-\w]+`).
 - **`TLIST` has two item forms**: a list of `"…"` items, or one range `"a"-"b"`; both share the
   first item, and the range needs its `-` right after that first item (`TLIST(A1,"1","2"-"3")`
-  is no tlist). `TLIST` needs no boundary before it (`XTLIST(A1)` has one).
+  is no tlist), with no space before it (`TLIST(A,"1" -"2")` is no tlist), while the list form
+  allows spaces before every `,` (`TLIST(A1, "1" , "2")` is one). `TLIST` needs no boundary before it (`XTLIST(A1)` has one).
 - **Numbers need a space or the start before them and a space or the end after them**
   (`(^|\s)…(?!\S)`): `1.` and `1a` and `-4` are no numbers; `12.34.5` none either (the digits
   can't give anything back usefully: the fraction is taken or the `.` stays where `(?!\S)`
@@ -49,6 +50,17 @@ pieces needed adding:
 | sub-key `)` punctuation anywhere, not only at the end (`\)$`: an anchor rule)             | `keyword[0] > sub-key[0] > punctuation[0]`                        |
 | key names accept lower case (case rule: `[-A-Z\d]`)                                       | `keyword[0]`, `keyword[0] > keyword[0]`, random input, real files |
 | the `=` lookahead skips only ASCII spaces (line-terminator / `\s` rule)                   | `keyword[0]`, random input with other whitespace, long input      |
+
+An independent review planted eight more; six were caught. Two survived, and pieces were added
+until the suite caught them (both are real differences, not equivalent):
+
+| Bug                                                                          | Pieces added                                            | Caught by                                        |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------ |
+| C: tlist's range accepts spaces before `-` (`"1" -"2"`)                      | `TLIST(A,"1" -"2")`, `TLIST(A, "1"\t-"2" )`, `" -"`     | `tlist[0]`, random input (all kinds), `px` alias |
+| H: tlist's item loop without `\s*` before later commas (`listEnd(…, false)`) | `TLIST(A1, "1" , "2")`, `TLIST(A1,"1","2" ,"3")`, `" ,` | `tlist[0]`, random input (all kinds), `px` alias |
+
+The earlier pieces only put a space before the first item's comma (checked outside the item
+loop) and never between an item and `-`.
 
 (The grammar has no escapes: `"[^"]*"` ends at the next quote, backslashes or not.)
 
