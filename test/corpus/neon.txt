@@ -1,0 +1,15 @@
+# NEON files on this machine (phpstan and composer configurations in /nix/store)
+/nix/store/i0sb7p66b7ynk0vrpirbqvbyppr26gah-phpactor-2026.07.22.0/share/php/phpactor/vendor/composer/pcre/extension.neon
+/nix/store/i0sb7p66b7ynk0vrpirbqvbyppr26gah-phpactor-2026.07.22.0/share/php/phpactor/vendor/dantleech/invoke/phpstan.neon
+/nix/store/i0sb7p66b7ynk0vrpirbqvbyppr26gah-phpactor-2026.07.22.0/share/php/phpactor/vendor/dantleech/object-renderer/phpstan.neon
+/nix/store/i0sb7p66b7ynk0vrpirbqvbyppr26gah-phpactor-2026.07.22.0/share/php/phpactor/vendor/phpactor/amp-fswatch/phpstan.neon
+/nix/store/i0sb7p66b7ynk0vrpirbqvbyppr26gah-phpactor-2026.07.22.0/share/php/phpactor/vendor/phpactor/class-to-file/phpstan-baseline.neon
+/nix/store/i0sb7p66b7ynk0vrpirbqvbyppr26gah-phpactor-2026.07.22.0/share/php/phpactor/vendor/phpactor/class-to-file/phpstan.neon
+/nix/store/i0sb7p66b7ynk0vrpirbqvbyppr26gah-phpactor-2026.07.22.0/share/php/phpactor/vendor/phpactor/container/phpstan-baseline.neon
+/nix/store/i0sb7p66b7ynk0vrpirbqvbyppr26gah-phpactor-2026.07.22.0/share/php/phpactor/vendor/phpactor/container/phpstan.neon
+/nix/store/i0sb7p66b7ynk0vrpirbqvbyppr26gah-phpactor-2026.07.22.0/share/php/phpactor/vendor/phpactor/map-resolver/phpstan-baseline.neon
+/nix/store/i0sb7p66b7ynk0vrpirbqvbyppr26gah-phpactor-2026.07.22.0/share/php/phpactor/vendor/phpactor/map-resolver/phpstan.neon
+/nix/store/i0sb7p66b7ynk0vrpirbqvbyppr26gah-phpactor-2026.07.22.0/share/php/phpactor/vendor/phpactor/phly-event-dispatcher/phpstan-baseline.neon
+/nix/store/i0sb7p66b7ynk0vrpirbqvbyppr26gah-phpactor-2026.07.22.0/share/php/phpactor/vendor/phpactor/phly-event-dispatcher/phpstan.neon
+/nix/store/i0sb7p66b7ynk0vrpirbqvbyppr26gah-phpactor-2026.07.22.0/share/php/phpactor/vendor/twig/twig/phpstan-baseline.neon
+/nix/store/i0sb7p66b7ynk0vrpirbqvbyppr26gah-phpactor-2026.07.22.0/share/php/phpactor/vendor/twig/twig/phpstan.neon.dist
