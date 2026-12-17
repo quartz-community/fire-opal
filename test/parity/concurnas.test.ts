@@ -36,7 +36,25 @@ describe("Concurnas: tokenizing time grows linearly", () => {
 // swallows, and the rematch runs the earlier patterns over the rest of the text. The engine runs
 // Prism's algorithm step for step, so these stay superlinear, as in Prism (ours grows less): the
 // tokens must be Prism's. No timing test.
-const CASCADES = ["r\"'", 'r"\\"', "a||'", 'a ||"', '"\\||b||', "S'x'@r\"\\\""];
+const CASCADES = [
+  "r\"'",
+  'r"\\"',
+  "a||'",
+  'a ||"',
+  '"\\||b||',
+  "S'x'@r\"\\\"",
+  // found by the review (docs/languages/concurnas.md, "Growth")
+  "r'\\'",
+  "'r\"",
+  "\"r'",
+  "r'\"",
+  'a||"',
+  '"a||',
+  "a||'r\"",
+  "a||\"'r'",
+  "\"{r'",
+  "'{ r\"{",
+];
 
 describe("Concurnas: Prism's rematch cascades", () => {
   for (const unit of CASCADES) {

@@ -63,6 +63,19 @@ run, and the file restored from the copy (`cp`):
 | interpolation: the third level stops at a `{` (backtracking)              | both `interpolation[0]`s, random tokens                                      |
 | function: any whitespace after `def` (line terminators)                   | `function[0]`, random tokens (all kinds)                                     |
 
+The review planted eleven more (non-ASCII before a quote counting as a word character, the `\b`
+before `r` looking only from `from`, `0x.5` needing a hex digit, U+2028 ending langext's `\s*`,
+`@[]` accepted, U+00A0 after `def`, `_` dropped from exponent digits, one memo for both quote
+kinds, `\bs` starting before `from`, U+00A0 in langext's class name, and the one below): all were
+caught but one, which is equivalent:
+
+- interpolation's backslash run stopping at `from` (`while (k > from && …)` instead of `k > 0`).
+  If the run starts at or after `from`, both loops stop at the same `k`. If it starts before
+  `from`, the planted loop stops at `k = from` with a backslash at `from − 1`; whatever the
+  parity, the `{` is then rejected (an odd count is skipped, and otherwise the lookbehind's start
+  `k − 1 = from − 1` lies before `from`), as the real loop rejects it (its `k − 1` lies before
+  `from` too). At `from = 0` the loops are identical. No input tells them apart.
+
 The first run of the suite also failed coverage on `langext[0] > string[0]` (178 of 1,000
 hits): the pattern needs the whole text to be a langext body. Weighted pieces (`||b||`,
 ` || y ||`, …) fixed it.
@@ -93,7 +106,8 @@ punctuation first), and `langext` stops at the first `||` without a close (no la
 **Prism's rematch cascades** (recorded, not fixed): a greedy token ends inside the next unit's
 greedy token, swallows it, and the rematch runs the earlier patterns over the rest of the text,
 once per unit. The engine runs Prism's algorithm step for step, so ours is superlinear too, but
-grows less than Prism (about 4x per doubling against Prism's 6x to 7x). The profile at 16k is the
+grows less than Prism (about 4x to 6x per doubling, i.e. quadratic or a little worse at these
+sizes, against Prism's 6x to 9x). The profile at 16k is the
 engine (`matchGrammar` 32%, garbage collection 25%), not the matchers. Tests check Prism's tokens
 on them (`CASCADES` in the test file), with no timing.
 
@@ -106,16 +120,49 @@ on them (`CASCADES` in the test file), with no timing.
 | `"\\\|\|b\|\|` | langext and strings                                      | 7 / 29 / 122 / 533         | 27 / 171 / 1176 / 7694      |
 | `S'x'@r"\"`    | the growth search's mix of the regex-literal cascade     | 7 / 17 / 70 / 289          | 9 / 54 / 326 / 2541         |
 
-The last three are what `scripts/growth.ts` reports (check-language: 3 of 787 inputs, ours 17x
+The review found ten more units of the same family (all in `CASCADES`; tokens equal Prism's at
+1, 2, 3, 7, 50 and 400 repetitions). Ms at 2k / 4k / 8k / 16k characters, from one run (the
+machine was busy: the reviewer measured up to 2.6x more for both, e.g. `r'\'` ours 6.3 s and
+Prism 31 s at 16k):
+
+| Unit        | Ours 2k / 4k / 8k / 16k ms | Prism 2k / 4k / 8k / 16k ms |
+| ----------- | -------------------------- | --------------------------- |
+| `r'\'`      | 31 / 85 / 410 / 2405       | 48 / 310 / 2013 / 16043     |
+| `'r"`       | 15 / 56 / 365 / 1391       | 50 / 254 / 1398 / 10311     |
+| `"r'`       | 17 / 64 / 243 / 1446       | 45 / 190 / 1633 / 9358      |
+| `r'"`       | 13 / 53 / 245 / 1281       | 35 / 207 / 1325 / 8577      |
+| `a\|\|"`    | 10 / 30 / 120 / 598        | 30 / 157 / 1204 / 8618      |
+| `"a\|\|`    | 8 / 30 / 138 / 1027        | 26 / 157 / 1252 / 9604      |
+| `a\|\|'r"`  | 8 / 46 / 169 / 713         | 19 / 121 / 738 / 4433       |
+| `a\|\|"'r'` | 11 / 46 / 194 / 978        | 24 / 137 / 840 / 7184       |
+| `"{r'`      | 7 / 33 / 122 / 633         | 24 / 99 / 730 / 4858        |
+| `'{ r"{`    | 3 / 13 / 57 / 218          | 9 / 46 / 290 / 1973         |
+
+The worst, `r'\'`, is the slowest input recorded here: ours 2.4 / 12.0 / 47.2 s at 16k / 32k /
+64k characters (`'{ r"{`: 0.23 / 1.1 / 5.1 s; the reviewer: Prism 121 s at 64k). Like the others
+it is the mirror of `r"\"` (a string ending inside the next regex literal), with a backslash
+escaping the closing quote so that every unit's string ends one unit later.
+
+The last three of the first table are what `scripts/growth.ts` reports (check-language: 3 of 787 inputs, ours 17x
 to 27x, Prism 42x to 54x); the first three were found by hand probes. Other hand probes (string
 openers followed by comment openers, unclosed constructs of each kind, `"{` / `"{{` / `"{ {`
 interpolations, `@[`, `def f`, numbers) are linear for both or linear for us where Prism isn't
 (the table above). `"'`, `'"`, `"{x}'"` and `def f` were also measured at 16k / 64k / 256k:
 linear for both (e.g. `"'`: ours 14 / 25 / 95 ms, Prism 22 / 24 / 145 ms).
 
+**Noise in the growth gate.** On a busy machine check-language's growth search can list more
+REVIEW inputs than the three above: the reviewer's run listed 12 others (e.g. `r"a{b}c"` ours
+8.8x, `import'{ "s" }'rr"a"` 13.8x, `R"a"` 9.6x). They take a few milliseconds at 16k, where a
+timer tick or a garbage collection decides the ratio. Measured again at 4k / 16k / 64k / 256k
+characters they are linear (ours: `r"a{b}c"` 7 / 3 / 16 / 73 ms, `import'{ "s" }'rr"a"` 1 / 4 /
+4 / 30 ms, `R"a"` 0 / 2 / 4 / 15 ms; the reviewer measured all 12 at 4k / 16k / 64k: about 4x per
+4x of text). A REVIEW entry under about 50 ms at 16k that is not in the tables above is such
+noise. The final check-language run listed one, `'a\'b'while` (ours 8.7x, 6 ms at 16k); measured
+at 4k / 16k / 64k / 256k it is 11 / 11 / 30 / 118 ms.
+
 ## Speed
 
-`check-language.ts`: 94 files, 527k characters, warm ours 25.8 ms, Prism 20.2 ms (ratio 1.28); cold 79.8 ms against 37.5 ms.
+`check-language.ts`: 94 files, 527k characters, warm ours 50.2 ms, Prism 37.0 ms (ratio 1.36); cold 235 ms against 139 ms (a busy machine: an earlier run gave warm 25.2 against 20.1 ms, ratio 1.25).
 
 ## Corpus
 
