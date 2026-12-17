@@ -1,0 +1,2 @@
+# No PureBasic sources exist on this machine (the only .pb files are protobuf binaries):
+# corpus("purebasic") is RosettaCode's 850 solutions and Prism's fixtures.

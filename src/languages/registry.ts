@@ -139,6 +139,7 @@ import { definition as lang_markup_templating } from "./markup-templating";
 import { definition as lang_plsql } from "./plsql";
 import { definition as lang_processing } from "./processing";
 import { definition as lang_protobuf } from "./protobuf";
+import { definition as lang_purebasic } from "./purebasic";
 import { definition as lang_purescript } from "./purescript";
 import { definition as lang_racket } from "./racket";
 import { definition as lang_reason } from "./reason";
@@ -327,6 +328,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["plsql"], definition: lang_plsql },
   { names: ["processing"], definition: lang_processing },
   { names: ["protobuf"], definition: lang_protobuf },
+  { names: ["purebasic", "pbfasm"], definition: lang_purebasic },
   { names: ["purescript", "purs"], definition: lang_purescript },
   { names: ["racket", "rkt"], definition: lang_racket },
   { names: ["reason"], definition: lang_reason },
