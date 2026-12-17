@@ -1,0 +1,1 @@
+# No Wren sources on this machine (searched /nix/store, /usr/share, ~ for .wren files); RosettaCode's Wren solutions (1,955, of which corpus() takes 300) and Prism's fixtures make the corpus
