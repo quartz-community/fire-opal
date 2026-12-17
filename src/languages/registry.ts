@@ -73,6 +73,7 @@ import { definition as lang_makefile } from "./makefile";
 import { definition as lang_mata } from "./mata";
 import { definition as lang_matlab } from "./matlab";
 import { definition as lang_mermaid } from "./mermaid";
+import { definition as lang_metafont } from "./metafont";
 import { definition as lang_moonscript } from "./moonscript";
 import { definition as lang_nasm } from "./nasm";
 import { definition as lang_nginx } from "./nginx";
@@ -271,6 +272,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["mata"], definition: lang_mata },
   { names: ["matlab"], definition: lang_matlab },
   { names: ["mermaid"], definition: lang_mermaid },
+  { names: ["metafont"], definition: lang_metafont },
   { names: ["moonscript", "moon"], definition: lang_moonscript },
   { names: ["nasm"], definition: lang_nasm },
   { names: ["nginx"], definition: lang_nginx },

@@ -1,0 +1,1 @@
+/nix/store/qv6h6hbydv6yj6mjfi5g96k7vax4gysh-markdownlint-cli2-0.24.0/lib/node_modules/markdownlint-cli2/node_modules/katex/src/fonts/xbbold.mf
