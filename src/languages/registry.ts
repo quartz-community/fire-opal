@@ -14,6 +14,7 @@ import { definition as lang_cmake } from "./cmake";
 import { definition as lang_cobol } from "./cobol";
 import { definition as lang_diff } from "./diff";
 import { definition as lang_docker } from "./docker";
+import { definition as lang_editorconfig } from "./editorconfig";
 import { definition as lang_elixir } from "./elixir";
 import { definition as lang_elm } from "./elm";
 import { definition as lang_erlang } from "./erlang";
@@ -93,6 +94,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["cobol"], definition: lang_cobol },
   { names: ["diff"], definition: lang_diff },
   { names: ["docker", "dockerfile"], definition: lang_docker },
+  { names: ["editorconfig"], definition: lang_editorconfig },
   { names: ["elixir"], definition: lang_elixir },
   { names: ["elm"], definition: lang_elm },
   { names: ["erlang"], definition: lang_erlang },
