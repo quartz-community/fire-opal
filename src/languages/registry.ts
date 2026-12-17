@@ -62,6 +62,7 @@ import { definition as lang_plant_uml } from "./plant-uml";
 import { definition as lang_powerquery } from "./powerquery";
 import { definition as lang_powershell } from "./powershell";
 import { definition as lang_prolog } from "./prolog";
+import { definition as lang_promql } from "./promql";
 import { definition as lang_properties } from "./properties";
 import { definition as lang_python } from "./python";
 import { definition as lang_r } from "./r";
@@ -202,6 +203,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["powerquery", "mscript", "pq"], definition: lang_powerquery },
   { names: ["powershell"], definition: lang_powershell },
   { names: ["prolog"], definition: lang_prolog },
+  { names: ["promql"], definition: lang_promql },
   { names: ["properties"], definition: lang_properties },
   { names: ["python", "py"], definition: lang_python },
   { names: ["r"], definition: lang_r },
