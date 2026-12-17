@@ -71,6 +71,7 @@ import { definition as lang_swift } from "./swift";
 import { definition as lang_tcl } from "./tcl";
 import { definition as lang_toml } from "./toml";
 import { definition as lang_turtle } from "./turtle";
+import { definition as lang_unrealscript } from "./unrealscript";
 import { definition as lang_uri } from "./uri";
 import { definition as lang_verilog } from "./verilog";
 import { definition as lang_vhdl } from "./vhdl";
@@ -200,6 +201,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["tcl"], definition: lang_tcl },
   { names: ["toml"], definition: lang_toml },
   { names: ["turtle", "trig"], definition: lang_turtle },
+  { names: ["unrealscript", "uc", "uscript"], definition: lang_unrealscript },
   { names: ["uri", "url"], definition: lang_uri },
   { names: ["verilog"], definition: lang_verilog },
   { names: ["vhdl"], definition: lang_vhdl },
