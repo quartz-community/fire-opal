@@ -114,6 +114,7 @@ import { definition as lang_vhdl } from "./vhdl";
 import { definition as lang_vim } from "./vim";
 import { definition as lang_visual_basic } from "./visual-basic";
 import { definition as lang_wasm } from "./wasm";
+import { definition as lang_web_idl } from "./web-idl";
 import { definition as lang_wgsl } from "./wgsl";
 import { definition as lang_wolfram } from "./wolfram";
 import { definition as lang_wren } from "./wren";
@@ -308,6 +309,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["vim"], definition: lang_vim },
   { names: ["visual-basic", "vb", "vba"], definition: lang_visual_basic },
   { names: ["wasm"], definition: lang_wasm },
+  { names: ["web-idl", "webidl"], definition: lang_web_idl },
   { names: ["wgsl"], definition: lang_wgsl },
   { names: ["wolfram", "mathematica", "nb", "wl"], definition: lang_wolfram },
   { names: ["wren"], definition: lang_wren },
