@@ -40550,5 +40550,672 @@
         "source/mpz.brs"
       ]
     }
+  ],
+  "hoon": [
+    {
+      "repo": "urbit/urbit",
+      "sha": "e1503d28f5d9d0d5622d74eeb96d19e5c1b2ea56",
+      "paths": [
+        "pkg/arvo/app/acme.hoon",
+        "pkg/arvo/gen/hood/clay/suspend.hoon",
+        "pkg/arvo/gen/spider/tree.hoon",
+        "pkg/arvo/mar/eth-watcher-poke.hoon",
+        "pkg/arvo/ted/aqua/ames.hoon",
+        "pkg/autoprop/sur/sole.hoon",
+        "pkg/base-dev/sur/hood.hoon",
+        "pkg/landscape/lib/dbug.hoon",
+        "pkg/landscape/mar/invite/action.hoon",
+        "pkg/landscape/ted/graph/delete.hoon"
+      ]
+    },
+    {
+      "repo": "yosoyubik/canvas",
+      "sha": "2d9ad2c1a007128379184f63dbacf08423bd0bc2",
+      "paths": [
+        "canvas-desk/app/canvas.hoon",
+        "canvas-desk/lib/canvas.hoon",
+        "canvas-desk/mar/canvas/action.hoon",
+        "canvas-desk/mar/canvas/diff.hoon",
+        "canvas-desk/sur/canvas.hoon"
+      ]
+    },
+    {
+      "repo": "Fang-/suite",
+      "sha": "3f116ddaaebf6d78afb24ac0ed73e946b1475ac8",
+      "paths": [
+        "app/bard.hoon",
+        "app/fafa/webui/tile.hoon",
+        "app/podium.hoon",
+        "lib/fakeid.hoon",
+        "lib/rudder/poke-example.hoon",
+        "pkg/chat-stream/app/chat-stream.hoon",
+        "pkg/face/mar/gossip/rumor.hoon",
+        "pkg/fakeid/lib/fakeid.hoon",
+        "pkg/pals/sur/contacts-0.hoon",
+        "pkg/rumors/sur/pals.hoon"
+      ]
+    },
+    {
+      "repo": "davis68/martian-computing",
+      "sha": "1dda496e14f2bd32d209f77775d3e5f85b412512",
+      "paths": ["resources/pokemon.hoon"]
+    },
+    {
+      "repo": "taalhavras/ucal",
+      "sha": "3c56994bea17a0f57e631a2be46974b7d3c4e7ca",
+      "paths": [
+        "ucal/app/timezone-store.hoon",
+        "ucal/gen/ucal-store/create-calendar.hoon",
+        "ucal/lib/iana/util.hoon",
+        "ucal/lib/ucal/almanac.hoon",
+        "ucal/mar/hoon.hoon",
+        "ucal/mar/language-server/rpc/request.hoon",
+        "ucal/mar/tang.hoon",
+        "ucal/mar/ucal/event-host.hoon",
+        "ucal/mar/ucal/to-subscriber-0.hoon",
+        "ucal/sur/iana/components.hoon"
+      ]
+    },
+    {
+      "repo": "nockchain/jock-lang",
+      "sha": "6d0583c7823392ef43fdd09d9b1b93ee36ce9fec",
+      "paths": [
+        "common/hoon/jib/hoon.hoon",
+        "crates/jockc/hoon/lib/wrapper.hoon",
+        "crates/jockt/hoon/lib/test.hoon",
+        "crates/jockt/hoon/tests/lib/baby.hoon",
+        "crates/jockt/hoon/tests/lib/comparator.hoon",
+        "crates/jockt/hoon/tests/lib/example-atom.hoon",
+        "crates/jockt/hoon/tests/lib/if-else.hoon",
+        "crates/jockt/hoon/tests/lib/inline-lambda-call.hoon",
+        "crates/jockt/hoon/tests/lib/lists-indexing.hoon",
+        "crates/jockt/hoon/tests/lib/multi-limb.hoon"
+      ]
+    },
+    {
+      "repo": "jackfoxy/obelisk",
+      "sha": "1ae8255192edc9f73873cd9ae830f2e538898143",
+      "paths": [
+        "desk/app/obelisk-web.hoon",
+        "desk/lib/math.hoon",
+        "desk/lib/scry.hoon",
+        "desk/lib/urui-http.hoon",
+        "desk/mar/ico.hoon",
+        "desk/mar/tab.hoon",
+        "desk/sur/obelisk.hoon",
+        "desk/tests/lib/foreign-key.hoon",
+        "desk/tests/lib/parse-alter.hoon",
+        "desk/tests/lib/scalars/inline.hoon"
+      ]
+    },
+    {
+      "repo": "dozreg-toplud/urwasm",
+      "sha": "03383d68873c16f1aedd8ab5beb6e9b221b863f8",
+      "paths": [
+        "desk/gen/gzip-decode.hoon",
+        "desk/gen/wat-parser-old.hoon",
+        "desk/lib/strandio.hoon",
+        "desk/lib/wasm/parser.hoon",
+        "desk/lib/wasm/tools/wat-parser-lia.hoon",
+        "desk/mar/atom.hoon",
+        "desk/mar/mime.hoon",
+        "desk/mar/wasm.hoon",
+        "desk/sur/wasm/lia.hoon",
+        "desk/tests/test-monad-ops.hoon"
+      ]
+    },
+    {
+      "repo": "matildepark/urbit-static-page",
+      "sha": "24df72c776666d2fc6d88789768f52332a2953e2",
+      "paths": ["urbit/app/staticsite.hoon"]
+    },
+    {
+      "repo": "R-JG/mast",
+      "sha": "b74a0f26e93c7abb85397908ac5274eb4300ecae",
+      "paths": ["desk/lib/mast.hoon", "shrub/imp/mast.hoon", "shrub/tests/mast.hoon"]
+    },
+    {
+      "repo": "tiller-tolbus/chain",
+      "sha": "ff3d9b59dee073fc7811d7b96d9a09a75c495c7b",
+      "paths": [
+        "desk/app/chain-ui.hoon",
+        "desk/app/ledger.hoon",
+        "desk/lib/clockwork.hoon",
+        "desk/lib/ethereum.hoon",
+        "desk/lib/skeleton.hoon",
+        "desk/mar/atom.hoon",
+        "desk/mar/css.hoon",
+        "desk/mar/kelvin.hoon",
+        "desk/mar/token/block-alert.hoon",
+        "desk/mar/wallets.hoon"
+      ]
+    },
+    {
+      "repo": "liam-fitzgerald/goon",
+      "sha": "fbcf7e9266e283927e8b8c360c029053a014d450",
+      "paths": [
+        "urb/app/book.hoon",
+        "urb/app/goon-cli.hoon",
+        "urb/app/goon.hoon",
+        "urb/app/snek.hoon",
+        "urb/lib/draw.hoon",
+        "urb/lib/etui.hoon",
+        "urb/lib/goon-lib.hoon",
+        "urb/lib/goon-test.hoon",
+        "urb/lib/goon.hoon"
+      ]
+    },
+    {
+      "repo": "holium/tome-db",
+      "sha": "6bee77879364c2a74f3e0e771bb9b784d843a6ef",
+      "paths": [
+        "desk/app/tome.hoon",
+        "desk/lib/docket.hoon",
+        "desk/lib/skeleton.hoon",
+        "desk/lib/strandio.hoon",
+        "desk/mar/bill.hoon",
+        "desk/mar/feed/update.hoon",
+        "desk/mar/kelvin.hoon",
+        "desk/mar/mime.hoon",
+        "desk/mar/tome/action.hoon",
+        "desk/sur/membership.hoon"
+      ]
+    },
+    {
+      "repo": "tirrel-corp/studio",
+      "sha": "28393633b31f29c3f79ede45bb23eec50f234846",
+      "paths": [
+        "arvo/app/auth.hoon",
+        "arvo/lib/der.hoon",
+        "arvo/lib/mop-extensions.hoon",
+        "arvo/lib/shop.hoon",
+        "arvo/mar/docket-0.hoon",
+        "arvo/mar/group/log.hoon",
+        "arvo/mar/language-server/rpc/notification.hoon",
+        "arvo/mar/ship.hoon",
+        "arvo/mar/woff.hoon",
+        "arvo/sur/group.hoon"
+      ]
+    },
+    {
+      "repo": "dcSpark/hoon-snippets",
+      "sha": "490f5723f037a6096798f8ea5714e1e0d2efeb96",
+      "paths": [
+        "agents/dcspark-chatbot/app/dcspark-chatbot.hoon",
+        "agents/dcspark-chatbot/gen/graph-store/remove-posts.hoon",
+        "agents/dcspark-chatbot/gen/s3-store/remove-bucket.hoon",
+        "agents/dcspark-chatbot/mar/belt.hoon",
+        "agents/dcspark-chatbot/mar/gcp-token.hoon",
+        "agents/dcspark-chatbot/mar/group/update-0.hoon",
+        "agents/dcspark-chatbot/mar/invite/action.hoon",
+        "agents/dcspark-chatbot/mar/metadata/update-2.hoon",
+        "agents/dcspark-chatbot/mar/ships.hoon",
+        "agents/dcspark-chatbot/sur/crunch.hoon"
+      ]
+    }
+  ],
+  "inform7": [
+    {
+      "repo": "Nuku/Flexible-Survival",
+      "sha": "f7ca326c2396726125d91e3bf94fb1e8927940f6",
+      "paths": [
+        "AGentlemanCalledB/Cum Girl.i7x",
+        "Core Mechanics/Status View.i7x",
+        "Guest Writers/Event Rewrites.i7x",
+        "Kirov/German Shepherd Bitch.i7x",
+        "MinimalBuild/Notes.i7x",
+        "Prometheus/Paula.i7x",
+        "Sarokcat/Tiger.i7x",
+        "Stripes/Hadiya.i7x",
+        "Sundered Dragon/Snuggle Fox.i7x",
+        "Wahn/Dalmatian.i7x"
+      ]
+    },
+    {
+      "repo": "i7/counterfeit-monkey",
+      "sha": "26d67841474efd0be085f9836c6303e60196b63c",
+      "paths": [
+        "Counterfeit Monkey.inform/Source/story.ni",
+        "Counterfeit Monkey.materials/Extensions/Counterfeit Monkey/Actions on Multiple Objects.i7x",
+        "Counterfeit Monkey.materials/Extensions/Counterfeit Monkey/Dispensers.i7x",
+        "Counterfeit Monkey.materials/Extensions/Counterfeit Monkey/Initial Proffering.i7x",
+        "Counterfeit Monkey.materials/Extensions/Counterfeit Monkey/Memories.i7x",
+        "Counterfeit Monkey.materials/Extensions/Counterfeit Monkey/Room Indices.i7x",
+        "Counterfeit Monkey.materials/Extensions/Counterfeit Monkey/Utilitarian Inventory.i7x",
+        "Counterfeit Monkey.materials/Extensions/Dannii Willis/Glk Object Recovery.i7x",
+        "Counterfeit Monkey.materials/Extensions/Emily Short/Facial Expressions.i7x",
+        "Counterfeit Monkey.materials/Extensions/Emily Short/Tailored Room Description.i7x"
+      ]
+    },
+    {
+      "repo": "AIRI-Institute/AriGraph",
+      "sha": "e884b76d7fa5185a3a8a55e5a67393b5a43f5ef2",
+      "paths": [
+        "envs/clean_3x3/clean_3x3_default.ni",
+        "envs/clean_3x3/clean_3x3_mess_2.ni",
+        "envs/cook_1_1_cut/game.ni",
+        "envs/cook_1_1_cut_2/game.ni",
+        "envs/cook_1_1_full_1/game.ni",
+        "envs/cook_1_1_nothing/game.ni",
+        "envs/cook_1_9_1/game.ni",
+        "envs/cook_3_6_1/game.ni",
+        "envs/cook_hard/game.ni",
+        "envs/cook_rl_baseline/game.ni"
+      ]
+    },
+    {
+      "repo": "i7/extensions",
+      "sha": "e472a88bb9376c4d318743d617badf8f3d8acecd",
+      "paths": [
+        "AW Freyr/Hybrid Choices-v7.i7x",
+        "Chris Conley/Threaded Conversation-v9.i7x",
+        "Dannii Willis/Menus-v1.i7x",
+        "Emily Short/Power Sources-v2.i7x",
+        "Eric Eve/List Control-v4.i7x",
+        "Jeff Nyman/Description Decay-v2.i7x",
+        "Leonardo Boselli/Bulky Items IT-v2.i7x",
+        "Michael Kielstra/Debug Tags-v1.i7x",
+        "Nathanael Nerode/Initial Cursor at Top or Bottom-v2.i7x",
+        "Ron Newcomb/Scope Control-v2.i7x"
+      ]
+    },
+    {
+      "repo": "i7/kerkerkruip",
+      "sha": "b341c3c1acdb36b35159707ca44418253a183bf6",
+      "paths": [
+        "Kerkerkruip.inform/Source/story.ni",
+        "Kerkerkruip.materials/Extensions/Eric Eve/Text Capture.i7x",
+        "Kerkerkruip.materials/Extensions/Erik Temple/Kerkerkruip Image Fonts.i7x",
+        "Kerkerkruip.materials/Extensions/Kerkerkruip/Automated Testing.i7x",
+        "Kerkerkruip.materials/Extensions/Kerkerkruip/Windows.i7x",
+        "Kerkerkruip.materials/Extensions/Victor Gijsbers/Kerkerkruip ATTACK.i7x",
+        "Kerkerkruip.materials/Extensions/Victor Gijsbers/Kerkerkruip Dreams.i7x",
+        "Kerkerkruip.materials/Extensions/Victor Gijsbers/Kerkerkruip Events and Specials.i7x",
+        "Kerkerkruip.materials/Extensions/Victor Gijsbers/Kerkerkruip Final Declarations.i7x",
+        "Kerkerkruip.materials/Extensions/Victor Gijsbers/Kerkerkruip Locations.i7x"
+      ]
+    },
+    {
+      "repo": "IBM-Labs/commonsense-rl",
+      "sha": "fbbe4fa4a21865095783845fce2f0c4f4346e40f",
+      "paths": [
+        "games/twc/easy/test/tw-iqa-cleanup-objects1-take1-rooms1-test-66oxSenqIR52sXOB.ni",
+        "games/twc/easy/test/tw-iqa-cleanup-objects2-take1-rooms1-test-eDGqH39Mh8XNTVM1.ni",
+        "games/twc/easy/train/tw-iqa-cleanup-objects1-take1-rooms1-train-MObmSX0kspygSPro.ni",
+        "games/twc/easy/valid/tw-iqa-cleanup-objects1-take1-rooms1-train-r3yXUYD6SWxNFOVv.ni",
+        "games/twc/hard/test/tw-iqa-cleanup-objects6-take5-rooms2-test-qrE6HDgqSO6ehYK.ni",
+        "games/twc/hard/train/tw-iqa-cleanup-objects6-take5-rooms1-train-9qZqU0m8ckEGt8ba.ni",
+        "games/twc/hard/train/tw-iqa-cleanup-objects7-take7-rooms2-train-PVl8CGqxiOVPIYkV.ni",
+        "games/twc/hard/valid/tw-iqa-cleanup-objects7-take7-rooms1-train-DbQVhRbSZXBSZYV.ni",
+        "games/twc/medium/test/tw-iqa-cleanup-objects2-take2-rooms1-test-3LE0h832ivlKCRJm.ni",
+        "games/twc/medium/train/tw-iqa-cleanup-objects3-take2-rooms1-train-y5o3f0af12OtKQa.ni"
+      ]
+    },
+    {
+      "repo": "conglu1997/intelligent-go-explore",
+      "sha": "bcb4052e6de36a4389e666acd374832cfab1a042",
+      "paths": [
+        "textworld/tw_games/coin_collector/level_220_seed_100.ni",
+        "textworld/tw_games/coin_collector/level_220_seed_24972.ni",
+        "textworld/tw_games/coin_collector/level_220_seed_43450.ni",
+        "textworld/tw_games/coin_collector/level_220_seed_55609.ni",
+        "textworld/tw_games/the_cooking_game/cooking_item5_seed_12896.ni",
+        "textworld/tw_games/the_cooking_game/cooking_item5_seed_19296.ni",
+        "textworld/tw_games/the_cooking_game/cooking_item5_seed_3265.ni",
+        "textworld/tw_games/the_cooking_game/cooking_item5_seed_9887.ni",
+        "textworld/tw_games/treasure_hunter/seed_21726.ni",
+        "textworld/tw_games/treasure_hunter/seed_40784.ni"
+      ]
+    },
+    {
+      "repo": "aika092/TrapQuest",
+      "sha": "391803dd33c90f692672695a9f0a863806b8e3f5",
+      "paths": [
+        "Trap Quest.inform/Inform/Extensions/Accessories/Accessories Framework.i7x",
+        "Trap Quest.inform/Inform/Extensions/Bags of Holding/Backpacks of Holding.i7x",
+        "Trap Quest.inform/Inform/Extensions/Collectibles/Doom Stuff.i7x",
+        "Trap Quest.inform/Inform/Extensions/Dresses/Open Front Dress.i7x",
+        "Trap Quest.inform/Inform/Extensions/Every Turn/Pregnancy.i7x",
+        "Trap Quest.inform/Inform/Extensions/Headgear/Maid Headdress.i7x",
+        "Trap Quest.inform/Inform/Extensions/Miscellaneous Frontend/Taking Inventory.i7x",
+        "Trap Quest.inform/Inform/Extensions/Monster/RoboButler.i7x",
+        "Trap Quest.inform/Inform/Extensions/Player Description/Addictions.i7x",
+        "Trap Quest.inform/Inform/Extensions/Sex Toys/Bunny Tail Plug.i7x"
+      ]
+    },
+    {
+      "repo": "sarganar/I7-Spanish",
+      "sha": "927cd46f6cc8efc9485b9b88e05e5b4b412e3a63",
+      "paths": [
+        "Spanish/Extensions/Sebastian Arg/Spanish Languagev2.i7x",
+        "otras-extensiones/Basic Help Menu SP.i7x",
+        "otras-extensiones/Exit Descriptions SP.i7x",
+        "otras-extensiones/Multiple Sounds SP.i7x",
+        "otras-extensiones/Patrollers SP.i7x",
+        "otras-extensiones/Text Capture.i7x",
+        "otras-extensiones/conversacion/AKI_Basic.i7x",
+        "otras-extensiones/conversacion/AKI_Blue_Lacuna.i7x",
+        "otras-extensiones/conversacion/Advanced_Keyword_Interface_SP.i7x",
+        "otras-extensiones/conversacion/Conversacion_Por_Clave_2.i7x"
+      ]
+    },
+    {
+      "repo": "FictitiousFrode/AIF",
+      "sha": "2b505130b0894105baf90e8a0491ad8c466e0a4f",
+      "paths": [
+        "Directionality.i7x",
+        "Moisturizer.i7x",
+        "Posturing.i7x",
+        "Simple Conversations.i7x",
+        "Snippets.i7x",
+        "Template.ni",
+        "Templates.i7x"
+      ]
+    },
+    {
+      "repo": "i7/archive",
+      "sha": "8ec83df877d34dab13c3230819c62b42cf9d890c",
+      "paths": [
+        "AW Freyr/Hybrid Choices.i7x",
+        "Al Golden/Record-Replay.i7x",
+        "Emily Short/Automated Drawers.i7x",
+        "Emily Short/Status Line Removal.i7x",
+        "Erik Temple/Glimmr Animation Fader - Black.i7x",
+        "Ish McGravin/Weather.i7x",
+        "Jon Ingold/Multi-examine.i7x",
+        "Massimo Stella/Italian.i7x",
+        "Mikael Segercrantz/Shipboard Directions.i7x",
+        "Ron Newcomb/Permission to Visit.i7x"
+      ]
+    },
+    {
+      "repo": "taradinoc/guncho",
+      "sha": "bcdcddeddb820837c7aed7ad45595de10d363f33",
+      "paths": [
+        "HackedI7/5T18/Inform7/Extensions/Graham Nelson/Rideable Vehicles.i7x",
+        "HackedI7/5T18/Inform7/Extensions/Guncho Cabal/Guncho FyreVM Support.i7x",
+        "HackedI7/5T18/Inform7/Extensions/Guncho Cabal/Guncho Mockup.i7x",
+        "HackedI7/5Z71/Inform7/Extensions/David Fisher/English.i7x",
+        "HackedI7/5Z71/Inform7/Extensions/Emily Short/Basic Screen Effects.i7x",
+        "HackedI7/5Z71/Inform7/Extensions/Emily Short/Complex Listing.i7x",
+        "HackedI7/5Z71/Inform7/Extensions/Emily Short/Glulx Image Centering.i7x",
+        "HackedI7/5Z71/Inform7/Extensions/Emily Short/Locksmith.i7x",
+        "HackedI7/5Z71/Inform7/Extensions/Emily Short/Plurality.i7x",
+        "HackedI7/5Z71/Inform7/Extensions/Graham Nelson/Metric Units.i7x"
+      ]
+    },
+    {
+      "repo": "joykirat18/Agent-BRACE",
+      "sha": "9546fbebdb3eb64ec246aa6c7633a189321f3410",
+      "paths": [
+        "meow_tea_experiments/data_generation/tasks/textworld-task/basic-mixed/test/basic_30001.ni",
+        "meow_tea_experiments/data_generation/tasks/textworld-task/basic-mixed/train/basic_10191.ni",
+        "meow_tea_experiments/data_generation/tasks/textworld-task/basic-mixed/train/basic_10581.ni",
+        "meow_tea_experiments/data_generation/tasks/textworld-task/basic-mixed/train/basic_10971.ni",
+        "meow_tea_experiments/data_generation/tasks/textworld-task/cooking-mixed/train/cooking_10061.ni",
+        "meow_tea_experiments/data_generation/tasks/textworld-task/cooking-mixed/train/cooking_10451.ni",
+        "meow_tea_experiments/data_generation/tasks/textworld-task/cooking-mixed/train/cooking_10841.ni",
+        "meow_tea_experiments/data_generation/tasks/textworld-task/treasure-mixed/test/treasure_30131.ni",
+        "meow_tea_experiments/data_generation/tasks/textworld-task/treasure-mixed/train/treasure_10321.ni",
+        "meow_tea_experiments/data_generation/tasks/textworld-task/treasure-mixed/train/treasure_10711.ni"
+      ]
+    },
+    {
+      "repo": "erkyrath/i7-exts",
+      "sha": "479df6cda7f67645729681470912024fe2d8f4d5",
+      "paths": [
+        "ASCII Character Names.i7x",
+        "Basic IF Help.i7x",
+        "Disappearing Doors.i7x",
+        "Integrated Tutorial.i7x",
+        "Large Game Speedup.i7x",
+        "Optimized Epistemology.i7x",
+        "Quash Normal Grammar.i7x",
+        "Recording Replay.i7x",
+        "Unicode Parser.i7x",
+        "Unified Glulx Input.i7x"
+      ]
+    },
+    {
+      "repo": "sussman/rovers-day-out",
+      "sha": "489df90f392ca269b83daf687a02421376271a4b",
+      "paths": [
+        "Adaptive Hints.i7x",
+        "Alternative Startup Rules.i7x",
+        "Flexible Windows.i7x",
+        "Glk object recovery.i7x",
+        "Glulx Entry Points.i7x"
+      ]
+    }
+  ],
+  "monkey": [
+    {
+      "repo": "blitz-research/monkey2",
+      "sha": "3f6be81d73388b800a39ee53acaa7f4a0c6a9f42",
+      "paths": [
+        "bananas/PromptInvasion/PromptInvasion.monkey2",
+        "bananas/stargate/src/bomb.monkey2",
+        "modules/httprequest/httprequest_desktop.monkey2",
+        "modules/mojo3d-vr/tests/empty.monkey2",
+        "modules/mojo3d/tests/hingechain.monkey2",
+        "modules/mojox/textview.monkey2",
+        "modules/std/geom/mat4.monkey2",
+        "modules/zlib/zlib.monkey2",
+        "src/mx2cc/tests/genfuncs.monkey2",
+        "src/ted2go/parser/CodeItem.monkey2"
+      ]
+    },
+    {
+      "repo": "devolonter/flixel-monkey",
+      "sha": "442c661dbde0e36ab03d7c31cb8f67ccc4c8df61",
+      "paths": [
+        "flixel.monkey",
+        "flxgame.monkey",
+        "flxsignals.monkey",
+        "flxu.monkey",
+        "system/flxfont.monkey",
+        "system/input/accel.monkey",
+        "system/replay/framerecord.monkey",
+        "system/resolutionpolicy/relative.monkey",
+        "system/tweens/misc/vartween.monkey",
+        "system/tweens/sound/fader.monkey"
+      ]
+    },
+    {
+      "repo": "Pakz001/Monkey2examples",
+      "sha": "5aaa656428fc32d56b738149c65e628bbdb46ae4",
+      "paths": [
+        "2d Platformer Action Rpg.monkey2",
+        "Beginners - DrawTriangle and Mouse.monkey2",
+        "Beginners - Quit  End Terminate App.monkey2",
+        "CivClone 0.65.monkey2",
+        "Example - Collision - Circles overlap.monkey2",
+        "Example - Generator - Maze Recursive backtracker.monkey2",
+        "Example - Orientation - point left or right vs line.monkey2",
+        "Example - Vector Distance.monkey2",
+        "SpriteEditor/spriteeditor9-6-2019.monkey2",
+        "generators/godstrytiles.monkey2"
+      ]
+    },
+    {
+      "repo": "Pakz001/MonkeyXExamples",
+      "sha": "0b807110e4374505215d60dfe493cc45f9f5122c",
+      "paths": [
+        "2D Mining Game Full.monkey",
+        "Generator - Stone 2.monkey",
+        "Monkey getting started - Random rectangles using for loop example code.monkey",
+        "Monkey-X - Beginners - Angle between two points helper.monkey",
+        "Monkey-X - Beginners - Unit Vector Helper - code example.monkey",
+        "Monkey-X - Collision - Point vs Rectangle - code example.monkey",
+        "Monkey-X - Generator - 10 Print chr Maze.monkey",
+        "Monkey-X - Millisecs Width Height and Date code example.monkey",
+        "Monkey-X - RTS - Floodfill units movement.monkey",
+        "Monkey-X - Spreading 2 colors into palette - code example.monkey"
+      ]
+    },
+    {
+      "repo": "ImmutableOctet/sonicgba",
+      "sha": "0b579e0f418e649a966ec1d4cc5496ede9dab47c",
+      "paths": [
+        "src/application.monkey",
+        "src/com/sega/mobile/framework/ui/mfbutton.monkey",
+        "src/lib/coordinate.monkey",
+        "src/sonicgba/balloon.monkey",
+        "src/sonicgba/boss6bullet.monkey",
+        "src/sonicgba/damagearea.monkey",
+        "src/sonicgba/hexhobin.monkey",
+        "src/sonicgba/penguin.monkey",
+        "src/sonicgba/seabedvolcanoasynbase.monkey",
+        "src/sonicgba/teacup.monkey"
+      ]
+    },
+    {
+      "repo": "engor/Ted2Go",
+      "sha": "e1f6d469335575a17bc45d71333f989968a0629e",
+      "paths": [
+        "ActionsProvider.monkey2",
+        "action/EditActions.monkey2",
+        "assets/newfiles/Simple_Mojo_App.monkey2",
+        "dialog/PrefsDialog.monkey2",
+        "document/SceneDocument.monkey2",
+        "product/BuildProduct.monkey2",
+        "syntax/Keywords.monkey2",
+        "utils/TextUtils.monkey2",
+        "view/DockingViewExt.monkey2",
+        "view/MenuExt.monkey2"
+      ]
+    },
+    {
+      "repo": "Pakz001/Monkey2-3D",
+      "sha": "f7f7e511363d857fd6df304beb191a4e308df785",
+      "paths": [
+        "Example - Cubes Tilemap fuillscreen turnbased.monkey2",
+        "Example - Moving Mazes.monkey2",
+        "Example - Random Terrain with Water.monkey2",
+        "Example - Rooms optimized more.monkey2",
+        "Example - Scrolling map with quads.monkey2",
+        "Example - Terrain Generator Test.monkey2",
+        "Mesh - Wall with door.monkey2",
+        "Mining/addmesh with cubes.monkey2",
+        "Mining/createchunk.monkey2",
+        "Mining/worldtest1.monkey2"
+      ]
+    },
+    {
+      "repo": "MikeHart66/fantomEngine",
+      "sha": "ef611246df5546a20f18fd5238616445179b846e",
+      "paths": [
+        "cftAStar.monkey",
+        "cftLayer.monkey",
+        "cftSwipe.monkey",
+        "examples/Gui/Buttons/Buttons.monkey",
+        "examples/Input/KeyMapping/KeyMapping.monkey",
+        "examples/Misc/MultiClass/gameClass.monkey",
+        "examples/Objects/Collision/Collision.monkey",
+        "examples/Objects/Hierachy/ParentChild/ParentChild.monkey",
+        "examples/Scenes/SceneCreation/SceneCreation.monkey",
+        "examples/TileMaps/Platformer_Physics/Platformer_Physics.monkey"
+      ]
+    },
+    {
+      "repo": "michaelcontento/bono",
+      "sha": "46d33099b395f4e18d61e39e00d9807ff6894f11",
+      "paths": [
+        "bono.monkey",
+        "src/fx/actions/actionscale.monkey",
+        "src/fx/timeline/timelineable.monkey",
+        "src/graphics/clearscreen.monkey",
+        "src/gui/guibase.monkey",
+        "src/io/imageloader/mojoimageloader.monkey",
+        "src/kernel/key/keyhandler.monkey",
+        "src/payment/paymentproviderandroidamazon.monkey",
+        "src/tests/testsuite.monkey",
+        "tests/graphics/colortest.monkey"
+      ]
+    },
+    {
+      "repo": "skn3/xml",
+      "sha": "88ec9e0700788e9485faf388d636420869717d5d",
+      "paths": [
+        "example1.monkey",
+        "example2.monkey",
+        "example3.monkey",
+        "example4.monkey",
+        "example5.monkey",
+        "example6.monkey",
+        "example7.monkey",
+        "example8.monkey",
+        "xml.monkey"
+      ]
+    },
+    {
+      "repo": "nobuyukinyuu/SimpleUI",
+      "sha": "f72a5d4b1671b803b64a4515960b439ed970496b",
+      "paths": [
+        "SimpleUI/InputPointers.monkey",
+        "SimpleUI/Scrollers.monkey",
+        "SimpleUI/circularProgressbar.monkey",
+        "SimpleUI/colorPicker.monkey",
+        "SimpleUI/common.monkey",
+        "SimpleUI/panel.monkey",
+        "SimpleUI/pushbutton.monkey",
+        "SimpleUI/textbox.monkey",
+        "SimpleUI/ui.monkey",
+        "SimpleUI/unpacker.monkey"
+      ]
+    },
+    {
+      "repo": "skn3/monkeyspine",
+      "sha": "48c862de2053c1f3ac788f94c50eb8e02c4ad9bf",
+      "paths": [
+        "example8/example8.monkey",
+        "glue/spineconstants.monkey",
+        "glue/spineformat.monkey",
+        "glue/spinetextureloader.monkey",
+        "lib/attachments/spineattachmenttype.monkey",
+        "lib/spineanimation.monkey",
+        "lib/spineevent.monkey",
+        "lib/spineskeleton.monkey",
+        "lib/spineslot.monkey",
+        "spinemojo/spinemojoatlas.monkey"
+      ]
+    },
+    {
+      "repo": "gingerbeardman/monkey.tmbundle",
+      "sha": "3a323c057a963a32d1fe002f8b88ce98d6faff2c",
+      "paths": ["Templates/Bare App.tmTemplate/template.monkey"]
+    },
+    {
+      "repo": "peterigz/timelinefx.monkey2",
+      "sha": "5e006127b3d09cf5b8c25508f60a6030afa9900d",
+      "paths": [
+        "attributes.monkey2",
+        "effect.monkey2",
+        "emitterattributes.monkey2",
+        "graphmath.monkey2",
+        "math.monkey2",
+        "particlemanager.monkey2",
+        "samples/CheckRayCollision.monkey2",
+        "samples/QuadTree.monkey2",
+        "samples/QuadTreeLotsOfRays.monkey2",
+        "samples/ReboundVector.monkey2"
+      ]
+    },
+    {
+      "repo": "nitrologic/m2",
+      "sha": "1c8b7c8b28420e778a41fde63788fc6ed739de0b",
+      "paths": [
+        "applet/applet.monkey2",
+        "bigted/assets/newfiles/Simple_Mojo_App.monkey2",
+        "bigted/mainwindow.monkey2",
+        "bigted/ted2document.monkey2",
+        "hello.monkey2",
+        "nitro/nitro.monkey2",
+        "tests/audio.monkey2",
+        "tests/semanting.monkey2",
+        "vhost/host.monkey2",
+        "vhost/v4l2.monkey2"
+      ]
+    }
   ]
 }
