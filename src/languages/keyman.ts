@@ -3,7 +3,7 @@
 import { at, isBoundary, isDigit, isSpace, isWord } from "../core/chars";
 import type { Grammar, Matcher } from "../core/grammar";
 import { oneOf } from "../core/match";
-import { memo, nextLineEnd, nextOccurrence } from "../core/textindex";
+import { nextLineEnd, nextOccurrence } from "../core/textindex";
 import type { LanguageDefinition } from "./definition";
 
 /** An ASCII letter in lower case (`/i` without `u` folds only ASCII letters onto each other). */
@@ -87,16 +87,13 @@ function keyEnd(text: string, i: number): number {
   return -1;
 }
 
-/** How far the last {@link virtualKeyEnd} got (roughly: its last space run's end). */
-let keyReach = 0;
-
 /**
  * `\[\s*(?:(?:ALT|…|SHIFT)\s+)*(?:KEY)\s*\]` (i flag) at the `[` at `i`: the end, or -1. Giving
  * back a modifier or spaces never helps: a modifier is no key (`ALT` is no `A` + digit), and
  * neither a modifier nor a key starts with a space.
  */
 function virtualKeyEnd(text: string, i: number): number {
-  let k = (keyReach = spaceEnd(text, i + 1));
+  let k = spaceEnd(text, i + 1);
   for (;;) {
     const c = lower(at(text, k));
     // a modifier needs a space after it, so it is no key's start
@@ -104,26 +101,23 @@ function virtualKeyEnd(text: string, i: number): number {
       (w) => w.charCodeAt(0) === c && startsWithI(text, w, k) && isSpace(at(text, k + w.length)),
     );
     if (!m) break;
-    k = keyReach = spaceEnd(text, k + m.length);
+    k = spaceEnd(text, k + m.length);
   }
   const e = keyEnd(text, k);
   if (e < 0) return -1;
-  const close = (keyReach = spaceEnd(text, e));
+  const close = spaceEnd(text, e);
   return at(text, close) === 0x5d ? close + 1 : -1;
 }
 
 /**
- * A virtual key (greedy): the first `[` that starts one. A `[`'s outcome doesn't depend on where
- * the search started: long scans (many modifiers and spaces) are remembered for long texts.
+ * A virtual key (greedy): the first `[` that starts one. Not memoized: each `[` is tried at most
+ * once per tokenize (the greedy search only moves forward, and no rematch retries `virtual-key`,
+ * which comes after the only patterns that cause one), and a `[`'s scan stops at the next `[`
+ * (no modifier, key or space is one) or a quoted key's closing quote, found by lookup.
  */
 const virtualKey: Matcher = (text, from) => {
-  const m = memo(text, "keyman-virtual-key")();
   for (let q = nextOccurrence(text, "[", from); q >= 0; q = nextOccurrence(text, "[", q + 1)) {
-    let end = m?.get(q);
-    if (end === undefined) {
-      end = virtualKeyEnd(text, q);
-      if (m && (end - q > 64 || (end < 0 && keyReach - q > 64))) m.set(q, end);
-    }
+    const end = virtualKeyEnd(text, q);
     if (end >= 0) return { index: q, length: end - q };
   }
   return null;

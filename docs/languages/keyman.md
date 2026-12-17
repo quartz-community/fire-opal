@@ -53,28 +53,52 @@ Each planted alone (from a saved copy, restored with `cp`); all caught:
 
 `scripts/growth.ts keyman 8 400`: 0 of 643 inputs grow faster than 8x. Rematch cascades probed
 by hand (string openers followed by comment openers, unclosed strings before `[`, modifiers before
-quotes, at 4k, 16k and 64k characters, and with `growth()` up to 1M): `"c '`, `'"c `, `[ALT "`,
-`[SHIFT 'c `, `"[K_A]`, `['`, `"[`, `["]"`, `["x"\n`, `[ '"' `, `"x" [`, `[ `, `"\n'`. All
-linear, Prism too (none of them is quadratic in Prism either, so `test/parity/keyman.test.ts` has
-no `growth()` block). Each greedy matcher finds its characters by lookup (`nextOccurrence`):
-quotes, `\r`/`\n`, `c `/`C `, `[`. A `[`'s outcome doesn't depend on where the search started, so
-long virtual-key scans (over 64 characters of spaces and modifiers) are memoized on the text;
-short ones are recomputed (memoizing every `[` cost more than it saved on `['` repeated).
+quotes): `"c '`, `'"c `, `[ALT "`, `[SHIFT 'c `, `"[K_A]`, `['`, `"[`, `["]"`, `["x"\n`,
+`[ '"' `, `"x" [`, `[ `, `"\n'` are linear in Prism and ours.
 
-On these inputs ours is slower than Prism by a constant (e.g. `['` repeated, 16k characters:
-about 3 ms against 2 ms): the text is almost all one-character tokens, and the time is in the
-engine's token list, not the matchers.
+**Quadratic in Prism, linear here**: a virtual key that swallows a string (or a comment inside a
+quoted key) which `string`/`comment` had matched across it. The rematch retries `comment` and
+`string` on the rest of the text after every such key. CPU ms, best of 3, at 4k/16k/64k
+characters (ours / Prism; ours varies with the machine's load):
+
+| Unit        | Ours          | Prism           |
+| ----------- | ------------- | --------------- |
+| `[ '"' ]`   | 0.4 / 1.5 / 6 | 0.5 / 6 / 87    |
+| `[ "c "]'`  | 1.6 / 3.9 / 5 | 0.6 / 7.4 / 107 |
+| `['c ']"`   | 0.3 / 1.1 / 6 | 0.7 / 8.0 / 122 |
+| `[ 'a' ]["` | 0.3 / 1.1 / 5 | 0.3 / 2.5 / 33  |
+
+At 64k `[ '"' ]` takes about 50 ms here against 500 ms in Prism, with the same tokens. These four
+are `growth()` cases in `test/parity/keyman.test.ts`, with two long `[` scans (`[` + 70 spaces +
+`K_A]`, `[` + `ALT ` x 30). A planted quadratic scan (`\r`/`\n` found with `indexOf` instead of
+by lookup) fails `virtual keys before an unclosed key` (15x).
+
+Each greedy matcher finds its characters by lookup (`nextOccurrence`): quotes, `\r`/`\n`,
+`c `/`C `, `[`. Virtual keys are not memoized: each `[` is tried at most once per tokenize. The
+greedy search only moves forward (a `[` that fails lies before the next search's start), and no
+rematch runs `virtual-key`: a rematch retries only the patterns before the one that caused it,
+and the patterns after `virtual-key` are not greedy, so they cause none. A `[`'s scan stops at the
+next `[` (no modifier, key or space is one) or past a quoted key's closing quote, so the scans
+add up to the text's length. (An earlier version memoized long scans; instrumented, the memo was
+never read, on long-scan cascades repeated 200 times or on the corpus, so it was removed. The
+review's plant `m.set(q, -1)` survived for that reason.)
+
+On short-token inputs ours is slower than Prism by a constant (e.g. `['` repeated, 16k
+characters: about 3 ms against 2 ms): the text is almost all one-character tokens, and the time
+is in the engine's token list, not the matchers.
 
 ## Corpus
 
 No RosettaCode language for Keyman, and no `.kmn` files on this machine (`/nix/store`,
 `/usr/share`, `~`), so there is no `test/corpus/keyman.txt`: the corpus is the 23 GitHub files in
-`test/corpus/github.json` and Prism's fixtures (34 files in all). Keyman's real code is thin.
+`test/corpus/github.json` and Prism's fixtures (34 files in all). Keyman's real code is thin. The corpus gate's line names
+`test/corpus/keyman.txt` whatever the source (the shared script's wording): the 34 files are
+these.
 
 ## Speed
 
-`scripts/check-language.ts keyman` (34 files, 40,970 characters), last run: warm 2.9 ms against
-Prism's 1.8 ms (ratio 1.62), cold 17.5 ms against 10.7 ms (an earlier run: 4.1 against 2.1 ms,
-1.9). Within 2x but not by much: the files are small and made of short tokens, where the
+`scripts/check-language.ts keyman` (34 files, 40,970 characters), last run (without the virtual-key
+memo): warm 2.4 ms against Prism's 2.0 ms (ratio 1.18), cold 13.6 ms against 9.6 ms (earlier
+runs: 2.9 against 1.8 ms, 1.62; 4.1 against 2.1 ms, 1.9). Within 2x but not by much: the files are small and made of short tokens, where the
 engine's per-token cost weighs most (on `['` repeated the profile is mostly the engine's token
 list, not the matchers; the corpus wasn't profiled). A busy machine could push the ratio over 2.
