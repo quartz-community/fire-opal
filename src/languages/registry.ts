@@ -57,6 +57,7 @@ import { definition as lang_gdscript } from "./gdscript";
 import { definition as lang_gettext } from "./gettext";
 import { definition as lang_gherkin } from "./gherkin";
 import { definition as lang_git } from "./git";
+import { definition as lang_gn } from "./gn";
 import { definition as lang_go_module } from "./go-module";
 import { definition as lang_haskell } from "./haskell";
 import { definition as lang_hcl } from "./hcl";
@@ -293,6 +294,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["gettext", "po"], definition: lang_gettext },
   { names: ["gherkin"], definition: lang_gherkin },
   { names: ["git"], definition: lang_git },
+  { names: ["gn", "gni"], definition: lang_gn },
   { names: ["go-module", "go-mod"], definition: lang_go_module },
   { names: ["haskell", "hs"], definition: lang_haskell },
   { names: ["hcl"], definition: lang_hcl },
