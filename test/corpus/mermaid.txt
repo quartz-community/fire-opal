@@ -1,0 +1,64 @@
+/nix/store/xn2nlmvng2im9mgrq46y3wkbz4ll1hnp-snacks-nvim-e6fd58c8/tests/image/test.mmd
+/home/saberzero1/Repos/obsidian-tasks/tests/DocumentationSamples/DocsSamplesForStatuses.test.Theme_ITS_Table.approved.mermaid.md
+/home/saberzero1/Repos/obsidian-tasks/tests/DocumentationSamples/DocsSamplesForStatuses.test.Theme_AnuPpuccin_Table.approved.mermaid.md
+/home/saberzero1/Repos/obsidian-tasks/tests/DocumentationSamples/DocsSamplesForStatuses.test.Theme_Minimal_Table.approved.mermaid.md
+/home/saberzero1/Repos/obsidian-tasks/tests/DocumentationSamples/DocsSamplesForStatuses.test.Theme_LYT_Mode_Table.approved.mermaid.md
+/home/saberzero1/Repos/obsidian-tasks/tests/DocumentationSamples/DocsSamplesForStatuses.test.Theme_Border_Table.approved.mermaid.md
+/home/saberzero1/Repos/obsidian-tasks/tests/DocumentationSamples/DocsSamplesForStatuses.test.Theme_Aura_Table.approved.mermaid.md
+/home/saberzero1/Repos/obsidian-tasks/tests/DocumentationSamples/DocsSamplesForStatuses.test.Theme_Ebullientworks_Table.approved.mermaid.md
+/home/saberzero1/Repos/obsidian-tasks/docs/_meta/templates/sample mermaid diagram.md
+/home/saberzero1/Repos/obsidian-tasks/tests/DocumentationSamples/DocsSamplesForStatuses.test.DefaultStatuses_toggle-does-nothing.approved.mermaid.md
+/home/saberzero1/Repos/obsidian-tasks/tests/DocumentationSamples/DocsSamplesForStatuses.test.DefaultStatuses_done-toggles-to-cancelled.approved.detailed.mermaid.md
+/home/saberzero1/Repos/obsidian-tasks/tests/DocumentationSamples/DocsSamplesForStatuses.test.DefaultStatuses_done-toggles-to-cancelled-with-unconventional-symbols.approved.detailed.mermaid.md
+/home/saberzero1/Repos/obsidian-tasks/tests/DocumentationSamples/DocsSamplesForStatuses.test.DefaultStatuses_todo-in_progress-done.approved.mermaid.md
+/home/saberzero1/Repos/obsidian-tasks/tests/DocumentationSamples/DocsSamplesForStatuses.test.DefaultStatuses_todo-in_progress-done.approved.detailed.mermaid.md
+/home/saberzero1/Repos/obsidian-tasks/tests/DocumentationSamples/DocsSamplesForStatuses.test.DefaultStatuses_important-cycle.approved.mermaid.md
+/home/saberzero1/Repos/obsidian-tasks/tests/DocumentationSamples/DocsSamplesForStatuses.test.DefaultStatuses_pro-con-cycle.approved.mermaid.md
+/home/saberzero1/Repos/obsidian-tasks/tests/DocumentationSamples/DocsSamplesForStatuses.test.DefaultStatuses_pro-con-cycle.approved.detailed.mermaid.md
+/home/saberzero1/Repos/obsidian-tasks/tests/DocumentationSamples/DocsSamplesForStatuses.test.DefaultStatuses_core-statuses.approved.mermaid.md
+/home/saberzero1/Repos/obsidian-tasks/tests/DocumentationSamples/DocsSamplesForStatuses.test.DefaultStatuses_custom-statuses.approved.mermaid.md
+/nix/store/xn2nlmvng2im9mgrq46y3wkbz4ll1hnp-snacks-nvim-e6fd58c8/tests/image/test-mermaid.md
+/nix/store/s1l0xx0xb46y0fdkacl778vf38nr8m0x-flutter-3.44.4-unwrapped/docs/engine/impeller/docs/vulkan_threading.md
+/home/saberzero1/Repos/dev-mode/e2e/repros/triage-2595-mermaid-theme/content/index.md
+/home/saberzero1/Repos/obsidian-typings/node_modules/@cspell/rpc/README.md
+/home/saberzero1/Repos/dev-mode/e2e/repros/ofm-pele-diagrams/content/diagrams.md
+/home/saberzero1/Repos/obsidian-tasks/docs/Getting Started/Statuses/Example Statuses.md
+/home/saberzero1/Repos/quartz-syncer-docs/content/Settings/Performance/Enable caching.md
+/nix/store/c115c542xkl3q21nkrgm81l1xcndw9zd-mermaid-cli-11.16.0/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/@mermaid-js/mermaid-zenuml/README.md
+/nix/store/s1l0xx0xb46y0fdkacl778vf38nr8m0x-flutter-3.44.4-unwrapped/docs/engine/impeller/docs/android.md
+/nix/store/6crizgqnh1vmm7ax82y4as6p5f3pcp13-nodejs-slim-24.18.0-npm/lib/node_modules/npm/node_modules/undici/docs/docs/api/api-lifecycle.md
+/home/saberzero1/Repos/remark-obsidian/node_modules/webdriver/node_modules/undici/docs/docs/api/api-lifecycle.md
+/home/saberzero1/Repos/remark-obsidian/node_modules/undici/docs/docs/api/api-lifecycle.md
+/home/saberzero1/Repos/dev-mode/e2e/fixtures/bug-repro/content/features/mermaid-test.md
+/home/saberzero1/Repos/dev-mode/repos/syncer/docs/Settings/Performance/Enable caching.md
+/home/saberzero1/Repos/quartz-d/docs/features/Mermaid diagrams.md
+/nix/store/js6k9565ng8a9dai0fv74nygkbsmhibj-vimplugin-yazi.nvim-14.0.0/documentation/for-developers/lsp-renaming.md
+/nix/store/k1jhs5il658iwz4rf6la49f5ks00p6gr-pub-vm_service-15.0.2/lib/src/DEPENDENCIES.md
+/home/saberzero1/Repos/obsidian-tasks/docs/Getting Started/Statuses/Recurring Tasks and Custom Statuses.md
+/nix/store/c115c542xkl3q21nkrgm81l1xcndw9zd-mermaid-cli-11.16.0/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/mermaid/README.md
+/home/saberzero1/Repos/obsidian-typings/tests/bundle-compat/scenario-4-full/node_modules/@mermaid-js/parser/README.md
+/home/saberzero1/Repos/obsidian-typings/tests/bundle-compat/scenario-4-full/node_modules/mermaid/README.zh-CN.md
+/home/saberzero1/Repos/obsidian-typings/tests/bundle-compat/scenario-4-full/node_modules/mermaid/README.md
+/nix/store/dry4ifrhsxpllnzynjs49wn21pj0gqva-vimplugin-yazi.nvim-13.9.0/documentation/for-developers/lsp-renaming.md
+/home/saberzero1/Repos/obsidian-tasks/tests/Statuses/StatusRegistryReport.test.StatusRegistryReport_should_create_a_report.approved.md
+/home/saberzero1/Repos/quartz/docs/features/Mermaid diagrams.md
+/home/saberzero1/Repos/dev-mode/repos/quartz/docs/features/Mermaid diagrams.md
+/home/saberzero1/Repos/quartz-d/docs/advanced/paths.md
+/home/saberzero1/Repos/obsidian-typings/node_modules/undici/docs/docs/api/api-lifecycle.md
+/home/saberzero1/Repos/dev-mode/repos/quartz/docs/advanced/paths.md
+/home/saberzero1/Repos/quartz-test/.quartz/plugins/quartz-themes/runner/vault/integrations.md
+/home/saberzero1/Repos/quartz/docs/advanced/paths.md
+/nix/store/n8d8gpiw9iiwpykn4r00009j929abxcf-source/packages/plugins/figma/skills/figma-generate-diagram/references/architecture.md
+/nix/store/n8d8gpiw9iiwpykn4r00009j929abxcf-source/packages/plugins/figma/skills/figma-generate-diagram/references/erd.md
+/nix/store/s1l0xx0xb46y0fdkacl778vf38nr8m0x-flutter-3.44.4-unwrapped/docs/tool/Engine-artifacts.md
+/nix/store/n8d8gpiw9iiwpykn4r00009j929abxcf-source/packages/plugins/figma/skills/figma-generate-diagram/references/gantt.md
+/home/saberzero1/Repos/obsidian-tasks/contributing/Testing/Approval Tests.md
+/nix/store/n8d8gpiw9iiwpykn4r00009j929abxcf-source/packages/plugins/figma/skills/figma-generate-diagram/references/flowchart.md
+/home/saberzero1/Repos/remark-obsidian/node_modules/@promptbook/utils/README.md
+/nix/store/s1l0xx0xb46y0fdkacl778vf38nr8m0x-flutter-3.44.4-unwrapped/docs/engine/impeller/docs/faq.md
+/nix/store/n8d8gpiw9iiwpykn4r00009j929abxcf-source/packages/plugins/figma/skills/figma-generate-diagram/references/sequence.md
+/nix/store/n8d8gpiw9iiwpykn4r00009j929abxcf-source/packages/plugins/figma/skills/figma-generate-diagram/references/state.md
+/nix/store/s1l0xx0xb46y0fdkacl778vf38nr8m0x-flutter-3.44.4-unwrapped/engine/src/flutter/impeller/README.md
+/home/saberzero1/Repos/quartz-test/.quartz/plugins/quartz-themes/runner/vault/specimen.md
+/home/saberzero1/Repos/community-workers/vaults/theme/theme/Code Examples.md
+/nix/store/n8d8gpiw9iiwpykn4r00009j929abxcf-source/packages/gui-plugins/README.md
