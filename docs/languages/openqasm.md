@@ -41,14 +41,17 @@ Each planted alone (from a saved copy, restored with `cp`); all caught:
 | `\t` doesn't end a string (line-terminator / escape rule)            | `string[0]`, random input (all three kinds), the `qasm` alias   |
 | `µ` folds only to itself, not U+039C / U+03BC (case folding)         | `number[0]`, random input (all three kinds), the `qasm` alias   |
 | a line comment ends only at `\n` (line-terminator rule)              | `comment[0]`, random input (all three kinds), alias, real files |
+| after `µ` / U+03BC / U+039C only a lower-case `s` (no `S`; review)   | random input (pieces `5µS`, `5μS`, `5ΜS`, `µ`, `μ`, `Μ`)        |
 
 The lookbehind plant shows only in the matcher test: in a tokenize, a non-greedy pattern runs on
 its fragment from 0, so `from` never lies after a usable lookbehind character.
 
 ## Growth
 
-`check-language`'s growth search: 0 of 607 inputs grow faster than 8x. No memo was needed: a
-string's closing quote and its stops (`\r`, `\n`, `\t`) are found by `nextOccurrence`, a block
+`check-language`'s growth search: 0 of 611 inputs grow faster than 8x. One review run flagged
+`angle[20] theta = 2*π;\n` (11.5x at 6 ms); CPU time at 16k / 64k / 256k / 1M characters is
+linear (2.5 / 12.2 / 96.6 / 422.1 ms), so that was timer and load noise at small sizes. No memo
+was needed: a string's closing quote and its stops (`\r`, `\n`, `\t`) are found by `nextOccurrence`, a block
 comment's close by `nextBlockClose`, a line comment's end by `nextLineEnd`; the word matchers and
 `number` scan each character of a fragment at most once per call, and every call either matches
 or ends the fragment.
