@@ -20340,5 +20340,627 @@
       "sha": "25058f7861695cb4fe6e0ecf6415ea489c489005",
       "paths": ["src/themes/bootstrap.ejs", "src/themes/classic.ejs", "src/themes/default.ejs"]
     }
+  ],
+  "django": [
+    {
+      "repo": "kubernetes-sigs/kubespray",
+      "sha": "aa1a17a68932b4cbdae65d2e94ca5e4efe99e5ad",
+      "paths": [
+        "contrib/azurerm/roles/generate-inventory/templates/inventory.j2",
+        "roles/container-engine/molecule/templates/sandbox.json.j2",
+        "roles/kubernetes-apps/ansible/templates/nodelocaldns-daemonset.yml.j2",
+        "roles/kubernetes-apps/csi_driver/csi_crd/templates/volumegroupsnapshotcontents.yml.j2",
+        "roles/kubernetes-apps/external_cloud_controller/hcloud/templates/external-hcloud-cloud-secret.yml.j2",
+        "roles/kubernetes-apps/external_provisioner/local_volume_provisioner/templates/local-volume-provisioner-clusterrole.yml.j2",
+        "roles/kubernetes-apps/node_feature_discovery/templates/nfd-gc.yaml.j2",
+        "roles/kubernetes-apps/scheduler_plugins/templates/cm-scheduler-plugins.yaml.j2",
+        "roles/kubernetes/control-plane/templates/webhook-token-auth-config.yaml.j2",
+        "roles/network_plugin/calico/templates/make-ssl-calico.sh.j2"
+      ]
+    },
+    {
+      "repo": "netbootxyz/netboot.xyz",
+      "sha": "a0aec71928d2918f3407266cb7cf412112675c16",
+      "paths": [
+        "etc/netbootxyz/custom/custom.ipxe.j2",
+        "roles/netbootxyz/templates/menu/archlinux.ipxe.j2",
+        "roles/netbootxyz/templates/menu/fedora.ipxe.j2",
+        "roles/netbootxyz/templates/menu/kaspersky.ipxe.j2",
+        "roles/netbootxyz/templates/menu/live-elementary.ipxe.j2",
+        "roles/netbootxyz/templates/menu/live-lite.ipxe.j2",
+        "roles/netbootxyz/templates/menu/live-raizo.ipxe.j2",
+        "roles/netbootxyz/templates/menu/menu.ipxe.j2",
+        "roles/netbootxyz/templates/menu/rhcos.ipxe.j2",
+        "roles/netbootxyz/templates/menu/ubuntu.ipxe.j2"
+      ]
+    },
+    {
+      "repo": "easzlab/kubeasz",
+      "sha": "9cfc1aad2480f904fbe61580d0d7dea9c7f01f48",
+      "paths": [
+        "roles/calico/templates/bgp-default.yaml.j2",
+        "roles/cluster-addon/templates/argocd/values.yaml.j2",
+        "roles/cluster-addon/templates/headlamp/values.yaml.j2",
+        "roles/cluster-addon/templates/network-check/network-check.yaml.j2",
+        "roles/containerd/templates/config.toml.j2",
+        "roles/deploy/templates/kube-controller-manager-csr.json.j2",
+        "roles/ex-lb/templates/keepalived.service.j2",
+        "roles/kube-lb/templates/kube-lb.service.j2",
+        "roles/kube-node/templates/kubelet-config.yaml.j2",
+        "roles/os-harden/templates/etc/initramfs-tools/modules.j2"
+      ]
+    },
+    {
+      "repo": "spantaleev/matrix-docker-ansible-deploy",
+      "sha": "8d49f542daa489304456301d88db454d1a1457fc",
+      "paths": [
+        "roles/custom/matrix-alertmanager-receiver/templates/config.yaml.j2",
+        "roles/custom/matrix-bot-baibot/templates/systemd/matrix-bot-baibot.service.j2",
+        "roles/custom/matrix-bot-mjolnir/templates/production.yaml.j2",
+        "roles/custom/matrix-bridge-mautrix-discord/templates/systemd/matrix-mautrix-discord.service.j2",
+        "roles/custom/matrix-bridge-mautrix-slack/templates/labels.j2",
+        "roles/custom/matrix-bridge-rustpush/templates/config.yaml.j2",
+        "roles/custom/matrix-client-element/templates/labels.j2",
+        "roles/custom/matrix-dendrite/templates/labels.j2",
+        "roles/custom/matrix-static-files/templates/config.toml.j2",
+        "roles/custom/matrix-synapse/templates/reverse_proxy_companion/nginx/nginx.conf.j2"
+      ]
+    },
+    {
+      "repo": "dev-sec/ansible-collection-hardening",
+      "sha": "184fb414d836d176d2dffba6cba3d97864b407d6",
+      "paths": [
+        "roles/mysql_hardening/templates/hardening.cnf.j2",
+        "roles/nginx_hardening/templates/hardening.conf.j2",
+        "roles/os_hardening/templates/etc/default/ufw.j2",
+        "roles/os_hardening/templates/etc/login.defs.j2",
+        "roles/os_hardening/templates/etc/pam.d/rhel_auth.j2",
+        "roles/os_hardening/templates/etc/profile.d/tmout.sh.j2",
+        "roles/os_hardening/templates/etc/security/faillock.conf.j2",
+        "roles/os_hardening/templates/etc/systemd/coredump.conf.d/coredumps.conf.j2",
+        "roles/os_hardening/templates/usr/share/pam-configs/pam_faillock_authfail.j2",
+        "roles/os_hardening/templates/usr/share/pam-configs/pam_tally2.j2"
+      ]
+    },
+    {
+      "repo": "xai-org/grok-prompts",
+      "sha": "a7c186f5ccac95875c0041aed60398f6ecb6d6c7",
+      "paths": [
+        "ask_grok_system_prompt.j2",
+        "grok3_official0330_p1.j2",
+        "grok4_system_turn_prompt_v8.j2",
+        "grok4p1_non_thinking_no_tool_system_turn_prompt.j2",
+        "grok4p1_non_thinking_system_turn_prompt.j2",
+        "grok4p1_thinking_system_turn_prompt_v2.j2",
+        "grok_analyze_button.j2"
+      ]
+    },
+    {
+      "repo": "geerlingguy/internet-pi",
+      "sha": "4ed85b79e73321adc0538923226791734af34bf3",
+      "paths": [
+        "templates/airgradient-air-quality.json.j2",
+        "templates/docker-compose.yml.j2",
+        "templates/grafana-config.monitoring.j2",
+        "templates/pi-hole-docker-compose.yml.j2",
+        "templates/prometheus-pinghosts.yaml.j2",
+        "templates/prometheus.yml.j2",
+        "templates/shelly-plug-docker-compose.yml.j2",
+        "templates/starlink-docker-compose.yml.j2"
+      ]
+    },
+    {
+      "repo": "autobase-tech/autobase",
+      "sha": "b85fbc748e9963e043f040c3168c84abce05297c",
+      "paths": [
+        "automation/roles/confd/templates/confd.service.j2",
+        "automation/roles/consul/templates/configd_50acl_policy.hcl.j2",
+        "automation/roles/consul/templates/consul_resolved.conf.j2",
+        "automation/roles/consul/templates/consul_sysvinit.j2",
+        "automation/roles/etcd/templates/etcd.service.j2",
+        "automation/roles/io_scheduler/templates/io-scheduler.service.j2",
+        "automation/roles/netdata/templates/pgdog.yml.j2",
+        "automation/roles/pgbackrest/templates/pgbackrest.conf.j2",
+        "automation/roles/pgdog/templates/pgdog.service.j2",
+        "automation/roles/prometheus_exporters/templates/postgres_exporter.env.j2"
+      ]
+    },
+    {
+      "repo": "davestephens/ansible-nas",
+      "sha": "36e2338cad5b1b0a86055cfbf915c71cc290743a",
+      "paths": [
+        "roles/stats/templates/prometheus.yml.j2",
+        "roles/stats/templates/telegraf.conf.j2",
+        "roles/virtual_desktop/templates/users.txt.j2",
+        "roles/znc/templates/znc.conf.j2"
+      ]
+    },
+    {
+      "repo": "sjpiper145/MakerSkillTree",
+      "sha": "dd0ebeedf75c90166b0c95ac328bbb0e5dfeee28",
+      "paths": ["python/skill_tree_template.svg.j2"]
+    },
+    {
+      "repo": "timothystewart6/k3s-ansible",
+      "sha": "81f0d9bc1fe685fda5daa4402c40e95cc192057b",
+      "paths": [
+        "molecule/ipv6/templates/55-flannel-ipv4.yaml.j2",
+        "roles/k3s_agent/templates/http_proxy.conf.j2",
+        "roles/k3s_agent/templates/k3s.service.j2",
+        "roles/k3s_server/templates/content.j2",
+        "roles/k3s_server/templates/http_proxy.conf.j2",
+        "roles/k3s_server/templates/k3s.service.j2",
+        "roles/k3s_server/templates/kube-vip-rbac.yaml.j2",
+        "roles/k3s_server/templates/kubevip.yaml.j2",
+        "roles/k3s_server/templates/vip.yaml.j2",
+        "roles/k3s_server_post/templates/calico.crs.j2"
+      ]
+    },
+    {
+      "repo": "roots/trellis",
+      "sha": "5573312af9e2a92bb5da7fb9244b774064b98a0e",
+      "paths": [
+        "roles/common/templates/package_vars_wrong_format_msg.j2",
+        "roles/deploy/templates/env.j2",
+        "roles/fail2ban/templates/filters/wordpress-xmlrpc.conf.j2",
+        "roles/ferm/templates/etc/ferm/ferm.conf.j2",
+        "roles/mariadb/templates/50-server.cnf.j2",
+        "roles/nginx/templates/nginx.conf.j2",
+        "roles/php/templates/php-fpm.conf.j2",
+        "roles/sshd/templates/ssh_config.j2",
+        "roles/wordpress-install/templates/env.j2",
+        "roles/wordpress-setup/templates/self-signed-openssl-config.j2"
+      ]
+    },
+    {
+      "repo": "spurin/diveintoansible",
+      "sha": "a2fb6eb7ac9ab784b08fc4cc6ac796de1142098f",
+      "paths": [
+        "Ansible Playbooks, Introduction/Ansible Playbooks, Creating and Executing/solution/00/templates/index.html-ansible_managed.j2",
+        "Ansible Playbooks, Introduction/Ansible Playbooks, Creating and Executing/solution/03/templates/index.html-ansible_managed.j2",
+        "Ansible Playbooks, Introduction/Ansible Playbooks, Creating and Executing/solution/06/templates/index.html-ansible_managed.j2",
+        "Ansible Playbooks, Introduction/Ansible Playbooks, Creating and Executing/solution/09/templates/index.html-ansible_managed.j2",
+        "Structuring Ansible Playbooks/Using Roles/01/templates/index.html-logos.j2",
+        "Structuring Ansible Playbooks/Using Roles/04/nginx/templates/index.html-ansible_managed.j2",
+        "Structuring Ansible Playbooks/Using Roles/06/webapp/templates/index.html-easter_egg.j2",
+        "Structuring Ansible Playbooks/Using Roles/08/webapp/templates/index.html.j2",
+        "Structuring Ansible Playbooks/Using Tags/03/templates/index.html-base.j2",
+        "Using Ansible with Cloud Services and Containers/AWS with Ansible/04/webapp/templates/index.html-logos.j2"
+      ]
+    },
+    {
+      "repo": "iiab/iiab",
+      "sha": "b012d8d9c6c654b8963d5de12700bfba2e8c9401",
+      "paths": [
+        "roles/0-DEPRECATED-ROLES/authserver/templates/xs-authserver.env.j2",
+        "roles/0-DEPRECATED-ROLES/kalite/templates/f18/kalite-serve.service.j2",
+        "roles/1-prep/templates/iiab.env.j2",
+        "roles/captiveportal/templates/captiveportal.ini.j2",
+        "roles/jupyterhub/templates/jupyterhub_config.py.j2",
+        "roles/maps/templates/maps-nginx.conf.j2",
+        "roles/network/templates/captive-portal.unused/captive-portal.py.j2",
+        "roles/network/templates/named.unused/school.internal.zone.32.in-addr.db.j2",
+        "roles/network/templates/network/resolv.conf.j2",
+        "roles/nodered/templates/nodered-nginx.conf.j2"
+      ]
+    },
+    {
+      "repo": "ansible/workshops",
+      "sha": "83f99c830f40f6b0953f11689bf825da59183917",
+      "paths": [
+        "demos/chatops/demo_setup/templates/check_traffic_ini.j2",
+        "exercises/ansible_network/supplemental/jinja/template.j2",
+        "provisioner/workshop_specific/templates/cert_bundle.j2",
+        "roles/control_node/templates/controller_install.j2",
+        "roles/gitlab_server/templates/set_root_pw.sh.j2",
+        "roles/manage_ec2_instances/templates/etchosts/etchosts_rhel_90.j2",
+        "roles/manage_ec2_instances/templates/instructor_inventory/instructor_inventory_devops.j2",
+        "roles/manage_ec2_instances/templates/skylight_gitlab_userdata.j2",
+        "roles/manage_ec2_instances/templates/student_inventory/instances_ripu.j2",
+        "roles/private_automation_hub/templates/gpg.txt.j2"
+      ]
+    }
+  ],
+  "twig": [
+    {
+      "repo": "pelias/pelias",
+      "sha": "878d4b1e1f736f64a0bed3fef0882d5addcbb300",
+      "paths": ["website/default.twig"]
+    },
+    {
+      "repo": "symfony/web-profiler-bundle",
+      "sha": "60c011037adc2d5be95814fa111c3fe829e6be9e",
+      "paths": [
+        "Resources/views/Collector/ajax.html.twig",
+        "Resources/views/Collector/events.html.twig",
+        "Resources/views/Collector/http_client.html.twig",
+        "Resources/views/Collector/memory.html.twig",
+        "Resources/views/Collector/router.html.twig",
+        "Resources/views/Collector/translation.html.twig",
+        "Resources/views/Profiler/_command_summary.html.twig",
+        "Resources/views/Profiler/bag.html.twig",
+        "Resources/views/Profiler/header.html.twig",
+        "Resources/views/Profiler/open.html.twig"
+      ]
+    },
+    {
+      "repo": "timber/starter-theme",
+      "sha": "c3977b7522dfcc222bb73234606dcfbc4fc3166d",
+      "paths": [
+        "views/layouts/base.twig",
+        "views/partials/comment-form.twig",
+        "views/partials/comment.twig",
+        "views/partials/footer.twig",
+        "views/partials/head.twig",
+        "views/partials/menu.twig",
+        "views/partials/pagination.twig",
+        "views/partials/tease-post.twig",
+        "views/partials/tease.twig",
+        "views/templates/404.twig"
+      ]
+    },
+    {
+      "repo": "Shoshuo/Prismarr",
+      "sha": "53922f479bfbd84aaaaf9e6eb69097deeea27f57",
+      "paths": [
+        "symfony/templates/_gluetun_reason.html.twig",
+        "symfony/templates/bundles/TwigBundle/Exception/error.html.twig",
+        "symfony/templates/dashboard/_recommendations.html.twig",
+        "symfony/templates/deluge/index.html.twig",
+        "symfony/templates/jellyseerr/users.html.twig",
+        "symfony/templates/media/series_missing.html.twig",
+        "symfony/templates/prowlarr/updates.html.twig",
+        "symfony/templates/radarr/notifications.html.twig",
+        "symfony/templates/sonarr/auto_tags.html.twig",
+        "symfony/templates/sonarr/remote_path_mappings.html.twig"
+      ]
+    },
+    {
+      "repo": "PUGX/badge-poser",
+      "sha": "3a17cedf05aa572caa5366e9fafc9f511ed287ba",
+      "paths": [
+        "templates/base.html.twig",
+        "templates/bundles/TwigBundle/Exception/error.html.twig",
+        "templates/health/index.txt.twig",
+        "templates/home/contributors.html.twig",
+        "templates/home/index.html.twig"
+      ]
+    },
+    {
+      "repo": "appwrite/sdk-generator",
+      "sha": "6b35100e93cd429661220bb167bd9ae10f728bd3",
+      "paths": [
+        "templates/android/CHANGELOG.md.twig",
+        "templates/apple/Sources/Services/Push.swift.twig",
+        "templates/dart/example/README.md.twig",
+        "templates/dotnet/Package/Permission.cs.twig",
+        "templates/flutter/lib/src/tracking_install_io.dart.twig",
+        "templates/kotlin/src/main/kotlin/io/appwrite/coroutines/Callback.kt.twig",
+        "templates/php/tests/OperatorTest.php.twig",
+        "templates/react-native/react-native.config.js.twig",
+        "templates/rust/src/operator.rs.twig",
+        "templates/swift/Sources/WebSockets/WebSocketClient.swift.twig"
+      ]
+    },
+    {
+      "repo": "phase2/particle",
+      "sha": "f98e698b09d0bde18333be65036af71eab9fa5be",
+      "paths": [
+        "apps/drupal-default/particle_theme/templates/block/block--system-branding-block.html.twig",
+        "apps/drupal-default/particle_theme/templates/form/select.html.twig",
+        "apps/drupal-default/particle_theme/templates/navigation/breadcrumb.html.twig",
+        "apps/pl-default/pattern-lab/_patterns/00-protons-demo/_demo-block.twig",
+        "apps/pl-default/pattern-lab/_patterns/00-protons-demo/typography.twig",
+        "apps/pl-default/pattern-lab/_patterns/01-atoms-demo/form-element/form-elements.twig",
+        "apps/pl-default/pattern-lab/_patterns/02-molecules-demo/vue-widget/vue-widgets.twig",
+        "source/default/_patterns/01-atoms/branding/_branding.twig",
+        "source/default/_patterns/01-atoms/grid/_grid--1-up.twig",
+        "source/default/_patterns/01-atoms/image/_image--picture.twig"
+      ]
+    },
+    {
+      "repo": "nystudio107/craft",
+      "sha": "914cb8c5ccf8ed49b29789ce36ec5c1eed5bfcdf",
+      "paths": [
+        "cms/templates/_boilerplate/_layouts/amp-base-html-layout.twig",
+        "cms/templates/_boilerplate/_layouts/base-web-layout.twig",
+        "cms/templates/_boilerplate/_partials/amp-head-js.twig",
+        "cms/templates/_boilerplate/_partials/head-js.twig",
+        "cms/templates/_boilerplate/_partials/tab-handler.twig",
+        "cms/templates/_layouts/generic-page-layout.twig",
+        "cms/templates/_partials/amp-info-footer.twig",
+        "cms/templates/_partials/global-footer.twig",
+        "cms/templates/_partials/navbar.twig",
+        "cms/templates/errors/503.twig"
+      ]
+    },
+    {
+      "repo": "mattwaler/tea-stack",
+      "sha": "fbb10417bcd00627a3d19d56809f71e6ccc06292",
+      "paths": [
+        "src/_includes/header.twig",
+        "src/_includes/layout.twig",
+        "src/_includes/markdown.twig",
+        "src/_includes/scripts.twig",
+        "src/index.twig"
+      ]
+    },
+    {
+      "repo": "tfxor/terrahub",
+      "sha": "b46330f667d2c84c8a4fe4fb48d26a335ae5bd95",
+      "paths": [
+        "lib/configs/aws/cloudfront_distribution/.terrahub.yml.twig",
+        "src/templates/aws/codecommit_repository/.terrahub.yml.twig",
+        "src/templates/aws/ec2_transit_gateway_vpc_attachment_accepter/.terrahub.yml.twig",
+        "src/templates/aws/kinesis_analytics_application/.terrahub.yml.twig",
+        "src/templates/aws/redshift_event_subscription/.terrahub.yml.twig",
+        "src/templates/aws/transfer_ssh_key/.terrahub.yml.twig",
+        "src/templates/azurerm/arm_automation_variable_string/.terrahub.yml.twig",
+        "src/templates/azurerm/arm_loadbalancer_outbound_rule/.terrahub.yml.twig",
+        "src/templates/azurerm/arm_signalr_service/.terrahub.yml.twig",
+        "src/templates/google/compute_node_template/.terrahub.yml.twig"
+      ]
+    },
+    {
+      "repo": "PrestaShop/example-modules",
+      "sha": "00cf31736f6837476fa0594e47383af34f69df55",
+      "paths": [
+        "dashexample/views/templates/admin/bottom.html.twig",
+        "democontrollertabs/views/templates/admin/manual_tab.html.twig",
+        "demoextendtemplates/views/PrestaShop/Admin/Sell/Order/Order/index.html.twig",
+        "demosymfonyform/views/templates/admin/multipleForms.html.twig",
+        "demovieworderhooks/views/templates/admin/order_navigation.html.twig",
+        "example_module_mailtheme/mails/themes/dark_modern/components/header.html.twig",
+        "example_module_mailtheme/mails/themes/dark_modern/core/credit_slip.html.twig",
+        "example_module_mailtheme/mails/themes/dark_modern/core/order_canceled.html.twig",
+        "example_module_mailtheme/mails/themes/dark_modern/core/payment.html.twig",
+        "example_module_mailtheme/mails/themes/dark_modern/core/voucher_new.html.twig"
+      ]
+    },
+    {
+      "repo": "govCMS/GovCMS",
+      "sha": "bbcf44f6869d130318af947d953874400b8231f9",
+      "paths": [
+        "themes/obsolete/bartik/templates/block--search-form-block.html.twig",
+        "themes/obsolete/bartik/templates/classy/content-edit/filter-tips.html.twig",
+        "themes/obsolete/bartik/templates/classy/content/media-embed-error.html.twig",
+        "themes/obsolete/bartik/templates/classy/dataset/item-list.html.twig",
+        "themes/obsolete/bartik/templates/classy/field/field.html.twig",
+        "themes/obsolete/bartik/templates/classy/form/fieldset.html.twig",
+        "themes/obsolete/bartik/templates/classy/media-library/container--media-library-widget-selection.html.twig",
+        "themes/obsolete/bartik/templates/classy/misc/rdf-metadata.html.twig",
+        "themes/obsolete/bartik/templates/classy/user/forum-submitted.html.twig",
+        "themes/obsolete/bartik/templates/classy/views/views-view-table.html.twig"
+      ]
+    },
+    {
+      "repo": "craftcms/craft",
+      "sha": "ac31a3be9660c3a1721c0d7f9168324dfcdb12cb",
+      "paths": ["templates/index.twig"]
+    },
+    {
+      "repo": "silverstripe/silverstripe-installer",
+      "sha": "81c62e77458ab35ba88d01e87d4b8bd5a798a3cc",
+      "paths": [".cow/changelog.md.twig"]
+    },
+    {
+      "repo": "lewisjenkins/craft-dynamic-fields",
+      "sha": "ad15d8d85e39e5c664699fe2e0ba627b70b87ac6",
+      "paths": [
+        "src/templates/_components/fields/Checkboxes_settings.twig",
+        "src/templates/_components/fields/Dropdown_settings.twig",
+        "src/templates/_components/fields/Multiselect_settings.twig",
+        "src/templates/_components/fields/Radiobuttons_settings.twig"
+      ]
+    }
+  ],
+  "liquid": [
+    {
+      "repo": "Shopify/dawn",
+      "sha": "ff017e5e8e628baecea4dd43fc94b6c1116fee3e",
+      "paths": [
+        "layout/password.liquid",
+        "sections/cart-notification-product.liquid",
+        "sections/featured-collection.liquid",
+        "sections/main-cart-footer.liquid",
+        "sections/main-search.liquid",
+        "sections/rich-text.liquid",
+        "snippets/cart-drawer.liquid",
+        "snippets/icon-accordion.liquid",
+        "snippets/product-media-gallery.liquid",
+        "snippets/quick-order-list.liquid"
+      ]
+    },
+    {
+      "repo": "Shopify/Timber",
+      "sha": "c51ffcca9a28faf0fe74d6e1cc4ab7463613de7e",
+      "paths": [
+        "assets/ajax-cart.js.liquid",
+        "assets/timber.scss.liquid",
+        "snippets/breadcrumb.liquid",
+        "snippets/oldIE-js.liquid",
+        "snippets/product-grid-item.liquid",
+        "snippets/tags-article.liquid",
+        "templates/cart.liquid",
+        "templates/customers/activate_account.liquid",
+        "templates/customers/register.liquid",
+        "templates/list-collections.liquid"
+      ]
+    },
+    {
+      "repo": "Shopify/skeleton-theme",
+      "sha": "a7a655e79b21e68316c228dc7e437b0b32550888",
+      "paths": [
+        "blocks/container.liquid",
+        "blocks/header.liquid",
+        "blocks/liquid-tips.liquid",
+        "layout/theme.liquid",
+        "snippets/image.liquid",
+        "templates/404.liquid",
+        "templates/blog.liquid",
+        "templates/collection.liquid",
+        "templates/index.liquid",
+        "templates/page.liquid"
+      ]
+    },
+    {
+      "repo": "sylhare/Type-on-Strap",
+      "sha": "262379c43ac1629bb92f353c9b9525e3c52f82fe",
+      "paths": [
+        "_includes/blog/blog.liquid",
+        "_includes/blog/post_footer.liquid",
+        "_includes/blog/post_nav.liquid",
+        "_includes/default/footer.liquid",
+        "_includes/default/navbar.liquid",
+        "_includes/default/tags_list.liquid",
+        "_includes/social/disqus.liquid",
+        "_includes/social/icons.liquid",
+        "_includes/social/utterances.liquid",
+        "_layouts/categories.liquid"
+      ]
+    },
+    {
+      "repo": "freakdesign/Shopify-code-snippets",
+      "sha": "388836f0f5a3f1c912d03ee8d45fa300a0d509df",
+      "paths": [
+        "Checkout liquid layout/checkout.liquid",
+        "Detect search type used in searches/show-search-type.liquid",
+        "Dynamic pagination without alternate templates/dynamic-pagination-select.liquid",
+        "Get a cart json response with compare at price/cart.compare.liquid",
+        "Get cart token with Liquid/get-cart-token.liquid",
+        "Get querystring in Shopify Liquid/querystrings.liquid",
+        "Multiple shopify reviews on one page/get-reviews.liquid",
+        "Search by SKU/search.sku.liquid",
+        "Shopify persitent cart without apps/persistent-cart.js.liquid",
+        "Sort Shopify collection by metafield/sort-shopify-collection-products-by-metafield-value-commentless.liquid"
+      ]
+    },
+    {
+      "repo": "cmod/craigstarter",
+      "sha": "fa6e52ab3078c2a3bfff7cebac6037afac3ca538",
+      "paths": [
+        "sections/product-template.liquid",
+        "snippets/campaign.liquid",
+        "snippets/product-template-campaign.liquid",
+        "snippets/product-template-general.liquid"
+      ]
+    },
+    {
+      "repo": "microsoft/FHIR-Converter",
+      "sha": "5af2dcf72317fe2d9bbf35602b29c631854c044a",
+      "paths": [
+        "data/Templates/Ccda/CCD.liquid",
+        "data/Templates/Ccda/Reference/CommunicationRequest/_Requester.liquid",
+        "data/Templates/Ccda/Reference/ImagingStudy/_ProcedureReference.liquid",
+        "data/Templates/Ccda/Reference/Person/_Link_Target.liquid",
+        "data/Templates/Ccda/TransferSummary.liquid",
+        "data/Templates/Hl7v2/RDE_O25.liquid",
+        "data/Templates/Hl7v2/Reference/DeviceRequest/_BasedOn.liquid",
+        "data/Templates/Hl7v2/Reference/MedicationDispense/_Substitution_ResponsibleParty.liquid",
+        "data/Templates/Hl7v2/Reference/Substance/_Ingredient_SubstanceReference.liquid",
+        "data/Templates/Stu3ToR4/Device.liquid"
+      ]
+    },
+    {
+      "repo": "Shopify/starter-theme",
+      "sha": "2933da31e57b1ff84bfdae6c12078f70a55fbee3",
+      "paths": [
+        "src/layout/gift_card.liquid",
+        "src/sections/featured-collection.liquid",
+        "src/sections/newsletter.liquid",
+        "src/snippets/icon-cart.liquid",
+        "src/snippets/icon-lock.liquid",
+        "src/snippets/icon-search.liquid",
+        "src/snippets/icon-vimeo.liquid",
+        "src/snippets/responsive-image.liquid",
+        "src/templates/article.liquid",
+        "src/templates/customers/activate_account.liquid"
+      ]
+    },
+    {
+      "repo": "Shopify/horizon",
+      "sha": "4a79bff25ea2fa653193e9486a8f3c51a39be968",
+      "paths": [
+        "blocks/_accordion-row.liquid",
+        "blocks/_featured-product.liquid",
+        "blocks/collection-card.liquid",
+        "blocks/product-recommendations.liquid",
+        "sections/layered-slideshow.liquid",
+        "snippets/add-to-cart-button-styles.liquid",
+        "snippets/dialog-styles.liquid",
+        "snippets/media.liquid",
+        "snippets/quantity-selector-styles.liquid",
+        "snippets/spacing-style.liquid"
+      ]
+    },
+    {
+      "repo": "TrellisCommerce/shopify-tailwind-starter-base",
+      "sha": "74b6e6bbde2f770dfa4f9fbec26baa88cdc7fc77",
+      "paths": [
+        "layout/password.liquid",
+        "sections/cart-notification-product.liquid",
+        "sections/featured-product.liquid",
+        "sections/main-article.liquid",
+        "sections/main-page.liquid",
+        "sections/newsletter.liquid",
+        "snippets/article-card.liquid",
+        "snippets/header-drawer.liquid",
+        "snippets/pagination.liquid",
+        "snippets/progress-bar.liquid"
+      ]
+    },
+    {
+      "repo": "the-couch/slater",
+      "sha": "5a4521a46e189ae6bd522c30e107238e5db394dd",
+      "paths": [
+        "packages/sync/test/theme/layout/gift_card.liquid",
+        "packages/sync/test/theme/sections/s-cart.liquid",
+        "packages/sync/test/theme/snippets/form-input-textarea.liquid",
+        "packages/sync/test/theme/templates/404.liquid",
+        "packages/sync/test/theme/templates/customers/order.liquid",
+        "packages/sync/test/theme/templates/password.liquid",
+        "packages/theme/src/sections/slater-welcome.liquid",
+        "packages/theme/src/snippets/component-radio.liquid",
+        "packages/theme/src/templates/404.liquid",
+        "packages/theme/src/templates/customers/order.liquid"
+      ]
+    },
+    {
+      "repo": "uicrooks/shopify-foundation-theme",
+      "sha": "4ba52440a024c1ae9cd15240683007605e2beed3",
+      "paths": [
+        "shopify/layout/gift_card.liquid",
+        "shopify/sections/layout-mobile-navigation.liquid",
+        "shopify/sections/main-list-collections.liquid",
+        "shopify/sections/section-banner.liquid",
+        "shopify/snippets/icon-account.liquid",
+        "shopify/snippets/icon-chevron-right.liquid",
+        "shopify/snippets/icon-social-instagram.liquid",
+        "shopify/snippets/layout-account-fulfillment-status.liquid",
+        "shopify/snippets/layout-pagination.liquid",
+        "shopify/snippets/layout-social.liquid"
+      ]
+    },
+    {
+      "repo": "vikrantnegi/shopify-code-snippets",
+      "sha": "b0ad1baa8daf51f1ea54fca767d4c7e20427e6d6",
+      "paths": ["snippets/pagination-count.liquid", "snippets/pagination-tabs.liquid"]
+    },
+    {
+      "repo": "kondasoft/ks-bootshop",
+      "sha": "92e93410f8f6a297fd12342db4f494eb99db1777",
+      "paths": [
+        "assets/variables.css.liquid",
+        "sections/blog-slider.liquid",
+        "sections/faq.liquid",
+        "sections/navbar.liquid",
+        "sections/richtext.liquid",
+        "snippets/cart-items.liquid",
+        "snippets/meta-tags.liquid",
+        "snippets/offcanvas-search.liquid",
+        "snippets/product-block-options.liquid",
+        "snippets/product-card-form.liquid"
+      ]
+    }
   ]
 }
