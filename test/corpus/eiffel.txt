@@ -1,0 +1,2 @@
+# No Eiffel sources exist on this machine outside RosettaCode's (searched /nix/store,
+# /usr/share and ~ for *.e): the corpus is RosettaCode's solutions and Prism's fixtures.
