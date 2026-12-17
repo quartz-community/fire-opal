@@ -142,9 +142,13 @@ const number: Matcher = (text, from) => {
     const ch = text.charCodeAt(i);
     if (isWord(ch)) {
       const s = i;
-      // past the word: no `\b` inside it, and its end is no `.`
-      while (i + 1 < n && isWord(text.charCodeAt(i + 1))) i++;
-      if (!isDigit(ch) || (s > 0 && isWord(text.charCodeAt(s - 1)))) continue;
+      // the start is checked before the run is skipped: a match ends anywhere in a run (`1u1u`),
+      // and skipping the rest of the run first would scan it again for every fragment
+      if (!isDigit(ch) || (s > 0 && isWord(text.charCodeAt(s - 1)))) {
+        // past the word: no `\b` inside it, and its end is no `.`
+        while (i + 1 < n && isWord(text.charCodeAt(i + 1))) i++;
+        continue;
+      }
       if (ch === 0x30) {
         const x = at(text, s + 1) | 0x20;
         if (x === 0x78 && isHex(at(text, s + 2))) {

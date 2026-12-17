@@ -55,11 +55,23 @@ Each planted alone (from a saved copy, restored with `cp`):
 | hex closed by `\b` as in clike (`0x1fg` falling back to `0`)                     | `number[0]`, random input (all kinds), corpus   |
 | `vk_f\d`, `argument\d` and the like taking two digits                            | `constant[0]`, `variable[0]`, random input      |
 
-All were caught by the first pieces; no piece had to be added. GML's own patterns have no line
+All were caught by the first pieces; no piece had to be added. A reviewer's plants, each
+caught by the suite as it was (no piece added):
+
+- `wordTable`'s length bound `e - s <= max` as `< max` (the longest constant and variables dropped)
+- `wholeWord` retrying from `s + 1` after a rejected run (`rm1` inside `arm1`)
+- `\B\.\d+`'s lookbehind test `i === 0` as `i === from`
+- `>[=>]?` also taking `<` (`><` one token)
+- `(?:obj|rm|scr|spr)\w+` losing `spr` (`sprite_index` falling through to `variable`)
+
+The suffixed-number growth bug (see "Growth") is caught by the `growth` cases. GML's own patterns have no line
 terminator rule (no `.`, `\s` or line anchors); the line-terminator rules are clike's comment and
 string matchers, tested in clike's suite and again here on random input with other whitespace.
 
 ## Growth
+
+After the suffixed-number fix below, `check-language`'s growth search flags 0 of 721 inputs.
+Earlier runs:
 
 `check-language`'s growth search flags 12 of ~650 inputs (`^=`, `|`, `a or b`, `(for<`,
 `&&and(at1`, …) at 10x to 25x from 4k to 16k characters, all at ~0.5 ms → 12 ms, with Prism at
@@ -117,9 +129,35 @@ the suite checks their tokens (no timing test):
 GML's own patterns are not greedy and scan forward only (whole word runs, one character of
 lookahead for operators and numbers): `0x1f`, `obj_a(`, `a1lulf` repeated are linear.
 
+Suffixed numbers in one word run were quadratic in ours and are fixed. Prism matches a
+non-greedy pattern on the fragment left after the last token, so in `1u1u1u` each `1u` is a
+number: the next fragment starts at a digit, and the fragment start counts as `\b`. The
+`number` matcher skipped the whole word run before it checked whether the run's start was a
+digit at `\b`. Every fragment therefore scanned to the end of the run (`1u`: 218 / 2,072 /
+31,933 ms at 4k / 16k / 64k, Prism 0.2 / 0.9 / 21). It now checks the start first and skips the
+run only when the start is rejected. After the fix, best of 3, ms:
+
+| Unit     | Ours 4k / 16k / 64k |
+| -------- | ------------------- |
+| `1u`     | 2.3 / 1.9 / 9.5     |
+| `1F`     | 0.5 / 1.5 / 7.7     |
+| `10L`    | 0.8 / 1.6 / 5.4     |
+| `0x1u`   | 0.4 / 1.8 / 5.4     |
+| `0xfful` | 0.3 / 1.1 / 4.6     |
+| `1lulf2` | 0.2 / 0.8 / 3.6     |
+| `1e1u`   | 0.4 / 2.3 / 5.6     |
+
+The same units followed by a word that another matcher takes (`1uor`, `1uself`, `1uobjx`,
+`1uargument0`, `9vk_f1`) and `1.5u`, `.5u`, `1e5x`, `0x1g` are linear too. `1u`, `1F`, `10L`,
+`0x1u`, `1lulf2` and `1e1u` are `growth` cases in `test/parity/gml.test.ts`. Without the fix,
+`1lulf2 repeated` fails at 3,408 ms -> 52,334 ms (15.4x). `check-language`'s growth search had
+flagged these units as REVIEW. This section called the flagged sets timer noise, which was
+wrong for these: the gap to Prism reproduces at 64k characters.
+
 ## Speed
 
-`check-language` (182 files, 264k characters): warm 24.0 ms ours, 16.2 ms Prism (ratio 1.48);
+`check-language` (182 files, 264k characters): warm 12.7 ms ours, 8.7 ms Prism (ratio 1.47);
+cold 43.7 / 31.3 ms. Before the suffixed-number fix: warm 24.0 ms ours, 16.2 ms Prism (ratio 1.48);
 cold 258.8 / 57.8 ms. An earlier run on a busier machine: warm 147.3 / 94.9 ms (1.55). The word
 lists are `Set` lookups behind a first-character table and a length bound, so most words are
 never sliced.
