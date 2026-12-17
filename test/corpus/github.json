@@ -36877,5 +36877,180 @@
       "sha": "d857be160063f330f197e92ea9308577eb61b95a",
       "paths": ["lua/Lua.g4"]
     }
+  ],
+  "qsharp": [
+    {
+      "repo": "microsoft/QuantumLibraries",
+      "sha": "f2f5e380225367ee4eb995d922067025dc77f0a0",
+      "paths": [
+        "Chemistry/src/Runtime/JordanWigner/Convenience.qs",
+        "MachineLearning/src/Properties/NamespaceInfo.qs",
+        "Numerics/src/Integer/Multiplication.qs",
+        "Standard/src/Arithmetic/Reflections.qs",
+        "Standard/src/Bitwise/Properties/NamespaceInfo.qs",
+        "Standard/src/Canon/Enumeration/Trotter.qs",
+        "Standard/src/Diagnostics/Deprecated.qs",
+        "Standard/src/Measurement/Properties/NamespaceInfo.qs",
+        "Standard/src/Synthesis/Properties/NamespaceInfo.qs",
+        "Standard/tests/CommonGateTests.qs"
+      ]
+    },
+    {
+      "repo": "microsoft/quantum-curriculum-samples",
+      "sha": "60f61ec3f2fefdd379f00eb47093da196fc29b51",
+      "paths": [
+        "ProgrammingAssignmentSamples/AutogradedProblems/src/Gate.qs",
+        "ProgrammingAssignmentSamples/AutogradedProblems/src/MarkingOracle.qs",
+        "ProgrammingAssignmentSamples/AutogradedProblems/src/Measurement.qs",
+        "ProgrammingAssignmentSamples/AutogradedProblems/src/StatePrep.qs",
+        "ProgrammingAssignmentSamples/AutogradedProblems/src/Test.qs",
+        "ProgrammingAssignmentSamples/DebuggingQuantumCode/DeutschJozsaCode.qs",
+        "ProgrammingAssignmentSamples/ResourcesEstimation/DeutschJozsaCode.qs"
+      ]
+    },
+    {
+      "repo": "mikeroyal/Quantum-Computing-Guide",
+      "sha": "fac9407137f8a20c79d281644fe0c6439b03371a",
+      "paths": ["Getting Started with with Quantum Computing.qs"]
+    },
+    {
+      "repo": "qsharp-community/qram",
+      "sha": "32cf46af5d95d8184b060d95f4ef895f1abe5725",
+      "paths": [
+        "samples/BucketBrigade/BucketBrigadeSample.qs",
+        "samples/Grover/Grover.qs",
+        "samples/Grover/Reflections.qs",
+        "samples/Qrom/QromSample.qs",
+        "samples/ResourceEstimation/Operations.qs",
+        "samples/SelectSwap/SelectSwapSample.qs",
+        "src/BucketBrigade.qs",
+        "src/Common.qs",
+        "src/Qrom.qs",
+        "src/Select.qs"
+      ]
+    },
+    {
+      "repo": "microsoft/MLADS2018-QuantumML",
+      "sha": "5cc7aee822d6ace293f47071af16bbc2d3959633",
+      "paths": [
+        "QuantumPerceptron/QuantumClassifier.qs",
+        "QuantumPerceptron/QuantumClassifier_Easy.qs"
+      ]
+    },
+    {
+      "repo": "microsoft/QuantumEllipticCurves",
+      "sha": "dbf4836afaf7a9fab813cbc0970e65af85a6f93a",
+      "paths": [
+        "MicrosoftQuantumCrypto/Arithmetic.qs",
+        "MicrosoftQuantumCrypto/Basics.qs",
+        "MicrosoftQuantumCrypto/Counters.qs",
+        "MicrosoftQuantumCrypto/EllipticCurves.qs",
+        "MicrosoftQuantumCrypto/Fp2Arithmetic.qs",
+        "MicrosoftQuantumCrypto/Isogenies.qs",
+        "MicrosoftQuantumCrypto/ModularArithmetic.qs",
+        "MicrosoftQuantumCrypto/Tests/ArithmeticTests.qs",
+        "MicrosoftQuantumCrypto/Tests/DebugHelpers.qs",
+        "MicrosoftQuantumCrypto/Tests/EllipticCurveTests.qs"
+      ]
+    },
+    {
+      "repo": "0xpourya/Quantum-computer-programming-2021",
+      "sha": "c6c107d00119ed039f84d1d22a622eea788671b4",
+      "paths": [
+        "ComplexSimulation.qs",
+        "PauliZ.qs",
+        "Quantum-buffers.qs",
+        "QuantumTeleportation.qs",
+        "sample.qs"
+      ]
+    },
+    {
+      "repo": "0xpourya/simple-quantum-computer",
+      "sha": "7cf00a265dfe4c0793e4a104c3ac8f0f3cd9530a",
+      "paths": ["Quantum_Operation.qs"]
+    },
+    {
+      "repo": "alexandrepedrosaai/MESH-Operating-and-Symbolic-Codex",
+      "sha": "d26bf09a282b80715bebeb59530ba8a34c2b0947",
+      "paths": ["CodexJupiterMission.qs", "Codex_Jupter_Mission.qs"]
+    },
+    {
+      "repo": "qsharp-community/algorithm-zoo",
+      "sha": "46c869e539f042520b139e1218cf00fd9febc779",
+      "paths": [
+        "src/qsharp/bernstein-vazirani/bernstein-vazirani.qs",
+        "src/qsharp/factoring/factoring.qs",
+        "src/qsharp/searching/searching.qs"
+      ]
+    },
+    {
+      "repo": "microsoft/grover-blocks",
+      "sha": "fe65e0b29f6c3c3be02ca839259b91f2e71233bc",
+      "paths": [
+        "aes/BoyarPeralta12.qs",
+        "aes/LPS19.qs",
+        "aes/MaximovMixColumn.qs",
+        "aes/QAES.qs",
+        "aes/QAES_new.qs",
+        "aes/QGF256.qs",
+        "aes/QTests.qs",
+        "aes/QTests_new.qs",
+        "aes/QUtilities.qs",
+        "aes/touch.qs"
+      ]
+    },
+    {
+      "repo": "xpclove/qblas",
+      "sha": "59ee43e92eaffed3351799605ca5335799fe3333",
+      "paths": [
+        "app/demo_block_lcu.qs",
+        "app/demo_qkmeans.qs",
+        "app/test_demo_block_lcu.qs",
+        "app/test_demo_qkmeans.qs",
+        "src/qblas/qblas/q_2sparse.qs",
+        "src/qblas/qblas/q_eigenvalue_filter.qs",
+        "src/qblas/qblas/q_hhl.qs",
+        "src/qblas/qblas/q_math.qs",
+        "src/qblas/qblas/q_qr.qs",
+        "src/qblas/qblas/q_svd_vartime.qs"
+      ]
+    },
+    {
+      "repo": "tcNickolas/MiscQSharp",
+      "sha": "61364c38a281a72e62ed982f92792d1b0ad5a35b",
+      "paths": [
+        "CircuitPuzzle/Library.qs",
+        "CodingContest2020-QML/quantum-checker.qs",
+        "CodingContest2020-QML/solution.qs",
+        "DecoratingTheTree/GroversSearch.qs",
+        "DecoratingTheTree/TreeDecorationOracle.qs",
+        "DecoratingTheTree2019-Optimize/GroversSearch.qs",
+        "DecoratingTheTree2019-Optimize/TreeDecorationOracle.qs",
+        "DecoratingTheTree2019/GroversSearch.qs",
+        "DecoratingTheTree2019/TreeDecorationOracle.qs",
+        "Quantum_VBNet/QuantumCode/Operations.qs"
+      ]
+    },
+    {
+      "repo": "quantumcoalition/qchack-microsoft-challenge",
+      "sha": "dad8d3601caca4866530f1244e967c622ea11bce",
+      "paths": [
+        "Part1/Task1/ReferenceImplementation.qs",
+        "Part1/Task1/Tasks.qs",
+        "Part1/Task1/Tests.qs",
+        "Part1/Task2/ReferenceImplementation.qs",
+        "Part1/Task2/Tasks.qs",
+        "Part1/Task2/Tests.qs",
+        "Part1/Task3/ReferenceImplementation.qs",
+        "Part1/Task3/Tasks.qs",
+        "Part1/Task3/Tests.qs",
+        "Part1/Task3/Utils.qs"
+      ]
+    },
+    {
+      "repo": "tcNickolas/AQDW3Demo",
+      "sha": "eb1d2a2a32c7976015bf60b9e98e94afc2e450b7",
+      "paths": ["lib/QuantumCode.qs", "lib/QuantumCodeSimplified.qs", "tests/UnitTests.qs"]
+    }
   ]
 }
