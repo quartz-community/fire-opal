@@ -1,0 +1,2 @@
+# No ANTLR grammars (.g4) on this machine (searched /nix/store, /usr/share, ~/Repos, December 2026):
+# the real files are GitHub's (test/corpus/github.json) and Prism's fixtures. RosettaCode has no ANTLR.
