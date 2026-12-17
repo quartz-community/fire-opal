@@ -76,6 +76,7 @@ import { definition as lang_http } from "./http";
 import { definition as lang_ichigojam } from "./ichigojam";
 import { definition as lang_icon } from "./icon";
 import { definition as lang_icu_message_format } from "./icu-message-format";
+import { definition as lang_iecst } from "./iecst";
 import { definition as lang_ignore } from "./ignore";
 import { definition as lang_inform7 } from "./inform7";
 import { definition as lang_ini } from "./ini";
@@ -327,6 +328,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["ichigojam"], definition: lang_ichigojam },
   { names: ["icon"], definition: lang_icon },
   { names: ["icu-message-format"], definition: lang_icu_message_format },
+  { names: ["iecst"], definition: lang_iecst },
   { names: ["ignore", "gitignore", "hgignore", "npmignore"], definition: lang_ignore },
   { names: ["inform7"], definition: lang_inform7 },
   { names: ["ini"], definition: lang_ini },
