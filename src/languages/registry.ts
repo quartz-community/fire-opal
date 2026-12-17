@@ -153,6 +153,7 @@ import { definition as lang_liquid } from "./liquid";
 import { definition as lang_mongodb } from "./mongodb";
 import { definition as lang_n4js } from "./n4js";
 import { definition as lang_objectivec } from "./objectivec";
+import { definition as lang_opencl } from "./opencl";
 import { definition as lang_php } from "./php";
 import { definition as lang_pug } from "./pug";
 import { definition as lang_qml } from "./qml";
@@ -315,6 +316,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["mongodb"], definition: lang_mongodb },
   { names: ["n4js", "n4jsd"], definition: lang_n4js },
   { names: ["objectivec", "objc"], definition: lang_objectivec },
+  { names: ["opencl"], definition: lang_opencl },
   { names: ["php"], definition: lang_php },
   { names: ["pug"], definition: lang_pug },
   { names: ["qml"], definition: lang_qml },

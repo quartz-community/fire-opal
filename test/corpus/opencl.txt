@@ -1,0 +1,2 @@
+# No OpenCL sources on this machine (no *.cl, *.clh, *.ocl under /nix/store, /usr/share or ~):
+# the corpus is the GitHub files test/corpus/github.json lists for opencl and Prism's fixtures.
