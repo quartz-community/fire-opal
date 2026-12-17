@@ -33,6 +33,7 @@ import { definition as lang_erlang } from "./erlang";
 import { definition as lang_fortran } from "./fortran";
 import { definition as lang_gcode } from "./gcode";
 import { definition as lang_gdscript } from "./gdscript";
+import { definition as lang_gettext } from "./gettext";
 import { definition as lang_gherkin } from "./gherkin";
 import { definition as lang_git } from "./git";
 import { definition as lang_haskell } from "./haskell";
@@ -202,6 +203,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["fortran"], definition: lang_fortran },
   { names: ["gcode"], definition: lang_gcode },
   { names: ["gdscript"], definition: lang_gdscript },
+  { names: ["gettext", "po"], definition: lang_gettext },
   { names: ["gherkin"], definition: lang_gherkin },
   { names: ["git"], definition: lang_git },
   { names: ["haskell", "hs"], definition: lang_haskell },
