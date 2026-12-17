@@ -45,6 +45,7 @@ import { definition as lang_elm } from "./elm";
 import { definition as lang_erlang } from "./erlang";
 import { definition as lang_factor } from "./factor";
 import { definition as lang_fortran } from "./fortran";
+import { definition as lang_gap } from "./gap";
 import { definition as lang_gcode } from "./gcode";
 import { definition as lang_gdscript } from "./gdscript";
 import { definition as lang_gettext } from "./gettext";
@@ -255,6 +256,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["erlang"], definition: lang_erlang },
   { names: ["factor"], definition: lang_factor },
   { names: ["fortran"], definition: lang_fortran },
+  { names: ["gap"], definition: lang_gap },
   { names: ["gcode"], definition: lang_gcode },
   { names: ["gdscript"], definition: lang_gdscript },
   { names: ["gettext", "po"], definition: lang_gettext },
