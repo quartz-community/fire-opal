@@ -22,8 +22,9 @@ paritySuite({
 
 // The registered grammar (as Quartz tokenizes). A directive in a case the inner `directive` (no
 // `i` flag) rejects recurses without end in Prism (its expression is the whole statement,
-// BrightScript again): Prism overflows its stack, and ours throws a RangeError, on exactly the
-// same inputs; on all others the tokens are Prism's.
+// BrightScript again): Prism overflows its stack, and ours throws a RangeError, on the same
+// inputs (also where a greedy string or property swallows the statement later), except a nest of
+// more than 500 statements Prism's stack still holds; on all others the tokens are Prism's.
 describe("brightscript: the registered grammar, and directives in other case", () => {
   const run = tokenizerFor("brightscript")!;
   const outcome = (f: () => unknown) => {
@@ -34,13 +35,35 @@ describe("brightscript: the registered grammar, and directives in other case", (
       throw e;
     }
   };
-  it.each(["#IF x", "#End If", "  #Const a\n", "#if #ELSE", '"a\'b" #IF', "#error\n#Error x"])(
-    "%j",
-    (text) => {
-      expect(outcome(() => oracleTokens(text, "brightscript"))).toBe("RangeError");
-      expect(outcome(() => run(text))).toBe("RangeError");
-    },
-  );
+  it.each([
+    "#IF x",
+    "#End If",
+    "  #Const a\n",
+    "#if #ELSE",
+    '"a\'b" #IF',
+    "#error\n#Error x",
+    // swallowed by a greedy string or property later (U+2028 is a line start for `^`), and a
+    // statement nested in a swallowed one
+    '"a\u2028#if #IF"',
+    ',"\u2028#if #IF":',
+    'x "\u2028#if #IF" + "b"',
+    '"a\u2028#if #Else x" y',
+    '"\u2028#if #if #IF"',
+  ])("%j", (text) => {
+    expect(outcome(() => oracleTokens(text, "brightscript"))).toBe("RangeError");
+    expect(outcome(() => run(text))).toBe("RangeError");
+  });
+  // A swallowed nest of statements: Prism overflows where its stack ends (about 940 to 1,300
+  // levels, depending on the stack), ours past 500 levels (the rehype plugin's MAX_DEPTH).
+  it.each([
+    [400, false],
+    [5000, true],
+  ])("a swallowed nest of %i directives: overflows %s", (levels, overflows) => {
+    const text = '"\u2028' + "#if ".repeat(levels) + '"';
+    const theirs = outcome(() => oracleTokens(text, "brightscript"));
+    expect(theirs === "RangeError").toBe(overflows);
+    expect(outcome(() => canonical(run(text)))).toBe(theirs);
+  });
   it("on random input", () => {
     const random = rng(46);
     let overflows = 0;

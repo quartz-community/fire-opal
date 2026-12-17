@@ -376,18 +376,49 @@ function grammarWith(directiveMatch: Matcher): Grammar {
 export const brightscriptExact: Grammar = grammarWith(directiveStatement);
 
 /**
+ * The most directive statements nested in each other that we tokenize: their tokens would nest
+ * twice as deep, past the rehype plugin's `MAX_DEPTH` (1,000), and Prism overflows its stack at
+ * about 940 to 1,250 of them.
+ */
+const MAX_NESTED = 500;
+
+/**
+ * Whether Prism overflows its stack on the directive statement at `q` (a `#` and a directive in
+ * any case): Prism tokenizes its inside as soon as it finds it, and the statements nested in it.
  * A directive whose case Prism's inner `directive` (no `i` flag) doesn't match (`#IF x`,
  * `#End If`) leaves the whole statement to `expression`, which is BrightScript again: the
- * statement is found again inside itself, without end, and Prism overflows its stack. Prism makes
- * a token's inside as soon as it finds the token, so any such statement it finds overflows. The
- * grammar we tokenize with throws Prism's RangeError where it finds one (the rehype plugin then
- * leaves the block as text, as Obsidian has it): its directive matcher is `directiveStatement`
- * plus that check, and otherwise it is `brightscriptExact`.
+ * statement is found again inside itself, without end. Otherwise (no `#error`, which the
+ * `error-message` and `directive` take whole) `expression` is the rest after the directive,
+ * where `comment` and then `directive-statement` run first (before any greedy pattern):
+ * a statement is nested if the rest starts with tabs or spaces, a `#` and a directive (no
+ * comment can start before them: a comment starts with `'`, or with `rem` at the rest's start,
+ * none of which those are), and the check goes on with it. Prism overflows too where they nest
+ * deep enough (`MAX_NESTED`).
+ */
+function overflows(text: string, q: number): boolean {
+  for (let nested = 1; nested <= MAX_NESTED; nested++) {
+    if (text.startsWith("#error", q)) return false;
+    const d = directiveEnd(text, q + 1, false);
+    if (d < 0) return true;
+    const s = blanksEnd(text, d);
+    if (at(text, s) !== 0x23 || directiveEnd(text, s + 1, true) < 0) return false;
+    q = s;
+  }
+  return true;
+}
+
+/**
+ * Prism overflows on a statement it finds even when a greedy string or property swallows it later
+ * (`"a` U+2028 `#if #IF"`: U+2028 is a line start for `^` but a string character), while our
+ * engine tokenizes insides only for the tokens that are left. The grammar we tokenize with
+ * throws Prism's RangeError where Prism's directive pattern finds such a statement (`overflows`;
+ * the rehype plugin then leaves the block as text, as Obsidian has it): its directive matcher is
+ * `directiveStatement` plus that check, and otherwise it is `brightscriptExact`.
  */
 export const brightscript: Grammar = grammarWith((text, from) => {
   const m: Match | null = directiveStatement(text, from);
-  if (m && directiveEnd(text, m.index + 1, false) < 0)
-    throw new RangeError("Maximum call stack size exceeded (as Prism: a directive in other case)");
+  if (m && overflows(text, m.index))
+    throw new RangeError("Maximum call stack size exceeded (as Prism: a directive it can't end)");
   return m;
 });
 

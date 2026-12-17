@@ -162,6 +162,10 @@ export const PIECES = [
   "As z",
   "As\nz",
   "As ()",
+  // a one-character class name at a fragment's end (a string or comment follows)
+  'As x"s"',
+  "as y'c\n",
+  "AS\tz rem\n",
   "has a",
   "_as b",
   "Dim",
@@ -303,4 +307,17 @@ export const MATCHER_PIECES = [
   " #if",
   " #Else",
   "\r#IF\r",
+  // a statement a greedy string or property swallows later: U+2028 is a line start for the
+  // directive's `^` and a string character, and Prism overflows on a statement nested in it
+  "\u2028",
+  '"\u2028#if ',
+  ',"\u2028#if ',
+  '"\u2028#else\t',
+  "#if ",
+  "#else ",
+  "#IF",
+  '#IF"',
+  '#Else":',
+  '"a\u2028#if #IF"',
+  ',"\u2028#if #if #Const x":',
 ];
