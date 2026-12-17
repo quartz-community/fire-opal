@@ -1,0 +1,2 @@
+# No UnrealScript files on this machine (no *.uc / *.uci under /nix/store, /usr/share or ~):
+# the corpus is GitHub's (test/corpus/github.json) and Prism's fixtures; RosettaCode has none.
