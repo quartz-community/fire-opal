@@ -41,6 +41,7 @@ import { definition as lang_hcl } from "./hcl";
 import { definition as lang_hpkp } from "./hpkp";
 import { definition as lang_hsts } from "./hsts";
 import { definition as lang_http } from "./http";
+import { definition as lang_icon } from "./icon";
 import { definition as lang_ignore } from "./ignore";
 import { definition as lang_ini } from "./ini";
 import { definition as lang_j } from "./j";
@@ -217,6 +218,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["hpkp"], definition: lang_hpkp },
   { names: ["hsts"], definition: lang_hsts },
   { names: ["http"], definition: lang_http },
+  { names: ["icon"], definition: lang_icon },
   { names: ["ignore", "gitignore", "hgignore", "npmignore"], definition: lang_ignore },
   { names: ["ini"], definition: lang_ini },
   { names: ["j"], definition: lang_j },
