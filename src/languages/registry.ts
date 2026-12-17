@@ -46,6 +46,7 @@ import { definition as lang_properties } from "./properties";
 import { definition as lang_python } from "./python";
 import { definition as lang_r } from "./r";
 import { definition as lang_rust } from "./rust";
+import { definition as lang_sas } from "./sas";
 import { definition as lang_scheme } from "./scheme";
 import { definition as lang_smalltalk } from "./smalltalk";
 import { definition as lang_swift } from "./swift";
@@ -133,6 +134,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["python", "py"], definition: lang_python },
   { names: ["r"], definition: lang_r },
   { names: ["rust"], definition: lang_rust },
+  { names: ["sas"], definition: lang_sas },
   { names: ["scheme"], definition: lang_scheme },
   { names: ["smalltalk"], definition: lang_smalltalk },
   { names: ["swift"], definition: lang_swift },

@@ -1,0 +1,5 @@
+# SAS files on this machine: none besides copies of RosettaCode's solutions (already in the
+# corpus through .corpus/rosetta). Searched /nix/store, /usr/share and ~ for *.sas: the only
+# hits in /nix/store are Amiga SAS/C makefiles (zlib's amiga/Makefile.sas), which are not SAS.
+# The corpus is RosettaCode's 66 solutions, the GitHub files of test/corpus/github.json and
+# Prism's fixtures.
