@@ -72,14 +72,33 @@ function quotedEnd(text: string, k: number, q: number): number {
   });
 }
 
-/** The first `^` at `k` or later that a letter follows (`\^[a-z]`, i flag), or -1: memoized. */
+/**
+ * The first `^` at `k` or later that a letter follows (`\^[a-z]`, i flag), or -1: memoized. The
+ * last answer is kept too (keys -1 and -2 of the memo: where it was asked from, the result), and
+ * holds for any later start up to that result: the string search asks from ever later positions,
+ * and without it each ask walked up to `MEMO_AFTER` unrecorded carets (`^"` repeated).
+ */
 function caretLetter(text: string, k: number): number {
-  return memoized(memo(text, "pascaligo-caret"), k, (p) => {
+  const handle = memo(text, "pascaligo-caret");
+  const m = handle();
+  if (m) {
+    const asked = m.get(-1);
+    if (asked !== undefined && asked <= k) {
+      const known = m.get(-2)!;
+      if (known < 0 || known >= k) return known;
+    }
+  }
+  const result = memoized(handle, k, (p) => {
     const s = nextOccurrence(text, "^", p);
     if (s < 0) return { done: -1 };
     const n = lower(at(text, s + 1));
     return n >= 0x61 && n <= 0x7a ? { done: s } : s + 1;
   });
+  if (m) {
+    m.set(-1, k);
+    m.set(-2, result);
+  }
+  return result;
 }
 
 const QUOTES = [0x22, 0x27, 0x60];

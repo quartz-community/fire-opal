@@ -45,7 +45,10 @@ patterns), `keyword`, `boolean`, `builtin`, `function`, `number` (two), `operato
 - `string`: per quote kind, the first opener from `from` decides (a later opener before the
   failure point is an escaped quote, and the scan from it is the same); the body scan is
   memoized per quote kind (`pascaligo-string-<code>`). The first `^` before a letter is found by
-  a memoized chain of lookups (`pascaligo-caret`).
+  a memoized chain of lookups (`pascaligo-caret`), and the last answer is kept: it holds for
+  every later start up to that answer. Without it, `^"` repeated (carets, none before a letter)
+  walked up to 64 unrecorded carets per string search before reaching the memo: linear, but
+  404 ms against Prism's 40 at 256k characters; now 80 ms.
 - `class-name`: a deterministic parenthesis parser with the depth limit (no part of the regex
   can give back to end on a `)`, so its first way through is its only one). The `type … is`
   pattern jumps from word start to word start.
@@ -54,24 +57,27 @@ patterns), `keyword`, `boolean`, `builtin`, `function`, `number` (two), `operato
 
 ## Planted bugs
 
-| Planted                                                      | Failed tests      |
-| ------------------------------------------------------------ | ----------------- |
-| backtracking: `(*)` closes itself (`[\s\S]+?` taken as `*?`) | 5 of 23           |
-| type template: parentheses four levels deep                  | 4 of 23           |
-| lookahead: `\s+is` without its `\b` (`isx` counts)           | 5 of 23           |
-| case folding: `mtz` suffix in lower case only                | 4 of 23           |
-| case folding: `^` before upper-case letters isn't a string   | 4 of 23           |
-| lookbehind: keywords after `&`                               | 8 of 23           |
-| escape: a backslash doesn't escape a line feed               | 4 of 23           |
-| escape / line terminator: a backslash doesn't escape U+2028  | 1 of 23           |
-| escape: a trailing backslash read as a character             | none (equivalent) |
+| Planted                                                       | Failed tests      |
+| ------------------------------------------------------------- | ----------------- |
+| backtracking: `(*)` closes itself (`[\s\S]+?` taken as `*?`)  | 5 of 23           |
+| type template: parentheses four levels deep                   | 4 of 23           |
+| lookahead: `\s+is` without its `\b` (`isx` counts)            | 5 of 23           |
+| case folding: `mtz` suffix in lower case only                 | 4 of 23           |
+| case folding: `^` before upper-case letters isn't a string    | 4 of 23           |
+| lookbehind: keywords after `&`                                | 8 of 23           |
+| escape: a backslash doesn't escape a line feed                | 4 of 23           |
+| escape / line terminator: a backslash doesn't escape U+2028   | 1 of 23           |
+| escape: a trailing backslash read as a character              | none (equivalent) |
+| case folding: operator words `and`/`mod`/`or` with the i flag | 5 of 25           |
 
-The last one is equivalent: the scan then reaches the end of the text one step later and fails
+The operator-word plant first survived: the pieces had no word starting in lower case and going
+on in upper case, so the first-letter check hid it; `aND`, `oR`, `mOD` and `x aNd y` catch it.
+The trailing-backslash one is equivalent: the scan then reaches the end of the text one step later and fails
 all the same.
 
 ## Growth
 
-`scripts/growth.ts`: 0 of 563 inputs over 8x. By hand (ms, best of three; ours from `dist`):
+`scripts/growth.ts`: 0 of 569 inputs over 8x. By hand (ms, best of three; ours from `dist`):
 
 | Repeated | 16k: ours / Prism | 64k: ours / Prism | 1M: ours |
 | -------- | ----------------- | ----------------- | -------- |
@@ -84,14 +90,16 @@ text from each opener (and again on each fragment the strings leave). Ours finds
 close once, by lookup. These three are in `test/parity/pascaligo.test.ts` (`growth`).
 
 Also probed (linear in both, up to 1M characters for ours): unclosed strings of each kind with
-backslashes (`"\`, `` `"\ ``), carets (`^`, `^1`), unbalanced and deep parentheses after `:` and
+backslashes (`"\`, `` `"\ ``; Prism is quadratic on `"\`, `'"\` and `'\"`, 107 to 319 ms at
+16k against ours under 7), carets (`^`, `^1`, and `^"`, `"^`, `^'` at about 2x Prism after the
+fix above), unbalanced and deep parentheses after `:` and
 before `is` (`:(a`, `:((a)`, `(((a)`, `type t is (`), `f(`, `a is `, and openers of different
 kinds mixed (`` '(*` ``, `"(*)`, `(*"//`).
 
 ## Speed
 
-`scripts/check-language.ts`: 80 files, 348,020 characters, warm 28.7 ms ours against 18.8 ms
-Prism (ratio 1.53; runs on this busy machine gave 1.49 to 1.82), cold 88.4 ms against 43.4 ms. Within 2x, but
+`scripts/check-language.ts`: 80 files, 348,020 characters, warm 24.9 ms ours against 17.0 ms
+Prism (ratio 1.46; runs on this busy machine gave 1.46 to 1.82), cold 86.8 ms against 36.2 ms. Within 2x, but
 closer to the limit than most languages: the word patterns (`keyword`, `boolean`, `builtin`,
 `function`, the `class-name` before `is`) each walk every word of every fragment, where V8's
 regex engine is quick.
