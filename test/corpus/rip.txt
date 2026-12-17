@@ -1,0 +1,4 @@
+# No Rip files on this machine (searched /nix/store, /usr/share, ~ for *.rip): RosettaCode has no
+# Rip, so the real code is GitHub's .rip files (test/corpus/github.json: few are the Rip
+# language; most are RIPscrip graphics, rip dependency lists and Riposte scripts) and Prism's
+# fixtures.
