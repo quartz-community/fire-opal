@@ -113,6 +113,7 @@ import { definition as lang_mizar } from "./mizar";
 import { definition as lang_monkey } from "./monkey";
 import { definition as lang_moonscript } from "./moonscript";
 import { definition as lang_n1ql } from "./n1ql";
+import { definition as lang_nand2tetris_hdl } from "./nand2tetris-hdl";
 import { definition as lang_nasm } from "./nasm";
 import { definition as lang_neon } from "./neon";
 import { definition as lang_nevod } from "./nevod";
@@ -368,6 +369,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["monkey"], definition: lang_monkey },
   { names: ["moonscript", "moon"], definition: lang_moonscript },
   { names: ["n1ql"], definition: lang_n1ql },
+  { names: ["nand2tetris-hdl"], definition: lang_nand2tetris_hdl },
   { names: ["nasm"], definition: lang_nasm },
   { names: ["neon"], definition: lang_neon },
   { names: ["nevod"], definition: lang_nevod },
