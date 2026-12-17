@@ -32,6 +32,11 @@ export const PIECES = [
   "é",
   "ſ",
   "K",
+  // U+212A KELVIN SIGN: the `i` flag folds it to `k` only with `u`
+  "K",
+  "{K",
+  " K:",
+  "Kelvin",
   "aé",
   // keyword leads
   "{",

@@ -4,7 +4,7 @@ import { isLineTerminator, isSpace, isWord } from "../core/chars";
 import type { Grammar, Matcher } from "../core/grammar";
 import type { LanguageDefinition } from "./definition";
 import { literal, oneOf, words } from "../core/match";
-import { nextBlockClose, nextLineEnd, nextOccurrence } from "../core/textindex";
+import { memo, memoized, nextBlockClose, nextLineEnd, nextOccurrence } from "../core/textindex";
 
 /** `[a-z_]` with the `i` flag (no `u`: ASCII letters only). */
 function isNameStart(c: number): boolean {
@@ -41,18 +41,20 @@ const comment: Matcher = (text, from) => {
  * failed (a backslash before a line terminator or the end, or the end). Every choice is forced
  * (a backslash is only taken with the character after it), so no backtracking gives another
  * result. Quotes and backslashes are found by lookup: a text without backslashes must not cost
- * a scan to its end for every string.
+ * a scan to its end for every string. One step per escape, memoized: the result from a step's position doesn't depend on where the scan started, and the escaped `"`
+ * a later string search starts from lies on an earlier scan's path (`'\"` repeated: each `'…'`
+ * token is followed by a search whose `"` scan would otherwise run to the end again).
  */
 function doubleQuoted(text: string, k: number): number {
-  for (;;) {
-    const quote = nextOccurrence(text, '"', k);
-    const backslash = nextOccurrence(text, "\\", k);
+  return memoized(memo(text, "yang-dq"), k, (at) => {
+    const quote = nextOccurrence(text, '"', at);
+    const backslash = nextOccurrence(text, "\\", at);
     if (backslash < 0 || (quote >= 0 && quote < backslash))
-      return quote >= 0 ? quote + 1 : -(text.length + 2);
+      return { done: quote >= 0 ? quote + 1 : -(text.length + 2) };
     if (backslash + 1 >= text.length || isLineTerminator(text.charCodeAt(backslash + 1)))
-      return -(backslash + 2);
-    k = backslash + 2;
-  }
+      return { done: -(backslash + 2) };
+    return backslash + 2;
+  });
 }
 
 /** `"(?:[^\\"]|\\.)*"|'[^']*'` (greedy) */

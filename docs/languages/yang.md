@@ -37,6 +37,10 @@ Each planted alone in the final code (from a saved copy, restored with `cp`); al
 | after a failed `"`, the next candidate looked for two characters too late | `string[0]`, random input (all three kinds)                        |
 | U+2028 accepted as a keyword lead (line-terminator rule)                  | `keyword[0]`, random input (all three kinds)                       |
 | U+00A0 skipped like a space between a keyword's lead and name             | `keyword[0]`, random input (all three kinds)                       |
+| U+212A (Kelvin sign) accepted as a name start (`i` folding without `u`)   | `keyword[0]`, random input (all three kinds)                       |
+
+A review found the Kelvin plant surviving: the pieces had an ASCII `K` only. They now have
+U+212A alone, after `{`, before `:` and starting a word.
 
 An earlier plant, "a backslash at the end of the text escapes", is equivalent: the scan then
 fails past the end, which gives the same no-match.
@@ -46,10 +50,19 @@ on its fragment from 0.
 
 ## Growth
 
-`check-language`'s growth search: 0 of 507 inputs grow faster than 8x. No memo is used: every
-scan is by lookup (`nextOccurrence` for `"`, `\`, `'`, `//`, `/*`, `*/`; `nextLineEnd`), a
-failing `"` jumps past its failure point, and a failing `'` or `/*` rules out every later one.
-Successful string scans don't overlap (the next greedy search starts after the token).
+`check-language`'s growth search: 0 of 513 inputs grow faster than 8x (507 before the Kelvin pieces). It missed one quadratic unit (below). Every scan is by lookup
+(`nextOccurrence` for `"`, `\`, `'`, `//`, `/*`, `*/`; `nextLineEnd`), a failing `"` jumps past
+its failure point, and a failing `'` or `/*` rules out every later one. Successful string scans
+don't overlap (the next greedy search starts after the token).
+
+The double-quoted scan (one step per escape) is `memoized` across matcher calls. A review found
+`'\"` repeated (a single quote, a backslash, a double quote) quadratic, which the growth search
+missed: each `'\"'` token is followed by a new greedy search, whose `"` (an escaped one) scans
+over every later escaped `"` to the end of the text, and the jump past a failed `"` only helped
+within one call. CPU ms, best of 3, at 4k / 16k / 64k, before: 39.8 / 870.3 / 16567.3 (Prism
+2.8 / 50.0 / 523.7, quadratic too); after: 30.4 / 38.2 / 158.6 (tsx; the 4k figure is warm-up).
+Related units, all linear now (64k): `'\"/*` 91 ms (Prism 580), `'\"x` 116, `'\";` 126,
+`'\"` + `\n` 121, `'\" a:` 83, `x'\"/*` 79. `'\"` and `'\"/*` are growth cases.
 
 Rematch cascades and failing openers probed by hand (CPU ms, best of 3, tsx, at 4k / 16k / 64k
 characters). Prism is quadratic on these; ours is linear. They are the growth cases in
@@ -65,6 +78,8 @@ characters). Prism is quadratic on these; ours is linear. They are the growth ca
 | `/*'`       | 1.6 / 2.1 / 6.7     | 2.7 / 37.7 / 568.3   |
 | `'/*'`      | 0.4 / 1.3 / 6.3     | 2.5 / 30.4 / 525.4   |
 | `'"/*`      | 3.3 / 1.6 / 8.4     | 2.4 / 32.5 / 459.9   |
+| `'\"`       | 30.4 / 38.2 / 158.6 | 2.8 / 50.0 / 523.7   |
+| `'\"/*`     | 6.6 / 23.0 / 91.2   | – / – / 580 (review) |
 
 (`"\` `\n/*` is `"`, a backslash, a line feed, `/*`.) Also probed, linear in both: `'//`,
 `'*/'/*`, `//"\n`, `/*"*/`, `"'`, `'"`, `"//'`, `"\`+`\n'`, `'a;' `, `"a;"`, `'//'\n`, `"'//`,
@@ -73,7 +88,7 @@ characters). Prism is quadratic on these; ours is linear. They are the growth ca
 
 ## Speed
 
-`check-language` (160 files, 2,737,752 characters), final run: cold ours 143.6 ms / Prism 101.3 ms,
+`check-language` (160 files, 2,737,752 characters), after the memoized string scan: cold ours 88.8 ms / Prism 51.7 ms, warm 41.2 / 23.6 ms (ratio 1.74; both sides faster than the runs below, so the machine was less loaded and the ratio moves with it). Before it: cold ours 143.6 ms / Prism 101.3 ms,
 warm 54.2 / 42.6 ms (ratio 1.27); the run before it: warm 64.3 / 46.7 ms (ratio 1.38). A first version scanned double-quoted strings with `memoized` (a
 closure call per character) and searched `/` and namespace candidates character by character:
 warm 117.2 / 35.7 ms (ratio 3.28). Now strings jump from `"`/`\` to the next, comments look up

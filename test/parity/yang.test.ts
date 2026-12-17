@@ -20,5 +20,8 @@ describe("yang growth", () => {
     "unclosed /* before a '": "/*'",
     "single-quoted /*": "'/*'",
     "' and \" before /*": "'\"/*",
+    // each '…' token is followed by a search whose \" scan runs over the escaped " to the end
+    "single quote, backslash, double quote": "'\\\"",
+    "single quote, backslash, double quote, /*": "'\\\"/*",
   });
 });
