@@ -1,0 +1,3 @@
+# No Standard ML sources exist on this machine (no .sml, .sig or .fun files outside the
+# corpus). corpus("sml") adds the GitHub files in test/corpus/github.json and Prism's fixtures
+# (RosettaCode has no entry for sml in test/corpus/rosetta.json).
