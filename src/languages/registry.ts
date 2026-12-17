@@ -34,6 +34,7 @@ import { definition as lang_lua } from "./lua";
 import { definition as lang_makefile } from "./makefile";
 import { definition as lang_mata } from "./mata";
 import { definition as lang_matlab } from "./matlab";
+import { definition as lang_mermaid } from "./mermaid";
 import { definition as lang_nginx } from "./nginx";
 import { definition as lang_nim } from "./nim";
 import { definition as lang_nix } from "./nix";
@@ -122,6 +123,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["makefile"], definition: lang_makefile },
   { names: ["mata"], definition: lang_mata },
   { names: ["matlab"], definition: lang_matlab },
+  { names: ["mermaid"], definition: lang_mermaid },
   { names: ["nginx"], definition: lang_nginx },
   { names: ["nim"], definition: lang_nim },
   { names: ["nix"], definition: lang_nix },
