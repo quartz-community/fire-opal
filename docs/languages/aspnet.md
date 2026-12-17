@@ -96,11 +96,24 @@ Each was planted alone in `src/languages/aspnet.ts` (restored from a copy) and t
 | `_` taken as the `\b` after `server`                             | `asp-script[0]` matcher, random, long random                                                |
 | `<![CDATA[` case-sensitive in `<script>`/`<style>` content       | first survived; caught after adding lowercase CDATA pieces: `script[0]`, `style[0]`, random |
 
+A second, independent review planted seven more; six were caught (the `runat` scan starting at
+`s+8`, `%` refused after `</`, `<%%>` refused as a directive, the head/close `<%` alternative
+allowed before `from`, `/` refused in a bare value, the `--%>` search from `s+2`). One survived:
+the `]]>` search in `<script>`/`<style>` content starting at `k+10`, so an empty
+`<![CDATA[]]>` never closed. It is not equivalent (`<script><![CDATA[]]></script>` lost its
+`script` token): the pieces had `<![CDATA[]]>]]>` but never an empty section right before the end
+tag. After adding `<script><![CDATA[]]></script>`, `<style><![CDATA[]]></style>` and
+`<script><![CDATA[]]>a</script>` to the weighted pieces, random, long random and other
+whitespace catch it.
+
 ## Growth
 
 `scripts/growth.ts aspnet` (in check-language): 0 of 933 inputs grow faster than 8x. One run
 flagged `|=<a b='c'>*` (ours 8.1x at 6 ms, a busy machine); measured again it is linear: 3.4x
-from 64k to 256k characters (27 to 92 ms) and 3.6x from 256k to 1M (95 to 345 ms). By hand
+from 64k to 256k characters (27 to 92 ms) and 3.6x from 256k to 1M (95 to 345 ms). A later run
+(load average 43) flagged 12 units at 6 to 12 ms (`?></a>`, `<%:`, `<%=`, `<%@ x %>`,
+`<style><![CDATA[]]></style>` and others); measured again at 64k / 256k / 1M characters (best of 3) all are linear, for example `<%@ x %>` 27 / 132 / 559 ms and `<style><![CDATA[]]></style>`
+24 / 110 / 405 ms. By hand
 (repeated units, ms at 4k / 16k characters, best of 3, a busy machine), Prism is quadratic where
 a construct is never closed; ours is linear (to 256k and 1M characters):
 
@@ -126,7 +139,8 @@ units `<% a\n`, `<%@ a\n`, `<%\n`). No rematch cascade of Prism's own was found.
 
 ## Speed
 
-check-language: `{"files":154,"chars":2090659,"warmMs":{"ours":318,"prism":218.7},"warmRatio":1.45}`.
+check-language: `{"files":154,"chars":2090659,"warmMs":{"ours":318,"prism":218.7},"warmRatio":1.45}`
+(a later run on a loaded machine: 507.6 / 320.4 ms, 1.58x).
 Most of our time is the C# inside directives and server scripts.
 
 ## For a reviewer

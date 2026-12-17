@@ -224,6 +224,10 @@ const WEIGHTED = [
   // CDATA sections (any case) hide a closing tag from the content's end
   "<script><![cdata[</script>]]></script>",
   "<style><![CdAtA[</style>]]></style>",
+  // an empty section closes at once (its `]]>` starts right after `<![CDATA[`)
+  "<script><![CDATA[]]></script>",
+  "<style><![CDATA[]]></style>",
+  "<script><![CDATA[]]>a</script>",
   "<![cdata[",
   "<![CDATA[</script>",
   "<%@ Page %>",
