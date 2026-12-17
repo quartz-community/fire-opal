@@ -1,0 +1,1 @@
+# No Coq files on this machine (searched /nix/store, /usr/share, ~ for *.v: only Verilog and V).
