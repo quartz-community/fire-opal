@@ -87,6 +87,7 @@ import { definition as lang_inform7 } from "./inform7";
 import { definition as lang_ini } from "./ini";
 import { definition as lang_io } from "./io";
 import { definition as lang_j } from "./j";
+import { definition as lang_javadoclike } from "./javadoclike";
 import { definition as lang_javastacktrace } from "./javastacktrace";
 import { definition as lang_jexl } from "./jexl";
 import { definition as lang_jq } from "./jq";
@@ -362,6 +363,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["ini"], definition: lang_ini },
   { names: ["io"], definition: lang_io },
   { names: ["j"], definition: lang_j },
+  { names: ["javadoclike"], definition: lang_javadoclike },
   { names: ["javastacktrace"], definition: lang_javastacktrace },
   { names: ["jexl"], definition: lang_jexl },
   { names: ["jq"], definition: lang_jq },
