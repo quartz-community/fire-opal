@@ -1,0 +1,1 @@
+# No Xojo sources on this machine (searched /nix/store, /usr/share, ~ for .xojo_code, .xojo_window, .xojo_script, .xojo_menu, .xojo_toolbar, .xojo_report, .xojo_xml_project, .rbbas, .rbfrm, .rbmnu, .rbres): RosettaCode's 20 solutions, the 146 GitHub files (test/corpus/github.json) and Prism's fixtures make the corpus
