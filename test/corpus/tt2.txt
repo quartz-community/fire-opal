@@ -1,0 +1,4 @@
+# Template Toolkit 2 files on this machine: none found (searched /nix/store, /usr/share and ~ for
+# *.tt, *.tt2, *.tmpl and TT tags such as "[% END"; the *.tt files under ruby/bundler are Thor/ERB
+# templates, not TT2). RosettaCode has no TT2 and test/corpus/github.json lists none, so the corpus
+# is Prism's fixtures (see docs/languages/tt2.md).
