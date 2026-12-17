@@ -107,6 +107,7 @@ import { definition as lang_yaml } from "./yaml";
 import { definition as lang_zig } from "./zig";
 import { definition as lang_apex } from "./apex";
 import { definition as lang_c } from "./c";
+import { definition as lang_cfscript } from "./cfscript";
 import { definition as lang_csharp } from "./csharp";
 import { definition as lang_d } from "./d";
 import { definition as lang_dart } from "./dart";
@@ -274,6 +275,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["zig"], definition: lang_zig },
   { names: ["apex"], definition: lang_apex },
   { names: ["c", "cilk-c", "cilkc"], definition: lang_c },
+  { names: ["cfscript", "cfc"], definition: lang_cfscript },
   { names: ["csharp", "cs", "dotnet"], definition: lang_csharp },
   { names: ["d"], definition: lang_d },
   { names: ["dart"], definition: lang_dart },
