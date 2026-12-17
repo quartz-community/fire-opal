@@ -1,0 +1,2 @@
+# PlantUML files on this machine (few: most real code comes from GitHub, test/corpus/github.json)
+/nix/store/2p07zjzrhwm9yc1i08x9p9hcq4v1h0vq-sdbus-cpp-2.2.1/share/doc/sdbus-c++/sdbus-c++-class-diagram.uml
