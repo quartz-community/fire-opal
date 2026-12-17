@@ -77,6 +77,7 @@ import { definition as lang_jexl } from "./jexl";
 import { definition as lang_jq } from "./jq";
 import { definition as lang_jsstacktrace } from "./jsstacktrace";
 import { definition as lang_julia } from "./julia";
+import { definition as lang_keepalived } from "./keepalived";
 import { definition as lang_kumir } from "./kumir";
 import { definition as lang_kusto } from "./kusto";
 import { definition as lang_latex } from "./latex";
@@ -316,6 +317,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["jq"], definition: lang_jq },
   { names: ["jsstacktrace"], definition: lang_jsstacktrace },
   { names: ["julia"], definition: lang_julia },
+  { names: ["keepalived"], definition: lang_keepalived },
   { names: ["kumir", "kum"], definition: lang_kumir },
   { names: ["kusto"], definition: lang_kusto },
   { names: ["latex", "context", "tex"], definition: lang_latex },
