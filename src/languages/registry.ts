@@ -62,6 +62,7 @@ import { definition as lang_verilog } from "./verilog";
 import { definition as lang_vhdl } from "./vhdl";
 import { definition as lang_vim } from "./vim";
 import { definition as lang_visual_basic } from "./visual-basic";
+import { definition as lang_wolfram } from "./wolfram";
 import { definition as lang_yaml } from "./yaml";
 import { definition as lang_zig } from "./zig";
 import { definition as lang_c } from "./c";
@@ -163,6 +164,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["vhdl"], definition: lang_vhdl },
   { names: ["vim"], definition: lang_vim },
   { names: ["visual-basic", "vb", "vba"], definition: lang_visual_basic },
+  { names: ["wolfram", "mathematica", "nb", "wl"], definition: lang_wolfram },
   { names: ["yaml", "yml"], definition: lang_yaml },
   { names: ["zig"], definition: lang_zig },
   { names: ["c", "cilk-c", "cilkc"], definition: lang_c },
