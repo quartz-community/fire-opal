@@ -32,15 +32,42 @@ function nextOf(text: string, a: string, b: string, from: number): number {
   return i < 0 ? j : j < 0 ? i : Math.min(i, j);
 }
 
+/** Characters scanned before a search falls back to the text's tables. */
+const NEARBY = 32;
+
+/**
+ * The first of the two-character needles `a1 a2` and `b1 b2` that starts within the next
+ * `NEARBY` characters from `from`, -1 when the text ends first, or undefined (look it up). A
+ * rematch cascade searches again right after each change, where the answer is usually close: a
+ * few comparisons instead of table lookups.
+ */
+function nearby(
+  text: string,
+  from: number,
+  a1: number,
+  a2: number,
+  b1: number,
+  b2: number,
+): number | undefined {
+  const end = Math.min(text.length - 1, from + NEARBY);
+  for (let i = from; i < end; i++) {
+    const c = text.charCodeAt(i);
+    const d = text.charCodeAt(i + 1);
+    if ((c === a1 && d === a2) || (c === b1 && d === b2)) return i;
+  }
+  return end === text.length - 1 || from >= text.length - 1 ? -1 : undefined;
+}
+
 /**
  * `\/\*[\s\S]*?(?:$|\*\/)|--.*` (greedy, no `m`): a block comment to its first `*\/` or to the
  * end of the text, or a line comment.
  */
 const comment: Matcher = (text, from) => {
-  const q = nextOf(text, "/*", "--", from);
+  const q = nearby(text, from, 0x2f, 0x2a, 0x2d, 0x2d) ?? nextOf(text, "/*", "--", from);
   if (q < 0) return null;
   if (text.charCodeAt(q) === 0x2f) {
-    const close = nextOccurrence(text, "*/", q + 2);
+    const near = nearby(text, q + 2, 0x2a, 0x2f, 0x2a, 0x2f);
+    const close = near ?? nextOccurrence(text, "*/", q + 2);
     return { index: q, length: (close < 0 ? text.length : close + 2) - q };
   }
   return { index: q, length: nextLineEnd(text, q + 2) - q };
@@ -102,7 +129,7 @@ function wordsI(list: readonly string[]): Matcher {
 }
 
 // prettier-ignore
-const KEYWORDS = [
+export const KEYWORDS = [
   "ADVISE", "ALL", "ALTER", "ANALYZE", "AS", "ASC", "AT", "BEGIN", "BINARY", "BOOLEAN", "BREAK",
   "BUCKET", "BUILD", "BY", "CALL", "CAST", "CLUSTER", "COLLATE", "COLLECTION", "COMMIT",
   "COMMITTED", "CONNECT", "CONTINUE", "CORRELATE", "CORRELATED", "COVER", "CREATE", "CURRENT",
@@ -186,7 +213,7 @@ const number: Matcher = (text, from) => {
   return null;
 };
 
-const WORD_OPERATORS = new Set(
+export const WORD_OPERATORS = new Set(
   // prettier-ignore
   ["and", "any", "array", "between", "case", "else", "end", "every", "exists", "first", "in",
     "like", "not", "or", "then", "valued", "when", "within"],
