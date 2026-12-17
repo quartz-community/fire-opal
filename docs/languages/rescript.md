@@ -76,7 +76,10 @@ are each memoized by position (`rescript-template`, `rescript-interpolation`,
 | `<div${a}`${a`  | 3.1 / 2.0        | 4.0 / 20.0        | 18.9 / 306.1      |
 | `${a}`${{a}`    | 1.0 / 2.0        | 4.6 / 28.1        | 25.5 / 507.8      |
 
-Before the fix, `<div${a}`${a` at 64k took 226.5 ms here.
+Before the fix, `<div${a}`${a` at 64k took 226.5 ms here. Also linear here where Prism is
+quadratic: `` `${}`/* a\n b */+ `` (an empty `${}` fails the template, which then searches the
+next backtick: 64k ours 15.0 ms, Prism 149.7 ms; 256k ours 99.7 ms, Prism 3,195 ms), a growth case
+too.
 
 Prism's own rematch cascades (recorded, not fixed): the greedy `comment`, `char`,
 `template-string` and `string` swallow each other (a template swallows a string's or comment's
@@ -107,7 +110,10 @@ slower (`` `/*/ ``, up to ~1.9x), the cost is the engine replaying Prism's remat
 {"language":"rescript","files":196,"chars":952837,"coldMs":{"ours":132.7,"prism":83},"warmMs":{"ours":64.6,"prism":50.6},"warmRatio":1.28}
 ```
 
-The growth search's one REVIEW is ``'\abc`x/*/`` (ours 16.0x, 94 ms; Prism 13.1x, 55 ms): a
+The final run was on a loaded machine (timings about twice the run before); its growth search
+listed a dozen inputs at 8.1x to 9.2x with 6 to 7 ms runs, Prism's equally noisy. Each measured
+again at 16k, 64k and 256k characters grows linearly in ours (`"/*"`, `'\n'`, `0X1f</`, `${a}}`,
+`typex t#é`, …). The run before had one REVIEW, ``'\abc`x/*/`` (ours 16.0x, 94 ms; Prism 13.1x, 55 ms): a
 rematch cascade of Prism's, in the table above.
 
 ## For a reviewer

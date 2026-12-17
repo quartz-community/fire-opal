@@ -22,6 +22,7 @@ describe("rescript: tokenizing time grows linearly", () => {
     "<div${a}`${a repeated": "<div${a}`${a",
     "${a}`${{a} repeated": "${a}`${{a}",
     "`${a}`${a repeated": "`${a}`${a",
+    "`${}`/* a\\n b */+ repeated": "`${}`/* a\n b */+",
   });
 });
 
