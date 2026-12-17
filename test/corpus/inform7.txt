@@ -1,0 +1,2 @@
+# No Inform 7 files (.ni, .i7x) on this machine: RosettaCode's and GitHub's files
+# (test/corpus/github.json) and Prism's fixtures are the corpus.
