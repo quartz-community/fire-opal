@@ -17,7 +17,9 @@ The `asm` grammar inside (its own object: no other language has it): `comment`, 
 
 - **Comments** `;.*` come before strings and aren't greedy: `"a;b"` is still one string (the
   greedy string swallows the comment that starts inside it and rematches it after the string).
-  A `;` inside an `asm` line is that line's, not a top-level comment (the line is one token).
+  `comment` also comes before `asm` at the top level, so a `;` on a `!` line starts a top-level
+  comment and the `asm` token stops before it: `! mov eax ; c` is `asm` `! mov eax ` then
+  `comment` `; c`.
 - **Strings** are clike's (a backslash takes `\r\n` as one, U+2028 is a string character).
   Found by lookup (`nextOccurrence`) rather than clike's character loop: the pattern is greedy
   and searched again after every match.
@@ -64,6 +66,14 @@ Each planted alone (from a saved copy of `purebasic.ts`, restored with `cp`):
 | comment: `.*` stops at `\n` only (line-terminator rule)                 | `comment[0]` (both), random input (all kinds), `pbfasm`           |
 | function: a word that starts before `from` accepted (`\b` edge)         | `function[0]`                                                     |
 
+After review, the register alternatives got pieces for every list member and near misses (`fs`,
+`es`, `ds`, `ss`, `di`/`rdi`, `esp`/`rsp`/`rbp`, `cx`/`dx`, `ch`/`dl`, `st7`, `ymm9`, `dr0`,
+`tr0`, `r8b`/`r8w`/`r8d`, `r99`, `mm7`; `as`, `ex`, `rbh`, `st10`, `xmm100`, `cr10`, `r100`,
+`r8x`). Before them, dropping `f` from `[cdefgs]s` passed every test. Now each of 29 single
+edits of `isRegister` (one letter dropped from `xyz`, `cdt`, `bwd`, `cdefgs`, `abcd`; one of
+`bp`/`di`/`si`/`sp`, `h`/`l`, `e`/`r` dropped; `r\d\d?[bwd]?` or `[xyz]mm\d\d?` shortened) fails
+`asm > register[0]` and the random-input tests.
+
 ## Growth
 
 `check-language`'s growth search flags a different handful each run, all at 5-6 ms for 16k
@@ -76,6 +86,13 @@ another one twelve: `! jmpx @EndProcedure\n`, `! jmpx @0b101`, `-11.`, `-0x1`,
 430.9. The steepest, `-11.` (three tokens per four characters), grows about 7x from 256k to 1M,
 exactly as Prism does on it (64k / 256k / 1M: ours 35.6 / 130.2 / 710.0, Prism 37.5 / 145.7 /
 711.8): the cost of a million tokens, not of a scan (`a(`, `2.5t`, `x.y` alike for both).
+
+After the review's fixes, the search flagged twelve more at 5-8 ms for 16k (`f (`, `&&`, `.a(`,
+`-5`, `! x: inc eax`, `!jz\t@B!ENDIF`, mixed corpus lines). By hand, 64k / 256k / 1M (ms, best
+of 3, load average near 20): `&&` ours 12.0 / 155.1 / 285.7, Prism 53.0 / 140.2 / 700.1; `-5`
+ours 56.5 / 241.4 / 1,047.6, Prism 32.7 / 165.0 / 693.1; `.a(` ours 55.8 / 353.6 / 727.8, Prism
+48.7 / 195.5 / 785.6. Both are linear: a token every one or two characters, and each step is
+noise from the load.
 
 Probed by hand (ms, best of 3, ours / Prism), the rematch cascades and unclosed constructs:
 
@@ -104,10 +121,19 @@ Also probed, linear for both: `;x\n`, `a(`, `"\n;`, `'"\n;`, `!"`, `!"a\`, ``\n!
 
 ## Speed
 
-From `check-language` (292 corpus files, 235,324 characters):
+From `check-language` after the review's fixes: `warmMs {"ours":19.9,"prism":18}`, ratio
+1.11 (cold 179.6 / 91.8 on the loaded machine). Before them (292 corpus files, 235,324 characters):
 `warmMs {"ours":22.5,"prism":18.4}`, ratio 1.22; cold 108.2 ms against 60.5 ms (other runs on
 this loaded machine: 25.5 / 19.2, ratio 1.33; 17.1 / 11.4, ratio 1.5). Linear everywhere, within 2x of
 Prism warm.
+
+Constant factor: top-level `operator` and `number` are tried at every character of a run with no
+token. A review measured them 30-50x Prism and 10-20x `basic` on such runs (16k spaces: 37 ms),
+from a closure that `operatorLength` allocated per call and the rest array of `firstBounded`
+(and a closure per `decimalAt` call). With those gone (best of 5, warm, ours / `basic` / Prism,
+ms): 16k spaces 1.5 / 1.7 / 0.2, 256k `$` 21.1 / 24.4 / 4.0, 256k `f ` 26.0 / 75.7 / 4.2, 256k
+`a` 17.3 / 23.2 / 4.8, 16k `0x1.` 3.7 / 3.7 / 1.4: on par with `basic`, still about 5x Prism
+on text with no tokens (Prism's one native regex search per pattern against our character loop).
 
 ## For a reviewer
 

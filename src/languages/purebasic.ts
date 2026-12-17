@@ -387,10 +387,10 @@ function exponentEnd(text: string, i: number): number {
   return e > k ? e : -1;
 }
 
-/** The first of `ends` (-1: none) followed by `\b`, or -1. */
-function firstBounded(text: string, ...ends: number[]): number {
-  for (const e of ends) if (e >= 0 && isBoundary(text, e)) return e;
-  return -1;
+/** The first of `a`, `b` (-1: none) followed by `\b`, or -1. */
+function firstBounded(text: string, a: number, b = -1): number {
+  if (a >= 0 && isBoundary(text, a)) return a;
+  return b >= 0 && isBoundary(text, b) ? b : -1;
 }
 
 /**
@@ -675,18 +675,24 @@ const functionName: Matcher = (text, from) => {
  * present first.
  */
 function decimalAt(text: string, i: number): number {
-  const tail = (k: number) => firstBounded(text, exponentEnd(text, k), k);
   const c = at(text, i);
   if (isDigit(c)) {
     const d = run(text, i + 1, isDigit);
     if (at(text, d) === DOT && isDigit(at(text, d + 1))) {
-      const e = tail(run(text, d + 2, isDigit));
+      const e = decimalExponentTail(text, run(text, d + 2, isDigit));
       if (e >= 0) return e;
     }
-    return tail(d);
+    return decimalExponentTail(text, d);
   }
-  if (c === DOT && isDigit(at(text, i + 1))) return tail(run(text, i + 2, isDigit));
+  if (c === DOT && isDigit(at(text, i + 1))) {
+    return decimalExponentTail(text, run(text, i + 2, isDigit));
+  }
   return -1;
+}
+
+/** `(?:e[+-]?\d+)?\b` (`i`) after a decimal's digits ending at `k`: the end, or -1. */
+function decimalExponentTail(text: string, k: number): number {
+  return firstBounded(text, exponentEnd(text, k), k);
 }
 
 /**
@@ -717,20 +723,22 @@ const number: Matcher = (text, from) => {
  * `(?:@\*?|\?|\*)\w+\$?|-[>-]?|\+\+?|!=?|<<?=?|>>?=?|==?|&&?|\|?\||[~^%?*\/@]` at `i`: the
  * length, or 0. Every one of these characters matches alone if nothing longer does.
  */
+/** `\w+\$?` at `k`, as a length from `i`: or 0. */
+function namedLength(text: string, i: number, k: number): number {
+  const e = wordEnd(text, k);
+  if (e === k) return 0;
+  return (at(text, e) === DOLLAR ? e + 1 : e) - i;
+}
+
 function operatorLength(text: string, i: number): number {
   const c = text.charCodeAt(i);
   const next = at(text, i + 1);
-  const named = (k: number) => {
-    const e = wordEnd(text, k);
-    if (e === k) return 0;
-    return (at(text, e) === DOLLAR ? e + 1 : e) - i;
-  };
   switch (c) {
     case 0x40: // @
-      return (next === 0x2a ? named(i + 2) : 0) || named(i + 1) || 1;
+      return (next === 0x2a ? namedLength(text, i, i + 2) : 0) || namedLength(text, i, i + 1) || 1;
     case 0x3f: // ?
     case 0x2a: // *
-      return named(i + 1) || 1;
+      return namedLength(text, i, i + 1) || 1;
     case MINUS:
       return next === 0x3e || next === MINUS ? 2 : 1;
     case 0x2b: // +
