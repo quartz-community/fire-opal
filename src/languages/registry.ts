@@ -91,6 +91,7 @@ import { definition as lang_kotlin } from "./kotlin";
 import { definition as lang_less } from "./less";
 import { definition as lang_markdown } from "./markdown";
 import { definition as lang_markup_templating } from "./markup-templating";
+import { definition as lang_processing } from "./processing";
 import { definition as lang_protobuf } from "./protobuf";
 import { definition as lang_purescript } from "./purescript";
 import { definition as lang_racket } from "./racket";
@@ -212,6 +213,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["less"], definition: lang_less },
   { names: ["markdown", "md"], definition: lang_markdown },
   { names: ["markup-templating"], definition: lang_markup_templating },
+  { names: ["processing"], definition: lang_processing },
   { names: ["protobuf"], definition: lang_protobuf },
   { names: ["purescript", "purs"], definition: lang_purescript },
   { names: ["racket", "rkt"], definition: lang_racket },

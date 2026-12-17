@@ -1,0 +1,20 @@
+# No Processing (.pde) files on this machine: Java files (Processing is Java with a preprocessor).
+# RosettaCode (152) and GitHub (118 .pde files) give the real Processing code.
+/nix/store/mmw1k9gblp9dy38nzr4rs9282gqsrmiq-rainbow-delimiters-nvim-a798325b/test/highlight/samples/java/HelloWorld.java
+/nix/store/w0sxf8wbyp70z643f2jrv9lp4ss95f8j-sentry/.mvn/wrapper/MavenWrapperDownloader.java
+/nix/store/yaxvc7xmcxdjp3l2s2mn1nswvhdd0x5b-gettext/gettext-tools/examples/hello-java-awt/Hello.java
+/nix/store/yaxvc7xmcxdjp3l2s2mn1nswvhdd0x5b-gettext/gettext-tools/examples/hello-java/Hello.java
+/nix/store/yaxvc7xmcxdjp3l2s2mn1nswvhdd0x5b-gettext/gettext-tools/examples/hello-java-qtjambi/Hello.java
+/nix/store/yaxvc7xmcxdjp3l2s2mn1nswvhdd0x5b-gettext/gettext-tools/examples/hello-java-swing/Hello.java
+/nix/store/k1jhs5il658iwz4rf6la49f5ks00p6gr-pub-vm_service-15.0.2/java/src/org/dartlang/vm/service/RemoteServiceCompleter.java
+/nix/store/k1jhs5il658iwz4rf6la49f5ks00p6gr-pub-vm_service-15.0.2/java/src/org/dartlang/vm/service/RemoteServiceRunner.java
+/nix/store/k1jhs5il658iwz4rf6la49f5ks00p6gr-pub-vm_service-15.0.2/java/src/org/dartlang/vm/service/VmServiceListener.java
+/nix/store/k1jhs5il658iwz4rf6la49f5ks00p6gr-pub-vm_service-15.0.2/java/src/org/dartlang/vm/service/VmServiceBase.java
+/nix/store/k1jhs5il658iwz4rf6la49f5ks00p6gr-pub-vm_service-15.0.2/java/test/org/dartlang/vm/service/InstanceRefToString.java
+/nix/store/k1jhs5il658iwz4rf6la49f5ks00p6gr-pub-vm_service-15.0.2/java/test/org/dartlang/vm/service/VmServiceTest.java
+/nix/store/k1jhs5il658iwz4rf6la49f5ks00p6gr-pub-vm_service-15.0.2/java/test/org/dartlang/vm/service/ResultLatch.java
+/nix/store/k1jhs5il658iwz4rf6la49f5ks00p6gr-pub-vm_service-15.0.2/java/test/org/dartlang/vm/service/OpLatch.java
+/nix/store/k1jhs5il658iwz4rf6la49f5ks00p6gr-pub-vm_service-15.0.2/java/test/org/dartlang/vm/service/SampleVmServiceListener.java
+/nix/store/k1jhs5il658iwz4rf6la49f5ks00p6gr-pub-vm_service-15.0.2/java/test/org/dartlang/vm/service/SampleOutPrinter.java
+/nix/store/k1jhs5il658iwz4rf6la49f5ks00p6gr-pub-vm_service-15.0.2/java/src/org/dartlang/vm/service/internal/RequestSink.java
+/nix/store/k1jhs5il658iwz4rf6la49f5ks00p6gr-pub-vm_service-15.0.2/java/src/org/dartlang/vm/service/internal/WebSocketRequestSink.java
