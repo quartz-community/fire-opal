@@ -20962,5 +20962,736 @@
         "snippets/product-card-form.liquid"
       ]
     }
+  ],
+  "smarty": [
+    {
+      "repo": "rubyhan1314/Golang-100-Days",
+      "sha": "7c0eba8c6b34173ad2ba210f0dec07e4a2b354c5",
+      "paths": [
+        "Day36-37(beego框架)/code/day36/QianfengBeegoDemo1/views/index.tpl",
+        "Day36-37(beego框架)/code/day37/BeegoDemo2/views/index.tpl",
+        "Day36-37(beego框架)/code/day37/MysqlDemo/views/index.tpl",
+        "Day38-41(beego框架开发博客系统)/code/day38_1、项目搭建和用户注册功能/myblog/views/index.tpl",
+        "Day38-41(beego框架开发博客系统)/code/day38_2、用户登录功能/myblog/views/index.tpl",
+        "Day38-41(beego框架开发博客系统)/code/day38_3、Session功能开发/myblog/views/index.tpl",
+        "Day38-41(beego框架开发博客系统)/code/day39_1、写文章功能开发/myblog/views/index.tpl",
+        "Day38-41(beego框架开发博客系统)/code/day39_2、项目首页功能开发/myblog/views/index.tpl",
+        "Day38-41(beego框架开发博客系统)/code/day39_3、项目详情功能开发/myblog/views/index.tpl",
+        "Day38-41(beego框架开发博客系统)/code/day40_1、修改文章功能开发/myblog/views/index.tpl"
+      ]
+    },
+    {
+      "repo": "sidpalas/devops-directive-kubernetes-course",
+      "sha": "3ea459f5c9afe2a4deee543d59e64db124454532",
+      "paths": [
+        "05-helm/charts/helm-create-unmodified/templates/_helpers.tpl",
+        "05-helm/charts/minimal/templates/_helpers.tpl",
+        "12-deploying-to-multiple-environments/helm/api-golang-helm-chart/templates/_helpers.tpl",
+        "12-deploying-to-multiple-environments/kluctl/.helm-charts/https_cloudnative-pg.github.io/charts/cloudnative-pg/0.21.4/templates/_helpers.tpl",
+        "12-deploying-to-multiple-environments/kluctl/.helm-charts/https_traefik.github.io/charts/traefik/20.8.0/templates/_helpers.tpl",
+        "12-deploying-to-multiple-environments/kluctl/.helm-charts/https_traefik.github.io/charts/traefik/20.8.0/templates/_podtemplate.tpl",
+        "12-deploying-to-multiple-environments/kluctl/.helm-charts/https_traefik.github.io/charts/traefik/20.8.0/templates/_service-internal.tpl",
+        "12-deploying-to-multiple-environments/kluctl/.helm-charts/https_traefik.github.io/charts/traefik/20.8.0/templates/_service-metrics.tpl",
+        "12-deploying-to-multiple-environments/kluctl/.helm-charts/https_traefik.github.io/charts/traefik/20.8.0/templates/_service.tpl"
+      ]
+    },
+    {
+      "repo": "k8s-at-home/charts",
+      "sha": "2463dec153a8c2eaf9c6783ce0cd5a3502f5dfb5",
+      "paths": [
+        "charts/incubator/dendrite/templates/_helper.tpl",
+        "charts/stable/dnsmadeeasy-webhook/templates/common.tpl",
+        "charts/stable/firefly-iii/templates/common.tpl",
+        "charts/stable/gollum/templates/_containers.tpl",
+        "charts/stable/uptimerobot/templates/_helpers.tpl"
+      ]
+    },
+    {
+      "repo": "chvancooten/follina.py",
+      "sha": "96554d7071c3dc715b58ab8e245a81685e0bc693",
+      "paths": ["src/document.xml.rels.tpl", "src/exploit.html.tpl", "src/rtf/clickme.rtf.tpl"]
+    },
+    {
+      "repo": "containerum/containerum",
+      "sha": "2bdca1205d6c0c54104947d2fb4ff8e1c2c8b991",
+      "paths": ["charts/containerum/templates/_helpers.tpl"]
+    },
+    {
+      "repo": "seanfisk/python-project-template",
+      "sha": "22bb2a6a903e5d818673c7d649fd9f74d174dd5e",
+      "paths": [
+        "LICENSE.tpl",
+        "docs/Makefile.tpl",
+        "docs/make.bat.tpl",
+        "docs/source/README.tpl",
+        "docs/source/conf.py.tpl",
+        "docs/source/index.rst.tpl",
+        "my_module/__init__.py.tpl",
+        "my_module/main.py.tpl",
+        "pavement.py.tpl",
+        "setup.py.tpl"
+      ]
+    },
+    {
+      "repo": "LevelUpEducation/kubernetes-demo",
+      "sha": "c121600ef69fbb153b305ef7802db972964ade90",
+      "paths": [
+        "helm/quick-demo/templates/_helpers.tpl",
+        "helm/template-call/templates/_helpers.tpl",
+        "helm/value-files/templates/_helpers.tpl"
+      ]
+    },
+    {
+      "repo": "GoogleCloudPlatform/distributed-load-testing-using-kubernetes",
+      "sha": "bca4d99f17fd887f5c4caf27999d37718909742e",
+      "paths": [
+        "kubernetes-config/locust-master-controller.yaml.tpl",
+        "kubernetes-config/locust-master-service.yaml.tpl",
+        "kubernetes-config/locust-worker-controller.yaml.tpl"
+      ]
+    },
+    {
+      "repo": "npci/falcon",
+      "sha": "52687f79e30ce448c2394f741881802527077aa2",
+      "paths": [
+        "helm-charts/fabric-ca/templates/_helpers.tpl",
+        "helm-charts/fabric-ops/templates/_helpers.tpl",
+        "helm-charts/fabric-orderer/templates/_helpers.tpl",
+        "helm-charts/fabric-peer/templates/_helpers.tpl",
+        "helm-charts/fabric-tools/templates/_helpers.tpl",
+        "helm-charts/filestore/templates/_helpers.tpl"
+      ]
+    },
+    {
+      "repo": "mitchellh/boot2docker-vagrant-box",
+      "sha": "60c657b25111c5b8a0dc03e1daa74e2dc3a20300",
+      "paths": ["vagrantfile.tpl"]
+    },
+    {
+      "repo": "jeroen94704/klepcbgen",
+      "sha": "dad88b7e0c05c88c9733997bd6f2860c70d9bdba",
+      "paths": [
+        "templates/kicadproject.tpl",
+        "templates/layout/colnetname.tpl",
+        "templates/layout/controlcircuit.tpl",
+        "templates/layout/diode.tpl",
+        "templates/layout/diodenetname.tpl",
+        "templates/layout/keyswitch.tpl",
+        "templates/layout/layout.tpl",
+        "templates/layout/nets.tpl",
+        "templates/layout/rownetname.tpl",
+        "templates/layout/trace.tpl"
+      ]
+    },
+    {
+      "repo": "tensorflow/custom-op",
+      "sha": "e0e681164dc58580987971464c252529252b89e6",
+      "paths": [
+        "gpu/crosstool/BUILD.tpl",
+        "gpu/crosstool/CROSSTOOL.tpl",
+        "gpu/crosstool/cc_toolchain_config.bzl.tpl",
+        "gpu/crosstool/clang/bin/crosstool_wrapper_driver_is_not_gcc.tpl",
+        "gpu/crosstool/windows/msvc_wrapper_for_nvcc.py.tpl",
+        "gpu/cuda/BUILD.tpl",
+        "gpu/cuda/BUILD.windows.tpl",
+        "gpu/cuda/build_defs.bzl.tpl",
+        "gpu/cuda/cuda_config.h.tpl",
+        "tf/BUILD.tpl"
+      ]
+    },
+    {
+      "repo": "rancher/community-catalog",
+      "sha": "16bd202ac33c302f2448f0ec7b5e155df20bbf66",
+      "paths": [
+        "infra-templates/imagepuller/0/docker-compose.yml.tpl",
+        "templates/consul/1/docker-compose.yml.tpl",
+        "templates/es-cluster/0/docker-compose.yml.tpl",
+        "templates/gitlab-multi-runner/1/docker-compose.yml.tpl",
+        "templates/kafka/5/docker-compose.yml.tpl",
+        "templates/mysql/0/docker-compose.yml.tpl",
+        "templates/rabbitmq-examples/0/docker-compose.yml.tpl",
+        "templates/traefik/10/docker-compose.yml.tpl",
+        "templates/traefik/19/docker-compose.yml.tpl",
+        "templates/traefik/28/docker-compose.yml.tpl"
+      ]
+    },
+    {
+      "repo": "iam-veeramalla/helm-zero-to-hero",
+      "sha": "e26b9a232ec5b23d2dc88b3804a80e08a95844f3",
+      "paths": [
+        "best-commerce/payments/templates/_helpers.tpl",
+        "best-commerce/shipping/templates/_helpers.tpl"
+      ]
+    }
+  ],
+  "asciidoc": [
+    {
+      "repo": "lnbook/lnbook",
+      "sha": "54453c7b1cf82186614ab929b80876ba18bdc65d",
+      "paths": [
+        "01_introduction.asciidoc",
+        "05_node_operations.asciidoc",
+        "09_channel_operation.asciidoc",
+        "13_wire_protocol.asciidoc",
+        "17_conclusion.asciidoc",
+        "appendix_protocol_messages.asciidoc",
+        "contrib/e2e-presentation-layer.asciidoc",
+        "contrib/old_onion_routing_draft.asciidoc",
+        "contrib/topics.asciidoc",
+        "part_1_divider.asciidoc"
+      ]
+    },
+    {
+      "repo": "cvut/NI-PYT",
+      "sha": "a08812ec24ec9260043424df82ce3848fb28d81a",
+      "paths": [
+        "README.adoc",
+        "_tasks/pandas.adoc",
+        "classification.adoc",
+        "index.adoc",
+        "semestralka.adoc",
+        "tasks.adoc",
+        "teachers/hroncmir.adoc",
+        "teachers/suchama4.adoc",
+        "teachers/viktopet.adoc"
+      ]
+    },
+    {
+      "repo": "opengeospatial/ogcapi-processes",
+      "sha": "0bf6b7cb7aa79b73ed80b52cc192d5e3203d3d8a",
+      "paths": [
+        "18-062.adoc",
+        "core/abstract_tests/core/ATS_process-execute-success-sync-one.adoc",
+        "core/abstract_tests/remote-collections/ATS_remote-collections_referencing.adoc",
+        "core/recommendations/ogc-process-description/PER_extend-data-access-apis-values.adoc",
+        "core/requirements/core/REQ_process-execute-success-sync-one-multi-valued-json.adoc",
+        "core/requirements/remote-collections/REQ_remote-collections_access.adoc",
+        "extensions/deploy_replace_undeploy/standard/recommendations/deploy-replace-undeploy/PER_additional-status-codes.adoc",
+        "extensions/job_management/standard/abstract_tests/ATS_class_jm.adoc",
+        "extensions/provenance/standard/abstract_tests/metadata-profiles/ATS_invalid-metadata-profile.adoc",
+        "extensions/provenance/standard/sections/clause_02_conformance.adoc"
+      ]
+    },
+    {
+      "repo": "vaadin/docs",
+      "sha": "c934fd90db5b73b7375014f5aabce808aa22bc21",
+      "paths": [
+        "articles/404.adoc",
+        "articles/building-apps/forms-data/persistence/jooq.adoc",
+        "articles/components/app-layout/index.adoc",
+        "articles/components/grid/renderers.adoc",
+        "articles/contributing/docs/types.adoc",
+        "articles/flow/component-internals/templates/styling-templates.adoc",
+        "articles/flow/react-views/forms/nested-objects-arrays.adoc",
+        "articles/flow/testing/index.adoc",
+        "articles/tools/collaboration/advanced/connection-context.adoc",
+        "articles/tools/designer/using-designer/designing.adoc"
+      ]
+    },
+    {
+      "repo": "heliconialabs/patterns-for-using-llms-in-abap-development",
+      "sha": "390781bdc2a10cc5ed70c0f4bd41863fa2ef357f",
+      "paths": ["src/index.adoc"]
+    },
+    {
+      "repo": "Fossy-Cats/Git-Buch_EN",
+      "sha": "1c40aef9d81e5685c85f9109a003d4c99e24435a",
+      "paths": [
+        "docs_src/gitbuch.asciidoc",
+        "docs_src/gitbuch_00.adoc",
+        "docs_src/gitbuch_01.adoc",
+        "docs_src/gitbuch_02.adoc",
+        "docs_src/gitbuch_03.adoc",
+        "docs_src/gitbuch_04.adoc",
+        "docs_src/gitbuch_05.adoc",
+        "docs_src/gitbuch_06.adoc",
+        "docs_src/gitbuch_07.adoc",
+        "docs_src/gitbuch_08.adoc"
+      ]
+    },
+    {
+      "repo": "heliconialabs/practical-ci-cd-for-abap",
+      "sha": "a02e1610bf4dc142ea8b2f373bded49ce190e34a",
+      "paths": [
+        "src/conclusion.adoc",
+        "src/deployment.adoc",
+        "src/development.adoc",
+        "src/index.adoc",
+        "src/introduction.adoc"
+      ]
+    },
+    {
+      "repo": "avp/history",
+      "sha": "06a359f7de9b3880f76d478788c847fdec6be348",
+      "paths": [
+        "adoc/african-empires.adoc",
+        "adoc/ancient-asia.adoc",
+        "adoc/cold-war.adoc",
+        "adoc/court-cases.adoc",
+        "adoc/early-usa.adoc",
+        "adoc/european-monarchy.adoc",
+        "adoc/greece-rome.adoc",
+        "adoc/interwar-europe.adoc",
+        "adoc/middle-ages.adoc",
+        "adoc/nationalism-europe.adoc"
+      ]
+    },
+    {
+      "repo": "cartabinaria/asciidoc-thesis",
+      "sha": "5d4de118b96b52a9d8ad1d6f668ec3c46e5e0c3f",
+      "paths": ["README.adoc", "bibliografia.adoc", "tesi.adoc"]
+    },
+    {
+      "repo": "seanpm2001/Learn-ASCIIDoc",
+      "sha": "9280e01fb3e2fbb6a12fe42568697c189c034365",
+      "paths": [
+        "LICENSE-GP3.adoc",
+        "LICENSE-GPL.adoc",
+        "LICENSE.adoc",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.adoc",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.adoc",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.adoc",
+        "OldVersions/PROJECT_LANGUAGE/ASCIIDoc/PROJECT_LANG_1_V1.adoc",
+        "PROJECT_LANG_1.adoc"
+      ]
+    },
+    {
+      "repo": "heliconialabs/abap-product-development",
+      "sha": "4f78c3c96e3d42b8df2579cb6be22547696a9821",
+      "paths": ["src/development.adoc", "src/index.adoc", "src/introduction.adoc"]
+    },
+    {
+      "repo": "seanpm2001/SNU_2D_ProgrammingTools_IDE_ASCIIDoc",
+      "sha": "44c97d040d321f2218c8cb494fc0359f1691b4ab",
+      "paths": [
+        "LICENSE-GPL.adoc",
+        "LICENSE-GPL3.adoc",
+        "LICENSE.adoc",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.adoc",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.adoc",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.adoc",
+        "OldVersions/PROJECT_LANGUAGE/ASCIIDoc/PROJECT_LANG_1_V1.adoc",
+        "PROJECT_LANG_1.adoc"
+      ]
+    },
+    {
+      "repo": "heliconialabs/docs.abaplint.app",
+      "sha": "369d3bbfe2b4e9d118c43a11092339e45e75336f",
+      "paths": [
+        "src/annotations.adoc",
+        "src/configuration.adoc",
+        "src/cross_check.adoc",
+        "src/index.adoc",
+        "src/insights.adoc",
+        "src/introduction.adoc",
+        "src/observations.adoc",
+        "src/other.adoc",
+        "src/suggestions.adoc",
+        "src/target_rules.adoc"
+      ]
+    },
+    {
+      "repo": "heliconialabs/abapgit-flow",
+      "sha": "a66187bce1311ead308b55e6317790d99390aac5",
+      "paths": [
+        "src/deployment.adoc",
+        "src/development.adoc",
+        "src/index.adoc",
+        "src/introduction.adoc",
+        "src/process.adoc",
+        "src/setup.adoc"
+      ]
+    },
+    {
+      "repo": "mobilehugh/EXP_Content",
+      "sha": "f6510a892ea47f365143c178864f8da9d99f3bc8",
+      "paths": [
+        "README.adoc",
+        "modules/appendices/pages/old_images.adoc",
+        "modules/combat/partials/hit_location_snap.adoc",
+        "modules/hardware/partials/junque_musical_instruments.adoc",
+        "modules/hardware/partials/toys_plot_safe.adoc",
+        "modules/personas/partials/colour_name_simple.adoc",
+        "modules/pre_rolls/examples/toy_mundane_weapon_mace.adoc",
+        "modules/referee_personas/partials/ai_mom_level.adoc",
+        "modules/robots/partials/prime_attributes_list.adoc",
+        "modules/uncombat/partials/vocation_attribute_bonus.adoc"
+      ]
+    }
+  ],
+  "mermaid": [
+    {
+      "repo": "rootsongjc/kubernetes-handbook",
+      "sha": "de5d27d9ea7562a1c0181258a5aef559e94857ce",
+      "paths": [
+        "access/debugging-kubernetes/debugging-kubernetes-process-mermaid-en.mmd",
+        "access/debugging-kubernetes/debugging-kubernetes-process-mermaid-zh.mmd"
+      ]
+    },
+    {
+      "repo": "v2fly/v2ray-examples",
+      "sha": "49b8162d6298fe81261df4e33c2f5651dc331fd2",
+      "paths": ["how-to-choose/how-to-choose-a-v2ray-plan.mmd"]
+    },
+    {
+      "repo": "dotnet/EntityFramework.Docs",
+      "sha": "1dedd6562d0ad6825f94cfa3f4c4e688e665fa8a",
+      "paths": [
+        "entity-framework/core/miscellaneous/internals/diagrams/tools-cli.mmd",
+        "entity-framework/core/miscellaneous/internals/diagrams/tools-overview.mmd",
+        "entity-framework/core/miscellaneous/internals/diagrams/tools-pmc.mmd"
+      ]
+    },
+    {
+      "repo": "lifeparticle/Markdown-Cheatsheet",
+      "sha": "207d13c1fbbfb89495355f3a44c59e0fc7ebb01a",
+      "paths": [
+        "supported_file_extensions/pie_chart.mermaid",
+        "supported_file_extensions/pie_chart.mmd"
+      ]
+    },
+    {
+      "repo": "localsend/protocol",
+      "sha": "62bd3406ec80d62f2ed46269cdc06c4dcc391083",
+      "paths": ["v3/http-diagram.mermaid", "v3/webrtc-diagram.mermaid"]
+    },
+    {
+      "repo": "ninehills/PatentWriterAgent",
+      "sha": "8d741be7c13271f5f0bac5fc78823d4fb3087935",
+      "paths": [
+        "output/temp_9ba0a678-5210-42e0-8f52-31b47bf630f6/05_diagrams/flowcharts/method_flow.mmd",
+        "output/temp_9ba0a678-5210-42e0-8f52-31b47bf630f6/05_diagrams/flowcharts/protocol_switch_flow.mmd",
+        "output/temp_9ba0a678-5210-42e0-8f52-31b47bf630f6/05_diagrams/flowcharts/system_architecture.mmd",
+        "output/temp_9ba0a678-5210-42e0-8f52-31b47bf630f6/05_diagrams/sequence_diagrams/component_interaction.mmd",
+        "output/temp_9ba0a678-5210-42e0-8f52-31b47bf630f6/05_diagrams/sequence_diagrams/operation_sequence.mmd",
+        "output/temp_9ba0a678-5210-42e0-8f52-31b47bf630f6/05_diagrams/structural_diagrams/component_structure.mmd",
+        "output/temp_9ba0a678-5210-42e0-8f52-31b47bf630f6/05_diagrams/structural_diagrams/data_flow.mmd",
+        "output/temp_9ba0a678-5210-42e0-8f52-31b47bf630f6/05_diagrams/structural_diagrams/system_topology.mmd"
+      ]
+    },
+    {
+      "repo": "ProvableHQ/leo-docs-source",
+      "sha": "54c4d1581db44cd053c20be0d990f5c6354fd7fb",
+      "paths": ["archive/mermaid/accounts.mmd"]
+    },
+    {
+      "repo": "cloudnativedaysjp/cnd-handson",
+      "sha": "bf33454a3215eae7eeddfa681e0d75821e754df5",
+      "paths": [
+        "chapter_kubernetes-introduction/image/blue-green.mmd",
+        "chapter_kubernetes-introduction/image/rolling-update.mmd",
+        "chapter_kubernetes-introduction/image/test-apigateway.mmd",
+        "chapter_kubernetes-introduction/image/test-deployment.mmd",
+        "chapter_kubernetes-introduction/image/test-deployment2.mmd",
+        "chapter_kubernetes-introduction/image/test-service.mmd"
+      ]
+    },
+    {
+      "repo": "MicrosoftDocs/semantic-kernel-docs",
+      "sha": "7c5c0568a974a6268680d0745ca345d93610baaf",
+      "paths": [
+        "semantic-kernel/media/process-human-in-the-loop.mermaid",
+        "semantic-kernel/media/python-serialization-flows.mermaid",
+        "semantic-kernel/mermaid/first-process-flow.mmd",
+        "semantic-kernel/mermaid/process-cycle-flow.mmd",
+        "semantic-kernel/mermaid/process-human-in-the-loop.mmd"
+      ]
+    },
+    {
+      "repo": "digital-go-jp/GIF",
+      "sha": "6a83b77e874cc8932638f7e2b3fde21ae53a1c20",
+      "paths": [
+        "451_実装データモデル_行政/mermaid/451-1-1_申請（個人）データモデル_クラス図.mmd",
+        "451_実装データモデル_行政/mermaid/451-4-1_制度データモデル_クラス図.mmd",
+        "451_実装データモデル_行政/mermaid/451-9-1_見積データモデル_クラス図.mmd",
+        "454_実装データモデル_教育/mermaid/05主体情報_学校設置者(公立).mmd",
+        "454_実装データモデル_教育/mermaid/10活動情報_健康診断情報.mmd",
+        "455_実装データモデル_防災/mermaid/01被害推計.mmd",
+        "455_実装データモデル_防災/mermaid/06鉄道関連.mmd",
+        "455_実装データモデル_防災/mermaid/11物資.mmd",
+        "455_実装データモデル_防災/mermaid/16通信.mmd",
+        "455_実装データモデル_防災/mermaid/21避難所等.mmd"
+      ]
+    },
+    {
+      "repo": "Agentic-Insights/codebase-context-spec",
+      "sha": "d168a38711997322004afd5725cb561cd22a386e",
+      "paths": ["img/codebase-diagram.mermaid"]
+    },
+    {
+      "repo": "bpruitt-goddard/vscode-mermaid-syntax-highlight",
+      "sha": "f3854bcb9e5b24cf2fab204b394911f4c951ee54",
+      "paths": [
+        "tests/diagrams/architecture.test.mermaid",
+        "tests/diagrams/c4Container.test.mermaid",
+        "tests/diagrams/c4Dynamic.test.mermaid",
+        "tests/diagrams/class.test.mermaid",
+        "tests/diagrams/gantt.test.mermaid",
+        "tests/diagrams/graph-flowchart.test.mermaid",
+        "tests/diagrams/mindmap.test.mermaid",
+        "tests/diagrams/quadrantChart.test.mermaid",
+        "tests/diagrams/sequence.test.mermaid",
+        "tests/diagrams/state.test.mermaid"
+      ]
+    },
+    {
+      "repo": "ChiefGyk3D/chiefgyk3d",
+      "sha": "77b6d4117f92ab5d0ea75a4d2baba02e79513b72",
+      "paths": [
+        "profile/diagrams/clouds-against-humanity.mmd",
+        "profile/diagrams/hammunition-family.mmd"
+      ]
+    },
+    {
+      "repo": "promptadvisers/agentic-design-patterns-docs",
+      "sha": "2f7d2b16bfc7260ec257543fb1ca21c106458521",
+      "paths": [
+        "mermaid-diagrams/evaluation-and-monitoring.mmd",
+        "mermaid-diagrams/exploration-and-discovery.mmd",
+        "mermaid-diagrams/guardrails-safety-patterns.mmd",
+        "mermaid-diagrams/inter-agent-communication-a2a.mmd",
+        "mermaid-diagrams/learning-and-adaptation.mmd",
+        "mermaid-diagrams/model-context-protocol.mmd",
+        "mermaid-diagrams/parallelization.mmd",
+        "mermaid-diagrams/prioritization.mmd",
+        "mermaid-diagrams/reasoning-techniques.mmd",
+        "mermaid-diagrams/resource-aware-optimization.mmd"
+      ]
+    },
+    {
+      "repo": "fystack/developer-security-handbook",
+      "sha": "1e4dac9d2257cae94c71d6f514208f79203a6b2a",
+      "paths": [
+        "assets/diagrams/access-proxy.mmd",
+        "assets/diagrams/agent-sandbox.mmd",
+        "assets/diagrams/docker-secrets.mmd",
+        "assets/diagrams/fake-recruiter.mmd",
+        "assets/diagrams/idor.mmd",
+        "assets/diagrams/ir-lifecycle.mmd",
+        "assets/diagrams/jit-access.mmd",
+        "assets/diagrams/offboarding-timeline.mmd",
+        "assets/diagrams/prompt-injection.mmd",
+        "assets/diagrams/shared-responsibility.mmd"
+      ]
+    },
+    {
+      "repo": "gitpitch/gitpitch",
+      "sha": "16603efa4b514688bdefba519bf9b52d4f4599dd",
+      "paths": ["src/demo.mmd"]
+    },
+    {
+      "repo": "openfoodfoundation/openfoodnetwork",
+      "sha": "e91a5395767d441cc7e81e4a7d9a4f429e15af53",
+      "paths": ["doc/erd.mmd"]
+    },
+    {
+      "repo": "gitpitch/in-60-seconds",
+      "sha": "6c36d89cc789d064f333006cc7ca527a42172e64",
+      "paths": ["src/demo.mmd"]
+    },
+    {
+      "repo": "HariSekhon/Templates",
+      "sha": "f59532dd67a583be3522814a15024a561b12c5ec",
+      "paths": ["diagram.mmd", "template.mmd"]
+    },
+    {
+      "repo": "mattiasthalen/adventure-works",
+      "sha": "55f8b6b3c8bf7d44106da12b7469c0f4b0eb5f10",
+      "paths": ["dag.mmd"]
+    },
+    {
+      "repo": "AlbanPerli/Noema-Declarative-AI",
+      "sha": "58ee0141e84c950683af0fd92cccd3c0f91f339c",
+      "paths": ["diagram.mmd"]
+    },
+    {
+      "repo": "mohitkumhar/business-ai-agent",
+      "sha": "1def311285d1e82d5db48bdd82baa54eed125474",
+      "paths": [
+        "general_information_graph.mmd",
+        "logs.mmd",
+        "main graph flow.mmd",
+        "metrices_subgraph.mmd",
+        "workflow.mmd"
+      ]
+    },
+    {
+      "repo": "azu/how-to-learn-es6",
+      "sha": "01afbe53021d5f897de5b3bbff1ab70a8ac3aa22",
+      "paths": ["features.mmd", "mindmap.mmd"]
+    },
+    {
+      "repo": "doubleopen-io/meta-doubleopen",
+      "sha": "b43cdf54bfbf300b255dd41166a8e8548204c205",
+      "paths": ["spdx.mmd"]
+    },
+    {
+      "repo": "tobilg/aws-iam-data",
+      "sha": "aa824ee859395add792b1596d176c08369676312",
+      "paths": ["erd.mmd"]
+    },
+    {
+      "repo": "SOL-Strategies/solana-validator-failover",
+      "sha": "9af2fa770bc6ec5a8702a3626daedb93672c68f5",
+      "paths": ["flow.mmd"]
+    },
+    {
+      "repo": "devgateway/oc-explorer",
+      "sha": "a7da0113ce07b701dc6d67cf5cc5655b046b1ae5",
+      "paths": ["ocvn.mmd"]
+    },
+    {
+      "repo": "maxdumas/aectech-hackathon",
+      "sha": "590cd50d67783d027722516bcd37c52a641b953f",
+      "paths": ["dagTest.mermaid", "output.mmd"]
+    },
+    {
+      "repo": "zephyraft/mermaid-previewer",
+      "sha": "b636a4e919c05905bdae3906ada7a6d83fc27bc9",
+      "paths": ["doc/t1.mmd"]
+    },
+    {
+      "repo": "docascod/DocsAsCode",
+      "sha": "8b368b6b5c3830dff3fc14017b519620712a16dc",
+      "paths": ["archi.mmd"]
+    },
+    {
+      "repo": "glueball/simple-mermaid",
+      "sha": "51cb8d02e717718541682ed202b1213c90ef4b54",
+      "paths": [
+        "src/er.mmd",
+        "src/flowchart.mmd",
+        "src/graph.mmd",
+        "src/larger.mmd",
+        "src/netflix.mmd",
+        "src/sequence.mmd",
+        "src/timeline.mmd"
+      ]
+    },
+    {
+      "repo": "decisiongraph/graphs-tui",
+      "sha": "8e353a714a1b8793dbb453844189df1b8c87531f",
+      "paths": ["web.mmd"]
+    },
+    {
+      "repo": "stefaneichert/quercus.js",
+      "sha": "d152987e823de9b999a62113301b6e098bf6566e",
+      "paths": ["graph1.mmd", "graph2.mmd", "graph3.mmd"]
+    },
+    {
+      "repo": "captainblue2013/lat-runner",
+      "sha": "8e90e8fabebb51204ca4eecad244fc465cab9e04",
+      "paths": ["md/seq.mmd", "md/top.mmd"]
+    },
+    {
+      "repo": "dyne/reflow-crypto",
+      "sha": "1f608a4e0c8c5ed4ad0482ff7b0b08214dc5b249",
+      "paths": ["keygen.mmd", "sign.mmd", "verify.mmd"]
+    },
+    {
+      "repo": "ramakay/ShopifyMockMCP",
+      "sha": "90170bced3ce9f3e9314ab13fb23e6428e6648b6",
+      "paths": ["architecture.mmd", "dataflow.mmd", "tools-hierarchy.mmd"]
+    },
+    {
+      "repo": "angelogalantiscuola/2425_4M",
+      "sha": "66662e1ea6b15d18629150bbf0f52da9575c5925",
+      "paths": [
+        "associazioneNN.mermaid",
+        "associazioni.mermaid",
+        "docs/e35.mmd",
+        "docs/e36.mmd",
+        "exams/v7/v7.mmd",
+        "exams/v8/v8.mmd",
+        "src/e31.mermaid",
+        "src/e32.mmd",
+        "src/e34.mmd"
+      ]
+    },
+    {
+      "repo": "default-writer/c-json-parser",
+      "sha": "3fd7a0a585de8f5f3e9e9bea95ec652f16c3cf36",
+      "paths": ["call_graph.mmd", "classDiagram.mmd", "graph TD.mmd"]
+    },
+    {
+      "repo": "wellington-oj/ebserver",
+      "sha": "aa47ddf96ddb74016eff348b8b19da0bca978000",
+      "paths": ["ex.mmd"]
+    },
+    {
+      "repo": "CEA-MetroCarac/cdsaxs",
+      "sha": "9d5f45a71ef002de8a36efb3874a05fb8a8100f5",
+      "paths": ["UML/uml.mmd"]
+    },
+    {
+      "repo": "aaronmcleancs/RepBook-DemoServer",
+      "sha": "c57d7c76c8b96530079b11d507ddc950e936227c",
+      "paths": ["uml.mmd"]
+    },
+    {
+      "repo": "iom/proposal_drafter",
+      "sha": "6664b5db2a1b413a541786128746648b7ce7623a",
+      "paths": ["crew.mmd"]
+    },
+    {
+      "repo": "Kaikei-e/Alt",
+      "sha": "9ede33f63c468c24b091945137da20d44561533a",
+      "paths": ["Alt-arch.mmd", "arch.mmd"]
+    },
+    {
+      "repo": "sharkipedia/sharkipedia",
+      "sha": "5034f908007004584466d62a8b6f3476d0c17edb",
+      "paths": ["erd.mmd"]
+    },
+    {
+      "repo": "udhayprakash/PythonMaterial",
+      "sha": "292bb9a7ff551ce1d580dc01dce1aad5b6b83e56",
+      "paths": ["mermaid.mmd", "python3/code_to_diagram.mmd"]
+    },
+    {
+      "repo": "bcherny/language-types-comparison",
+      "sha": "8cf6b130df72f1275724a82037b7eba67a14d04d",
+      "paths": ["java.mmd", "javascript.mmd", "scala.mmd", "typescript.mmd"]
+    },
+    {
+      "repo": "lsst-dm/dmtn-238",
+      "sha": "5062235bec15f433ca2808e52d697e35a1f62970",
+      "paths": ["flow.mmd"]
+    },
+    {
+      "repo": "hanyki111/memory_tool",
+      "sha": "3b51b26ab69226562503f17e8b10c975f2a32da2",
+      "paths": ["graph.mmd"]
+    },
+    {
+      "repo": "zcstarr/casually-looped",
+      "sha": "c1d90cc53d26b970968984b146313d6b272efa52",
+      "paths": ["example.mmd", "template.mmd", "training_docs/example.mmd"]
+    },
+    {
+      "repo": "Bulletdev/prostaff-api",
+      "sha": "b78b357f3ceca6b81140745b67892c0474c8a247",
+      "paths": ["diagram.mmd"]
+    },
+    {
+      "repo": "comradelemoncake/hayashi",
+      "sha": "dbbbe5c9d4e41adb9e10a268b1510a89cbd9bfa1",
+      "paths": ["diagram.mmd"]
+    },
+    {
+      "repo": "lstrzepek/DomainModel.Generator",
+      "sha": "43a72ab68b97c183bb1f8f7636bb0bb79b7ec068",
+      "paths": ["model.mmd"]
+    },
+    {
+      "repo": "msbbigdata/bigdatascala",
+      "sha": "ed2ab6e91d168f3ae14b458fa686be00e04cca5d",
+      "paths": ["Spark-core.mmd", "scala.mmd"]
+    },
+    {
+      "repo": "dunnock/actix-node-benchmark",
+      "sha": "5a35079908922b6f9e2ad44584845e9f364f9355",
+      "paths": ["Case.mmd"]
+    }
   ]
 }
