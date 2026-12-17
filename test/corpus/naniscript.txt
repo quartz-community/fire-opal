@@ -1,0 +1,3 @@
+# No naniscript files on this machine (searched /, /nix/store, /usr/share and ~ for *.nani): the
+# corpus is GitHub's (test/corpus/github.json, 60 files) and Prism's fixtures. No RosettaCode
+# language.
