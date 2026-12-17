@@ -92,6 +92,13 @@ export const PIECES = [
   "{/literal}",
   "{literal}{$a}{/literal}",
   "{ literal}",
+  "{literal }",
+  // near misses for the end tag: only exactly `{/literal}` ends literal mode
+  "{/literal }",
+  "{/literal x}",
+  "{/literals}",
+  "{/LITERAL}",
+  "{literal}{$a}{/literal x}{$b}",
   "literal",
   // keywords and names
   "if",

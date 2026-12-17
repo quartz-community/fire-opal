@@ -40,7 +40,8 @@ The hook passes a filter: a match equal to `{/literal}` ends literal mode; in li
 is left as text; a match equal to `{literal}` starts it (and is itself a tag). The regex still
 consumes every match in literal mode: `{literal}{* {/literal} *}{$a}` stays literal through
 `{$a}` (the comment swallowed the `{/literal}`). Only the exact texts count (`{ literal}` is an
-ordinary tag). The state is new for each text (`literalFilter()` per tokenize; planted bug 5).
+ordinary tag, and so are `{/literal }`, `{/literal x}`, `{/literals}`: in literal mode they stay
+text). The state is new for each text (`literalFilter()` per tokenize; planted bug 5).
 
 ## Prism quirks reproduced
 
@@ -89,9 +90,13 @@ file restored from the copy (`cp`):
 | `{literal}` state kept from one text to the next (the filter made once)                  | random tokens, real files                                  |
 | one memo table for all three group levels (wrong memo)                                   | long random tokens (both suites of long texts), real files |
 | one memo for both quote kinds of the grammar's strings                                   | not caught: equivalent (see below)                         |
+| `{/literal` + anything ends literal mode (`startsWith` instead of `=== "{/literal}"`)    | random tokens, long random tokens (after review)           |
 
-All were caught on the first run except the last, which is equivalent: a string scan records
-and looks up only positions right after its own quote character, so the double- and
+All were caught on the first run except the last two. The `{/literal` one is not equivalent
+(`{literal}{$a}{/literal x}{$b}`: Prism leaves everything after `{literal}` as text); the pieces
+had a near miss for the start tag only. They now have `{/literal }`, `{/literal x}`,
+`{/literals}`, `{/LITERAL}` and `{literal }`, which catch it. The last is equivalent: a string
+scan records and looks up only positions right after its own quote character, so the double- and
 single-quoted scans' positions never overlap and one map serves both.
 
 ## Growth
@@ -122,7 +127,50 @@ under load):
 Prism's are its regex searching from every `{` to the end (`[\s\S]*?` for `{*` and `{php}`, a
 failing block). These units are in `test/parity/smarty.test.ts`'s `growth` block. Inside one long
 tag (`{` + unit × n + `}` with `"\"`, `'\'`, `"{"`, `"a" `, `$a.b `, `is not `, `a=`, `| `,
-`[a`, `#a`, `` "` ``, `"{$a}{" `, ``"`{"``) both grow linearly.
+`[a`, `#a`, `` "` ``, `"{$a}{" `, ``"`{"``) both grow linearly, unless the unit mixes both
+quote kinds (next section).
+
+### Known quadratic inputs: rematch cascades between the two quote kinds
+
+Found by review (`scripts/growth.ts` repeats pieces at top level, never inside one tag, and a
+top-level `'"'` repeated is no tag): `{` + unit × n + `}` where the unit mixes `'` and `"`, such as
+`'"'`, `'{"{'`, `{'{"'}` (an exhaustive search over units of up to 5 characters from
+``' " { ` a \`` found 118, all mixing both quotes). The tag pattern takes the whole text as one
+tag (about 1 ms); the time is the grammar on that tag. `string[0]` (`"…"`) tokenizes the
+double-quoted strings; then `string[1]` (`'…'`, greedy) matches a single-quoted string that
+overlaps one, swallows it and the text after it, and the rematch re-runs `string[0]` from there,
+whose matches now overlap the next tokens, and so on to the end of the tag. Every single-quoted
+match starts a new cascade, so the work is quadratic in Prism's algorithm itself; the engine runs
+Prism's algorithm step for step and has to run them too (the profile is the engine's node walk,
+`matchGrammar`, not the matchers). Avoiding them would need a single-pass first stage for the
+strings of a tag that reproduces the cascades' result. Tokens are identical
+(`test/parity/smarty.test.ts`, "rematch cascades"). Measured (ms, best of two, machine under
+load; Prism's 16k from the review):
+
+| `{` + unit × n + `}` | Ours 2k | Ours 4k | Ours 8k | Ours 16k | Prism 2k | Prism 4k | Prism 8k | Prism 16k |
+| -------------------- | ------- | ------- | ------- | -------- | -------- | -------- | -------- | --------- |
+| `'"'`                | 69      | 267     | 1120    | 4786     | 98       | 262      | 1319     | –         |
+| `'{"{'`              | 15      | 67      | 316     | 1444     | 23       | 73       | 319      | 11,800    |
+| `{'{"'}`             | 14      | 41      | 173     | 796      | 12       | 52       | 200      | 4,500     |
+
+### REVIEW inputs of the growth search (timer noise)
+
+`scripts/growth.ts` (check-language) has reported `{elseif $b}{If`, `"$"===={$a|@count}` and
+`||\'{/literal }` repeated as REVIEW on some runs (ours 10.7x, 9.8x and 8.4x for 4x the text, at
+5 to 16 ms). At sizes where the timer and the garbage collector don't decide the ratio, ours is
+linear (ms, best of three):
+
+| Unit                  | Ours 16k | Ours 64k | Ours 256k | Prism 4k | Prism 16k | Prism 64k      |
+| --------------------- | -------- | -------- | --------- | -------- | --------- | -------------- |
+| `{elseif $b}{If`      | 28.7     | 52.8     | 288       | 6.9      | 27.4      | stack overflow |
+| `"$"===={$a\|@count}` | 18.6     | 55.1     | 222       | 1.9      | 31.5      | 942            |
+| `\|\|\'{/literal }`   | 2.8      | 12.0     | 47.2      | 1.8      | 13.8      | 377            |
+
+Prism is quadratic on the last two, and overflows the stack at 64k characters on the first:
+markup-templating's after-tokenize hook walks the text after each placeholder recursively
+(`walkTokens([after])`, one level per tag in the same markup string) and copies each level's
+result into the one above. Ours puts the tags back in a loop (`tokenizePlaceholders` in
+`markup-templating.ts`). The third is in the `growth` block.
 
 ## Speed
 

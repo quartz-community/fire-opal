@@ -98,5 +98,20 @@ describe("Smarty: tokenizing time grows linearly", () => {
     "escaped quotes in blocks": '{\\"',
     "escaped quotes before a brace": '{"\\"}',
     "nested blocks with an unclosed string": '{{"}',
+    // many tags in one markup string: the hook's walk recurses once per tag and copies each level
+    "many tags in one markup string": "||\\'{/literal }",
   });
+});
+
+// Known quadratic (docs/languages/smarty.md, "Growth"): inside one long tag, the two greedy string
+// patterns swallow each other's tokens and every single-quoted match starts a rematch cascade of
+// the double-quoted pattern over the rest of the tag, in Prism's algorithm itself. The engine
+// runs the cascades too; their tokens have to be Prism's.
+describe("Smarty: rematch cascades between the two quote kinds in one tag", () => {
+  for (const unit of [`'"'`, `'{"{'`, `{'{"'}`, `"'"`])
+    it(`{ + ${unit} repeated + }`, () => {
+      const text = "{" + unit.repeat(Math.ceil(1500 / unit.length)) + "}";
+      const r = compareLanguage(text, smarty, "smarty");
+      if (!r.same) expect({ text, tokens: r.ours }).toEqual({ text, tokens: r.theirs });
+    });
 });
