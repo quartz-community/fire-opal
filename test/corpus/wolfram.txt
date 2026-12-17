@@ -1,0 +1,3 @@
+# Wolfram Language files on this machine: none found (searched /nix/store, /usr/share, ~ for
+# .wl, .wls, .wlt, .mt, .nb, and .m files with BeginPackage/Needs/Module: only Objective-C and
+# Vim tutor .m/.nb files). RosettaCode's Mathematica solutions and Prism's fixtures make the corpus.
