@@ -1,0 +1,9 @@
+/nix/store/6crizgqnh1vmm7ax82y4as6p5f3pcp13-nodejs-slim-24.18.0-npm/lib/node_modules/npm/node_modules/semver/range.bnf
+/nix/store/dksjvr69ckglyw1k2ss1qgshhcix73p8-python3-3.12.8/lib/python3.12/lib2to3/Grammar.txt
+/nix/store/dksjvr69ckglyw1k2ss1qgshhcix73p8-python3-3.12.8/lib/python3.12/lib2to3/PatternGrammar.txt
+/nix/store/sr84i02sh1ixywigg1cihaf57qvvgvqr-python3.14-black-26.5.1/lib/python3.14/site-packages/blib2to3/Grammar.txt
+/nix/store/0y3vcnsljmnjljwi98qlf7hrjln50w92-nim-unwrapped-2.2.10-source/doc/grammar.txt
+/home/saberzero1/Repos/isomorphic-git/node_modules/pegjs/examples/arithmetics.pegjs
+/home/saberzero1/Repos/isomorphic-git/node_modules/pegjs/examples/css.pegjs
+/home/saberzero1/Repos/isomorphic-git/node_modules/json-fixer/src/json.pegjs
+/home/saberzero1/Repos/note-properties/node_modules/toml/src/toml.pegjs
