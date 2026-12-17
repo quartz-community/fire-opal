@@ -23,6 +23,7 @@ import { definition as lang_batch } from "./batch";
 import { definition as lang_bicep } from "./bicep";
 import { definition as lang_bnf } from "./bnf";
 import { definition as lang_brainfuck } from "./brainfuck";
+import { definition as lang_bsl } from "./bsl";
 import { definition as lang_clike } from "./clike";
 import { definition as lang_clojure } from "./clojure";
 import { definition as lang_cmake } from "./cmake";
@@ -234,6 +235,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["bicep"], definition: lang_bicep },
   { names: ["bnf", "rbnf"], definition: lang_bnf },
   { names: ["brainfuck"], definition: lang_brainfuck },
+  { names: ["bsl", "oscript"], definition: lang_bsl },
   { names: ["clike"], definition: lang_clike },
   { names: ["clojure"], definition: lang_clojure },
   { names: ["cmake"], definition: lang_cmake },
