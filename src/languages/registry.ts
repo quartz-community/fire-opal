@@ -90,6 +90,7 @@ import { definition as lang_objectivec } from "./objectivec";
 import { definition as lang_php } from "./php";
 import { definition as lang_scala } from "./scala";
 import { definition as lang_stata } from "./stata";
+import { definition as lang_twig } from "./twig";
 
 export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDefinition }> = [
   { names: ["abap"], definition: lang_abap },
@@ -181,4 +182,5 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["php"], definition: lang_php },
   { names: ["scala"], definition: lang_scala },
   { names: ["stata"], definition: lang_stata },
+  { names: ["twig"], definition: lang_twig },
 ];
