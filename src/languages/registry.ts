@@ -29,6 +29,7 @@ import { definition as lang_haskell } from "./haskell";
 import { definition as lang_hcl } from "./hcl";
 import { definition as lang_hpkp } from "./hpkp";
 import { definition as lang_hsts } from "./hsts";
+import { definition as lang_http } from "./http";
 import { definition as lang_ignore } from "./ignore";
 import { definition as lang_ini } from "./ini";
 import { definition as lang_julia } from "./julia";
@@ -130,6 +131,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["hcl"], definition: lang_hcl },
   { names: ["hpkp"], definition: lang_hpkp },
   { names: ["hsts"], definition: lang_hsts },
+  { names: ["http"], definition: lang_http },
   { names: ["ignore", "gitignore", "hgignore", "npmignore"], definition: lang_ignore },
   { names: ["ini"], definition: lang_ini },
   { names: ["julia"], definition: lang_julia },
