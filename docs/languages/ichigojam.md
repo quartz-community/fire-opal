@@ -54,7 +54,7 @@ BASIC's matcher and are planted against in BASIC's suite; the same pieces (`"a""
 
 ## Growth
 
-`check-language`'s growth search, final run: 0 of 646 inputs above 8x. A first run reported 1 of 646, `"@é "` repeated (9.6x at 5 ms,
+`check-language`'s growth search, final run: 0 of 646 inputs above 8x. A first run reported 1 of 646, `"@é\u2028"` repeated (9.6x at 5 ms,
 Prism 3.3x). Measured again by hand (best of 3, ms, ours/Prism): 4k 2.9/2.9, 16k 5.7/1.2, 64k
 7.6/8.1, 256k 35.7/38.5: linear for both, timer noise at a few milliseconds.
 
@@ -80,7 +80,7 @@ the line's end makes all four fail.
 Other units probed by hand (mixed openers: unclosed strings after comments, comments inside
 strings, doubled quotes before a stop character, `\r` and U+2028 line ends), 4k/16k/64k, all
 linear for both: `"'\n"` (64k 10.9/14.7), `'"a""@\n"` (12.2/14.2), `"a""@` (6.1/6.2),
-`""""\n'"` (4.1/2.5), `"@` (3.0/0.5), `"'\r"` (13.9/13.5), `"' "`, `"REM"`, `REM"`,
+`""""\n'"` (4.1/2.5), `"@` (3.0/0.5), `"'\r"` (13.9/13.5), `"'\u2028"`, `"REM"`, `REM"`,
 `"REM`, `"x""REM`, `PREM"REM"`, `REM"'"\n` (256k 27.3, 1M 149.3). IchigoJam has a single greedy
 pattern, so there are no cascades between greedy openers of different kinds.
 
