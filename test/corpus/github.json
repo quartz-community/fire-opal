@@ -30663,5 +30663,886 @@
         "example/pi/bin/pi.wat"
       ]
     }
+  ],
+  "vbnet": [
+    {
+      "repo": "Meloong-Git/PCL",
+      "sha": "6141c93e6044d78d28e9d59b539cc87975f08dad",
+      "paths": [
+        "Plain Craft Launcher 2/Application.xaml.vb",
+        "Plain Craft Launcher 2/Controls/MyExtraTextButton.xaml.vb",
+        "Plain Craft Launcher 2/Controls/MyPageLeft.vb",
+        "Plain Craft Launcher 2/Controls/MyTextButton.vb",
+        "Plain Craft Launcher 2/Modules/Minecraft/ModCrash.vb",
+        "Plain Craft Launcher 2/Modules/ModSecret.vb",
+        "Plain Craft Launcher 2/Pages/PageDownload/ModDownloadLib.vb",
+        "Plain Craft Launcher 2/Pages/PageDownload/Resource/PageResource.xaml.vb",
+        "Plain Craft Launcher 2/Pages/PageLaunch/PageLaunchRight.xaml.vb",
+        "Plain Craft Launcher 2/Pages/PageOther/PageOtherHelpDetail.xaml.vb"
+      ]
+    },
+    {
+      "repo": "IridiumIO/CompactGUI",
+      "sha": "a71142fdc7945b51153862b7d2ba2ce4f46b5f03",
+      "paths": [
+        "CompactGUI.Watcher/BackgroundCompactor.vb",
+        "CompactGUI/AssemblyInfo.vb",
+        "CompactGUI/Components/LiveBlurBackground.vb",
+        "CompactGUI/Messages/WatcherAddedFolderToQueueMessage.vb",
+        "CompactGUI/Models/NewModels/CompressionOptions.vb",
+        "CompactGUI/Models/SteamSubmissionData.vb",
+        "CompactGUI/Services/SettingsService.vb",
+        "CompactGUI/ViewModels/DatabaseViewModel.vb",
+        "CompactGUI/ViewModels/SteamMonitorViewModel.vb",
+        "CompactGUI/Views/Pages/HomePage.xaml.vb"
+      ]
+    },
+    {
+      "repo": "Lake1059/FFmpegFreeUI",
+      "sha": "9f3aa3489866d1357f7009976dd37b748b99c160",
+      "paths": [
+        "FFmpegFreeUI/ApplicationEvents.vb",
+        "FFmpegFreeUI/功能/Agent 智能体/Agent能力缓存_v6.vb",
+        "FFmpegFreeUI/功能/插件管理.vb",
+        "FFmpegFreeUI/功能/预设系统/开发者内置预设_v6.vb",
+        "FFmpegFreeUI/界面 v6 主页面/Form_v6_媒体信息.vb",
+        "FFmpegFreeUI/界面 v6 参数面板/Form_v6_参数面板_元数据.vb",
+        "FFmpegFreeUI/界面 v6 参数面板/Form_v6_参数面板_流自定义参数.Designer.vb",
+        "FFmpegFreeUI/界面 v6 参数面板/Form_v6_参数面板_视频帧服务器.vb",
+        "FFmpegFreeUI/界面 v6 参数面板/Form_v6_媒体流选择器.Designer.vb",
+        "FFmpegFreeUI/界面 v6 设置/Form_v6_设置_性能调度.Designer.vb"
+      ]
+    },
+    {
+      "repo": "ChrisAnd1998/TaskbarX",
+      "sha": "4bc446c147c116c140689ca3de84a336bb29d338",
+      "paths": [
+        "TaskbarX Configurator/TaskbarX Configurator/Application.xaml.vb",
+        "TaskbarX Configurator/TaskbarX Configurator/Easings.vb",
+        "TaskbarX Configurator/TaskbarX Configurator/MainWindow.xaml.vb",
+        "TaskbarX Configurator/TaskbarX Configurator/My Project/AssemblyInfo.vb",
+        "TaskbarX Configurator/TaskbarX Configurator/My Project/Resources.Designer.vb",
+        "TaskbarX Configurator/TaskbarX Configurator/My Project/Settings.Designer.vb",
+        "TaskbarX/TaskbarX/Easings.vb",
+        "TaskbarX/TaskbarX/MSAA.vb",
+        "TaskbarX/TaskbarX/Main.vb",
+        "TaskbarX/TaskbarX/My Project/Application.Designer.vb"
+      ]
+    },
+    {
+      "repo": "kimmknight/remoteapptool",
+      "sha": "9c97cbde54af99026146341f083fcfe0750d0510",
+      "paths": [
+        "LockChecker/LockCheck.vb",
+        "RDP2MSI/My Project/Application.Designer.vb",
+        "RDP2MSILib/My Project/Application.Designer.vb",
+        "RDPFileLib/My Project/Application.Designer.vb",
+        "RDPSign/My Project/Application.Designer.vb",
+        "remoteapp-tool/ApplicationEvents.vb",
+        "remoteapp-tool/My Project/AssemblyInfo.vb",
+        "remoteapp-tool/RDPOptionsWindow.vb",
+        "remoteapp-tool/RemoteAppEditWindow.Designer.vb",
+        "remoteapp-tool/RemoteAppHostOptions.Designer.vb"
+      ]
+    },
+    {
+      "repo": "staxrip/staxrip",
+      "sha": "2283bfd0a892542feecdbb813b1fcda144f7d610",
+      "paths": [
+        "Source/Controls/CommandLineControl.vb",
+        "Source/Encoding/NVEnc.vb",
+        "Source/Forms/AppsForm.vb",
+        "Source/Forms/EventCommandEditor.vb",
+        "Source/Forms/ProfilesForm.vb",
+        "Source/General/Audio.vb",
+        "Source/General/Mathf.vb",
+        "Source/My Project/Application.Designer.vb",
+        "Source/UI/Criteria/Criteria.vb",
+        "Source/UI/MenuTemplateForm.vb"
+      ]
+    },
+    {
+      "repo": "AAndyProgram/SCrawler",
+      "sha": "161e53f6562d60595680c2f0c21b527189db7c40",
+      "paths": [
+        "SCrawler.Plugin.LPSG/Declarations.vb",
+        "SCrawler.PluginProvider/Objects/PropertyData.vb",
+        "SCrawler.YouTube/Controls/PlaylistArrayForm.vb",
+        "SCrawler.YouTube/Objects/YouTubeMediaContainerBase.vb",
+        "SCrawler/API/Bluesky/EditorExchangeOptions.vb",
+        "SCrawler/API/PathPlugin/UserData.vb",
+        "SCrawler/API/TikTok/SiteSettings.vb",
+        "SCrawler/Download/Automation/AutoDownloaderPauseButtons.vb",
+        "SCrawler/Download/Groups/GroupParameters.vb",
+        "SCrawler/Editors/SiteSelectionForm.Designer.vb"
+      ]
+    },
+    {
+      "repo": "PeterStrick/ViVeTool-GUI",
+      "sha": "880ff2369575c0adc5d0752d9ec3104ad6095219",
+      "paths": [
+        "ViVeTool-GUI.FeatureScanner/ApplicationEvents.vb",
+        "ViVeTool-GUI.FeatureScanner/GlobalSuppressions.vb",
+        "ViVeTool-GUI.FeatureScanner/My Project/AssemblyInfo.vb",
+        "ViVeTool-GUI.FeatureScanner/My Project/Settings.Designer.vb",
+        "ViVeTool-GUI.FeatureScanner/ScannerUI.vb",
+        "vivetool-gui/AboutAndSettings.vb",
+        "vivetool-gui/CrashReporter.vb",
+        "vivetool-gui/GUI.vb",
+        "vivetool-gui/My Project/Application.Designer.vb",
+        "vivetool-gui/My Project/Resources.Designer.vb"
+      ]
+    },
+    {
+      "repo": "Fleex255/PolicyPlus",
+      "sha": "e26bca2f190902189933e1e6e75db2bceac8306a",
+      "paths": [
+        "PolicyPlus/AdmlFile.vb",
+        "PolicyPlus/DetailAdmx.vb",
+        "PolicyPlus/DownloadAdmx.Designer.vb",
+        "PolicyPlus/EditPolMultiStringData.vb",
+        "PolicyPlus/ExportReg.Designer.vb",
+        "PolicyPlus/FindByText.vb",
+        "PolicyPlus/InspectSpolFragment.Designer.vb",
+        "PolicyPlus/LoadedProducts.vb",
+        "PolicyPlus/OpenAdmxFolder.Designer.vb",
+        "PolicyPlus/OpenUserRegistry.vb"
+      ]
+    },
+    {
+      "repo": "frk1/hazedumper",
+      "sha": "98bd9be535932c6531024d61bfc71fa2a8ffac94",
+      "paths": ["csgo.vb"]
+    },
+    {
+      "repo": "CodingWonders/DISMTools",
+      "sha": "f39986afa5cf78b0f5c55ad433713c00194260c3",
+      "paths": [
+        "ApplicationEvents.vb",
+        "Elements/SearchBox.vb",
+        "My Project/Resources.Designer.vb",
+        "Panels/Get_Ops/FilterAssistants/CapabilityFilterAssistantDialog.vb",
+        "Panels/Img_Ops/Capabilities/RemCapabilities.vb",
+        "Panels/Img_Ops/ImgIndexDelete.Designer.vb",
+        "Panels/Img_Ops/Unattend/ApplyUnattendFile.vb",
+        "Tools/AutoReloadService/My Project/Resources.Designer.vb",
+        "Tools/DynaViewer/My Project/Resources.Designer.vb",
+        "Tools/StarterScriptEditor/Utilities/AIHelper.vb"
+      ]
+    },
+    {
+      "repo": "basildane/WakeOnLAN",
+      "sha": "90fa776938e07337f872afd9149e33b85bed74e3",
+      "paths": [
+        "AboutBox.Designer.vb",
+        "Console/WakeOnLanC/My Project/Application.Designer.vb",
+        "EventLogViewer/EventLogViewer.vb",
+        "History.vb",
+        "Machines/My Project/Settings.Designer.vb",
+        "Property/OptionProperties.de.Designer.vb",
+        "Report/MachinesDS.Designer.vb",
+        "Report/ReportViewer.Designer.vb",
+        "Resources/Strings/Strings.ru.Designer.vb",
+        "Schedule/Schedule.Designer.vb"
+      ]
+    },
+    {
+      "repo": "NYAN-x-CAT/Lime-RAT",
+      "sha": "87e189781c0aef0e84cabe2f8c2e7d8f5143e594",
+      "paths": [
+        "Project/Client/C_AntiVM.vb",
+        "Project/Plugins/CRYP/Main.vb",
+        "Project/Plugins/DEC/Main.vb",
+        "Project/Plugins/DET/My Project/AssemblyInfo.vb",
+        "Project/Plugins/KLG/Main.vb",
+        "Project/Plugins/LOCS/My Project/Settings.Designer.vb",
+        "Project/Plugins/PERS/My Project/Settings.Designer.vb",
+        "Project/Plugins/RDP/My Project/Resources.Designer.vb",
+        "Project/Plugins/XMR/My Project/AssemblyInfo.vb",
+        "Project/Server/Forms/Floods.Designer.vb"
+      ]
+    }
+  ],
+  "rescript": [
+    {
+      "repo": "ShenaniganDApp/brightid-discord-bot",
+      "sha": "0863e0fb17a1915d16016aa9519c1d27e800f28e",
+      "paths": [
+        "apps/bot/src/Bot.res",
+        "apps/bot/src/Exceptions.res",
+        "apps/bot/src/commands/Commands_Verify.res",
+        "apps/web/app/BrightIDServer.res",
+        "apps/web/app/bindings/ReactProSidebar.res",
+        "apps/web/app/components/InviteButton.res",
+        "apps/web/app/entryRes.server.res",
+        "apps/web/app/res-routes/auth/Auth_Discord.res",
+        "apps/web/app/res-routes/guilds/admin/Guilds_AdminSubmit.res",
+        "packages/scripts/src/addRoleIdsToGist.res"
+      ]
+    },
+    {
+      "repo": "purogamer/Fluent-for-Steam",
+      "sha": "a3e6428cfa440b20d482ab9b846a5dd2d6bd9ee8",
+      "paths": [
+        "friends/AccountPage.res",
+        "public/SteamInputControllerConnectedNotification.res",
+        "steam/cached/AddShortcutDialog.res",
+        "steam/cached/ConsolePage.res",
+        "steam/cached/InstallSubEULA.res",
+        "steam/cached/RetailInstallLockedDialog.res",
+        "steam/cached/aboutdialog.res",
+        "steam/cached/gameproperties_general.res",
+        "steam/cached/preloadsubscription_activelypreloading.res",
+        "steam/cached/preloadsubscription_notpreloading.res"
+      ]
+    },
+    {
+      "repo": "Jack-Myth/Threshold-Miku",
+      "sha": "66bd75c5d733ace0788cefa571f5beab3557cc82",
+      "paths": [
+        "friends/AchievementNotification.res",
+        "friends/SubPanelFindBuddyRequestAuth.res",
+        "public/AppDownloadNotification.res",
+        "public/SubPanelWelcomeRetailIntro.res",
+        "servers/DialogGameInfo_SinglePlayer.res",
+        "steam/cached/InstallDirextXDialog.res",
+        "steam/cached/Receipt_CC_Declined.res",
+        "steam/cached/Receipt_Purchase_Refunded.res",
+        "steam/cached/SubPanelConvertCDKeyIntro.res",
+        "steam/cached/loggedinelsewherenotification.res"
+      ]
+    },
+    {
+      "repo": "rescript-react-native/rescript-react-native",
+      "sha": "66630d5dc3c3f55b5e447188311d8ec3a4e78c50",
+      "paths": [
+        "src/apis/AccessibilityInfo.res",
+        "src/apis/BackHandler.res",
+        "src/apis/Event.res",
+        "src/apis/NativeEventEmitter.res",
+        "src/apis/ReactNativeVersion.res",
+        "src/components/ActivityIndicator.res",
+        "src/components/Pressable.res",
+        "src/components/TextInput.res",
+        "src/elements/DrawerLayoutAndroidMethods.res",
+        "src/elements/TouchableOpacityElement.res"
+      ]
+    },
+    {
+      "repo": "Xilinx/Vitis-HLS-Introductory-Examples",
+      "sha": "77743d2a8f865bc910527856ebb69ed0247d2447",
+      "paths": [
+        "DSP/fft/LogiCORE-fabric-fft/interface_array/data/stimulus_00.res",
+        "DSP/fft/LogiCORE-fabric-fft/interface_array/data/stimulus_08.res",
+        "DSP/fft/LogiCORE-fabric-fft/interface_array/data/stimulus_16.res",
+        "DSP/fft/LogiCORE-fabric-fft/interface_array_float_ssr2/data-ssr2/stimulus_04.res",
+        "DSP/fft/LogiCORE-fabric-fft/interface_array_float_ssr2/data-ssr4/stimulus_02.res",
+        "DSP/fft/LogiCORE-fabric-fft/interface_stream/data/stimulus_00.res",
+        "DSP/fft/LogiCORE-fabric-fft/interface_stream/data/stimulus_08.res",
+        "DSP/fft/LogiCORE-fabric-fft/interface_stream/data/stimulus_16.res",
+        "DSP/fft/LogiCORE-fabric-fft/interface_stream_float_ssr2/data-ssr2/stimulus_04.res",
+        "DSP/fft/LogiCORE-fabric-fft/interface_stream_float_ssr2/data-ssr4/stimulus_02.res"
+      ]
+    },
+    {
+      "repo": "frontman-ai/frontman",
+      "sha": "3b3d1aeb32eb53d39cb6f2a3743deccad1997999",
+      "paths": [
+        "libs/bindings/src/Astro.res",
+        "libs/client/src/Client__ToolRegistry.res",
+        "libs/client/src/ui/Client__UI__Alert.res",
+        "libs/client/test/Client__WordPressRelay.test.res",
+        "libs/experimental-rescript-webapi/src/DOM/HTMLDataElement.res",
+        "libs/experimental-rescript-webapi/src/EncryptedMediaExtensions/EncryptedMediaExtensionsTypes.res",
+        "libs/experimental-rescript-webapi/src/ScreenWakeLock/ScreenWakeLockTypes.res",
+        "libs/experimental-rescript-webapi/src/WebStorage/StorageEvent.res",
+        "libs/frontman-client/src/FrontmanClient__Phoenix__Channel.res",
+        "libs/frontman-nextjs/src/FrontmanNextjs__LogCapture.res"
+      ]
+    },
+    {
+      "repo": "redsigma/UPMetroSkin",
+      "sha": "b2abdfb4041c65eec9f4b6d3154b42dde7337cfa",
+      "paths": [
+        "Unofficial 4.x Patch/Extras/Client Windows/Hide Account Details/Install/steam/cached/AccountPage.res",
+        "Unofficial 4.x Patch/Main Files [Install First]/friends/broadcastinvitebar.res",
+        "Unofficial 4.x Patch/Main Files [Install First]/friends/friendinvitationnotification.res",
+        "Unofficial 4.x Patch/Main Files [Install First]/public/RefreshLoginDialog.res",
+        "Unofficial 4.x Patch/Main Files [Install First]/public/steamcacheworkdialog.res",
+        "Unofficial 4.x Patch/Main Files [Install First]/servers/DialogServerPassword.res",
+        "Unofficial 4.x Patch/Main Files [Install First]/steam/cached/ConsolePage.res",
+        "Unofficial 4.x Patch/Main Files [Install First]/steam/cached/LaunchEULADialog.res",
+        "Unofficial 4.x Patch/Main Files [Install First]/steam/cached/backupstartpage.res",
+        "Unofficial 4.x Patch/Main Files [Install First]/steam/cached/preloadsubscription_activelypreloading.res"
+      ]
+    },
+    {
+      "repo": "giraud/bs-css",
+      "sha": "b0cdd67e0671f72c71656527f06431c37c8bed9f",
+      "paths": [
+        "bs-css-dom/src/Css.res",
+        "bs-css-emotion/src/Css.res",
+        "bs-css-fela/src/Css.res",
+        "bs-css/__tests__/Css_Js_test.res",
+        "bs-css/__tests__/Selectors_test.res",
+        "bs-css/__tests__/helpers/EmptyCssImpl.res",
+        "bs-css/src/Css_AtomicTypes.res",
+        "bs-css/src/Css_Colors.res",
+        "bs-css/src/Css_Js_Core.res",
+        "bs-css/src/Css_Legacy_Core.res"
+      ]
+    },
+    {
+      "repo": "suavecode/SUAVE",
+      "sha": "f551a684812cce532752a211e8da2cc89960d401",
+      "paths": [
+        "regression/scripts/aerodynamics/aerodynamics_results.res",
+        "regression/scripts/aerodynamics/all_moving_surfaces_vlm_results.res",
+        "regression/scripts/aerodynamics/control_surfaces_vlm_results.res",
+        "regression/scripts/aerodynamics/sears_haack_results.res",
+        "regression/scripts/aerodynamics/sideslip_and_rotation_vlm_results.res",
+        "regression/scripts/weights/weights_FLOPS_Complex.res",
+        "regression/scripts/weights/weights_FLOPS_Simple.res",
+        "regression/scripts/weights/weights_New_SUAVE.res",
+        "regression/scripts/weights/weights_Raymer.res",
+        "regression/scripts/weights/weights_SUAVE.res"
+      ]
+    },
+    {
+      "repo": "rescript-lang/rescript-react",
+      "sha": "bb34644ca803e021e7218a8a63b572705df73701",
+      "paths": [
+        "src/React.res",
+        "src/ReactDOM.res",
+        "src/ReactDOMServer.res",
+        "src/ReactDOMStatic.res",
+        "src/ReactDOMStyle.res",
+        "src/ReactEvent.res",
+        "src/ReactEvent.resi",
+        "src/ReactTestUtils.res",
+        "src/ReactTestUtils.resi",
+        "src/RescriptReactErrorBoundary.res"
+      ]
+    },
+    {
+      "repo": "ThePrimeagen/tyrone-biggums",
+      "sha": "c0852bfdc827c48fc6c5278dbb9ff674d612d3c3",
+      "paths": ["video-3/c...res", "video-3/c.rust.17500.res"]
+    },
+    {
+      "repo": "ungstein/OG-Steam",
+      "sha": "411aa955e76759bf24cee9dc38fa459cb9040823",
+      "paths": [
+        "OG-Steam/friends/AchievementNotification.res",
+        "OG-Steam/friends/ChatMsgNoTextNotification.res",
+        "OG-Steam/friends/ClanInvitationNotification.res",
+        "OG-Steam/friends/FriendInvitationNotification.res",
+        "OG-Steam/friends/GameInviteNotification.res",
+        "OG-Steam/friends/VoiceChatInviteNotification.res",
+        "OG-Steam/friends/broadcastinvitenotification.res",
+        "OG-Steam/friends/broadcastrecordererrornotification.res",
+        "OG-Steam/friends/broadcastviewernotification.res",
+        "OG-Steam/friends/giftreceivednotification.res"
+      ]
+    },
+    {
+      "repo": "dmtrKovalenko/subtitler",
+      "sha": "a8523eb5c49aa15ab3545a92479acf8c53228282",
+      "paths": [
+        "src/Player.res",
+        "src/codecs/Decode.res",
+        "src/hooks/useObservable.res",
+        "src/screens/editor/Dock.res",
+        "src/screens/editor/Style.res",
+        "src/screens/editor/Timeline/Timeline.res",
+        "src/ui/DropdownMenu.res",
+        "src/ui/Slider.res",
+        "src/ui/ToggleSwitch.res",
+        "tests/Assert.res"
+      ]
+    },
+    {
+      "repo": "rescript-lang/rescript-vscode",
+      "sha": "76d30468cb05401c10dd1e9dcf5a2993f8fc7140",
+      "paths": [
+        "analysis/examples/example-project/src/Hello.res",
+        "analysis/examples/larger-project/src/ErrorHandler.resi",
+        "analysis/examples/larger-project/src/RequireCond.res",
+        "analysis/examples/larger-project/src/exception/Exn.res",
+        "analysis/examples/larger-project/src/syntaxerr.res",
+        "analysis/reanalyze/examples/deadcode/src/EverythingLiveHere.res",
+        "analysis/reanalyze/examples/deadcode/src/RepeatedLabel.res",
+        "analysis/reanalyze/examples/deadcode/src/exception/ExportWithRename.res",
+        "analysis/tests/src/CompletionPipeChain.res",
+        "analysis/tests/src/LongIdentTest.res"
+      ]
+    },
+    {
+      "repo": "rescriptbr/reform",
+      "sha": "a7c0dac6901ed6dc588c541919d30ac9aea838b0",
+      "paths": [
+        "packages/demo/src/App.res",
+        "packages/demo/src/bindings/Emotion.res",
+        "packages/demo/src/components/Header.res",
+        "packages/demo/src/pages/Login.res",
+        "packages/reform/src/ReForm.res",
+        "packages/reschema/__tests__/Jest.res",
+        "packages/reschema/demo/src/Main.res",
+        "packages/reschema/demo/src/WithValidators.res",
+        "packages/reschema/src/ReSchemaI18n.res",
+        "packages/website/docs/__bindings/Emotion.res"
+      ]
+    }
+  ],
+  "reason": [
+    {
+      "repo": "revery-ui/revery",
+      "sha": "141f70f69d6abd69674b46d805a783411b38cd79",
+      "paths": [
+        "bench/exe/Bench.re",
+        "examples/LayerExample.re",
+        "packages/reason-harfbuzz/test/ShapingTest.re",
+        "packages/revery-text-wrap/src/Tokenize.re",
+        "src/Core/Window.rei",
+        "src/IO/Image.rei",
+        "src/UI/CanvasNode.re",
+        "src/UI/Selector.re",
+        "src/UI_Components/Markdown.rei",
+        "src/UI_Primitives/Canvas.re"
+      ]
+    },
+    {
+      "repo": "onivim/oni2",
+      "sha": "161a92c2226728b37cd9a6f554b7397f4beb3d5e",
+      "paths": [
+        "bench/OniBench.re",
+        "integration_test/lib/ExtensionHelpers.re",
+        "src/Core/Font.re",
+        "src/Core/Utility/ResultEx.re",
+        "src/Feature/ClientServer/Feature_ClientServer.re",
+        "src/Feature/LanguageSupport/DocumentHighlights.re",
+        "src/Model/BufferRenderers.re",
+        "src/UI/EditorView.re",
+        "src/reason-libvim/Setting.re",
+        "test/Exthost/VirtualDocumentTest.re"
+      ]
+    },
+    {
+      "repo": "grain-lang/grain",
+      "sha": "6b01c9104e7a3012c203f2c9a752300ab03e2aad",
+      "paths": [
+        "compiler/grainc/config/flags.re",
+        "compiler/src/codegen/optimize_mod.rei",
+        "compiler/src/language_server/formatting.re",
+        "compiler/src/middle_end/analysis_pass.re",
+        "compiler/src/middle_end/optimization_pass.re",
+        "compiler/src/parsing/location.rei",
+        "compiler/src/typed/includemod.re",
+        "compiler/src/typed/typed_well_formedness.rei",
+        "compiler/src/utils/string_utils.re",
+        "compiler/test/suites/grainlsp.re"
+      ]
+    },
+    {
+      "repo": "reasonml/reason-react",
+      "sha": "19b1dfeb708ce42017366d9a25a5556e3b5a9fa4",
+      "paths": [
+        "demo/main.re",
+        "ppx/test/external.t/input.re",
+        "ppx/test/record-props-error.t/input.re",
+        "src/React.re",
+        "src/ReactDOMServer.rei",
+        "src/ReasonReactRouter.re",
+        "test/ReactDOM__test.re",
+        "test/blackbox-tests/issue-429.t/component.re",
+        "test/blackbox-tests/without-emitted-stdlib.t/consumer.re",
+        "test/melange-testing-library/dom/DomTestingLibrary.rei"
+      ]
+    },
+    {
+      "repo": "hazelgrove/hazel",
+      "sha": "004553cce8fc78d77ac05dd2841446baeb382398",
+      "paths": [
+        "bench/hazel_bench.re",
+        "src/haz3lcore/projectors/DynamicTypInfer.re",
+        "src/language/CoreSettings.re",
+        "src/language/statics/FunctionSugar.re",
+        "src/util/Menu.re",
+        "src/web/app/editors/code/ContextMenu.re",
+        "src/web/app/explainthis/data/SumTyp.re",
+        "src/web/exercises/settings/ExerciseSettings_student.re",
+        "test/Test_AgentHardening.re",
+        "test/Test_StringEnterProjector.re"
+      ]
+    },
+    {
+      "repo": "esy/esy",
+      "sha": "4afe7a5fba92ff1b7dc168bc63e6d06155ff1a7a",
+      "paths": [
+        "bin/Cleanup.re",
+        "esy-build-package/bin/esyRewritePrefixCommand.re",
+        "esy-fetch/FetchPackage.rei",
+        "esy-fetch/Solution.re",
+        "esy-lib/Fs.re",
+        "esy-lib/RunAsync.rei",
+        "esy-package-config/ExportedEnv.re",
+        "esy-package-config/PackagePath.rei",
+        "esy-primitives/depspec/DepSpecF.rei",
+        "esy-solve/SolveSpec.re"
+      ]
+    },
+    {
+      "repo": "Schmavery/reprocessing",
+      "sha": "12d3cdf48a3f95cd77f3f60dda212e214f91d116",
+      "paths": [
+        "examples/IndexHot.re",
+        "examples/noise.re",
+        "src/Reprocessing.re",
+        "src/Reprocessing_Common.re",
+        "src/Reprocessing_Constants.rei",
+        "src/Reprocessing_Draw.rei",
+        "src/Reprocessing_Env.rei",
+        "src/Reprocessing_Font.re",
+        "src/Reprocessing_Matrix.re",
+        "src/Reprocessing_Types.re"
+      ]
+    },
+    {
+      "repo": "cryptax/androidre",
+      "sha": "8b126f4f835d3ab4e7f3032c7b2698f06b43d065",
+      "paths": ["Dockerfile.re"]
+    },
+    {
+      "repo": "leostera/reason-design-patterns",
+      "sha": "b90e520443974ac0dbd0ff970bff7ad826fc6c28",
+      "paths": [
+        "patterns/100-named-args-functions/HundredNamedArgsFunctions.re",
+        "patterns/boolean-blindness/BooleanBlindness.re",
+        "patterns/constructor-view/ConstructorView1.re",
+        "patterns/constructor-view/ConstructorView2.re",
+        "patterns/constructor-view/ConstructorViewFinal.re",
+        "patterns/interface-first/InterfaceFirst.re",
+        "patterns/interpreter/FreeMonadInterpreter.re",
+        "patterns/one-module-one-thing/OneModuleOneThing.re",
+        "patterns/pretend-modules/PretendModules.re",
+        "patterns/pretend-modules/PretendModules.rei"
+      ]
+    },
+    {
+      "repo": "apollographql/reason-apollo",
+      "sha": "e1f94ecbac0a37555e5b45eff92101cf00a97868",
+      "paths": [
+        "examples/pr/196/client/src/App.re",
+        "examples/pr/196/client/src/Wallets.re",
+        "examples/realtime-chat-application/src/Handler.re",
+        "examples/realtime-chat-application/src/NewMessageNotification.re",
+        "examples/swapi/src/AddPerson.re",
+        "examples/swapi/src/GetPerson.re",
+        "examples/swapi/src/PersonByIdDelete.re",
+        "examples/swapi/src/SubscribeToPersons.re",
+        "src/ApolloInMemoryCache.re",
+        "src/ReasonApollo.re"
+      ]
+    },
+    {
+      "repo": "reasonml/reason-native",
+      "sha": "20b1997b6451d9715dfdbeec86a9d274c7430ed8",
+      "paths": [
+        "shared-src/common/Common.re",
+        "src/file-context-printer/FileContextPrinter.re",
+        "src/fs/Util.re",
+        "src/pastel/ansiTerminal/Ansi.re",
+        "src/refmterr/lib/reporter.re",
+        "src/rely/RelyCLI.re",
+        "src/rely/matchers/CollectionMatchers.re",
+        "src/unicode/Arrows.re",
+        "tests/__tests__/pastel/Parse_test.re",
+        "tests/__tests__/rely/MatcherSnapshotTestRunner.re"
+      ]
+    },
+    {
+      "repo": "Sketch-sh/sketch-sh",
+      "sha": "8bd12011fa44e0ab62320e491c6a007fcf26e5ce",
+      "paths": [
+        "client/shared/ButterToast.re",
+        "client/shared/URLSearchParams.re",
+        "client/src/Log.re",
+        "client/src/Route.re",
+        "client/src/components/FontFaceObserver.re",
+        "client/src/components/UI_NoSketches.re",
+        "client/src_analyzer/Worker_Analyze.re",
+        "client/src_editor/CodeMirror.re",
+        "client/src_editor/Editor_Json.rei",
+        "client/src_editor/Editor_TextBlock.re"
+      ]
+    },
+    {
+      "repo": "rickyvetter/reductive",
+      "sha": "3b6a2be30f8cd7ea656fda8acbd7323e8d60ebb2",
+      "paths": [
+        "__tests__/reductiveContext_test.re",
+        "examples/basic/complexStore.re",
+        "examples/immutable/appState.re",
+        "examples/immutable/immutableRenderer.re",
+        "examples/middleware.re",
+        "examples/react/reactEntry.re",
+        "examples/react/thunkedStore.re",
+        "examples/render/renderEntry.re",
+        "src/reductive.re",
+        "src/reductiveContext.re"
+      ]
+    },
+    {
+      "repo": "jordwalke/flex",
+      "sha": "6ff12fe4f96749ffd3c0ea3d9962742767937b4a",
+      "paths": [
+        "integration/stub/bindings.re",
+        "src/lib/FixedEncoding.re",
+        "src/lib/FloatEncoding.re",
+        "src/lib/HardCodedEncoding.re",
+        "src/lib/Layout.re",
+        "src/lib/LayoutPrint.re",
+        "src/lib/LayoutSupport.re",
+        "src/lib/LayoutTestUtils.re",
+        "src/lib/LayoutTypes.re",
+        "src/lib/ReJsPrelude.re"
+      ]
+    },
+    {
+      "repo": "phillipj/gitlab-search",
+      "sha": "aba240bb58a358bfe879384303952b20542baa13",
+      "paths": ["src/Commander.re", "src/Config.re", "src/GitLab.re", "src/Main.re", "src/Print.re"]
+    }
+  ],
+  "moonscript": [
+    {
+      "repo": "leafo/lapis",
+      "sha": "3c8c76f5b89038e55ffb4e83d2e0eb06e8b81022",
+      "paths": [
+        "example.moon",
+        "lapis/cmd/nginx/config.moon",
+        "lapis/cmd/templates/tupfile.moon",
+        "lapis/db/mysql/model.moon",
+        "lapis/features/etlua.moon",
+        "lapis/nginx/resty_http.moon",
+        "lapis/util/encoding.moon",
+        "spec/config_spec.moon",
+        "spec/mysql_spec.moon",
+        "spec/validate_spec.moon"
+      ]
+    },
+    {
+      "repo": "ekisu/mpv-webm",
+      "sha": "3d5dd61468a152b4f9c6a22d671573aef8d865ff",
+      "paths": [
+        "src/CropPage.moon",
+        "src/EncodeWithProgress.moon",
+        "src/Page.moon",
+        "src/UploadWithProgress.moon",
+        "src/formats/av1.moon",
+        "src/formats/base.moon",
+        "src/formats/hevc.moon",
+        "src/formats/rawvideo.moon",
+        "src/formats/webp.moon",
+        "src/testing.moon"
+      ]
+    },
+    {
+      "repo": "leafo/pgmoon",
+      "sha": "3bd08cbab408bc9540217054e59f35a4788317b5",
+      "paths": [
+        "benchmark.moon",
+        "pgmoon.moon",
+        "pgmoon/arrays.moon",
+        "pgmoon/bit.moon",
+        "pgmoon/cqueues.moon",
+        "pgmoon/crypto.moon",
+        "pgmoon/hstore.moon",
+        "pgmoon/init.moon",
+        "pgmoon/json.moon",
+        "pgmoon/pool.moon"
+      ]
+    },
+    {
+      "repo": "TypesettingTools/Aegisub-Motion",
+      "sha": "ce44cf9131de649454422a35bb496e4b394dcd2b",
+      "paths": [
+        "Aegisub-Motion.moon",
+        "VersionDetemplater.moon",
+        "src/ConfigHandler.moon",
+        "src/DataHandler.moon",
+        "src/DataWrapper.moon",
+        "src/Line.moon",
+        "src/LineCollection.moon",
+        "src/Log.moon",
+        "src/Math.moon",
+        "src/MotionHandler.moon"
+      ]
+    },
+    {
+      "repo": "luarocks/luarocks-site",
+      "sha": "7849c0a3f8bdc5613672e0e2e472ba44414fef34",
+      "paths": [
+        "app.moon",
+        "cmd/set_versions.moon",
+        "helpers/patterns/url_shorteners.moon",
+        "models/downloads_daily.moon",
+        "models/versions.moon",
+        "spec/helpers/toolbox_spec.moon",
+        "views/about.moon",
+        "views/delete_module.moon",
+        "views/module_version.moon",
+        "views/user_settings/profile.moon"
+      ]
+    },
+    {
+      "repo": "ethereum/moon-lang",
+      "sha": "88c39b77df348e6a92b58824c2cc02589c1b6d6c",
+      "paths": [
+        "base/array/_examples_.moon",
+        "base/array/init.moon",
+        "base/big/bigEql.moon",
+        "base/big/binToBig.moon",
+        "base/bytes/padRight.moon",
+        "base/dapp/components/table/table.moon",
+        "base/eth/address/isValid.moon",
+        "base/io/sequence.moon",
+        "base/list/push.moon",
+        "base/random/generate.moon"
+      ]
+    },
+    {
+      "repo": "torque/mpv-progressbar",
+      "sha": "24c10d51ac9ead094bc830998c66ddc55c93cdb3",
+      "paths": [
+        "src/ActivityZone.moon",
+        "src/BarAccent.moon",
+        "src/Chapters.moon",
+        "src/Mouse.moon",
+        "src/ProgressBarBackground.moon",
+        "src/Stack.moon",
+        "src/TimeElapsed.moon",
+        "src/UIElement.moon",
+        "src/main.moon",
+        "src/util.moon"
+      ]
+    },
+    {
+      "repo": "leafo/streak.club",
+      "sha": "fb4b1854352dff401ccb9fd0b1ee248a5df0cd0e",
+      "paths": [
+        "app.moon",
+        "emails/deadline_email.moon",
+        "helpers/format.moon",
+        "models/community/categories.moon",
+        "models/submission_tags.moon",
+        "spec/helpers/email.moon",
+        "views/admin/email_streak.moon",
+        "views/delete_submission.moon",
+        "views/submission_streaks.moon",
+        "widgets/community/topic_list.moon"
+      ]
+    },
+    {
+      "repo": "blakeMilner/DeepQLearning",
+      "sha": "0915e52e1b4ca63fe2b2a4e6b4b93b7decf5b6e1",
+      "paths": ["deepqlearn.moon", "gpuqlearn.moon", "test.moon"]
+    },
+    {
+      "repo": "leafo/tableshape",
+      "sha": "2a68d01f5dcc6a4affa010642e053bd2ea50e188",
+      "paths": [
+        "spec/codegen_snapshot_spec.moon",
+        "spec/codegen_spec.moon",
+        "spec/json_schema_spec.moon",
+        "spec/moonscript_spec.moon",
+        "spec/tableshape_spec.moon",
+        "spec/tags_spec.moon",
+        "spec/transform_spec.moon",
+        "spec/with_args_spec.moon",
+        "tableshape.moon",
+        "tableshape/codegen.moon"
+      ]
+    },
+    {
+      "repo": "deathbeam/yae",
+      "sha": "aa227ddffd340a18f875fed215eb95c9a98094e3",
+      "paths": [
+        "res/main.moon",
+        "src/yae/accelerometer.moon",
+        "src/yae/compass.moon",
+        "src/yae/constants/aligns.moon",
+        "src/yae/constants/buttons.moon",
+        "src/yae/constants/formats.moon",
+        "src/yae/constants/keys.moon",
+        "src/yae/constants/wraps.moon",
+        "src/yae/graphics.moon",
+        "src/yae/keyboard.moon"
+      ]
+    },
+    {
+      "repo": "leafo/lua-openai",
+      "sha": "d363da696a602b0a966d3942777e587c552363ba",
+      "paths": [
+        "openai.moon",
+        "openai/chat_completions.moon",
+        "openai/compat/anthropic.moon",
+        "openai/compat/deepseek.moon",
+        "openai/compat/gemini.moon",
+        "openai/compat/mimo.moon",
+        "openai/compat/mistral.moon",
+        "openai/compat/moonshot.moon",
+        "openai/compat/openrouter.moon",
+        "openai/init.moon"
+      ]
+    },
+    {
+      "repo": "TypesettingTools/DependencyControl",
+      "sha": "c4101aeed1a92d26b4ada28720dd7e3d5845d3b4",
+      "paths": [
+        "macros/l0.DependencyControl.Toolbox.moon",
+        "modules/l0/DependencyControl/EventEmitter.moon",
+        "modules/l0/DependencyControl/Lock.moon",
+        "modules/l0/DependencyControl/UnitTestSuite.moon",
+        "modules/l0/DependencyControl/helpers/ffi-windows.moon",
+        "modules/l0/DependencyControl/test/ConfigView.moon",
+        "modules/l0/DependencyControl/test/Host.moon",
+        "modules/l0/DependencyControl/test/Timer.moon",
+        "modules/l0/DependencyControl/test/hash.moon",
+        "modules/l0/MoonCats/Diagnostics.moon"
+      ]
+    },
+    {
+      "repo": "TypesettingTools/arch1t3cht-Aegisub-Scripts",
+      "sha": "5c3c782196998fc231a5e3195d69797f5d745800",
+      "paths": [
+        "macros/arch.AegisubChain.moon",
+        "macros/arch.ConvertFolds.moon",
+        "macros/arch.DerivePerspTrack.moon",
+        "macros/arch.FixKFXBoilerplate.moon",
+        "macros/arch.FocusLines.moon",
+        "macros/arch.GitSigns.moon",
+        "macros/arch.Line2Fbf.moon",
+        "macros/arch.NoteBrowser.moon",
+        "macros/arch.PerspectiveMotion.moon",
+        "macros/arch.Resample.moon"
+      ]
+    },
+    {
+      "repo": "leafo/web_sanitize",
+      "sha": "1ca8317f13f81c624fa19bc17fa653bcb80a6c3d",
+      "paths": [
+        "make_entities.moon",
+        "spec/css_spec.moon",
+        "spec/integration_spec.moon",
+        "spec/scan_spec.moon",
+        "spec/ugly_spec.moon",
+        "spec/unicode_spec.moon",
+        "web_sanitize.moon",
+        "web_sanitize/css_types.moon",
+        "web_sanitize/data.moon",
+        "web_sanitize/init.moon"
+      ]
+    }
   ]
 }
