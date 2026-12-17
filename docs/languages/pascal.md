@@ -53,6 +53,29 @@
 | `asm`'s `end` without its `\b`                                      | 5 of 24      |
 | `#&17`: the `&` prefix of a character code left out                 | 6 of 24      |
 | `asm` without the `\b` before it (`from` inside a word)             | 3 of 33      |
+| `asm`'s close: `\s*` doesn't skip U+2028/U+2029                     | 5 of 33      |
+| case folding: `lower()` folds `ſ` to `s` and `K` (U+212A) to `k`    | 6 of 33      |
+| memo: the quoted body's scan shares the `pascal-asm-close` memo     | 4 of 33      |
+| `cppdecl` left out of the modifier list                             | 6 of 33      |
+| `#%101`: the `%` prefix of a character code left out                | 6 of 33      |
+| after a failed quote, the next quote searched from `s + 2`          | 6 of 33      |
+
+A review found three of these caught weakly or not at all, and the pieces now cover them:
+
+- **Unicode case folding** (`/i` without `u` folds ASCII only: `ſ`, `K`, `İ`, `ı` stay as they
+  are): pieces `^ſ`, `^K`, `#K`, `$K`, `ſtring`, `İf`, … The fold is observable only at
+  `\^[a-z]`. Everywhere else it is equivalent: keywords, `asm` and `end` are compared only
+  within runs of `\w` characters (ASCII), and no character folds onto `a`-`f` or `e` (the hex
+  digits, the exponent). A plant folding only in the keyword or `asm`/`end` comparisons
+  survives for that reason.
+- **Memo names**: the memoized scans only record after 64 steps on texts of 256 characters or
+  more, so long pieces (`asm '` + 300 `e` + `' mov end;`, the same in `{…}` and `(*…*)`, an
+  unclosed `'eee…`, `asm eee…`) make the quoted-body and `asm`-close scans cover the same
+  positions.
+- **The close's whitespace**: `end` + U+2028, U+2029, U+FEFF, U+3000, U+00A0 or CRLF before
+  `;`/`[`.
+- **Every keyword** of the four lists is a piece now (`cppdecl` had been caught only by the
+  real files).
 
 ## Growth
 
@@ -72,7 +95,8 @@ Linear here, quadratic in Prism (`test/parity/pascal.test.ts`, 4k -> 16k charact
 
 **Recorded (Prism's own rematch cascade, quadratic in both):** a quote and a `(*)` repeated on one
 line, in either order and with anything between (`'(*)`, `(*)'`, `'(*)_begin` from the growth
-search, `{(*)'`, `{$(*)'`, `asm (*)'`, …). Each `(*)` comment runs to the next unit's `*)`,
+search, `{(*)'`, `{$(*)'`, `asm (*)'`, and from a review `#1(*)'`, `'#(*)`, `^a(*)'`,
+`'(*)''`, `asm (*)' end;`, `'(*){`, `{'(*)`, `'(*)}`). Each `(*)` comment runs to the next unit's `*)`,
 each string `'…'` swallows the comment that starts inside it, and every swallow rematches the
 comment pattern over the rest of the cascade's reach. The number of comment searches is the
 same in both (`'(*)_begin`: Prism 13,667 regex runs at 4k and 214,667 at 16k, ours 13,535 and
@@ -88,6 +112,11 @@ an O(log n) lookup per search where Prism's regex is slower:
 
 Fixing it needs the cascade's result without replaying it (as for SQL and JSON in AGENTS.md).
 
+Ours is usually faster in this family, not always: the review measured `'(*)}` at 4k as 71 ms
+ours against 45 ms Prism on a loaded machine (load average 8 to 10; 32k: ours 5.1 s), and
+`{(*)'` 4k -> 16k as ours 44 -> 1,074 ms against Prism 115 -> 4,264 ms. `{$(*)'` was 36 ms ours
+against 5.6 s Prism at 4k. The review found no input quadratic here and linear in Prism.
+
 The growth search's other findings in earlier runs were timer noise on a loaded machine (load
 average 20+): `" {$R *.res}\n{ comment } (* other *) // line\n"` (10.8x at 5 ms), and, in
 one run, a dozen inputs at 5 to 13 ms (`{$mode objfpc}`, `^`, `=`, `'x''`, …). Re-measured at
@@ -96,10 +125,19 @@ one run, a dozen inputs at 5 to 13 ms (`{$mode objfpc}`, `^`, `=`, `'x''`, …).
 (`=`, `/$ff}`) grow 6x to 11x from 64k to 256k, which is allocation and GC, as in Prism (`=`:
 8.0x in the same search). The final run flags only `'(*)_begin`.
 
+After the review's pieces (long `e` runs, `ſ`, `K`, every keyword), a run at load average 30
+flagged a dozen inputs at 5 to 6 ms (`while<$ff`, `Kin(*`, `asm eee…procedure1.`, `#13index`,
+`&17endx;Begin`, …). Re-measured (CPU time, best of five) at 16k / 64k / 256k they grow 3x to
+7x per 4x (e.g. `Kin(*` 5.0 / 13.6 / 98.7 ms, then 379 ms at 1M; `#13index` 2.5 / 12.7 /
+52.5 ms); `&17endx;Begin` at 128k / 256k / 512k / 1M: 7.3 / 17.1 / 84.2 / 199.5 ms, against
+24.8 / 73.1 / 185.2 / 453.1 ms for `= ` (one token per two characters), the same
+allocation-and-GC growth.
+
 ## Speed
 
 `check-language`: 236 files, 619,796 characters: warm ours 33.4 ms, Prism 22.7 ms (1.47x); cold
-67.7 / 64.5 ms. (A first version at 1.83x spent most of its time making a lower-cased string of
+67.7 / 64.5 ms. After the review (load average 30): warm 44.6 / 34.8 ms (1.28x), cold 89.9 /
+87 ms. (A first version at 1.83x spent most of its time making a lower-cased string of
 every word for the keyword sets; the words are now compared in place, by first letter, and
 `asm` skips whole words.)
 
@@ -110,3 +148,6 @@ every word for the keyword sets; the words are now compared in place, by first l
   test); RosettaCode gives the bulk (and Prism's 7 fixtures). No GitHub files are listed for
   Pascal in `test/corpus/github.json`, so real-world Delphi/Free Pascal code (units with
   `asm` blocks, generics, `{$IFDEF}` jungles) is thin.
+- `scripts/dump-grammar.ts pascal` crashes (a shared script from the engine branch): `asm.inside`
+  has `asm`, `keyword` and `operator` set to `undefined` by Prism's `extend`, and the script reads
+  `.pattern` of them. The inside grammar here was read from prism-pascal.js instead.
