@@ -29,7 +29,25 @@ describe("rescript: tokenizing time grows linearly", () => {
 // Prism's own rematch cascades (docs/languages/rescript.md, "Growth"): a template string, a
 // string and a block comment, all greedy, swallowing each other. The engine runs Prism's
 // algorithm step for step, so these stay superlinear, as in Prism. No timing test.
-const CASCADES = ['`"', '"`"\n', "`/*/", '"`/*/', "'\\abc`x/*/"];
+const CASCADES = [
+  '`"',
+  '"`',
+  '```"',
+  '"`"\n',
+  "`'",
+  "'`",
+  `'"`,
+  `"'`,
+  "`'\"",
+  "'`\"",
+  "\"'`",
+  "`/*/",
+  '"`/*/',
+  '"/*/',
+  "/*/`",
+  '/*/"',
+  "'\\abc`x/*/",
+];
 
 describe("rescript: Prism's rematch cascades", () => {
   for (const unit of CASCADES) {

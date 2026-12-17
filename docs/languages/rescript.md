@@ -62,6 +62,11 @@ Each planted alone (from a saved copy, restored with `cp`):
 | `char`: `\` + `.` accepting line terminators (line-terminator rule) | `char[0]`, random input (all kinds)               |
 | `number`: `[ful]` suffix case-sensitive (case folding)              | `number[0]`, random input (all kinds), real files |
 
+An independent review planted nine more (`/*/` closing itself, `\B` before `.5` dropped, the `\b`
+before word operators dropped, `@[a-z.]*` taking upper case, `char` rejecting U+2028/U+2029, an
+empty `${}` accepted, `function`/`attr-value` starting at `_`, `constant`'s `\s+` ASCII only, the
+third brace level rejecting a nested `{`); the suite caught all nine.
+
 ## Growth
 
 Fixed (linear here; `growth()` cases in `test/parity/rescript.test.ts`): an interpolation whose
@@ -91,16 +96,33 @@ their tokens (no timing test).
 | --------------- | ---------------- | ----------------- |
 | `` `" ``        | 119 / 803        | 4,126 / 38,889    |
 | ``"`"\n``       | 94 / 706         | 1,932 / 29,774    |
+| ``"` ``         | 84 / 527         | 2,351 / 24,336    |
+| ` ```" `        | 66 / 383         | 1,932 / 19,620    |
+| `` `' ``        | 65 / 190         | 1,085 / 8,263     |
+| ``'` ``         | 58 / 154         | 985 / 7,997       |
+| `'"`            | 61 / 165         | 1,032 / 7,538     |
+| `"'`            | 60 / 165         | 1,031 / 7,471     |
+| `` `'" ``       | 41 / 287         | 1,165 / 12,685    |
+| ``'`"``         | 40 / 274         | 924 / 13,304      |
+| ``"'` ``        | 38 / 259         | 930 / 12,451      |
 | `` `"/*/ ``     | 58 / 91          | 851 / 3,066       |
 | ``"`/*/``       | 35 / 78          | 685 / 2,019       |
 | `` `/*/ ``      | 33 / 21          | 357 / 187         |
+| `"/*/`          | 17 / 11          | 321 / 180         |
+| `` /*/` ``      | 17 / 11          | 327 / 179         |
+| `/*/"`          | 19 / 11          | 325 / 182         |
 | `` `x/*/ ``     | 12 / 9           | 221 / 207         |
 | ``'`/*/``       | 12 / 9           | 220 / 127         |
 | `'"/*/`         | 20 / 15          | 338 / 235         |
 | ``'\abc`x/*/``  | 4.2 / 2.9        | 61 / 37           |
 
-`` `" `` is worse than quadratic in both (4x the text, ~35x here, ~48x in Prism). Where ours is
-slower (`` `/*/ ``, up to ~1.9x), the cost is the engine replaying Prism's rematches, not a scan.
+`` `" `` is worse than quadratic in both (4x the text, ~35x here, ~48x in Prism). Any two or
+three of the openers `` ` ``, `"`, `'` repeated cascade the same way (found in review: the rows
+from ``"` `` to ``"'` `` and from `"/*/` to `/*/"`, measured later, best of 2; tokens checked up
+to 1000 repetitions, and every unit is in the test's `CASCADES`). Where ours
+is slower (`` `/*/ ``, `"/*/`, `` /*/` ``, `/*/"`: ~1.7x to ~2x, one reviewer run measured 2.04x
+for `"/*/`), the cost is the engine replaying Prism's rematches, not a scan: each rematch here
+costs a little more than Prism's single regex call, and the count of rematches is Prism's.
 
 ## Speed
 
