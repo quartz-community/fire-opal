@@ -85,6 +85,30 @@ tests:
 | `DEPTH` 3 instead of 4                                                   | interpolation, string[1], placeholder pattern, tokens    |
 | `DEPTH` 5 instead of 4                                                   | string[1], interpolation, tokens                         |
 
+An independent review planted twelve more (A to M, no K), each caught but L:
+
+| Bug                                                                | Caught by                                                                                      |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| A: `..` followed by `[<*!]` drops `!`                              | caught (the reviewer's run)                                                                    |
+| B: the item check `<(?!#--)` as `<(?!#-)`                          | caught (the reviewer's run)                                                                    |
+| C: the expression comment searches `-->` from p+2 (`<#-->` closes) | caught (the reviewer's run)                                                                    |
+| D: directive keyword takes letters only                            | caught (the reviewer's run)                                                                    |
+| E: `content` matches whitespace-only fragments                     | caught (the reviewer's run)                                                                    |
+| F: builtin-function's `\s*` skips only space, tab and LF           | caught (the reviewer's run)                                                                    |
+| G: directive punctuation without `/>`                              | caught (the reviewer's run)                                                                    |
+| H: one memo for both interpolating string bodies                   | caught (the reviewer's run)                                                                    |
+| I: one memo for FTL_EXPR's double- and single-quoted bodies        | caught (the reviewer's run)                                                                    |
+| J: the ftlTags `-->` search skips a `-->` exactly at p+4           | caught (the reviewer's run)                                                                    |
+| L: one memo for `parenEnd` at every level (`"paren"`)              | caught now: "parenthesis scans of one body at different levels", long random tokens (verified) |
+| M: one memo for `exprEnd`'s `>` and `}` scans                      | caught (the reviewer's run)                                                                    |
+
+L survived the first suite: a long parenthesis body is memoized (after 64 steps) at a deep level
+from an earlier tag start, where `(())` is too deep, and reused at a shallower level from a later
+start, where it fits (`${((${(` + `a` × 100 + `(()))}`: Prism has an `ftl-interpolation` from the
+second `${`, the plant none). No test scanned one memoized body from two levels; the suite now
+does, in tags, interpolations and string interpolations (and in `LONG_PIECES`), and fails with the
+plant. The code was right (`"paren" + level`).
+
 ## Growth
 
 `scripts/growth.ts ftl 8 400` reported 4 of 628 inputs above 8x, all linear when measured at
@@ -135,6 +159,17 @@ garbage collector):
 - `'s'<#if ((((a>b))))>"${"}"}"` (final run, ours 8.4x at 10 ms, Prism 1.2x): ours 3.2 / 5.3 /
   19.2 / 98.5, Prism 2.0 / 3.6 / 15.0 / 104.2.
 
+### Candidates from the review (linear)
+
+The reviewer's superlinear candidates, ours at 16k / 64k / 256k (ms): `?` in `<#a …>` 4.7 / 16.1 /
+84.1; `? ` in `${…}` 5.0 / 22.0 / 105; `"}"` in a tag 6.9 / 32.6 / 125; `'}'` in `${…}` 3.0 / 24.8 /
+121; `'${'${` at top level 11.6 / 40.2 / 178 (Prism 95 / 1689 at 16k / 64k); `"${r'` inside a tag
+6.4 / 29.3 at 16k / 64k (Prism 59 / 1328), likewise in `${…}` and at top level. All linear. Its
+adversarial comparison (34,900 random texts with CR, U+2028, U+2029, U+0085 and CRLF after
+backslashes, `ér'x'`, `1r'x'`, `$r"x"`, `<#-->`, `--->`, `???`, `?` before U+00A0 or U+2028,
+placeholder look-alikes, markup script/style/CDATA, 2,900 corpus mutations and 6,000 cascade mixes
+up to 1.5k characters) found no token differences.
+
 ### Known quadratic inputs: raw and interpolating strings in one tag
 
 Found by hand (the growth search repeats pieces at top level, not inside one tag):
@@ -151,7 +186,20 @@ three; n chosen so that the whole text is one tag):
 | `r'"`                 | 49      | 203     | 915      | 4887     | 38       | 130      | 564       | 3752      |
 | `r"'`                 | 82      |         | 940      |          | 59       |          | 662       |           |
 
-Ours is 1.3 to 1.6x Prism's time there. Without the `r` (`'"`, `"'`, `"x'`) there is no cascade
+The same cascade with the quotes around the `r` (`"r'"` and `'r"'`; the reviewer's finding), ms,
+best of three, machine under load (n so that the text is about the size given):
+
+| `${` + unit × n + `}` | Ours 2k | Ours 4k | Ours 8k | Ours 16k | Prism 2k | Prism 4k | Prism 8k | Prism 16k |
+| --------------------- | ------- | ------- | ------- | -------- | -------- | -------- | -------- | --------- |
+| `"r'"` (reviewer)     | 45.5    | 153.5   | 719.3   | 2854     | 28.5     | 83.7     | 312.1    | 1282      |
+| `"r'"`                | 73.6    | 256.9   | 1066    | 4687     | 23.3     | 106.5    | 384.1    | 3275      |
+| `'r"'`                | 61.1    | 340.9   | 1997    | 6559     | 26.9     | 120.7    | 1009     | 2581      |
+
+Ours is 1.3 to 2.8x Prism's time on this family (both quadratic; neither is superlinear where the
+other is linear). A profile of `"r'"` at 8k puts most of ours in the engine's `matchGrammar`
+(the rematch loop shared by every language), then the quote lookups of `rawString` and `string`
+(`nextQuote`, about a quarter); the scans themselves are memoized. Tokens are identical (the
+"rematch cascades" tests; the reviewer checked 100 and 333 repetitions). Without the `r` (`'"`, `"'`, `"x'`) there is no cascade
 (one pattern does all strings) and both are linear.
 
 ## Speed

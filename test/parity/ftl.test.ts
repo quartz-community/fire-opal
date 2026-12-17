@@ -72,6 +72,9 @@ const LONG_PIECES = [
   "${<#-- " + "c ".repeat(40) + "-->}",
   "${" + "${".repeat(40),
   "\\".repeat(70) + "${a}",
+  // one long parenthesis body scanned from two tag starts at different levels (memo per level)
+  "${((${(" + "a".repeat(100) + "(()))}",
+  '"${((${(' + "a".repeat(100) + '(()))}"',
 ];
 
 describe("FTL: tokens are Obsidian's on long random input", () => {
@@ -87,6 +90,22 @@ describe("FTL: tokens are Obsidian's on long random input", () => {
       if (!r.same) expect({ text, tokens: r.ours }).toEqual({ text, tokens: r.theirs });
     }
   }, 120_000);
+});
+
+// A long parenthesis body (memoized after 64 steps) is first scanned at a deep level from an earlier
+// tag start, where `(())` is too deep, then at a shallower level from a later start, where it fits:
+// each level keeps its own memo.
+describe("FTL: parenthesis scans of one body at different levels", () => {
+  const a = "a".repeat(100);
+  for (const text of [
+    "${((${(" + a + "(()))}",
+    "<#if ((<#if (" + a + "(()))>",
+    '<#a "${((${(' + a + '(()))}"}">',
+  ])
+    it(text.replace(a, "a×100"), () => {
+      const r = compareLanguage(text, ftl, "ftl");
+      if (!r.same) expect({ text, tokens: r.ours }).toEqual({ text, tokens: r.theirs });
+    });
 });
 
 // Inputs where Prism's tokenizing (with its hooks) grows quadratically and ours must stay linear
