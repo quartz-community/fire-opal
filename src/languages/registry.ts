@@ -68,6 +68,7 @@ import { definition as lang_scheme } from "./scheme";
 import { definition as lang_smalltalk } from "./smalltalk";
 import { definition as lang_stylus } from "./stylus";
 import { definition as lang_swift } from "./swift";
+import { definition as lang_systemd } from "./systemd";
 import { definition as lang_tcl } from "./tcl";
 import { definition as lang_toml } from "./toml";
 import { definition as lang_turtle } from "./turtle";
@@ -195,6 +196,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["smalltalk"], definition: lang_smalltalk },
   { names: ["stylus"], definition: lang_stylus },
   { names: ["swift"], definition: lang_swift },
+  { names: ["systemd"], definition: lang_systemd },
   { names: ["tcl"], definition: lang_tcl },
   { names: ["toml"], definition: lang_toml },
   { names: ["turtle", "trig"], definition: lang_turtle },
