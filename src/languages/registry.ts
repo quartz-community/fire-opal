@@ -112,6 +112,7 @@ import { definition as lang_wren } from "./wren";
 import { definition as lang_yaml } from "./yaml";
 import { definition as lang_zig } from "./zig";
 import { definition as lang_apex } from "./apex";
+import { definition as lang_birb } from "./birb";
 import { definition as lang_c } from "./c";
 import { definition as lang_cfscript } from "./cfscript";
 import { definition as lang_csharp } from "./csharp";
@@ -293,6 +294,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["yaml", "yml"], definition: lang_yaml },
   { names: ["zig"], definition: lang_zig },
   { names: ["apex"], definition: lang_apex },
+  { names: ["birb"], definition: lang_birb },
   { names: ["c", "cilk-c", "cilkc"], definition: lang_c },
   { names: ["cfscript", "cfc"], definition: lang_cfscript },
   { names: ["csharp", "cs", "dotnet"], definition: lang_csharp },
