@@ -1,0 +1,2 @@
+# No G-code files on this machine (searched /nix/store, /usr, ~ for .gcode .gco .ngc .cnc .nc .tap):
+# the corpus is the G-code listed in test/corpus/github.json and Prism's fixtures.
