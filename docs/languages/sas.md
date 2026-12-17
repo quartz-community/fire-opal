@@ -74,6 +74,9 @@ before `do` and `then`).
   length) counts as none: every caller needs something after it (`numeric-constant`'s and
   `datetime`'s letter, more units, an `endsubmit;`). Planting the cut-run logic back changed
   nothing (see below), so it was removed.
+- Case folding is ASCII only, as `/i` without `u`: `İ` (U+0130), `K` (U+212A) and `ſ` (U+017F)
+  spell no word (`İnput x;` is not an INPUT statement). `wordAt` uses `toLowerCase`, which is
+  safe only because it reads `\w` runs, which are ASCII.
 - Short strings are read directly (32 characters), longer ones by lookup; line starts by native
   searches per terminator kind, remembered per fragment; the `(^|\s)` patterns try their core
   only at a character a match can start with.
@@ -82,22 +85,28 @@ before `do` and `then`).
 
 Each planted alone (from a saved copy, restored with `cp`):
 
-| Bug                                                                               | Caught by                                                                                                                                                       |
-| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| backtracking: no retry without the SUBMIT option (`submit loadendsubmit;`)        | `proc-groovy > groovy[0]`, `proc-lua > lua[0]`, random input (all kinds)                                                                                        |
-| lookbehind edge: `comment[1]`'s `;` may lie before `from`                         | `comment[1]` in all six grammars that have it                                                                                                                   |
-| escape rule: a run of 4+ quotes closes a string                                   | `string[0]`, `numeric-constant[0]`, `datetime[0]` (everywhere), `groovy[0]`, random input (22 tests)                                                            |
-| line terminator: `%STR(`'s `.*?` stops only at `\n`                               | `macro-string-functions[0]`, random input (other whitespace, long)                                                                                              |
-| case folding: action sets compared case-sensitively                               | survived at first (every piece had Prism's case); with `TABLE.Fetch`, `SearchAnalytics.run`, …: both `cas-actions[0]`, `cas-actions > keyword[0]`, random input |
-| case folding: `keyword` compared case-sensitively                                 | `keyword[0]` (top, PROC CAS), random input (all kinds), real files                                                                                              |
-| case folding: `global-statements` compared case-sensitively                       | `global-statements[0]` in all four PROC grammars, random input                                                                                                  |
-| fragment mapping: a statement's `;` after the fragment's end accepted             | random input (all kinds), real files                                                                                                                            |
-| fragment mapping: a PROC terminator cut by the fragment's end still ends the body | survived at first; with pieces `proc` + line break + `cards;` …: random input (all kinds)                                                                       |
-| fragment mapping: a string closed by the fragment's end treated as none           | not caught: equivalent (see Implementation notes), code removed                                                                                                 |
+| Bug                                                                               | Caught by                                                                                                                                                                                                                                     |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| backtracking: no retry without the SUBMIT option (`submit loadendsubmit;`)        | `proc-groovy > groovy[0]`, `proc-lua > lua[0]`, random input (all kinds)                                                                                                                                                                      |
+| lookbehind edge: `comment[1]`'s `;` may lie before `from`                         | `comment[1]` in all six grammars that have it                                                                                                                                                                                                 |
+| escape rule: a run of 4+ quotes closes a string                                   | `string[0]`, `numeric-constant[0]`, `datetime[0]` (everywhere), `groovy[0]`, random input (22 tests)                                                                                                                                          |
+| line terminator: `%STR(`'s `.*?` stops only at `\n`                               | `macro-string-functions[0]`, random input (other whitespace, long)                                                                                                                                                                            |
+| case folding: action sets compared case-sensitively                               | survived at first (every piece had Prism's case); with `TABLE.Fetch`, `SearchAnalytics.run`, …: both `cas-actions[0]`, `cas-actions > keyword[0]`, random input                                                                               |
+| case folding: `keyword` compared case-sensitively                                 | `keyword[0]` (top, PROC CAS), random input (all kinds), real files                                                                                                                                                                            |
+| case folding: `global-statements` compared case-sensitively                       | `global-statements[0]` in all four PROC grammars, random input                                                                                                                                                                                |
+| fragment mapping: a statement's `;` after the fragment's end accepted             | random input (all kinds), real files                                                                                                                                                                                                          |
+| fragment mapping: a PROC terminator cut by the fragment's end still ends the body | survived at first; with pieces `proc` + line break + `cards;` …: random input (all kinds)                                                                                                                                                     |
+| fragment mapping: a string closed by the fragment's end treated as none           | not caught: equivalent (see Implementation notes), code removed                                                                                                                                                                               |
+| case folding: `lower()` folds all of Unicode (`İ`, `K` become `i`, `k`)           | survived at first (no piece had a non-ASCII letter that folds to ASCII); with `İnput x;`, `proc İnsert`, `optİons`, `%İnclude`, `K`, `ſ`, …: 26 tests (matchers, random input)                                                                |
+| case folding: `lower()` folds upper then lower case (`ſ` becomes `s`)             | the same pieces: datalines, PROC SQL/GROOVY/LUA/CAS, `%STR(`, input, options, CAS actions, random input                                                                                                                                       |
+| memo name: `sas-run` shared by both quote kinds                                   | not caught: equivalent. `memoized()` looks positions up only after 64 steps of a call; a run scan stops at a quote of the other kind, which is the first quote of its own run, so a scan of that kind reaches it at step 1, before any lookup |
 
 ## Growth
 
-`check-language`'s growth search: 0 of 748 inputs grow faster than 8x.
+`check-language`'s growth search: 0 of 779 inputs grow faster than 8x in the final run. The
+search is noisy at these sizes (5 to 7 ms): an earlier run flagged 12 for review (for example
+`proc sql noprint;` + line break 14.9x, `where` 11.1x), and all 12 were linear when measured
+alone at 64k and 256k characters.
 
 Probed by hand (built package against the oracle, ms at 4k / 16k characters, best of 3; small
 numbers are noisy), repeat units mixing openers of different kinds:
