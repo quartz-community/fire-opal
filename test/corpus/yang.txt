@@ -1,0 +1,5 @@
+/nix/store/76hmzzpfiq9fac7c99s6r1la1wi13slz-vimplugin-nvim-treesitter-0.10.0-unstable-2026-10-19/tests/indent/yang/module.yang
+/nix/store/82cpk7d25dmbfv8akqwdbp2ap8i32v90-nvim-treesitter-context-f3061339/test/lang/test.yang
+/nix/store/f23fd7ly9cnrg1nvc5z21yy11qvy2hdb-nvim-treesitter-context-b311b308/test/lang/test.yang
+/nix/store/qplbn7ls85ffar98q2p9nrkk4d9v08pf-vimplugin-nvim-treesitter-0.10.0-unstable-2026-09-19/tests/indent/yang/module.yang
+/nix/store/0ns18jlhips4gsgpqma9rdxykfj6fp61-vimplugin-nvim-treesitter-0.10.0-unstable-2026-07-26/tests/indent/yang/module.yang
