@@ -1,6 +1,7 @@
 // Every command character, runs of them, comments (any non-whitespace run left between commands)
 // and every kind of whitespace that ends a comment (JavaScript's `\s`: U+00A0, U+2028, U+FEFF, …)
-// or doesn't (U+200B, U+0085 are not `\s`).
+// or doesn't (U+200B, U+0085 are not `\s`). C0 controls below U+0009, DEL, private use, U+FFFD,
+// U+FFFF and lone surrogates are comment characters too.
 export const PIECES = [
   "<",
   ">",
@@ -54,6 +55,17 @@ export const PIECES = [
   "é",
   "😀",
   "\ud83d",
+  "\udc00",
+  "\u0000",
+  "\u0001",
+  "\u0008",
+  "\u007f",
+  "\ue000",
+  "\ufffd",
+  "\uff00",
+  "\uffff",
+  "a\u0001b",
+  "a\ufffdb",
   "_",
   "=",
   "comment",

@@ -14,8 +14,9 @@ are no rematches: each pattern runs on the fragments the earlier ones left.
   fragments left after the commands, so `a+b` gives the comments `a` and `b`, `e.g.` gives `e`,
   an `operator`, `g` and an `operator`, and `print the value` gives three comments.
 - **Whitespace is JavaScript's `\s`**: U+00A0, U+2028, U+2029, U+FEFF, U+1680, U+2000–U+200A,
-  U+3000 and `\v`/`\f` end a comment; U+0085 and U+200B don't. A lone surrogate is a comment
-  character like any other (no `u` flag).
+  U+3000 and `\v`/`\f` end a comment; U+0085 and U+200B don't. A lone surrogate (high or low) is
+  a comment character like any other (no `u` flag), and so are the C0 controls below U+0009, DEL,
+  private use characters, U+FFFD and U+FFFF.
 
 ## Planted bugs (recipe step 5)
 
@@ -28,9 +29,18 @@ Each planted alone (from a saved copy, restored with `cp`); all caught:
 | U+0085 and U+200B treated as whitespace (`\s` rule)                                | `comment[0]`, random input (all three kinds)             |
 | a run longer than three characters gives its last character back before whitespace | `comment[0]`, random input (all three kinds), real files |
 | a lone high surrogate treated as whitespace (no `u` flag)                          | `comment[0]`, random input (all three kinds)             |
+| C0 controls U+0000–U+0008 treated as whitespace (review)                           | `comment[0]`, random input (all three kinds)             |
+| U+E000–U+FEFE and U+FF00–U+FFFF treated as whitespace (review)                     | `comment[0]`, random input (all three kinds)             |
 
 The grammar has no escapes, lookarounds or case folding, so the planted bugs target what it has:
 the `\S` class and the run's edges.
+
+The review's plants P5 (C0 controls) and P6 (private use, U+FFFD, the U+FFxx block) first
+survived: the pieces had no non-ASCII comment characters besides é, U+200B, an emoji and a lone
+high surrogate. The matcher was already right (Prism and ours both give `a\u0001b` and
+`a\uFFFDb` as one comment); the pieces now include U+0000, U+0001, U+0008, U+007F, U+E000,
+U+FFFD, U+FF00, U+FFFF, a lone low surrogate, `a\u0001b` and `a\uFFFDb`, and both plants fail
+four tests.
 
 ## Growth
 
