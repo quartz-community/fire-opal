@@ -44560,5 +44560,284 @@
         "archives/2014/zones/46.216.151.in-addr.arpa"
       ]
     }
+  ],
+  "gedcom": [
+    {
+      "repo": "tmcw/gedcom",
+      "sha": "f93806f5bdf638261a90c527ec570e86317da320",
+      "paths": ["fixture/all.ged", "fixture/me.ged", "fixture/smallest.ged"]
+    },
+    {
+      "repo": "lifelines/lifelines",
+      "sha": "42ce4bda0b486824f4b88f2e5dc45d7be75fd268",
+      "paths": [
+        "reports/st/ti.ged",
+        "tests/annotated-pointers/ann.ged",
+        "tests/gengedcomstrong/test1.ged",
+        "tests/interp/eqv_pvalue.ged",
+        "tests/interp/fullname.ged",
+        "tests/pedigree-longname/test1.ged",
+        "tests/view-history/view-history.ged"
+      ]
+    },
+    {
+      "repo": "genea-app/genea-app",
+      "sha": "6544e682b2a9cd9cf304680515b8f8b65a7cc649",
+      "paths": ["sample/empty.ged", "sample/gedcom1.ged", "sample/harrypotter.ged"]
+    },
+    {
+      "repo": "PeWu/topola",
+      "sha": "fa11173b0d63b4065833bd8c04cfff3ba8515b6b",
+      "paths": ["demo/data/family.ged", "demo/data/family2.ged"]
+    },
+    {
+      "repo": "oh-kay-blanket/family-plot",
+      "sha": "124f5403249d3583aa975b925dbdaba3efbfebfb",
+      "paths": [
+        "src/gedcoms/DonnellyFromAnne2.GED",
+        "src/gedcoms/bach.ged",
+        "src/gedcoms/greek-gods.ged",
+        "src/gedcoms/kardashian.ged",
+        "src/gedcoms/languages.ged",
+        "src/gedcoms/potter.ged",
+        "src/gedcoms/roman-gods.ged",
+        "src/gedcoms/sample_ancestors.ged",
+        "src/gedcoms/shakespeare.ged",
+        "src/gedcoms/tudors.ged"
+      ]
+    },
+    {
+      "repo": "frizbog/gedcom4j",
+      "sha": "e0aa5da86699cdcd5bc6be995a22a07dcbe25f7f",
+      "paths": [
+        "sample/5.5.1 sample 2.ged",
+        "sample/Bad_custom_tag.ged",
+        "sample/Issue 64.ged",
+        "sample/Issue87.ged",
+        "sample/TGC551.ged",
+        "sample/a31486.ged",
+        "sample/famhistnocustomtags.ged",
+        "sample/issue32.ged",
+        "sample/john_of_sea_20101009.ged",
+        "sample/minimal55indented.ged"
+      ]
+    },
+    {
+      "repo": "pjcj/Gedcom.pm",
+      "sha": "2fd2f9138e8c8dced283c69514087d1fb68649af",
+      "paths": ["royal.ged"]
+    },
+    {
+      "repo": "Jisco/gedcom.json",
+      "sha": "8bdfe765b1ac97117244689de7f31d24ff497d84",
+      "paths": [
+        "examples/bach.ged",
+        "examples/lordOfTheRings.ged",
+        "examples/norseGods.ged",
+        "examples/shakespeare.ged",
+        "examples/simpsons.ged"
+      ]
+    },
+    {
+      "repo": "jdfekete/geneaquilt",
+      "sha": "cbc68d4a571f42622d83b547229b79a30e8165f0",
+      "paths": [
+        "src/data/Abbasids House.ged",
+        "src/data/Bible Family Tree - Alt.ged",
+        "src/data/Bible Family Tree.ged",
+        "src/data/GreekGods_shortnames.ged",
+        "src/data/Kennedy+Family.ged",
+        "src/data/Simpsons.ged",
+        "src/data/chaune.ged",
+        "src/data/despinosecgodurand.ged",
+        "src/data/druzina.ged",
+        "src/data/genealogy.ged"
+      ]
+    },
+    {
+      "repo": "smestern/treepilot",
+      "sha": "745afac8699716704cbd19e076bef6343cc9f68a",
+      "paths": ["sample-family.ged"]
+    },
+    {
+      "repo": "scottvr/phart",
+      "sha": "6df37a7f18307bcefd42450f52f07f173233f617",
+      "paths": [
+        "examples/bom.ged",
+        "examples/fam_marr.ged",
+        "examples/happy.ged",
+        "examples/level3.ged"
+      ]
+    },
+    {
+      "repo": "Steema/TeeChart-VCL-FMX-Samples",
+      "sha": "5572c6bd81720060942dee2ed493adbe4e9b88d2",
+      "paths": [
+        "VCL/GEDCom/Demo/Samples/555SAMPLE.GED",
+        "VCL/GEDCom/Demo/Samples/MINIMAL555.GED",
+        "VCL/GEDCom/Demo/Samples/REMARR.GED",
+        "VCL/GEDCom/Demo/Samples/SSMARR.GED"
+      ]
+    },
+    {
+      "repo": "billthefarmer/gpdf",
+      "sha": "907b93f9fddf1c28f7d4ecdae56a3a9c1fa5ddf8",
+      "paths": ["allged.ged", "smith.ged"]
+    },
+    {
+      "repo": "cmosher01/Gedcom-XY-Editor",
+      "sha": "f0d121e11b3871f84c5527d7814b7af63233c9e2",
+      "paths": [
+        "docs/AncestryCreatedCustomEvent_ID.ged",
+        "docs/Dates.ged",
+        "docs/FamilyCombinations.ged",
+        "docs/Invalid.ged",
+        "docs/LongNames.ged",
+        "docs/LoopsWithoutXY.ged",
+        "docs/NamePieces.ged",
+        "docs/SameCoupleMarriedTwice.ged",
+        "docs/TestCasesFullLayout.ged",
+        "docs/Test_XY.ged"
+      ]
+    },
+    {
+      "repo": "RobSis/middle-earth-genealogy-project",
+      "sha": "8aecd1e02153255d044acb08a97cd820a4e20b34",
+      "paths": ["arda.ged", "atanatari.ged", "atani.ged", "casari.ged", "eldar.ged", "periandi.ged"]
+    },
+    {
+      "repo": "mikkelee/Gedcom-Framework",
+      "sha": "ec5e7d8d5f0f9c3afd001b43fae59c7eef9bac15",
+      "paths": ["GedcomTests/TGC55.ged", "GedcomTests/allged.ged", "GedcomTests/simple.ged"]
+    },
+    {
+      "repo": "fguitton/vscode-gedcom",
+      "sha": "5244259d2d4f2610137fa08f0d532dc5e54e74cf",
+      "paths": [
+        "fixtures/exporter/my-heritage.ged",
+        "fixtures/notes/html-5.5.1.ged",
+        "fixtures/style/indent-mixed-8.ged",
+        "fixtures/v5/age-valid.ged",
+        "fixtures/v5/char_utf16le-2.ged",
+        "fixtures/v5/filename-1.ged",
+        "fixtures/v5/sour-1.ged",
+        "fixtures/v7/char_ascii_2.ged",
+        "fixtures/v7/char_utf8-3.ged",
+        "fixtures/v7/obsolete-1.ged"
+      ]
+    },
+    {
+      "repo": "fire-eggs/YAGP",
+      "sha": "be33916825de6bb93babc5db4616a6da969be0f6",
+      "paths": [
+        "Sample GED/5.5.1/01july2016 (1).ged",
+        "Sample GED/5.5.1/01july2016 (7).ged",
+        "Sample GED/5.5.1/Blades.ged",
+        "Sample GED/5.5.1/FFH_FT_Members_006_update.ged",
+        "Sample GED/5.5.1/FFH_FT_Members_011_update.ged",
+        "Sample GED/5.5.1/Muster_GEDCOM_UNICODE.ged",
+        "Sample GED/5.5.1/daw744.ged",
+        "Sample GED/5.5.1/index40_update.ged",
+        "Sample GED/5.5.1/www.ahnenbuch.de-AMMON.ged",
+        "Sample GED/allged.ged"
+      ]
+    },
+    {
+      "repo": "samoilev/swarm",
+      "sha": "b1229c040f835598935011bbc92b54c178574fd6",
+      "paths": [
+        "Examples/curie-joliot/curie-joliot.ged",
+        "Examples/darwin-wedgwood/darwin-wedgwood.ged",
+        "Examples/kennedy/kennedy.ged",
+        "Examples/tudor-succession/tudor-succession.ged",
+        "Tests/SwarmCoreTests/Fixtures/ancestry-anonymized.ged",
+        "Tests/SwarmCoreTests/Fixtures/corpus-curie.ged",
+        "Tests/SwarmCoreTests/Fixtures/corpus-darwin.ged",
+        "Tests/SwarmCoreTests/Fixtures/corpus-kennedy.ged",
+        "Tests/SwarmCoreTests/Fixtures/corpus-tudors.ged",
+        "Tests/SwarmCoreTests/Fixtures/gedcom7-features.ged"
+      ]
+    },
+    {
+      "repo": "D-Jeffrey/gedcom-samples",
+      "sha": "74040285d9e764d25d25c2f66ad1da710eeb391c",
+      "paths": [
+        "bach.ged",
+        "famous family trees/corporations/Apple+Computer,+Inc.ged",
+        "famous family trees/corporations/Honda+Motor+Co.,+Inc.ged",
+        "famous family trees/corporations/Oracle+Corporation.ged",
+        "famous family trees/corporations/Williams-Sonoma+Inc.ged",
+        "famous family trees/languages/Sino-Tibetan+Language+Super+Family.ged",
+        "famous family trees/politicians, writers, scientists, etc/Bhutto+family.ged",
+        "famous family trees/religious figures and systems/Bible+Family+Tree.ged",
+        "famous family trees/royalty/Eastern+Han+Dynasty.ged",
+        "famous family trees/royalty/Spartocids+Dynasty.ged"
+      ]
+    },
+    {
+      "repo": "fhiso/legacy-format",
+      "sha": "86023c7e73f891f08f05b069cb7874901119b42e",
+      "paths": [
+        "elfdm.ged",
+        "schema.ged",
+        "tests/big-nested-tags-1.ged",
+        "tests/big-nested-tags-2.ged",
+        "tests/extra-conc.ged"
+      ]
+    },
+    {
+      "repo": "mqu/geneanet",
+      "sha": "b932c025c1b2e6b3cdf627841be114bc00ed9ae0",
+      "paths": ["var/empty.ged"]
+    },
+    {
+      "repo": "findmypast/gedcom-samples",
+      "sha": "6a989ab4dd3b4697d1273aada20e55106b0078a9",
+      "paths": [
+        "Gedcom Permutations/All Genders.ged",
+        "Gedcom Permutations/Empty Family.ged",
+        "Gedcom Permutations/FTM - Children Only Family.ged",
+        "Gedcom Permutations/Female Female Marriage.ged",
+        "Gedcom Permutations/Male Male Marriage.ged",
+        "Gedcom Permutations/PAF - Children Only Family.ged",
+        "Gedcom Permutations/Self Marriage.ged",
+        "Gedcom Permutations/Unknown Unknown Marriage.ged",
+        "GoT.ged",
+        "Harry Potter.ged"
+      ]
+    },
+    {
+      "repo": "pprevos/digital-humanities",
+      "sha": "cde5d08689b9140fbee22ffd3dd65a46b389a285",
+      "paths": [
+        "genealogy-old/simple.ged",
+        "genealogy-old/test.ged",
+        "genealogy/simple.ged",
+        "genealogy/test.ged"
+      ]
+    },
+    {
+      "repo": "papey08/MAI_skat",
+      "sha": "934e6e1557b56bac5b4020666cb4e79f7e196462",
+      "paths": ["LP/CP/familytree.ged"]
+    },
+    {
+      "repo": "RR0/rr0.org",
+      "sha": "173133edeba293419cccd41dbf7e7dd2a38f25cf",
+      "paths": ["rr0.ged"]
+    },
+    {
+      "repo": "Ookayleb/team5GEDCOMproject",
+      "sha": "126dddbcfdd49438b8ebb2bcf6de3ac71cfc9c35",
+      "paths": [
+        "Submissions/Submission project 10/allTest.ged",
+        "gedFiles/Choy_family.ged",
+        "gedFiles/SiblingAgeDiff.ged",
+        "gedFiles/birthBeforeMarriage2before.ged",
+        "gedFiles/cousinMarriage.ged",
+        "gedFiles/large_age_diff.ged",
+        "gedFiles/normal.ged"
+      ]
+    }
   ]
 }
