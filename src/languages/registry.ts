@@ -27,6 +27,7 @@ import { definition as lang_gdscript } from "./gdscript";
 import { definition as lang_git } from "./git";
 import { definition as lang_haskell } from "./haskell";
 import { definition as lang_hcl } from "./hcl";
+import { definition as lang_hpkp } from "./hpkp";
 import { definition as lang_hsts } from "./hsts";
 import { definition as lang_ignore } from "./ignore";
 import { definition as lang_ini } from "./ini";
@@ -127,6 +128,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["git"], definition: lang_git },
   { names: ["haskell", "hs"], definition: lang_haskell },
   { names: ["hcl"], definition: lang_hcl },
+  { names: ["hpkp"], definition: lang_hpkp },
   { names: ["hsts"], definition: lang_hsts },
   { names: ["ignore", "gitignore", "hgignore", "npmignore"], definition: lang_ignore },
   { names: ["ini"], definition: lang_ini },
