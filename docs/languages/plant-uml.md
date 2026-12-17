@@ -118,7 +118,23 @@ the two runs' keys never meet.
 | LF `@startuml` LF `"a bwhile` LF `(` | 1.6, 3.3, 16.1, 69 ms     | 2.5, 19.8, 330, 10,969 ms  |
 
 The last is quadratic in Prism (each string swallows the next delimiter and the rematch searches
-to the end) and is a growth test. The second is linear but about 7 times slower than Prism: one
+to the end) and is a growth test. A later run (load average 37) flagged nine more, again all linear when
+re-timed (4x to 6x per step up to 256k):
+
+| Unit repeated           | Ours (4k, 16k, 64k, 256k) | Prism (4k, 16k, 64k, 256k) |
+| ----------------------- | ------------------------- | -------------------------- |
+| `<-[` LF `skinparam `   | 6.5, 6.3, 18.5, 105 ms    | 5.8, 32.7, 476, 10,177 ms  |
+| `->o]` LF `if `         | 2.8, 8.0, 37.0, 139 ms    | 0.7, 3.4, 22.9, 80 ms      |
+| `..>@:1` LF `=====` LF  | 1.9, 7.0, 25.9, 129 ms    | 0.4, 1.0, 10.5, 70 ms      |
+| LF `start` LF           | 1.3, 7.0, 32.9, 130 ms    | 0.3, 1.1, 4.2, 18 ms       |
+| `..`                    | 2.2, 6.5, 20.2, 99 ms     | 0.1, 0.8, 3.6, 26 ms       |
+| `)-->`                  | 1.9, 4.6, 25.5, 139 ms    | 0.9, 2.8, 26.3, 124 ms     |
+| `-[#red]>`              | 3.1, 6.4, 10.6, 66 ms     | 0.9, 1.1, 4.3, 42 ms       |
+| `%%<\|..`               | 2.5, 6.6, 25.7, 88 ms     | 0.6, 2.8, 20.2, 83 ms      |
+| `equals(` LF `=====` LF | 1.0, 2.7, 16.5, 75 ms     | 0.3, 0.6, 5.3, 34 ms       |
+
+`<-[` LF `skinparam ` is quadratic in Prism (`text`'s scan to the end from each `[`) and is a
+growth test too. The second is linear but about 7 times slower than Prism: one
 divider per two lines leaves a fragment per line, and each of the patterns that aren't greedy
 pays a fixed cost per fragment (lookups through `located`) where Prism's regexes run natively.
 The corpus speed below is within 2x.

@@ -64,5 +64,6 @@ describe("PlantUML: tokenizing time grows linearly", () => {
     "block comments, unclosed, with a quote": "\n/'\"",
     "delimiters in strings": '"\n@enduml\n',
     "delimiters, unclosed strings and calls": '\n@startuml\n"a bwhile\n(',
+    "arrows before unclosed text blocks": "<-[\nskinparam ",
   });
 });
