@@ -1,0 +1,2 @@
+# V files on this machine: none found (/nix/store, /usr/share and ~ have only Verilog and Coq .v
+# files). The corpus is RosettaCode, GitHub (test/corpus/github.json) and Prism fixtures.
