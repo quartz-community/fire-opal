@@ -152,6 +152,7 @@ import { definition as lang_processing } from "./processing";
 import { definition as lang_protobuf } from "./protobuf";
 import { definition as lang_purebasic } from "./purebasic";
 import { definition as lang_purescript } from "./purescript";
+import { definition as lang_qore } from "./qore";
 import { definition as lang_qsharp } from "./qsharp";
 import { definition as lang_racket } from "./racket";
 import { definition as lang_reason } from "./reason";
@@ -356,6 +357,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["protobuf"], definition: lang_protobuf },
   { names: ["purebasic", "pbfasm"], definition: lang_purebasic },
   { names: ["purescript", "purs"], definition: lang_purescript },
+  { names: ["qore"], definition: lang_qore },
   { names: ["qsharp", "qs"], definition: lang_qsharp },
   { names: ["racket", "rkt"], definition: lang_racket },
   { names: ["reason"], definition: lang_reason },

@@ -1,0 +1,2 @@
+# No Qore files on this machine (searched /nix/store, /usr/share, ~): the corpus is
+# RosettaCode, the GitHub files in test/corpus/github.json and Prism's fixtures.
