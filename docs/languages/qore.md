@@ -58,6 +58,19 @@ A first escape plant (counting backslashes before the scan's start) survived and
 the run before a quote can't reach past the scan's start, where the opening (or an escaped)
 quote stands.
 
+A review planted more (A to J): A to G and I were caught. Two survived:
+
+- **H**, the string body scan as a plain loop instead of `memoized` (same tokens): every
+  unclosed opener then rescans the escaped quotes after it to the end, quadratic on `\"`, `"\`,
+  `\'`, `\'"` repeated (about 38 s at 64k). The `growth` cases had only `'\'` (escaped quotes
+  that do close). Now caught by the fixed-size test "escaped quotes after unclosed strings" in
+  `test/parity/qore.test.ts` (8k -> 32k: 21x with the plant, ~4x without). It doesn't use
+  `growth`: that helper's sizes adapt to ours' time, and on a quadratic scan its re-measure at
+  4x the size takes tens of minutes, so the plant hung the suite instead of failing it.
+- **J**, the `#` comment's line end by a plain scan instead of `nextLineEnd`: equivalent. The
+  tokens are the same, and each scan is exactly as long as the comment it produces (Prism's
+  `.*` scans the same), so time stays linear.
+
 ## Growth
 
 `check-language`'s growth search: 0 of 690 inputs grow faster than 8x. Repeat units probed by
@@ -75,6 +88,20 @@ Prism quadratic, ours linear (`growth` cases):
 | `"'/*`        | 2.1 / 17.5     | 17.1 / 186.8    |
 | `"#` LF `"/*` | 12.6 / 27.6    | 22.8 / 152.3    |
 
+Prism quadratic, ours linear (fixed-size test "escaped quotes after unclosed strings"): every
+opening quote of an unclosed string scans the escaped quotes after it to the end. Reviewer's
+measurements, ms at 4k / 16k:
+
+| Unit           | Ours 4k / 16k | Prism 4k / 16k |
+| -------------- | ------------- | -------------- |
+| `"\` repeated  | 8.0 / 32.0    | 9.6 / 161.9    |
+| `'\` repeated  | not measured  | 10.1 / 166.5   |
+| `\"` repeated  | 7.6 / 30.6    | 10.4 / 165.3   |
+| `\'"` repeated | 3.5 / 12.8    | 4.1 / 82.3     |
+
+Ours stays linear to 1M characters (`"\`: 138 / 605 / 2636 ms at 64k / 256k / 1M), at about
+2.6 µs per character: each opener is one memo lookup after the first scan.
+
 Linear in both, kept as `growth` cases for ours: `'\'` (escaped quotes, unclosed), `0x1-`,
 `0x-`, `"'`, `#"` LF (a quote inside a comment: the greedy string search starts there, Prism
 skips the match as it starts inside a token, and searches again from the next fragment).
@@ -91,8 +118,8 @@ make earlier greedy patterns search again).
 ## Speed
 
 `check-language` (corpus 110 files, 1.7M characters):
-`{"language":"qore","files":110,"chars":1721313,"coldMs":{"ours":148.5,"prism":72.6},"warmMs":{"ours":62.4,"prism":40.8},"warmRatio":1.53}`
-(earlier runs: 1.63, 1.71).
+`{"language":"qore","files":110,"chars":1721313,"coldMs":{"ours":104.7,"prism":58.8},"warmMs":{"ours":47.7,"prism":27.9},"warmRatio":1.71}`
+(earlier runs: 1.53, 1.63, 1.71).
 
 The corpus includes eight Qt translation files (`psi/*.qm`, binary, from the GitHub list) that
 are no Qore: dense with tokens (many tiny fragments), they take most of the time and are where
