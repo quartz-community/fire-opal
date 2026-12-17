@@ -1,0 +1,4 @@
+# No N4JS files on this machine outside the corpus (searched / for *.n4js, *.n4jsd, *.n4jsx) and
+# RosettaCode has no N4JS: corpus("n4js") is the 50 GitHub files in test/corpus/github.json and
+# Prism's fixtures. N4JS's grammar is JavaScript's with other keywords and annotations, so
+# JavaScript's own corpus tests the rest of it (test/parity/javascript.test.ts).
