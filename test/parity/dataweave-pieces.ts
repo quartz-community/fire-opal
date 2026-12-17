@@ -155,6 +155,11 @@ export const PIECES = [
   '"k" :',
   '"k"@',
   '"k\\"x":',
+  // `\r` ends a quoted name as `\n` does
+  '"a\rb":',
+  '"k\r":',
+  '"a\r\nb":',
+  '"k\\\r":',
   '"k\\ ":',
   "k:",
   "key :",

@@ -125,17 +125,43 @@ const property: Matcher = (text, from) => {
 };
 
 const QUOTES = ['"', "'", "`"];
+const isQuote = (c: number) => c === 0x22 || c === 0x27 || c === 0x60;
+const STRING_MEMOS: Record<number, string> = {
+  0x22: "dataweave-string-dq",
+  0x27: "dataweave-string-sq",
+  0x60: "dataweave-string-bq",
+};
+
+/** The next quote from `from` (the next 16 characters directly, then by lookup), or -1. */
+function nextQuote(text: string, from: number): number {
+  const end = Math.min(text.length, from + 16);
+  for (let i = from; i < end; i++) if (isQuote(text.charCodeAt(i))) return i;
+  return end < text.length ? nextOf(text, QUOTES, end) : -1;
+}
+
+/** `(?:\\[\s\S]|(?!\1)[^\\])*\1` after the quote `q` at `s`: the closing quote, or -1. */
+function stringClose(text: string, s: number, q: number): number {
+  // a short body directly (the rematch cascades match the same short strings again and again)
+  const limit = Math.min(text.length, s + 65);
+  let p = s + 1;
+  while (p < limit) {
+    const c = text.charCodeAt(p);
+    if (c === q) return p;
+    p += c === 0x5c ? 2 : 1;
+  }
+  if (p >= text.length) return -1;
+  return memoized(memo(text, STRING_MEMOS[q]!), s + 1, (k) => {
+    if (k >= text.length) return { done: -1 };
+    const c = text.charCodeAt(k);
+    if (c === 0x5c) return k + 1 < text.length ? k + 2 : { done: -1 };
+    return c === q ? { done: k } : k + 1;
+  });
+}
 
 /** `(["'`])(?:\\[\s\S]|(?!\1)[^\\])*\1` */
 const string: Matcher = (text, from) => {
-  for (let s = nextOf(text, QUOTES, from); s >= 0; s = nextOf(text, QUOTES, s + 1)) {
-    const q = text.charCodeAt(s);
-    const stop = memoized(memo(text, `dataweave-string-${text[s]}`), s + 1, (p) => {
-      if (p >= text.length) return { done: -1 };
-      const c = text.charCodeAt(p);
-      if (c === 0x5c) return p + 1 < text.length ? p + 2 : { done: -1 };
-      return c === q ? { done: p } : p + 1;
-    });
+  for (let s = nextQuote(text, from); s >= 0; s = nextQuote(text, s + 1)) {
+    const stop = stringClose(text, s, text.charCodeAt(s));
     if (stop >= 0) return { index: s, length: stop + 1 - s };
   }
   return null;
@@ -144,12 +170,24 @@ const string: Matcher = (text, from) => {
 const MIME_TYPES = ["application", "audio", "image", "multipart", "text", "video"];
 const isMimeChar = (c: number) => isWord(c) || c === 0x2b || c === 0x2d;
 
+/** The next of the MIME words from `from` (the next 16 characters directly, then by lookup). */
+function nextMimeWord(text: string, from: number): number {
+  const end = Math.min(text.length, from + 16);
+  for (let i = from; i < end; i++) {
+    const c = text.charCodeAt(i);
+    // a, i, m, t, v
+    if (c === 0x61 || c === 0x69 || c === 0x6d || c === 0x74 || c === 0x76)
+      for (const w of MIME_TYPES) if (text.startsWith(w, i)) return i;
+  }
+  return end < text.length ? nextOf(text, MIME_TYPES, end) : -1;
+}
+
 /**
  * `\b(?:application|audio|image|multipart|text|video)\/[\w+-]+`: from one of the words to the
  * next (by lookup; the alternatives can't both match at one start).
  */
 const mimeType: Matcher = (text, from) => {
-  for (let s = nextOf(text, MIME_TYPES, from); s >= 0; s = nextOf(text, MIME_TYPES, s + 1)) {
+  for (let s = nextMimeWord(text, from); s >= 0; s = nextMimeWord(text, s + 1)) {
     if (isWord(at(text, s - 1))) continue;
     const word = MIME_TYPES.find((w) => text.startsWith(w, s))!;
     const slash = s + word.length;
