@@ -36,6 +36,7 @@ import { definition as lang_csp } from "./csp";
 import { definition as lang_csv } from "./csv";
 import { definition as lang_cue } from "./cue";
 import { definition as lang_cypher } from "./cypher";
+import { definition as lang_dataweave } from "./dataweave";
 import { definition as lang_dax } from "./dax";
 import { definition as lang_dhall } from "./dhall";
 import { definition as lang_diff } from "./diff";
@@ -276,6 +277,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["csv"], definition: lang_csv },
   { names: ["cue"], definition: lang_cue },
   { names: ["cypher"], definition: lang_cypher },
+  { names: ["dataweave"], definition: lang_dataweave },
   { names: ["dax"], definition: lang_dax },
   { names: ["dhall"], definition: lang_dhall },
   { names: ["diff"], definition: lang_diff },
