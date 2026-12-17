@@ -57,6 +57,7 @@ import { definition as lang_fortran } from "./fortran";
 import { definition as lang_gap } from "./gap";
 import { definition as lang_gcode } from "./gcode";
 import { definition as lang_gdscript } from "./gdscript";
+import { definition as lang_gedcom } from "./gedcom";
 import { definition as lang_gettext } from "./gettext";
 import { definition as lang_gherkin } from "./gherkin";
 import { definition as lang_git } from "./git";
@@ -300,6 +301,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["gap"], definition: lang_gap },
   { names: ["gcode"], definition: lang_gcode },
   { names: ["gdscript"], definition: lang_gdscript },
+  { names: ["gedcom"], definition: lang_gedcom },
   { names: ["gettext", "po"], definition: lang_gettext },
   { names: ["gherkin"], definition: lang_gherkin },
   { names: ["git"], definition: lang_git },
