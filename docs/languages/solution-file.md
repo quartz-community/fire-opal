@@ -37,22 +37,25 @@ pattern is one object, used at the top level and inside `string` and `property`,
 
 Each planted alone (from a saved copy, restored with `cp`):
 
-| Bug                                                                     | Caught by                                                                                                     |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `number` keeps the last `.digits` group before a letter (backtracking)  | `number[0]`, random input (all three kinds), `sln`                                                            |
-| `object`'s indentation may start before `from` (lookbehind edge)        | `object[0]` only (in a tokenize a search never starts inside an indentation)                                  |
-| `object` takes U+2028 as a line break after its lines (line terminator) | `object[0]`, random input (all three kinds), `sln`                                                            |
-| `object`'s first letter folds case (case folding)                       | first nothing; after adding lower-case blocks (`foo\nEndfoo`, …) as pieces `object[0]` and random input (all) |
-| `\r` doesn't end a string (line terminator)                             | `string[0]`, random input (all three kinds), `sln`                                                            |
-| `property` gives back only spaces and tabs, not U+00A0 (backtracking)   | `property[0]`, random input (all three kinds), `sln`                                                          |
-| `object` compares `\1` by length, not by content (tab vs space)         | `object[0]`, random input (all three kinds), `sln`                                                            |
+| Bug                                                                     | Caught by                                                                                                                                                                                                                                            |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `number` keeps the last `.digits` group before a letter (backtracking)  | `number[0]`, random input (all three kinds), `sln`                                                                                                                                                                                                   |
+| `object`'s indentation may start before `from` (lookbehind edge)        | `object[0]` only (in a tokenize a search never starts inside an indentation)                                                                                                                                                                         |
+| `object` takes U+2028 as a line break after its lines (line terminator) | `object[0]`, random input (all three kinds), `sln`                                                                                                                                                                                                   |
+| `object`'s first letter folds case (case folding)                       | first nothing; after adding lower-case blocks (`foo\nEndfoo`, …) as pieces `object[0]` and random input (all)                                                                                                                                        |
+| `\r` doesn't end a string (line terminator)                             | `string[0]`, random input (all three kinds), `sln`                                                                                                                                                                                                   |
+| `property` gives back only spaces and tabs, not U+00A0 (backtracking)   | `property[0]`, random input (all three kinds), `sln`                                                                                                                                                                                                 |
+| `object` compares `\1` by length, not by content (tab vs space)         | `object[0]`, random input (all three kinds), `sln`                                                                                                                                                                                                   |
+| `guid`'s hex class takes a lower-case `g` (`a-g`), found by review      | first nothing (the only non-hex guid piece had `G`); after adding `…294g}`, `{g…`, `-8b4g-` and `` ` ``/`@` pieces: `guid[0]`, `string[0] > guid[0]`, `property[0] > guid[0]`, random input (all three kinds), `sln`; also ``a-f→`-f`` and `A-F→@-G` |
 
 ## Growth
 
 `check-language`'s growth search: 1 of 538 inputs over 8x (9.1x at 8 ms):
 `\nEndFooFoo\nEndFoo        'a"b'`. Measured again (ms, best of 3, at 16k / 64k / 256k / 1M
 characters): ours 4.3 / 3.7 / 19.2 / 87.8, Prism 2.5 / 1.4 / 10.0. Linear, with the same step
-from 64k to 256k in Prism (allocation).
+from 64k to 256k in Prism (allocation). After the review's pieces (549 inputs, on a machine under load 20+),
+single runs flagged 1 to 9 inputs at 5 to 12 ms; each measured linear by hand at 16k / 64k /
+256k / 1M (for example `# c\n\tFoo\n \tBar\n\tEndFoo`: 5.8 / 19.5 / 67.5 / 351 ms).
 
 Probed by hand (ms at 4k / 16k / 64k; ours on to 256k / 1M where Prism is quadratic). These four
 are the growth cases in `test/parity/solution-file.test.ts`:
@@ -74,9 +77,30 @@ strings `"\n`, `#"\n"`, `"#"\n`, `" "#`, `"a Foo"\n`, unclosed blocks `Foo\n
 `a b(`, `a = `, `1.1a`, `{`. On texts with no tokens (`"\n`, `Foo\n\t`) Prism's single
 failing regex run is faster than our per-line loops (64k: 1.1 against 12.5 ms); both linear.
 
+An independent review probed 47 more units at 4k / 16k / 64k, among them cascades that mix quote
+kinds (`"'#'`, `"#"'#'`, `"#'#"`, `'"#"`, U+2028 with `"#"`): all linear in ours to 1M (3.4 to
+5.5x per 4x), quadratic in Prism by the `"#"` mechanism above (`"'#'` at 64k: Prism 370 ms,
+ours 95 ms).
+
 `object`'s search for a block's `End` line scans the block's lines once per enclosing opener (as
 Prism does): linear times the nesting depth. A repeated unit can't make the depth grow, so the
 growth search can't reach it; deep indentation ladders would be O(n·depth) in both.
+
+Measured (ms, d nested `Foo` lines indented 0…d-1 spaces, with or without the matching `EndFoo`
+lines; n grows as d², the work as d³ = n^1.5 in both):
+
+| Ladder   | d = 100 / 200 / 400 / 800 (chars at 400) | Ours                  | Prism            |
+| -------- | ---------------------------------------- | --------------------- | ---------------- |
+| closed   | 11k / 42k / 164k / 648k                  | 19 / 27 / 403 / 3381  | 1.4 / 9.9 / 36.5 |
+| unclosed | 5k / 21k / 81k / 323k                    | 3.1 / 19 / 208 / 1473 | 1.0 / 6.4 / 56   |
+
+Same growth as Prism, 3 to 10x slower (a loaded machine: noisy). Almost all of it is
+`blockCloses` scanning each deeper line char by char. Taking the line ends from the line-end
+table instead (`nextLineEnd`) made ladders 3 to 4x faster (closed 400: 63 ms, unclosed 800:
+330 ms), but cost real files 0.2 to 0.35 in the warm ratio (A/B, alternating runs: 1.75 → 1.95,
+1.52 → 1.87): a binary search per line loses to scanning the short lines of a `Global` section,
+and a 128-character scan before the lookup was no better. Real files nest three or four deep, so
+the scan stays.
 
 ## Speed
 
