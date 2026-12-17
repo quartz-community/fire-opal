@@ -1,0 +1,3 @@
+# No Roboconf files (.graph, .instances) on this machine: /nix/store, /usr/share and ~ have
+# only git commit-graph files with the .graph extension. The corpus is GitHub's files
+# (test/corpus/github.json) and Prism's fixtures.
