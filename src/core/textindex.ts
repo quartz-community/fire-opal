@@ -7,8 +7,11 @@ import { isLineTerminator } from "./chars";
 export const INDEX_MIN_LENGTH = 256;
 
 export interface TextIndex {
-  /** Positions of substrings, ascending, by substring. */
-  occurrences: Map<string, Int32Array>;
+  /**
+   * By substring: its positions, ascending, or (until searches for it go backwards a few times)
+   * the last search's start and answer.
+   */
+  occurrences: Map<string, Int32Array | LastSearch>;
   /** Positions of line terminators, ascending. */
   lineEnds?: Int32Array;
   /** Per-position results of a pattern's scan, by name (see `memo`). */
@@ -80,25 +83,49 @@ function firstFrom(sorted: Int32Array, from: number): number {
 }
 
 /** Positions of `needle` in `text`, ascending (cached for a long text). */
-function occurrences(index: TextIndex, text: string, needle: string): Int32Array {
-  let at = index.occurrences.get(needle);
-  if (!at) {
-    const found: number[] = [];
-    for (let i = text.indexOf(needle); i >= 0; i = text.indexOf(needle, i + 1)) found.push(i);
-    at = Int32Array.from(found);
-    index.occurrences.set(needle, at);
-  }
-  return at;
+/** A substring's last search: from `from`, the first occurrence was at `at` (-1: none). */
+interface LastSearch {
+  from: number;
+  at: number;
+  /** Searches that started before `from`: after a few, the positions are listed. */
+  back: number;
 }
 
-/** `text.indexOf(needle, from)`, by lookup for a long text (or the long text it is part of). */
+/** Backward searches for one substring before all its positions are listed. */
+const BACK_BEFORE_TABLE = 4;
+
+/**
+ * The first occurrence of `needle` in `text` at or after `from`. Searches that move forward reuse
+ * or continue the last answer, so a substring searched for a few times (a heredoc's tag, a closing
+ * tag's name) costs a scan to its next occurrence, not a table over the whole text; one searched
+ * backwards again and again gets its positions listed once.
+ */
+function occurrence(index: TextIndex, text: string, needle: string, from: number): number {
+  const known = index.occurrences.get(needle);
+  if (known instanceof Int32Array) return firstFrom(known, from);
+  if (known && from >= known.from) {
+    if (known.at < 0 || from <= known.at) return known.at;
+  } else if (known && ++known.back > BACK_BEFORE_TABLE) {
+    const found: number[] = [];
+    for (let i = text.indexOf(needle); i >= 0; i = text.indexOf(needle, i + 1)) found.push(i);
+    const table = Int32Array.from(found);
+    index.occurrences.set(needle, table);
+    return firstFrom(table, from);
+  }
+  const at = text.indexOf(needle, from);
+  if (known) {
+    known.from = from;
+    known.at = at;
+  } else index.occurrences.set(needle, { from, at, back: 0 });
+  return at;
+}
 export function nextOccurrence(text: string, needle: string, from: number): number {
   // a short text: searching it is cheaper than looking up
   if (text.length < INDEX_MIN_LENGTH) return text.indexOf(needle, from);
   const [root, offset] = located(text);
   const index = indexOf(root);
   if (!index) return text.indexOf(needle, from);
-  const i = firstFrom(occurrences(index, root, needle), from + offset);
+  const i = occurrence(index, root, needle, from + offset);
   return i < 0 || i + needle.length > offset + text.length ? -1 : i - offset;
 }
 
