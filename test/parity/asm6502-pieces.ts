@@ -2,7 +2,7 @@
 // (a plain space after the word, other whitespace, no word), strings of the three quote kinds
 // with escapes (escaped quotes, a backslash before a line terminator or at the end, unclosed,
 // U+2028 in the body), op-codes in both cases and mixed case, hex numbers of one to five digits,
-// binary and decimal numbers with and without `#`, registers, punctuation, and real lines.
+// binary and decimal numbers with and without `#` (and other punctuation before them), registers, punctuation, and real lines.
 export const PIECES = [
   " ",
   " ",
@@ -69,6 +69,21 @@ export const PIECES = [
   "%10a",
   "#%",
   "#%10",
+  // Other punctuation right before a sigil or a digit (only `#` joins the number).
+  "!",
+  "+",
+  "-",
+  "<",
+  ">",
+  "*",
+  "!$1",
+  "<$1",
+  ">$ff",
+  "+$10",
+  "-%1",
+  "!%1",
+  "*2",
+  "!1",
   "#1",
   "#10",
   "#9a",
