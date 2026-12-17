@@ -46,6 +46,13 @@ Token types in Prism's order: `shell`, `comment`, `string`, `keyword`, `boolean`
 | function: `[a-z_]` without the `i` flag (no upper case)         | `function[0]`, random, long, whitespace, real files |
 | continuation: lookbehind character before `from`                | `continuation[0]`, `string > continuation[0]`       |
 | shell input: `\r\n>` read as `\r` + `\n>`                       | `shell > gap[0]`, random, long, whitespace          |
+| char literal: `\` + U+2029 accepted as an escape (review)       | `string[0]`, random, long, whitespace               |
+| `"…"` string: `\` + U+2029 accepted as an escape (review)       | `string[0]`, random, long, whitespace               |
+
+The two U+2029 plants came from a review: the first survived the suite (the pieces had U+2028
+but no U+2029, and the other-whitespace mutation rarely puts U+2029 right after a backslash inside
+`'…'`), the second was caught only by that mutation. The pieces now have U+2029 alone, after `\`
+in `'…'` and `"…"`, inside both, and before `gap>` (also inside a string).
 
 A further plant, `ſ` (U+017F) accepted as a function's first letter, survived even with pieces
 for it: it is equivalent, since the matcher only looks at runs of `\w` characters and `ſ` isn't
@@ -56,6 +63,11 @@ one.
 `scripts/growth.ts` reported a dozen inputs between 8x and 13x at 4k → 16k characters, all at
 5–7 ms, i.e. timer and garbage-collector noise. Measured again at 250k and 1M characters they are
 linear (`^` 61 → 260 ms, `<="` 58 → 254 ms, `efor'a'` 42 → 176 ms, `x_y1 \n(*.` 31 → 155 ms).
+A review run of the growth gate flagged two more the same way, `        "x""#'\n` (9.6x) and
+`1..2^` (8.4x), at a few milliseconds; at 1M characters they take 135 ms and 326 ms, growing
+2.9x to 5x per 4x of text, so linear. The gate run after the review's fixes flagged
+`gap> 1+1;` (14.9x, 14 ms); repeated it is one shell token whose input is the rest of the line, and
+it is linear too: 64k 20 ms, 256k 102 ms, 1M 361 ms (Prism 9 ms and 48 ms at 64k and 256k).
 
 Rematch cascades probed by hand at 4k/16k/64k (triple quotes with single quotes, string openers
 with comment openers, unclosed `"""` before prompts, prompts with `"""` and `#`, `"a""`): all
