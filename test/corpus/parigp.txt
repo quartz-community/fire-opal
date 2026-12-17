@@ -1,0 +1,3 @@
+# No PARI/GP sources exist on this machine (no pari package in /nix/store; the *.gp files
+# there are gnuplot scripts). RosettaCode gives 816 PARI-GP solutions, of which corpus()
+# takes 300, plus Prism's fixtures.

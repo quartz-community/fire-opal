@@ -83,6 +83,7 @@ import { definition as lang_nix } from "./nix";
 import { definition as lang_nsis } from "./nsis";
 import { definition as lang_ocaml } from "./ocaml";
 import { definition as lang_odin } from "./odin";
+import { definition as lang_parigp } from "./parigp";
 import { definition as lang_pascal } from "./pascal";
 import { definition as lang_perl } from "./perl";
 import { definition as lang_plant_uml } from "./plant-uml";
@@ -287,6 +288,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["nsis"], definition: lang_nsis },
   { names: ["ocaml"], definition: lang_ocaml },
   { names: ["odin"], definition: lang_odin },
+  { names: ["parigp"], definition: lang_parigp },
   { names: ["pascal", "objectpascal"], definition: lang_pascal },
   { names: ["perl"], definition: lang_perl },
   { names: ["plant-uml", "plantuml"], definition: lang_plant_uml },
