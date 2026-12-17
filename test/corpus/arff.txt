@@ -1,0 +1,15 @@
+/nix/store/1z4nb6snpb312y3444bc9i5dflcab9mw-python3.14-scipy-1.18.1/lib/python3.14/site-packages/scipy/io/arff/tests/data/iris.arff
+/nix/store/1z4nb6snpb312y3444bc9i5dflcab9mw-python3.14-scipy-1.18.1/lib/python3.14/site-packages/scipy/io/arff/tests/data/missing.arff
+/nix/store/1z4nb6snpb312y3444bc9i5dflcab9mw-python3.14-scipy-1.18.1/lib/python3.14/site-packages/scipy/io/arff/tests/data/nodata.arff
+/nix/store/1z4nb6snpb312y3444bc9i5dflcab9mw-python3.14-scipy-1.18.1/lib/python3.14/site-packages/scipy/io/arff/tests/data/quoted_nominal.arff
+/nix/store/1z4nb6snpb312y3444bc9i5dflcab9mw-python3.14-scipy-1.18.1/lib/python3.14/site-packages/scipy/io/arff/tests/data/quoted_nominal_spaces.arff
+/nix/store/1z4nb6snpb312y3444bc9i5dflcab9mw-python3.14-scipy-1.18.1/lib/python3.14/site-packages/scipy/io/arff/tests/data/test11.arff
+/nix/store/1z4nb6snpb312y3444bc9i5dflcab9mw-python3.14-scipy-1.18.1/lib/python3.14/site-packages/scipy/io/arff/tests/data/test1.arff
+/nix/store/1z4nb6snpb312y3444bc9i5dflcab9mw-python3.14-scipy-1.18.1/lib/python3.14/site-packages/scipy/io/arff/tests/data/test2.arff
+/nix/store/1z4nb6snpb312y3444bc9i5dflcab9mw-python3.14-scipy-1.18.1/lib/python3.14/site-packages/scipy/io/arff/tests/data/test3.arff
+/nix/store/1z4nb6snpb312y3444bc9i5dflcab9mw-python3.14-scipy-1.18.1/lib/python3.14/site-packages/scipy/io/arff/tests/data/test4.arff
+/nix/store/1z4nb6snpb312y3444bc9i5dflcab9mw-python3.14-scipy-1.18.1/lib/python3.14/site-packages/scipy/io/arff/tests/data/test5.arff
+/nix/store/1z4nb6snpb312y3444bc9i5dflcab9mw-python3.14-scipy-1.18.1/lib/python3.14/site-packages/scipy/io/arff/tests/data/test6.arff
+/nix/store/1z4nb6snpb312y3444bc9i5dflcab9mw-python3.14-scipy-1.18.1/lib/python3.14/site-packages/scipy/io/arff/tests/data/test7.arff
+/nix/store/1z4nb6snpb312y3444bc9i5dflcab9mw-python3.14-scipy-1.18.1/lib/python3.14/site-packages/scipy/io/arff/tests/data/test8.arff
+/nix/store/1z4nb6snpb312y3444bc9i5dflcab9mw-python3.14-scipy-1.18.1/lib/python3.14/site-packages/scipy/io/arff/tests/data/test9.arff
