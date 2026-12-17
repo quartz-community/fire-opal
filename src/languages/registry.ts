@@ -82,6 +82,7 @@ import { definition as lang_mel } from "./mel";
 import { definition as lang_mermaid } from "./mermaid";
 import { definition as lang_metafont } from "./metafont";
 import { definition as lang_moonscript } from "./moonscript";
+import { definition as lang_n1ql } from "./n1ql";
 import { definition as lang_nasm } from "./nasm";
 import { definition as lang_nginx } from "./nginx";
 import { definition as lang_nim } from "./nim";
@@ -300,6 +301,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["mermaid"], definition: lang_mermaid },
   { names: ["metafont"], definition: lang_metafont },
   { names: ["moonscript", "moon"], definition: lang_moonscript },
+  { names: ["n1ql"], definition: lang_n1ql },
   { names: ["nasm"], definition: lang_nasm },
   { names: ["nginx"], definition: lang_nginx },
   { names: ["nim"], definition: lang_nim },
