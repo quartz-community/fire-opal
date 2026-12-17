@@ -158,6 +158,7 @@ import { definition as lang_shell_session } from "./shell-session";
 import { definition as lang_solidity } from "./solidity";
 import { definition as lang_sparql } from "./sparql";
 import { definition as lang_sqf } from "./sqf";
+import { definition as lang_squirrel } from "./squirrel";
 import { definition as lang_tap } from "./tap";
 import { definition as lang_textile } from "./textile";
 import { definition as lang_v } from "./v";
@@ -357,6 +358,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["solidity", "sol"], definition: lang_solidity },
   { names: ["sparql", "rq"], definition: lang_sparql },
   { names: ["sqf"], definition: lang_sqf },
+  { names: ["squirrel"], definition: lang_squirrel },
   { names: ["tap"], definition: lang_tap },
   { names: ["textile"], definition: lang_textile },
   { names: ["v"], definition: lang_v },

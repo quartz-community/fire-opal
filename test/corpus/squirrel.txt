@@ -1,0 +1,1 @@
+# No Squirrel sources on this machine (searched /nix/store, /usr/share, ~ for .nut/.squirrel files: only RosettaCode's own); RosettaCode's Squirrel solutions (3), GitHub files (test/corpus/github.json) and Prism's fixtures make the corpus
