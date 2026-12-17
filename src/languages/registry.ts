@@ -130,6 +130,7 @@ import { definition as lang_parigp } from "./parigp";
 import { definition as lang_pascal } from "./pascal";
 import { definition as lang_pascaligo } from "./pascaligo";
 import { definition as lang_pcaxis } from "./pcaxis";
+import { definition as lang_peoplecode } from "./peoplecode";
 import { definition as lang_perl } from "./perl";
 import { definition as lang_plant_uml } from "./plant-uml";
 import { definition as lang_powerquery } from "./powerquery";
@@ -389,6 +390,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["pascal", "objectpascal"], definition: lang_pascal },
   { names: ["pascaligo"], definition: lang_pascaligo },
   { names: ["pcaxis", "px"], definition: lang_pcaxis },
+  { names: ["peoplecode", "pcode"], definition: lang_peoplecode },
   { names: ["perl"], definition: lang_perl },
   { names: ["plant-uml", "plantuml"], definition: lang_plant_uml },
   { names: ["powerquery", "mscript", "pq"], definition: lang_powerquery },
