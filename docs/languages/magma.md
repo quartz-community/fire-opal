@@ -63,8 +63,8 @@ ends with `>` (outputs end at a line break, strings with `"`, comments at a line
 
 ## Growth
 
-`check-language` growth search: 1 of 635 inputs above 8x (`\t1`, 8.4x and 8.9x at 5 ms in two runs). Measured
-again at 4k / 16k / 64k / 256k characters (ours / Prism): 1.8 / 0.6, 1.7 / 1.2, 15.1 / 10.2,
+`check-language` growth search: 0 of 635 inputs above 8x in the latest run; an earlier one
+flagged `\t1` (8.4x and 8.9x at 5 ms in two runs). Measured again at 4k / 16k / 64k / 256k characters (ours / Prism): 1.8 / 0.6, 1.7 / 1.2, 15.1 / 10.2,
 72.5 / 51.5 ms: linear, as Prism, noise at the small sizes (this machine's load was 20 to 35).
 An earlier run flagged twelve output inputs (`\n>a\n\n>`, `\n>a\nb`, …) at 8 to 11x with 5 to
 9 ms; at 256k characters they grow linearly, but they showed the output memo was costly (a map
@@ -85,9 +85,24 @@ Rematch cascades probed by hand (repeated at 4k, 16k and 64k characters, ours / 
 | `/*\n>a\nb`  | 0.7 / 1.1 | 3.0 / 12.6 | 15.2 / 192.3 |
 
 Prism is quadratic on all of them, ours linear: these are the `growth()` cases in
-`test/parity/magma.test.ts`. Also linear in both (no case): `"//`, `//"\n`, `"//"`, `/*"*/`,
+`test/parity/magma.test.ts` (all nine). Also linear in both (no case): `"//`, `//"\n`, `"//"`, `/*"*/`,
 `\n>"`, `"a\n>b\nc`, `\n>a "x" /*\nb\n*/`, `\"`, `"\`, `"a` + U+2028, `1..`, `1e`, `_1_`, `Q<`,
 `f  `, `"*/`, `*/"/*`.
+
+**Known quadratic input**: `"/*//` repeated on one line (and its rotation `/*//"`), found by a
+reviewer (the growth search, which repeats pieces and pairs of pieces, doesn't build it). Tokens
+equal Prism's. CPU ms, ours / Prism: 4k 19.6 / 37.7, 16k 267 / 1,879, 32k – / 17,191, 64k
+5,589 / – (Prism about 7x per doubling, ours 3.7 to 4.5x: both superlinear, ours 7x faster at 16k).
+It is Prism's own cascade, which the engine replays step for step: `/*//` holds a `*/` one
+character after its `/*`, so each block comment closes inside the next unit; each string then
+swallows the comment it overlaps, and the rematch re-forms every later comment at a new phase,
+to the end of the text (a line comment there too: the text is one line). Every one of those
+matches is a real new token (855k comment matches at 16k characters, about 0.4 µs each), so no
+matcher index helps; the final stream repeats `string`, `comment` `/*//"/*/`, `/` every three
+units. Making it linear needs a single-pass stage that computes the cascade's result, as JSON's
+`/*/*"a` would. Close variants are linear in both: `"/*/`, `"//`, `"/* //`, `"/**//`, and
+`"/*//` + `\n` (the line comment then ends at the line break). Not a `growth()` case (it would
+fail); recorded here, as AGENTS.md's known cases are.
 
 What keeps it linear:
 
@@ -103,7 +118,7 @@ What keeps it linear:
 ## Speed
 
 From `check-language` (109 files, 1.49M characters; same process, alternating):
-`{"coldMs":{"ours":200.4,"prism":107.9},"warmMs":{"ours":111.8,"prism":74.4},"warmRatio":1.5}`.
+`{"coldMs":{"ours":119.4,"prism":86},"warmMs":{"ours":81.4,"prism":60.3},"warmRatio":1.35}`.
 
 ## For a reviewer
 
@@ -113,4 +128,4 @@ From `check-language` (109 files, 1.49M characters; same process, alternating):
   of `test/corpus/github.json` and Prism's 9 fixtures; `test/corpus/magma.txt` only says so.
 - Texts without tokens (`x ` or `f  ` repeated) are 4 to 7x slower than Prism (6 ms against
   1 ms at 64k characters): every matcher walks the text in JavaScript where Prism's regexes run
-  natively. Linear, and real code is at 1.5x.
+  natively. Linear, and real code is at 1.35x.
