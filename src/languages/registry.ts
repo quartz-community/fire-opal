@@ -77,6 +77,7 @@ import { definition as lang_solidity } from "./solidity";
 import { definition as lang_coffeescript } from "./coffeescript";
 import { definition as lang_cpp } from "./cpp";
 import { definition as lang_crystal } from "./crystal";
+import { definition as lang_django } from "./django";
 import { definition as lang_glsl } from "./glsl";
 import { definition as lang_handlebars } from "./handlebars";
 import { definition as lang_hlsl } from "./hlsl";
@@ -161,6 +162,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["coffeescript", "coffee"], definition: lang_coffeescript },
   { names: ["cpp", "cilk", "cilk-cpp", "cilkcpp"], definition: lang_cpp },
   { names: ["crystal"], definition: lang_crystal },
+  { names: ["django", "jinja2"], definition: lang_django },
   { names: ["glsl"], definition: lang_glsl },
   { names: ["handlebars", "hbs", "mustache"], definition: lang_handlebars },
   { names: ["hlsl"], definition: lang_hlsl },
