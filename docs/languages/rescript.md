@@ -1,0 +1,120 @@
+# ReScript
+
+`src/languages/rescript.ts`, from `prism-rescript.js` as Obsidian loads it (alias `res`): no other
+component changes it, no hook. Token types in Obsidian's order (`scripts/dump-grammar.ts rescript
+3`): `comment`, `char`, `template-string` (inserted before `string`), `string` (all four greedy),
+`class-name`, `function` (lookbehind), `number` (`i` flag), `boolean`, `attr-value`, `constant`
+(lookbehind), `tag` (lookbehind, `operator` inside), `keyword`, `operator`, `punctuation`.
+
+Inside grammars:
+
+- `template-string`: JavaScript's template string, the same regexes: `template-punctuation`
+  (`^`|`$`, alias `string`), `interpolation` with `interpolation-punctuation` (`^\$\{|\}$`, alias
+  **`tag`**, not JavaScript's `punctuation`) and `rest: rescript` (`dump-grammar` shows
+  `rest=rescript`), then `string` (`[\s\S]+`).
+- `tag`: `operator` `<|>|\/`.
+
+Reused matchers: JavaScript's `templatePunctuation`, `interpolation`, `interpolationPunctuation`
+and `everything` (`jsMatchers`; the regexes are the same). The template string's own scan
+(`templateEnd`, with its interpolation and brace groups) is ReScript's own copy of JavaScript's,
+with every level memoized (see "Growth"), found by lookup (`nextOccurrence`, not `indexOf`, as the
+pattern is greedy). No shared file changed apart from `registry.ts` (generated).
+
+## Prism quirks reproduced
+
+- **`comment`** `\/\/.*|\/\*[\s\S]*?(?:\*\/|$)` (no `m`): an unclosed `/*` runs to the end of the
+  text, not of the line. `/*/` doesn't close itself (the `*/` is searched from after `/*`).
+- **`char`** `'(?:[^\r\n\\]|\\(?:.|\w+))'`: any one character but \r, \n and `\` (U+2028 and `'`
+  itself too: `'''` is a char); `\` and one character but a line terminator (`.`), or `\` and a
+  whole word run (`'\u{1F600}'` is not a char, `'\123'` and `'\x41'` are). `'\` U+2028 `'` is
+  nothing.
+- **`string`**: `\` escapes anything (a \r\n pair as one), an unescaped \r or \n ends the string
+  without a match (U+2028 doesn't).
+- **`class-name`** `\b[A-Z]\w*|@[a-z.]*|#[A-Za-z]\w*|#\d`: `@` alone is a class name (`[a-z.]*`
+  may be empty), `@Ab` is `@` only; `#1abc` is `#1`; `#_` is nothing; `aB` has no `\b` before
+  `B`.
+- **`function`** `[a-zA-Z]\w*(?=\()|(\.)[a-z]\w*`: no `\b`, so `_f(` gives `f` and `1f(` gives
+  `f` (the first letter of a word run followed by `(`); `f (` is nothing. A `.` and a lower-case
+  letter make a function token of the name after the dot (`a.b` gives `b`, `.map` gives `map`;
+  `x.Y` nothing, `Y` is a class name).
+- **`number`** (`i` without `u`, ASCII folding only): `0x` with no hex digit backs off to `0`;
+  `0x1.` and `0x.5` are hex; `p`/`e` exponents back off when no digit follows (`1e-` is `1`);
+  `[ful]{0,4}` in any case (`1full`, `1fulls` is `1full`, `0x1Fl`). `\B\.\d+`: `.5` only after a
+  non-word character (in `a.5` only `5` is a number).
+- **`attr-value`** `[A-Za-z]\w*(?==)`: like `function`, no `\b` (`_a=` gives `a`), `a =` is
+  nothing.
+- **`constant`** `(\btype\s+)[a-z]\w*`: `\s+` takes line breaks, U+00A0, U+2028; `xtype t` and
+  `typex t` are nothing; `type T` is nothing (left for `class-name`).
+- **`tag`** `(<)[a-z]\w*|(?:<\/)[a-z]\w*`: `<div` is a tag token `div` (the `<` is the lookbehind,
+  then an `operator`), `</div` is one token `</div` whose inside gives `<` and `/` operators.
+- **`operator`**: `...` but not `..`; `->` before `-`; `-.`, `+.`, `*.`, `/.`; `===`, `==`, `=>`;
+  `'`, `#`, `` ` `` alone; word operators `asr land lor lsl lsr lxor mod` as whole words.
+
+## Planted bugs (recipe step 5)
+
+Each planted alone (from a saved copy, restored with `cp`):
+
+| Bug                                                                 | Caught by                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------- |
+| `number`: `e[+-]` without digits not given back (backtracking)      | `number[0]`, random input (all kinds), real files |
+| `constant`: the `\b` before `type` dropped (lookbehind edge)        | `constant[0]`, random input (all kinds)           |
+| `string`: `\` + \r\n taken as `\` + \r (escape rule)                | `string[0]`, random input (all kinds)             |
+| `char`: `\` + `.` accepting line terminators (line-terminator rule) | `char[0]`, random input (all kinds)               |
+| `number`: `[ful]` suffix case-sensitive (case folding)              | `number[0]`, random input (all kinds), real files |
+
+## Growth
+
+Fixed (linear here; `growth()` cases in `test/parity/rescript.test.ts`): an interpolation whose
+brace groups never close while its innermost groups do (`<div${a}`${a`repeated: every`{`opens a group that the next unit's`}` closes) scanned to the end of the text from every backtick.
+Prism does the same (quadratic). The template body, the interpolation and the second brace level
+are each memoized by position (`rescript-template`, `rescript-interpolation`,
+`rescript-brace2`): scans from different openers meet at the end of an inner group. Measured
+(ms, best of 3):
+
+| Unit (repeated) | 4k: ours / Prism | 16k: ours / Prism | 64k: ours / Prism |
+| --------------- | ---------------- | ----------------- | ----------------- |
+| `<div${a}`${a`  | 3.1 / 2.0        | 4.0 / 20.0        | 18.9 / 306.1      |
+| `${a}`${{a}`    | 1.0 / 2.0        | 4.6 / 28.1        | 25.5 / 507.8      |
+
+Before the fix, `<div${a}`${a` at 64k took 226.5 ms here.
+
+Prism's own rematch cascades (recorded, not fixed): the greedy `comment`, `char`,
+`template-string` and `string` swallow each other (a template swallows a string's or comment's
+start, the rest is rematched, the next string swallows the template's close, …). The engine runs
+Prism's algorithm step for step, so these stay superlinear, as in Prism; the test file checks
+their tokens (no timing test).
+
+| Unit (repeated) | 4k: ours / Prism | 16k: ours / Prism |
+| --------------- | ---------------- | ----------------- |
+| `` `" ``        | 119 / 803        | 4,126 / 38,889    |
+| ``"`"\n``       | 94 / 706         | 1,932 / 29,774    |
+| `` `"/*/ ``     | 58 / 91          | 851 / 3,066       |
+| ``"`/*/``       | 35 / 78          | 685 / 2,019       |
+| `` `/*/ ``      | 33 / 21          | 357 / 187         |
+| `` `x/*/ ``     | 12 / 9           | 221 / 207         |
+| ``'`/*/``       | 12 / 9           | 220 / 127         |
+| `'"/*/`         | 20 / 15          | 338 / 235         |
+| ``'\abc`x/*/``  | 4.2 / 2.9        | 61 / 37           |
+
+`` `" `` is worse than quadratic in both (4x the text, ~35x here, ~48x in Prism). Where ours is
+slower (`` `/*/ ``, up to ~1.9x), the cost is the engine replaying Prism's rematches, not a scan.
+
+## Speed
+
+`scripts/check-language.ts rescript` (196 real files, 952,837 characters):
+
+```
+{"language":"rescript","files":196,"chars":952837,"coldMs":{"ours":132.7,"prism":83},"warmMs":{"ours":64.6,"prism":50.6},"warmRatio":1.28}
+```
+
+The growth search's one REVIEW is ``'\abc`x/*/`` (ours 16.0x, 94 ms; Prism 13.1x, 55 ms): a
+rematch cascade of Prism's, in the table above.
+
+## For a reviewer
+
+- Real code is thin: RosettaCode has 38 ReScript solutions, `test/corpus/github.json` 142 files,
+  and this machine only 4 real `.res` files (nvim-treesitter's indent tests and nvim-ts-autotag's
+  sample); 196 real files in all with Prism's fixtures.
+- The template string copies JavaScript's `templateEnd`/`interpolationEnd` instead of importing
+  them, to memoize the brace levels without changing `javascript.ts` (JavaScript has the same
+  quadratic input; the same change would fix it there).
