@@ -1,0 +1,2 @@
+# No Nand2Tetris HDL files on this machine (searched /nix/store, /usr/share and ~ for *.hdl).
+# The corpus is the GitHub files in github.json and Prism's fixtures (no RosettaCode language).
