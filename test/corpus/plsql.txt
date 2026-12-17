@@ -1,0 +1,25 @@
+# No PL/SQL sources exist on this machine outside the corpus (no .pls/.pks/.pkb/.plb files):
+# these are SQL files from /nix/store. corpus("plsql") adds RosettaCode's 42 PL/SQL solutions,
+# the 117 GitHub files in test/corpus/github.json and Prism's fixtures.
+/nix/store/n8d8gpiw9iiwpykn4r00009j929abxcf-source/services/update/migrations/0004_channel_rollout.sql
+/nix/store/n8d8gpiw9iiwpykn4r00009j929abxcf-source/services/update/migrations/0002_artifact_time_created.sql
+/nix/store/n8d8gpiw9iiwpykn4r00009j929abxcf-source/services/update/migrations/0001_artifact.sql
+/nix/store/n8d8gpiw9iiwpykn4r00009j929abxcf-source/services/update/migrations/0005_artifact_rollout.sql
+/nix/store/n8d8gpiw9iiwpykn4r00009j929abxcf-source/services/update/migrations/0003_artifact_minimum.sql
+/nix/store/n8d8gpiw9iiwpykn4r00009j929abxcf-source/packages/stats/core/migrations/20260523110335_cool_vin_gonzales/migration.sql
+/nix/store/s7bvgynzfisna3jdq2cr4jx73xnhxs27-source/pkgs/servers/sql/postgresql/ext/pointcloud/tests.sql
+/nix/store/s7bvgynzfisna3jdq2cr4jx73xnhxs27-source/pkgs/development/lisp-modules/import/init.sql
+/nix/store/s7bvgynzfisna3jdq2cr4jx73xnhxs27-source/nixos/tests/postgresql/wal2json/example3.sql
+/nix/store/s7bvgynzfisna3jdq2cr4jx73xnhxs27-source/nixos/tests/postgresql/wal2json/example2.sql
+/nix/store/s7bvgynzfisna3jdq2cr4jx73xnhxs27-source/nixos/tests/mysql/testdb.sql
+/nix/store/mmw1k9gblp9dy38nzr4rs9282gqsrmiq-rainbow-delimiters-nvim-a798325b/test/highlight/samples/sql/regular.sql
+/nix/store/qvlg94lj50g4viaxri9gzm2zbi4hmfsk-source/src/libstore/schema.sql
+/nix/store/qvlg94lj50g4viaxri9gzm2zbi4hmfsk-source/src/libstore/ca-specific-schema.sql
+/nix/store/76hmzzpfiq9fac7c99s6r1la1wi13slz-vimplugin-nvim-treesitter-0.10.0-unstable-2026-10-19/tests/indent/sql/case.sql
+/nix/store/76hmzzpfiq9fac7c99s6r1la1wi13slz-vimplugin-nvim-treesitter-0.10.0-unstable-2026-10-19/tests/indent/sql/insert.sql
+/nix/store/76hmzzpfiq9fac7c99s6r1la1wi13slz-vimplugin-nvim-treesitter-0.10.0-unstable-2026-10-19/tests/indent/sql/select.sql
+/nix/store/76hmzzpfiq9fac7c99s6r1la1wi13slz-vimplugin-nvim-treesitter-0.10.0-unstable-2026-10-19/tests/indent/sql/compound.sql
+/nix/store/76hmzzpfiq9fac7c99s6r1la1wi13slz-vimplugin-nvim-treesitter-0.10.0-unstable-2026-10-19/tests/indent/sql/subquery.sql
+/nix/store/76hmzzpfiq9fac7c99s6r1la1wi13slz-vimplugin-nvim-treesitter-0.10.0-unstable-2026-10-19/tests/indent/sql/create.sql
+/nix/store/76hmzzpfiq9fac7c99s6r1la1wi13slz-vimplugin-nvim-treesitter-0.10.0-unstable-2026-10-19/tests/indent/sql/cte.sql
+/nix/store/0y3vcnsljmnjljwi98qlf7hrjln50w92-nim-unwrapped-2.2.10-source/tests/stdlib/somesql.sql

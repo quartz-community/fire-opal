@@ -88,7 +88,7 @@ const variable: Matcher = (text, from) => {
  * doubled quotes; at the end of the text without a closing quote, the regex gives the last
  * doubled quote back and closes on its first half.
  */
-function quotedEnd(text: string, i: number, q: string): number {
+export function quotedEnd(text: string, i: number, q: string): number {
   // Where the scan from a position ends doesn't depend on where the text started, so long scans
   // are remembered (from the 65th step on): a closing quote's end, or, without one, the last
   // doubled quote found (stored as -(position + 2); one before the position it is read at
