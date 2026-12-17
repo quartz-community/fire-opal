@@ -56,6 +56,13 @@ growth cases left out) was run and the file restored from the copy (`cp`):
 | string: one memo for both quote kinds                                                       | random tokens (long), files                                            |
 | class-name[1]: `\s+` after the type made optional                                           | not caught: equivalent (after a word's end comes no word character)    |
 
+A review planted six more, each caught by the suite: `~=` as one operator, `\b` taken to hold
+at `from` after a word character (`eachWord`), class-name[1]'s `\s*` before `[;,=()]` limited to
+space and tab, `<<=`/`>>=` cut to `<<`/`>>`, an upper-case `R` taken as the raw prefix, and `_`
+left out of class-name[0]'s `[\d_]*`. Its fuzz (17,600 language-level inputs with unusual
+whitespace, surrogates, case-folding letters and corpus mutations; 208,000 matcher-level checks)
+found no difference.
+
 ## Growth
 
 The growth search (`scripts/growth.ts birb 8 400`, 643 inputs, run by `check-language`) is at
@@ -66,7 +73,8 @@ load 12, none; at load 30, twelve others at 8.1-9.7x (`'""'`, `"0x1F"`, `"42*"`,
 `"while (true) {}\n"`, …). All twelve of the last run pass `growth()` (CPU time, sizes up to
 where the small text takes 20 ms, best of five) in a throwaway test: linear. So the final
 `REVIEW growth` is load noise, not a superlinear input. The final run (load 35) flagged two
-more, `"r}*/"` (8.3x, 7 ms) and `"<<<>int x,"` (8.4x, 6 ms); both pass `growth()` too.
+more, `"r}*/"` (8.3x, 7 ms) and `"<<<>int x,"` (8.4x, 6 ms); both pass `growth()` too. The run after the
+review flagged none (`0 of 643 inputs`, PASS).
 
 Probed by hand (rematch cascades: string openers before comment openers, escaped quotes before
 strings, metadata), Prism is quadratic and ours linear (ms at 4k / 16k / 64k characters):
@@ -85,14 +93,44 @@ strings, metadata), Prism is quadratic and ours linear (ms at 4k / 16k / 64k cha
 `growth()` cases in `test/parity/birb.test.ts`. What keeps them linear: the string body is
 memoized per quote kind (`birb-string-dq`, `birb-string-sq`: an escaped quote before every later
 string leaves an unclosed string at each `'` whose scan would otherwise run to the end), and the
-greedy matchers (`string`, `metadata`) find quotes and `<` with `nextOccurrence`. No input was
-found where ours is superlinear.
+greedy matchers (`string`, `metadata`) find quotes and `<` with `nextOccurrence`.
+
+### Known quadratic inputs
+
+One family is quadratic in both, Prism's own rematch cascade (found in review; `CASCADES` in
+`test/parity/birb.test.ts` checks that the tokens are Prism's at 1, 2, 3, 5 and 300
+repetitions; no timing test). A block comment `/*/…` closes at the `*/` of the next unit's
+`/*/` (the lazy scan starts after `/*`), the string before it swallows it, the rematch finds a
+block comment again from the swallowed one's rest, which swallows the comment after it, and so
+on to the end of the text, once per unit. In the end no comment is left (`"'/*/` repeated gives
+the strings `"'/*/"`, `'/*/"'` and the operators `/`, `*`, `/`). The engine follows Prism's
+algorithm step for step, so it reproduces the cascade; making it linear would take a
+single-pass stage that reproduces the cascade's result (as for JSON's `/*/*"a`). CPU time in
+ms at 4k / 16k / 64k characters, best of two, load 7-26:
+
+| Repeated unit    | ours              | Prism           |
+| ---------------- | ----------------- | --------------- |
+| `"'/*/`          | 52 / 160 / 2709   | 19 / 141 / 4853 |
+| `'"/*/`          | 14.5 / 284 / 4851 | 16 / 278 / 4746 |
+| `"'/*//` + LF    | 32 / 225 / 3833   | 21 / 160 / 3209 |
+| `"'/*//` + CRLF  | 26 / 176 / 2918   | 20 / 149 / 2426 |
+| `"'/*/` + LF     | 12 / 200 / 3430   | 13 / 203 / 3770 |
+| `x"'/*//` + LF   | 14 / 159 / 2775   | 9 / 114 / 2450  |
+| `"'/*//<a>` + LF | 7 / 112 / 1814    | 6 / 92 / 1564   |
+
+Ours is 0.6x to 1.4x Prism's time on them (the reviewer measured up to 1.4x at 16k). Close
+variants don't cascade: `"'/**/` (the comment closes itself), `"'/*` + LF, `"'//` + LF and
+`"'/*//` with no line break (ours 0.3 / 1.4 / 5.3, Prism 2 / 35 / 298) are linear for us and
+quadratic in Prism. A review probe of 52 other cascade units (the table's above, triple quotes
+before a quote of the other kind, unclosed constructs, escaped quotes before strings) found
+every other one linear for us.
 
 ## Speed
 
 `scripts/check-language.ts birb` (73 files, 1.05M characters):
-`{"coldMs":{"ours":163.9,"prism":2843.4},"warmMs":{"ours":68.8,"prism":2084.9},"warmRatio":0.03}`
-(final run, load 35; at load 12: warm 57.6 ms against 1956 ms).
+`{"coldMs":{"ours":181.1,"prism":2429.6},"warmMs":{"ours":63.7,"prism":2110.5},"warmRatio":0.03}`
+(run after the review fixes; earlier: warm 68.8 ms against 2085 ms at load 35, 57.6 ms against
+1956 ms at load 12).
 Prism's time is dominated by its rematch cascades on the Dart stand-in files.
 
 ## Corpus
