@@ -1,0 +1,3 @@
+# No Arturo files on this machine besides RosettaCode's (searched /nix/store, /usr/share and ~ for
+# .art): the corpus is RosettaCode's solutions (827, of which corpus() takes 300) and Prism's
+# fixtures.
