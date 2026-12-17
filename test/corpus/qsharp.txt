@@ -1,0 +1,2 @@
+# No Q# files on this machine (searched /, December 2026): the corpus is RosettaCode's, GitHub's
+# (test/corpus/github.json) and Prism's fixtures.
