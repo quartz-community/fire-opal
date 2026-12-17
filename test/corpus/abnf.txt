@@ -1,0 +1,7 @@
+# Real ABNF is rare on this machine (no .abnf files): RFC texts, which hold prose and ABNF-like
+# definitions. GitHub's files (test/corpus/github.json) are the main corpus.
+/nix/store/hk7bg0s404b6jv14l04dfym8pg10jwr3-zlib/doc/rfc1950.txt
+/nix/store/hk7bg0s404b6jv14l04dfym8pg10jwr3-zlib/doc/rfc1951.txt
+/nix/store/hk7bg0s404b6jv14l04dfym8pg10jwr3-zlib/doc/rfc1952.txt
+/nix/store/2dn5a0aafjbf7a797ib7899disb7kxiy-net-snmp-5.9.5.2/share/snmp/mibs/RFC1155-SMI.txt
+/nix/store/2dn5a0aafjbf7a797ib7899disb7kxiy-net-snmp-5.9.5.2/share/snmp/mibs/RFC-1215.txt
