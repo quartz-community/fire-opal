@@ -96,6 +96,7 @@ import { definition as lang_dart } from "./dart";
 import { definition as lang_fsharp } from "./fsharp";
 import { definition as lang_go } from "./go";
 import { definition as lang_groovy } from "./groovy";
+import { definition as lang_haxe } from "./haxe";
 import { definition as lang_java } from "./java";
 import { definition as lang_json5 } from "./json5";
 import { definition as lang_kotlin } from "./kotlin";
@@ -233,6 +234,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["fsharp"], definition: lang_fsharp },
   { names: ["go"], definition: lang_go },
   { names: ["groovy"], definition: lang_groovy },
+  { names: ["haxe"], definition: lang_haxe },
   { names: ["java"], definition: lang_java },
   { names: ["json5"], definition: lang_json5 },
   { names: ["kotlin", "kt", "kts"], definition: lang_kotlin },
