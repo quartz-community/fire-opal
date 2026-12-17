@@ -4,6 +4,7 @@ import type { LanguageDefinition } from "./definition";
 import { definition as lang_abap } from "./abap";
 import { definition as lang_ada } from "./ada";
 import { definition as lang_apacheconf } from "./apacheconf";
+import { definition as lang_apl } from "./apl";
 import { definition as lang_applescript } from "./applescript";
 import { definition as lang_asciidoc } from "./asciidoc";
 import { definition as lang_autohotkey } from "./autohotkey";
@@ -144,6 +145,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["abap"], definition: lang_abap },
   { names: ["ada"], definition: lang_ada },
   { names: ["apacheconf"], definition: lang_apacheconf },
+  { names: ["apl"], definition: lang_apl },
   { names: ["applescript"], definition: lang_applescript },
   { names: ["asciidoc", "adoc"], definition: lang_asciidoc },
   { names: ["autohotkey"], definition: lang_autohotkey },
