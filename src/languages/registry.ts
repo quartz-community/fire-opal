@@ -97,6 +97,7 @@ import { definition as lang_promql } from "./promql";
 import { definition as lang_properties } from "./properties";
 import { definition as lang_puppet } from "./puppet";
 import { definition as lang_python } from "./python";
+import { definition as lang_q } from "./q";
 import { definition as lang_r } from "./r";
 import { definition as lang_regex } from "./regex";
 import { definition as lang_rego } from "./rego";
@@ -308,6 +309,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["properties"], definition: lang_properties },
   { names: ["puppet"], definition: lang_puppet },
   { names: ["python", "py"], definition: lang_python },
+  { names: ["q"], definition: lang_q },
   { names: ["r"], definition: lang_r },
   { names: ["regex"], definition: lang_regex },
   { names: ["rego"], definition: lang_rego },
