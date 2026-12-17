@@ -51,6 +51,12 @@ const FOREACH = [
   "foreach a;b(",
   "foreach ",
   "foreach",
+  // long string parts (over 64 characters: the string memo's path), first and second, after a
+  // word (at the very start of the text, Prism finds no foreach-variable across a string part)
+  'x foreach "' + "b ".repeat(160) + '" f(',
+  'x foreach a "' + 'b\\" '.repeat(110) + '" g (',
+  'x foreach "' + "c ".repeat(160) + '" t f(',
+  'x foreach "' + "d ".repeat(160) + '" "e" f(',
 ];
 
 export const PIECES = [

@@ -52,18 +52,31 @@ Each planted alone (from a saved copy, restored with `cp`):
 | word-list tables: a run matching a word without its last letter      | first only real files; after adding long token-free pieces (`"zz ".repeat(90)`, …), random input (all three kinds) |
 | word-list lookup: a word starting at the fragment's end accepted     | survives: equivalent (see below)                                                                                   |
 | word-list lookup: no check for a `\w` run crossing a fragment edge   | survives: equivalent (see below)                                                                                   |
+| `foreach-variable`: a string part over ~300 characters refused       | survived (review); caught after adding long string parts (see below)                                               |
+| word-list index path: `from` not moved past a run already started    | survives: equivalent (see below)                                                                                   |
 
 The two word-list plants that survive are guards that can't trigger: a fragment of these passes
 ends at a token from an earlier pattern (comment, string, heredoc: non-word edges or a `\b`) or of
 the list itself (whose words aren't in the others), and a `foreach-variable` can't start on a
 word another list already took (a greedy match starting inside a token is dropped). They are kept
-so that the lookup stays right if that ever changes. Re-planted after rewriting `function` to
+so that the lookup stays right if that ever changes.
+
+A review planted a limit on `foreach-variable`'s string parts (`if (e > p + 300) e = -1` after
+`stringBody`): every string part in the pieces was a few characters long, so `stringBody`'s memo
+path (after 64 steps) never ran for a part. The `FOREACH` pieces now include parts of 320
+characters (escaped quotes in one), first and second, after `x ` (with `foreach` at the very start of the text, Prism finds no `foreach-variable`
+across a string part: `foreach "b" f(` gives a `function`); the plant then fails the random-input runs. In the
+word-list index path (texts of 256+ characters), `from` is moved past a `\w` run it starts inside;
+removing that survives because the engine calls every non-greedy matcher with `from = 0`
+(`core/tokenize.ts`, `pattern.match(str, 0)`), and the per-matcher tests (which use other `from`s)
+use texts under 256 characters, which take the scan. It is kept so that the matcher stays right
+for any `from`. Re-planted after rewriting `function` to
 search by `(`: upper-case first letters refused is still caught (`function[0]`, random input,
 real files).
 
 ## Growth
 
-`check-language`'s growth search, final run: 0 of 590 inputs grow faster than 8x. Earlier runs
+`check-language`'s growth search, final run: 0 of 592 inputs grow faster than 8x. Earlier runs
 flagged `foreach x(` once (ours 9.7x at 9 ms, Prism 4.8x; measured again, tsx, best of 3, ms at
 16k / 64k / 256k characters: 9.0 / 8.1 / 37.7) and `#\r` once (13.2x at 21 ms; again 7.9 / 47.4
 / 179.7, Prism 3.8 / 16.3 at 16k / 64k): linear, timer noise under load (load average 12 to 18).
@@ -110,8 +123,8 @@ the fragment's position (`located`); a fragment whose edge cuts a `\w` run falls
 scan. `function` searches by `(` (one name at most before each), `operator` by a table of start
 characters.
 
-Final `check-language`: cold ours 52.6 ms / Prism 32.8 ms, warm 14.8 / 10.2 ms (ratio 1.46;
-51 files, 240,187 characters). Earlier runs before the lookup: ratios 1.97, 2.11, 2.27.
+Final `check-language`: cold ours 44.1 ms / Prism 32.8 ms, warm 15.6 / 8.7 ms (ratio 1.8; 51
+files, 240,187 characters; ratio 1.46 in the run before the review, under varying load). Earlier runs before the lookup: ratios 1.97, 2.11, 2.27.
 
 ## For a reviewer
 
