@@ -60,6 +60,12 @@ Each planted on its own in a saved copy of the module, then restored with `cp`. 
 | embedded: `[\s\S]+` allowed to be empty                                   | all six `*-string[0] > embedded[0]`            |
 | multistring: six dashes followed only by `\n` (line terminators)          | `multistring[0]`, random input (three)         |
 
+A reviewer planted eight more, all caught: `character` accepting U+2028/U+2029 between the
+backticks; `label` without the `?:` ending; `symbol`'s `<:` always `<`; `{/…/}` crossing line
+ends; `number`'s `1.2x` giving no number (the fallback to the first digits); `embedded` needing
+2 characters instead of 1; the sigil words' optional `?` never taken; `------` at the very end
+of the text not accepted.
+
 (Arturo's grammar has no `i` flag, so there is no case folding to plant.)
 
 ## Growth
@@ -120,14 +126,42 @@ Fixing it would mean an engine that reaches the cascade's result without replayi
 code), so it is recorded here, like SQL's and JSON's cascades in AGENTS.md. Such a line is
 unlikely in real Arturo (a `{` block holding an unbalanced `"` on the same line, repeated).
 
+**Superlinear in both: characters and strings that overlap, on one line, with no `{` at all.**
+`` `" `` repeated (a backtick then a double quote; found by the reviewer, not by the growth
+search): the `character` pass leaves `` `"` `` tokens with a lone `"` between them; the string
+``"`"`` that starts at such a quote ends inside the next character token and swallows it, and
+the rematch's character `` `"` `` then overlaps the character token after that, and so on to the
+end of the line. Each string re-aligns every token after it, so the cascade runs again from each
+of them. The result alternates `character` and `string` (`` `"` ``, ``"`"``, …), as in Prism;
+`` "` `` repeated is the same cascade starting with a string. Our engine replays Prism's steps
+(the profile is `matchGrammar` and the garbage collector; the matchers are a few percent).
+Built package, best of 3, ms, ours / Prism (a loaded machine; the reviewer measured ours at
+1,748 ms at 16k and 71,728 ms at 64k, Prism 15,245 ms at 16k):
+
+| Unit     | 1k          | 2k          | 4k        | 8k          | 16k   | 32k    |
+| -------- | ----------- | ----------- | --------- | ----------- | ----- | ------ |
+| `` `" `` | 17.4 / 45.0 | 36.7 / 87.3 | 147 / 567 | 789 / 5,161 | 3,983 | 19,960 |
+| `` "` `` | 5.9 / 11.9  | 26.0 / 63.7 | 108 / 392 | 495 / 2,549 | 1,762 | 9,780  |
+
+Ours grows about 4.5x to 5x per doubling (Prism 6x to 9x) and stays 2.5x to 6x faster than
+Prism. It is the same kind of cascade as `{"}` above and needs the same engine change, so it is
+recorded, not fixed. A line of alternating backticks and quotes is unlikely in real Arturo.
+Linear variants (checked by the reviewer): `` `" `` + space, `` {/` ``, `` ;` ``, ``"`"``,
+`{:"`, `{/"`, `{!js`LF`"`, `{{{{`, `{!sh`LF`{!css`LF.
+
 **Quadratic in both: a `{` before a `{!lang` string.** `{/{!sh`LF`echo hi`LF`}` repeated (found by
-the final growth search, REVIEW: ours 12.9x, Prism 10.1x): the `sh-string` runs from its `{!sh` to
+the final growth search, REVIEW: ours 12.9x, Prism 10.1x; again after the review fixes: ours 12.3x to 13.6x, Prism 9.9x to 10.4x): the `sh-string` runs from its `{!sh` to
 the last `}` of the text, the multistring `{/{!sh…}` that starts before it swallows it, and the
 rematch finds the next `{!sh` running to the end again, one unit on: each step makes a string
 token as long as the rest of the text, in Prism as in ours. ms, ours / Prism: 1.9 / 2.4 (2k),
 5.6 / 3.5 (4k), 10.7 / 14.0 (8k), 40.7 / 60.1 (16k). The same search's other REVIEW,
 `{!x `LF`}if x > 2 -> print "big"`LF, was noise: 1.5 / 0.9, 1.2 / 1.8, 1.4 / 1.0 and 2.7 / 1.9 ms
 at 2k, 4k, 8k and 16k.
+
+A later growth search's REVIEW, `""{:}é` repeated (ours 8.7x), is noise too: built package,
+best of 3, ms, ours / Prism: 4.0 / 1.7 (2k), 4.0 / 3.6 (4k), 3.9 / 7.3 (8k), 3.9 / 30.4 (16k),
+17.2 / 446 (64k), 53.6 (256k, ours). Linear in ours (the small sizes are a few milliseconds,
+where the timer decides the ratio); Prism grows superlinearly from 16k.
 
 ## Speed
 
@@ -138,8 +172,8 @@ at 2k, 4k, 8k and 16k.
 
 ## For a reviewer
 
-- The rematch cascades above (`{"}` repeated: 9.7 s at 16k characters, Prism 46 s) and the
-  quadratic `{` before `{!lang` (as Prism).
+- The rematch cascades above (`{"}` repeated: 9.7 s at 16k characters, Prism 46 s; `` `" ``
+  repeated: 1.7 s to 4 s at 16k, Prism 15 s) and the quadratic `{` before `{!lang` (as Prism).
 - `{!js` + LF + `"}` repeated is linear but ours is 5x to 10x Prism (the whole text is one
   js-string whose embedded JavaScript is tokenized by our JavaScript engine): under 10 ms at 8k.
 - Warm 1.32x Prism on the corpus (cold 1.1x to 2x between runs).
