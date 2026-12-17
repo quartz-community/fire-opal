@@ -72,6 +72,7 @@ import { definition as lang_lisp } from "./lisp";
 import { definition as lang_livescript } from "./livescript";
 import { definition as lang_llvm } from "./llvm";
 import { definition as lang_log } from "./log";
+import { definition as lang_lolcode } from "./lolcode";
 import { definition as lang_lua } from "./lua";
 import { definition as lang_magma } from "./magma";
 import { definition as lang_makefile } from "./makefile";
@@ -290,6 +291,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["livescript"], definition: lang_livescript },
   { names: ["llvm"], definition: lang_llvm },
   { names: ["log"], definition: lang_log },
+  { names: ["lolcode"], definition: lang_lolcode },
   { names: ["lua"], definition: lang_lua },
   { names: ["magma"], definition: lang_magma },
   { names: ["makefile"], definition: lang_makefile },
