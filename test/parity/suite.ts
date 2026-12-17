@@ -233,12 +233,17 @@ export function paritySuite(suite: Suite): void {
             const raw = randomText(random, suite.pieces, random() < 0.3 ? 2 : length);
             // a fifth with other whitespace (U+00A0, U+2028, \v, \r\n, …) in place of some spaces
             const text = random() < 0.2 ? mutateSpaces(random, raw) : raw;
-            const from = randomFrom(random, text);
-            const expected = prismMatch(theirs, text, from);
-            if (expected) hits++;
-            const mine = ours.match(text, from);
-            if (JSON.stringify(mine) !== JSON.stringify(expected))
-              expect({ text, from, match: mine }).toEqual({ text, from, match: expected });
+            // an eighth searched again from other places, in any order: matchers that keep
+            // answers per text (last-answer caches, memos) must answer each search alike
+            const searches = n % 8 === 0 ? 4 : 1;
+            for (let k = 0; k < searches; k++) {
+              const from = randomFrom(random, text);
+              const expected = prismMatch(theirs, text, from);
+              if (expected && k === 0) hits++;
+              const mine = ours.match(text, from);
+              if (JSON.stringify(mine) !== JSON.stringify(expected))
+                expect({ text, from, match: mine }).toEqual({ text, from, match: expected });
+            }
           }
           expect(hits, `${path} matched in ${hits} of ${n} inputs`).toBeGreaterThanOrEqual(
             MIN_HITS,
