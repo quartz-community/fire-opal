@@ -150,6 +150,7 @@ import { definition as lang_haml } from "./haml";
 import { definition as lang_handlebars } from "./handlebars";
 import { definition as lang_hlsl } from "./hlsl";
 import { definition as lang_liquid } from "./liquid";
+import { definition as lang_n4js } from "./n4js";
 import { definition as lang_objectivec } from "./objectivec";
 import { definition as lang_php } from "./php";
 import { definition as lang_pug } from "./pug";
@@ -309,6 +310,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["handlebars", "hbs", "mustache"], definition: lang_handlebars },
   { names: ["hlsl"], definition: lang_hlsl },
   { names: ["liquid"], definition: lang_liquid },
+  { names: ["n4js", "n4jsd"], definition: lang_n4js },
   { names: ["objectivec", "objc"], definition: lang_objectivec },
   { names: ["php"], definition: lang_php },
   { names: ["pug"], definition: lang_pug },
