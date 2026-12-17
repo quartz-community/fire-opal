@@ -208,6 +208,7 @@ import { definition as lang_less } from "./less";
 import { definition as lang_lilypond } from "./lilypond";
 import { definition as lang_markdown } from "./markdown";
 import { definition as lang_markup_templating } from "./markup-templating";
+import { definition as lang_parser } from "./parser";
 import { definition as lang_plsql } from "./plsql";
 import { definition as lang_processing } from "./processing";
 import { definition as lang_protobuf } from "./protobuf";
@@ -475,6 +476,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["lilypond", "ly"], definition: lang_lilypond },
   { names: ["markdown", "md"], definition: lang_markdown },
   { names: ["markup-templating"], definition: lang_markup_templating },
+  { names: ["parser"], definition: lang_parser },
   { names: ["plsql"], definition: lang_plsql },
   { names: ["processing"], definition: lang_processing },
   { names: ["protobuf"], definition: lang_protobuf },
