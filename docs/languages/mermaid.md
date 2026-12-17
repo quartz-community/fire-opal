@@ -113,9 +113,37 @@ reports (all with a `"` and a `|`, Prism 38x to 51x for 4x the text): `"x|y"`, `
 `-- "q|x" ---`, `o==o"x|y"`, `=>||--o{-- "q|x" ---` (ours 2,905 ms, Prism 2,491 ms at 16k: the
 one where ours was not faster in that run), `-.->"x|y"-- a"b -->` (485 ms, Prism 522 ms) and
 `-- "quoted" -->-- "q|x" ---`. Fixing them needs a single-pass stage that reproduces the cascade's
-result (as noted for SQL and JSON in AGENTS.md). The growth search also flagged `}o--o{` and `}|..|{`
-once (about 10x at 4k to 16k, 11 ms): measured again they are linear (16k to 64k to 256k: 3.1 to
-12.1 to 49.6 ms, Prism 0.8 to 4.7 to 39.3 ms); the 4k run was below the timer's noise.
+result (as noted for SQL and JSON in AGENTS.md).
+
+The growth search's other REVIEW lines are timer noise. The units without both a `"` and a `|`
+change from run to run: at 4k to 16k characters a unit takes a few milliseconds, and at that size
+garbage collection and the other jobs on this machine decide the ratio. Every one measured again
+is linear. Best of three runs (best of five at 1M), ours and Prism, in ms:
+
+| Unit                               | 16k / 64k / 256k  | Prism            | 64k / 256k / 1M     | Prism               |
+| ---------------------------------- | ----------------- | ---------------- | ------------------- | ------------------- |
+| `}o--o{`                           | 1.9 / 16.1 / 62.1 | 0.9 / 4.2 / 40.1 |                     |                     |
+| `}\|..\|{`                         | 3.9 / 9.5 / 52.7  | 0.8 / 3.6 / 46.9 |                     |                     |
+| `-x::`                             | 3.7 / 22.5 / 97.5 | 7.5 / 8.2 / 82.9 | 13.7 / 85.3 / 412.4 | 12.5 / 70.2 / 273.0 |
+| `..>1`                             | 10.0 / 9.1 / 41.8 | 7.0 / 3.3 / 26.8 |                     |                     |
+| `a>b--text-->`                     | 8.2 / 9.5 / 62.2  | 5.7 / 3.4 / 42.0 | 8.9 / 51.0 / 220.1  | 4.0 / 36.8 / 156.2  |
+| `\|\|)`                            | 2.4 / 7.5 / 49.6  | 0.5 / 2.7 / 22.2 | 7.7 / 41.2 / 193.9  | 2.9 / 26.0 / 110.7  |
+| `\nsequenceDiagram<-.-`            | 7.9 / 5.6 / 25.3  | 3.0 / 1.4 / 5.9  |                     |                     |
+| `"a\rb"`                           | 3.1 / 12.1 / 49.0 | 0.6 / 2.8 / 22.8 |                     |                     |
+| `"a\n`                             | 2.0 / 9.4 / 44.3  | 0.1 / 0.6 / 2.2  |                     |                     |
+| `["q"]`                            | 3.9 / 4.7 / 24.1  | 0.4 / 1.5 / 8.6  |                     |                     |
+| `\ngitGraph-- a \t-->`             | 3.9 / 5.4 / 41.2  | 0.7 / 3.1 / 26.8 | 6.0 / 40.0 / 175.0  | 4.9 / 26.5 / 110.4  |
+| `\nC -->\|label\| D`               | 13.3 / 6.8 / 34.4 | 3.0 / 2.8 / 9.4  |                     |                     |
+| `-->>`                             | 1.4 / 5.8 / 32.1  | 3.7 / 2.2 / 15.7 |                     |                     |
+| `\nstyle a fill:#f9f,stroke:#333;` | 2.0 / 4.1 / 38.6  | 4.0 / 5.4 / 26.3 | 8.2 / 39.4 / 161.3  | 4.2 / 24.0 / 107.0  |
+| `\nA[Start] --> B{Is it?}`         | 8.8 / 5.6 / 29.9  | 0.5 / 1.9 / 9.8  |                     |                     |
+| `\nA & B --> C & D`                | 3.0 / 5.2 / 40.0  | 0.5 / 2.3 / 14.3 | 4.8 / 40.5 / 157.5  | 2.7 / 24.2 / 111.0  |
+| `\nA ==>\|thick\| B`               | 3.0 / 6.1 / 34.6  | 0.5 / 1.8 / 9.8  |                     |                     |
+| `\nstyle a x `                     | 2.1 / 3.8 / 22.7  | 0.4 / 1.4 / 5.8  |                     |                     |
+
+From 256k to 1M, ours takes 3.9x to 4.8x the time for 4x the text, and Prism takes 3.9x to 4.6x.
+Ours is slower than Prism on these units by a constant factor (the `"a\n` unit the most, at
+20x Prism's few milliseconds), but not slower in how it grows.
 Hand-probed mixes of the other openers (comments
 with strings and labels, unclosed strings, brackets and texts, style lines with quotes or `|`,
 inter-arrow labels with comments, labels or strings) are linear.
@@ -123,7 +151,7 @@ inter-arrow labels with comments, labels or strings) are linear.
 ## Speed
 
 From `scripts/check-language.ts mermaid`, on 223 corpus files (732k characters):
-`{"coldMs":{"ours":105.1,"prism":38.7},"warmMs":{"ours":28.9,"prism":18.2},"warmRatio":1.59}`
+`{"coldMs":{"ours":59.6,"prism":26.3},"warmMs":{"ours":25.3,"prism":16.4},"warmRatio":1.55}`
 (1.36 to 1.93 over the runs on this machine, which other jobs share).
 
 ## For a reviewer
@@ -140,3 +168,8 @@ From `scripts/check-language.ts mermaid`, on 223 corpus files (732k characters):
   `label` (a `|` at the very start) is handled before it, as it depends on `from`.
 - The cascades above make ours about 25% slower than a version without the memo on those inputs
   (the memo's bookkeeping), in exchange for the linear `-||-- a"b -->` family.
+- `note (?:left|right)[ \t]+of` needs a blank before `of` (`t > r` in `keywordI`): the pieces
+  `\nnote leftof A` and `\nnote rightof` catch a version without that check (both are plain text
+  in Prism). The `q > e` check before `end`'s `note` has no such piece, because removing it changes
+  nothing: `nameAt` takes the whole `[\w$-]` run, so `endnote` is a different name from `end`. When
+  the name is `end`, the character after it is not a word character, so `note` cannot start there.

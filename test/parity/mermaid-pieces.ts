@@ -302,6 +302,14 @@ export const PIECES = [
   "\nnote right ofx",
   "\nnote overx",
   "\nnote left",
+  // `of` right after the side (no blank between them) and `note` right after `end`: no keyword
+  "\nnote leftof A",
+  "\nnote rightof",
+  "\nnote right",
+  "\nendnote",
+  "of",
+  " of",
+  "left",
   "\nnote",
   // case folding without `u`: only ASCII letters fold (U+017F is no s, U+212A no k)
   "\n\u017ftate",
