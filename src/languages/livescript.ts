@@ -49,12 +49,24 @@ function firstAccepted(
   name: string,
   ok: (text: string, q: number) => boolean,
 ): number {
-  return memoized(memo(text, name), p, (k) => {
+  // the next NEAR characters directly: in a rematch cascade (a call per fragment, hundreds of
+  // thousands of them) the candidate is usually close, and a lookup costs more than looking
+  const first = needle.charCodeAt(0);
+  const end = Math.min(text.length, p + NEAR);
+  for (let q = p; q < end; q++)
+    if (text.charCodeAt(q) === first && text.startsWith(needle, q) && ok(text, q)) return q;
+  if (end >= text.length) return -1;
+  return memoized(memo(text, name), end, (k) => {
     const q = nextOccurrence(text, needle, k);
     if (q < 0) return { done: -1 };
     return ok(text, q) ? { done: q } : q + 1;
   });
 }
+
+/** Characters searched directly before a search looks up (see {@link firstAccepted}). */
+const NEAR = 32;
+
+const SHORT: [root: string, offset: number] = ["", 0];
 
 /** Accepted candidates of a text, by name: built once per text (see {@link firstAcceptedIn}). */
 const acceptedTables = new WeakMap<TextIndex, Map<string, Int32Array>>();
@@ -76,7 +88,9 @@ function firstAcceptedIn(
   ok: (text: string, q: number) => boolean,
   length: number,
 ): number {
-  const [root, offset] = located(text);
+  // a short fragment directly (looking up costs more there: rematch cascades make hundreds of
+  // thousands of them); its end bounds the scan
+  const [root, offset] = text.length < INDEX_MIN_LENGTH ? SHORT : located(text);
   const index = root.length >= INDEX_MIN_LENGTH ? indexOf(root) : undefined;
   if (!index) {
     for (let q = text.indexOf(needle, p); q >= 0; q = text.indexOf(needle, q + 1))
@@ -144,7 +158,19 @@ const hashComment: Matcher = (text, from) => {
  */
 function quoteClose(text: string, p: number, q: number, name: string): number {
   const n = text.length;
-  return memoized(memo(text, name), p, (k) => {
+  // a short body directly (most of them): no memo to make
+  const end = Math.min(n, p + NEAR);
+  let j = p;
+  while (j < end) {
+    const c = text.charCodeAt(j);
+    if (c === q) return j;
+    if (c === BACKSLASH) {
+      if (j + 1 >= n) return -1;
+      j += 2;
+    } else j++;
+  }
+  if (j >= n) return -1;
+  return memoized(memo(text, name), j, (k) => {
     if (k >= n) return { done: -1 };
     const c = text.charCodeAt(k);
     if (c === q) return { done: k };
@@ -197,18 +223,16 @@ function interpolatedEnd(text: string, q: number): number {
   return k >= 0 && at(text, k + 1) !== DQUOTE ? k + 1 : -1;
 }
 
+/** An opening `"` at `q` (not the first character) that starts a match. */
+const opensInterpolated = (t: string, q: number) =>
+  t.charCodeAt(q - 1) !== DQUOTE && interpolatedEnd(t, q) >= 0;
+
 const interpolatedString: Matcher = (text, from) => {
   if (from === 0 && text.charCodeAt(0) === DQUOTE) {
     const e = interpolatedEnd(text, 0);
     if (e >= 0) return { index: 0, length: e };
   }
-  const q = firstAccepted(
-    text,
-    from + 1,
-    '"',
-    "livescript-interpolated-start",
-    (t, q) => t.charCodeAt(q - 1) !== DQUOTE && interpolatedEnd(t, q) >= 0,
-  );
+  const q = firstAccepted(text, from + 1, '"', "livescript-interpolated-start", opensInterpolated);
   return q < 0 ? null : { index: q, length: interpolatedEnd(text, q) - q };
 };
 
@@ -277,14 +301,10 @@ function singleQuotedEnd(text: string, q: number): number {
   return k >= 0 ? k + 1 : -1;
 }
 
+const opensSingle = (t: string, q: number) => singleQuotedEnd(t, q) >= 0;
+
 const singleQuoted: Matcher = (text, from) => {
-  const q = firstAccepted(
-    text,
-    from,
-    "'",
-    "livescript-single-start",
-    (t, q) => singleQuotedEnd(t, q) >= 0,
-  );
+  const q = firstAccepted(text, from, "'", "livescript-single-start", opensSingle);
   return q < 0 ? null : { index: q, length: singleQuotedEnd(text, q) - q };
 };
 
@@ -309,20 +329,15 @@ function wordRunEnd(text: string, k: number): number {
   );
 }
 
+const startsWord = (t: string, q: number) => q + 1 < t.length && !isWordStop(t.charCodeAt(q + 1));
+
 /**
  * `string[2]`: `\\[^\s,;\])}]+`: a backslash word. A `\` followed by a stop character is none:
  * found by lookup on the text the fragment is part of, as is the word's end (a cascade of
  * rematches searches the same words again).
  */
 const backslashWord: Matcher = (text, from) => {
-  const q = firstAcceptedIn(
-    text,
-    from,
-    "\\",
-    "livescript-backslash-start",
-    (t, q) => q + 1 < t.length && !isWordStop(t.charCodeAt(q + 1)),
-    2,
-  );
+  const q = firstAcceptedIn(text, from, "\\", "livescript-backslash-start", startsWord, 2);
   if (q < 0) return null;
   // a short word in the fragment directly; a long one by its end on the whole text (memoized)
   const n = text.length;
@@ -429,15 +444,11 @@ function doubleSlashEnd(text: string, q: number): number {
     : -1;
 }
 
+const opensDoubleSlash = (t: string, q: number) => doubleSlashEnd(t, q) >= 0;
+
 /** `regex[0]` (greedy): `\/\/(?:…|(?!\/\/)[^\\\[])+\/\/[gimyu]{0,5}` */
 const doubleSlashRegex: Matcher = (text, from) => {
-  const q = firstAccepted(
-    text,
-    from,
-    "//",
-    "livescript-regex-double-start",
-    (t, q) => doubleSlashEnd(t, q) >= 0,
-  );
+  const q = firstAccepted(text, from, "//", "livescript-regex-double-start", opensDoubleSlash);
   return q < 0 ? null : { index: q, length: doubleSlashEnd(text, q) - q };
 };
 
@@ -447,15 +458,11 @@ function slashEnd(text: string, q: number): number {
   return s > q + 1 && at(text, s) === SLASH ? flagsEnd(text, s + 1) : -1;
 }
 
+const opensSlash = (t: string, q: number) => slashEnd(t, q) >= 0;
+
 /** `regex[1]` (greedy): `\/(?:…|[^/\\\r\n\[])+\/[gimyu]{0,5}` */
 const slashRegex: Matcher = (text, from) => {
-  const q = firstAccepted(
-    text,
-    from,
-    "/",
-    "livescript-regex-single-start",
-    (t, q) => slashEnd(t, q) >= 0,
-  );
+  const q = firstAccepted(text, from, "/", "livescript-regex-single-start", opensSlash);
   return q < 0 ? null : { index: q, length: slashEnd(text, q) - q };
 };
 

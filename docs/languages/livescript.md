@@ -71,22 +71,25 @@ No shared file changed apart from `registry.ts` (generated).
 Each planted alone in a copy of `livescript.ts` (`cp` before, restored from the copy, `cmp`
 after), then `test/parity/livescript.test.ts` run (matchers and tokens):
 
-| Bug                                                                                   | Caught by                                                       |
-| ------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| `"""` string: no `(?!")` after the close (backtracking / lookahead)                   | `interpolated-string[0]`, random tokens (all three kinds)       |
-| keyword lookbehind: a word at `from` (> 0) accepted without a line start (lookbehind) | `keyword[0]`, `keyword-operator[0]`, `boolean[0]`               |
-| regex `\\.`: only `\n` refused after `\` (`\r`, U+2028 taken; line terminators)       | `regex[0]`, `regex[1]`, random tokens (all three kinds)         |
-| number suffix `[a-z]` without `i` (case folding)                                      | `number[0]`, random tokens (all three kinds)                    |
-| regex class: U+2028 stops `[…]` (line-terminator rule)                                | `regex[0]`, `regex[1]`, random tokens (all three kinds)         |
-| argument: `.&.` not refused (lookahead in the lookbehind)                             | `argument[0]`, random tokens, real files                        |
-| interpolated-string: the opening `"` allowed at `from` (> 0) (lookbehind edge)        | `interpolated-string[0]`, random tokens                         |
-| variable: `-` followed by an upper-case letter taken (case rule)                      | `variable[0]` (after adding `"#a-B"` and others), random tokens |
-| single and double quotes share a memo name                                            | long runs of escapes (the test added for it), first: survived   |
-| the two regex body scans share a memo name                                            | long runs of escapes                                            |
-| `'''` and `"""` scans share a memo name                                               | long runs of escapes, real files                                |
-| fragment lookup: a candidate past the fragment's end taken                            | long random input, long runs of escapes, real files             |
-| fragment lookup: searched from one before `p`                                         | survived: equivalent (see below)                                |
-| the next-start memos of `'` and `"` (or `\` and `#`) share a name                     | survived: equivalent (see below)                                |
+| Bug                                                                                   | Caught by                                                        |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `"""` string: no `(?!")` after the close (backtracking / lookahead)                   | `interpolated-string[0]`, random tokens (all three kinds)        |
+| keyword lookbehind: a word at `from` (> 0) accepted without a line start (lookbehind) | `keyword[0]`, `keyword-operator[0]`, `boolean[0]`                |
+| regex `\\.`: only `\n` refused after `\` (`\r`, U+2028 taken; line terminators)       | `regex[0]`, `regex[1]`, random tokens (all three kinds)          |
+| number suffix `[a-z]` without `i` (case folding)                                      | `number[0]`, random tokens (all three kinds)                     |
+| regex class: U+2028 stops `[…]` (line-terminator rule)                                | `regex[0]`, `regex[1]`, random tokens (all three kinds)          |
+| argument: `.&.` not refused (lookahead in the lookbehind)                             | `argument[0]`, random tokens, real files                         |
+| interpolated-string: the opening `"` allowed at `from` (> 0) (lookbehind edge)        | `interpolated-string[0]`, random tokens                          |
+| variable: `-` followed by an upper-case letter taken (case rule)                      | `variable[0]` (after adding `"#a-B"` and others), random tokens  |
+| single and double quotes share a memo name                                            | long runs of escapes (the test added for it), first: survived    |
+| the two regex body scans share a memo name                                            | long runs of escapes                                             |
+| `'''` and `"""` scans share a memo name                                               | long runs of escapes, real files                                 |
+| fragment lookup: a candidate past the fragment's end taken                            | long random input, long runs of escapes, real files              |
+| fragment lookup: searched from one before `p`                                         | survived: equivalent (see below)                                 |
+| greedy search: the lookup after the direct 32 characters starts one later             | matcher comparisons (all four greedy), random tokens, real files |
+| quoted body: the memoized scan after the direct 32 characters starts one later        | `interpolated-string[0]`, random tokens, long runs of escapes    |
+| fragment lookup: short-fragment threshold 300 instead of 256                          | survived: equivalent (see below)                                 |
+| the next-start memos of `'` and `"` (or `\` and `#`) share a name                     | survived: equivalent (see below)                                 |
 
 The memo-sharing plant survived at first: the suite's random texts never have a string body of
 more than 64 steps (escapes), where scans are remembered. `test/parity/livescript.test.ts` now
@@ -97,6 +100,10 @@ Equivalent plants: the lookup of a non-greedy pattern's next accepted candidate 
 after `\`, `\` before a word character) starts at `from + 1` (or `from` for `\`); one before that
 is `from` itself, which the engine only passes as 0, where `^` accepts a candidate anyway (checked
 before the lookup); the matcher comparisons run outside a tokenize, where the direct scan is used.
+The short-fragment threshold of `firstAcceptedIn` only chooses between a direct scan of the
+fragment and a lookup in the whole text's table, which give the same candidate (the table holds
+the accepted candidates, and the lookup is bounded by the fragment's end): any threshold is
+correct.
 The next-start memos (`firstAccepted`) record and read positions right after an occurrence of
 their own needle, so two needles of one character never meet at a position.
 
@@ -129,50 +136,85 @@ Prism's rematch cascades, quadratic in ours too (not in the `growth` tests). A g
 that starts in plain text and ends inside a token swallows it, and the earlier patterns run again
 on what is left, where the quotes or slashes now pair differently; the next match does the same,
 to the end of the text, and each greedy pattern after that starts another cascade. The time goes
-to the engine (`matchGrammar`'s list walks and garbage collection: about 80% in profiles), not to
-the matchers, which answer by lookup. Times in ms, the unit repeated to 4k / 16k characters (ours
-from `dist`, best of three, same process):
+to the engine (`matchGrammar`'s list walks and garbage collection: about two thirds in profiles),
+not to the matchers, which answer by lookup. Times in ms, the unit repeated to 4k / 16k characters (ours
+from `dist`, best of three, same process, after the direct scans below; a busy machine, so read
+them as ratios):
 
-| Unit                    | Prism 4k / 16k  | Ours 4k / 16k  |
-| ----------------------- | --------------- | -------------- |
-| `'/`                    | 339.0 / 17333.6 | 158.5 / 2618.6 |
-| `/'`                    | 340.1 / 17201.8 | 144.6 / 2588.9 |
-| `'//`                   | 137.7 / 7976.4  | 63.2 / 1112.6  |
-| `//'`                   | 143.9 / 7849.5  | 61.9 / 1129.0  |
-| `/*"`                   | 105.4 / 2255.0  | 79.1 / 1810.4  |
-| `"/*`                   | 98.7 / 1885.8   | 77.1 / 1567.7  |
-| `'"/`                   | 152.7 / 2932.1  | 173.1 / 3041.0 |
-| `''''"`                 | 98.3 / 1693.3   | 74.9 / 1134.8  |
-| `/a "b/`                | 281.8 / 8400.2  | 162.6 / 2687.3 |
-| `'a // bfunction`       | 6.9 / 287.3     | 4.7 / 57.8     |
-| `"a'b/c//`              | 52.3 / 1045.9   | 45.9 / 787.6   |
-| `//` + line break + `'` | 98.6 / 4136.1   | 46.0 / 790.4   |
-| `/a'`                   | 160.7 / 7362.0  | 69.9 / 1231.0  |
-| `'/a`                   | 161.0 / 7561.6  | 75.1 / 1243.4  |
+| Unit                    | Prism 4k / 16k | Ours 4k / 16k |
+| ----------------------- | -------------- | ------------- |
+| `'/`                    | 307 / 16076    | 72 / 1236     |
+| `/'`                    | 395 / 16628    | 91 / 1392     |
+| `'//`                   | 165 / 7868     | 59 / 650      |
+| `//'`                   | 158 / 7871     | 43 / 867      |
+| `/*"`                   | 106 / 2169     | 61 / 1483     |
+| `"/*`                   | 102 / 2135     | 54 / 1249     |
+| `'"/`                   | 165 / 3023     | 109 / 1665    |
+| `''''"`                 | 97 / 2254      | 52 / 1017     |
+| `/a "b/`                | 295 / 8971     | 126 / 2435    |
+| `'a // bfunction`       | 8 / 353        | 4 / 50        |
+| `"a'b/c//`              | 81 / 1706      | 31 / 655      |
+| `//` + line break + `'` | 132 / 5217     | 48 / 721      |
+| `/a'`                   | 169 / 10182    | 62 / 921      |
+| `'/a`                   | 181 / 9477     | 53 / 962      |
+| `'''"/`                 | 62 / 1204      | 50 / 905      |
+| `"'/`                   | 107 / 1647     | 58 / 1483     |
+| `'''"/*`                | 42 / 644       | 35 / 525      |
+| `"""'"/`                | 26 / 376       | 16 / 263      |
+| `'''"//`                | 37 / 767       | 32 / 556      |
+| `'''"/a`                | 41 / 629       | 36 / 544      |
+| `"""'/`                 | 32 / 632       | 19 / 305      |
+| `'''/`                  | 85 / 4146      | 36 / 607      |
+| `//'''`                 | 58 / 2647      | 20 / 337      |
+| `'''//`                 | 54 / 2606      | 23 / 309      |
+| `/*'''`                 | 58 / 2813      | 20 / 336      |
 
-All tokens identical to Prism's at 1, 2, 3, 7 and 300 repetitions. Ours is faster on all but `'"/`
-(about Prism's time). Linear in both: mixes of `"` and `'` openers alone, `<[` with quotes, `"#{'`, `#"`, `"#`.
+Every unit's tokens are Prism's at 1, 2, 3, 7, 50 and 120 repetitions (`tokens are Obsidian's on
+rematch cascades` in `test/parity/livescript.test.ts` lists them all, with `/a/`). Linear in
+both: mixes of `"` and `'` openers alone, `<[` with quotes, `"#{'`, `#"`, `"#`.
+
+A review found the units from `'''"/` down (a triple quote, or a quote of one kind, with a quote
+of the other kind and a slash) missing from this table, and ours 1.4x to 2x slower than Prism on
+the first seven of them at 16k (`'"/` too, listed then as "about Prism's time"). A profile of
+`'"/` showed why: a cascade calls each matcher hundreds of thousands of times (300k calls of
+`interpolated-string` and of both comments at 4k characters), each on a short fragment or for a
+candidate a few characters on, and the per-call cost was the lookups' (memo handles and step
+closures made per call, a binary search per candidate), not the scans'. Now:
+
+- the greedy searches (`firstAccepted`) look at the next 32 characters directly, and only then
+  look up (memoized from there: the result doesn't depend on where the search started);
+- a quoted body (`quoteClose`) is scanned directly for 32 characters, then memoized from where
+  the direct scan stopped;
+- the comments' and the backslash word's next accepted candidate (`firstAcceptedIn`) is searched
+  directly in a fragment shorter than 256 characters (bounded by the fragment), and looked up in
+  the whole text's table only in a longer one;
+- the candidate tests are functions made once, not per call.
+
+Ours went from about Prism's time or slower to 0.55x to 0.9x of it on those units, and on every
+unit above it is faster than Prism. Each direct step is bounded (32 characters, or a fragment of
+under 256), so the linear `growth` cases stay linear.
 
 The growth search's last report (all five are such cascades; ours ahead of Prism):
 
 | Unit                 | ours 16k (ratio) | Prism 16k (ratio) |
 | -------------------- | ---------------- | ----------------- |
-| `/a/`                | 11773 (18.9x)    | 53344 (49.5x)     |
-| `/[/]/`              | 2692 (18.2x)     | 21336 (49.9x)     |
-| `/[` tab `]/`        | 2494 (15.7x)     | 22695 (51.4x)     |
-| `/a` tab `b/`        | 1977 (15.8x)     | 21196 (50.0x)     |
-| `"a"b"@//\` + `\n//` | 825 (17.8x)      | 1568 (20.4x)      |
+| `/a/`                | 5819 (21.6x)     | 51637 (55.0x)     |
+| `/[` tab `]/`        | 5547 (18.2x)     | 22566 (20.9x)     |
+| `/[/]/`              | 2459 (18.8x)     | 22344 (51.8x)     |
+| `/a` tab `b/`        | 1874 (17.9x)     | 23694 (58.7x)     |
+| `"a"b"@//\` + `\n//` | 587 (17.2x)      | 1004 (16.8x)      |
 
-(An earlier run: `/a/` 8033 ms, 24.4x, against Prism's 50216 ms, 44.1x.)
+(Earlier runs, before the direct scans: `/a/` 11773 ms, 18.9x, and 8033 ms, 24.4x, against
+Prism's 53344 ms and 50216 ms.)
 
 Fixing these needs the engine to stop replaying Prism's passes (a single-pass stage that
 reproduces the cascades' results), as for JSON's `/*/*"a` (AGENTS.md, Known cases).
 
 ## Speed
 
-From `check-language` (150 corpus files, 450k characters), final run: warm ours 38.0 ms, Prism
-31.7 ms (1.20x); cold ours 103.4 ms, Prism 66.0 ms. Earlier runs: warm 34.4 / 31.2 ms (1.10x),
-35.9 / 36.3 ms (0.99x).
+From `check-language` (150 corpus files, 450k characters), final run (after the direct scans):
+warm ours 31.8 ms, Prism 28.7 ms (1.11x); cold ours 87.0 ms, Prism 59.2 ms. Earlier runs (warm):
+38.0 / 31.7 ms (1.20x), 34.4 / 31.2 ms (1.10x), 35.9 / 36.3 ms (0.99x).
 
 ## For a reviewer
 

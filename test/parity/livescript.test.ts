@@ -60,6 +60,49 @@ describe("LiveScript: tokens are Obsidian's on long runs of escapes", () => {
   }, 120_000);
 });
 
+// Prism's rematch cascades (docs/languages/livescript.md, "Growth"): quadratic in both, so not
+// timed, but their tokens must be Prism's at every length (a cascade pairs quotes and slashes
+// differently at each step, and the direct scans give way to lookups past 32 characters).
+const CASCADES = [
+  "'/",
+  "/'",
+  "'//",
+  "//'",
+  '/*"',
+  '"/*',
+  "'\"/",
+  "''''\"",
+  '/a "b/',
+  "'a // bfunction",
+  "\"a'b/c//",
+  "//\n'",
+  "/a'",
+  "'/a",
+  "'''\"/",
+  "\"'/",
+  "'''\"/*",
+  '"""\'"/',
+  "'''\"//",
+  "'''\"/a",
+  '"""\'/',
+  "'''/",
+  "//'''",
+  "'''//",
+  "/*'''",
+  "/a/",
+];
+
+describe("LiveScript: tokens are Obsidian's on rematch cascades", () => {
+  it("each unit repeated", () => {
+    for (const unit of CASCADES)
+      for (const times of [1, 2, 3, 7, 50, 120]) {
+        const text = unit.repeat(times);
+        const r = compareLanguage(text, livescript, "livescript");
+        if (!r.same) expect({ text, tokens: r.ours }).toEqual({ text, tokens: r.theirs });
+      }
+  }, 120_000);
+});
+
 // Inputs where Prism's tokenizing grows quadratically, or where ours did, and ours must stay
 // linear (times in docs/languages/livescript.md, "Growth"). Prism's rematch cascades (a regex
 // swallowing a string, which then pairs its quotes differently) stay quadratic in ours too: they
