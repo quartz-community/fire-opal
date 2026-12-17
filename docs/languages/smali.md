@@ -91,6 +91,11 @@ to 11x on the same). Measured again at 16k → 64k → 256k they grow like Prism
 76; `1dx:Q`: 2.8 → 11 → 64, Prism 1.4 → 6.1 → 47): token-heavy inputs where garbage collection
 grows the time a little faster than linear in both. Timer noise at 6 ms, not superlinear matchers.
 
+A third run under the same load reported three others (`"\n"` repeated at 12.6x, 14 ms;
+``L`a b`;'a'``; a line of `iget`): at 16k → 64k → 256k, `"\n"` is ours 2.7 → 16 → 73, Prism
+1.6 → 7.3 → 49, and ``L`a b`;'a'`` ours 1.8 → 9.3 → 79, Prism 2.2 → 11 → 60: linear like
+Prism. The search's picks change from run to run on a loaded machine; none of them repeats.
+
 Ours memoizes the segment loop (on the fragment: a segment needs its `/` inside it) and the runs
 and backticked names (on the whole text, mapped back). Mixed openers and fragment cutters probed
 by hand are linear in both (16k → 64k, ours / Prism): `"#` 0.4→1.2 / 0.0→0.1, `"\\"` 1.5→8.8 /
