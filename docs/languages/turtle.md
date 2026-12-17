@@ -152,6 +152,10 @@ reports the same cascade with single-line strings and the url opener, at 16k: `<
 triple-quote kind: `x:\,"""a\"` ours 17.8x 314 ms, Prism 35.8x 2,206 ms; `'"""x""` ours 18.8x
 205 ms, Prism 37.3x 1,322 ms.
 
+Found in SPARQL's review (docs/languages/sparql.md), the same in Turtle: `"""<'>` (the url
+`<'>` swallowing a `'` between triple-quoted strings), at 4k → 16k ours 104–109 ms → 1,618–2,655
+ms, Prism 211–265 ms → 9,058–9,842 ms (two runs, load average 11); at 32k ours 9.0 s.
+
 ## Speed
 
 `check-language` (106 files, 2.0 M characters): warm ours 102.4 ms, Prism 87.8 ms (1.17x); cold
