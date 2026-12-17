@@ -167,6 +167,7 @@ import { definition as lang_pug } from "./pug";
 import { definition as lang_qml } from "./qml";
 import { definition as lang_scala } from "./scala";
 import { definition as lang_smarty } from "./smarty";
+import { definition as lang_soy } from "./soy";
 import { definition as lang_stata } from "./stata";
 import { definition as lang_twig } from "./twig";
 import { definition as lang_arduino } from "./arduino";
@@ -338,6 +339,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["qml"], definition: lang_qml },
   { names: ["scala"], definition: lang_scala },
   { names: ["smarty"], definition: lang_smarty },
+  { names: ["soy"], definition: lang_soy },
   { names: ["stata"], definition: lang_stata },
   { names: ["twig"], definition: lang_twig },
   { names: ["arduino", "ino"], definition: lang_arduino },
