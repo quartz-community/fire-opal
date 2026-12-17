@@ -1,0 +1,3 @@
+# No Splunk SPL files on this machine (.spl, .SPL, savedsearches.conf under /nix/store, /usr/share,
+# ~: the only .spl files are Vim's binary spell files) and no RosettaCode language: the corpus is
+# GitHub's files (test/corpus/github.json) and Prism's fixtures.
