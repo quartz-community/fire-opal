@@ -153,7 +153,7 @@ against Prism 2.4 / 1.5 / 2.1 ms (ratio 0.69 / 1.03 / 0.96); after: 2.4 / 1.5 ag
 ms (1.14 / 0.95). The first `check-language` run (before the operator's first-character table,
 machine loaded) reported 5.9 against 2.4 ms (2.46); the corpus is small, so a few milliseconds
 of JIT warm-up decide the ratio. Final `check-language` run: cold 11.5 / 13.0 ms, warm 1.8 / 1.5
-ms (ratio 1.17); its growth search reported only the five re-pairing inputs above. After the second review (the triple-quoted matcher tries only the first start): cold 11.3 / 15.4 ms, warm 1.8 / 1.6 ms (ratio 1.09), the same five growth inputs (its search covers pairs only; the review's triples and quadruples are in the section on swallowed comments).
+ms (ratio 1.17); its growth search reported only the five re-pairing inputs above. After the second review (the triple-quoted matcher tries only the first start): cold 11.3 / 15.4 ms, warm 1.8 / 1.6 ms (ratio 1.09), the same five growth inputs (its search draws 616 random pairs and triples; the review's units are in the section on swallowed comments).
 
 ## For a reviewer
 
