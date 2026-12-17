@@ -37465,5 +37465,656 @@
         "scripts/scr_save.gml"
       ]
     }
+  ],
+  "jolie": [
+    {
+      "repo": "mttbrt/RaftShop",
+      "sha": "c0c5a27dcc84ca1c6295aafbae86cea10d1e59fc",
+      "paths": [
+        "Admin.ol",
+        "Client.ol",
+        "DataManager.ol",
+        "NetworkVisualizer.ol",
+        "Server1.ol",
+        "Server2.ol",
+        "Server3.ol",
+        "Server4.ol",
+        "Server5.ol",
+        "Static/header.iol"
+      ]
+    },
+    {
+      "repo": "jolie/jocker",
+      "sha": "2926655432416c663fda36333cae488edcc107bf",
+      "paths": [
+        "ExampleOrchestrator/APIonWork.ol",
+        "ExampleOrchestrator/TestingDBSystem/ServiceToTest/dependencies.iol",
+        "ExampleOrchestrator/orchestrator.ol",
+        "clients/clientChangesContainer.ol",
+        "clients/clientContainerRestart.ol",
+        "clients/clientCreateNetwork.ol",
+        "clients/clientImageCreate.ol",
+        "clients/clientImageSearch.ol",
+        "clients/clientInspectVolume.ol",
+        "clients/clientNetworkRemove.ol"
+      ]
+    },
+    {
+      "repo": "AGenson/microservises-examples",
+      "sha": "0cc56b8b7754615926ab05836dbf4ff2f9cb05e7",
+      "paths": [
+        "jolie/authenticated/calculator/proxy.iol",
+        "jolie/authenticated/calculator/surface.iol",
+        "jolie/authenticated/circuit_breaker_calculator/proxy.ol",
+        "jolie/circuit_breaker/authenticated_calculator/circuit_breaker.iol",
+        "jolie/circuit_breaker/authenticated_calculator/surface.iol",
+        "jolie/circuit_breaker/calculator/circuit_breaker.ol",
+        "jolie/credentials.iol",
+        "jolie/services/authentificator/authentificator.iol",
+        "jolie/services/calculator/calculator.iol",
+        "jolie/services/calculator/operations.iol"
+      ]
+    },
+    {
+      "repo": "jolie/examples",
+      "sha": "09dc4e26804e4944aeaa7f995c521f077eb2ff1e",
+      "paths": [
+        "01_getting_started/client.ol",
+        "02_basics/9_dynamicparallel/2_temperature_average_advanced/PrivateTemperatureCollectorEndpointInterface.iol",
+        "04_architectural_composition/05_dynamic_embedding/calculator/sub.ol",
+        "04_architectural_composition/06_aggregation/07_protocol_transformation/printer.ol",
+        "06_containers/04_configuring_outputports/interfaces/infoInterface.iol",
+        "Tutorials/roulette/simple-version/Croupier.ol",
+        "v1.10.x/02_basics/8_dynamicbinding/printers/PrinterManagerInterface.ol",
+        "v1.10.x/04_architectural_composition/03_internal_services/01_twice_service/script.ol",
+        "v1.10.x/04_architectural_composition/06_aggregation/07_protocol_transformation/PrinterInterface.ol",
+        "v1.10.x/06_containers/03_passing_configuration_file/client.ol"
+      ]
+    },
+    {
+      "repo": "ShadowOfNight/Rock-Raiders-Reloaded",
+      "sha": "b166a62b45700db387bd1a08ab31b7be95358afc",
+      "paths": [
+        "Data/Levels/BonusLevels/BadConditions/BadConditions.ol",
+        "Data/Levels/BonusLevels/HardLuck/HardLuck.ol",
+        "Data/Levels/BonusLevels/TheRiver/TheRiver.ol",
+        "Data/Levels/GameLevels/Level05/05.ol",
+        "Data/Levels/GameLevels/Level10/10.ol",
+        "Data/Levels/GameLevels/Level15/15.ol",
+        "Data/Levels/GameLevels/Level20/20.ol",
+        "Data/Levels/GameLevels/Level25/25.ol",
+        "Data/Levels/TestLevels/IceLevel/Test.ol",
+        "Data/Levels/TutorialLevels/DefenceTuto_01/DE1.ol"
+      ]
+    },
+    {
+      "repo": "jolie/leonardo",
+      "sha": "fc5294cd94cfa46ec3065110b6063924d385718a",
+      "paths": [
+        "hooks.ol",
+        "internal/hooks/post-response.ol",
+        "internal/hooks/pre-response.ol",
+        "launcher.ol",
+        "main.ol"
+      ]
+    },
+    {
+      "repo": "jolie/release_tools",
+      "sha": "f99cb47927831c37b611de568f623c3efe5d6765",
+      "paths": [
+        "release.ol",
+        "scripts/inst_interface.iol",
+        "scripts/installer.ol",
+        "scripts/nix_installer.ol",
+        "scripts/windows_installer.ol"
+      ]
+    },
+    {
+      "repo": "antbucc/Migration",
+      "sha": "ad6c59b5dd74c98b01e812cd285fa34c743e5387",
+      "paths": [
+        "instructions/client.ol",
+        "instructions/helloservice.ol",
+        "specification/sampleSources/CalculatorInterface.iol",
+        "specification/sampleSources/OperationServiceInterface.iol",
+        "specification/sampleSources/calculator.ol",
+        "specification/sampleSources/client.ol",
+        "specification/sampleSources/subt.ol",
+        "specification/sampleSources/sum.ol"
+      ]
+    },
+    {
+      "repo": "jazzshu/JoChat",
+      "sha": "46b1d458929fbad799c38930e551d10bd46d9422",
+      "paths": [
+        "MonitorInterface.iol",
+        "monitor.ol",
+        "nodo.ol",
+        "nodo_service.ol",
+        "server.ol",
+        "serverInterface.iol"
+      ]
+    },
+    {
+      "repo": "jolie/jounit",
+      "sha": "02e76461cd051faa28711cb8f21f75be68378595",
+      "paths": [
+        "__validator/main_validator.ol",
+        "__validator/public/interfaces/ValidatorInterface.iol",
+        "orchestrator_jo_unit.ol",
+        "public/interfaces/InterfaceAPI.iol",
+        "public/interfaces/orchestratorInterface.iol"
+      ]
+    },
+    {
+      "repo": "jacopoMauro/dm874",
+      "sha": "38c20d4f3d84f0365e676c78aeec97f40174880e",
+      "paths": [
+        "2019/jolie_code_examples/01_hello_world/main.ol",
+        "2019/jolie_code_examples/02_AB_services/common.iol",
+        "2019/jolie_code_examples/02a_semaphore/B_not_working.ol",
+        "2019/jolie_code_examples/02a_semaphore/B_sequential_not_working.ol",
+        "2019/jolie_code_examples/03_embedding_jolie/calculator.iol",
+        "2019/jolie_code_examples/04_embedding_javascript/calculator.iol",
+        "2019/jolie_code_examples/05_embedding_java/main.ol",
+        "2019/jolie_code_examples/06_dynamic_embedding/cloud_server.iol",
+        "2019/jolie_code_examples/07_github/main.ol",
+        "2019/jolie_code_examples/09_web_ajax_exec/client.ol"
+      ]
+    },
+    {
+      "repo": "frademacher/lemma2jolie",
+      "sha": "909d26313196bd5fa693b22716a8d27f908049a0",
+      "paths": ["incorrect_jolie_program.ol", "out/sample-2.ol", "out/sample-3.ol", "out/sample.ol"]
+    },
+    {
+      "repo": "jolie/meta",
+      "sha": "c7a3b1e6ce888245bf943978fcdf1c357739a9e2",
+      "paths": ["jolie.ol"]
+    },
+    {
+      "repo": "sanfo3855/JoUnit",
+      "sha": "0597a485fd071739864875e1bb4bc3b9b3d2c595",
+      "paths": [
+        "__validator/main_validator.ol",
+        "__validator/public/interfaces/ValidatorInterface.iol",
+        "orchestrator_jo_unit.ol",
+        "public/interfaces/InterfaceAPI.iol",
+        "public/interfaces/orchestratorInterface.iol"
+      ]
+    },
+    {
+      "repo": "mmontesi/TinyGrammar-Jolie-Wrapper",
+      "sha": "7cf82029524670e1f3c2ee39699ca8ea47d5888b",
+      "paths": [
+        "TinyGrammarInterfaces.iol",
+        "TinyGrammarService.ol",
+        "google_translate_example.ol",
+        "tinygrammar.ol"
+      ]
+    }
+  ],
+  "sqf": [
+    {
+      "repo": "acemod/ACE3",
+      "sha": "ffed2b60687f1b67b1d3c95d041eea3277c3d11a",
+      "paths": [
+        "addons/advanced_ballistics/XEH_postInit.sqf",
+        "addons/atragmx/functions/fnc_target_speed_assist_timer.sqf",
+        "addons/common/functions/fnc_getVehicleCargo.sqf",
+        "addons/disarming/functions/fnc_eventTargetFinish.sqf",
+        "addons/gestures/XEH_preStart.sqf",
+        "addons/laser/XEH_postInit.sqf",
+        "addons/medical_statemachine/functions/fnc_handleStateInjured.sqf",
+        "addons/movement/functions/fnc_canClimb.sqf",
+        "addons/repair/functions/fnc_doReplaceWheel.sqf",
+        "addons/tripod/functions/fnc_handleScrollWheel.sqf"
+      ]
+    },
+    {
+      "repo": "CBATeam/CBA_A3",
+      "sha": "f5e21ee22d72aefa6322f0f71ef4dae8af510305",
+      "paths": [
+        "addons/accessory/XEH_preInit.sqf",
+        "addons/bitwise/fnc_logBase2.sqf",
+        "addons/common/fnc_getAnimType.sqf",
+        "addons/common/fnc_removeWeaponCargo.sqf",
+        "addons/events/XEH_preInit.sqf",
+        "addons/hashes/fnc_parseYAML.sqf",
+        "addons/optics/fnc_changeCarryHandleOpticClass.sqf",
+        "addons/settings/fnc_gui_setRowEdited.sqf",
+        "addons/strings/fnc_capitalize.sqf",
+        "addons/ui/fnc_preload3DEN.sqf"
+      ]
+    },
+    {
+      "repo": "KillahPotatoes/KP-Liberation",
+      "sha": "d4a31601688ca6e29efb6c7e1862e68a8aa5a233",
+      "paths": [
+        "Missionframework/GREUH/GREUH_config.sqf",
+        "Missionframework/functions/curator/fn_requestZeus.sqf",
+        "Missionframework/functions/fn_getNearbyPlayers.sqf",
+        "Missionframework/functions/fn_spawnCivilians.sqf",
+        "Missionframework/presets/blufor/rhs_usaf_des.sqf",
+        "Missionframework/presets/resistance/apex.sqf",
+        "Missionframework/scripts/client/misc/resupply_manager.sqf",
+        "Missionframework/scripts/fob_templates/default/template7.sqf",
+        "Missionframework/scripts/server/civrep/ignored/altis.sqf",
+        "Missionframework/scripts/server/patrols/manage_one_patrol.sqf"
+      ]
+    },
+    {
+      "repo": "AsYetUntitled/Framework",
+      "sha": "fb77bda7eef635e01a794d7c1f876e914e6b8a8d",
+      "paths": [
+        "Altis_Life.Altis/SpyGlass/endoftheline.sqf",
+        "Altis_Life.Altis/core/actions/fn_ticketAction.sqf",
+        "Altis_Life.Altis/core/cop/fn_licenseCheck.sqf",
+        "Altis_Life.Altis/core/functions/fn_hudSetup.sqf",
+        "Altis_Life.Altis/core/gangs/fn_gangInvitePlayer.sqf",
+        "Altis_Life.Altis/core/medical/fn_medicSirenLights.sqf",
+        "Altis_Life.Altis/core/shops/fn_chopShopSell.sqf",
+        "Altis_Life.Altis/dialog/function/fn_impoundMenu.sqf",
+        "life_hc/MySQL/Housing/fn_fetchPlayerHouses.sqf",
+        "life_server/Functions/Housing/fn_updateHouseTrunk.sqf"
+      ]
+    },
+    {
+      "repo": "ALiVEOS/ALiVE.OS",
+      "sha": "6273ecb657cc589fe7333237b4f1a8ab5576d627",
+      "paths": [
+        "addons/amb_civ_command/XEH_preInit.sqf",
+        "addons/fnc_analysis/tests/test_insertClustersMil.sqf",
+        "addons/main/fnc_reserveWatch.sqf",
+        "addons/mil_ato/tests/test_ato_landing.sqf",
+        "addons/mil_opcom/fnc_hvtEdenChoiceLoad.sqf",
+        "addons/missions/MPScenarios/ALiVE_Erawan_Secret_War.vn_the_bra/fnc/fn_params_teleportAction.sqf",
+        "addons/sup_command/fnc_SCOMCmdrPictureOrder.sqf",
+        "addons/sys_orbatcreator/import/fnc_fsImportFactionList.sqf",
+        "addons/sys_sitrep/fnc_sitrepOnMapEvent.sqf",
+        "addons/x_lib/functions/diagnostics/fnc_timer.sqf"
+      ]
+    },
+    {
+      "repo": "nk3nny/LambsDanger",
+      "sha": "63122df5d9403a52f10bf50198ac75a49f0a3d6b",
+      "paths": [
+        "addons/danger/XEH_postInit.sqf",
+        "addons/danger/functions/fnc_brainAdjust.sqf",
+        "addons/danger/functions/fnc_tacticsCQB.sqf",
+        "addons/main/XEH_preStart.sqf",
+        "addons/main/functions/UnitAction/fnc_doDodge.sqf",
+        "addons/main/functions/debug/fnc_debugLog.sqf",
+        "addons/main/functions/fnc_findNearbyFriendlies.sqf",
+        "addons/wp/XEH_postInit.sqf",
+        "addons/wp/functions/ZEN/fnc_setArtilleryRegister.sqf",
+        "addons/wp/functions/fnc_taskAssault.sqf"
+      ]
+    },
+    {
+      "repo": "zen-mod/ZEN",
+      "sha": "f1383b6b894ac0fe8f63d6e27c27d4b8fbba910e",
+      "paths": [
+        "addons/ai/XEH_postInit.sqf",
+        "addons/attributes/functions/fnc_gui_waypoint.sqf",
+        "addons/common/functions/fnc_deserializeInventory.sqf",
+        "addons/common/functions/fnc_serializeObjects.sqf",
+        "addons/context_actions/functions/fnc_setBehaviour.sqf",
+        "addons/doors/XEH_preStart.sqf",
+        "addons/garage/functions/fnc_populateLists.sqf",
+        "addons/modules/functions/fnc_gui_damageBuildings.sqf",
+        "addons/modules/functions/fnc_moduleSpawnCarrier.sqf",
+        "addons/selection_presets/functions/fnc_handleSettingChanged.sqf"
+      ]
+    },
+    {
+      "repo": "Sparker95/Vindicta",
+      "sha": "ee4f0a33c56740c9de193ea0bc9c2f86079c26ee",
+      "paths": [
+        "MarkupMission.Malden/data.sqf",
+        "src/AI/Group/ActionGroupPatrol.sqf",
+        "src/CivilianPresence/CivPresenceMgr.sqf",
+        "src/JeroenArsenal/JNA/fn_arsenal_getEmptyArray.sqf",
+        "src/OOP_Light/testNamespace.sqf",
+        "src/Templates/Loadouts/Arma3_CSAT/CSAT/init.sqf",
+        "src/Templates/Loadouts/GM_WestGer/WestGer_Police/GM_WG_PoliceOfficer.sqf",
+        "src/Templates/Loadouts/RHS_BWMOD/BW_Fleck/BW_Fleck_marksman.sqf",
+        "src/Templates/Loadouts/RHS_HIDF/HIDF/HIDF_SL.sqf",
+        "src/Templates/fn_convertTemplateClassNamesToNumbers.sqf"
+      ]
+    },
+    {
+      "repo": "A3Wasteland/ArmA3_Wasteland.Altis",
+      "sha": "1a8c33999bd7de2ecfe00d9efa31a0d786ac0394",
+      "paths": [
+        "addons/CHVD/fn_addonInit.sqf",
+        "addons/parking/pp_interact_functions.sqf",
+        "client/actions/start.sqf",
+        "client/functions/getFullMove.sqf",
+        "client/items/beacon/can_pack.sqf",
+        "client/systems/generalStore/sellInfo.sqf",
+        "persistence/client/players/applyPlayerInfo.sqf",
+        "persistence/server/world/fn_secureDelObj.sqf",
+        "server/functions/fn_removeFromPairs.sqf",
+        "server/missions/factoryMethods/attemptCompileMissions.sqf"
+      ]
+    },
+    {
+      "repo": "auQuiksilver/Apex-Framework",
+      "sha": "a1edd0066894f39782baeedfd65a4c3b312b4036",
+      "paths": [
+        "@Apex_cfg/arsenal.sqf",
+        "Apex_framework.terrain/code/config/QS_data_tracers.sqf",
+        "Apex_framework.terrain/code/config/hqCompositions/tropic/QS_composition8.sqf",
+        "Apex_framework.terrain/code/functions/fn_aoMortarPit.sqf",
+        "Apex_framework.terrain/code/functions/fn_clientEventHitPart.sqf",
+        "Apex_framework.terrain/code/functions/fn_clientInteractRecruit.sqf",
+        "Apex_framework.terrain/code/functions/fn_clientVehicleService.sqf",
+        "Apex_framework.terrain/code/functions/fn_feedbackSuffocatingOut.sqf",
+        "Apex_framework.terrain/code/functions/fn_isWreckable.sqf",
+        "Apex_framework.terrain/code/functions/fn_showNotification.sqf"
+      ]
+    },
+    {
+      "repo": "Xeno69/Domination",
+      "sha": "dfbd2377dee08953f9f075a8c97292c69a318a80",
+      "paths": [
+        "@InterceptDB/domination.sqf",
+        "co30_Domination.Altis/client/fn_chopper_welcome2.sqf",
+        "co30_Domination.Altis/client/fn_stocbike.sqf",
+        "co30_Domination.Altis/common/fn_isflatempty.sqf",
+        "co30_Domination.Altis/init/mt_bonus_vec_ar_spe.sqf",
+        "co30_Domination.Altis/missions/m/x_m5.sqf",
+        "co30_Domination.Altis/missions/ma3m/x_m45.sqf",
+        "co30_Domination.Altis/missions/moa/x_m12.sqf",
+        "co30_Domination.Altis/scripts/fn_LowGear_Init.sqf",
+        "co30_Domination.Altis/server/fn_handledeadvec.sqf"
+      ]
+    },
+    {
+      "repo": "A3Antistasi/A3-Antistasi",
+      "sha": "ff7c1afe0e60d91e4ab83021fa79e12a01d2ea9b",
+      "paths": [
+        "A3-Antistasi/AI/AAFKilledEH.sqf",
+        "A3-Antistasi/CREATE/CIVinit.sqf",
+        "A3-Antistasi/JeroenArsenal/JNG/fn_garage.sqf",
+        "A3-Antistasi/Municion/arsenalManage.sqf",
+        "A3-Antistasi/Scripts/UPSMON/COMMON/Core/fnc/UPSMON_SN_EHHIT.sqf",
+        "A3-Antistasi/Scripts/UPSMON/COMMON/Params/fnc/UPSMON_GetRespawntime.sqf",
+        "A3-Antistasi/Scripts/UPSMON/COMMON/unit/fnc/UPSMON_getequipment.sqf",
+        "A3-Antistasi/Scripts/UPSMON/MODULES/FORTIFY/Fnc/UPSMON_SpawninBuildings.sqf",
+        "A3-Antistasi/Scripts/UPSMON/MON_artillery_add.sqf",
+        "A3-Antistasi/initGarrisons.sqf"
+      ]
+    },
+    {
+      "repo": "tbox1911/Liberation-RX",
+      "sha": "54d4c4c2e2e4a9afd82c6cb3c1f185d0227542f8",
+      "paths": [
+        "core.liberation/GREUH/GREUH_config.sqf",
+        "core.liberation/addons/LARs/mod/filter_SOG.sqf",
+        "core.liberation/addons/VAM/RPT_init_static.sqf",
+        "core.liberation/mod_template/A3_OPF/classnames_transport.sqf",
+        "core.liberation/scripts/client/actions/do_squad.sqf",
+        "core.liberation/scripts/client/remotecall/remote_call_tunnel_success.sqf",
+        "core.liberation/scripts/server/a3w/scripts/F_createCustomGroup.sqf",
+        "core.liberation/scripts/server/patrols/manage_one_civilian_patrol.sqf",
+        "core.liberation/scripts/shared/functions/F_adaptiveOpforFactor.sqf",
+        "core.liberation/scripts/shared/functions/F_itemIsInClass.sqf"
+      ]
+    },
+    {
+      "repo": "Defent/DMS_Exile",
+      "sha": "1d7cf6accbe44436d3dd59101d8caeb8f49164ef",
+      "paths": [
+        "@ExileServer/addons/a3_dms/config.sqf",
+        "@ExileServer/addons/a3_dms/map_configs/malden_config.sqf",
+        "@ExileServer/addons/a3_dms/missions/bandit/cardealer.sqf",
+        "@ExileServer/addons/a3_dms/missions/bandit/nedguns1_mission.sqf",
+        "@ExileServer/addons/a3_dms/missions/bandit/testmission.sqf",
+        "@ExileServer/addons/a3_dms/objects/nedmed1_objects.sqf",
+        "@ExileServer/addons/a3_dms/scripts/fn_CleanUp.sqf",
+        "@ExileServer/addons/a3_dms/scripts/fn_GetEmptySeats.sqf",
+        "@ExileServer/addons/a3_dms/scripts/fn_IsValidPosition.sqf",
+        "@ExileServer/addons/a3_dms/scripts/fn_SelectRandomVal.sqf"
+      ]
+    },
+    {
+      "repo": "KAT-Advanced-Medical/KAM",
+      "sha": "e164ae2e6d146897f93364b4c5083e8e3b17655d",
+      "paths": [
+        "addons/airway/XEH_postInit.sqf",
+        "addons/breathing/functions/fnc_handleBreathingConditions.sqf",
+        "addons/chemical/functions/fnc_changeGasMaskFilter.sqf",
+        "addons/chemical/functions/fnc_treatmentAdvanced_AtnaaLocal.sqf",
+        "addons/circulation/functions/fnc_cprSuccess.sqf",
+        "addons/gui/functions/fnc_menuPFH.sqf",
+        "addons/misc/functions/fnc_conditionSecondChance.sqf",
+        "addons/pharma/functions/fnc_applyIV.sqf",
+        "addons/pharma/functions/fnc_treatmentAdvanced_TXALocal.sqf",
+        "addons/surgery/functions/fnc_pericardialTap.sqf"
+      ]
+    }
+  ],
+  "squirrel": [
+    {
+      "repo": "R2Northstar/Northstar",
+      "sha": "08da1694f9c95b7b087dc8600633996b2226b8cc",
+      "paths": [
+        "mods/Northstar.Client/mod/scripts/vscripts/cl_northstar_client_init.nut",
+        "mods/Northstar.Client/mod/scripts/vscripts/ui/menu_match_settings.nut",
+        "mods/Northstar.Client/mod/scripts/vscripts/ui/menu_stats_utility.nut",
+        "mods/Northstar.Custom/mod/scripts/vscripts/gamemodes/sh_gamemode_hidden.nut",
+        "mods/Northstar.CustomServers/mod/scripts/vscripts/class/CHardPointEntity.nut",
+        "mods/Northstar.CustomServers/mod/scripts/vscripts/gamemodes/_gamemode_lts.nut",
+        "mods/Northstar.CustomServers/mod/scripts/vscripts/mp/_loadout_crate.nut",
+        "mods/Northstar.CustomServers/mod/scripts/vscripts/mp/levels/mp_black_water_canal.nut",
+        "mods/Northstar.CustomServers/mod/scripts/vscripts/mp/levels/mp_glitch_fd.nut",
+        "mods/Northstar.CustomServers/mod/scripts/vscripts/mp/levels/mp_rise_fd.nut"
+      ]
+    },
+    {
+      "repo": "shabbywu/Battle-Brothers-CN",
+      "sha": "b08ddd163da0f901cb9f62bdfe1e771aa80d2fee",
+      "paths": [
+        "zh_CN.UTF-8/json/mods/reforged/mod_reforged/actor_tooltip_functions.nut",
+        "zh_CN.UTF-8/json/mods/reforged/mod_reforged/hooks/skills/effects/gruesome_feast_effect.nut",
+        "zh_CN.UTF-8/json/mods/reforged/scripts/skills/actives/rf_swordmaster_stance_meisterhau_skill.nut",
+        "zh_CN.UTF-8/json/scripts/contracts/contracts/discover_location_contract.nut",
+        "zh_CN.UTF-8/json/scripts/entity/world/settlements/situations/local_holiday_situation.nut",
+        "zh_CN.UTF-8/json/scripts/events/events/dlc8/something_in_barn_event.nut",
+        "zh_CN.UTF-8/json/scripts/items/armor/leather_wraps.nut",
+        "zh_CN.UTF-8/json/scripts/items/misc/ghoul_teeth_item.nut",
+        "zh_CN.UTF-8/json/scripts/items/weapons/winged_mace.nut",
+        "zh_CN.UTF-8/json/scripts/skills/backgrounds/slave_southern_background.nut"
+      ]
+    },
+    {
+      "repo": "gszabi99/War-Thunder-Datamine",
+      "sha": "c49933cfba27eccb129eb33be55543c4c1936a39",
+      "paths": [
+        "gui.vromfs.bin_u/daeditor/addimportdialog.nut",
+        "gui.vromfs.bin_u/globalscripts/dirtywords/dirtywordsrussian.nut",
+        "gui.vromfs.bin_u/reactivegui/globals/darg_library.nut",
+        "gui.vromfs.bin_u/reactivegui/planehmds/hmdstrikerhmd.nut",
+        "gui.vromfs.bin_u/scripts/bigquery/bigqueryclient.nut",
+        "gui.vromfs.bin_u/scripts/debriefing/debriefingconsts.nut",
+        "gui.vromfs.bin_u/scripts/items/itemsclasses/itemchest.nut",
+        "gui.vromfs.bin_u/scripts/onlineshop/entitlementsinfo.nut",
+        "gui.vromfs.bin_u/scripts/sqdagui/guibhv/bhvhovernavigator.nut",
+        "gui.vromfs.bin_u/scripts/warbonds/warbondawardtype.nut"
+      ]
+    },
+    {
+      "repo": "p2r3/HTTPortal",
+      "sha": "a70a1c7bdcf1cfae8fce748a6cfe580d51a0e814",
+      "paths": [
+        "scripts/vscripts/domtypes.nut",
+        "scripts/vscripts/mapspawn.nut",
+        "scripts/vscripts/ppmod.nut",
+        "scripts/vscripts/sl_httportal.nut"
+      ]
+    },
+    {
+      "repo": "CafeFPS/r5_flowstate",
+      "sha": "23b93222f27192757c070f5c3d43be0fa709e638",
+      "paths": [
+        "vscripts/_settings.nut",
+        "vscripts/gamemodes/fs_duckhunt/cl_gamemode_duckhunt.nut",
+        "vscripts/mp/_loot_ticks.nut",
+        "vscripts/mp/levels/mp_rr_olympus_common.nut",
+        "vscripts/sh_dev_utility.nut",
+        "vscripts/ui/combo_buttons.nut",
+        "vscripts/ui/menu_dialog.nut",
+        "vscripts/ui/panel_controls_pc.nut",
+        "vscripts/weapons/mp_ability_crypto_drone_emp.nut",
+        "vscripts/weapons/mp_weapon_grenade_emp.nut"
+      ]
+    },
+    {
+      "repo": "flashcarts/flashcard-archive",
+      "sha": "50d8dc288f68648f738e869214eb9dd9981ca813",
+      "paths": [
+        "archive/DS-Xtreme/DS-Xtreme_FWUpdate_v1.1.2-fixed/COPY TO EMPTY DS-X/skin/OS.1.0/scripts/ColorEffect.nut",
+        "archive/DS-Xtreme/DS-Xtreme_FWUpdate_v1.1.2-fixed/COPY TO EMPTY DS-X/skin/OS.1.0/scripts/PulseFadeEffect.nut",
+        "archive/DS-Xtreme/DS-Xtreme_FWUpdate_v1.1.2-fixed/COPY TO EMPTY DS-X/skin/default/scripts/ColorEffect.nut",
+        "archive/DS-Xtreme/DS-Xtreme_FWUpdate_v1.1.2-fixed/COPY TO EMPTY DS-X/skin/default/scripts/PulseFadeEffect.nut",
+        "archive/DS-Xtreme/DS-Xtreme_FWUpdate_v1.1.2-fixed/COPY TO EMPTY DS-X/skin/default/scripts/Scrollbar.nut",
+        "archive/DS-Xtreme/DS-Xtreme_FWUpdate_v1.1.2-fixed/COPY TO EMPTY DS-X/skinapps/Calculator/scripts/Calculator.nut",
+        "archive/DS-Xtreme/DS-Xtreme_FWUpdate_v1.1.2-fixed/COPY TO EMPTY DS-X/skinapps/Calculator/scripts/Operand.nut",
+        "archive/DS-Xtreme/DS-Xtreme_FWUpdate_v1.1.2-fixed/COPY TO EMPTY DS-X/skinapps/Calculator/scripts/Operand3.nut",
+        "archive/DS-Xtreme/DS-Xtreme_FWUpdate_v1.1.2-fixed/COPY TO EMPTY DS-X/skinapps/Sudoku/scripts/KeyboardInit.nut",
+        "archive/DS-Xtreme/DS-Xtreme_FWUpdate_v1.1.2-fixed/COPY TO EMPTY DS-X/skinapps/Sudoku/scripts/SudokuLogic.nut"
+      ]
+    },
+    {
+      "repo": "Purple-CSGO/CSGO-Config-Presets",
+      "sha": "60c9d0921a4954001b2ba4337a9c3038f89e3a5b",
+      "paths": ["practiceExt.nut"]
+    },
+    {
+      "repo": "Portal-2-Multiplayer-Mod/Portal-2-Multiplayer-Mod",
+      "sha": "09a0c11a481712c3d1d0ae8106d63b35a67e8314",
+      "paths": [
+        "mapmaking/#mapsupport_template.nut",
+        "src/ModFiles/Portal 2/install_dlc/scripts/vscripts/multiplayermod/cc/restartlevel.nut",
+        "src/ModFiles/Portal 2/install_dlc/scripts/vscripts/multiplayermod/hooks.nut",
+        "src/ModFiles/Portal 2/install_dlc/scripts/vscripts/multiplayermod/mapsupport/standard/mp_coop_paint_conversion.nut",
+        "src/ModFiles/Portal 2/install_dlc/scripts/vscripts/multiplayermod/mapsupport/standard/sp_a1_intro4.nut",
+        "src/ModFiles/Portal 2/install_dlc/scripts/vscripts/multiplayermod/mapsupport/standard/sp_a2_bts5.nut",
+        "src/ModFiles/Portal 2/install_dlc/scripts/vscripts/multiplayermod/mapsupport/standard/sp_a2_laser_relays.nut",
+        "src/ModFiles/Portal 2/install_dlc/scripts/vscripts/multiplayermod/mapsupport/standard/sp_a3_00.nut",
+        "src/ModFiles/Portal 2/install_dlc/scripts/vscripts/multiplayermod/mapsupport/standard/sp_a4_finale1.nut",
+        "src/ModFiles/Portal 2/install_dlc/scripts/vscripts/multiplayermod/mapsupport/standard/sp_a4_tb_intro.nut"
+      ]
+    },
+    {
+      "repo": "R2Northstar/NorthstarMods",
+      "sha": "426ce10ac4bcd25df9e52442dc77598ec035bce6",
+      "paths": [
+        "Northstar.Client/mod/scripts/vscripts/cl_northstar_client_init.nut",
+        "Northstar.Client/mod/scripts/vscripts/ui/menu_match_settings.nut",
+        "Northstar.Client/mod/scripts/vscripts/ui/menu_stats_utility.nut",
+        "Northstar.Custom/mod/scripts/vscripts/gamemodes/sh_gamemode_hidden.nut",
+        "Northstar.CustomServers/mod/scripts/vscripts/class/CHardPointEntity.nut",
+        "Northstar.CustomServers/mod/scripts/vscripts/gamemodes/_gamemode_lts.nut",
+        "Northstar.CustomServers/mod/scripts/vscripts/mp/_loadout_crate.nut",
+        "Northstar.CustomServers/mod/scripts/vscripts/mp/levels/mp_black_water_canal.nut",
+        "Northstar.CustomServers/mod/scripts/vscripts/mp/levels/mp_glitch_fd.nut",
+        "Northstar.CustomServers/mod/scripts/vscripts/mp/levels/mp_rise_fd.nut"
+      ]
+    },
+    {
+      "repo": "Mauler125/scripts_r5",
+      "sha": "fe045c703a44e31c3bc46fcbe702d21fb55f8269",
+      "paths": [
+        "vscripts/_settings.nut",
+        "vscripts/gamemodes/custom_tdm/_gamemode_custom_tdm.nut",
+        "vscripts/mp/levels/cl_mp_rr_canyonlands_64k_x_64k.nut",
+        "vscripts/mp/sh_quips.nut",
+        "vscripts/ui/CustomLobby/panel_visibility.nut",
+        "vscripts/ui/dialogs/gamemode_select_v2.nut",
+        "vscripts/ui/menu_knowledgebase_submenu.nut",
+        "vscripts/ui/panel_character_skins.nut",
+        "vscripts/weapons/_weapon_utility.nut",
+        "vscripts/weapons/mp_weapon_dirty_bomb.nut"
+      ]
+    },
+    {
+      "repo": "BEEmod/BEE2-items",
+      "sha": "ab855522403e4eb752cd809514b4c034a7f88a10",
+      "paths": [
+        "packages/bee1/pellets/resources/scripts/vscripts/BEE2/inf_pellet.nut",
+        "packages/core/resources/scripts/vscripts/BEE2/collisions.nut",
+        "packages/core/resources/scripts/vscripts/BEE2/video_splitter_bsod.nut",
+        "packages/deathfizzler/resources/scripts/vscripts/BEE2/death_fizz.nut",
+        "packages/monitors/resources/scripts/vscripts/BEE2/mon_las_spark.nut",
+        "packages/rocketTurret/resources/scripts/vscripts/bee2/rocket_turret.nut",
+        "packages/styles/oldAp/resources/scripts/vscripts/BEE2/resize_laser_catcher.nut",
+        "packages/styles/p1_style/resources/scripts/vscripts/BEE2/resize_laser_catcher.nut",
+        "packages/tuleby/portal_onoff/resources/scripts/vscripts/BEE2/pgun_btn_blue.nut",
+        "packages/valve/clean_style/resources/scripts/vscripts/BEE2/coop_exit_door.nut"
+      ]
+    },
+    {
+      "repo": "samisalreadytaken/csgo-benchmark",
+      "sha": "c23c0421808770c67d772b92ac16ae17109d9c72",
+      "paths": [
+        "csgo/scripts/vscripts/benchmark.nut",
+        "csgo/scripts/vscripts/benchmark_res.nut",
+        "csgo/scripts/vscripts/bm_de_dust2.nut",
+        "csgo/scripts/vscripts/vs_library.nut",
+        "src/kf_data_de_cache.nut",
+        "src/kf_data_de_dust2.nut"
+      ]
+    },
+    {
+      "repo": "KelvinShadewing/supertux-advance",
+      "sha": "cb51c39235b5bd99ad899ba9e14592292f517c75",
+      "paths": [
+        "contrib/bonus/init.nut",
+        "contrib/skaurora/script.nut",
+        "src/beam.nut",
+        "src/controls.nut",
+        "src/enemies_OLD.nut",
+        "src/languagemenu.nut",
+        "src/npc.nut",
+        "src/player.nut",
+        "src/soccer.nut",
+        "src/trigger.nut"
+      ]
+    },
+    {
+      "repo": "electricimp/reference",
+      "sha": "e2ad985ac7f297f0a4979ac6a938557df5865ebd",
+      "paths": [
+        "exampleLibrary/exampleLibrary.device.nut",
+        "hardware/HT16K33/ht16k33matrix.class.nut",
+        "hardware/MPL115/MPL115.device.nut",
+        "hardware/TMP1x2/TMP1x2.device.nut",
+        "hardware/ble112/examples/ble_tracker/ble_tracker.agent.nut",
+        "hardware/imp.o.scope/imposcope.agent.nut",
+        "hardware/imp003-EVB/security/security.agent.nut",
+        "hardware/modbus/modbus.device.nut",
+        "hardware/stm32/UART/stm32uart.agent.nut",
+        "utility/i2c_finder/i2c_finder.device.nut"
+      ]
+    },
+    {
+      "repo": "samisalreadytaken/vs_library",
+      "sha": "2480773c8904c4d6012d2ecf46bfc7c1fbd9fb28",
+      "paths": [
+        "base64.nut",
+        "glow.nut",
+        "src/common.nut",
+        "src/vs_entity.nut",
+        "src/vs_events.nut",
+        "src/vs_log.nut",
+        "src/vs_math.nut",
+        "src/vs_utility.nut",
+        "vs_events.nut",
+        "vs_library.nut"
+      ]
+    }
   ]
 }
