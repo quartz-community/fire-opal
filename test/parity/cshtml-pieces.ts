@@ -111,6 +111,10 @@ const RAZOR = [
   "@helper Name(int a) { <b>@a</b> }",
   "@helper F() {}",
   "@helper(",
+  // `@helper` needs `\s+` before its name: a word character right after it is a value
+  "@helperF() {}",
+  "@helper_x(a){}",
+  "@helper1 {}",
   "@codex",
   "@iff (a) {}",
   // directives
@@ -179,12 +183,28 @@ const RAZOR = [
   "@(a /* ) */ b)",
   "@(a // )\n b)",
   "@(a / b)",
+  // `/*` closes at a `*/` after it (`/*/` doesn't close); a char's `\\[Uux]` takes 1 to 8 digits
+  "@(a /*/ b */ c)",
+  "@(a /*/ b)",
+  "@{ /*/ } */ }",
+  "@('\\x123456789')",
+  "@('\\U12345678')",
+  "@('\\u123456789')",
   // escapes before line breaks: a string's or char's `\\.` takes no line terminator
   '@("a\\\nb")',
   '@{ "\\\n" }',
   "@('\\\n')",
   "@('\\\n)",
   '@("a\\ b")',
+  // U+2028 and U+2029: a `"…"` or `'c'` takes them (only CR and LF end the line), `@"…"` and its
+  // `\\` escape too
+  '@("a\u2028b")',
+  '@("a\u2029b")',
+  "@('\u2028')",
+  '@(@"a\u2028b")',
+  '@(@"a\\\u2028b")',
+  '@("a\\\u2028b")',
+  "@('\\\u2028')",
   "@('\\ ')",
   "\\\n",
   // a char takes no line break (`'` + line break + `'` is neither a char nor a lone `'`)
@@ -259,6 +279,18 @@ const RAZOR = [
   "<p>a</p >",
   '<div class="x"><span>@a</span></div>',
   "<a:b>x</a:b>",
+  // a region's name starts with a letter (`[a-zA-Z]`), a tag's with any non-space character
+  "<_a>x</_a>",
+  "<é>x</é>",
+  "<-a>x</-a>",
+  "<1a>x</1a>",
+  "@{ <_x> </_x> }",
+  "@{ <é>x</é> }",
+  // a failed nested state (`<p>` at level 1) is not a failed level 0 state: a later region of
+  // the same name in the same C# keeps its own (the failed states are kept per text from 256
+  // characters on, so the C# must be that long)
+  `@{ <p><p>x</p> /*${" ".repeat(256)}*/ }`,
+  `@using <p><p>x</p>${" ".repeat(256)}`,
   "<a:>x</a: ></a:>",
   "<a:><a: x>",
   "<p></p >",

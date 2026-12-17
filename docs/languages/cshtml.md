@@ -102,11 +102,42 @@ Each was planted alone in the module (saved with `cp`, restored from the copy):
 | `//` in brackets ends at any line terminator or the end of the text (line terminator) | `block[0]`, `value[0]`, long random and other-whitespace token comparisons                                                         |
 | Region: `(?!\1\b)` as "no word character after the name" (`<a:>`)                     | `block > csharp > html[0]`, all four token comparisons                                                                             |
 | `'c'` in brackets: the character may be a line break                                  | `block[0]`, `value[0]`, `tag > attr-value > value[0]`, all four token comparisons                                                  |
+| Region name may start with `_` (`[a-zA-Z]` widened)                                   | `block > csharp > html[0]`, all four token comparisons                                                                             |
+| `@helper` without the `\s+` before its name                                           | `block[0]`, all four token comparisons                                                                                             |
+| `"…"` in brackets refuses U+2028/U+2029                                               | `value[0]`, `tag > attr-value > value[0]`, `block > csharp > html[0]`, all four token comparisons                                  |
+| `@"…"`: `\` takes no line terminator after it                                         | `value[0]`, `tag > attr-value > value[0]`, all four token comparisons                                                              |
+| Region failure memo ignores the nesting level                                         | all four token comparisons                                                                                                         |
+| `/*…*/` close searched from the `*` (`/*/` closes)                                    | `block[0]`, `value[0]`, `tag > attr-value > value[0]`, all four token comparisons                                                  |
+| `\[Uux]` in a char takes 9 hex digits                                                 | `block[0]`, `value[0]`, `tag > attr-value > value[0]`, all four token comparisons                                                  |
+| Inline C#: `?[` accepted as a segment                                                 | `value[0]`, `tag > attr-value > value[0]`, all four token comparisons                                                              |
+| `'\.'` in brackets: the escaped character may be U+2028                               | `value[0]`, `tag > attr-value > value[0]`, all four token comparisons                                                              |
+| Region: a nested same-name element tried before another tag                           | not caught: equivalent (below)                                                                                                     |
 
 The escape rule and the char's line break were first caught only by the token comparisons
 (and the char's not at all): pieces with `\` and `'` before line breaks in brackets
 (`@("a\` + line break + `b")`, `@('` + line break + `')`) were added, then both were caught as
 above.
+
+A review then planted more. Two survived and changed tokens: a region name starting with `_`
+(`@{ <_x> </_x> }`: Prism has `<_x>` alone, as a tag, since a region's name needs a letter while
+a tag's takes any other character) and `@helper` with no space before its name (`@helperF() {}`
+is a value). Pieces `<_a>x</_a>`, `<é>x</é>`, `<-a>x</-a>`, `<1a>x</1a>`, `@helperF() {}`,
+`@helper_x(a){}` now catch both. Three were caught only by the token comparisons (mostly the
+long random input): U+2028 in `"…"`, `@"…"` and `'…'` in brackets got pieces of their own
+(`@("a` U+2028 `b")` and the like), `/*/` and 9-digit `\u` chars too
+(`@(a /*/ b */ c)`, `@('\x123456789')`). The region failure memo ignoring the nesting level needs
+a C# token of 256 characters or more (shorter texts keep the failed states per search, not per
+text) holding `<p><p>x</p>`: the level-1 failure at `</p>` must not fail the later region
+`<p>x</p>` at level 0. Pieces `@{ <p><p>x</p> /*` + 256 spaces + `*/ }` and `@using <p><p>x</p>`
+
+- 256 spaces; the matcher-level `html[0]` test can't catch it (it runs without the text index).
+
+**Equivalent plant**: trying a nested same-name element before another tag gives the same
+region. The two options apply at the same `<` only for a name ending in `:` (`<a:>`, where
+`a:\b` fails before `>`); there every closing tag is also another tag and the other tag's ends
+include the nested element's, so whichever is tried first the first success is the last
+reachable closing tag. 20k targeted `<a:>`/`</a:>`/`<a:b>`/`<a: x="@y</a:>(z)">` inputs with the
+order swapped matched Prism (reviewer's run), and the suite passes with it.
 
 ## Growth
 
@@ -128,6 +159,15 @@ Rematch cascades probed by hand (units mixing openers of different greedy types:
   378 ms, 64k 6.9 s and 5.4 s): every `<` started a region whose start tag's attributes were
   scanned for all their ends to the end of the line. All ends are now looked for only where the
   memoized first end exists: 64k 142 ms and 216 ms. Growth cases too.
+
+**REVIEWs of the growth search at small sizes are noise.** On a busy machine the search prints
+inputs at 8x to 13x whose time at 16k is 10 to 17 ms (`"\n  #endregion\n\n@using A\n"` 9.3x,
+`@{ /*/ } */ }` 13.2x, `@(a /*/ b)` 12.4x, `doctype x1.5f@modelx a` 13.1x, `@foreach(a)`,
+`@for(i){x}`, `@{ // }\n }using static`, `<p@helper_x(a){}= 'b'`, `@("x")truef < a > (`,
+`@(@"a""b")`, `@(a /* ) */ b)`, `@if (a) { }`, `@(a(b(c(d))))`). Each measured again with CPU
+time (best of 3) at 16k, 64k and 256k characters grows x3.4 to x5.3 from 64k to 256k (for
+example `#endregion…@using A`: 6.7, 23.0, 83.1 ms; `@{ /*/ } */ }`: 15.7, 24.8, 108.4 ms;
+`doctype x1.5f@modelx a`: 4.2, 22.0, 115.7 ms): linear.
 
 The growth search (`scripts/growth.ts`) repeats pieces from the start of the text, where Razor's
 C# only starts after `@{`, `@(`, a directive…; a single C# token holding many units needs a unit
