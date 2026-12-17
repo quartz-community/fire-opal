@@ -107,6 +107,7 @@ import { definition as lang_smalltalk } from "./smalltalk";
 import { definition as lang_sml } from "./sml";
 import { definition as lang_splunk_spl } from "./splunk-spl";
 import { definition as lang_stylus } from "./stylus";
+import { definition as lang_supercollider } from "./supercollider";
 import { definition as lang_swift } from "./swift";
 import { definition as lang_systemd } from "./systemd";
 import { definition as lang_tcl } from "./tcl";
@@ -314,6 +315,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["sml", "smlnj"], definition: lang_sml },
   { names: ["splunk-spl"], definition: lang_splunk_spl },
   { names: ["stylus"], definition: lang_stylus },
+  { names: ["supercollider", "sclang"], definition: lang_supercollider },
   { names: ["swift"], definition: lang_swift },
   { names: ["systemd"], definition: lang_systemd },
   { names: ["tcl"], definition: lang_tcl },
