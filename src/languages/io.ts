@@ -78,13 +78,18 @@ function tripleBodyEnd(text: string, k: number): number {
   });
 }
 
-/** `"""(?:\\[\s\S]|(?!""")[^\\])*"""` (greedy) */
+/**
+ * `"""(?:\\[\s\S]|(?!""")[^\\])*"""` (greedy). The first `"""` from `from` decides: if its
+ * body fails, every later start fails too. The failed body's path (steps of one, or two over an
+ * escape) reaches each later start t or, when t is escaped, t + 1; it would close at a `"""`
+ * there, so it steps on over t's quotes to t + 3, where t's own body starts, and fails the same
+ * way (starts at s + 1 and s + 2 lie inside s's quotes and join its path at s + 4 and s + 5).
+ */
 const tripleQuotedString: Matcher = byFrom("io-triple", (text, from) => {
-  for (let s = nextOccurrence(text, '"""', from); s >= 0; s = nextOccurrence(text, '"""', s + 1)) {
-    const close = tripleBodyEnd(text, s + 3);
-    if (close >= 0) return { index: s, length: close + 3 - s };
-  }
-  return null;
+  const s = nextOccurrence(text, '"""', from);
+  if (s < 0) return null;
+  const close = tripleBodyEnd(text, s + 3);
+  return close < 0 ? null : { index: s, length: close + 3 - s };
 });
 
 /**
