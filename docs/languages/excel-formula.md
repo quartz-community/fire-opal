@@ -92,7 +92,7 @@ per position (a Map of up to a million entries). Not quadratic, but not quite 4x
 After the review fixes, the growth search listed 12 inputs between 8.3x and 15.9x at 6 to 12 ms
 (`")'[a]'!` 15.9x, `x[y]!'Winter sales'!A…A$` 12.7x, `truex-` 11.6x, `x` 10.1x, `|` 10.0x, …);
 measured again at 16k, 64k and 256k characters every one is linear (64k → 256k: 4.0x to 5.9x;
-`")'[a]'!` 24.6 → 108.9 ms, `x[y]!'Winter sales'!A…A$` 18.6 → 87.3 ms, `|` 39.7 → 233.1 ms).
+`")'[a]'!` 24.6 → 108.9 ms, `x[y]!'Winter sales'!A…A$` 18.6 → 87.3 ms, `|` 39.7 → 233.1 ms). The final run listed only `[a!]b!` plus spaces (8.0x at 6 ms): 16k → 64k → 256k, 13.9 → 17.9 → 77.0 ms.
 
 Prism is quadratic where ours is linear (16k characters): `.` repeated (Prism 637 ms, ours
 8.4 ms; 120 ms at 256k), `!` (604 ms, ours 5.4 ms; 131 ms at 256k), `a!` (215 ms, ours 11 ms),
@@ -151,7 +151,7 @@ these timings are tiny and noisy):
 
     {"language":"excel-formula","files":9,"chars":499,"coldMs":{"ours":5.1,"prism":6.8},"warmMs":{"ours":0.6,"prism":0.4},"warmRatio":1.55}
 
-(1.41, 1.53 and 1.79 in earlier runs. The last growth search listed 12 inputs above 8x, all linear when measured again: see Growth.)
+(1.41, 1.53 and 1.79 in earlier runs. The last growth search listed 1 of 598 inputs above 8x (8.0x at 6 ms), linear when measured again: see Growth.)
 
 ## Corpus
 
