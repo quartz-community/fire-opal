@@ -1,0 +1,2 @@
+# No SPARQL files (.rq, .sparql) on this machine: the corpus is the GitHub files
+# (test/corpus/github.json) and Prism's fixtures.

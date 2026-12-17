@@ -24,7 +24,7 @@ function nextOf(text: string, needles: readonly string[], from: number): number 
  * leftmost from any later start up to its index. Prism's rematch cascades search again and again
  * from starts in between (each search is cheap, but there are as many as Prism makes).
  */
-function lastAnswer(m: Matcher): Matcher {
+export function lastAnswer(m: Matcher): Matcher {
   let lastText: string | undefined;
   let lastFrom = 0;
   let last: Match | null = null;

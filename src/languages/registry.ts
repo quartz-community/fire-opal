@@ -100,6 +100,7 @@ import { definition as lang_sass } from "./sass";
 import { definition as lang_scss } from "./scss";
 import { definition as lang_shell_session } from "./shell-session";
 import { definition as lang_solidity } from "./solidity";
+import { definition as lang_sparql } from "./sparql";
 import { definition as lang_textile } from "./textile";
 import { definition as lang_actionscript } from "./actionscript";
 import { definition as lang_coffeescript } from "./coffeescript";
@@ -222,6 +223,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["scss"], definition: lang_scss },
   { names: ["shell-session", "sh-session", "shellsession"], definition: lang_shell_session },
   { names: ["solidity", "sol"], definition: lang_solidity },
+  { names: ["sparql", "rq"], definition: lang_sparql },
   { names: ["textile"], definition: lang_textile },
   { names: ["actionscript"], definition: lang_actionscript },
   { names: ["coffeescript", "coffee"], definition: lang_coffeescript },
