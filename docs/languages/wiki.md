@@ -75,6 +75,12 @@ Each was planted alone in the module (from a saved copy, restored with `cp`) and
 | line terminator: `heading` rejects U+2028 after the run of `=`           | `heading[0]`, random input (3 kinds)               |
 | line terminator: `bold`/`italic`'s `[^']` before the close no line break | `bold[0]`, `italic[0]`                             |
 | case folding: `nowiki`'s close compared case-sensitively                 | `nowiki[0]`, random input (3 kinds)                |
+| backtracking: `ISBN` digits not retried from the `9` after `97x` fails   | `url[0]`, random input (3 kinds)                   |
+
+The last was found by a review (the pieces had no ten-digit ISBN starting with `978`/`979`);
+`ISBN 9781234567`, `ISBN 978-1234567` and `isbn 979 123456x` are pieces now. One planted
+change is equivalent and can't be caught: `redirect` looking for the line's end from `s + 1`
+instead of `s` (the character at `s` is `#`, never a line terminator).
 
 ## Growth
 

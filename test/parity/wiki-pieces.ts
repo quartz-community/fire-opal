@@ -118,6 +118,10 @@ export const PIECES = [
     "ISBN 97812345678",
     "ISBN 1234567890a",
     "ISBN 1-2-3-4-5-6-7-8-9-0",
+    // ten digits starting with 978/979: the prefix fails, the digits are retried from the 9
+    "ISBN 9781234567",
+    "ISBN 978-1234567",
+    "isbn 979 123456x",
   ),
   ...weight(2, "ISBN ", "ISBN", "isbn", "97", "978", "979-", "0123456789", "12345"),
   ...weight(3, "PMID 123", "pmid  4", "RFC 2616", "rfc 1", "RFC ", "PMID", "Rfc 9a"),
