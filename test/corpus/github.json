@@ -38116,5 +38116,436 @@
         "vs_library.nut"
       ]
     }
+  ],
+  "agda": [
+    {
+      "repo": "plfa/plfa.github.io",
+      "sha": "e5cf3cfc81b95c09e3a648aee5012722ad80f116",
+      "paths": [
+        "extra/842Inference.agda",
+        "extra/extra/Darais.agda",
+        "extra/extra/Dummy.agda",
+        "extra/extra/EvenOdd2.agda",
+        "extra/extra/Isomorphisms.agda",
+        "extra/extra/Module.agda",
+        "extra/extra/Mutual2.agda",
+        "extra/extra/Reasoning.agda",
+        "extra/extra/Rev.agda",
+        "extra/extra/TakeDropDec.agda"
+      ]
+    },
+    {
+      "repo": "agda/agda-stdlib",
+      "sha": "f729e9e45fbf929223f8a2ea591ab096a5426177",
+      "paths": [
+        ".github/tooling/index.agda",
+        "src/Algebra/Module/Definitions/Bi.agda",
+        "src/Codata/Musical/Conat.agda",
+        "src/Data/Integer/Base.agda",
+        "src/Data/List/Relation/Binary/Subset/Propositional.agda",
+        "src/Data/Product/Categorical/Right.agda",
+        "src/Data/Tree/AVL/Sets/Membership.agda",
+        "src/Effect/Monad/Predicate.agda",
+        "src/Reflection/AnnotatedAST.agda",
+        "src/Relation/Binary/Reasoning/MultiSetoid.agda"
+      ]
+    },
+    {
+      "repo": "agda/cubical",
+      "sha": "374ed7622f9f22181c4dd7e4baa3cd0396d5c83e",
+      "paths": [
+        "Cubical/Algebra/AbGroup.agda",
+        "Cubical/Algebra/CommRing/Univalence.agda",
+        "Cubical/Algebra/Polynomials/UnivariateList/Properties.agda",
+        "Cubical/Categories/Instances/DisplayOverTerminal.agda",
+        "Cubical/Cohomology/EilenbergMacLane/Rings/RPinf.agda",
+        "Cubical/Data/IterativeSets/Universes/Closures.agda",
+        "Cubical/Experiments/List.agda",
+        "Cubical/HITs/James/Inductive/Coherence.agda",
+        "Cubical/Homotopy/FiberSequence/LES.agda",
+        "Cubical/Relation/Binary/Order/Woset.agda"
+      ]
+    },
+    {
+      "repo": "the1lab/1lab",
+      "sha": "389acaf6d901588b0cccb67fe785b22f0adaf06e",
+      "paths": [
+        "src/1Lab/Extensionality.agda",
+        "src/1Lab/Reflection/Copattern.agda",
+        "src/1Lab/Reflection/Marker.agda",
+        "src/1Lab/Reflection/Subst.agda",
+        "src/Algebra/Group/Notation.agda",
+        "src/Cat/Bi/Solver.agda",
+        "src/Cat/Functor/Kan/Reflection.agda",
+        "src/Cat/Morphism/Instances.agda",
+        "src/Data/List/Pi.agda",
+        "src/Data/Reflection/Argument.agda"
+      ]
+    },
+    {
+      "repo": "HoTT/HoTT-Agda",
+      "sha": "1037d82edcf29b620677a311dcfd4fc2ade2faa6",
+      "paths": [
+        "core/HoTT.agda",
+        "core/lib/groups/TensorProduct.agda",
+        "core/lib/types/GroupSet.agda",
+        "old/Algebra/FreeGroup.agda",
+        "old/Homotopy/TruncationHIT.agda",
+        "theorems/cohomology/CupProduct/OnEM/CommutativityInAllDegrees.agda",
+        "theorems/cw/cohomology/cochainequiv/HigherCoboundaryAbstractDefs.agda",
+        "theorems/groups/KernelImageUniqueFactorization.agda",
+        "theorems/homotopy/FinWedge.agda",
+        "theorems/homotopy/blakersmassey/CoherenceData.agda"
+      ]
+    },
+    {
+      "repo": "agda/agda-categories",
+      "sha": "ade267a5a02688fb97ec9d6e03ab6192be94439e",
+      "paths": [
+        "src/Categories/2-Category.agda",
+        "src/Categories/Bicategory/Monad/Bimodule/Homomorphism.agda",
+        "src/Categories/Category/Construction/Elements.agda",
+        "src/Categories/Category/Equivalence/Preserves.agda",
+        "src/Categories/Category/Instance/SingletonSet.agda",
+        "src/Categories/Category/Monoidal/Traced.agda",
+        "src/Categories/Diagram/Equalizer/Indexed.agda",
+        "src/Categories/Functor/Construction/PathsOf.agda",
+        "src/Categories/Monad.agda",
+        "src/Categories/NaturalTransformation/NaturalIsomorphism/Properties.agda"
+      ]
+    },
+    {
+      "repo": "cedille/cedille",
+      "sha": "78ca684859bb2c5e166d65279b0a352267138c89",
+      "paths": [
+        "src/bohm-out.agda",
+        "src/classify.agda",
+        "src/ctxt.agda",
+        "src/elab-util.agda",
+        "src/instances.agda",
+        "src/main.agda",
+        "src/parse-test.agda",
+        "src/rename.agda",
+        "src/run.agda",
+        "src/to-string.agda"
+      ]
+    },
+    {
+      "repo": "EgbertRijke/HoTT-Intro",
+      "sha": "0802dc8605fa709ff03773dcd3b25aa27a9691d2",
+      "paths": [
+        "Agda/00-preamble.agda",
+        "Agda/06-universes.agda",
+        "Agda/11-truncation-levels.agda",
+        "Agda/16-sets.agda",
+        "Agda/21-pushouts.agda",
+        "Agda/SAT-solver.agda",
+        "Agda/combinatorial-objects.agda",
+        "Agda/hott-i.agda",
+        "Agda/models.agda",
+        "Agda/rings-with-properties.agda"
+      ]
+    },
+    {
+      "repo": "liamoc/learn-you-an-agda",
+      "sha": "118c5d99819c6b3c3a5e1dedfc0078c4fa8c2ece",
+      "paths": ["Printf.agda"]
+    },
+    {
+      "repo": "pigworker/CS410-17",
+      "sha": "ecf7c3bbe9b468eb72578d05c7dd4dfa913dce44",
+      "paths": [
+        "exercises/CS410-Categories.agda",
+        "exercises/Ex1.agda",
+        "exercises/Ex3.agda",
+        "lectures/Lec1.agda",
+        "lectures/Lec1Start.agda",
+        "lectures/Lec2Done.agda",
+        "lectures/Lec3.agda",
+        "lectures/Lec3Start.agda",
+        "lectures/Lec4Done.agda",
+        "lectures/Lec6.agda"
+      ]
+    },
+    {
+      "repo": "martinescardo/HoTT-UF-Agda-Lecture-Notes",
+      "sha": "32b7e8d3f8dc6bbf8fb729acf253f1f1beced437",
+      "paths": [
+        "MGS2022/Universes.agda",
+        "MGS2022/exercises.agda",
+        "MGS2022/mysolutions.agda",
+        "agda/Universes.agda",
+        "mgs2019/exercise-class-moving-pawns.agda"
+      ]
+    },
+    {
+      "repo": "agda/agda2hs",
+      "sha": "bcac4754782d5a7a5016022c945946f12c9fa1e7",
+      "paths": [
+        "lib/base/Haskell/Control/Applicative.agda",
+        "lib/base/Haskell/Law/Functor/FromMonad.agda",
+        "lib/base/Haskell/Prim/Absurd.agda",
+        "lib/base/Haskell/Prim/Tuple.agda",
+        "test/Fail/Issue122.agda",
+        "test/Fail/PartialRecordProjection.agda",
+        "test/Succeed/EraseType.agda",
+        "test/Succeed/Issue301.agda",
+        "test/Succeed/MayThrowAbstract.agda",
+        "test/Succeed/RequalifiedImports.agda"
+      ]
+    },
+    {
+      "repo": "copumpkin/categories",
+      "sha": "36f4181d751e2ecb54db219911d8c69afe8ba892",
+      "paths": [
+        "Categories/2-Category.agda",
+        "Categories/Categories/Products.agda",
+        "Categories/Congruence.agda",
+        "Categories/Functor/Algebras.agda",
+        "Categories/GlobularSet.agda",
+        "Categories/Monad/Kleisli.agda",
+        "Categories/Morphisms.agda",
+        "Categories/Object/Indexed.agda",
+        "Categories/Opposite.agda",
+        "Categories/Slice.agda"
+      ]
+    }
+  ],
+  "coq": [
+    {
+      "repo": "AbsInt/CompCert",
+      "sha": "a7ede204784011564b364e0562e708eb8d4a6ce5",
+      "paths": [
+        "MenhirLib/Alphabet.v",
+        "aarch64/Stacklayout.v",
+        "backend/CSE.v",
+        "backend/Locations.v",
+        "cfrontend/Cexec.v",
+        "common/Determinism.v",
+        "flocq/Calc/Plus.v",
+        "flocq/Prop/Round_odd.v",
+        "powerpc/Asmgen.v",
+        "riscV/Conventions1.v"
+      ]
+    },
+    {
+      "repo": "gustavo-depaula/stalin-sort",
+      "sha": "3c339f430e1d31069d44d1ff528f172523aef0d9",
+      "paths": [
+        "coq/StalinSort.v",
+        "coq/Tactics/Crush.v",
+        "coq/Tactics/LibTactics.v",
+        "coq/Tactics/Tactics.v",
+        "v/stalin_sort/sort.v",
+        "v/test.v",
+        "verilog/stalin_sort.v",
+        "verilog/tb_stalin_sort.v"
+      ]
+    },
+    {
+      "repo": "HoTT/Coq-HoTT",
+      "sha": "c301297630d8729d457d81d74d66b20e50047d68",
+      "paths": [
+        "contrib/HoTTBook.v",
+        "theories/Algebra/AbSES/Pushout.v",
+        "theories/Categories/Additive.v",
+        "theories/Categories/Comma/ProjectionFunctors.v",
+        "theories/Categories/IndiscreteCategory.v",
+        "theories/Categories/UniversalProperties.v",
+        "theories/Classes/theory/ua_third_isomorphism.v",
+        "theories/Homotopy/HSpace/Coherent.v",
+        "theories/Pointed/pMap.v",
+        "theories/Tactics/Nameless.v"
+      ]
+    },
+    {
+      "repo": "formal-land/rocq-of-rust",
+      "sha": "d2213a7b667b8497d60043fcb6f0c66a2b35a9ce",
+      "paths": [
+        "RocqOfRust/M.v",
+        "RocqOfRust/core/intrinsics/simulate/mod.v",
+        "RocqOfRust/core/sync/exclusive.v",
+        "RocqOfRust/examples/axiomatized/examples/rust_book/hello_world/formatted_print.v",
+        "RocqOfRust/examples/default/examples/ink_contracts/trait_flipper.v",
+        "RocqOfRust/examples/default/examples/rust_book/std_misc/foreign_function_interface.v",
+        "RocqOfRust/legacy/pinocchio/sysvars/rent.v",
+        "RocqOfRust/revm/revm_context/evm.v",
+        "RocqOfRust/revm/revm_interpreter/instructions/links/system/gas.v",
+        "RocqOfRust/revm/revm_precompile/bls12_381_utils.v"
+      ]
+    },
+    {
+      "repo": "UniMath/UniMath",
+      "sha": "02269a501883e7bfc2a03d76eb028d99c7fcf5c5",
+      "paths": [
+        "UniMath/Algebra/AbelianGroups.v",
+        "UniMath/Bicategories/ComprehensionCat/Universes/Biequiv/ToCompCatUniv.v",
+        "UniMath/Bicategories/DoubleCategories/Core/SymmetricUnivalent.v",
+        "UniMath/Bicategories/Morphisms/Properties/ContainsAdjEquiv.v",
+        "UniMath/CategoryTheory/Categories/Quotient.v",
+        "UniMath/CategoryTheory/Elements.v",
+        "UniMath/CategoryTheory/IndexedCategories/IndexedCategory.v",
+        "UniMath/CategoryTheory/Monoidal/RezkCompletion/LiftedTensor.v",
+        "UniMath/CategoryTheory/WeakEquivalences/Reflection/Pullbacks.v",
+        "UniMath/OrderTheory/DCPOs/Examples/BinarySums.v"
+      ]
+    },
+    {
+      "repo": "magmide/magmide",
+      "sha": "79eadf59f4790bd8dbb51d2f41c437c60bcd0873",
+      "paths": [
+        "notes/tarjan/extra_nocolors.v",
+        "notes/tarjan/tarjan_nocolors.v",
+        "old/inductive_serde.v",
+        "old/machine.v",
+        "old/main.v",
+        "theory/list_assertions.v",
+        "theory/main.v",
+        "theory/playground.v",
+        "theory/utils.v"
+      ]
+    },
+    {
+      "repo": "mit-plv/fiat-crypto",
+      "sha": "321c4f02cdf48c55be224410468810315a126455",
+      "paths": [
+        "src/AbstractInterpretation/AbstractInterpretation.v",
+        "src/Assembly/Parse/Examples/fiat_25519_carry_square_optimised_seed10.v",
+        "src/Bedrock/Group/Point.v",
+        "src/ExtractionHaskell/bedrock2_base_conversion.v",
+        "src/PushButtonSynthesis/DettmanMultiplication.v",
+        "src/Util/Bool/Equality.v",
+        "src/Util/ListUtil/Repeat.v",
+        "src/Util/Strings/String_as_OT.v",
+        "src/Util/Tactics/OnSubterms.v",
+        "src/Util/ZUtil/Hints/ZArith.v"
+      ]
+    },
+    {
+      "repo": "jwiegley/category-theory",
+      "sha": "d8b6c8ede86267456385a3fa96050054de5e19eb",
+      "paths": [
+        "Adjunction/Additive.v",
+        "Construction/Free/Quiver.v",
+        "Functor/Structure/Monoidal/Strict.v",
+        "Instance/Grp/Abelianize.v",
+        "Instance/Rel.v",
+        "Instance/Top/StoneCech/Refutations.v",
+        "Structure/Cone.v",
+        "Structure/Span.v",
+        "Test/ProbeGeneratorWitnesses447.v",
+        "Theory/Algebra/Comonoid/Tensor.v"
+      ]
+    },
+    {
+      "repo": "achlipala/frap",
+      "sha": "03f6bc680ceb49e90c6f715cc665b28f59ccf923",
+      "paths": [
+        "AbstractInterpret.v",
+        "CompilerCorrectness.v",
+        "DataAbstraction_template.v",
+        "EvaluationContexts_template.v",
+        "FrapWithoutSets.v",
+        "IntroToProofScripting.v",
+        "LogicProgramming_template.v",
+        "ModelChecking_template.v",
+        "ProgramDerivation_template.v",
+        "SepCancel.v"
+      ]
+    },
+    {
+      "repo": "math-comp/math-comp",
+      "sha": "c9ddb279ea2bc4f15f6dc968c0a2ae2a3dd65e38",
+      "paths": [
+        "algebra/algebra.v",
+        "algebra/fraction.v",
+        "algebra/polyXY.v",
+        "boot/bigop.v",
+        "boot/prime.v",
+        "field/closed_field.v",
+        "finite_group/gproduct.v",
+        "order/complemented_lattice.v",
+        "solvable/alt.v",
+        "solvable/nilpotent.v"
+      ]
+    },
+    {
+      "repo": "uwplse/verdi",
+      "sha": "7e1641b758d8f0032aa7de63620bc115330e0a6b",
+      "paths": [
+        "theories/Core/DupDropReordering.v",
+        "theories/Core/InverseTraceRelations.v",
+        "theories/Core/PartialExtendedMapSimulations.v",
+        "theories/Core/StateMachineHandlerMonad.v",
+        "theories/Core/TraceRelations.v",
+        "theories/Extraction/ExtrOcamlBool.v",
+        "theories/Extraction/ExtrOcamlNatIntExt.v",
+        "theories/Systems/LiveLockServ.v",
+        "theories/Systems/LogCorrect.v",
+        "theories/Systems/SerializedMsgParams.v"
+      ]
+    },
+    {
+      "repo": "MetaRocq/metarocq",
+      "sha": "0c4d8c6be4b04337bc56d721eaeb44c0a689a8ab",
+      "paths": [
+        "examples/add_constructor.v",
+        "test-suite/issue1324.v",
+        "test-suite/tmFreshName.v",
+        "theories/Erasure/EConstantsToValues.v",
+        "theories/Erasure/Optimizations/ELboxOpts.v",
+        "theories/ErasurePlugin/ETransform.v",
+        "theories/PCUIC/PCUICCasesHelper.v",
+        "theories/PCUIC/PCUICWeakeningEnvSN.v",
+        "theories/Template/All.v",
+        "theories/Translations/param_original.v"
+      ]
+    },
+    {
+      "repo": "rocq-community/rocq-tricks",
+      "sha": "c985bfb53fba2c8fa9cb3d639140d3a2e412b4ba",
+      "paths": [
+        "src/ArityDefinition.v",
+        "src/CheckEnv.v",
+        "src/Context.v",
+        "src/DivMod.v",
+        "src/Instantiate.v",
+        "src/LtacGallinaApplication.v",
+        "src/NoInit.v",
+        "src/RecordFunction.v",
+        "src/Search.v",
+        "src/SmallInversions.v"
+      ]
+    },
+    {
+      "repo": "PrincetonUniversity/VST",
+      "sha": "cfdbb4d5564c7ffb21a0fe029275bcdd5f6b0de7",
+      "paths": [
+        "aes/GF_ops_LL.v",
+        "compcert_new/backend/Linear.v",
+        "concurrency/compiler/single_thread_simulation_proof.v",
+        "examples/rnd_hoare/axiom.v",
+        "hmacdrbg/verif_hmac_drbg_generate_abs.v",
+        "msl/rmaps_lemmas.v",
+        "progs/pile/fast/spec_fastonepile.v",
+        "progs64/VSUpile/link_pile.v",
+        "sepcomp/submit/mem_interpolation_proofs.v",
+        "veric/Clight_mem_lessdef.v"
+      ]
+    },
+    {
+      "repo": "rocq-prover/vsrocq",
+      "sha": "91556b8b0f164854711b43d2091c05c8f380d585",
+      "paths": [
+        "client/testFixture/basic.v",
+        "client/testFixture/delegate_proof.v",
+        "client/testFixture/printing.v",
+        "client/testFixture/warn.v",
+        "language-server/tests/interactive/Nijmegen_QArithSternBrocot_Zaux.v",
+        "language-server/tests/interactive/test_delegation.v",
+        "language-server/tests/interactive/test_noproof.v",
+        "language-server/tests/interactive/test_par.v"
+      ]
+    }
   ]
 }
