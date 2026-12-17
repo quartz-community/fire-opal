@@ -22,6 +22,8 @@ const FRAMES = [
   "\tat Foo.<init> (Foo.java:12)\n",
   "  at a.b.c$d (https://x.com/app.js:1:2345)\n",
   "  at f [as\u00a0g] (a.js:1:2)\n",
+  "  at f [a<b] (x.js:1:2)\n",
+  "  at x [a.b>]\n",
   "  at <anonymous>",
 ];
 
@@ -130,6 +132,14 @@ export const PIECES = [
   "[as\u00a0]",
   "[\u00e9\u00a0]",
   "[as  b c]",
+  // characters a function name takes but an alias doesn't, between the name's start and its `]`
+  "[a<b]",
+  "[a>]",
+  "[as <init>]",
+  "[a.b]",
+  "[a-b]",
+  "[x<",
+  "y>]",
   ".",
   ",",
   "-",

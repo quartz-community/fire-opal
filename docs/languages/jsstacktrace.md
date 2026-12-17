@@ -30,7 +30,8 @@ so there are no rematches: each pattern runs on the fragments the earlier ones l
   function `newFoo`.
 - **A function name goes on through U+00A0 and other spaces from U+00A0 up** (the rest class is
   `[.$\w\xA0-￿<>]`, without `(?!\s)`), and so does an alias's name (`[a ]` is an
-  alias); only the first character excludes `\s`.
+  alias); only the first character excludes `\s`. An alias's name takes no `.`, `<` or `>`
+  (`[$\w\xA0-￿]*`): `at f [a<b]` and `at x [a>]` leave the brackets plain text.
 - **The line number backs off to the line**: `:\d+(?::\d+)?\b` on `:1:2x` gives `:1` (no `\b`
   after `2`, the `:` before the column is a boundary); `:12x` gives nothing (the digits can't
   give back to a boundary).
@@ -50,6 +51,16 @@ random-input token tests:
 | (first version) next line found by `\n` only                                               | `error-message[0]`, `stack-frame[0]`, `not-my-code[0]`, random |
 | function: spaces from U+00A0 up excluded from the rest of the name (`\s` rule)             | `function[0]`, random input (all three kinds)                  |
 | filename: no fallback to the drive letter alone (`(?:[a-zA-Z]:)?` back-off)                | `filename[0]`, random input (all three kinds)                  |
+| (review) alias: the name run also takes `<` and `>` (the function's class minus `.`)       | `alias[0]`, random input (all three kinds)                     |
+
+The last row survived the original pieces (none put `<` or `>` between an alias's first character
+and its `]`); the pieces `[a<b]`, `[a>]`, `[as <init>]`, `[a.b]`, `[a-b]`, `[x<`, `y>]` and the
+frames `  at f [a<b] (x.js:1:2)` and `  at x [a.b>]` were added for it. A review also planted
+these, each caught by the suite: error-message `\S` as `> 0x20`, not-my-code without `(?!\s)`,
+alias `as\s+` as space/tab only, a drive letter from any `\w`, function without the fallback to
+`new` as the name, stack-frame `at` followed by any `\s`, U+2029 dropped from the `\n`-only check,
+and the indent walk-back bounded by 0 instead of `from` (caught by the matcher's regex test only:
+at token level a non-greedy pattern is always matched from 0).
 
 There is no case folding (no `i` flag) and no escape rule in this grammar; the plants target what
 it has instead: line terminators, `\s` classes and back-off.
