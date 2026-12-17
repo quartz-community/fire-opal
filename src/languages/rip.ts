@@ -33,16 +33,27 @@ const comment: Matcher = (text, from) => {
   return s < 0 ? null : { index: s, length: nextLineEnd(text, s + 1) - s };
 };
 
-/** ``\B`[^\s`'",.:;#\/\\()<>\[\]{}]\b`` (greedy) */
+/** ``\B`[^\s`'",.:;#\/\\()<>\[\]{}]\b`` at the backtick `s` */
+function charAt(text: string, s: number): boolean {
+  // \B before a backtick: no word character before it
+  if (isWord(at(text, s - 1)) || s + 1 >= text.length) return false;
+  const c = text.charCodeAt(s + 1);
+  return isNamePart(c) && isWord(c) !== isWord(at(text, s + 2));
+}
+
+/**
+ * ``\B`[^\s`'",.:;#\/\\()<>\[\]{}]\b`` (greedy). Whether a backtick starts a char depends only on
+ * the backtick, so the next one that does, from any position, is memoized: a rematch cascade
+ * (each `'#'` swallowing the comment to the end of the line) searches again after every match,
+ * and many failing backticks before a far-away char would otherwise be walked every time.
+ */
 const char: Matcher = (text, from) => {
-  for (let s = nextOccurrence(text, "`", from); s >= 0; s = nextOccurrence(text, "`", s + 1)) {
-    // \B before a backtick: no word character before it
-    if (isWord(at(text, s - 1)) || s + 1 >= text.length) continue;
-    const c = text.charCodeAt(s + 1);
-    if (!isNamePart(c)) continue;
-    if (isWord(c) !== isWord(at(text, s + 2))) return { index: s, length: 2 };
-  }
-  return null;
+  const s = memoized(memo(text, "rip-char"), from, (k) => {
+    const b = nextOccurrence(text, "`", k);
+    if (b < 0) return { done: -1 };
+    return charAt(text, b) ? { done: b } : b + 1;
+  });
+  return s < 0 ? null : { index: s, length: 2 };
 };
 
 /**

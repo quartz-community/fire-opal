@@ -16,6 +16,9 @@ describe("rip growth", () => {
     "strings holding a # between regexes": '/"#"/',
     "a char before strings holding a #": "`a'#'",
     "regexes holding a # in strings": "'/#/'",
+    // many backticks that are no char before one that is: the char search is memoized
+    "chars after strings holding a #": 'a"#"`a',
+    "chars after single-quoted strings holding a #": "a'#'`a",
     // every string start scanned to the end of the line (unclosed: its last backslash ends it)
     "strings of escaped quotes": '"\\',
     // every regex start scanned to the end of the line (an unclosed class)

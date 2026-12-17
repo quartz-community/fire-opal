@@ -52,6 +52,15 @@ Each was planted alone in a copy of `rip.ts`, the suite run, and the file restor
 
 All were caught on the first run with the pieces as committed.
 
+A review planted seven more (a char taking any non-ASCII character, `\s` ones included; the
+number's sign only after a non-word character; `}` dropped from the regex lookahead; a comment
+stopping only at `\r`/`\n`; a regex body's backslash taking `\r`, U+2028 and U+2029; `finally`
+lost to a keyword length limit of 6; the regex lookahead's `\s*` skipping only ASCII spaces): all
+caught. The regex escape one was caught only by "on random input": the pieces had no backslash
+right before a line terminator in a regex body. With `/\` + U+2028 + `/`, `/\` + U+2029 + `/;`,
+`/\` + `\r/;`, `/a\` + `\r\nb/;` and `/\` + `\n/` added, `regex[0]` and all three token tests
+catch it.
+
 ## Growth
 
 `check-language` growth search: 0 or 1 of 588 inputs above 8x, a different one each run, at 6 to
@@ -60,6 +69,10 @@ All were caught on the first run with the pieces as committed.
 ``'#'`ab/[a\u2028]/`` (9.1x in one run) 2.8 / 9.9 / 59 ms (Prism 4.1 ms at 4k, 12 ms at
 16k); `1./[` (8.5x in the last run) 1.4 / 7.4 / 55 ms (Prism 4.4 ms at 4k, 48 ms at 16k: an
 unclosed class per `/`, as `/[` below). Noise at those timings.
+
+After the char memo (591 inputs): 2 above 8x, `/\/\\\[\]/` (8.4x, 8 ms) and `/#/` + `\n`
+(8.2x, 7 ms); measured by hand at 16k / 64k / 256k, 7.2 / 8.6 / 89 ms and 7.2 / 32 / 139 ms
+(about 4x per 4x on a busy machine). Noise too.
 
 Prism is quadratic on these and ours is linear (repeated to 4k / 16k / 64k characters, ours /
 Prism, one process, best of three; in `test/parity/rip.test.ts` as `growth()` cases):
@@ -71,16 +84,30 @@ Prism, one process, best of three; in `test/parity/rip.test.ts` as `growth()` ca
 | `/"#"/`     | 1.4 / 4.8 ms | 2.4 / 32 ms  | 23 ms      | the same, between regex attempts                    |
 | `` `a'#' `` | 1.0 / 2.4 ms | 4.2 / 23 ms  | 38 ms      | the same, after a char                              |
 | `'/#/'`     | 1.7 / 3.5 ms | 1.7 / 30 ms  | 10 ms      | the same                                            |
+| ``a"#"`a``  | see below    |              |            | the same, before a char far away                    |
 | `"\`        | 3.5 / 12 ms  | 5.5 / 179 ms | 22 ms      | each `"` scans its escapes to the end of the line   |
 | `/[`        | 0.5 / 5.4 ms | 1.5 / 81 ms  | 8.5 ms     | each `/` scans an unclosed class to the end of line |
 | `/[\`       | 0.5 / 4.6 ms | 1.7 / 49 ms  | 7.2 ms     | the same                                            |
+
+``a"#"`a`` and ``a'#'`a`` (repeated: every backtick but the last is followed by `a` and a
+word character, so only the last is a char) were quadratic in ours and far slower than Prism:
+each rematch searched `char` again, and the search walked every failing backtick up to the last
+one. 16k / 64k characters: before 1,179 / 13,282 ms, Prism 54 / 680 ms (a busy machine; the
+reviewer measured 185 / 3,567 ms ours, 34 / 407 ms Prism, and 63.6 s ours at 256k). ``"#"`aa``
+or ``'#'` `` repeated, with `` `a`` at the end, are the same. Whether a backtick starts a char depends on
+the backtick alone, so the next char from a position is now a `memoized` scan: after the fix
+66 / 167 / 735 ms at 16k / 64k / 256k (same busy machine; Prism 53 / 738 ms at 16k / 64k).
+Without a char at the end, the first search finds none and the engine stops asking, which is why
+`` `a'#' `` was linear before. Both are `growth()` cases now (without the memo they measure 18x and
+19x per 4x).
 
 At 256k and 1M characters `` `a'#' `` takes 70 / 296 ms and `/"#"/` 73 / 314 ms: linear.
 
 How: string bodies and regex bodies are `memoized` scans (one memo per quote kind, one for
 regexes: the scan from an iteration's start doesn't depend on where it began), a regex class's
 end is three lookups (`]`, `\n`, `\r`), and every greedy matcher finds its characters with
-`nextOccurrence`. The comment cascade costs a lookup per rematch (`nextLineEnd`).
+`nextOccurrence`, and the next char from a position is memoized too (one memo). The comment
+cascade costs a lookup per rematch (`nextLineEnd`).
 
 Also probed by hand and linear in both (or linear in ours where Prism isn't): unclosed strings of
 either quote before the other quote or a comment (`"'#`, `'#"`, `"#'`), regex openers before

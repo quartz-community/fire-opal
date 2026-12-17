@@ -108,6 +108,12 @@ export const PIECES = [
   "/a",
   "/\\",
   "/\\/",
+  // a backslash before a line terminator in a regex body: `\\.` takes none of them
+  "/\\\u2028/",
+  "/\\\u2029/;",
+  "/\\\r/;",
+  "/a\\\r\nb/;",
+  "/\\\n/",
   "/a/,",
   "/a/.",
   "/a/;",
