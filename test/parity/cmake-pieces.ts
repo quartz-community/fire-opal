@@ -58,6 +58,8 @@ export const PIECES = [
   '"${a${b}"',
   '"${a{b}"',
   '"${a$b}"',
+  // a `$` inside a nested `${…}` ends it (`[^{}$]*`): no interpolation
+  ...WEIGHTED(3, ['"${a${b$c}}"', '"${a${$}}"', '"${${$x}}"']),
   '"${}"',
   '"${${}}"',
   '"$ENV{X}"',

@@ -35,7 +35,8 @@ The long alternations of `variable`, `property` and `keyword` are data in
   that quote. The next try starts at the next `"`, which can be an escaped one inside the failed
   body.
 - **Interpolations nest one level**: `"${a${b}c}"` is one interpolation; `"${a${b}"` has only
-  `${b}`; `"${}"` is one (the loop may be empty); `${a{b}` is none.
+  `${b}`; `"${}"` is one (the loop may be empty); `${a{b}` is none. The nested `${…}` takes
+  no `$` (`[^{}$]*`): `"${a${b$c}}"` and `"${a${$}}"` have no interpolation.
 
 ## Planted bugs (recipe step 5)
 
@@ -51,6 +52,12 @@ Each planted alone (from a saved copy, restored with `cp`):
 | lookahead: `\s*` before `(` starts with a space, tab or `\n` only           | `keyword[0]`, `function[0]`, random input (all kinds)                                                                              |
 | `GHS-MULTI` without its closing `\b`                                        | `variable[0]`, random input (all kinds)                                                                                            |
 | interpolation: a nested `${` that fails is skipped instead of ending it     | `string[0] > interpolation[0]`, real files                                                                                         |
+| interpolation: a nested `${…}` takes `$` (review; pieces `"${a${b$c}}"`)    | `string[0] > interpolation[0]`, random input (all kinds)                                                                           |
+
+Found by review and not a bug: changing `GHS-MULTI`'s closing check from
+`e + 6 >= text.length` to `e + 6 > text.length` changes nothing. When `e + 6` is the text's
+length, `charCodeAt` returns `NaN`, which `isWord` rejects, so both versions accept the match.
+The first test is only a shortcut.
 
 ## Growth
 
