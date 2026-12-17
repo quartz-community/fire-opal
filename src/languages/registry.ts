@@ -83,6 +83,7 @@ import { definition as lang_coffeescript } from "./coffeescript";
 import { definition as lang_cpp } from "./cpp";
 import { definition as lang_crystal } from "./crystal";
 import { definition as lang_django } from "./django";
+import { definition as lang_ejs } from "./ejs";
 import { definition as lang_erb } from "./erb";
 import { definition as lang_glsl } from "./glsl";
 import { definition as lang_handlebars } from "./handlebars";
@@ -176,6 +177,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["cpp", "cilk", "cilk-cpp", "cilkcpp"], definition: lang_cpp },
   { names: ["crystal"], definition: lang_crystal },
   { names: ["django", "jinja2"], definition: lang_django },
+  { names: ["ejs", "eta"], definition: lang_ejs },
   { names: ["erb"], definition: lang_erb },
   { names: ["glsl"], definition: lang_glsl },
   { names: ["handlebars", "hbs", "mustache"], definition: lang_handlebars },
