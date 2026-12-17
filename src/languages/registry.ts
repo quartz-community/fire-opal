@@ -116,6 +116,7 @@ import { definition as lang_java } from "./java";
 import { definition as lang_json5 } from "./json5";
 import { definition as lang_kotlin } from "./kotlin";
 import { definition as lang_less } from "./less";
+import { definition as lang_lilypond } from "./lilypond";
 import { definition as lang_markdown } from "./markdown";
 import { definition as lang_markup_templating } from "./markup-templating";
 import { definition as lang_plsql } from "./plsql";
@@ -269,6 +270,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["json5"], definition: lang_json5 },
   { names: ["kotlin", "kt", "kts"], definition: lang_kotlin },
   { names: ["less"], definition: lang_less },
+  { names: ["lilypond", "ly"], definition: lang_lilypond },
   { names: ["markdown", "md"], definition: lang_markdown },
   { names: ["markup-templating"], definition: lang_markup_templating },
   { names: ["plsql"], definition: lang_plsql },
