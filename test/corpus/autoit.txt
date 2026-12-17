@@ -1,0 +1,2 @@
+# AutoIt files on this machine: none found (/nix/store, /usr/share, ~ searched for .au3).
+# RosettaCode (107 files), GitHub (89) and Prism's fixtures come on top.
