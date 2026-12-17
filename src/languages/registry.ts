@@ -47,6 +47,7 @@ import { definition as lang_cypher } from "./cypher";
 import { definition as lang_dax } from "./dax";
 import { definition as lang_dhall } from "./dhall";
 import { definition as lang_diff } from "./diff";
+import { definition as lang_dns_zone_file } from "./dns-zone-file";
 import { definition as lang_docker } from "./docker";
 import { definition as lang_dot } from "./dot";
 import { definition as lang_ebnf } from "./ebnf";
@@ -299,6 +300,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["dax"], definition: lang_dax },
   { names: ["dhall"], definition: lang_dhall },
   { names: ["diff"], definition: lang_diff },
+  { names: ["dns-zone-file", "dns-zone"], definition: lang_dns_zone_file },
   { names: ["docker", "dockerfile"], definition: lang_docker },
   { names: ["dot", "gv"], definition: lang_dot },
   { names: ["ebnf"], definition: lang_ebnf },
