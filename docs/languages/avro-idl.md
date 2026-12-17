@@ -69,7 +69,9 @@ grows 15-23x on `{` and `]`); by hand all are linear, e.g. (ms, 4k / 16k / 64k /
 `]` and `)` 64k / 256k / 1M: 20.7 / 91.1 / 399.4 and 12.2 / 79.4 / 337.4.
 The last run (load average ~40) flagged another dozen at 8-13x on 5-6 ms timings (`;`, `.`,
 `e/**/`, `_g (`, `@*F (`, ``@`a b`.c""``, `1f."a\"b"`, whole declarations); by hand, 64k to
-256k characters, each grows 3x to 8x (e.g. `;` 13.3 / 83.0 ms, `_g (` 12.1 / 63.8 ms), linear.
+256k characters, each grows 3x to 8x (e.g. `;` 13.3 / 83.0 ms, `_g (` 12.1 / 63.8 ms), linear. A run after the commit flagged ` ``0x1p3" ` again
+(ours 20.8x, 876 ms; Prism 38.3x, 3,065 ms) and three at 5-7 ms (`@`, `-enum Suit`, the
+`@namespace(…) protocol Simple {` piece): 64k / 256k, 4.5 / 14.8, 11.9 / 45.4 and 3.2 / 23.4 ms.
 
 **Known quadratic, as in Prism: strings and backtick names overlapping.** In ` ``" ` repeated,
 the strings `"``"` are found first; then an identifier `` `"` `` overlaps the next string,
@@ -117,7 +119,8 @@ Also linear, at most 10 ms at 64k: `` "\n` ``, `` `\n" ``, ``"`x`(``, `` `x`(" `
 
 `scripts/check-language.ts avro-idl` (159 files, 1.31M characters), final run (load average
 ~40): `{"coldMs":{"ours":325.2,"prism":107.9},"warmMs":{"ours":50.1,"prism":34.1},"warmRatio":1.47}`.
-The run before (load average ~8) gave 1.24.
+The run before (load average ~8) gave 1.24, the one after the commit 1.47 again
+(`"warmMs":{"ours":38.5,"prism":26.2}`).
 
 The first measurement was 1.89: `class-name` and `function` went through the text word by word,
 and `-?\b(?:Infinity|NaN)\b` too. Class keywords, `Infinity` and `NaN` are now found by lookup
