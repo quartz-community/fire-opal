@@ -155,6 +155,7 @@ import { definition as lang_n4js } from "./n4js";
 import { definition as lang_objectivec } from "./objectivec";
 import { definition as lang_php } from "./php";
 import { definition as lang_pug } from "./pug";
+import { definition as lang_qml } from "./qml";
 import { definition as lang_scala } from "./scala";
 import { definition as lang_smarty } from "./smarty";
 import { definition as lang_stata } from "./stata";
@@ -316,6 +317,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["objectivec", "objc"], definition: lang_objectivec },
   { names: ["php"], definition: lang_php },
   { names: ["pug"], definition: lang_pug },
+  { names: ["qml"], definition: lang_qml },
   { names: ["scala"], definition: lang_scala },
   { names: ["smarty"], definition: lang_smarty },
   { names: ["stata"], definition: lang_stata },
