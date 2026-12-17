@@ -27062,5 +27062,951 @@
         "test/Test.hx"
       ]
     }
+  ],
+  "sparql": [
+    {
+      "repo": "seanpm2001/JacobMGreer_Nitrate-Datasets",
+      "sha": "04aef93642fbdb0cde2451276b95cbb3d63f8fb4",
+      "paths": [
+        "SPARQL/monitoring/wd_fb_page.sparql",
+        "SPARQL/monitoring/wd_myspace.sparql",
+        "SPARQL/monitoring/wd_vimeo.sparql",
+        "SPARQL/properties/companies/wd_discogs_label.sparql",
+        "SPARQL/properties/content/music/wd_spotify_album.sparql",
+        "SPARQL/properties/content/screen/wd_filmaffinity.sparql",
+        "SPARQL/properties/content/screen/wd_netflix.sparql",
+        "SPARQL/properties/content/screen/wd_tcm.sparql",
+        "SPARQL/properties/events/wd_filmfreeway.sparql",
+        "SPARQL/properties/person/music/wd_dahr_artist.sparql"
+      ]
+    },
+    {
+      "repo": "seanpm2001/Learn-SPARQL",
+      "sha": "8c919e679aea1302cd7b2619c3289c5785c82200",
+      "paths": [
+        "LICENSE-GPL.sparql",
+        "LICENSE-GPL3.sparql",
+        "LICENSE.sparql",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.sparql",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.sparql",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.sparql",
+        "OldVersions/LICENSE/GPL3/README.sparql"
+      ]
+    },
+    {
+      "repo": "seanpm2001/SNU_2D_ProgrammingTools_IDE_SPARQL",
+      "sha": "43d964f784a8145476117083bb7282e74452f67f",
+      "paths": [
+        "LICENSE-GPL.sparql",
+        "LICENSE-GPL3.sparql",
+        "LICENSE.sparql",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.sparql",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.sparql",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.sparql",
+        "OldVersions/LICENSE/GPL3/README.sparql"
+      ]
+    },
+    {
+      "repo": "seanpm2001/Bliss-Browser_SPARQL",
+      "sha": "56ab77c20f2d70dfe65f9f310d61cc4f8941e4c3",
+      "paths": [
+        "LICENSE-GPL.sparql",
+        "LICENSE-GPL3.sparql",
+        "LICENSE.sparql",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.sparql",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.sparql",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.sparql",
+        "OldVersions/LICENSE/GPL3/README.sparql"
+      ]
+    },
+    {
+      "repo": "DiseaseOntology/SPARQLqueries",
+      "sha": "2183d7e3ecdd97565e580384c4a746808c1c303e",
+      "paths": [
+        ".superseded/DISDRIV-info-DOq103.rq",
+        "Datasets/Cross-references/GARD-in-DO.rq",
+        "Datasets/Cross-references/NCI-in-DO.rq",
+        "Datasets/Synonyms/exact-synonyms-in-DO.rq",
+        "Datasets/disease-symptom-expanded.rq",
+        "Federated/endocrine-disease-cell-lines.rq",
+        "General/diseases-with-defs-lglaxiom-counts.rq",
+        "General/doid_by_relation-all_ancestors.rq",
+        "General/xref-bridge-mesh-icd10cm.rq",
+        "Metadata/Statistics/branch-count.rq"
+      ]
+    },
+    {
+      "repo": "awslabs/rds-support-tools",
+      "sha": "fca6f94f3d2c4cec46099732671f44d6664c7a17",
+      "paths": ["serverless/serverless-query.py.sparql"]
+    },
+    {
+      "repo": "w3c/wot-thing-description",
+      "sha": "417ff0579720309b43da19f3c0d2c2ff57ca10dc",
+      "paths": [
+        "ontology/templates.sparql",
+        "publication/ver11/1-fpwd/visualization/templates.sparql",
+        "publication/ver11/2-wd/visualization/templates.sparql",
+        "publication/ver11/3-wd/visualization/templates.sparql",
+        "publication/ver11/4-wd/visualization/templates.sparql",
+        "templates.sparql",
+        "visualization/templates.sparql"
+      ]
+    },
+    {
+      "repo": "wikimedia/wikidata-query-rdf",
+      "sha": "f938b12033d1d6d7e7e181d9051e87435c9e4ed4",
+      "paths": [
+        "blazegraph/src/test/java/org/wikidata/query/rdf/blazegraph/ast/eval/T213375a.rq",
+        "queries/badservice.sparql",
+        "queries/minus.sparql",
+        "queries/scholarly_articles/main-federation.sparql",
+        "tools/src/main/java/org/wikidata/query/rdf/tool/change/RdfKafkaOffsetsRepository.GetKafkaOffsets.sparql",
+        "tools/src/main/java/org/wikidata/query/rdf/tool/rdf/MultiSyncStep.cleanUnused.sparql",
+        "tools/src/main/java/org/wikidata/query/rdf/tool/rdf/MultiSyncStep.clearOodStatementsAboutStatements.sparql",
+        "tools/src/main/java/org/wikidata/query/rdf/tool/rdf/RdfRepository.GetRefs.sparql",
+        "tools/src/main/java/org/wikidata/query/rdf/tool/rdf/RdfRepository.updateLeftOffTime.sparql",
+        "tools/src/main/java/org/wikidata/query/rdf/tool/rdf/RdfRepositoryUpdater.deleteData.sparql"
+      ]
+    },
+    {
+      "repo": "LITMUS-Benchmark-Suite/sparql-to-gremlin",
+      "sha": "97692780dccfd34a1e4e1c0e40c6eebf6bc0ee84",
+      "paths": [
+        "Queries/bsbm/C1.sparql",
+        "Queries/bsbm/Gc3.sparql",
+        "Queries/bsbm/Op2.sparql",
+        "Queries/northwind/F1.sparql",
+        "Queries/northwind/L3.sparql",
+        "Queries/northwind/S2.sparql",
+        "examples/modern11.sparql",
+        "examples/northwind1.sparql",
+        "src/test/resources/queries/modern5.sparql",
+        "target/test-classes/queries/modern12.sparql"
+      ]
+    },
+    {
+      "repo": "valeriobasile/learningbyreading",
+      "sha": "fc035a2726331d9b3b5019d8772571e300636241",
+      "paths": [
+        "rules/agenttotheme.sparql",
+        "rules/coagent.sparql",
+        "rules/toolsfurniture.sparql",
+        "rules/toolslocation.sparql"
+      ]
+    },
+    {
+      "repo": "rudof-project/rudof",
+      "sha": "e1ce85b333c5c4e839a7ac31b4486291e2bac823",
+      "paths": [
+        "bindings/python/examples/person.sparql",
+        "examples/rdf12/query1.sparql",
+        "examples/shex/issues/issue616.sparql",
+        "examples/shex/sparql_query_shapemap.sparql",
+        "examples/user.sparql",
+        "examples/wikidata.sparql",
+        "rudof_cli/tests/fixtures/shell_query_no_prefix.rq"
+      ]
+    },
+    {
+      "repo": "SynBioHub/synbiohub",
+      "sha": "68f16ea5009eaeb1c217e8aa96559b392cee8ee7",
+      "paths": [
+        "sparql/AddOwnedBy.sparql",
+        "sparql/ComponentInteractions.sparql",
+        "sparql/Describe.sparql",
+        "sparql/GetImplementations.sparql",
+        "sparql/GetTests.sparql",
+        "sparql/RemoveOwnedBy.sparql",
+        "sparql/SearchSBOL.sparql",
+        "sparql/UpdateCollectionMembership.sparql",
+        "sparql/findOwnedBy.sparql",
+        "sparql/getCreators.sparql"
+      ]
+    },
+    {
+      "repo": "stardog-union/stardog-tutorials",
+      "sha": "e61e9c9d0b1f66b48403a4b631ac814bb60ef411",
+      "paths": [
+        "named-graphs/01-create-graphs.sparql",
+        "reasoning/mccartney-cowriters.sparql",
+        "sparql/04a-albums-dates.sparql",
+        "sparql/07b-albums-dates-filtered.sparql",
+        "sparql/10-albums-count.sparql",
+        "sparql/14a-songs-length.sparql",
+        "sparql/15b-cowriters-sequence-path.sparql",
+        "sparql/16a-cowriters-paths.sparql",
+        "sparql/18b-bands-describe.sparql",
+        "using-virtual-graphs/albums_by_year.sparql"
+      ]
+    },
+    {
+      "repo": "SDG-InterfaceOntology/sdgio",
+      "sha": "d6f94a02435d103c6fe6fce057fbbe43d33f94aa",
+      "paths": ["src/sparql/basicReport.sparql", "src/sparql/edges.sparql"]
+    },
+    {
+      "repo": "Scaseco/RdfProcessingToolkit",
+      "sha": "ebe1e9ef3a23adfc1920c777ea0ad536cc1550a4",
+      "paths": [
+        "bitmask.sparql",
+        "docs/examples/io.sparql",
+        "docs/examples/test2.sparql",
+        "rdf-processing-toolkit-cli/src/main/resources/bnode-test.rq",
+        "rdf-processing-toolkit-cli/src/main/resources/spo.rq",
+        "rdf-processing-toolkit-cli/src/test/resources/test-geosparql-remote.sparql",
+        "use-case-sportal-analysis/src/main/resources/compact/qb2.rq",
+        "use-case-sportal-analysis/src/main/resources/compact/qf3.rq",
+        "use-case-sportal-analysis/src/main/resources/qb1.rq",
+        "use-case-sportal-analysis/src/main/resources/qc6.rq"
+      ]
+    },
+    {
+      "repo": "kezike/solid-vc",
+      "sha": "a613374dbfedeeb795c33996eb9e6391f14172db",
+      "paths": ["query/name.sparql", "query/select.sparql"]
+    },
+    {
+      "repo": "EBISPOT/efo",
+      "sha": "5bbbd7e0ae912b8a44fed332498846f5cc59f6c2",
+      "paths": [
+        "src/ontology/sparql/efo_cancer.sparql",
+        "src/sparql/basic-report.sparql",
+        "src/sparql/def-lacks-xref-violation.sparql",
+        "src/sparql/disease_subclass.sparql",
+        "src/sparql/efo_terms.sparql",
+        "src/sparql/hp_terms.sparql",
+        "src/sparql/measurement-no-isabout.sparql",
+        "src/sparql/no-www-uris-violation.sparql",
+        "src/sparql/owldef-self-reference-violation.sparql",
+        "src/sparql/preserve_obi_axioms.sparql"
+      ]
+    },
+    {
+      "repo": "w3c/wot-discovery",
+      "sha": "1a796f0b72f9df55a9ec38bef3fa913c4639d069",
+      "paths": ["context/template.sparql"]
+    },
+    {
+      "repo": "monarch-initiative/MAxO",
+      "sha": "b0a58fe7b6f7d2ffd9f5c3cd0107ebbf72560970",
+      "paths": [
+        "src/sparql/COUNTtotalnotobsolete.sparql",
+        "src/sparql/class-count-by-prefix.sparql",
+        "src/sparql/equivalent-classes-violation.sparql",
+        "src/sparql/labels.sparql",
+        "src/sparql/maxo_classes_with_definitions.sparql",
+        "src/sparql/nolabels-violation.sparql",
+        "src/sparql/owldef-self-reference-violation.sparql",
+        "src/sparql/simple-seed.sparql",
+        "src/sparql/synonyms.sparql",
+        "src/sparql/test-def-lacks-xref-violation.sparql"
+      ]
+    },
+    {
+      "repo": "UCDavisLibrary/wine-ontology",
+      "sha": "8a6f38d5acc77bb34105b01203dd5f02e7e5d097",
+      "paths": ["example.sparql"]
+    },
+    {
+      "repo": "tetherless-world/ontology-engineering",
+      "sha": "cdee012fb58b14c09795eb13b34d0b6a5f0ac7e5",
+      "paths": [
+        ".hygiene/curated_tests/testHygiene_circular_definitions.sparql",
+        ".hygiene/curated_tests/testHygiene_ontology_circular_imports.sparql",
+        ".hygiene/curated_tests/testHygiene_subproperty_domain.sparql",
+        ".hygiene/curated_tests_only_warnings/testHygiene_circular_definitions.sparql",
+        ".hygiene/curated_tests_only_warnings/testHygiene_ontology_circular_imports.sparql",
+        ".hygiene/curated_tests_only_warnings/testHygiene_special_characters.sparql",
+        ".hygiene/curated_tests_only_warnings/testHygiene_unique_labels.sparql",
+        ".hygiene/curated_tests_some_errors/testHygiene_obsolete_restrictions_someValuesFrom.sparql",
+        ".hygiene/curated_tests_some_errors/testHygiene_single_labels.sparql",
+        ".hygiene/curated_tests_some_errors/testHygiene_unique_labels.sparql"
+      ]
+    },
+    {
+      "repo": "caerwynj/inferno-lab",
+      "sha": "170ee7f4d15642af61a436d2ed1124d4e03e0877",
+      "paths": [
+        "113/sample.sparql",
+        "113/sample2.sparql",
+        "113/sample3.sparql",
+        "113/sample4.sparql"
+      ]
+    }
+  ],
+  "odin": [
+    {
+      "repo": "odin-lang/Odin",
+      "sha": "534c79eed7b4207c448804655e175392dcfd4498",
+      "paths": [
+        "base/builtin/builtin.odin",
+        "core/crypto/_fiat/field_scalarp384r1/field64.odin",
+        "core/fmt/doc.odin",
+        "core/os/env_linux.odin",
+        "core/rexcode/isa/ppc/printer.odin",
+        "core/sys/darwin/Foundation/NSBackgroundActivityScheduler_macos.odin",
+        "core/sys/windows/bluetooth.odin",
+        "tests/core/compress/test_core_compress_stream.odin",
+        "tests/core/strings/test_core_strings.odin",
+        "tests/issues/test_issue_7304/test_issue_7304.odin"
+      ]
+    },
+    {
+      "repo": "pluk-inc/markdown-preview",
+      "sha": "6c5c8793b6aee5bfa65fe89e01c041c0f5f3d7ad",
+      "paths": [
+        "markdown-core/extensions/mermaid/mermaid.odin",
+        "markdown-core/extensions/syntax/syntax_test.odin",
+        "markdown-core/pkg/diagram/diagrams/class/graph.odin",
+        "markdown-core/pkg/diagram/diagrams/flowchart/lexer.odin",
+        "markdown-core/pkg/diagram/diagrams/pie/index.odin",
+        "markdown-core/pkg/diagram/diagrams/state/db.odin",
+        "markdown-core/pkg/diagram/diagrams/xychart/db.odin",
+        "markdown-core/pkg/diagram/model_xychart_test.odin",
+        "markdown-core/src/document/change.odin",
+        "markdown-core/src/document/scan_test.odin"
+      ]
+    },
+    {
+      "repo": "DanielGavin/ols",
+      "sha": "fb81bf52f65a214286cfdb48da4180abf99ab7fe",
+      "paths": [
+        "builtin/builtin.odin",
+        "src/server/action_objc_block.odin",
+        "src/server/file_resolve.odin",
+        "src/server/references.odin",
+        "src/session/replay.odin",
+        "tests/index_updates_test.odin",
+        "tools/odinfmt/tests/.snapshots/binary_expression_trailing_comment.odin",
+        "tools/odinfmt/tests/align_comments/.snapshots/align_comments.odin",
+        "tools/odinfmt/tests/comments.odin",
+        "tools/odinfmt/tests/preserve_struct_field_blank_lines/.snapshots/structs.odin"
+      ]
+    },
+    {
+      "repo": "jakubtomsu/awesome-odin",
+      "sha": "c74b5a46b9bda19d0f98bee019b15343c0b7a13f",
+      "paths": ["health_check.odin"]
+    },
+    {
+      "repo": "odin-lang/examples",
+      "sha": "91c67032fe6c22b0c829d53a10be60ac91463ce2",
+      "paths": [
+        "absolute_beginners/1_main.odin",
+        "console/read_console_input/read_console_input.odin",
+        "math/rand/markov/simple_markov.odin",
+        "miniaudio/ports/simple_playback.odin",
+        "opengl/learn_opengl/1_getting_started/1_hello_window/main.odin",
+        "raylib/box2d/main.odin",
+        "raylib/ports/core/core_input_mouse_wheel.odin",
+        "raylib/ports/shapes/shapes_collision_area.odin",
+        "sdl2/hellope/hellope.odin",
+        "vfs/info_vfs/main.odin"
+      ]
+    },
+    {
+      "repo": "karl-zylinski/karl2d",
+      "sha": "c95380538e9df655e5dad6b5ece1ae30c8cd620f",
+      "paths": [
+        "audio_backend_aaudio.odin",
+        "examples/audio_bus/audio_bus.odin",
+        "examples/minimal_hello_world/minimal_hello_world.odin",
+        "examples/scraps/karl_playground/karl_playground.odin",
+        "log/log.odin",
+        "platform_bindings/linux/udev/udev.odin",
+        "platform_bindings/linux/x11/x11.odin",
+        "platform_web.odin",
+        "shader_compiler/compiled_shader.odin",
+        "shader_compiler/shader_compiler.odin"
+      ]
+    },
+    {
+      "repo": "karl-zylinski/odin-raylib-hot-reload-game-template",
+      "sha": "901bb85274b76272fce317a5b7b136d592b77ea6",
+      "paths": [
+        "source/game.odin",
+        "source/main_hot_reload/main_hot_reload.odin",
+        "source/main_release/main_release.odin",
+        "source/main_web/emscripten_allocator.odin",
+        "source/main_web/emscripten_logger.odin",
+        "source/main_web/main_web.odin",
+        "source/utils.odin",
+        "source/utils_default.odin",
+        "source/utils_web.odin"
+      ]
+    },
+    {
+      "repo": "cristicretu/diri",
+      "sha": "18fca889a068efa3037d2833f819b4d7de9f25c0",
+      "paths": [
+        "diri-odin/cua/src/agent_browser.odin",
+        "diri-odin/cua/src/skills_auto.odin",
+        "diri-odin/src/attachment_zoom_tests.odin",
+        "diri-odin/src/cua_onboarding.odin",
+        "diri-odin/src/dterm_tests.odin",
+        "diri-odin/src/key_guard.odin",
+        "diri-odin/src/pacing_tests.odin",
+        "diri-odin/src/sched_button.odin",
+        "diri-odin/src/state_tail_tests.odin",
+        "diri-odin/src/update_note_render.odin"
+      ]
+    },
+    {
+      "repo": "krig/LISP",
+      "sha": "bd9537c4007e6345da34b286b8e3810edc20a70b",
+      "paths": ["komplodin.odin"]
+    },
+    {
+      "repo": "colrdavidson/spall-web",
+      "sha": "9403174cbefb01f49370bc352d67adb0c4eea948",
+      "paths": [
+        "formats/spall/spall.odin",
+        "src/alloc.odin",
+        "src/colors.odin",
+        "src/config.odin",
+        "src/json.odin",
+        "src/main.odin",
+        "src/manual_stream_parse.odin",
+        "src/maps.odin",
+        "src/platform.odin",
+        "src/types.odin"
+      ]
+    },
+    {
+      "repo": "gingerBill/titania",
+      "sha": "e41994823296feae4312185ce2bd5ed3406665d9",
+      "paths": [
+        "src/ast.odin",
+        "src/backend.odin",
+        "src/backend_pe.odin",
+        "src/check_builtin.odin",
+        "src/check_decl.odin",
+        "src/check_expr.odin",
+        "src/check_stmt.odin",
+        "src/check_type.odin",
+        "src/checker.odin",
+        "src/entity.odin"
+      ]
+    },
+    {
+      "repo": "laytan/odin-http",
+      "sha": "5e301bef8fbee138548661a92104cb1529eb5e39",
+      "paths": [
+        "allocator.odin",
+        "client/communication.odin",
+        "docs/all.odin",
+        "examples/minimal/main.odin",
+        "examples/tcp_echo/main.odin",
+        "http.odin",
+        "old_nbio/_io_uring/sys.odin",
+        "old_nbio/nbio_darwin.odin",
+        "old_nbio/nbio_internal_windows.odin",
+        "old_nbio/nbio_unix.odin"
+      ]
+    },
+    {
+      "repo": "pmbanugo/tina",
+      "sha": "d129f67d42686286c83783734874e2349b27600d",
+      "paths": [
+        "examples/example_http_datastar.odin",
+        "src/api.odin",
+        "src/extensions/http/server/dispatch.odin",
+        "src/extensions/http/server/response.odin",
+        "src/handle.odin",
+        "src/logging_emergency_posix.odin",
+        "src/simulated_test_determinism.odin",
+        "src/simulated_test_support.odin",
+        "src/sys_signals_linux.odin",
+        "src/sys_trap_bsd.odin"
+      ]
+    },
+    {
+      "repo": "JanNeuendorf/SVC16",
+      "sha": "cd8c1eb1860772d4238b89352924541c9d55fd7d",
+      "paths": [
+        "source/debug.odin",
+        "source/draw.odin",
+        "source/engine.odin",
+        "source/game.odin",
+        "source/input.odin",
+        "source/layout.odin",
+        "source/main_desktop/main_desktop.odin",
+        "source/main_web/emscripten_allocator.odin",
+        "source/main_web/emscripten_logger.odin",
+        "source/main_web/main_web.odin"
+      ]
+    },
+    {
+      "repo": "leotmp/no_gfx_api",
+      "sha": "007e08ef5917dce7908cc73501794d3fecbb1690",
+      "paths": [
+        "examples/1_triangle/main.odin",
+        "examples/3_3D/main.odin",
+        "examples/5_indirect_triangles/main.odin",
+        "examples/7_deferred_async_load/main.odin",
+        "examples/shared/gltf2/buffer_util.odin",
+        "examples/shared/gltf2/types.odin",
+        "gpu/gpu.odin",
+        "gpu/impl_common.odin",
+        "gpu/impl_vk_type_conversion.odin",
+        "gpu/vma/vma.odin"
+      ]
+    }
+  ],
+  "v": [
+    {
+      "repo": "vlang/v",
+      "sha": "5de94c0e2c112a5363a1a022452d4731075846ed",
+      "paths": [
+        ".github/show_manual_release_cmd_test.v",
+        "vlib/builtin/fsys_types.v",
+        "vlib/gg/canvas/gpu_gradient.v",
+        "vlib/os/environment_test.v",
+        "vlib/v/compiler_tests/checker_assignment_review_test.v",
+        "vlib/v/gen/c/startup_import_order_test.v",
+        "vlib/v/tests/assign/assign_with_in_module_sumtype_test.v",
+        "vlib/v/tests/fns/go_wait_with_fn_of_interface_parameter_test.v",
+        "vlib/v/tests/options/option_ptr_arg_heap_test.v",
+        "vlib/v/types/canonical_type_test.v"
+      ]
+    },
+    {
+      "repo": "vinixorg/vinix",
+      "sha": "db36ed454992806f02fbf5bf6c0e0c69efb013f7",
+      "paths": [
+        "apple-boot/boottools/build.v",
+        "compat/ios/runner/ns_url_session_task.c.v",
+        "desktop/tools/tests/i18n_japanese_memory_test.v",
+        "kernel/uacpi/gpe.v",
+        "tests/android/results/2026-10-23/maps-canvas-save/streaming/prototype.v",
+        "tests/ios/inspect-metal-device-fault.v",
+        "tests/linux-compat/results/2026-10-23/semmeta-evidence/tooling/private/integrate-runner.v",
+        "tests/native-android-ws/check-account-ui.v",
+        "tests/packages/image-input-check.v",
+        "tools/accounts/authcore/run.v"
+      ]
+    },
+    {
+      "repo": "vlang/ui",
+      "sha": "e913a50531b26799bc9bd5a0dd1990c546816024",
+      "paths": [
+        "adaptive_layout_test.v",
+        "core/component_charts_cartesian.v",
+        "core/component_inputs.v",
+        "core/component_textview_node.v",
+        "core/message_box_darwin.v",
+        "core/stylesheet_math_test.v",
+        "core/vml_stylesheet_test.v",
+        "examples/demo_event/demo_event_test.v",
+        "examples/grid2/main.v",
+        "examples/stylesheet_gallery/main.v"
+      ]
+    },
+    {
+      "repo": "gitlylabs/gitly",
+      "sha": "5caafe986aa6445e9b76b422435e8945cad76742",
+      "paths": [
+        "activity.v",
+        "avatar.v",
+        "diff_test.v",
+        "highlight/go.v",
+        "markdown/html.v",
+        "pr_authorization_test.v",
+        "repo/comment.v",
+        "repo_routes_test.v",
+        "two_factor.v",
+        "veb/openapi_document.v"
+      ]
+    },
+    {
+      "repo": "vededitor/ved-mini",
+      "sha": "863e96825d2fa9f8ea0eeb9e78c496f74bbbd876",
+      "paths": [
+        "autocomplete.v",
+        "config.v",
+        "debugger/example.v",
+        "events.v",
+        "goto.v",
+        "hl.v",
+        "query.v",
+        "save.c.v",
+        "syntax.v",
+        "uiold/ui_darwin.c.v"
+      ]
+    },
+    {
+      "repo": "cotowali/cotowali",
+      "sha": "09860a8c6fed25aaebe15cd45f48892df1159c94",
+      "paths": [
+        "cmd/cmdutil/cmdutil.v",
+        "cotowali/ast/visitor_test.v",
+        "cotowali/emit/pwsh/emit.v",
+        "cotowali/emit/sh/sh.v",
+        "cotowali/kuqi/cotowali.v",
+        "cotowali/parser/fn.v",
+        "cotowali/symbols/builtin.v",
+        "cotowali/util/checksum/checksum.v",
+        "cotowali/util/tuple.v",
+        "lsp/file_resource.v"
+      ]
+    },
+    {
+      "repo": "tauraamui/lilly",
+      "sha": "3dc116056075c117fb69f248500a19a5593acd39",
+      "paths": [
+        "arena.v",
+        "cmd/xpty/input.v",
+        "editor_indent.v",
+        "file_picker_test.v",
+        "lib/buffers/gap_buf_test.v",
+        "lib/clipboard/clipboard_linux.v",
+        "lib/glyphs/glyphs.v",
+        "lib/syntax/lexer_gleam.v",
+        "lib/syntax/lexers.v",
+        "motions_count_test.v"
+      ]
+    },
+    {
+      "repo": "vlang-science/vsl",
+      "sha": "1d318e3e4fa6ffd9a1074f249fe58712e2b0aa2e",
+      "paths": [
+        "benchmarks/blas_bench.v",
+        "consts/mksa.v",
+        "examples/la_sparse_lu/main.v",
+        "examples/plot_table_executive_summary/main.v",
+        "fun/activations.v",
+        "fun/spherical_bessel_fractional_test.v",
+        "lapack/lapack64/dgebal_cm.v",
+        "ml/adaboost_test.v",
+        "ode/rk45_test.v",
+        "stats/covariance_test.v"
+      ]
+    },
+    {
+      "repo": "vox-browser/vox",
+      "sha": "a564b3a9878b5fdfdfb85dd7c4073404b03296b0",
+      "paths": [
+        "adblock/ad_free_sites.v",
+        "browserjs/structured_clone_string_test.v",
+        "contentsecuritypolicy/serialization.v",
+        "css/selector_graph_storage_test.v",
+        "html/back_forward_cache_timer_test.v",
+        "jpegxl/epf1.v",
+        "layout/position_try.v",
+        "libjs/object_prototype_accessors.v",
+        "navigation/document.v",
+        "url/data_url.v"
+      ]
+    },
+    {
+      "repo": "vlang/vls",
+      "sha": "eed2269687cfcdb1a975d3cb8b1698473d397aea",
+      "paths": [
+        "add_import.v",
+        "declaration_completion.v",
+        "editor_syntax_features_test.v",
+        "file_operations_test.v",
+        "index_test.v",
+        "malformed_input_test.v",
+        "outline.v",
+        "reference_lens.v",
+        "source_index_cache.v",
+        "v3_line_info_test.v"
+      ]
+    },
+    {
+      "repo": "elliotchance/vsql",
+      "sha": "6ada678fcca8a9e8d2e066e54bad2b773ab4dc84",
+      "paths": [
+        "app/alter_table.v",
+        "examples/orm.v",
+        "libvsql/std_3_6_28_get_connect_attr.v",
+        "libvsql/std_3_6_9_col_attribute.v",
+        "vsql/isolation.v",
+        "vsql/std_11_5_54_sql_packages.v",
+        "vsql/std_2_11_74_drop_sequence_generator_statement.v",
+        "vsql/std_2_21_4_embedded_sql_c_program.v",
+        "vsql/std_2_7_1_row_value_constructor.v",
+        "vsql/testing_d_vsqltest.v"
+      ]
+    },
+    {
+      "repo": "vlang/vab",
+      "sha": "fe4c3b4701ae21c1ca89893d6cb4289f38ce090a",
+      "paths": [
+        "android/adb.v",
+        "android/compile.v",
+        "android/env/env.v",
+        "android/ndk/ndk.v",
+        "android/screenshot.v",
+        "cache/cache.v",
+        "cli/options.v",
+        "cmd/all.v",
+        "cmd/runtime.v",
+        "java/keywords.v"
+      ]
+    },
+    {
+      "repo": "nedpals/vex",
+      "sha": "2e1ba86ea1d6f7a273871890715ebeed7fb7ad80",
+      "paths": [
+        "ctx/cookie.v",
+        "ctx/ctx.v",
+        "ctx/response_test.v",
+        "examples/login_session_example.v",
+        "examples/pico_example.v",
+        "html/html.v",
+        "mime/mime.v",
+        "picoserver/server.v",
+        "router/router_test.v",
+        "server/server_test.v"
+      ]
+    },
+    {
+      "repo": "ZetloStudio/ZeQLplus",
+      "sha": "440a71c774db0e6fbaacbf14fb1231bbc4ab90e6",
+      "paths": [
+        "src/colours.v",
+        "src/database.v",
+        "src/draw.v",
+        "src/input_event.v",
+        "src/layout.v",
+        "src/main.v",
+        "src/utils.v",
+        "src/view.v"
+      ]
+    }
+  ],
+  "unrealscript": [
+    {
+      "repo": "Joshhhuaaa/EnhancedSC",
+      "sha": "a82ece4556026c2789e893ed1f730bfbfc0517ac",
+      "paths": [
+        "UnrealScript/Core/Classes/Commandlet.uc",
+        "UnrealScript/Echelon/Classes/ETransmissionObj.uc",
+        "UnrealScript/EchelonEffect/Classes/EPowderDetergeantEmitterA.uc",
+        "UnrealScript/EchelonIngredient/Classes/EChairInteraction.uc",
+        "UnrealScript/EchelonMenus/Classes/EPCMenuPage.uc",
+        "UnrealScript/EchelonPattern/Classes/P_1_3_3OilRig_DannyCarey.uc",
+        "UnrealScript/EchelonPattern/Classes/P_3_1_1_Ship_DropFlashGuard.uc",
+        "UnrealScript/EchelonPattern/Classes/P_3_4_3_Sev_LambertComms.uc",
+        "UnrealScript/EchelonPattern/Classes/P_5_1_SnipersGarden.uc",
+        "UnrealScript/Engine/Classes/Modifier.uc"
+      ]
+    },
+    {
+      "repo": "long-war-2/lwotc",
+      "sha": "4384a00d4679fc922c119b6422312eaa49143ecb",
+      "paths": [
+        "BetterSecondWaveSupport/Src/BetterSecondWaveSupport/Classes/SecondWaveOptionObject.uc",
+        "LongWarOfTheChosen/Src/LW_LaserPack_Integrated/Classes/X2DownloadableContentInfo_LWLaserPack.uc",
+        "LongWarOfTheChosen/Src/LW_Overhaul/Classes/SeqAct_ControlCivilian.uc",
+        "LongWarOfTheChosen/Src/LW_Overhaul/Classes/UIScreenListener_UFOAttack.uc",
+        "LongWarOfTheChosen/Src/LW_Overhaul/Classes/X2Effect_BonusRocketCharges.uc",
+        "LongWarOfTheChosen/Src/LW_Overhaul/Classes/X2LWActivityCondition.uc",
+        "LongWarOfTheChosen/Src/LW_Overhaul/Classes/XComGameState_Effect_TransferMecToOutpost.uc",
+        "LongWarOfTheChosen/Src/LW_PerkPack_Integrated/Classes/X2Effect_Brawler.uc",
+        "LongWarOfTheChosen/Src/LW_PerkPack_Integrated/Classes/X2Effect_PCTDamageReduction.uc",
+        "LongWarOfTheChosen/Src/LW_WeaponsAndArmor/Classes/X2Effect_ImpersonalEdge.uc"
+      ]
+    },
+    {
+      "repo": "eezstreet/SWATEliteForce",
+      "sha": "84c694ecf48fda63707d4a08b471456e8f17bd86",
+      "paths": [
+        "Source/Game/AICommon/Classes/Sensing/HearingNotifier.uc",
+        "Source/Game/SwatAICommon/Classes/Actions/HostageReactionToOfficersAction.uc",
+        "Source/Game/SwatAICommon/Classes/Idling/IdleDefinition.uc",
+        "Source/Game/SwatEquipment/Classes/TacticalAids/Cuffs.uc",
+        "Source/Game/SwatGame/Classes/BoobyTraps/BoobyTrap_World.uc",
+        "Source/Game/SwatGame/Classes/Objectives/Automatic_DoNot_Die.uc",
+        "Source/Game/SwatGui/Classes/HUD/GUIAmmoStatus.uc",
+        "Source/Game/Tyrion/Classes/Goals/AI_TestMovementGoalA.uc",
+        "Source/Unreal/Engine/Classes/HUD.uc",
+        "Source/Unreal/GUI/Classes/GUIHorzList.uc"
+      ]
+    },
+    {
+      "repo": "Defaultplayer001/Deus-Ex-Universe-Community-Update-",
+      "sha": "78aafe6cbabd0a8e208254731d088d1b3a4a3737",
+      "paths": [
+        "[1.0] Deus Ex - Windows-Linux-macOS-Android/CommunityUpdateFileArchiveDXPC/1112fm DeusEx.u Demo Version + Edited Render Relaunch/DeusEx/Classes/AIPrototype.uc",
+        "[1.0] Deus Ex - Windows-Linux-macOS-Android/CommunityUpdateFileArchiveDXPC/1112fm DeusEx.u Demo Version + Edited Render Relaunch/DeusEx/Classes/BumMale2Carcass.uc",
+        "[1.0] Deus Ex - Windows-Linux-macOS-Android/CommunityUpdateFileArchiveDXPC/1112fm DeusEx.u Demo Version + Edited Render Relaunch/DeusEx/Classes/ComputerScreenATMDisabled.uc",
+        "[1.0] Deus Ex - Windows-Linux-macOS-Android/CommunityUpdateFileArchiveDXPC/1112fm DeusEx.u Demo Version + Edited Render Relaunch/DeusEx/Classes/Female3.uc",
+        "[1.0] Deus Ex - Windows-Linux-macOS-Android/CommunityUpdateFileArchiveDXPC/1112fm DeusEx.u Demo Version + Edited Render Relaunch/DeusEx/Classes/Human.uc",
+        "[1.0] Deus Ex - Windows-Linux-macOS-Android/CommunityUpdateFileArchiveDXPC/1112fm DeusEx.u Demo Version + Edited Render Relaunch/DeusEx/Classes/Male2.uc",
+        "[1.0] Deus Ex - Windows-Linux-macOS-Android/CommunityUpdateFileArchiveDXPC/1112fm DeusEx.u Demo Version + Edited Render Relaunch/DeusEx/Classes/MenuUISmallLabelWindow.uc",
+        "[1.0] Deus Ex - Windows-Linux-macOS-Android/CommunityUpdateFileArchiveDXPC/1112fm DeusEx.u Demo Version + Edited Render Relaunch/DeusEx/Classes/PersonaItemDetailIconWindow.uc",
+        "[1.0] Deus Ex - Windows-Linux-macOS-Android/CommunityUpdateFileArchiveDXPC/1112fm DeusEx.u Demo Version + Edited Render Relaunch/DeusEx/Classes/SkillAwardTrigger.uc",
+        "[1.0] Deus Ex - Windows-Linux-macOS-Android/CommunityUpdateFileArchiveDXPC/1112fm DeusEx.u Demo Version + Edited Render Relaunch/DeusEx/Classes/WHChairPink.uc"
+      ]
+    },
+    {
+      "repo": "Die4Ever/deus-ex-randomizer",
+      "sha": "92dc7d31bf75cf3ad720e9e5a63903cb97827c92",
+      "paths": [
+        "src/Augmentations/DeusEx/Classes/AugAqualung.uc",
+        "src/DXRBalance/DeusEx/Classes/SkillSwimming.uc",
+        "src/DXRMissions/DeusEx/Classes/DXRMissionsM05.uc",
+        "src/DXRNonVanilla/DeusEx/Classes/DXRandoRootWindow.uc",
+        "src/DXRando/DeusEx/Classes/BookOpenPurple.uc",
+        "src/DXRando/DeusEx/Classes/FakeWallPlate.uc",
+        "src/GUI/DeusEx/Classes/BingoTile.uc",
+        "src/GUI/DeusEx/Classes/DXRandoGUITextures.uc",
+        "src/GUI/DeusEx/Classes/MenuChoice_TextureSmoothing.uc",
+        "src/Pawns/DeusEx/Classes/MerchantCarcass.uc"
+      ]
+    },
+    {
+      "repo": "alexstrout/foxWSFix-UT2k4",
+      "sha": "b22fe71b10f1ce0d7bbbb9c2f874ea3261feb33f",
+      "paths": [
+        "Classes/foxPlayerInput.uc",
+        "Classes/foxUT2K4GUIController.uc",
+        "Classes/foxUT2K4Tab_IForceSettings.uc",
+        "Classes/foxUT2K4Tab_PlayerSettings.uc",
+        "Classes/foxWideHUDInvasion.uc",
+        "Classes/foxWideHUD_Assault.uc",
+        "Classes/foxWideHudCBombingRun.uc",
+        "Classes/foxWideHudCCaptureTheFlag.uc",
+        "Classes/foxWideHudCDeathmatch.uc",
+        "Classes/foxWideHudCDoubleDomination.uc"
+      ]
+    },
+    {
+      "repo": "X2CommunityCore/X2WOTCCommunityHighlander",
+      "sha": "27d47761d2f76bdb29fba6326516741ab8e741d3",
+      "paths": [
+        "Components/DLC2CommunityHighlander/DLC2CommunityHighlander/Src/DLC_2/Classes/CHDLC2UIListener_Shell.uc",
+        "X2WOTCCommunityHighlander/Src/XComGame/Classes/CHModDependency.uc",
+        "X2WOTCCommunityHighlander/Src/XComGame/Classes/UIChosenReveal.uc",
+        "X2WOTCCommunityHighlander/Src/XComGame/Classes/UIScanButton.uc",
+        "X2WOTCCommunityHighlander/Src/XComGame/Classes/UITacticalQuickLaunch.uc",
+        "X2WOTCCommunityHighlander/Src/XComGame/Classes/X2Ability_ReaperAbilitySet.uc",
+        "X2WOTCCommunityHighlander/Src/XComGame/Classes/X2Effect_ApplyWeaponDamage.uc",
+        "X2WOTCCommunityHighlander/Src/XComGame/Classes/X2SitRepEffect_GrantAbilities.uc",
+        "X2WOTCCommunityHighlander/Src/XComGame/Classes/XComGameState_AIGroup.uc",
+        "X2WOTCCommunityHighlander/Src/XComGame/Classes/XComHeadquartersCamera.uc"
+      ]
+    },
+    {
+      "repo": "K-Adam/UT2004",
+      "sha": "a5abe83f3aecf4833ecd4f31e058d35d6dc48c26",
+      "paths": [
+        "AssaultBP/Classes/ASDefensiveVehicleFactory.uc",
+        "Engine/Classes/SpriteEmitter.uc",
+        "GUI2K4/Classes/UT2K4ModFooter.uc",
+        "Gameplay/classes/EFFECT_DRIVING_INCAR_LUXURY.uc",
+        "Onslaught/Classes/ONSPRVSideGunPawn.uc",
+        "UT2k4Assault/classes/FX_PlasmaImpact.uc",
+        "UnrealGame/Classes/UnrealMPGameInfo.uc",
+        "XGame/Classes/AttractCamera.uc",
+        "XInterface/Classes/GUIComboBox.uc",
+        "XWeapons/Classes/AssaultRiflePickup.uc"
+      ]
+    },
+    {
+      "repo": "Joshhhuaaa/EnhancedSCCT",
+      "sha": "d538a74a0879998053a895f273b42a47a2a0ca6d",
+      "paths": [
+        "UnrealScript/Core/Classes/Commandlet.uc",
+        "UnrealScript/EchelonAI/Classes/ESRAPlayAnimPattern.uc",
+        "UnrealScript/EchelonGameObject/Classes/EbottleWhisky.uc",
+        "UnrealScript/EchelonIngredient/Classes/EG36C.uc",
+        "UnrealScript/EchelonPattern/Classes/P_01_Panama_ArchiveRoom.uc",
+        "UnrealScript/EchelonPattern/Classes/P_04_GCS_ConvCellPhoneChu.uc",
+        "UnrealScript/EchelonPattern/Classes/P_06_Hokkaido_Communications.uc",
+        "UnrealScript/EchelonPattern/Classes/P_08_SeoulOne_SRC_Seoul.uc",
+        "UnrealScript/EchelonPattern/Classes/P_11_KokuboSosho_WaitsSebastien.uc",
+        "UnrealScript/Engine/Classes/RainDropMaterial.uc"
+      ]
+    },
+    {
+      "repo": "npruehs/hostile-worlds",
+      "sha": "70461bed2014d1a5fe7604a8a890a6b95f2a9576",
+      "paths": [
+        "src/Hostile Worlds/Development/Src/Core/Classes/Commandlet.uc",
+        "src/Hostile Worlds/Development/Src/Engine/Classes/EnvironmentVolume.uc",
+        "src/Hostile Worlds/Development/Src/Engine/Classes/MaterialExpressionFoliageImpulseDirection.uc",
+        "src/Hostile Worlds/Development/Src/Engine/Classes/ParticleModuleSizeBase.uc",
+        "src/Hostile Worlds/Development/Src/Engine/Classes/SeqAct_SetObject.uc",
+        "src/Hostile Worlds/Development/Src/Engine/Classes/UIDataProvider_OnlinePlayerStorageArray.uc",
+        "src/Hostile Worlds/Development/Src/HostileWorlds/Classes/HWAbility.uc",
+        "src/Hostile Worlds/Development/Src/UDKBase/classes/UDKUIScene_InputBox.uc",
+        "src/Hostile Worlds/Development/Src/UTGame/Classes/UTMutator.uc",
+        "src/Hostile Worlds/Development/Src/UTGame/Classes/VehicleMovementEffect.uc"
+      ]
+    },
+    {
+      "repo": "Slipyx/UT99",
+      "sha": "769bd788cb2c06077a26ff7c3e4fced521a2169e",
+      "paths": [
+        "Botpack/ASDefaultMapList.uc",
+        "Botpack/LMSOutMessage.uc",
+        "Botpack/ScrollingMessageTexture.uc",
+        "Botpack/UT_Grenade.uc",
+        "Engine/SpecialEvent.uc",
+        "UMenu/UMenuModMenuList.uc",
+        "UTMenu/UTWeaponPriorityListBox.uc",
+        "UnrealI/GiantManta.uc",
+        "UnrealShare/CreatureCarcass.uc",
+        "UnrealShare/Shells.uc"
+      ]
+    },
+    {
+      "repo": "BlueRaja/XCom2Mods",
+      "sha": "d3cee5d0ea9a715414d457f7070ee090220c5fc9",
+      "paths": [
+        "All Soldiers Gain XP/All Soldiers Gain XP/Src/AllSoldiersGainXP/Classes/ASGX_Settings.uc",
+        "All Soldiers Gain XP/All Soldiers Gain XP/Src/ModConfigMenuAPI/Classes/MCM_API_Spinner.uc",
+        "Faster Psi Lab Training/Faster Psi Lab Training/Src/ModConfigMenuAPI/Classes/MCM_API_Label.uc",
+        "Instant Avenger Menus/InstantAvengerMenus/Src/InstantAvengerMenus/Classes/IAM_Settings_Defaults.uc",
+        "Instant Avenger Menus/InstantAvengerMenus/Src/ModConfigMenuAPI/Classes/MCM_API_SettingsPage.uc",
+        "Larger Starting Squad/Larger Starting Squad/Src/ModConfigMenuAPI/Classes/MCM_API_SettingsGroup.uc",
+        "More Squad Size Upgrades/More Squad Size Upgrades/Src/ModConfigMenuAPI/Classes/MCM_API_SettingsGroup.uc",
+        "Rookie Customization Options/RookieCustomizationOptions/Src/ModConfigMenuAPI/Classes/MCM_API_Label.uc",
+        "Ruler Reactions Revised/Ruler Reactions Revised/Src/ModConfigMenuAPI/Classes/MCM_API_Instance.uc",
+        "Starting Staff/Starting Staff/Src/ModConfigMenuAPI/Classes/MCM_API_Checkbox.uc"
+      ]
+    },
+    {
+      "repo": "poosh/KF-ScrnBalance",
+      "sha": "a35990cbe8f1becf4b7c3bdb307020e1edfeb987",
+      "paths": [
+        "Classes/Ach.uc",
+        "Classes/ScrnBullpupAmmo.uc",
+        "Classes/ScrnDamTypeHuskGunProjectileImpact.uc",
+        "Classes/ScrnDualiesPickup.uc",
+        "Classes/ScrnGameWorkqueue.uc",
+        "Classes/ScrnLaserBeamEffect.uc",
+        "Classes/ScrnM99SniperRifle.uc",
+        "Classes/ScrnPauseHandler.uc",
+        "Classes/ScrnSeekerSixRocketLauncher.uc",
+        "Classes/ScrnVetDemolitions.uc"
+      ]
+    },
+    {
+      "repo": "alexstrout/foxWSFix-UT99",
+      "sha": "71f4f68520790285e87893864e6a7eeade03212f",
+      "paths": ["Classes/foxUTConsole.uc"]
+    },
+    {
+      "repo": "fullcone-nat-nftables/openwrt-firewall4-with-fullcone",
+      "sha": "d4081c498ddca184578903fe5199d390bbc0707b",
+      "paths": [
+        "root/usr/share/firewall4/main.uc",
+        "root/usr/share/firewall4/templates/redirect.uc",
+        "root/usr/share/firewall4/templates/rule.uc",
+        "root/usr/share/firewall4/templates/ruleset.uc",
+        "root/usr/share/firewall4/templates/zone-fullcone.uc",
+        "root/usr/share/firewall4/templates/zone-jump.uc",
+        "root/usr/share/firewall4/templates/zone-masq.uc",
+        "root/usr/share/firewall4/templates/zone-match.uc",
+        "root/usr/share/firewall4/templates/zone-mssfix.uc",
+        "root/usr/share/firewall4/templates/zone-notrack.uc"
+      ]
+    }
   ]
 }
