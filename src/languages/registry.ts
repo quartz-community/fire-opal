@@ -45,6 +45,7 @@ import { definition as lang_prolog } from "./prolog";
 import { definition as lang_properties } from "./properties";
 import { definition as lang_python } from "./python";
 import { definition as lang_r } from "./r";
+import { definition as lang_regex } from "./regex";
 import { definition as lang_rust } from "./rust";
 import { definition as lang_sas } from "./sas";
 import { definition as lang_scheme } from "./scheme";
@@ -133,6 +134,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["properties"], definition: lang_properties },
   { names: ["python", "py"], definition: lang_python },
   { names: ["r"], definition: lang_r },
+  { names: ["regex"], definition: lang_regex },
   { names: ["rust"], definition: lang_rust },
   { names: ["sas"], definition: lang_sas },
   { names: ["scheme"], definition: lang_scheme },
