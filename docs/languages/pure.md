@@ -47,15 +47,18 @@ in their own suites and the tokens here).
 
 ## Planted bugs (recipe step 5)
 
-Each planted alone (from a saved copy, restored with `cp`); all caught by the first pieces:
+Each planted alone (from a saved copy, restored with `cp`); all caught by the pieces (the last
+one only since the review added the three adjacent-marker pieces: before, no piece put two
+`-*-` right after `%< `):
 
-| Bug                                                                     | Caught by                                                                  |
-| ----------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `(?:0b)?` kept without a digit after it (backtracking)                  | `number[0]`, random input (all three kinds)                                |
-| block comment's lookbehind character allowed before `from` (lookbehind) | `comment[0]`                                                               |
-| a backslash escapes U+2028 in a string (escape / line-terminator rule)  | `string[0]`, random input (all three kinds)                                |
-| `inline-lang-<lang>`'s name compared case-sensitively (case folding)    | the three `inline-lang-*` matchers, random input                           |
-| only `\n` ends `lang`'s `.+?` (line-terminator rule)                    | the three `lang[0]`, random input with other whitespace, long random input |
+| Bug                                                                          | Caught by                                                                  |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `(?:0b)?` kept without a digit after it (backtracking)                       | `number[0]`, random input (all three kinds)                                |
+| block comment's lookbehind character allowed before `from` (lookbehind)      | `comment[0]`                                                               |
+| a backslash escapes U+2028 in a string (escape / line-terminator rule)       | `string[0]`, random input (all three kinds)                                |
+| `inline-lang-<lang>`'s name compared case-sensitively (case folding)         | the three `inline-lang-*` matchers, random input                           |
+| only `\n` ends `lang`'s `.+?` (line-terminator rule)                         | the three `lang[0]`, random input with other whitespace, long random input |
+| `lang`'s `.+?` allowed to match zero characters (`-*--*-` taken as a `lang`) | `%< -*--*- x %>`, `%< -*--*-%>`, `%<-*--*-x-*-\n%>` (6 tests fail)         |
 
 The lookbehind plant shows only in the matcher test: in a tokenize, a non-greedy pattern runs on
 its fragment from 0, so `from` never lies after a usable lookbehind character.
@@ -91,6 +94,15 @@ and what it cut is matched again); ours is linear. The first six are the growth 
 | `// "%<\n`          | 0.9 / 2.2 / 5.4     | 1.1 / 8.4 / 128.3    |
 | `#!"%<\n`           | 0.7 / 2.4 / 6.3     | 1.2 / 7.4 / 105.9    |
 | `%< #define X \\\n` | 0.7 / 1.0 / 4.5     | 0.3 / 3.4 / 45.0     |
+
+Inherited from C, quadratic in both: C's own char/string rematch cascade (`'"` or `"'`
+repeated, docs/languages/c.md) inside a plain `%< … %>` block, which is tokenized as C (the same
+in a `-*- c -*-` or `-*- c++ -*-` block). Ours at 4k / 16k / 64k: 96.7 / 1,729 / 31,718 ms
+(review, `'"`); Prism 431 / 12,434 ms at 4k / 16k (29x per 4x), 812 / 31,300 ms for `"'`.
+Re-measured on a loaded machine (ms, best of 3, at 4k / 16k): `'"` 289 / 3,840 (the C body
+alone 112 / 1,644), `"'` 176 / 3,667 (C alone 104 / 1,954); Prism 782 and 743 at 4k. Ours is
+quadratic where Prism is worse than quadratic, as in C; it is no growth case here (C's
+`CASCADES` covers it). The same units in a Fortran block are linear (4.7 / 11.5 / 55.5 ms).
 
 Others probed (`"\"`, `/* %< */ %>`, `%<"%>"`, `"a%<"%>`, `%< -*- c -*- "%> "`,
 `%< -*- c -*- x %>`, `%< -*- c++ -*- x %>%<`, `"%>%<"`, `%<%<%>"`,
