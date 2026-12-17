@@ -59,6 +59,14 @@ restored from a copy:
 | operator: `Dot`/`Cross` without the trailing `\b`                    | `operator[0]`, random input               |
 | class-name: `\s+` after the keyword not required                     | `class-name[0]`, random input, real files |
 
+A reviewer's plants (metadata value not stopping at CR, function spaces limited to space/tab,
+`&=`/`|=`/`^=` as one operator, metadata property lookahead without spaces, a lone backtick as a
+macro, `dependson` or `forcescriptorder` dropped, category without `\b`, metadata pair spaces
+ASCII only, class-name as letters only, `Cross` dropped, block-comment close searched from `q+1`)
+were all caught. The two dropped keywords were caught only by the real files, as 29 keywords
+were not pieces; every keyword is now a piece, and dropping `dependson`, `forcescriptorder` or
+`perobjectlocalized` fails `keyword[0]` and the random inputs too.
+
 Survived, and equivalent:
 
 - `state()` taken whether or not a space follows it: without the space, the regex gives `()`
@@ -68,7 +76,11 @@ Survived, and equivalent:
 
 ## Growth
 
-The growth search (`scripts/growth.ts`, 664 inputs) finds nothing above 8x. Rematch cascades
+The growth search (`scripts/growth.ts`) found nothing above 8x with the first pieces. With the
+metadata-with-a-quote pieces added (below), it flags the cascades of the next section (every
+flagged unit holds `x<a="`, `x<a='` or `a<b="`; Prism is 8x to 29x on the same), plus units
+at 5 to 13 ms that are noise: `+[é(`, `Foox<a=b|c=d>` and `falsex<a=b|c=d>` measure 4x to 7x
+per 4x of text from 64k to 1M characters (507, 394 and 333 ms at 1M). Rematch cascades
 probed by hand (4k/16k characters, then 64k/256k; ours, then Prism):
 
 | Unit repeated | ours 64k → 256k    | Prism 64k → 256k       |
@@ -88,13 +100,48 @@ regex tries every unclosed `/*` and scans to the end of the text for a `*/` each
 string regex tries every `"` of `"\"\"\…` and scans to the end of the line each time. Ours is
 linear: block-comment closes are found by lookup and clike's string body scan is memoized.
 `unrealscript.test.ts` has growth tests
-for `"\`, `"/*`, `x<a=b>/*`, `var(/*` and `/*a<b=c>`. Nothing needed fixing: the first version
-was linear on every input tried.
+for `"\`, `"/*`, `x<a=b>/*`, `var(/*` and `/*a<b=c>`.
+
+### Prism's rematch cascades (quadratic in both)
+
+A reviewer found inputs where ours is quadratic, as Prism is: metadata (or a category) whose value
+holds a quote. The growth search had missed them because no piece put a quote in a metadata value
+(pieces now do, and the search flags them). Times (CPU ms, tokens equal), 16k then 64k characters:
+
+| Unit repeated     | ours 16k → 64k | Prism 16k → 64k |
+| ----------------- | -------------- | --------------- |
+| `x<a="b>`         | 424 → 6,188    | 732 → 7,106     |
+| `x<a='b>`         | 523 → 7,667    | 800 → 9,124     |
+| `x<a="/*'>`       | 459 → 6,327    | 333 → 6,181     |
+| `var(x<a='b>)`    | 275 → 3,681    | 604 → 3,527     |
+| `var(x<a='b>)"`   | 91 → 1,100     | 358 → 1,147     |
+| `a<b="c\|d=e>'/*` | 73 → 1,159     | 71 → 1,271      |
+
+The reviewer's longer runs (dist): `x<a="b>` 128k ours 22.3 s, Prism 36.8 s; `x<a="/*'>` 128k
+ours 18.7 s, Prism 32.2 s.
+
+Mechanism (`x<a="b>`): the string pass pairs the quotes, `"b>x<a="` from each odd quote to the
+next. The greedy metadata `<a="b>` starts in plain text and ends inside the first string, so it
+swallows it, and the string's rest `x<a="` is plain again. The rematch (comment and string before
+metadata) finds a string from that quote to the next one, which ends inside the following string
+and swallows it, and so on: the rematch's reach keeps growing to the end of the text, and the
+strings are now paired the other way. The next metadata that starts outside a string does the same
+again, so a sweep of the rest of the text follows every few units. The other units are
+the same cascade with two quote kinds (strings of one kind swallowing strings of the other) or a
+category in place of the metadata; `/*` there is never closed and plays no part.
+
+The engine runs Prism's algorithm step for step, so it reproduces each cascade's node changes
+(the token list really is rewritten Θ(n) times); ours is about as fast as Prism (0.8x to 1.05x at
+64k). A fix would need a single-pass stage that reproduces the cascades' result, the same
+situation as clike's cascades and the SQL and JSON cases in AGENTS.md. `CASCADES` in
+`unrealscript.test.ts` checks that the tokens are Prism's at 1, 2, 5 and 300 repetitions; it has
+no timing test.
 
 ## Speed
 
 From `scripts/check-language.ts unrealscript` (151 files, 816k characters):
-`warmMs {"ours":29.2,"prism":23.6}`, ratio 1.24 (cold 74.5 vs 45.2 ms; an earlier run: 1.39).
+`warmMs {"ours":29.2,"prism":23.6}`, ratio 1.24 (cold 74.5 vs 45.2 ms; an earlier run: 1.39; with the
+added pieces: 29.7 vs 25.3 ms, 1.17, and on a busier machine 42.4 vs 30.2 ms, 1.40).
 
 ## For a reviewer
 
