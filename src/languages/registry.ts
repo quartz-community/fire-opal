@@ -232,6 +232,7 @@ import { definition as lang_vala } from "./vala";
 import { definition as lang_vbnet } from "./vbnet";
 import { definition as lang_velocity } from "./velocity";
 import { definition as lang_wiki } from "./wiki";
+import { definition as lang_xeora } from "./xeora";
 import { definition as lang_xquery } from "./xquery";
 import { definition as lang_actionscript } from "./actionscript";
 import { definition as lang_aspnet } from "./aspnet";
@@ -498,6 +499,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["vbnet"], definition: lang_vbnet },
   { names: ["velocity"], definition: lang_velocity },
   { names: ["wiki"], definition: lang_wiki },
+  { names: ["xeora", "xeoracube"], definition: lang_xeora },
   { names: ["xquery"], definition: lang_xquery },
   { names: ["actionscript"], definition: lang_actionscript },
   { names: ["aspnet"], definition: lang_aspnet },
