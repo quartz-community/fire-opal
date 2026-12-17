@@ -49,7 +49,20 @@ describe("armasm: tokens are Obsidian's on long random input", () => {
 // of the string after it, the string's rematch swallows the next char, and so on to the end of
 // the line. The engine runs Prism's algorithm step for step, so these stay quadratic (Prism is
 // worse): the tokens must be Prism's.
-const CASCADES = ["\"'", "'\"", "'\"|", "\"'\"''"];
+const CASCADES = [
+  "\"'",
+  "'\"",
+  "'\"|",
+  "\"'\"''",
+  "'\"'",
+  "/'\"'",
+  '"""\'',
+  "'''\"",
+  "\"'|",
+  "|\"'",
+  "\"|'",
+  "'|\"|",
+];
 
 describe("armasm: Prism's quadratic rematch cascades", () => {
   for (const unit of CASCADES) {

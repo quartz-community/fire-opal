@@ -33,6 +33,11 @@ export const PIECES = [
   "\nAb_c LDR.W",
   "\n10 B",
   "\n1a B",
+  // a digit label is `\d+` only: `_` or another word character after the digits is no label
+  "\n1_2 MOV",
+  "\n1_ B",
+  "1_ B",
+  "\n12é ADD",
   "\nB.EQ",
   "\nVMOV.F32",
   "\nB.",
