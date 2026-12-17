@@ -1,0 +1,22 @@
+# No Smarty templates exist on this machine (searched /nix/store, /usr/share and ~ for .tpl/.smarty
+# files and Smarty constructs such as {/foreach}, {/literal}, {$smarty.}). Listed instead: other
+# template dialects (.tpl: Jinja, Nix, shell) and HTML pages with inline <style> and <script>,
+# whose braces the placeholder pattern takes as Smarty tags, as it would in a Smarty template
+# without {literal}.
+/nix/store/93d27xwd7pmgxwbs88b4ghnyzxv2l7wc-nixos-25.05.811874.daf6dc47aa4b/nixos/pkgs/development/compilers/llvm/common/libc/libc-shim.tpl
+/nix/store/zbjjbdlalwh0zw61z0mps46jh5awjzvi-python3.14-pandas-3.0.4/lib/python3.14/site-packages/pandas/io/formats/templates/html_table.tpl
+/nix/store/zbjjbdlalwh0zw61z0mps46jh5awjzvi-python3.14-pandas-3.0.4/lib/python3.14/site-packages/pandas/io/formats/templates/html.tpl
+/nix/store/zbjjbdlalwh0zw61z0mps46jh5awjzvi-python3.14-pandas-3.0.4/lib/python3.14/site-packages/pandas/io/formats/templates/html_style.tpl
+/nix/store/zbjjbdlalwh0zw61z0mps46jh5awjzvi-python3.14-pandas-3.0.4/lib/python3.14/site-packages/pandas/io/formats/templates/latex.tpl
+/nix/store/93d27xwd7pmgxwbs88b4ghnyzxv2l7wc-nixos-25.05.811874.daf6dc47aa4b/nixos/nixos/maintainers/scripts/incus/nix.tpl
+/nix/store/zbjjbdlalwh0zw61z0mps46jh5awjzvi-python3.14-pandas-3.0.4/lib/python3.14/site-packages/pandas/io/formats/templates/string.tpl
+/nix/store/zbjjbdlalwh0zw61z0mps46jh5awjzvi-python3.14-pandas-3.0.4/lib/python3.14/site-packages/pandas/io/formats/templates/typst.tpl
+/nix/store/8lq7vlbgihf9j0m7xbpa0aaj6ln3drvv-pub-test-1.31.0/lib/src/runner/browser/static/default.html.tpl
+/nix/store/93d27xwd7pmgxwbs88b4ghnyzxv2l7wc-nixos-25.05.811874.daf6dc47aa4b/nixos/nixos/maintainers/scripts/lxd/nix.tpl
+/nix/store/zbjjbdlalwh0zw61z0mps46jh5awjzvi-python3.14-pandas-3.0.4/lib/python3.14/site-packages/pandas/io/formats/templates/latex_longtable.tpl
+/nix/store/zbjjbdlalwh0zw61z0mps46jh5awjzvi-python3.14-pandas-3.0.4/lib/python3.14/site-packages/pandas/io/formats/templates/latex_table.tpl
+/nix/store/rd05syhv5v5999907a2n1r37sgi19vpd-systemd-260.2/share/systemd/gatewayd/browse.html
+/nix/store/z4b7ygp69l1pmsfky37pwh274gik8w45-git-with-svn-2.55.0-doc/share/doc/git/technical/api-error-handling.html
+/nix/store/z4b7ygp69l1pmsfky37pwh274gik8w45-git-with-svn-2.55.0-doc/share/doc/git/technical/api-parse-options.html
+/nix/store/z4b7ygp69l1pmsfky37pwh274gik8w45-git-with-svn-2.55.0-doc/share/doc/git/technical/bundle-uri.html
+/nix/store/z4b7ygp69l1pmsfky37pwh274gik8w45-git-with-svn-2.55.0-doc/share/doc/git/technical/directory-rename-detection.html
