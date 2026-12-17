@@ -68,6 +68,7 @@ import { definition as lang_robotframework } from "./robotframework";
 import { definition as lang_rust } from "./rust";
 import { definition as lang_sas } from "./sas";
 import { definition as lang_scheme } from "./scheme";
+import { definition as lang_smali } from "./smali";
 import { definition as lang_smalltalk } from "./smalltalk";
 import { definition as lang_sml } from "./sml";
 import { definition as lang_stylus } from "./stylus";
@@ -202,6 +203,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["rust"], definition: lang_rust },
   { names: ["sas"], definition: lang_sas },
   { names: ["scheme"], definition: lang_scheme },
+  { names: ["smali"], definition: lang_smali },
   { names: ["smalltalk"], definition: lang_smalltalk },
   { names: ["sml", "smlnj"], definition: lang_sml },
   { names: ["stylus"], definition: lang_stylus },
