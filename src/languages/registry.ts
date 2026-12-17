@@ -3,6 +3,7 @@
 import type { LanguageDefinition } from "./definition";
 import { definition as lang_abap } from "./abap";
 import { definition as lang_ada } from "./ada";
+import { definition as lang_antlr4 } from "./antlr4";
 import { definition as lang_apacheconf } from "./apacheconf";
 import { definition as lang_apl } from "./apl";
 import { definition as lang_applescript } from "./applescript";
@@ -186,6 +187,7 @@ import { definition as lang_latte } from "./latte";
 export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDefinition }> = [
   { names: ["abap"], definition: lang_abap },
   { names: ["ada"], definition: lang_ada },
+  { names: ["antlr4", "g4"], definition: lang_antlr4 },
   { names: ["apacheconf"], definition: lang_apacheconf },
   { names: ["apl"], definition: lang_apl },
   { names: ["applescript"], definition: lang_applescript },
