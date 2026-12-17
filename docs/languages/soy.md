@@ -91,11 +91,16 @@ single-quoted string poisons the single-quoted scan's lookups. The long random s
 256+ characters with such a string; it now has `{"x '` + 280 characters + `'}` and the reverse,
 which catch it.
 
+An independent review planted 15 more (keyword alternation order, U+2028 in inline spaces, a
+trailing `?` on a variable, `comment[1]`'s line end, the delimiter's `/`, `{{}}` and line ends in
+the tag pattern, `0X`, U+00A0 in `\s+`, `.` in a command argument, a backslash before a lone `\r`,
+a lone `!`, the lookbehind edges of `\w+(?=X)` and `^`): all were caught.
+
 ## Growth
 
 `scripts/growth.ts soy` (check-language) reported, on the first run, 4 of 724 inputs as REVIEW: `{{a}` (ours 8.1x),
 `{@ param a}` (9.6x), `{delpackage pkg}` (10.7x), `{/switch}` (8.7x), at 10 to 27 ms. At sizes
-where the timer doesn't decide the ratio ours is linear (below). The final run reported none (0 of 724). No superlinear input of ours was
+where the timer doesn't decide the ratio ours is linear (below). The final run reported none (0 of 724). After the review, one run at a load average of ~45 reported 12 inputs at 6 to 11 ms (8.1x to 10.2x); at 16k to 1M characters each grows 3.6x to 5.3x per 4x (e.g. `{namespace .a}$_a` 26 / 133 / 508 ms at 64k / 256k / 1M), and the next run reported none. No superlinear input of ours was
 found, so nothing had to be fixed; the inputs where Prism is quadratic or overflows are in the
 `growth` block of `test/parity/soy.test.ts`.
 
@@ -122,21 +127,46 @@ Prism overflows). Prism's quadratic ones are its regex searching from every `{` 
 and from every `/*` to the text's end; its overflows are markup-templating's after-tokenize walk,
 which recurses once per tag in the same markup string (ours puts the tags back in a loop).
 
+Inside one long tag (`{` + unit × n + `}`), Prism is quadratic where a string or a `$a[` starts at
+every repeat and nothing closes it before the tag's end: its regex scans to the end from each
+start. Ours memoizes the string body (`stringEnd`) and looks the `]` up (`nextOccurrence`). These
+are in the second growth block of `test/parity/soy.test.ts` (`growth` repeats the unit alone,
+which makes no tag here, so that block wraps it in `{…}`). Ms CPU, ours best of two (warm), Prism
+one run:
+
+| Unit (in one tag)  | Ours 16k | Ours 64k | Ours 256k | Ours 1M | Prism 4k | Prism 16k | Prism 64k |
+| ------------------ | -------- | -------- | --------- | ------- | -------- | --------- | --------- |
+| `\'"` (`{…}`)      | 4.8      | 14.4     | 80.9      | 358     | 19.4     | 95.7      | 1056      |
+| `$a[` (`{…}`)      | 5.8      | 55.2     | 223       | 972     | 7.2      | 57.8      | 879       |
+| `" $a['` (`{…}`)   | 6.5      | 13.9     | 110       | 506     | 17.6     | 29.0      | 356       |
+| `" $a['` (`{{…}}`) | 7.5      | 22.9     | 117       | 473     | 2.3      | 24.0      | 454       |
+
+The reviewer measured Prism at 256k: `\'"` 18.3 s, `" $a['` 6.0 s. In `\'"` each quote follows a
+backslash, but the string regex can still start at it, and that string never closes. Removing
+the string memo makes the first case fail (49 ms -> 782 ms, 16x), a plain loop for the `]` the
+`$a[` cases (15x).
+
 Rematch cascades, probed by hand (units mixing openers inside one long tag, `{` + unit × n + `}`,
 at 4k and 16k: `'"'`, `"'"`, `' //`, `" //'`, `" //"`, `" // "`, `' //' `, `" //' //"`,
-`$a["]'`, `"{'`, `$a[`, `{param `, `{{ call a`, `| `, `a=`, `1.5e`, `a(`; and `{{` + `'"'` + `}}`,
-`/*` + `'"'` + `*/`): all linear for ours and Prism (16k: ours 0.2 to 3.7 ms, Prism 0.0 to 45 ms; Prism's
-45 ms is `{` + `$a[` × n + `}`, ours 3.2). There is one string pattern for both quotes, so the
-cross-quote cascades of Smarty don't exist here; `comment[1]` swallowed by a string only rematches
-within its line, and every tag is one line (`{…}`, `{{…}}`) or a block comment the first pattern
-takes whole.
+`$a["]'`, `"{'`, `{param `, `{{ call a`, `| `, `a=`, `1.5e`, `a(`; and `{{` + `'"'` + `}}`,
+`/*` + `'"'` + `*/`): all linear for ours and Prism (16k: ours 0.2 to 3.7 ms, Prism under 45 ms).
+(The first probe listed `$a[` here as linear from 4k and 16k only; at 64k Prism's 879 ms shows it
+is quadratic, above.) There is one string pattern for both quotes, so the cross-quote cascades
+of Smarty don't exist here; `comment[1]` swallowed by a string only rematches within its line,
+and every tag is one line (`{…}`, `{{…}}`) or a block comment the first pattern takes whole.
+
+Some quote runs in one long tag grow a little faster than linear for ours, and are slower than
+Prism there (not quadratic for either, so not a growth case): `{` + `'"'` × n + `}` 3.4 / 8.4 /
+38.8 / 185 ms at 16k / 64k / 256k / 1M (Prism 0.8 / 13 ms at 16k / 64k), `{$a["` + `'` × n + `]}`
+3 / 15 / 82 / 394 ms (Prism 10 / 51 ms at 64k / 256k): 4.3x to 5.5x per 4x, the memo tables and
+the garbage collector, well under the 8x gate.
 
 ## Speed
 
 check-language (163 files, 0.92 M characters):
 
 ```
-{"language":"soy","files":163,"chars":921553,"coldMs":{"ours":173.8,"prism":154.7},"warmMs":{"ours":102.5,"prism":98.8},"warmRatio":1.04}
+{"language":"soy","files":163,"chars":921553,"coldMs":{"ours":273.8,"prism":218.6},"warmMs":{"ours":140.2,"prism":143.1},"warmRatio":0.98}
 ```
 
 ## For a reviewer
