@@ -28008,5 +28008,764 @@
         "root/usr/share/firewall4/templates/zone-notrack.uc"
       ]
     }
+  ],
+  "bicep": [
+    {
+      "repo": "Azure/azure-quickstart-templates",
+      "sha": "13af6b46004dfca37140cea25fd12fb4677f176e",
+      "paths": [
+        "100-blank-template/main.bicep",
+        "quickstarts/microsoft.appconfiguration/app-configuration-store-ff/main.bicep",
+        "quickstarts/microsoft.cdn/cdn-with-ruleseengine-cacheoverride/main.bicep",
+        "quickstarts/microsoft.compute/vm-simple-windows/main.bicep",
+        "quickstarts/microsoft.databricks/databricks-workspace-with-customer-managed-keys-all-forms/main.bicep",
+        "quickstarts/microsoft.discovery/discovery-infra-modular/modules/supercomputer.bicep",
+        "quickstarts/microsoft.logic/logic-app-xslt-with-params/main.bicep",
+        "quickstarts/microsoft.mission/enclave-keyvault/resourceGroupTags.bicep",
+        "quickstarts/microsoft.network/pip-with-ddos-ip-protection/main.bicep",
+        "quickstarts/microsoft.sql/sql-database-hyperscale-named-replica/main.bicep"
+      ]
+    },
+    {
+      "repo": "MicrosoftLearning/AZ-104-MicrosoftAzureAdministrator",
+      "sha": "d3563e43be03d2d799b6c969a95164572eea389e",
+      "paths": ["Allfiles/Labs/03/azuredeploydisk.bicep"]
+    },
+    {
+      "repo": "Azure/bicep",
+      "sha": "8bd0b44c49f958496ebe853335f43b7285f319ab",
+      "paths": [
+        "docs/experimental/deploy-commands-samples/script/containergroups.bicep",
+        "src/Bicep.Core.Samples/Files/baselines/InvalidExtensions_CRLF/main.symbols.bicep",
+        "src/Bicep.Core.Samples/Files/baselines/Lambdas_LF/test.bicep",
+        "src/Bicep.Core.Samples/Files/baselines/Registry_LF/main.tokens.bicep",
+        "src/Bicep.Core.Samples/Files/baselines_bicepparam/External_Inputs_DeployCommands/parameters.bicepparam",
+        "src/Bicep.Core.Samples/Files/user_submitted/101/hub-and-spoke/modules/peering.bicep",
+        "src/Bicep.Core.Samples/Files/user_submitted/301/sql-database-with-management/modules/azure-defender.bicep",
+        "src/Bicep.LangServer.IntegrationTests/Files/SnippetTemplates/res-app-gateway-waf/main.combined.bicep",
+        "src/Bicep.LangServer.IntegrationTests/Files/SnippetTemplates/res-route-server/main.combined.bicep",
+        "src/Bicep.LangServer/Files/SnippetTemplates/res-redis.bicep"
+      ]
+    },
+    {
+      "repo": "SonarSource/sonar-scanning-examples",
+      "sha": "45e56fd32fb93140d43a41bedd43f8e39d059497",
+      "paths": ["sonar-scanner/src/azureresourcemanager/main.bicep"]
+    },
+    {
+      "repo": "Azure/ALZ-Bicep",
+      "sha": "a488767644eab724c8367853bee74233bf2b46f1",
+      "paths": [
+        ".github/azFunction/AzFunctionInfrastructure/main.bicep",
+        "infra-as-code/bicep/CRML/customerUsageAttribution/cuaIdSubscription.bicep",
+        "infra-as-code/bicep/modules/customRoleDefinitions/definitions/cafSecurityOperationsRole.bicep",
+        "infra-as-code/bicep/modules/hubNetworking/hubNetworking-multiRegion.bicep",
+        "infra-as-code/bicep/modules/managementGroups/managementGroups.bicep",
+        "infra-as-code/bicep/modules/policy/assignments/policyAssignmentManagementGroup.bicep",
+        "infra-as-code/bicep/modules/policy/samples/minimum.sample.bicep",
+        "infra-as-code/bicep/modules/resourceGroup/resourceGroupLock.bicep",
+        "infra-as-code/bicep/modules/roleAssignments/roleAssignmentSubscription.bicep",
+        "infra-as-code/bicep/modules/subscriptionPlacement/samples/baseline.sample.bicep"
+      ]
+    },
+    {
+      "repo": "Azure-Samples/contoso-chat",
+      "sha": "028921fe3209db3216075d34ced6c109de132533",
+      "paths": [
+        "infra/app/aca.bicep",
+        "infra/core/ai/hub.bicep",
+        "infra/core/database/cosmos/sql/cosmos-sql-account.bicep",
+        "infra/core/database/cosmos/sql/cosmos-sql-role-def.bicep",
+        "infra/core/host/container-app.bicep",
+        "infra/core/host/container-registry.bicep",
+        "infra/core/monitor/loganalytics.bicep",
+        "infra/core/security/keyvault-access.bicep",
+        "infra/core/security/managed-identity.bicep",
+        "infra/core/security/role.bicep"
+      ]
+    },
+    {
+      "repo": "Azure/aks-baseline",
+      "sha": "695c11c60112155104f57bf2c0c13c44014196e7",
+      "paths": [
+        "network-team/hub-default.bicep",
+        "network-team/hub-regionA.bicep",
+        "network-team/spoke-BU0001A0008.bicep",
+        "network-team/virtualNetworkPeering.bicep",
+        "workload-team/acr-stamp.bicep",
+        "workload-team/azuredeploy.parameters.prod.bicepparam",
+        "workload-team/cluster-stamp.bicep",
+        "workload-team/modules/alerts.bicep",
+        "workload-team/modules/policies.bicep",
+        "workload-team/modules/policy-K8sCustomIngressTlsHostsHaveDefinedDomainSuffix.bicep"
+      ]
+    },
+    {
+      "repo": "Azure/bicep-registry-modules",
+      "sha": "081db76872a80c289fb6a49365df742f62bee1a4",
+      "paths": [
+        "avm/ptn/aca-lza/hosting-environment/main.bicep",
+        "avm/ptn/deployment-script/import-image-to-acr/tests/e2e/waf-aligned/main.test.bicep",
+        "avm/ptn/virtual-machine-images/azure-image-builder/tests/e2e/defaults/main.test.bicep",
+        "avm/res/cache/redis-enterprise/database/main.bicep",
+        "avm/res/container-registry/registry/tests/e2e/max/dependencies.bicep",
+        "avm/res/document-db/database-account/tests/e2e/sqlroles/dependencies.bicep",
+        "avm/res/kubernetes-configuration/extension/tests/e2e/waf-aligned/main.test.bicep",
+        "avm/res/network/dns-zone/ds/main.bicep",
+        "avm/res/network/virtual-network-gateway/tests/e2e/max/main.test.bicep",
+        "avm/res/sql-virtual-machine/sql-virtual-machine/tests/e2e/defaults/dependencies.bicep"
+      ]
+    },
+    {
+      "repo": "Azure/reliable-web-app-pattern-dotnet",
+      "sha": "ea8844db24f0aeee3ba9ad2dfb87b05fd5f82adc",
+      "paths": [
+        "infra/core/compute/ubuntu-jumpbox.bicep",
+        "infra/core/database/sql-database.bicep",
+        "infra/core/identity/resource-group-role-assignment.bicep",
+        "infra/core/network/firewall.bicep",
+        "infra/core/network/private-endpoint.bicep",
+        "infra/core/security/front-door-route.bicep",
+        "infra/core/storage/storage-account.bicep",
+        "infra/modules/azure-monitor.bicep",
+        "infra/modules/private-dns-zones.bicep",
+        "infra/types/ApplicationIdentity.bicep"
+      ]
+    },
+    {
+      "repo": "microsoft/azure-container-apps",
+      "sha": "6dc92fe7779252e9341b81bb7aa7bdd902e6e997",
+      "paths": [
+        "templates/bicep/main.bicep",
+        "templates/bicep/managedCertificates/1managedCertificateAndAppDisabled.bicep",
+        "templates/bicep/managedCertificates/2appEnabled.bicep",
+        "templates/bicep/premiumIngress/main.bicep",
+        "templates/bicep/privateEndpointFrontDoor/containerappenv-pe-approve.bicep",
+        "templates/bicep/privateEndpointFrontDoor/containerappenv-pe.bicep",
+        "templates/bicep/privateEndpointFrontDoor/dns-a-record.bicep",
+        "templates/bicep/privateEndpointFrontDoor/main-mgd-net.bicep",
+        "templates/bicep/ruleBasedRouting/infra/app/app1.bicep",
+        "templates/bicep/ruleBasedRouting/infra/main.bicep"
+      ]
+    },
+    {
+      "repo": "Azure-Samples/contoso-creative-writer",
+      "sha": "cf6387c349f100f8fd7ba6a48ba86f3b3952ccf8",
+      "paths": [
+        "infra/app/api.bicep",
+        "infra/core/ai/hub-dependencies.bicep",
+        "infra/core/bing/bing-search.bicep",
+        "infra/core/database/cosmos/sql/cosmos-sql-db.bicep",
+        "infra/core/host/ai-environment.bicep",
+        "infra/core/host/container-apps-environment.bicep",
+        "infra/core/host/ml-online-endpoint.bicep",
+        "infra/core/monitor/loganalytics.bicep",
+        "infra/core/security/keyvault-access.bicep",
+        "infra/core/security/managed-identity.bicep"
+      ]
+    },
+    {
+      "repo": "Azure-Samples/openai-plugin-fastapi",
+      "sha": "e587fbdc0eb0a0b1a9a960ddb68717c8ac78bb02",
+      "paths": [
+        "infra/app/api.bicep",
+        "infra/core/host/container-app-upsert.bicep",
+        "infra/core/host/container-app.bicep",
+        "infra/core/host/container-apps-environment.bicep",
+        "infra/core/host/container-apps.bicep",
+        "infra/core/host/container-registry.bicep",
+        "infra/core/monitor/applicationinsights-dashboard.bicep",
+        "infra/core/monitor/applicationinsights.bicep",
+        "infra/core/monitor/loganalytics.bicep",
+        "infra/core/monitor/monitoring.bicep"
+      ]
+    },
+    {
+      "repo": "Azure/avdaccelerator",
+      "sha": "9b253190637bb394e41a881f6d6b3ca4e7d3100f",
+      "paths": [
+        "avm/1.0.0/ptn/authorization/policy-assignment/main.bicep",
+        "avm/1.0.0/res/compute/virtual-machine/tests/e2e/windows.hostpool/dependencies.bicep",
+        "avm/1.0.0/res/network/application-security-group/tests/e2e/defaults/main.test.bicep",
+        "avm/1.0.0/res/network/network-manager/scope-connection/main.bicep",
+        "avm/1.0.0/res/operational-insights/workspace/tests/e2e/adv/main.test.bicep",
+        "avm/1.1.0/ptn/policy-insights/remediation/tests/e2e/rg.defaults/main.test.bicep",
+        "avm/1.1.0/res/insights/activity-log-alert/main.bicep",
+        "avm/1.1.0/res/network/bastion-host/tests/e2e/max/dependencies.bicep",
+        "avm/1.1.0/res/network/network-security-group/tests/e2e/waf-aligned/main.test.bicep",
+        "avm/1.1.0/res/network/vpn-server-configuration/tests/e2e/defaults/dependencies.bicep"
+      ]
+    },
+    {
+      "repo": "MicrosoftLearning/AZ-700-Designing-and-Implementing-Microsoft-Azure-Networking-Solutions",
+      "sha": "210ae8ed2f1986e847d06ea8b28e568241c5ea41",
+      "paths": [
+        "Allfiles/Exercises/M01/M01-Unit04-bicep/main.bicep",
+        "Allfiles/Exercises/M01/M01-Unit06-bicep/main.bicep",
+        "Allfiles/Exercises/M01/M01-Unit08-bicep/main.bicep",
+        "Allfiles/Exercises/M01/template.bicep",
+        "Allfiles/Exercises/M05/M05-Unit04-Deploy-App-Gtwy-bicep/main.bicep",
+        "Allfiles/Exercises/M05/M05-Unit06-Create-Front-Door-for-a-highly-available-web-app-bicep/main.bicep",
+        "Allfiles/Exercises/M07/M07-Unit5-bicep/main.bicep",
+        "Allfiles/Exercises/M07/M07-Unit6-bicep/main.bicep"
+      ]
+    },
+    {
+      "repo": "Azure-Samples/get-started-with-ai-agents",
+      "sha": "abf8f3dabb2c30c004e9851dde0dc10f98aee6b3",
+      "paths": [
+        "infra/api.bicep",
+        "infra/core/ai/cognitiveservices.bicep",
+        "infra/core/host/ai-environment.bicep",
+        "infra/core/host/container-app-upsert.bicep",
+        "infra/core/host/container-app.bicep",
+        "infra/core/host/container-apps-environment.bicep",
+        "infra/core/host/container-apps.bicep",
+        "infra/core/host/container-registry.bicep",
+        "infra/core/monitor/applicationinsights-dashboard.bicep",
+        "infra/core/monitor/applicationinsights.bicep"
+      ]
+    }
+  ],
+  "dax": [
+    {
+      "repo": "djouallah/dax-sql",
+      "sha": "83815fc590591cf0262cf10d8a32a2b6d3ee6999",
+      "paths": [
+        "conformance/queries/aac/adv-info/adv-info-blank-row-per-dimension.dax",
+        "conformance/queries/aac/measures/measures-price-at-hour.dax",
+        "conformance/queries/contoso/adv-types/adv-ty-format-general-number-ranges.dax",
+        "conformance/queries/contoso/grid/grid-0102.dax",
+        "conformance/queries/edges/audit/audit-transition-reaches-dimension-row.dax",
+        "conformance/queries/features/adv-features/adv-fe-cal-iso-opening-closing-balance-year.dax",
+        "conformance/queries/patterns/context/context-summarize-cluster-budget-by-month.dax",
+        "conformance/queries/retail/grid/grid-0012.dax",
+        "conformance/queries/stores/grid/grid-0080.dax",
+        "conformance/queries/tpcds/fuzz3/fuzz3-0038.dax"
+      ]
+    },
+    {
+      "repo": "ugabiraposo/bootcamp-educadados-squad105",
+      "sha": "9f7d1233243f5d9f39892d90f95583686ed54bcc",
+      "paths": ["fase-02/dashboard/fase-2.SemanticModel/DAXQueries/Consulta 1.dax"]
+    },
+    {
+      "repo": "stephleao/educadados-aurora-squad137",
+      "sha": "14393c5d112ae6f5b0b0a5b4dcfb8bc5ccf2bd10",
+      "paths": [
+        "fase-01/dax/exibicao.dax",
+        "fase-01/dax/indicadores.dax",
+        "fase-01/dax/medidas-base.dax",
+        "fase-01/dax/metas.dax",
+        "fase-02/dax/exibicao.dax",
+        "fase-02/dax/indicadores.dax",
+        "fase-02/dax/medidas-f02-07-08.dax",
+        "fase-02/dax/medidas-f02-09.dax",
+        "fase-02/dax/medidas-f02-10.dax",
+        "fase-02/dax/medidas-f02-12.dax"
+      ]
+    },
+    {
+      "repo": "ankan00V/CatalogLab",
+      "sha": "4f57c394a46730cda7d191dba5e6a226b8c73527",
+      "paths": [
+        "dax/editorial-header.dax",
+        "dax/kpi-card-content-mix.dax",
+        "dax/kpi-card-countries.dax",
+        "dax/kpi-card-genres.dax",
+        "dax/kpi-card-total-titles.dax",
+        "dax/kpi-cards-combined.dax",
+        "dax/landing-page.dax",
+        "dax/sankey-html.dax",
+        "dax/scalar-measures.dax"
+      ]
+    },
+    {
+      "repo": "khashayary/PowerBI_DAX_Validation_Lab",
+      "sha": "fbcb57e0b1a4856149a56009fc1b59c2233004d2",
+      "paths": [
+        "DAX/00_Calculated_Tables.dax",
+        "DAX/01_Revenue_Analysis.dax",
+        "DAX/02_Profitability_Analysis.dax",
+        "DAX/03_Customer_Analysis.dax",
+        "DAX/04_Regional_Contribution.dax",
+        "DAX/05_Target_Achievement.dax",
+        "DAX/06_Validation_Queries.dax",
+        "DAX/Queries/01_Validation.dax",
+        "DAX/Queries/02_Validation.dax",
+        "DAX/Queries/03_Validation.dax"
+      ]
+    },
+    {
+      "repo": "Sonnhie/PowerBI-Analytics-Portfolio",
+      "sha": "5c34e466b4a407ef8050ecaf690eeb3a85baf77d",
+      "paths": [
+        "AfrPowerOSAnalysis/Dax-measurements/AfrPowerOS-Measures.dax",
+        "ClimateAnalysis/Dax-Measurements/Basic-measures.dax",
+        "Covid19CasesAnalysis/Dax-Measurements/Covid19-Measures.dax",
+        "SalaryAnalysis/Dax-Measurements/01. KPI-Cards.dax",
+        "Somatic Mutation Explorer/Dax-Measurements/Somatic-Mutation-Measures.dax"
+      ]
+    },
+    {
+      "repo": "HanyElnahas/Databel-churn-analysis-powerbi",
+      "sha": "6e7beabbb737f15f550d7a4fefe41b446bbc4fdf",
+      "paths": ["dax/measures.dax"]
+    },
+    {
+      "repo": "Sharif432/car_repair_solution-n8n-database-powebi",
+      "sha": "e3d600449ebc4665f936b616ea7d58404f43a70a",
+      "paths": ["power_bi/Car Mechanic Tickets.SemanticModel/DAXQueries/Query 1.dax"]
+    },
+    {
+      "repo": "juhiie/telecom-campaign-analytics",
+      "sha": "4f81394360d13d630bca068e8fc10360d09fb283",
+      "paths": ["dax/calculated_columns.dax", "dax/measures.dax"]
+    },
+    {
+      "repo": "elsamag/powerbi-star-schema-tmdl-governance-engine",
+      "sha": "e57108aa747feade72bedc49ef64e7f60c5cf003",
+      "paths": [
+        "dax/01_legacy_vs_refactored_sumx.dax",
+        "dax/02_dax_studio_reconciliation_and_timings.dax",
+        "experiments/exp01_vertipaq_and_fe_pushdown/exp01_dax_studio_benchmark.dax",
+        "security/01_rls_ols_pre_release_test_harness.dax"
+      ]
+    },
+    {
+      "repo": "SriKrishna1227/powerbi-sales-dashboard",
+      "sha": "d7d2c061004cd04c46077ccc7002cf6456f9c452",
+      "paths": ["dax_measures.dax"]
+    },
+    {
+      "repo": "sajidosman15/SMD-Star-Model",
+      "sha": "8897716372e615ac8b5ed308ac737cf200461d73",
+      "paths": ["SMD Star Model.SemanticModel/DAXQueries/Compare with PMT PRIME Result csv.dax"]
+    },
+    {
+      "repo": "Kusuma-M03/social-media-analysis",
+      "sha": "d4fbbc0382a2ed3782596a1663279db08a080fe0",
+      "paths": ["Social_Media_Analytics_PowerBI/dax/measures_and_tables.dax"]
+    },
+    {
+      "repo": "illendularaju/power-bi-spend-dashboard",
+      "sha": "3b1c6fb10e121ae41b8b04d94b0df6878346e0d5",
+      "paths": ["spend_measures.dax"]
+    },
+    {
+      "repo": "miguelluan5210/gestao-de-estoque",
+      "sha": "e7a86b82c6a108f42c28ef6246ff56d5e78dc65a",
+      "paths": ["src/powerbi/colunas-calculadas.dax", "src/powerbi/medidas.dax"]
+    },
+    {
+      "repo": "gusbavia/city-sustainability-scorecard",
+      "sha": "87020be37c73b8b5e34c91407919987e55e75780",
+      "paths": [
+        "dax/01-accessibility-alt-text/Alt-Text---Emissions-Line-Chart.dax",
+        "dax/01-accessibility-alt-text/Alt-Text---Page-3-Combined-Transit.dax",
+        "dax/02-tutorial-walkthrough/Tutorial-Page-4---03-Trend-Classification.dax",
+        "dax/05-html-cards/Page-2---Card---Overall-Baseline-HTML.dax",
+        "dax/08-dimensions-strongest-weakest/Weakest-Dimension-Value.dax",
+        "dax/10-temporal-analysis/Analysis---Lowest-Year-Housing.dax",
+        "dax/10-temporal-analysis/Analysis---Years-Above-Average.dax",
+        "dax/11-colours-and-icons/Bar-Chart-Color---Emissions.dax",
+        "dax/12-titles-and-text/Page-1---Line-Chart---Title.dax",
+        "dax/13-metrics-and-aggregates/Avg-Housing-Affordability.dax"
+      ]
+    },
+    {
+      "repo": "gusbavia/the-world-of-peaches",
+      "sha": "0692068e53acf75550c0290824f0fc0aa6090a8a",
+      "paths": [
+        "dax/Page-0---001---Cover.dax",
+        "dax/Page-0---003---How-to-Read.dax",
+        "dax/Page-0---005.dax",
+        "dax/Page-1---001---KPI-Row.dax",
+        "dax/Page-1---003---Continental-Share.dax",
+        "dax/Page-1---0042---Map-Colour-Setup.dax",
+        "dax/Page-2---000---KPI-Row.dax",
+        "dax/Page-2---0021---Volume-Efficiency-Alt-Text.dax",
+        "dax/Page-3---002---Trade-Bar-Chart.dax",
+        "dax/Page-3---004---Map-Value.dax"
+      ]
+    },
+    {
+      "repo": "wanderleihuttel/powerbi",
+      "sha": "ca57fe2d0acf663c0c98bac10a6b82bcd4279135",
+      "paths": ["DAX/SegundosParaHora.dax"]
+    },
+    {
+      "repo": "mwenge/vlm",
+      "sha": "8883df46a321f6566516723355c74de6fc4f5c75",
+      "paths": ["src/unused/md5.dax", "src/unused/readrsa.dax"]
+    },
+    {
+      "repo": "PBI-DataVizzle/DAX",
+      "sha": "e5fc6a976c8e16171693198acd441254ec4ed8b5",
+      "paths": [
+        "Conditional Formatting/DynamicNumberFormat/DynamicNumberFormat.dax",
+        "Conditional Formatting/DynamicNumberFormat/dynamic_formatting.dax",
+        "SVG/svg_bullet.dax",
+        "WINDOW/window_snipper.dax"
+      ]
+    },
+    {
+      "repo": "jaguar64/samples",
+      "sha": "e701c6b4d408c9f2c42262028a6dd0d72cffe46a",
+      "paths": ["VLM/MD5.DAX", "VLM/READRSA.DAX"]
+    },
+    {
+      "repo": "charl-potgieter/SpreadsheetBI",
+      "sha": "22fba6705d8115900712dd58e8d1300b0ee40994",
+      "paths": [
+        "DaxMeasuresTemp.dax",
+        "DaxTableQueries/Example Table 1.Dax",
+        "DaxTableQueries/Example Table 2.Dax",
+        "Dax_Code/LatestInstance.dax",
+        "Dax_Code/LatestInstance_2.dax",
+        "Dax_Code/LatestInstance_3.dax",
+        "PivotReportDaxQueries/Table_A.dax",
+        "PivotReportDaxQueries/Table_B.dax"
+      ]
+    },
+    {
+      "repo": "rhariharaneee/Power-BI",
+      "sha": "8f763314df29c4158c380ab7047b120778408f90",
+      "paths": [
+        "DAX Query View/Measure Dependency.dax",
+        "DAX Query View/PBI Role Members.dax",
+        "DAX Query View/RI.DAX",
+        "Low Code No Code Conference/03_Vertipaq - Relationship.dax",
+        "Low Code No Code Conference/06_Model Summary.dax",
+        "Low Code No Code Conference/08_Model_Documentation.dax",
+        "Power BI & Fabric Summit 2025/02_Vertipaq - Column.dax",
+        "Power BI & Fabric Summit 2025/05_Vertipaq - Summary.dax",
+        "Power BI & Fabric Summit 2025/08_DirectLake.dax",
+        "Power BI & Fabric Summit 2025/Used Columns.dax"
+      ]
+    },
+    {
+      "repo": "shellcraft03/ContagemMissao",
+      "sha": "c719ccaeac0f58317eceb6dead8982c184f833e8",
+      "paths": [
+        "ModeloTabular/ContagemMissão/ContagemMissão.SemanticModel/DAXQueries/Playground.dax",
+        "ProjeçãoBase.dax"
+      ]
+    },
+    {
+      "repo": "sql-bi/SQLBI-Whiteboard",
+      "sha": "4347f976e7a44034ffd1f945472f2514f58f8bee",
+      "paths": ["docs/teaser/paste-me.dax"]
+    },
+    {
+      "repo": "PowerBiDevCamp/DaxQueryExporter",
+      "sha": "30f88e721e04f4ef57b9f549e9e30fde0195bb64",
+      "paths": ["DAX/SalesByState.dax"]
+    },
+    {
+      "repo": "kelven-cardoso/BI_Pokemon",
+      "sha": "56c31d3ae0b4876eb30a30f8bfd83728d70fdb8a",
+      "paths": ["_staging/dax/medidas.dax"]
+    },
+    {
+      "repo": "0reveur0/hello",
+      "sha": "ff4ad8e5b93b91c2368eeffefb9c7a79e374af28",
+      "paths": ["D/hello.dax"]
+    },
+    {
+      "repo": "PoSeiDon-Workflows/pycbc",
+      "sha": "91caa1cd0b219cb317a64d2fae419a17aa97792d",
+      "paths": [
+        "inference/pycbc/gw_output/170817.dax",
+        "inference/pycbc/gw_output/finalization.dax",
+        "inference/pycbc/gw_output/gw.dax",
+        "inference/pycbc/gw_output/main.dax",
+        "search/pycbc/output/gw-finalization.dax",
+        "search/pycbc/output/gw.dax"
+      ]
+    },
+    {
+      "repo": "PacktPublishing/AI-Powered-Data-Analyst",
+      "sha": "2aff82aae77db1d386e0129d10b46980d851ca58",
+      "paths": [
+        "Chapter06/AverageHighValueSales.dax",
+        "Chapter06/AverageHighValueSales_Optimized.dax",
+        "Chapter06/CalculateFilter.dax",
+        "Chapter06/FiscalSalesLY.dax",
+        "Chapter06/HighValueCustomerSales.dax",
+        "Chapter06/KeepFilters.dax",
+        "Chapter06/PromotionCount.dax",
+        "Chapter06/RevenueMetric.dax",
+        "Chapter06/RevenueVsTarget.dax",
+        "Chapter06/Revenue_Target_Fixed.dax"
+      ]
+    },
+    {
+      "repo": "saitejabandaru-in/business-intelligence-dashboard",
+      "sha": "c24ea736d2ab5db5c37d2ffb1cad9ebb29d30cc1",
+      "paths": ["powerbi/dax_measures.dax"]
+    },
+    {
+      "repo": "MarkWilcock/CourseDatasets",
+      "sha": "d6b1da3496b2c3e0c4c92005f6c8e565290834be",
+      "paths": ["Backtest/Backtest Analysis.dax"]
+    },
+    {
+      "repo": "Savvy-Student-Stats/powerbi-moodle-data-source",
+      "sha": "9bdcb6e838e9150f140fadd823af63efe25275f7",
+      "paths": [
+        "powerbi-src/Source-Gradebooks.dax",
+        "powerbi-src/archived-powerbi-snippets/AssignmentStat-by-join-gross.dax",
+        "powerbi-src/archived-powerbi-snippets/Grade.dax",
+        "powerbi-src/archived-powerbi-snippets/GradeItem.dax",
+        "powerbi-src/archived-powerbi-snippets/GradeSource.dax",
+        "powerbi-src/archived-powerbi-snippets/query-01.dax",
+        "powerbi-src/archived-powerbi-snippets/query-03.dax",
+        "powerbi-src/archived-powerbi-snippets/query-05.dax",
+        "powerbi-src/archived-powerbi-snippets/query-07-demonstrate-each-custom-function.dax",
+        "powerbi-src/archived-powerbi-snippets/query-09.dax"
+      ]
+    },
+    {
+      "repo": "gaspart/DAX",
+      "sha": "74a6ffc8b3367999652ddc5e530a099c8ff9bcce",
+      "paths": [
+        "Cumulated to daily.dax",
+        "DAX economic indicators.DAX",
+        "Daily from cumulated.DAX",
+        "Date table v.2.DAX",
+        "Date table.DAX",
+        "Dynamic Titles.DAX",
+        "Income & Expenses.DAX",
+        "Many to many.DAX",
+        "Moving average.DAX",
+        "SUMMARIZE & CROSSJOIN.DAX"
+      ]
+    }
+  ],
+  "robotframework": [
+    {
+      "repo": "renode/renode",
+      "sha": "65fca56da5e86f0b630f1d9fae43d66e311ac97a",
+      "paths": [
+        "tests/example.robot",
+        "tests/peripherals/IMX8MP_Flexcan.robot",
+        "tests/peripherals/SiLabs/LPW_RX.robot",
+        "tests/platforms/CC2538/cc2538_single-node.robot",
+        "tests/platforms/Renesas_RZ_G2L.robot",
+        "tests/platforms/egis_et171.robot",
+        "tests/platforms/xtensa.robot",
+        "tests/unit-tests/arm-thumb2-srs-rfe.robot",
+        "tests/unit-tests/load-command.robot",
+        "tests/unit-tests/riscv-extensions.robot"
+      ]
+    },
+    {
+      "repo": "adrianyorke/robotframework-cookbook",
+      "sha": "d98a68f83c78bf236756b419ed3187e869e80c68",
+      "paths": [
+        "src/section_01/recipe011_hello_world_logging.robot",
+        "src/section_02/recipe023_handling_dictionaries.robot",
+        "src/section_06/recipe061_working_with_remote_library.robot",
+        "src/section_08/recipe083_working_with_csv.robot",
+        "src/section_09/recipe093_working_with_browser_library.robot",
+        "src/section_10/recipe103_checking_database_views.robot",
+        "src/section_13/recipe131_selenium_setup.robot",
+        "src/section_16/recipe162_rf5_new_syntax.robot",
+        "src/section_18/recipe181_working_with_resource_files.robot",
+        "src/section_19/casestudy_01/ParkCalc/BDD/long-term-garage.robot"
+      ]
+    },
+    {
+      "repo": "robotframework/WebDemo",
+      "sha": "c8d46736c8248c1ebdcd67ac77fcb5bdafdd4851",
+      "paths": [
+        "login_tests/gherkin_login.robot",
+        "login_tests/invalid_login.robot",
+        "login_tests/resource.robot",
+        "login_tests/valid_login.robot"
+      ]
+    },
+    {
+      "repo": "openbmc/openbmc-test-automation",
+      "sha": "af573e09cd710091e52755da160e5674b71c14c3",
+      "paths": [
+        "extended/__init__.robot",
+        "gui/gui_test/operations_menu/test_reboot_bmc_sub_menu.robot",
+        "ipmi/test_ipmi_fru_device.robot",
+        "lib/bmc_redfish_resource.robot",
+        "lib/openbmc_ffdc_methods.robot",
+        "network/network_diagnostic_report.robot",
+        "openpower/mpipl/test_mpipl_basic.robot",
+        "redfish/dmtf_tools/Redfish_Service_Validator.robot",
+        "redfish/managers/test_lldp_config.robot",
+        "redfish/update_service/test_bmc_image_switch.robot"
+      ]
+    },
+    {
+      "repo": "boakley/robotframework-lint",
+      "sha": "b0619ac58a8b1be125f9c98856a664594614570f",
+      "paths": [
+        "test_data/acceptance/issue-24.robot",
+        "test_data/acceptance/rules/DuplicateKeywordNames_Data.robot",
+        "test_data/acceptance/rules/FileTooLong_Data.robot",
+        "test_data/acceptance/rules/PeriodInTestName.robot",
+        "test_data/acceptance/名稱與unicode.robot",
+        "tests/acceptance/arguments.robot",
+        "tests/acceptance/rules/DuplicateKeywordNames.robot",
+        "tests/acceptance/rules/InvalidTable.robot",
+        "tests/acceptance/rules/TooFewKeywordSteps.robot",
+        "tests/acceptance/self-test.robot"
+      ]
+    },
+    {
+      "repo": "up1/course-robotframework",
+      "sha": "375c1fac8845c6f882fd9dfcd27b5cfa3cd357e4",
+      "paths": [
+        "workshop/csv/demo_csv.robot",
+        "workshop/csv/login_fail_with_csv.robot",
+        "workshop/demo/workshop-brink/google.robot",
+        "workshop/demo/workshop-brink/hello.robot",
+        "workshop/demo/workshop-brink/login_fail2.robot",
+        "workshop/demo/workshop-brink/pages/login.robot",
+        "workshop/demo/workshop-brink/split_data.robot",
+        "workshop/demo/workshop-brink02/demo.robot",
+        "workshop/demo/workshop-brink02/google.robot",
+        "workshop/demo/workshop-brink02/httpbin_api.robot"
+      ]
+    },
+    {
+      "repo": "MarketSquare/robotframework-tidy",
+      "sha": "3b080ac6493a1cec9f8142bd6c6b1282e572e521",
+      "paths": [
+        "tests/atest/configuration_files/multiple_configs/expected/root/a/a_test.robot",
+        "tests/atest/transformers/AlignKeywordsSection/expected/too_long_token_counter_compact_overflow.robot",
+        "tests/atest/transformers/AlignTemplatedTestCases/source/with_settings.robot",
+        "tests/atest/transformers/AlignTestCasesSection/source/settings.robot",
+        "tests/atest/transformers/InlineIf/expected/test.robot",
+        "tests/atest/transformers/NormalizeNewLines/source/disablers_selected.robot",
+        "tests/atest/transformers/NormalizeTags/expected/lowercase.robot",
+        "tests/atest/transformers/RemoveEmptySettings/expected/empty_always_more_explicit.robot",
+        "tests/atest/transformers/RenameVariables/source/math_operations.robot",
+        "tests/atest/transformers/SplitTooLongLine/expected/feed_until_line_length_4.robot"
+      ]
+    },
+    {
+      "repo": "antmicro/litex-vexriscv-tensorflow-lite-demo",
+      "sha": "3f1dac40935fb8b996e982163970ce347c1263a9",
+      "paths": ["renode/litex-vexriscv-tflite.robot"]
+    },
+    {
+      "repo": "Tesena-smart-testing/WatchUI",
+      "sha": "207dfc132b6d477b7a050e6e234cd7be874fa5c7",
+      "paths": [
+        "examples/browser/tests/example_tests.robot",
+        "resource/keywords/CS.robot",
+        "resource/keywords/CS_CreateArea.robot",
+        "resource/keywords/CS_region.robot",
+        "resource/keywords/Variable.robot",
+        "tests/resources.robot",
+        "tests/resources_tests_v2.robot",
+        "tests/tests_v2.robot",
+        "tests/unit_tests/Tests/compare_image.robot",
+        "tests/unit_tests/Tests/image_area_on_text.robot"
+      ]
+    },
+    {
+      "repo": "moonforgelinux/meta-moonforge",
+      "sha": "21b8d73d4bc793544ec1e58a5419da6288123f47",
+      "paths": [
+        "tests/alt/01_basics.robot",
+        "tests/alt/04_remote_inspector.robot",
+        "tests/alt/06_glyphs.robot",
+        "tests/alt/08_motionmark.robot",
+        "tests/alt/11_podman.robot",
+        "tests/alt/__init__.robot",
+        "tests/alt/common.resource",
+        "tests/alt/webdriver.resource",
+        "tests/base/01_basics.robot",
+        "tests/base/02_filesystem.robot"
+      ]
+    },
+    {
+      "repo": "runwhen-contrib/rw-public-codecollection",
+      "sha": "a4247b50b9e35632a3c8892b9880598fd39d7242",
+      "paths": [
+        "codebundles/artifactory-ok/sli.robot",
+        "codebundles/aws-cloudwatch-tagmetricquery/sli.robot",
+        "codebundles/dns-latency/sli.robot",
+        "codebundles/github-get-repos-latency/sli.robot",
+        "codebundles/http-latency/sli.robot",
+        "codebundles/k8s-kubectl-get/sli.robot",
+        "codebundles/k8s-triage-deploymentreplicas/runbook.robot",
+        "codebundles/prometheus-queryrange-transform/sli.robot",
+        "codebundles/twitter-query-tweets/sli.robot",
+        "libraries/RW/Artifactory/robot_tests/health.robot"
+      ]
+    },
+    {
+      "repo": "flokkr/runtime-compose",
+      "sha": "c22ef33081cd5a9af85c75590e77e309ae8d7e2a",
+      "paths": [
+        "hbase/hbase.robot",
+        "hdfs/basic/hdfs_smoketest.robot",
+        "hdfs/byteman/hdfs_smoketest.robot",
+        "hdfs/ec/hdfs_ec.robot",
+        "hdfs/federation/federation.robot",
+        "hdfs/viewfs/viewfs.robot",
+        "hive/hive.robot",
+        "kerberos/kerberos.robot",
+        "ozone/ozone.robot",
+        "robotlib/docker.robot"
+      ]
+    },
+    {
+      "repo": "alapanme/Robot-Framework",
+      "sha": "f3f200cf3a021aebf413995dbcea3ae22a855783",
+      "paths": [
+        "Resources/PageObject/KeywordDefinationFiles/Common.robot",
+        "Resources/PageObject/KeywordDefinationFiles/HomePage.robot",
+        "Resources/PageObject/KeywordDefinationFiles/LoginPage.robot",
+        "Tests/ApiTesting.robot",
+        "Tests/BrowserWindowsSwitching.robot",
+        "Tests/Conditional.robot",
+        "Tests/DatabaseTest.robot",
+        "Tests/DropdownCheckboxRadio.robot",
+        "Tests/FileUploadDownload.robot",
+        "Tests/IFrames.robot"
+      ]
+    },
+    {
+      "repo": "FDio/csit",
+      "sha": "8e57be72436194ed33d704a6bca81d6995193456",
+      "paths": [
+        "resources/libraries/robot/crypto/ipsec.robot",
+        "tests/vpp/device/flow/2n1l-10ge2p1x710-ethip4-flow-ip4-udp-scapy.robot",
+        "tests/vpp/perf/crypto/10ge2p1x710-ethip4ipsec10000tnlsw-udp-ar-ip4base-int-none-hmac96sha-ndrpdr.robot",
+        "tests/vpp/perf/crypto/2n1l-10ge2p1x710-ethip4ipsec1000tnlsw-ip4base-int-aes256gcm-udir-ndrpdr.robot",
+        "tests/vpp/perf/ip4/10ge2p1x710-ethip4-ip4scale60k-ndrpdr.robot",
+        "tests/vpp/perf/ip4/2n1l-10ge2p1x710-ethip4udp-ip4base-h262144-p63-s16515072-tput-ndrpdr.robot",
+        "tests/vpp/perf/ip6/10ge2p1x710-ethip6-ip6scale6m-rnd-ndrpdr.robot",
+        "tests/vpp/perf/l2/2n1l-10ge2p1x710-eth-l2bdscale100kmaclrn-ndrpdr.robot",
+        "tests/vpp/perf/nfv_density/dcr_memif/pipeline/2n-10ge2p1x710-eth-l2bd-4pl-8mif-16dcr1t-vppip4-ndrpdr.robot",
+        "tests/vpp/perf/sfdp/2n1l-10ge2p1x710-ethip4tcp-sfdp-l4ip4-h16384-p63-s1032192-cps-ndrpdr.robot"
+      ]
+    },
+    {
+      "repo": "serhatbolsu/robotframework-appium-sample",
+      "sha": "e0c4512c913339e63c57bcac9af26eb540d201ab",
+      "paths": [
+        "resources/resource.robot",
+        "tests/android_basic_interactions.test.robot",
+        "tests/android_create_session.test.robot",
+        "tests/android_create_web_session.test.robot",
+        "tests/android_selectors.test.robot",
+        "tests/android_simple_example.test.robot",
+        "tests/ios_basic_interactions.test.robot",
+        "tests/ios_create_session.test.robot",
+        "tests/ios_create_web_session.test.robot",
+        "tests/ios_selectors.test.robot"
+      ]
+    }
   ]
 }
