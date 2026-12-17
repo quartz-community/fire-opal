@@ -179,6 +179,7 @@ import { definition as lang_soy } from "./soy";
 import { definition as lang_stata } from "./stata";
 import { definition as lang_twig } from "./twig";
 import { definition as lang_arduino } from "./arduino";
+import { definition as lang_chaiscript } from "./chaiscript";
 import { definition as lang_latte } from "./latte";
 
 export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDefinition }> = [
@@ -360,5 +361,6 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["stata"], definition: lang_stata },
   { names: ["twig"], definition: lang_twig },
   { names: ["arduino", "ino"], definition: lang_arduino },
+  { names: ["chaiscript"], definition: lang_chaiscript },
   { names: ["latte"], definition: lang_latte },
 ];
