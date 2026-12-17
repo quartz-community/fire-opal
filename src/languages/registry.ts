@@ -168,6 +168,7 @@ import { definition as lang_swift } from "./swift";
 import { definition as lang_systemd } from "./systemd";
 import { definition as lang_tcl } from "./tcl";
 import { definition as lang_toml } from "./toml";
+import { definition as lang_tremor } from "./tremor";
 import { definition as lang_turtle } from "./turtle";
 import { definition as lang_typoscript } from "./typoscript";
 import { definition as lang_unrealscript } from "./unrealscript";
@@ -439,6 +440,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["systemd"], definition: lang_systemd },
   { names: ["tcl"], definition: lang_tcl },
   { names: ["toml"], definition: lang_toml },
+  { names: ["tremor", "trickle", "troy"], definition: lang_tremor },
   { names: ["turtle", "trig"], definition: lang_turtle },
   { names: ["typoscript", "tsconfig"], definition: lang_typoscript },
   { names: ["unrealscript", "uc", "uscript"], definition: lang_unrealscript },
