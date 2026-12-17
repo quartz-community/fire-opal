@@ -33,7 +33,9 @@ later still), so the matcher stops: a run of unclosed `[%` costs one scan, not o
   character, a line break included, and strings span lines. Unclosed: no match, and then no
   later quote of that kind matches either (each later quote is escaped or passed by the same
   scan), so the matcher returns at once. Body scans are memoized per quote kind (`tt2-sq`,
-  `tt2-dq`); quotes are found with `nextOccurrence`.
+  `tt2-dq`): one shared memo would be wrong, since an unclosed `'` whose scan runs through a
+  closed `"` string records -1 at every position it passes (`[% ' x " ` + 300 × `a` + ` " %]`
+  would lose its `double-quoted-string`). Quotes are found with `nextOccurrence`.
 - `variable` inside double-quoted strings (`\$(?:[a-z]\w*(?:\.(?:\d+|\$?[a-z]\w*))*)`, `i`):
   nothing follows the loop, so every iteration is taken whole as long as one fits (`"$a.1x"`
   gives `$a.1`, `"$a.$1"` gives `$a`).
@@ -65,6 +67,16 @@ Each planted one at a time (from a copy of the file), each caught by `test/parit
    first; caught after adding `ſ`/`K` pieces (`variable[0]`, the string `variable[0]`).
 6. Line terminators: `#.*` stopping only at `\n` → `comment[0]` and the token tests fail.
 
+From the independent review (each caught): `isLetter||isDigit` for `\w` after a chain's digits
+(`a.1_`), ASCII-only `\s*` before a chain's dot, `%%` without its optional `-`, the comment's
+lazy `%]` searched from `h + 2`, `_` starting a name in a string's `$a._b` chain (caught only by
+`double-quoted-string[0] > variable[0]`), `tt2Tags` searching `%]` from `s + 2` (`[%%]`), `or1`
+as an operator. One survived at first: **one memo for both quote kinds** (`memo(text, "tt2-q")`)
+passed all tests; it needs an unclosed quote whose scan runs more than 64 steps through a closed
+string of the other kind, in a text of 256 characters or more. Caught after adding such pieces to
+`LONG_PIECES` (`[% ' x " ` + 300 × `a` + ` " %]`, its mirror, and long closed bodies of each
+kind): the long random token test fails.
+
 ## Growth
 
 `scripts/growth.ts tt2 8 400`: 0 of 676 inputs grow faster than 8x. Linear where Prism is
@@ -86,12 +98,23 @@ Prism's own algorithm, which the engine runs too (the tokens are checked at 1,50
 
 | unit   | 4k: ours / Prism | 16k: ours / Prism |
 | ------ | ---------------- | ----------------- |
-| `"'`   | 141 / 249        | 1,815 / 3,836     |
-| `'"`   | 125 / 263        | 2,466 / 3,341     |
-| `"a'b` | 39 / 67          | 386 / 781         |
+| `"'`   | 174 / 561        | 1,554 / 2,937     |
+| `'"`   | 65 / 166         | 1,136 / 2,796     |
+| `"'"`  | 87 / 230         | 1,507 / 3,899     |
+| `"a'b` | 17 / 43          | 287 / 702         |
+| `'a"b` | 19 / 43          | 316 / 728         |
+| `"$a'` | 18 / 45          | 311 / 747         |
+| `'$a"` | 19 / 47          | 323 / 723         |
+| `#⏎'"` | 25 / 50          | 431 / 871         |
+| `'⏎"`  | 32 / 77          | 567 / 1,361       |
+| `"⏎'`  | 33 / 78          | 550 / 1,363       |
 
-Other mixes probed (string opener then `#`, `#` then a quote, `[%#'`, `"a\\"`, `a . `, `a .1x `,
-`"$a."`, `'"'`) are linear for us.
+(⏎ is a line break; timings from the built package, same process.) Any unit with both quote kinds
+(text, comments or line breaks between them) is this one class. The token test covers all ten.
+The review probed about 50 bare and unclosed-tag forms (`[%#'`, `'[%#`, `\\'`, `"'\\`, `[%-`,
+`%%`, `a .1x ` and others): linear for us; no input was found that is superlinear for us but
+linear in Prism. Other mixes probed earlier (string opener then `#`, `#` then a quote, `"a\\"`,
+`a . `, `"$a."`) are linear for us.
 
 ## Corpus and speed
 
@@ -102,10 +125,14 @@ Prism's 7 fixtures (`corpus` gate: REVIEW). The pieces carry real-looking tags (
 `INCLUDE`, `WRAPPER`, filters, `TRY`/`CATCH`, interpolated strings) in markup.
 
 Speed (`scripts/check-language.ts tt2`, the 7 fixtures):
-`{"language":"tt2","files":7,"chars":1501,"coldMs":{"ours":3.4,"prism":4},"warmMs":{"ours":0.4,"prism":0.6},"warmRatio":0.68}`.
+`{"language":"tt2","files":7,"chars":1501,"coldMs":{"ours":6.2,"prism":5.8},"warmMs":{"ours":0.9,"prism":1.3},"warmRatio":0.65}`
+(a busy machine; one earlier run under heavier load gave a REVIEW at 2.03, alternating runs vary).
 
 ## For a reviewer
 
 - The real-file corpus is thin (Prism's fixtures only); parity rests mostly on the random and
   long-random inputs.
-- The quote-mix cascade above is quadratic for us as for Prism (ours about half Prism's time).
+- The quote-mix cascade above is quadratic for us as for Prism (ours about a third to a half of
+  Prism's time).
+- An adversarial fuzz in review (about 78k inputs: random atoms in and out of tags, unclosed
+  tags, 300-900 character texts, mutated corpus files) found no token difference.

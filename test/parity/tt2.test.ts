@@ -57,6 +57,13 @@ const LONG_PIECES = [
   "[% " + "a . ".repeat(40) + "b %]",
   "[% " + "[%".repeat(40),
   "'" + "#".repeat(70) + "'",
+  // an unclosed quote of one kind whose scan runs through the body of a closed string of the
+  // other kind: each kind's body scans have their own memo (a shared one hands the closed
+  // string the unclosed one's -1)
+  `[% ' x " ` + "a".repeat(300) + ` " %]`,
+  `[% " x ' ` + "a".repeat(300) + ` ' %]`,
+  '"' + "a".repeat(80) + '"',
+  "'" + "a".repeat(80) + "'",
 ];
 
 describe("tt2: tokens are Obsidian's on long random input", () => {
@@ -95,7 +102,19 @@ describe("tt2: tokenizing time grows linearly", () => {
 // over the rest of the tag, in Prism's algorithm itself. The engine runs the cascades too; their
 // tokens have to be Prism's.
 describe("tt2: rematch cascades between the two quote kinds in one tag", () => {
-  for (const unit of [`"'`, `'"`, `"a'b`, `'"'`, `"$a'`])
+  for (const unit of [
+    `"'`,
+    `'"`,
+    `"a'b`,
+    `'"'`,
+    `"'"`,
+    `"$a'`,
+    `'$a"`,
+    `'a"b`,
+    `#\n'"`,
+    `'\n"`,
+    `"\n'`,
+  ])
     it(`[% + ${unit} repeated + %]`, () => {
       const text = "[% " + unit.repeat(Math.ceil(1500 / unit.length)) + " %]";
       const r = compareLanguage(text, tt2, "tt2");
