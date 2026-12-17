@@ -42,6 +42,17 @@ Each planted alone (from a saved copy, restored with `cp`); all caught on the fi
 | comment's `*/` searched from right after `/` (`/*/` closes; edge rule) | `comment[0]`, random input (all kinds)             |
 | `*` allowed before a section's `.` (lookbehind class)                  | `section[0]`, random input (all kinds), real files |
 
+A review planted six more. Four were caught: a comment lookbehind that takes only ASCII
+whitespace, U+00A0 and U+2028; a function lookahead `\s*` that takes only space, tab and `\n`;
+an unclosed comment that ends at its line end; `0xK` as a number. Two survived, because the
+pieces had no `$` and no character outside the BMP. The pieces now include `$`, `'`, `` ` ``,
+`$.text`, `😀`, `😀.`, `😀.text` and a lone `\ud800`, and the suite catches both:
+
+| Bug                                                                        | Caught by                                       |
+| -------------------------------------------------------------------------- | ----------------------------------------------- |
+| section's lookbehind also rejects `$` (`$.text` loses its section)         | `section[0]`, random input (all kinds)          |
+| a UTF-16 surrogate before `.` counts as a word character (`😀. ` loses it) | `location-counter[0]`, random input (all kinds) |
+
 The lookbehind-edge plant shows only in the matcher test: in a tokenize, `comment` is the first
 pattern (one fragment, searched from 0), and in a rematch after an identifier the character
 before the fragment is that identifier's closing `"`, never a space.
