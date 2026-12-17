@@ -74,6 +74,9 @@ const BASE = [
   "+-+-+x",
   "|x|\n",
   "| a | b |\n",
+  "+--+\n||\n+--+",
+  "+-+\n||\n|a|\n+-+\n",
+  "||\n",
   // simple tables
   "== ==\n",
   "=== ===\na   b\n=== ===\n",
@@ -88,6 +91,9 @@ const BASE = [
   ".. |x|  date::\n",
   ".. | x| bad::",
   ".. |x |bad::",
+  ".. |x | y::",
+  ".. |a b | c::\n",
+  "x |",
   ".. [1] Footnote\n",
   ".. [#note] text\n",
   ".. [*]",
@@ -138,6 +144,9 @@ const BASE = [
   "--opt arg, -b\n    desc",
   "-a, -b, -c",
   "--x=<a\nb>  y",
+  "-a <b<c>  x",
+  "--file=<a<b>  desc",
+  "-a <b<c>, -d  x",
   "-ab  x",
   "+x  y",
   "--  x",
@@ -234,7 +243,7 @@ const ENCLOSED = [
 ];
 
 // the rarest whole tokens, weighted
-const RARE = ["**b**", "**a b**", "|s|", "|a b|"];
+const RARE = ["**b**", "**a b**", "|s|", "|a b|", "``l``"];
 
 export const PIECES = [
   ...BASE,

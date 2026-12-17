@@ -89,6 +89,21 @@ Each was planted alone in a copy and the suite run; all were caught, the file re
 | comment lines ending at U+2028 continue (line terminator)               | `comment[0]`, random-input tokens                            |
 | `(?:\r?\n\|\r){2}` not accepting `\r\n` as two breaks                   | `title[1]`, `hr[0]`, `literal-block[0]`, `quoted-literal…`   |
 | simple table's `\s*$` only at LF (not CR, U+2028, end)                  | `table[1]`, random-input tokens                              |
+| grid row accepts `\|\|` (empty `.+`: `le < k + w + 2`)                  | `table[0]`, random-input tokens                              |
+| substitution-def's closing `\|` allowed after white space               | `substitution-def[0]`, random-input tokens                   |
+| option argument `<[^<>]+>` searching only for `>` (`-a <b<c>`)          | `command-line-option[0]`, random-input tokens                |
+
+A review planted 20 more; the three rows above survived it at first (no piece had a two-character
+row `||`, a space before a substitution's closing `|` followed by `::`, or a `<` inside an
+argument) and are caught since the pieces `+--+\n||\n+--+`, `.. |x | y::` and `-a <b<c>  x` were
+added. Three plants that survive are equivalent:
+
+- `roleSuffixedEnd`'s `b + 2 >= text.length` as `>`: at `b + 2 === text.length` the colon search
+  from `b + 3` finds nothing, so it fails anyway.
+- the hyperlink target's `dead = k + 1`: it skips a start `x === k` too, but a start at the scan's
+  stop point (the end, a `:`, or a backslash before a line terminator or the end) never matches.
+- `afterTwoBreaks` without `from` in `Math.max(from, a, r - 4)`: `a` is the next CR/LF at `k`
+  or later, and `k` starts at `from`.
 
 ## Growth
 
@@ -123,6 +138,10 @@ staircase of headers.
 
 `check-language`: `{"language":"rest","files":203,"chars":1648251,"coldMs":{"ours":120.5,"prism":67.9},"warmMs":{"ours":67.2,"prism":56.7},"warmRatio":1.19}`.
 Before the per-line candidate table it was 2.08x warm.
+
+Some synthetic repeated units are linear but a constant factor slower than Prism (256k
+characters, ours / Prism, ms): `\na` 89 / 4, `- a\n` 152 / 34, `|\n` 128 / 53, `::\n\n` 135 /
+76 (measured by a review; not profiled). Left as is: the speed gate on the real corpus passes.
 
 ## For a reviewer
 
