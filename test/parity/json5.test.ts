@@ -34,7 +34,20 @@ describe("JSON5: tokenizing time grows linearly", () => {
 // token that ends inside the next unit, and so on to the end of the text. The engine runs Prism's
 // algorithm step for step, so these stay quadratic, as in Prism: the tokens must be Prism's. No
 // timing test (load varies).
-const CASCADES = ['/*/*"a', "/*/*'a", '*/*"', "*/*'", "\"/*/'", "'/*/\"", "'a\":", "\"a':"];
+const CASCADES = [
+  '/*/*"a',
+  "/*/*'a",
+  '*/*"',
+  "*/*'",
+  "\"/*/'",
+  "'/*/\"",
+  "'a\":",
+  "\"a':",
+  "'\":'",
+  '"\':"',
+  "'a\\\n\":",
+  "\"a\\\n':",
+];
 
 describe("JSON5: Prism's quadratic rematch cascades", () => {
   for (const unit of CASCADES) {

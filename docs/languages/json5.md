@@ -52,6 +52,23 @@ tokens on random input (plain, other whitespace, long):
 | unquoted name takes U+00A0 (a space for `(?!\s)`)                         | `property[1]`, random tokens              |
 | the nearby-quote fast path finds only `"`                                 | `property[0]`, `string[0]`, random tokens |
 
+The reviewer's plants, all caught now:
+
+| Bug                                                     | Caught by                                             |
+| ------------------------------------------------------- | ----------------------------------------------------- |
+| a backslash before a CR without LF ends the string      | `property[0]`, `string[0]`, random tokens (all three) |
+| `colonAfter` takes only ASCII spaces for `\s`           | `property[0]`, random tokens (all three)              |
+| the unquoted name's walk-back goes past `from`          | `property[1]`                                         |
+| `property[0]` and `string` share one `firstString` memo | random and long random tokens (the long pieces)       |
+| both quote kinds share one body memo                    | random tokens (all three; the long pieces)            |
+| exponent sign: only `+`                                 | `number[0]`, random tokens, real files                |
+| `0X` accepted as hex                                    | `number[0]`, random tokens                            |
+| the memoized branch of `firstString` ignores `accept`   | `property[0]`, random tokens, real files              |
+
+The two shared-memo plants survived at first (no input reached a memo hit, see "For a
+reviewer"); the long pieces were added for them, and each plant was confirmed caught with them
+(and the suite green without it).
+
 An equivalent change survives, as it should: accepting a backslash at the very end of the text
 as an escape (the next step is past the end, which fails the same way).
 
@@ -78,6 +95,20 @@ other jobs, so the two columns of a row were measured in the same process, alter
 | `'a":`        | 68 / 604 (was 704)  | 44 / 751       |
 | `"a':`        | 90 / 511 (was 1123) | 31 / 600       |
 
+The rows for `'a":` and `"a':` came from one run each on a loaded machine; a reviewer's
+alternating best-of-three gave `'a":` ours 322 / 1344 ms, Prism 247 / 1011 ms at 16k / 32k
+(1.33x), and a re-run here 1.2x to 1.4x at 8k / 16k / 32k. Three more units of the same family
+(found in review, not by the growth search), ours / Prism in ms, same process, alternating, best
+of three:
+
+| Unit repeated | 8k        | 16k        | 32k         |
+| ------------- | --------- | ---------- | ----------- |
+| `'":'`        | 236 / 171 | 1061 / 745 | 4259 / 3040 |
+| `"':"`        | 245 / 179 | 989 / 726  | 4080 / 3019 |
+| `'a\` LF `":` | 43 / 27   | 168 / 111  | 690 / 460   |
+
+(`'":'` alone: 29 s at 64k.) A re-run here, under heavier load, gave ratios 1.3x to 1.6x.
+
 - `/*/*"a`, `*/*"`, `"/*/'` and their other-quote forms: Prism's own rematch cascades (JSON's
   `/*/*"a` family, see AGENTS.md "Known cases"): a greedy comment swallows a string that ends
   inside the next unit, the rematch finds a string reaching into the unit after, and so on.
@@ -91,12 +122,26 @@ other jobs, so the two columns of a row were measured in the same process, alter
   The first version of the matchers was 2.6x slower than Prism here (each call: two occurrence
   lookups and two memoized scans); the quote search and the string scan now run directly for
   their first 32 characters and four quotes before going on to lookups and memos, which brought
-  it to Prism's time (what is left is the engine's list work). Quadratic in both; in the cascade
-  test.
+  it from 2.6x to 1.2x to 1.4x Prism's time. Quadratic in both; in the cascade test.
+- `'":'`, `"':"` and `'a\` LF `":` (and `"a\` LF `':`): the same cascade. In `'":'` repeated,
+  `":'"` before each `:` is a property and `'":'` a string that swallows it; in `'a\` LF `":`
+  the line continuation carries the single-quoted string onto the next line. `'":'` is the worst
+  unit found: 1.4x to 1.6x Prism's time, quadratic in both. A profile of the built package
+  (`'":'` at 16k) puts 40% in the engine's `matchGrammar`, 25% in the garbage collector (the
+  engine's lists and match objects) and about 30% in the JSON5 matchers, whose calls take a few
+  character steps each (the first quote is right there, its string short). Handing the found
+  string's end from `firstString` to the caller (no second scan) made no measurable difference
+  and was left out: what is left is the engine's per-call work, which a language module can't
+  change. Within 2x of Prism; in the cascade test (tokens), no timing test.
 
 Also probed, linear in both (ours 16k → 64k at 4x to 6x, 5 to 45 ms at 64k): `"/*"`, `'/*'`,
 `"/*/"`, `'/*/'`, `"//*/\n`, `'//*/\n`, `'//'\n`, `//"\n"`, `"'`, `'"`, `'a\\\n`, `a'b:`,
 `'k':'/*`, `'\\\n'`, `/*'`, `/*"`, `'//*/"\n`, `a:/*`, `x://`, `'a' :"b`, `"a"/*:`.
+
+A review probed more at 4k / 16k / 64k, all linear here: `"""'`, `'''"`, deep nesting (`[`,
+`{`, `{a:`, `{'a':`), unclosed constructs repeated (`'\\`, `'\\\n`, `"\\\r`, `/*'`, `'/*`,
+`'//'\n`) and `"a'b:`, `'"a:`, `'":"`, `"x":"`. Prism is quadratic on several of them
+(`'\\` 330 ms, `"a'b:` 217 ms at 16k).
 
 ## Speed
 
@@ -104,6 +149,12 @@ Also probed, linear in both (ours 16k → 64k at 4x to 6x, 5 to 45 ms at 64k): `
 `{"coldMs":{"ours":42.6,"prism":35.7},"warmMs":{"ours":18,"prism":21.4},"warmRatio":0.84}`
 (the first run, before them and under heavier load, gave a warm ratio of 1.23). Within 2x of
 Prism warm. The growth search then reported 0 of 518 inputs above 8x.
+
+After the review added the cascade units `'":'`, `"':"` and `'a\` LF `":` to the pieces, the
+growth search (`check-language.ts`, REVIEW) flags twelve inputs, every one a combination with
+one of them, quadratic in Prism as well (Prism 6x to 22x per 4x, ours 8x to 22x; at 16k ours
+37 to 1011 ms, Prism 55 to 665 ms, ours at most 1.7x Prism): the cascade above, recorded, not a
+growth of ours. Speed in the same run: warm ratio 0.84 (`ours` 22.7 ms, Prism 26.9 ms).
 
 ## For a reviewer
 
@@ -115,4 +166,9 @@ Prism warm. The growth search then reported 0 of 518 inputs above 8x.
   Those are covered by the pieces (the JSON5 spec's example among them).
 - `firstString` memoizes "the first quote from here whose string is accepted" per pattern on the
   whole text (greedy patterns only get the whole text): one memo for `property[0]`, one for
-  `string`, one per quote kind for the string body.
+  `string`, one per quote kind for the string body. A memo is only consulted on a text of 256
+  characters or more, after four quotes (or 32 characters) scanned directly and 64 memoized
+  steps, which random input rarely reaches, so the pieces include long ones that do: 80 unclosed
+  quotes on lines of their own, a property then 150 of them then `"x" "y":1` (scanned by
+  `property[0]`, then by `string`), and `'a"` + 260 characters + `":1` and its other-quote form
+  (an unclosed body of one quote over the closed body of the other).

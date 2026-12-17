@@ -122,4 +122,19 @@ export const PIECES = [
   "leadingDecimalPoint: .8675309, andTrailing: 8675309.,\n",
   "positiveSign: +1,\n",
   "/* unclosed",
+  // cascades of JSON5's own (docs, "Growth")
+  "'\":'",
+  '"\':"',
+  "'a\\\n\":",
+  // a long run of quotes whose strings don't close: memo hits in `firstString` (text of 256
+  // characters or more, over 68 quotes in a row), scanned by `property[0]` and then `string`,
+  // which must keep separate memos
+  '"\n'.repeat(80),
+  "'\n".repeat(80),
+  '"p":' + '"\n'.repeat(150) + '"x" "y":1',
+  "'p':" + "'\n".repeat(150) + "'x' 'y':1",
+  // a long string body (memoized after 32 + 64 characters) scanned for one quote (unclosed) and
+  // then for the other (closed): the two quotes keep separate body memos
+  "'a\"" + "b".repeat(260) + '":1',
+  "\"a'" + "b".repeat(260) + "':1",
 ];
