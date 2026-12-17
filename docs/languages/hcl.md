@@ -67,16 +67,20 @@ Each planted alone from a saved copy (restored with `cp`):
 | `dqScan` without its memo                                                | the `"\` and `"$\` growth cases (16x)                               |
 | heredoc line table rebuilt on every call                                 | the four heredoc growth cases (20x to 22x)                          |
 | a heredoc can't close on the first line after its name                   | `heredoc[0]`, random input (all three)                              |
+| the heredoc name accepts `-` (`[\w-]+`)                                  | `heredoc[0]`, random input (all three); `<<A-B` pieces added for it |
+| line trie keyed by the character alone, not its parent node              | `heredoc[0]`, random input (all three), real files                  |
+| line table rebuilt from every line per name length (the old table)       | the two "names of many lengths" tests (58x and 65x over 16x)        |
 
 Survivors, each equivalent: a `$` at the end of a string body stepping on instead of failing
-(the next step is at the end and fails); the line table's prefix keys not restricted to word
-characters (a name is all word characters, so it never looks those keys up); the comment's
+(the next step is at the end and fails); a line kept on trie level `l` when its word is only
+`l - 1` long (its edge is then the non-word character after the word, or none at the text's
+end, and a name is all word characters, so it never follows that edge); the comment's
 openers found with `indexOf` instead of `nextOccurrence` (`comment` isn't greedy: each fragment
 is searched once, so neither is quadratic).
 
 ## Growth
 
-`check-language`'s growth search: 0 of 603 inputs grow faster than 8x. Repeat units probed by
+`check-language`'s growth search: 0 of 613 inputs grow faster than 8x. Repeat units probed by
 hand, mixing openers of different kinds (best of 3, ms, built package, 16k / 64k characters):
 
 | Unit          | Ours 16k / 64k | Prism 16k / 64k |
@@ -100,19 +104,39 @@ At 64k / 256k / 1M ours stays linear (`<<A` LF 63 / 266 / 1109 ms, `"\` 25 / 90 
   A memo per name fixed repeated names but not distinct ones (`<<a0`, `<<a1`, … each on its own
   line): it recorded every line for every name, 4 s at 64k characters against Prism's 228 ms.
   The closing line is now looked up: one table of the text's lines (where each line's text starts
-  after its indent), and per name length a map from a line word's first characters to its lines
-  (`linesOf` / `heredocClose`; a binary search finds the first one after the name). Distinct
-  names: 4k / 16k / 64k, ours 5.2 / 2.6 / 6.8 ms, Prism 2.4 / 32.7 / 485 ms. `growth()` repeats
-  one unit, so it can't express distinct names: that case is checked by hand only.
+  after its indent, and how long its word is), and a trie of those words whose nodes list their
+  lines (`linesOf` / `heredocClose`; a binary search finds the first one after the name). Distinct
+  names (first version of the table): 4k / 16k / 64k, ours 5.2 / 2.6 / 6.8 ms, Prism 2.4 / 32.7 /
+  485 ms.
+- **Names of many lengths** (review finding). The first table was a map per name length from
+  every line's first characters: each new length scanned all lines, so `L` lines and `k`
+  lengths cost O(L·k), n^1.5 on names `A`, `AA`, `AAA`, … (`k` up to √n). That held even
+  where Prism is linear, with every heredoc closing on the next line: 1M characters of short
+  lines then `<<A`LF`A`LF, `<<AA`LF`AA`LF, …: ours 3580 ms, Prism 7 ms. The table is now a trie of
+  the lines' words built one level (character) at a time as longer names ask: level `l` holds
+  only the lines whose word has `l` characters or more, so all levels together are no larger
+  than the words, whatever the lengths asked. Best of 3 on fresh texts (tsx, 64k / 256k / 1M):
+  that input 8.5 / 25.3 / 100 ms (Prism 1.1 / 1.8 / 6.6), short lines interleaved with them
+  5.2 / 11.9 / 45.9 ms (Prism 1.4 / 3.8 / 9.3), distinct names `<<a0`, `<<a1`, … 4.9 / 17.3 /
+  69.6 ms (Prism 267 / 4042 / 57716). Linear, but slower than Prism on the first two in absolute
+  terms (Prism's lazy search stops at the next line; ours builds a level for every new length).
+  `growth()` repeats one unit, so it can't build these: `hcl.test.ts` has its own test for them
+  (64k against 1M characters, under 32x: linear is ~16x, n^1.5 ~64x; the old table gave 58x
+  and 65x). Distinct names of one length are still checked by hand only.
 - **Escape chains** (`"\`, `"$\`, `"${"\`): a quote that never closes is followed by quotes inside
   its own chain, each scanning it to the end again. `stringScan`, `interpScan` and `dqScan` are
   memoized on the whole text (`located`), one memo each.
-- No rematch cascade was found where Prism and ours are both quadratic.
+- No rematch cascade was found where Prism and ours are both quadratic. A reviewer probed 25
+  more units mixing openers (`"""'`, `"<<A`LF, `<<A`LF`"${`, `"${"<<A`LF, `#"`LF`"`, `"${"${`,
+  `data "a" "`, `"a" "b`, `"\`LF, nested `${"`, `<<A`LF`"\`): ours at most 7.5x per 4x (on
+  `"a" "b` and `"\`LF, still slower growth than Prism's there). Two are slower than Prism in
+  absolute terms though no worse in growth: `"""'` (64k: 28.5 ms against 14.2 ms) and `"a" "b`
+  (15.4 ms against 14.7 ms).
 
 ## Speed
 
 `check-language` (149 files, 228,852 characters):
-`{"coldMs":{"ours":46.4,"prism":28.4},"warmMs":{"ours":14.7,"prism":10.9},"warmRatio":1.35}`
+`{"coldMs":{"ours":45.8,"prism":24.7},"warmMs":{"ours":15.3,"prism":11.5},"warmRatio":1.33}`
 
 ## For a reviewer
 
@@ -124,4 +148,4 @@ At 64k / 256k / 1M ours stays linear (`<<A` LF 63 / 266 / 1109 ms, `"\` 25 / 90 
   text tokenized stays referenced until the next one. The text index (`textindex.ts`) has no
   place for a structure like it, and changing it would touch a shared file.
 - `heredoc` is greedy and only in the top-level grammar, so it always gets the whole text; the
-  table relies on that (a fragment would get its own table, which is still correct).
+  trie relies on that (a fragment would get its own table, which is still correct).

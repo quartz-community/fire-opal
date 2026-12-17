@@ -162,18 +162,40 @@ const comment: Matcher = (text, from) => {
 /**
  * The lines of the text a heredoc is searched in, for `^[ \t]*NAME` (`m` flag: a line starts at
  * the text's start and after any line terminator): where each line's text starts after its
- * spaces and tabs, and, by name length, the lines whose word there is at least that long, by
- * the word's first characters. A name closes at the first such line after it whose word starts
- * with the name (no `\b` after it: `EOFX` closes `EOF`). Built once per text (heredoc is greedy:
- * it always gets the whole text) and per name length, so that each heredoc's search is a lookup
- * (a scan per heredoc is quadratic: Prism's is, on unclosed heredocs).
+ * spaces and tabs, and how long the word run there is. A name closes at the first line after it
+ * whose word starts with the name (no `\b` after it: `EOFX` closes `EOF`; a name is all word
+ * characters, so only lines whose word is at least as long can close it).
+ *
+ * The words are put in a trie one level (character) at a time, as long names ask for it: level
+ * `l` lists, in text order, the lines whose word is `l` characters or longer and, for each, the
+ * trie node of its first `l` characters (`next` maps a node of level `l - 1` and a character to
+ * a node of level `l`). A line is on level `l` only when its word has `l` characters, so all the
+ * levels together are no larger than the words: building them is linear, whatever the names'
+ * lengths (a table built from every line per name length is O(lines × lengths): `<<A`, `<<AA`,
+ * … is n^1.5). Looking a name up walks its characters down the levels, then a binary search in
+ * its node's lines finds the first one after the heredoc. Built once per text (heredoc is
+ * greedy: it always gets the whole text), so each heredoc's search is a lookup (a scan per
+ * heredoc is quadratic: Prism's is, on unclosed heredocs).
  */
+interface Level {
+  /** The lines (indices) whose word is this level's length or longer, ascending. */
+  lines: Int32Array;
+  /** Per entry of `lines`, the trie node of its word's first characters. */
+  nodes: Int32Array;
+  /** `parent node × 0x10000 + character` → node. */
+  next: Map<number, number>;
+  /** By node, the text starts of its lines (ascending); built when a name of this length asks. */
+  byNode?: Map<number, number[]>;
+}
+
 interface Lines {
   text: string;
   /** Per line, where its text starts after `[ \t]*`, ascending. */
   starts: Int32Array;
-  /** By name length: the line starts above whose word is that long or longer, by its prefix. */
-  byLength: Map<number, Map<string, number[]>>;
+  /** Per line, the length of the word run at its text start. */
+  words: Int32Array;
+  /** The trie's levels built so far; level 0 is every line, at the root (node 0). */
+  levels: Level[];
 }
 
 /** The last text's lines (one text at a time: heredoc is only in the top-level grammar). */
@@ -182,6 +204,7 @@ let lastLines: Lines | undefined;
 function linesOf(text: string): Lines {
   if (lastLines?.text === text) return lastLines;
   const starts: number[] = [];
+  const words: number[] = [];
   for (let p = 0; ;) {
     let i = p;
     for (;;) {
@@ -190,12 +213,36 @@ function linesOf(text: string): Lines {
       i++;
     }
     starts.push(i);
+    words.push(runEnd(text, i, isWord) - i);
     const t = nextLineEnd(text, i);
     if (t >= text.length) break;
     p = t + 1;
   }
-  lastLines = { text, starts: Int32Array.from(starts), byLength: new Map() };
+  const all = Int32Array.from(starts.keys());
+  lastLines = {
+    text,
+    starts: Int32Array.from(starts),
+    words: Int32Array.from(words),
+    levels: [{ lines: all, nodes: new Int32Array(all.length), next: new Map() }],
+  };
   return lastLines;
+}
+
+/** Level `l` of the trie from level `l - 1`: the lines whose word is longer, one character on. */
+function nextLevel(lines: Lines, prev: Level, l: number): Level {
+  const keep: number[] = [];
+  const nodes: number[] = [];
+  const next = new Map<number, number>();
+  for (let i = 0; i < prev.lines.length; i++) {
+    const line = prev.lines[i]!;
+    if (lines.words[line]! < l) continue;
+    const key = prev.nodes[i]! * 0x10000 + lines.text.charCodeAt(lines.starts[line]! + l - 1);
+    let node = next.get(key);
+    if (node === undefined) next.set(key, (node = next.size));
+    keep.push(line);
+    nodes.push(node);
+  }
+  return { lines: Int32Array.from(keep), nodes: Int32Array.from(nodes), next };
 }
 
 /**
@@ -204,20 +251,30 @@ function linesOf(text: string): Lines {
  */
 function heredocClose(text: string, p: number, id: string): number {
   const lines = linesOf(text);
-  let byPrefix = lines.byLength.get(id.length);
-  if (!byPrefix) {
-    byPrefix = new Map();
-    for (const a of lines.starts) {
-      if (runEnd(text, a, isWord) - a < id.length) continue;
-      const key = text.slice(a, a + id.length);
-      let list = byPrefix.get(key);
-      if (!list) byPrefix.set(key, (list = []));
-      list.push(a);
+  const { levels } = lines;
+  let node = 0;
+  for (let l = 1; l <= id.length; l++) {
+    if (l === levels.length) {
+      const prev = levels[l - 1]!;
+      // no word this long: none longer either
+      if (prev.lines.length === 0) return -1;
+      levels.push(nextLevel(lines, prev, l));
     }
-    lines.byLength.set(id.length, byPrefix);
+    const n = levels[l]!.next.get(node * 0x10000 + id.charCodeAt(l - 1));
+    if (n === undefined) return -1;
+    node = n;
   }
-  const list = byPrefix.get(id);
-  if (!list) return -1;
+  const level = levels[id.length]!;
+  if (!level.byNode) {
+    level.byNode = new Map();
+    for (let i = 0; i < level.lines.length; i++) {
+      const n = level.nodes[i]!;
+      let list = level.byNode.get(n);
+      if (!list) level.byNode.set(n, (list = []));
+      list.push(lines.starts[level.lines[i]!]!);
+    }
+  }
+  const list = level.byNode.get(node)!;
   // the first line at or after `p` (a line's text start is at or after `p` exactly when the line
   // starts there or later: `p` is a line start, so it can't be inside another line's indent)
   let lo = 0;

@@ -75,6 +75,17 @@ export const PIECES = [
   "\nA1\n",
   "<<a\n",
   "\na",
+  // names with a `-` (not part of the name) and names sharing first characters (the line trie)
+  "<<A-B\n",
+  "\nA-B\n",
+  "<<A-\n",
+  "<<-A-\n",
+  "<<AB\n",
+  "\nAB",
+  "\nBA\n",
+  "<<ABC\n",
+  "\n ABC",
+  "\nAC\n",
   // block heads
   "data",
   "DATA",
