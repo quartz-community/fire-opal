@@ -7,6 +7,7 @@ import { definition as lang_apacheconf } from "./apacheconf";
 import { definition as lang_apl } from "./apl";
 import { definition as lang_applescript } from "./applescript";
 import { definition as lang_asciidoc } from "./asciidoc";
+import { definition as lang_asmatmel } from "./asmatmel";
 import { definition as lang_autohotkey } from "./autohotkey";
 import { definition as lang_autoit } from "./autoit";
 import { definition as lang_awk } from "./awk";
@@ -186,6 +187,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["apl"], definition: lang_apl },
   { names: ["applescript"], definition: lang_applescript },
   { names: ["asciidoc", "adoc"], definition: lang_asciidoc },
+  { names: ["asmatmel"], definition: lang_asmatmel },
   { names: ["autohotkey"], definition: lang_autohotkey },
   { names: ["autoit"], definition: lang_autoit },
   { names: ["awk", "gawk"], definition: lang_awk },
