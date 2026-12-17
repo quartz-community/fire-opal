@@ -1,0 +1,2 @@
+# No OpenQASM files on this machine (no .qasm / .oqasm / .qasm3 anywhere on the file system).
+# The corpus is GitHub's files (test/corpus/github.json, 139) and Prism's fixtures.
