@@ -141,6 +141,7 @@ import { definition as lang_textile } from "./textile";
 import { definition as lang_v } from "./v";
 import { definition as lang_vala } from "./vala";
 import { definition as lang_vbnet } from "./vbnet";
+import { definition as lang_velocity } from "./velocity";
 import { definition as lang_xquery } from "./xquery";
 import { definition as lang_actionscript } from "./actionscript";
 import { definition as lang_bison } from "./bison";
@@ -310,6 +311,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["v"], definition: lang_v },
   { names: ["vala"], definition: lang_vala },
   { names: ["vbnet"], definition: lang_vbnet },
+  { names: ["velocity"], definition: lang_velocity },
   { names: ["xquery"], definition: lang_xquery },
   { names: ["actionscript"], definition: lang_actionscript },
   { names: ["bison"], definition: lang_bison },
