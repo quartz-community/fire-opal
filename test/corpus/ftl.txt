@@ -1,0 +1,3 @@
+# FreeMarker files on this machine: none (searched /nix/store, /usr/share and ~ for *.ftl,
+# *.ftlh, *.ftlx: the only *.ftl files are Mozilla Fluent localizations, another language).
+# The corpus is test/corpus/github.json's FreeMarker templates and Prism's fixtures.
