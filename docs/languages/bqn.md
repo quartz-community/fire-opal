@@ -55,8 +55,8 @@ changed is `registry.ts`, which is generated.
 
 ## Planted bugs (recipe step 5)
 
-Each one was planted on its own in a saved copy of the module and then restored with `cp`. All
-were caught:
+Each one was planted on its own in a saved copy of the module and then restored with `cp`. These
+were caught (the three memo plants only after the review added the fixed texts):
 
 | Bug                                                                                                                      | Caught by                                                 |
 | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
@@ -66,6 +66,22 @@ were caught:
 | brackets: only `\n` ends the lookahead's `.*`, not `\r`, U+2028, U+2029 (line terminator)                                | `dot-notation-on-brackets[0]`, random input (all three)   |
 | word-number: the `\b` before a digit run takes every ASCII character from `0` to `z` as a word character (boundary edge) | `word-number[0]`, random input (all three), real files    |
 | character: the surrogate pair's low half excludes U+DFFF (class edge)                                                    | `character-literal[0]`, random input (all three)          |
+| string memo: a remembered close read one past its end (`close = v + 1`)                                                  | long runs of quote pairs (fixed texts)                    |
+| string memo: a remembered last pair ignored on read                                                                      | long runs of quote pairs (fixed texts)                    |
+| string memo: the last pair stored one off (`-(lastPair + 3)`)                                                            | long runs of quote pairs (fixed texts)                    |
+
+Two plants survive and are equivalent:
+
+- **The memo's threshold** (16 steps before it is used, changed to 2): speed only; a scan ends
+  at the same place with or without the memo.
+- **A remembered last pair at exactly the read position dropped** (`-v - 2 >= k` changed to
+  `> k`): a reader can share a writer's pair alignment, with as few steps, only by starting at
+  the second quote of one of the writer's pairs. Its first quote would then be the last character
+  of an earlier token, and no BQN greedy token ends in `"`: a character literal ends in `'`, a
+  comment or shebang ends before a line terminator, and a string given back at the end of the text
+  has only pairs after it (no later quote opens). Never reached in the review's 122,820
+  brute-forced and targeted cascade inputs (instrumented: no read at that position), nor in the
+  fixed texts above.
 
 ## Growth
 
@@ -73,7 +89,7 @@ were caught:
 again at 64k, 256k and 1M characters they grow 4.2x to 5.5x per 4x (linear plus allocation):
 `"⍳"` 2.9 / 12.3 / 47.7 ms, `"≡}.x¯"` 4.8 / 41.1 / 183.7 ms, `"'ab'"` 5.8 / 29.8 / 144.1 ms,
 `"\"\"\"\"¯¯"` 5.1 / 27.7 / 132.2 ms, `"π"` 6.2 / 37.5 / 170.7 ms, `"\"#\n"` 11.8 / 84.1 /
-466.6 ms, `"# c\n"` 6.3 / 29.0 / 153.8 ms. Their 8x at small sizes is timer noise on a loaded machine.
+466.6 ms, `"# c\n"` 6.3 / 29.0 / 153.8 ms. Their 8x at small sizes is timer noise on a loaded machine. A later run flagged `"_cmp_ ← {(𝔽𝕨)𝔾𝕩}\n"` and the same with `x1` after it (6 to 7 ms, 10x to 12x): at 64k, 256k and 1M characters 6.6 / 43.8 / 216.7 ms and 17.4 / 43.0 / 216.3 ms, linear.
 
 Linear where Prism is quadratic (in `test/parity/bqn.test.ts` as `growth()` cases; 4k → 16k
 characters):
@@ -87,25 +103,40 @@ characters):
 | `a1`  | 1.2 → 3.8 ms | 12.4 → 213.7 ms | the same                                                      |
 | `a¯`  | 0.9 → 0.6 ms | 845 ms at 4k    | the same                                                      |
 
-**Quadratic in both (Prism's own rematch cascade)**: a `"` and a `'` alternating. The strings
-`"'"` are found first; then the character `'"'` at the `'` between two of them swallows the next
-string, and the rematch moves every string after it by two characters, a cascade over the rest
-of the text. The next character literal starts another one, so the number of cascades grows
+**Quadratic in both (Prism's own rematch cascade)**: any repeated unit in which a character
+literal `'"'` can form across a string's quote. The simplest is a `"` and a `'` alternating, but
+runs that don't strictly alternate (`"''`, `''"`) and units with a line break or other characters
+between the openers (`'"'\n`, `'"'x\n`, `'"'` and a run of `""` pairs) do the same. The strings
+are found first; then a character literal at a `'` between two of them swallows the next string's
+quote, and the rematch moves every string after it, a cascade over the rest of the text. The next character literal starts another one, so the number of cascades grows
 with the text and each runs to its end. Every one of them changes the tokens (strings and
 characters alternate differently from what a single pass would give), so ours replays them.
 Ours stays a cascade loop (no recursion), and is faster than Prism, which grows faster than
 quadratic here:
 
-| Unit    | Ours 4k → 16k                                                  | Prism                           |
-| ------- | -------------------------------------------------------------- | ------------------------------- |
-| `"'`    | 98 → 1,743 ms (17.8x)                                          | 338 ms at 4k, 2,792 ms at 8k    |
-| `'"`    | 98 → 1,643 ms (16.7x)                                          | 320 ms at 4k                    |
-| `'"'""` | 101 → 1,805 ms (17.8x)                                         | 164 → 7,754 ms (47.4x)          |
-| `x'"'`  | 71 → 1,333 ms (18.7x)                                          | 236 → 11,632 ms (49.4x)         |
-| `'"'`   | 14.0x for 4x the text, 4,274 ms for the larger (growth search) | 25.7x, 19,807 ms for the larger |
+| Unit             | Ours 4k → 16k                                                  | Prism                           |
+| ---------------- | -------------------------------------------------------------- | ------------------------------- |
+| `"'`             | 98 → 1,743 ms (17.8x)                                          | 338 ms at 4k, 2,792 ms at 8k    |
+| `'"`             | 98 → 1,643 ms (16.7x)                                          | 320 ms at 4k                    |
+| `'"'""`          | 101 → 1,805 ms (17.8x)                                         | 164 → 7,754 ms (47.4x)          |
+| `x'"'`           | 71 → 1,333 ms (18.7x)                                          | 236 → 11,632 ms (49.4x)         |
+| `'"'`            | 14.0x for 4x the text, 4,274 ms for the larger (growth search) | 25.7x, 19,807 ms for the larger |
+| `"''`            | 148 → 3,713 ms (25x)                                           | 1,111 → 38,934 ms (35x)         |
+| `''"`            | 170 → 3,579 ms (21x)                                           | 872 → 37,520 ms (43x)           |
+| `'"'\n`          | 93 → 1,942 ms (21x)                                            | 395 → 17,509 ms (44x)           |
+| `'"'x\n`         | 68 → 1,145 ms (17x)                                            | 286 → 10,825 ms (38x)           |
+| `'"'` and 36 `"` | 6.3 → 148 ms (24x)                                             | 5.1 → 230 ms (45x)              |
 
-These are not `growth()` cases (ours is quadratic). Making them linear needs a single-pass stage
+(The last five rows are from the review; a re-check of the first four, ours at 4k → 16k and
+Prism at 2k → 8k, gave the same shape: ours 14x to 22x, Prism 37x to 52x per 4x.) Nothing is
+quadratic in ours where Prism is linear. These are not `growth()` cases (ours is quadratic). Making them linear needs a single-pass stage
 that computes where the cascades leave strings and characters.
+
+**The string scan's memo** (`stringEnd`, on the whole text) is read only inside such a cascade,
+and only when one scan takes more than 16 steps: a `'"'` followed by a long run of `""` pairs,
+repeated. Random input never builds one (the review counted no memo read in 40,000 quote-heavy
+random inputs), so `test/parity/bqn.test.ts` compares fixed texts of that shape (16 to 40 pairs,
+2 to 5 repetitions, closed and unclosed).
 
 Other mixes probed by hand at 4k and 16k (string, character and comment openers, unclosed ones
 followed by others: `"#\n`, `#"\n`, `"""'`, `'''"`, `"a""`, `'𝕩`, `""""'#`, `'"#\n"`, `"'#\n`,
