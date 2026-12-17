@@ -27,6 +27,7 @@ import { definition as lang_bnf } from "./bnf";
 import { definition as lang_brainfuck } from "./brainfuck";
 import { definition as lang_brightscript } from "./brightscript";
 import { definition as lang_bsl } from "./bsl";
+import { definition as lang_cil } from "./cil";
 import { definition as lang_clike } from "./clike";
 import { definition as lang_clojure } from "./clojure";
 import { definition as lang_cmake } from "./cmake";
@@ -259,6 +260,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["brainfuck"], definition: lang_brainfuck },
   { names: ["brightscript"], definition: lang_brightscript },
   { names: ["bsl", "oscript"], definition: lang_bsl },
+  { names: ["cil"], definition: lang_cil },
   { names: ["clike"], definition: lang_clike },
   { names: ["clojure"], definition: lang_clojure },
   { names: ["cmake"], definition: lang_cmake },
