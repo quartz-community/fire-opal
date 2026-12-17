@@ -25,6 +25,12 @@ describe("Puppet: tokenizing time grows linearly", () => {
     "unclosed quoted heredocs before strings": '@("a")\n"${\'',
     "unclosed heredocs before comments": "@(a)\n#",
     "unclosed heredocs before quotes and comments": '@(a)\n"#',
+    // an `@(` that never closes inside a string that swallows a comment: each rematch tries the
+    // heredoc patterns again, which must not walk every failing `@(` left in the text
+    "failing quoted heredoc openers in a string/comment cascade": '@("#',
+    "failing quoted heredoc openers closed by a quote": '@("#"',
+    "failing heredoc openers in a single-quoted string/comment cascade": "@('#",
+    "failing heredoc openers closed by an apostrophe": "@('#'",
     // strings whose `${` holds an unclosed quote
     "interpolations holding a quote": "\"${'",
     "interpolations holding a double quote": '${"',
@@ -36,11 +42,24 @@ describe("Puppet: tokenizing time grows linearly", () => {
   });
 });
 
-// Prism's own rematch cascades (docs/languages/puppet.md, "Growth"): a regex swallows the start
-// of a string (or a string the start of a regex), the rematch finds the next one a quote or a
-// slash earlier, and so on. The engine runs Prism's algorithm step for step, so these stay
-// superlinear: the tokens must be Prism's (timings in docs/languages/puppet.md, not tested here).
-const CASCADES = ["= /'", 'node /"', '= /"#', '#\n= /"'];
+// Prism's own rematch cascades (docs/languages/puppet.md, "Growth"): a regex or a block comment
+// swallows the start of a string (or a string the start of a regex or comment), the rematch finds
+// the next one a quote or a slash earlier, and so on. The engine runs Prism's algorithm step for
+// step, so these stay superlinear: the tokens must be Prism's (timings in
+// docs/languages/puppet.md, not tested here).
+const CASCADES = [
+  "= /'",
+  'node /"',
+  '= /"#',
+  '#\n= /"',
+  // regexes after `{` and `(`
+  '/*"{',
+  '"@(/*',
+  '/*"@(',
+  // block comments and strings, no regex
+  '"/*/*',
+  "/*'/*",
+];
 
 describe("Puppet: Prism's superlinear rematch cascades", () => {
   for (const unit of CASCADES) {

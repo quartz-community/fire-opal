@@ -229,6 +229,10 @@ export const PIECES = [
   "1e5",
   "1e-",
   "1e-5",
+  // `e-?`: a `+` is not part of the exponent (`1e+5` is `1e`, `+`, `5`)
+  "1e+5",
+  "1.5E+3",
+  "1e+",
   "1.5x",
   "1ex",
   "1.5ex",

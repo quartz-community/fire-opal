@@ -9,7 +9,9 @@ import { at, isBoundary, isDigit, isLineTerminator, isSpace, isWord } from "../c
 import type { Grammar, Matcher, Pattern } from "../core/grammar";
 import { literal, words } from "../core/match";
 import {
+  INDEX_MIN_LENGTH,
   located,
+  type MemoHandle,
   memo,
   memoized,
   nextBlockClose,
@@ -33,6 +35,40 @@ const TAB = 0x09;
 /** An end found on the text a fragment is part of, mapped back: past the fragment, no match. */
 function inFragment(e: number, offset: number, length: number): number {
   return e >= 0 && e <= offset + length ? e - offset : -1;
+}
+
+/**
+ * `memoized`, recording every position from the first step on (`memoized` records only a long
+ * scan's positions after its first steps): for scans started again from every line or every
+ * opener of a run (unclosed heredocs one after another, openers in a rematch cascade), where each
+ * would otherwise repeat those first steps.
+ */
+function memoizedAll(
+  handle: MemoHandle,
+  start: number,
+  step: (k: number) => number | { done: number },
+): number {
+  const m = handle();
+  if (!m) return memoized(handle, start, step);
+  const walked: number[] = [];
+  let k = start;
+  let result: number;
+  for (;;) {
+    const known = m.get(k);
+    if (known !== undefined) {
+      result = known;
+      break;
+    }
+    walked.push(k);
+    const next = step(k);
+    if (typeof next !== "number") {
+      result = next.done;
+      break;
+    }
+    k = next;
+  }
+  for (const p of walked) m.set(p, result);
+  return result;
 }
 
 /** `\w*` at `i`: the end. */
@@ -153,7 +189,7 @@ function closingTagEnd(text: string, l: number, tag: string, limit: number): num
  */
 function heredocEnd(text: string, b: number, tag: string): number {
   const [root, offset] = located(text);
-  const line = memoized(memo(root, `puppet-heredoc:${tag}`), b + offset, (l) => {
+  const line = memoizedAll(memo(root, `puppet-heredoc:${tag}`), b + offset, (l) => {
     if (closingTagEnd(root, l, tag, root.length) >= 0) return { done: l };
     const next = nextLineStart(root, nextLineEnd(root, l));
     return next < 0 ? { done: -1 } : next;
@@ -163,49 +199,109 @@ function heredocEnd(text: string, b: number, tag: string): number {
 }
 
 /**
+ * The first opener of a `header` (`@(`, or `@("`) at `s` or later, in the whole text `root`, for
+ * which `ok` holds: memoized, so that rematches, which call a heredoc pattern again on what is
+ * left after each token, don't walk the same failing openers again (`@("#` repeated: each `@("`
+ * fails, and the strings and comments between them cascade).
+ */
+function nextOpener(root: string, header: Header, s: number, ok: (s: number) => boolean): number {
+  const opener = header === "quoted" ? '@("' : "@(";
+  const first = nextOccurrence(root, opener, s);
+  if (first < 0) return -1;
+  return memoizedAll(memo(root, OPENER_MEMO[header]), first, (j) => {
+    if (ok(j)) return { done: j };
+    const n = nextOccurrence(root, opener, j + 1);
+    return n < 0 ? { done: -1 } : n;
+  });
+}
+
+/** Which header: a quoted heredoc's (`@("tag")`), an unquoted one's (`@(tag)`), or the start tag. */
+type Header = "quoted" | "unquoted" | "start";
+const OPENER_MEMO = {
+  quoted: "puppet-opener-quoted",
+  unquoted: "puppet-opener-unquoted",
+  start: "puppet-opener-start",
+};
+
+/**
+ * A heredoc header at `s` (an `@(`) in `text`: the end of its `)`, or -1. `quoted`:
+ * `@\("(TAG)"…`, `unquoted`: `@\((TAG)…`, `start`: `@\("?(?:TAG)"?…`, each then
+ * `(?:\/[nrts$uL]*)?\)`. The tag's characters exclude the quote, `/` and `)`, so there is one
+ * way through. The end only grows with `s` (a later start inside the tag reaches the same `)`).
+ */
+function headerEnd(text: string, s: number, header: Header): number {
+  let k = s + 2;
+  if (at(text, k) === QUOTE) {
+    if (header === "unquoted") return -1;
+    k++;
+  } else if (header === "quoted") return -1;
+  const e = tagEnd(text, k);
+  if (e === k) return -1;
+  k = e;
+  if (at(text, k) === QUOTE && header !== "unquoted") k++;
+  else if (header === "quoted") return -1;
+  return flagsEnd(text, k);
+}
+
+/**
+ * The body's start after the header ending at `h` in `root`, for the fragment that ends at
+ * `limit`: the next line's start, or -1 (the line break is past the fragment, or there is none).
+ * A CRLF cut after its CR by the fragment's end would start the body at the fragment's end, where
+ * no tag fits (a tag has a character at least): -1 too.
+ */
+function bodyStart(root: string, h: number, limit: number): number {
+  if (h < 0) return -1;
+  const b = nextLineStart(root, nextLineEnd(root, h));
+  return b > limit ? -1 : b;
+}
+
+/**
+ * Where the heredoc patterns look for openers: the text a long fragment is part of, and its
+ * offset there. A short fragment (Prism's cascades call these patterns on many) is searched
+ * itself: cheaper than a lookup in the whole text's tables.
+ */
+function openerText(text: string): [root: string, offset: number] {
+  return text.length < INDEX_MIN_LENGTH ? [text, 0] : located(text);
+}
+
+/**
  * `heredoc[0]` and `[1]`: `(@\("?(TAG)"?(?:\/[nrts$uL]*)?\).*(?:\r?\n|\r))` (lookbehind) and
- * the body up to the closing tag. `quoted`: the tag in double quotes.
+ * the body up to the closing tag. `quoted`: the tag in double quotes. The openers whose header
+ * has a body are found on the whole text (memoized); their body starts only grow, so the first
+ * one past the fragment's end ends the search.
  */
 function heredocBody(quoted: boolean): Matcher {
   const opener = quoted ? '@("' : "@(";
+  const header = quoted ? "quoted" : "unquoted";
   return (text, from) => {
-    for (
-      let s = nextOccurrence(text, opener, from);
-      s >= 0;
-      s = nextOccurrence(text, opener, s + 1)
-    ) {
+    if (nextOccurrence(text, opener, from) < 0) return null;
+    const [root, offset] = openerText(text);
+    const limit = offset + text.length;
+    const ok = (s: number) => bodyStart(root, headerEnd(root, s, header), root.length) >= 0;
+    for (let s = nextOpener(root, header, from + offset, ok); s >= 0;) {
+      const b = bodyStart(root, headerEnd(root, s, header), limit);
+      if (b < 0) return null;
       const t = s + opener.length;
-      const e = tagEnd(text, t);
-      if (e === t) continue;
-      let k = e;
-      if (quoted) {
-        if (at(text, k) !== QUOTE) continue;
-        k++;
-      }
-      const h = flagsEnd(text, k);
-      if (h < 0) continue;
-      const b = nextLineStart(text, nextLineEnd(text, h));
-      if (b < 0) continue;
-      const end = heredocEnd(text, b, text.slice(t, e));
-      if (end >= 0) return { index: b, length: end - b };
+      const end = heredocEnd(text, b - offset, root.slice(t, tagEnd(root, t)));
+      if (end >= 0) return { index: b - offset, length: end - b + offset };
+      s = nextOpener(root, header, s + 1, ok);
     }
     return null;
   };
 }
 
-/** `heredoc[2]`: `@\("?(?:[^"\r\n\/):]+)"?(?:\/[nrts$uL]*)?\)` */
+/**
+ * `heredoc[2]`: `@\("?(?:[^"\r\n\/):]+)"?(?:\/[nrts$uL]*)?\)`. The first `@(` on the whole text
+ * whose header closes (memoized); its end only grows with the start, so if it is past the
+ * fragment's end, no `@(` in the fragment closes there.
+ */
 const heredocStart: Matcher = (text, from) => {
-  for (let s = nextOccurrence(text, "@(", from); s >= 0; s = nextOccurrence(text, "@(", s + 1)) {
-    let k = s + 2;
-    if (at(text, k) === QUOTE) k++;
-    const e = tagEnd(text, k);
-    if (e === k) continue;
-    k = e;
-    if (at(text, k) === QUOTE) k++;
-    const h = flagsEnd(text, k);
-    if (h >= 0) return { index: s, length: h - s };
-  }
-  return null;
+  if (nextOccurrence(text, "@(", from) < 0) return null;
+  const [root, offset] = openerText(text);
+  const s = nextOpener(root, "start", from + offset, (j) => headerEnd(root, j, "start") >= 0);
+  if (s < 0) return null;
+  const h = headerEnd(root, s, "start");
+  return h > offset + text.length ? null : { index: s - offset, length: h - s };
 };
 
 /** The start tag's `punctuation`: `(\().+?(?=\))` (lookbehind) */
