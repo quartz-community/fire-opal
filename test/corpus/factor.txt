@@ -1,0 +1,2 @@
+/nix/store/j2r11kxv91yl5xqppy3vy84klwxjbz1i-source/pkgs/development/compilers/factor-lang/test/hello-world/extra/hello/hello.factor
+/nix/store/j2r11kxv91yl5xqppy3vy84klwxjbz1i-source/pkgs/development/compilers/factor-lang/test/hello-world/extra/hello/cli/cli.factor
