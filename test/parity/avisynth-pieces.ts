@@ -65,6 +65,10 @@ const base = [
   "\\ \t",
   "\n\\",
   "\n \\ x",
+  // U+00A0 is `\s` but not `[ \t]`: no line continuation either way
+  "\\ \n",
+  "\\  ",
+  " \\",
   '"',
   '"',
   '""',

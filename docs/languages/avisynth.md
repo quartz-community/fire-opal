@@ -51,30 +51,63 @@ type names work the same way with short lists; `constant` (`MT_…`) and the str
 
 Each planted alone (from a saved copy, restored with `cp`):
 
-| Bug                                                                                     | Caught by                                                    |
-| --------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| `number`: `\.\d*` dropped instead of kept as `.` before a word character (`1.5x` → `1`) | `number[0]`, random input (all kinds), real files            |
-| comment lookbehind may start one before `from`                                          | `comment[0]`, `comment[1]`, `comment[2]`, random input       |
-| string escape: `\` + `\r\n` taken as two characters                                     | `string[1]`, random input (all kinds), real files            |
-| `keyword` compared case-sensitively (`Else`, `__END__`)                                 | `keyword[0]`, random input (all kinds), real files           |
-| `line-continuation` ends lines only at `\n` (not `\r`, U+2028, U+2029)                  | `line-continuation[0]`, random input (all kinds), real files |
+| Bug                                                                                     | Caught by                                                                                    |
+| --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `number`: `\.\d*` dropped instead of kept as `.` before a word character (`1.5x` → `1`) | `number[0]`, random input (all kinds), real files                                            |
+| comment lookbehind may start one before `from`                                          | `comment[0]`, `comment[1]`, `comment[2]`, random input                                       |
+| string escape: `\` + `\r\n` taken as two characters                                     | `string[1]`, random input (all kinds), real files                                            |
+| `keyword` compared case-sensitively (`Else`, `__END__`)                                 | `keyword[0]`, random input (all kinds), real files                                           |
+| `line-continuation` ends lines only at `\n` (not `\r`, U+2028, U+2029)                  | `line-continuation[0]`, random input (all kinds), real files                                 |
+| `line-continuation`: the trailing form also skips U+00A0 (`\` + U+00A0 + LF)            | `line-continuation[0]` (pieces `\` + U+00A0 + LF, `\ ` + U+00A0, U+00A0 + `\`), random input |
+| `tripleString` looks for its close from `q + 2` (`"""""` one string)                    | `string[0]`, random input                                                                    |
+| `argument` takes `int "abc` without its closing quote                                   | `argument[0]`, random input                                                                  |
+| a nested `[*` without its `*]` taken as an ordinary `[`                                 | `comment[0]`, random input                                                                   |
+| `function` after `.`: a word starting with a digit                                      | `function[0]`, random input, real files                                                      |
+| `argument-label` without `(?!=)` (`, a==`)                                              | `argument-label[0]`, random input, real files                                                |
+| `number`: `$` + 7 hex digits as a colour                                                | `number[0]`, random input, real files                                                        |
+
+The U+00A0 bug was at first caught only by token-level random input; the three pieces above were
+added so the matcher test catches it too.
 
 ## Growth
 
-`scripts/growth.ts` found one input over 8x; manual probes of mixed openers found one more of the
-same kind. Both are **Prism's own rematch cascade**, recorded, not fixed:
+**Prism's rematch cascades are quadratic in ours too** (recorded, not fixed). Our tokens equal
+Prism's on all of them; ours does Prism's steps one for one, so it makes as many matcher calls as
+Prism makes regex searches, and those are quadratic in number: on `"*/*` repeated, 18k matcher
+calls at 1k characters, 260k at 4k; on `[*"a"""`, 253k at 4k, 3.9M at 16k, 15.7M at 32k (15-16x
+for 4x the text), at a constant 0.6-0.7 µs a call. Avoiding them would need a single-pass stage
+that produces the cascade's result without replaying it. Two families, both from repeated units
+of comment openers/closers and quotes:
 
-| Repeated unit      | 4k: ours / Prism | 16k: ours / Prism  |
-| ------------------ | ---------------- | ------------------ |
-| `""*/"x        y"` | 26 ms / 65 ms    | 177 ms / 2,778 ms  |
-| `"y"""*/`          | 68 ms / 318 ms   | 795 ms / 17,798 ms |
+- **Block comments and strings.** The comments (tried first) pair `/*` with `*/` across unit
+  boundaries. A `"…"` string then closes inside one of those comments and swallows it; the
+  comment's remainder is searched again (rematch), pairs the later `/*` and `*/` differently, and
+  each comment so found swallows the one found before it, on through the text. Units: `"*/*`,
+  `/*"/*`, `/*/*"`, `*/*"`, `*/*]"`, `"/*/*`, `"[*/*` (the `[*` never closes; the `/*`s cascade),
+  and every unit with these characters in some order.
+- **Strings and triple-quoted strings.** The triple-quoted strings (tried first) pair `"""` up
+  through the whole text; then each `"…"` string closes on the first quote of a `"""` token,
+  swallows it, and the rematch pairs every later `"""` again, one further along. The final tokens
+  contain no triple-quoted string at all. The `"""` is in the unit (`[*"a"""`, `\"a"""`,
+  LF + `"a"""`, `\""""`, `"\"""`) or the units join into one (`""*/"x        y"`, `"y"""*/`).
 
-The units join into `"""` across unit boundaries. The triple-quoted strings (tried first) pair
-those up through the whole text; then each `"…"` string closes on the first quote of a `"""`
-token, swallows it, and the rematch pairs every later `"""` again, one further along, to the end
-of the text. That is O(n) rematch work per unit, quadratic in all (Prism is worse than quadratic
-here: 43x and 56x for 4x the text; ours 7x and 12x). The final tokens contain no triple-quoted
-string at all. Avoiding it would need a single-pass stage that reproduces the cascade's result.
+`scripts/growth.ts` and the review's probes flagged about 60 such units (14-22x for 4x the text in
+ours, 33-78x in Prism). Some, by wall clock on the built package under load (best of three):
+
+| Repeated unit      | 4k: ours / Prism | 16k: ours / Prism  | 64k: ours |
+| ------------------ | ---------------- | ------------------ | --------- |
+| `"*/*`             | 22 ms / 62 ms    | 388 ms / 3,046 ms  | 6.3 s     |
+| `/*"/*`            | 14 ms / 38 ms    | 237 ms / 1,891 ms  | 4.2 s     |
+| `"[*/*`            | 14 ms / 373 ms   | 234 ms / 23,736 ms | 4.6 s     |
+| `""*/"x        y"` | 9 ms / 33 ms     | 135 ms / 1,796 ms  | 2.3 s     |
+| `"y"""*/`          | 35 ms / 175 ms   | 592 ms / 9,578 ms  | 9.9 s     |
+| `[*"a"""`          | 36 ms / 657 ms   | 596 ms / 41,167 ms | 21 s      |
+| `\"a"""`           | 47 ms / 224 ms   | 795 ms / 11,897 ms | 35 s      |
+
+Ours grows 15-18x for each 4x (fully quadratic; the 64k column was measured with the machine's
+load at about 2x its cores, so it overstates the step from 16k); Prism grows 38-78x. An earlier
+version of this page gave 7x and 12x for the first recorded units: measured at sizes where fixed
+costs still counted, those were wrong.
 
 Inputs where Prism is quadratic and ours linear (each opener scanning to the end of its line or
 the text, comments inside strings swallowed again) are in `test/parity/avisynth.test.ts`
@@ -85,6 +118,11 @@ characters takes 23 to 86 ms on the quadratic ones, ours 2 to 6 ms; ours at 1M c
 The string body and both `[* … *]` scans (outer and nested) are memoized on the text
 (`avisynth-string`, `avisynth-block`, `avisynth-block-inner`); openers are found with
 `nextOccurrence`.
+
+**Constant factor, not growth**: `x"` + LF repeated is linear in ours (1.2 ms at 16k, 24 ms at
+64k) but Prism is faster (0.3 ms at 16k): no string closes, so both search each pattern once
+over the whole text (ours: 18 matcher calls at any size), and Prism's native regex search is
+faster per character than our matchers. Not a gate failure.
 
 ## Speed
 
