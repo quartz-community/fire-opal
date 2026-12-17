@@ -90,6 +90,7 @@ import { definition as lang_metafont } from "./metafont";
 import { definition as lang_monkey } from "./monkey";
 import { definition as lang_moonscript } from "./moonscript";
 import { definition as lang_nasm } from "./nasm";
+import { definition as lang_nevod } from "./nevod";
 import { definition as lang_nginx } from "./nginx";
 import { definition as lang_nim } from "./nim";
 import { definition as lang_nix } from "./nix";
@@ -316,6 +317,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["monkey"], definition: lang_monkey },
   { names: ["moonscript", "moon"], definition: lang_moonscript },
   { names: ["nasm"], definition: lang_nasm },
+  { names: ["nevod"], definition: lang_nevod },
   { names: ["nginx"], definition: lang_nginx },
   { names: ["nim"], definition: lang_nim },
   { names: ["nix"], definition: lang_nix },
