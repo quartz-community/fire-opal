@@ -79,6 +79,7 @@ import { definition as lang_julia } from "./julia";
 import { definition as lang_kumir } from "./kumir";
 import { definition as lang_kusto } from "./kusto";
 import { definition as lang_latex } from "./latex";
+import { definition as lang_linker_script } from "./linker-script";
 import { definition as lang_lisp } from "./lisp";
 import { definition as lang_livescript } from "./livescript";
 import { definition as lang_llvm } from "./llvm";
@@ -316,6 +317,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["kumir", "kum"], definition: lang_kumir },
   { names: ["kusto"], definition: lang_kusto },
   { names: ["latex", "context", "tex"], definition: lang_latex },
+  { names: ["linker-script", "ld"], definition: lang_linker_script },
   { names: ["lisp", "elisp", "emacs", "emacs-lisp"], definition: lang_lisp },
   { names: ["livescript"], definition: lang_livescript },
   { names: ["llvm"], definition: lang_llvm },
