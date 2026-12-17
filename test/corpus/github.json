@@ -26387,5 +26387,680 @@
         "effects/Sharpen/LumaSharpen.wgsl"
       ]
     }
+  ],
+  "processing": [
+    {
+      "repo": "processing-js/processing-js",
+      "sha": "1c1d58d7dfddfdbdc351e0160496078598a0b943",
+      "paths": [
+        "test/manual/test-issue-99.pde",
+        "test/parser/Processing-Book-001/Illustrations/page_094/page_094.pde",
+        "test/parser/Processing-Book-001/Units 00-17/06 Control 2/_01/_01.pde",
+        "test/parser/Processing-Book-001/Units 20-29/20 Structure 2/_11/_11.pde",
+        "test/parser/Processing-Book-001/Units 31-42/35 Image 3/_12/_12.pde",
+        "test/parser/Processing-Book-001/Units 43-51/50 Simulate 2/_11/Particle.pde",
+        "test/perf/quad-notexture.pde",
+        "test/ref/crisp-vertical-lines.pde",
+        "test/ref/rotate.pde",
+        "test/unit/arrayListAddAll.pde"
+      ]
+    },
+    {
+      "repo": "nature-of-code/noc-examples-processing",
+      "sha": "c7ff604faf9e35ad993e582d8084b5248a636a18",
+      "paths": [
+        "chp01_vectors/NOC_1_10_motion101_acceleration/Mover.pde",
+        "chp03_oscillation/AdditiveWave/AdditiveWave.pde",
+        "chp03_oscillation/OOPWaveParticles/Particle.pde",
+        "chp04_systems/NOC_4_09_AdditiveBlending/Particle.pde",
+        "chp05_physicslibraries/box2d/Exercise_5_10_ApplyForceAttractMouse/Exercise_5_10_ApplyForceAttractMouse.pde",
+        "chp05_physicslibraries/box2d/NOC_5_6_DistanceJoint/NOC_5_6_DistanceJoint.pde",
+        "chp06_agents/NOC_6_01_Seek_trail/NOC_6_01_Seek_trail.pde",
+        "chp07_CA/Exercise_7_04_WolframCA_scrolling_30/CA.pde",
+        "chp08_fractals/NOC_8_09_LSystem/LSystem.pde",
+        "chp10_nn/NOC_10_03_NetworkViz/Connection.pde"
+      ]
+    },
+    {
+      "repo": "greerviau/SnakeAI",
+      "sha": "81f04a7670a8bf3887b105e9a72d91d779036d58",
+      "paths": [
+        "SnakeAI/Button.pde",
+        "SnakeAI/EvolutionGraph.pde",
+        "SnakeAI/Food.pde",
+        "SnakeAI/Matrix.pde",
+        "SnakeAI/NeuralNet.pde",
+        "SnakeAI/Population.pde",
+        "SnakeAI/Snake.pde",
+        "SnakeAI/SnakeAI.pde"
+      ]
+    },
+    {
+      "repo": "tsulej/GenerateMe",
+      "sha": "3060a846fc66b6c230f6a88dda8cb78d0f75027e",
+      "paths": [
+        "Obj2Raw/Obj2Raw.pde",
+        "PROCESSING 3/pixeldrifter/pixeldrifter.pde",
+        "PROCESSING 3/ultimateSort/ultimateSort.pde",
+        "PROCESSING 3/wzipprocess2/wzipprocess2.pde",
+        "cutsort/cutsort.pde",
+        "drawing_generative/drawing_generative.pde",
+        "fractalify/fractalify.pde",
+        "imsyntex/colorspaces.pde",
+        "median_filter/concurrent.pde",
+        "moire/moire.pde"
+      ]
+    },
+    {
+      "repo": "maniacbug/RF24",
+      "sha": "ebcd0d1d0b3061fcb57444e1dbe5829ef25705cd",
+      "paths": [
+        "examples/GettingStarted/GettingStarted.pde",
+        "examples/led_remote/led_remote.pde",
+        "examples/nordic_fob/nordic_fob.pde",
+        "examples/pingpair/pingpair.pde",
+        "examples/pingpair_dyn/pingpair_dyn.pde",
+        "examples/pingpair_irq/pingpair_irq.pde",
+        "examples/pingpair_maple/pingpair_maple.pde",
+        "examples/pingpair_pl/pingpair_pl.pde",
+        "examples/pingpair_sleepy/pingpair_sleepy.pde",
+        "examples/scanner/scanner.pde"
+      ]
+    },
+    {
+      "repo": "manoloide/AllSketchs",
+      "sha": "69bdd8513e4482a5e6018e36887d4bc208660eb5",
+      "paths": [
+        "2012 y otros/+ PD/_1/_1.pde",
+        "2012 y otros/juegovida/scrollH.pde",
+        "2014/Generativos/cositocoson/cositocoson.pde",
+        "2015/Android/textSendAndroid/textSendAndroid.pde",
+        "2015/menu3d/menu3d.pde",
+        "2017/Generativos/subdivisionRect/subdivisionRect.pde",
+        "2018/Generativos/citypop02/formsSky.pde",
+        "2018/Generativos/repasador/repasador.pde",
+        "2019/OP/op_023c/op_023c.pde",
+        "2019/generativos/sol/sun.pde"
+      ]
+    },
+    {
+      "repo": "Code-Bullet/SnakeFusion",
+      "sha": "4347882175285e011d196770bcbe537932a89e21",
+      "paths": [
+        "SmartSnakesCombine/Food.pde",
+        "SmartSnakesCombine/Matrix.pde",
+        "SmartSnakesCombine/NeuralNet.pde",
+        "SmartSnakesCombine/Population.pde",
+        "SmartSnakesCombine/SmartSnakesCombine.pde",
+        "SmartSnakesCombine/Snake.pde",
+        "SmartSnakesCombine/SuperSnake.pde",
+        "SmartSnakesCombine/SuperSnakeClone.pde",
+        "SmartSnakesCombine/World.pde"
+      ]
+    },
+    {
+      "repo": "argonautcode/animal-proc-anim",
+      "sha": "cb171e8c386494a9d92dd47ea3422f84f7fbaa8d",
+      "paths": ["Chain.pde", "Fish.pde", "Lizard.pde", "ProcAnim.pde", "Snake.pde", "Util.pde"]
+    },
+    {
+      "repo": "pavels/spektrum",
+      "sha": "5ac7b06566d1dde5f0d217db3de93f9cbbe86389",
+      "paths": ["graph.pde", "scale.pde", "spektrum.pde"]
+    },
+    {
+      "repo": "Code-Bullet/Google-Chrome-Dino-Game-AI",
+      "sha": "9d601157baf4de54b20454170af8d276c526e113",
+      "paths": [
+        "DinoGame/Bird.pde",
+        "DinoGame/DinoGame.pde",
+        "DinoGame/Genome.pde",
+        "DinoGame/Ground.pde",
+        "DinoGame/Node.pde",
+        "DinoGame/Obstacle.pde",
+        "DinoGame/Player.pde",
+        "DinoGame/Population.pde",
+        "DinoGame/Species.pde",
+        "DinoGame/connectionGene.pde"
+      ]
+    },
+    {
+      "repo": "kimasendorf/ASDFPixelSort",
+      "sha": "d7b1ec40653f5386e3595e86657aecf9c46e5e64",
+      "paths": ["ASDFPixelSort.pde"]
+    },
+    {
+      "repo": "shiffman/LearningProcessing",
+      "sha": "656b31a1f24cfb3b1cd11d27735e20f6fbc0e305",
+      "paths": [
+        "chp01_drawing/example_01_01_stroke_fill/example_01_01_stroke_fill.pde",
+        "chp04_variables/exercise_04_06_zoog_shaking/exercise_04_06_zoog_shaking.pde",
+        "chp07_functions/example_07_03_modularity/example_07_03_modularity.pde",
+        "chp09_arrays/exercise_09_07_array_snakes/exercise_09_07_array_snakes.pde",
+        "chp13_mathematics/exercise_13_07_breathing/Breather.pde",
+        "chp15_images_pixels/example_15_08_Brightness/example_15_08_Brightness.pde",
+        "chp17_strings/example_17_06_textbreakingup/Letter.pde",
+        "chp18_data/exercise_18_17_loadJSON_weather/exercise_18_17_loadJSON_weather.pde",
+        "chp22_advanced_oop/example_22_02_polymorphism/example_22_02_polymorphism.pde",
+        "diagram_sketches/chapter17_stuff/example_17_01_displaytext/example_17_01_displaytext.pde"
+      ]
+    },
+    {
+      "repo": "okdalto/VisualizeMNIST",
+      "sha": "38c869b99f4974a08c2cdbd6f791558ff6822cba",
+      "paths": ["VisualizeMnist/VisualizeMnist.pde"]
+    },
+    {
+      "repo": "Bleuje/processing-animations-code",
+      "sha": "34a8aae3efe2ea2cce9010eefb908037684cf756",
+      "paths": [
+        "code/fluidsphereobstacle/fluidsphereobstacle.pde",
+        "code/hilbertcurvetransforms/hilbertcurvetransforms.pde",
+        "code/mooremiddlecurves/mooremiddlecurves.pde",
+        "code/moorevoronoi/moorevoronoi.pde",
+        "code/pusheddigitssphere/pusheddigitssphere.pde",
+        "code/radialcollapse/radialcollapse.pde",
+        "code/sierpinskiloop/sierpinskiloop.pde",
+        "code/sinusoidspacking/sinusoidspacking.pde",
+        "code/spherewave/os.pde",
+        "code/spiralmagic/spiralmagic.pde"
+      ]
+    },
+    {
+      "repo": "okdalto/conv_visualizer",
+      "sha": "193d2e22143479f7228c49465107754f350b853a",
+      "paths": [
+        "drawing/button.pde",
+        "drawing/drawing.pde",
+        "visualizer/Animation.pde",
+        "visualizer/Box.pde",
+        "visualizer/Conv2D.pde",
+        "visualizer/Conv2DVisualizer.pde",
+        "visualizer/MLP.pde",
+        "visualizer/MLPVisualizer.pde",
+        "visualizer/ReshapeVisualizer.pde",
+        "visualizer/Tensor.pde"
+      ]
+    }
+  ],
+  "vala": [
+    {
+      "repo": "phw/peek",
+      "sha": "dab07c27d7e3cc5959a61685b3aaff8956333239",
+      "paths": [
+        "src/application.vala",
+        "src/dbus/gnome-shell-screencast.vala",
+        "src/desktop-integration.vala",
+        "src/main.vala",
+        "src/post-processing/ffmpeg-post-processor.vala",
+        "src/post-processing/post-processor.vala",
+        "src/recording/ffmpeg-screen-recorder.vala",
+        "src/recording/recording-area.vala",
+        "src/recording/screen-recorder.vala",
+        "src/ui/error-dialog.vala"
+      ]
+    },
+    {
+      "repo": "alainm23/planify",
+      "sha": "88052670616e9bd6a97a0cb025462f5e9abc2a1b",
+      "paths": [
+        "cli/ArgumentParser.vala",
+        "core/Objects/Filters/Unlabeled.vala",
+        "core/Services/EventBus.vala",
+        "core/Widgets/CircularProgressBar.vala",
+        "core/Widgets/ProjectPicker/ProjectPickerPopover.vala",
+        "src/Dialogs/ManageSectionOrder.vala",
+        "src/Dialogs/QuickAdd.vala",
+        "src/Services/ActionManager.vala",
+        "src/Widgets/AttachmentRow.vala",
+        "src/Widgets/ScrolledWindow.vala"
+      ]
+    },
+    {
+      "repo": "akiraux/Akira",
+      "sha": "a70cc8f34ea39f2d03d2e4f4596ea77c811b1109",
+      "paths": [
+        "src/Application.vala",
+        "src/FileFormat/JsonItemSerializer.vala",
+        "src/Layouts/FillsList/FillListBox.vala",
+        "src/Layouts/Partials/BordersPanel.vala",
+        "src/Lib/Components/Coordinates.vala",
+        "src/Lib/Items/ModelType.vala",
+        "src/Lib/Managers/SnapManager.vala",
+        "src/Models/PathEditModel.vala",
+        "src/Utils/Nobs.vala",
+        "src/Widgets/ColorChooser.vala"
+      ]
+    },
+    {
+      "repo": "teejee2008/timeshift",
+      "sha": "21570e2a2df6347843a099ea2de0da02a926aafe",
+      "paths": [
+        "src/Console/AppConsole.vala",
+        "src/Gtk/AppGtk.vala",
+        "src/Gtk/BootOptionsWindow.vala",
+        "src/Gtk/ExcludeBox.vala",
+        "src/Gtk/RestoreBox.vala",
+        "src/Gtk/RsyncLogBox.vala",
+        "src/Gtk/SnapshotListBox.vala",
+        "src/Utility/DeleteFileTask.vala",
+        "src/Utility/Gtk/DonationWindow.vala",
+        "src/Utility/MountEntry.vala"
+      ]
+    },
+    {
+      "repo": "linuxmint/timeshift",
+      "sha": "6d10149a92d5ede43801cb82ffa8da3a70fd66b8",
+      "paths": [
+        "src/AppConsole.vala",
+        "src/Core/Subvolume.vala",
+        "src/Gtk/BootOptionsBox.vala",
+        "src/Gtk/ExcludeAppsBox.vala",
+        "src/Gtk/RestoreBox.vala",
+        "src/Gtk/RsyncLogBox.vala",
+        "src/Gtk/SnapshotListBox.vala",
+        "src/Utility/DeleteFileTask.vala",
+        "src/Utility/GtkHelper.vala",
+        "src/Utility/RsyncSpaceCheckTask.vala"
+      ]
+    },
+    {
+      "repo": "p-e-w/finalterm",
+      "sha": "f46ffd03e9b1ad5d7ce4b18b429f6e0a4bc15f3e",
+      "paths": [
+        "src/Autocompletion.vala",
+        "src/ColorScheme.vala",
+        "src/FinalTerm.vala",
+        "src/LineView.vala",
+        "src/NestingContainer.vala",
+        "src/ScrollableListView.vala",
+        "src/SettingsWindow.vala",
+        "src/TerminalOutput.vala",
+        "src/TerminalView.vala",
+        "src/TextMenu.vala"
+      ]
+    },
+    {
+      "repo": "christianloopp/komorebi",
+      "sha": "34516c550ee80f3c872e41a1dd62f4fcd018372e",
+      "paths": [
+        "extra/wallpaper-creator/Main.vala",
+        "extra/wallpaper-creator/OnScreen/InitialPage.vala",
+        "extra/wallpaper-creator/OnScreen/OptionsPage.vala",
+        "src/OnScreen/AssetActor.vala",
+        "src/OnScreen/BubbleMenu.vala",
+        "src/OnScreen/DateTimeBox.vala",
+        "src/OnScreen/Icon.vala",
+        "src/OnScreen/PreferencesWindow.vala",
+        "src/OnScreen/RowLabel.vala",
+        "src/OnScreen/WallpapersSelector.vala"
+      ]
+    },
+    {
+      "repo": "tkashkin/GameHub",
+      "sha": "9327885393f022fd1cccb219a19c0f87ae5e0f5a",
+      "paths": [
+        "src/app.vala",
+        "src/data/compat/RetroArch.vala",
+        "src/data/providers/ImagesProvider.vala",
+        "src/data/sources/itch/ButlerConnection.vala",
+        "src/settings/Controller.vala",
+        "src/ui/dialogs/ImportEmulatedGamesDialog.vala",
+        "src/ui/dialogs/SettingsDialog/pages/sources/Humble.vala",
+        "src/ui/views/GameDetailsView/blocks/Description.vala",
+        "src/ui/views/GamesView/list/GameListRow.vala",
+        "src/ui/widgets/ModeButton.vala"
+      ]
+    },
+    {
+      "repo": "ErikReider/SwayNotificationCenter",
+      "sha": "25044b7ba9880df4e443385516a7aabe8868e953",
+      "paths": [
+        "protocols/xdg-activation-v1.vapi",
+        "src/client.vala",
+        "src/controlCenter/widgets/backlight/backlightUtil.vala",
+        "src/controlCenter/widgets/dnd/dnd.vala",
+        "src/controlCenter/widgets/menubar/menubar.vala",
+        "src/controlCenter/widgets/notifications/notifications.vala",
+        "src/controlCenter/widgets/volume/pulseDaemon.vala",
+        "src/controlCenter/widgets/volume/volume.vala",
+        "src/iterHelpers/iterListBoxController.vala",
+        "src/notification/notification.vala"
+      ]
+    },
+    {
+      "repo": "dino/dino",
+      "sha": "bb79a5c3dd164a3e5aba6e3dda176942b950c9ad",
+      "paths": [
+        "libdino/src/application.vala",
+        "libdino/src/qlite/insert_builder.vala",
+        "libdino/src/service/replies.vala",
+        "main/src/plugins/omemo/protocol/message_flag.vala",
+        "main/src/ui/add_conversation/select_jid_fragment.vala",
+        "main/src/ui/conversation_titlebar/menu_entry.vala",
+        "main/src/windows/preferences_window/general_preferences_page.vala",
+        "xmpp-vala/src/module/presence/stanza.vala",
+        "xmpp-vala/src/module/xep/0166_jingle/content_node.vala",
+        "xmpp-vala/src/module/xep/0313_2_message_archive_management.vala"
+      ]
+    },
+    {
+      "repo": "focustimerhq/FocusTimer",
+      "sha": "781fd86c2c65f937f05c4ebbc8e906655d312017",
+      "paths": [
+        "config.vapi",
+        "src/core/indicator.vala",
+        "src/core/session-manager-action-group.vala",
+        "src/core/utils.vala",
+        "src/plugins/gnome/shell-extension-settings.vala",
+        "src/plugins/sni/capabilities.vala",
+        "src/ui/main/stats/charts/bubble-chart.vala",
+        "src/ui/main/timer/widgets/session-progress-bar.vala",
+        "src/ui/preferences/keyboard-shortcuts/accelerator.vala",
+        "tests/test-action-manager.vala"
+      ]
+    },
+    {
+      "repo": "Vysp3r/ProtonPlus",
+      "sha": "c12d5376a062a4a5569574f06f37b2aef84da57a",
+      "paths": [
+        "src/cli/cli.vala",
+        "src/models/games/steam.vala",
+        "src/models/tool-group.vala",
+        "src/services/installation/installation-workflow.vala",
+        "src/utils/download-manager.vala",
+        "src/widgets/games/launch-options-editor/groups/audio-options-group.vala",
+        "src/widgets/games/launch-options-editor/launch-options-editor-vkd3d-log-level.vala",
+        "src/widgets/main/warning-dialog.vala",
+        "tests/compatibility-tool-test.vala",
+        "tests/lsfg-vk-test.vala"
+      ]
+    },
+    {
+      "repo": "pdfpc/pdfpc",
+      "sha": "0524719d74da29fd208d576bc718d2054442d58b",
+      "paths": [
+        "src/classes/action/action_mapping.vala",
+        "src/classes/config_file_reader.vala",
+        "src/classes/drawings/drawing_commands.vala",
+        "src/classes/metadata/xml.vala",
+        "src/classes/renderer/cache.vala",
+        "src/classes/renderer/pdf.vala",
+        "src/classes/timer.vala",
+        "src/classes/view/markdown.vala",
+        "src/classes/view/video.vala",
+        "src/classes/window/overview.vala"
+      ]
+    },
+    {
+      "repo": "kem-a/AppManager",
+      "sha": "2f59d8d067a6966fbf4234c409f4df0443a5582b",
+      "paths": [
+        "src/application.vala",
+        "src/core/apphub_metainfo.vala",
+        "src/core/custom_values_store.vala",
+        "src/core/hidden_folders.vala",
+        "src/core/sandbox_bwrap.vala",
+        "src/core/sandbox_mount.vala",
+        "src/core/staged_updates.vala",
+        "src/core/version_utils.vala",
+        "src/utils/update_indicator.vala",
+        "src/windows/app_image_info_window.vala"
+      ]
+    },
+    {
+      "repo": "fossasia/lxlauncher-vala",
+      "sha": "740c750b6736295d46c7fe95e621a12ee9a7d507",
+      "paths": [
+        "desktopsetting/DesktopSetting.vala",
+        "desktopsetting/PreferencesSetting.vala",
+        "src/Backend/App.vala",
+        "src/Backend/AppDatabase.vala",
+        "src/Backend/Category.vala",
+        "src/Config.vala",
+        "src/Frontend.vala",
+        "src/Misc.vala",
+        "src/Widgets/FavouriteLauncher.vala",
+        "src/Widgets/FavouritesBar.vala"
+      ]
+    }
+  ],
+  "haxe": [
+    {
+      "repo": "HaxeFoundation/haxe",
+      "sha": "2cb61e4e60cdbad6af14fb36400f6990dbfe105e",
+      "paths": [
+        "extra/ImportAll.hx",
+        "std/flash/net/NetGroup.hx",
+        "std/js/html/ClientQueryOptions.hx",
+        "std/js/html/midi/MIDIMessageEvent.hx",
+        "std/php/Syntax.hx",
+        "tests/misc/eval/projects/Issue12483/MainField.hx",
+        "tests/misc/eval/resolution/projects/modulestatics/pack/Mod2.hx",
+        "tests/server/src/cases/display/issues/Issue9044.hx",
+        "tests/unit/src/unit/issues/Issue12135.hx",
+        "tests/unit/src/unit/issues/Issue5482.hx"
+      ]
+    },
+    {
+      "repo": "deepnight/ldtk",
+      "sha": "2b7b5512f2f88fa281cb6492debbb26ead7838d4",
+      "paths": [
+        "src/docGenerator/DocGenerator.hx",
+        "src/electron.renderer/data/Clipboard.hx",
+        "src/electron.renderer/data/inst/FieldInstance.hx",
+        "src/electron.renderer/form/input/FloatInput.hx",
+        "src/electron.renderer/misc/WorldRect.hx",
+        "src/electron.renderer/ui/EntityInstanceEditor.hx",
+        "src/electron.renderer/ui/ValuePicker.hx",
+        "src/electron.renderer/ui/modal/dialog/InputDialog.hx",
+        "src/electron.renderer/ui/modal/dialog/UnsavedChanges.hx",
+        "src/electron.renderer/ui/ts/TileToolPicker.hx"
+      ]
+    },
+    {
+      "repo": "FunkinCrew/Funkin",
+      "sha": "94ee0f2a9386d80e445be39ee2ed4b4a630cfbac",
+      "paths": [
+        "scripts/Postbuild.hx",
+        "source/funkin/data/dialogue/SpeakerRegistry.hx",
+        "source/funkin/graphics/framebuffer/FrameBuffer.hx",
+        "source/funkin/mobile/util/FNFCProvider.hx",
+        "source/funkin/play/cutscene/dialogue/ScriptedSpeaker.hx",
+        "source/funkin/ui/MusicBeatSubState.hx",
+        "source/funkin/ui/debug/charting/commands/SelectItemsCommand.hx",
+        "source/funkin/ui/debug/stage/StageEditorCommand.hx",
+        "source/funkin/ui/haxeui/FlxGamepadActionInputSource.hx",
+        "source/funkin/util/MouseUtil.hx"
+      ]
+    },
+    {
+      "repo": "HeapsIO/heaps",
+      "sha": "b49ac8de48058607492dd14f7c19f700ac415c0b",
+      "paths": [
+        "h2d/Anim.hx",
+        "h2d/filter/Bloom.hx",
+        "h3d/impl/FrameData.hx",
+        "h3d/pass/PassObject.hx",
+        "h3d/scene/fwd/Renderer.hx",
+        "h3d/shader/Shadow.hx",
+        "hxd/Res.hx",
+        "hxd/fs/FileEntry.hx",
+        "hxd/res/TextureStream.hx",
+        "hxsl/Output.hx"
+      ]
+    },
+    {
+      "repo": "haxiomic/GPU-Fluid-Experiments",
+      "sha": "20210bd9e64884146a73e6cedc0c696ca50bd0fd",
+      "paths": [
+        "Source/GPUFluid.hx",
+        "Source/GPUParticles.hx",
+        "Source/Main.hx",
+        "Source/PerformanceMonitor.hx",
+        "Source/dat/GUI.hx",
+        "Source/js/Web.hx"
+      ]
+    },
+    {
+      "repo": "HaxeFlixel/flixel",
+      "sha": "8438eb10d12cee4bd631f7416b6afa94e1278776",
+      "paths": [
+        "flixel/FlxBasic.hx",
+        "flixel/graphics/frames/bmfont/BMFontKerning.hx",
+        "flixel/input/gamepad/FlxGamepadMappedInput.hx",
+        "flixel/input/mouse/FlxMouseButton.hx",
+        "flixel/system/debug/completion/CompletionListEntry.hx",
+        "flixel/system/frontEnds/LogFrontEnd.hx",
+        "flixel/tile/FlxTilemapBuffer.hx",
+        "flixel/util/FlxHorizontalAlign.hx",
+        "tests/unit/src/flixel/graphics/frames/FlxAtlasFramesTest.hx",
+        "tests/unit/src/flixel/system/debug/completion/CompletionListTest.hx"
+      ]
+    },
+    {
+      "repo": "openfl/openfl",
+      "sha": "7fd7293640d6a6244bfa8af88d8f2a76319c1ca4",
+      "paths": [
+        "assets/templates/haxe/ApplicationMain.hx",
+        "lib/flash-externs/src/flash/display/IGraphicsPath.hx",
+        "lib/flash-externs/src/flash/filters/ShaderFilter.hx",
+        "src/openfl/display/BitmapData.hx",
+        "src/openfl/display/_internal/CanvasShape.hx",
+        "src/openfl/events/ActivityEvent.hx",
+        "src/openfl/net/URLLoader.hx",
+        "src/openfl/utils/QName.hx",
+        "tests/functional/src/test/BlurTest1.hx",
+        "tests/shader/src/ShaderJobTest.hx"
+      ]
+    },
+    {
+      "repo": "watabou/TownGeneratorOS",
+      "sha": "7fbc87a9398cc508af24de93f79cf2ad027f352b",
+      "paths": [
+        "Source/com/watabou/coogee/Atlas.hx",
+        "Source/com/watabou/coogee/Scene.hx",
+        "Source/com/watabou/geom/Segment.hx",
+        "Source/com/watabou/towngenerator/TownScene.hx",
+        "Source/com/watabou/towngenerator/building/Topology.hx",
+        "Source/com/watabou/towngenerator/ui/Button.hx",
+        "Source/com/watabou/towngenerator/wards/Cathedral.hx",
+        "Source/com/watabou/towngenerator/wards/Market.hx",
+        "Source/com/watabou/towngenerator/wards/Slum.hx",
+        "Source/com/watabou/utils/FloatExtender.hx"
+      ]
+    },
+    {
+      "repo": "saharan/works",
+      "sha": "f34a4951a95ba178bfc9964d08dc898795ea4736",
+      "paths": [
+        "bubbles/src/Bubble.hx",
+        "bubbles/src/Item.hx",
+        "chill/src/Shaders.hx",
+        "clock/src/phys/Box.hx",
+        "clock/src/phys/Contact.hx",
+        "drops/src/Inflow.hx",
+        "jelly/src/Main.hx",
+        "life/src/Frames.hx",
+        "life/src/PNGLoader.hx",
+        "life/src/generator/Field.hx"
+      ]
+    },
+    {
+      "repo": "ShadowMario/FNF-PsychEngine",
+      "sha": "5c67ced49e5a98535298a6daa3f8f4ec79ac8399",
+      "paths": [
+        "docs/scripts/TemplateScript.hx",
+        "source/backend/Mods.hx",
+        "source/backend/ui/PsychUIDropDownMenu.hx",
+        "source/objects/Alphabet.hx",
+        "source/objects/VideoSprite.hx",
+        "source/psychlua/DebugLuaText.hx",
+        "source/shaders/OverlayShader.hx",
+        "source/states/editors/CharacterEditorState.hx",
+        "source/states/editors/content/PsychJsonPrinter.hx",
+        "source/states/stages/objects/BackgroundDancer.hx"
+      ]
+    },
+    {
+      "repo": "openfl/lime",
+      "sha": "26476cb1cb849b98d68fb291761fae1dae60cf91",
+      "paths": [
+        "docs/ImportAll.hx",
+        "externs/air/flash/filesystem/FileMode.hx",
+        "src/lime/_internal/backend/flash/FlashVideoSource.hx",
+        "src/lime/graphics/cairo/CairoAntialias.hx",
+        "src/lime/graphics/opengl/ext/NV_read_stencil.hx",
+        "src/lime/media/FlashAudioContext.hx",
+        "src/lime/tools/Asset.hx",
+        "src/lime/utils/UInt8Array.hx",
+        "tests/unit/src/graphics/ImageDataUtilTest.hx",
+        "tests/unit/src/system/UserDirectoryTest.hx"
+      ]
+    },
+    {
+      "repo": "aduros/flambe",
+      "sha": "d69ec4246d2e384ce6e07fa5b59c1bf340fbc5c1",
+      "paths": [
+        "command/data/scaffold/src/urgame/Main.hx",
+        "src/flambe/display/BlendMode.hx",
+        "src/flambe/input/PointerEvent.hx",
+        "src/flambe/platform/DummyMouse.hx",
+        "src/flambe/platform/flash/AirWeb.hx",
+        "src/flambe/platform/html/CanvasTexture.hx",
+        "src/flambe/platform/shader/DrawPattern.hx",
+        "src/flambe/script/MoveBy.hx",
+        "src/flambe/subsystem/TouchSystem.hx",
+        "src/flambe/util/MessageBundle.hx"
+      ]
+    },
+    {
+      "repo": "deepnight/gameBase",
+      "sha": "a7af1d70dbbf62d7fc09cb05431ced606e0ed809",
+      "paths": [
+        "src/game/App.hx",
+        "src/game/Entity.hx",
+        "src/game/Types.hx",
+        "src/game/assets/ConstDbBuilder.hx",
+        "src/game/import.hx",
+        "src/game/tools/ChargedAction.hx",
+        "src/game/tools/script/Api.hx",
+        "src/game/ui/Hud.hx",
+        "src/game/ui/Window.hx",
+        "src/game/ui/component/Text.hx"
+      ]
+    },
+    {
+      "repo": "HeapsIO/hide",
+      "sha": "e87e65ce6dfc4949d9e4d894ef3f2f56ae180c93",
+      "paths": [
+        "hide/Config.hx",
+        "hide_js/hide/StateSketch2.hx",
+        "hide_js/hide/html/comp/Slider.hx",
+        "hide_js/hide/view/cdb/CdbCustomTypes.hx",
+        "hrt/impl/BuildTools.hx",
+        "hrt/prefab/fx/gpuemitter/RelativeTransformSimulation.hx",
+        "hrt/prefab/rfx/RendererFX.hx",
+        "hrt/shgraph/ShaderInput.hx",
+        "hrt/shgraph/nodes/OneMinus.hx",
+        "hrt/tools/Undo.hx"
+      ]
+    },
+    {
+      "repo": "waud/waud",
+      "sha": "2cd08f91e2de9029653634812ff2a04dd3bec29d",
+      "paths": [
+        "sample/Base64.hx",
+        "sample/Main.hx",
+        "sample/Sample2.hx",
+        "src/AudioSprite.hx",
+        "src/BaseSound.hx",
+        "src/IWaudSound.hx",
+        "src/WaudBase64Pack.hx",
+        "src/WaudSound.hx",
+        "src/WaudUtils.hx",
+        "test/Test.hx"
+      ]
+    }
   ]
 }
