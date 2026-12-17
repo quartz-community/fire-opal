@@ -24,7 +24,9 @@ comes first, so there are no rematches.
   `path` takes the first run of path characters at a line start, so in prose every line that
   starts with a word character gets a `path` token for its first word.
 - **The scheme's `i` flag folds ASCII only** (no `u`), and `_` is no scheme character
-  (`a_b:` is no scheme, `A+b.C-1:` is one).
+  (`a_b:` is no scheme, `A+b.C-1:` is one). U+212A KELVIN SIGN and U+017F LONG S, which Unicode
+  case folding (`iu`) would map to `k` and `s`, are neither scheme letters nor scheme characters
+  (`\u212Attp:`, `\u017Fcheme:`, `x\u212A:` have no scheme).
 - **IPvFuture's `v` is lowercase only** (no `i` flag): `[V1.x]` is neither alternative of the IP
   literal.
 - **Anchors inside tokens**: `^` without `m` matches only at the token text's start (and not at
@@ -54,6 +56,14 @@ Each planted alone into the final module (from a saved copy, restored with `cp`)
 | octets starting with 3–9 allowed three digits                               | `ipv4-address[0]`, random input                                |
 | `value` ignores `from` (`^` without `m`)                                    | `query > pair > value[0]`                                      |
 | `port-segment` ignores `from`                                               | `authority > port-segment[0]`                                  |
+
+A second review planted U+212A and U+017F into `isLetter` (the first letter); that plant is
+equivalent and no input can catch it: `scheme` calls `isLetter` only on the start of the run it
+walked back over, and `isSchemeRest` (ASCII `[a-zA-Z0-9+.-]`) already accepted that character, so
+`isLetter` never sees a non-ASCII character. The non-equivalent version, the same two characters
+added to `isSchemeRest`, survived the suite (31/31) until the pieces `\u212Attp:`, `\u017Fcheme:`,
+`x\u212A:`, `\u0131x:` were added; now it fails `scheme[0]` and the random, other-whitespace,
+`url` and long-input checks.
 
 In the first version (line starts found by looking up line ends) a `^` check accepting any `from`,
 and one accepting only `\n` before it, were caught by `scheme[0]`, `authority[0]` and `path[0]`.

@@ -1,6 +1,7 @@
 // Every construct of the grammar and the characters around its edges: schemes (letters in either
-// case, digits, `+ . -`, `_` and other characters that end them, no `:`), `//` at a line start
-// and not, user info with and without `@`, IP literals (IPv6 runs of 1, 2, 48 and 49 characters,
+// case, digits, `+ . -`, `_` and other characters that end them, no `:`, the letters only Unicode
+// case folding maps to `[a-z]`), `//` at a line start and not, user info with and without `@`,
+// IP literals (IPv6 runs of 1, 2, 48 and 49 characters,
 // IPvFuture with and without hex digits, `.` or a rest, unclosed), registered names and IPv4
 // addresses (octets of every length and first digit, too few and too many), ports with and
 // without digits, queries (pairs with and without `=`, `&` and `;`, `??`), fragments, paths, and
@@ -88,6 +89,14 @@ export const PIECES = [
   "http",
   "ftp:\n",
   "\nhttp:",
+  // letters Unicode case folding (i with u) maps to [a-z]: Kelvin sign, long s, dotless i
+  // (Prism: no scheme)
+  "\u212Attp:",
+  "\u017Fcheme:",
+  "x\u212A:",
+  "\u0131x:",
+  "\u212A",
+  "\u017F",
   // authorities
   "//example.com",
   "//example.com:8080",

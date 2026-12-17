@@ -36,7 +36,10 @@ const isPathChar = charClass("-.~!$&'()*+,;=%:@/", true);
 const isIp6Char = charClass("0123456789abcdefABCDEF:.", false);
 /** `[0-9a-fA-F]` */
 const isHex = charClass("0123456789abcdefABCDEF", false);
-/** `[a-z]` with `i` (no `u`: ASCII letters only) */
+/**
+ * `[a-z]` with `i` (no `u`: ASCII letters only). `scheme` asks it only about characters
+ * `isSchemeRest` already took.
+ */
 const isLetter = (c: number) => (c >= 0x61 && c <= 0x7a) || (c >= 0x41 && c <= 0x5a);
 /** `[a-z0-9+.-]` with `i` */
 const isSchemeChar = charClass("+.-", true);
