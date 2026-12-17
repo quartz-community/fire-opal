@@ -1,0 +1,2 @@
+# No MAXScript files (.ms, .mcr, .mse) on this machine (searched /nix/store, /usr/share, ~):
+# the corpus is RosettaCode's MAXScript solutions and Prism's fixtures.
