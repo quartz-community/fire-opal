@@ -72,6 +72,7 @@ import { definition as lang_visual_basic } from "./visual-basic";
 import { definition as lang_wolfram } from "./wolfram";
 import { definition as lang_yaml } from "./yaml";
 import { definition as lang_zig } from "./zig";
+import { definition as lang_apex } from "./apex";
 import { definition as lang_c } from "./c";
 import { definition as lang_csharp } from "./csharp";
 import { definition as lang_d } from "./d";
@@ -187,6 +188,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["wolfram", "mathematica", "nb", "wl"], definition: lang_wolfram },
   { names: ["yaml", "yml"], definition: lang_yaml },
   { names: ["zig"], definition: lang_zig },
+  { names: ["apex"], definition: lang_apex },
   { names: ["c", "cilk-c", "cilkc"], definition: lang_c },
   { names: ["csharp", "cs", "dotnet"], definition: lang_csharp },
   { names: ["d"], definition: lang_d },
