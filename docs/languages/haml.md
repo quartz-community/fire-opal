@@ -58,21 +58,25 @@ and the filters' `text`), and Ruby's `rest` (`[\s\S]+`) and `interpolationDelimi
 Each bug was planted alone in a copy of `haml.ts` (saved with `cp`, restored from it and checked
 with `diff`), and the suite run:
 
-| Bug                                                                             | Caught by                                                                                                    |
-| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| tag name gives back to a `#` too, not only to `[\w-]` (backtracking)            | `tag[0]`, tokens on random input (all three kinds), real files                                               |
-| U+2028 also starts a line (lookbehind / line-terminator rule)                   | `multiline-comment[0]`, `multiline-code[1]`, every filter                                                    |
-| `\` escapes a line terminator in `attr-value`'s string (escape rule)            | survived at first; after pieces with `\` before `\n`, `\r\n`, U+2028, U+2029: `attr-value[0]`, random tokens |
-| no `\r`-alone fallback after a `\r\n` that ends a filter (line-terminator rule) | all six filter matchers                                                                                      |
-| `multiline-code[0]`'s final line may be empty (`.+` as `.*`)                    | `multiline-code[0]`, random tokens (all three kinds)                                                         |
-| `{…}` memo on the whole text: an end past the fragment kept (fragment mapping)  | tokens on random input and long random input                                                                 |
+| Bug                                                                             | Caught by                                                                                                                 |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| tag name gives back to a `#` too, not only to `[\w-]` (backtracking)            | `tag[0]`, tokens on random input (all three kinds), real files                                                            |
+| U+2028 also starts a line (lookbehind / line-terminator rule)                   | `multiline-comment[0]`, `multiline-code[1]`, every filter                                                                 |
+| `\` escapes a line terminator in `attr-value`'s string (escape rule)            | survived at first; after pieces with `\` before `\n`, `\r\n`, U+2028, U+2029: `attr-value[0]`, random tokens              |
+| no `\r`-alone fallback after a `\r\n` that ends a filter (line-terminator rule) | all six filter matchers                                                                                                   |
+| a bare `\r` doesn't end `attr-value`'s string (only `\n` does)                  | survived at first; after pieces with a bare `\r` in an attribute string (`(a="b\rc")`, …): `attr-value[0]`, random tokens |
+| `multiline-code[0]`'s final line may be empty (`.+` as `.*`)                    | `multiline-code[0]`, random tokens (all three kinds)                                                                      |
+| `{…}` memo on the whole text: an end past the fragment kept (fragment mapping)  | tokens on random input and long random input                                                                              |
 
 ## Growth
 
-`scripts/growth.ts haml` (935 inputs) finds nothing for the grammar itself; under load
-`check-language` flags a few small inputs (`"\r\n"`, `"&="`, `"= y"`, …, at 5-10 ms), all
-linear when measured from 16k to 1M characters (e.g. `"\r\n"` 3.7 / 25 / 57 / 230 ms, `"= y"`
-13 / 19 / 126 / 506 ms; Prism 2.8 / 5.2 / 23 / 90 and 6.9 / 6.8 / 90 / 229).
+`check-language`'s growth gate (`scripts/growth.ts haml 8 400`: 544 distinct inputs, the
+pieces and 400 random pairs and triples of them) finds nothing for the grammar itself when run on
+its own; inside `check-language` under load it flags a few small inputs (`"/>\n"`, `"#id#{x + 1}"`,
+`"\n:x\r\n  "`, …, at 5-30 ms), all linear when measured from 16k to 256k characters (e.g.
+`"/>\n"` 21 / 61 / 251 ms, `"\n:x\r\n  "` 4.9 / 28 / 143 ms; Prism 29 / 18 / 102 and
+2.7 / 22 / 126). Some linear inputs stay a few times slower than Prism (`"\n/ x\n "` 177 ms
+against 50 ms at 256k, `"\n \""` 19 against 14), well inside the 2x warm ratio on real files.
 
 Prism is quadratic where a line's tag or interpolation scans to the end of the text for a closer
 and the next line does it again (each failure only shortens the tag, and the rest of the line

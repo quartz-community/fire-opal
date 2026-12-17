@@ -109,6 +109,10 @@ export const PIECES = [
   '(a="b\\\u2028c")',
   '(a="b\u2029\\\u2029c")',
   '\n%a(x="y\\\r\nz" w)',
+  // a bare `\r` (no backslash before it, no `\n` after it) ends the string too
+  '(a="b\rc")',
+  '\n%a(x="y\rz")',
+  '%a(x="a\rb" c)',
   '="\\',
   "(a=1, b!=2)",
   "(c: d)",
