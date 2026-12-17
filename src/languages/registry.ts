@@ -44,6 +44,7 @@ import { definition as lang_kusto } from "./kusto";
 import { definition as lang_latex } from "./latex";
 import { definition as lang_lisp } from "./lisp";
 import { definition as lang_livescript } from "./livescript";
+import { definition as lang_llvm } from "./llvm";
 import { definition as lang_lua } from "./lua";
 import { definition as lang_makefile } from "./makefile";
 import { definition as lang_mata } from "./mata";
@@ -184,6 +185,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["latex", "context", "tex"], definition: lang_latex },
   { names: ["lisp", "elisp", "emacs", "emacs-lisp"], definition: lang_lisp },
   { names: ["livescript"], definition: lang_livescript },
+  { names: ["llvm"], definition: lang_llvm },
   { names: ["lua"], definition: lang_lua },
   { names: ["makefile"], definition: lang_makefile },
   { names: ["mata"], definition: lang_mata },

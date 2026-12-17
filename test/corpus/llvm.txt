@@ -1,0 +1,2 @@
+# Real LLVM IR files on this machine. None found (no *.ll under /nix/store, /usr/share or ~,
+# December 2026): the corpus is RosettaCode's solutions and the GitHub files in github.json.
