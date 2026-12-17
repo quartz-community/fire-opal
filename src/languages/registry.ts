@@ -139,6 +139,7 @@ import { definition as lang_crystal } from "./crystal";
 import { definition as lang_django } from "./django";
 import { definition as lang_ejs } from "./ejs";
 import { definition as lang_erb } from "./erb";
+import { definition as lang_flow } from "./flow";
 import { definition as lang_glsl } from "./glsl";
 import { definition as lang_haml } from "./haml";
 import { definition as lang_handlebars } from "./handlebars";
@@ -292,6 +293,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["django", "jinja2"], definition: lang_django },
   { names: ["ejs", "eta"], definition: lang_ejs },
   { names: ["erb"], definition: lang_erb },
+  { names: ["flow"], definition: lang_flow },
   { names: ["glsl"], definition: lang_glsl },
   { names: ["haml"], definition: lang_haml },
   { names: ["handlebars", "hbs", "mustache"], definition: lang_handlebars },
