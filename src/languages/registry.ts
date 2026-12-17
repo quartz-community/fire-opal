@@ -2,6 +2,7 @@
 // Languages come after the ones they are built on (Prism's components.json), then by id.
 import type { LanguageDefinition } from "./definition";
 import { definition as lang_abap } from "./abap";
+import { definition as lang_abnf } from "./abnf";
 import { definition as lang_ada } from "./ada";
 import { definition as lang_antlr4 } from "./antlr4";
 import { definition as lang_apacheconf } from "./apacheconf";
@@ -186,6 +187,7 @@ import { definition as lang_latte } from "./latte";
 
 export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDefinition }> = [
   { names: ["abap"], definition: lang_abap },
+  { names: ["abnf"], definition: lang_abnf },
   { names: ["ada"], definition: lang_ada },
   { names: ["antlr4", "g4"], definition: lang_antlr4 },
   { names: ["apacheconf"], definition: lang_apacheconf },
