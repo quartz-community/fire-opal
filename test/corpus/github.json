@@ -3784,6 +3784,43 @@
         "unittests/return.chai",
         "unittests/switch_fallthru_and_break.chai"
       ]
+    },
+    {
+      "repo": "VPanjeta/ModiScript",
+      "sha": "c67cb9af238e485826ca5b186c4cce3ed7d8edf0",
+      "paths": [
+        "examples/GDP.chai",
+        "examples/arithmetic.chai",
+        "examples/election.chai",
+        "examples/factorial.chai",
+        "examples/fibo.chai",
+        "examples/mandir.chai",
+        "examples/modi.chai",
+        "examples/result.chai",
+        "examples/sanskaar.chai",
+        "examples/scam.chai"
+      ]
+    },
+    {
+      "repo": "r-lyeh-archived/scriptorium",
+      "sha": "cd7b259ccbd14d05c8d8fec1a33af9de5337e60c",
+      "paths": [
+        "chaiscript/ChaiScript/contrib/codeanalysis/heterogenous_array_loop.chai",
+        "chaiscript/ChaiScript/unittests/3.x/convert_int_string.chai",
+        "chaiscript/ChaiScript/unittests/3.x/instring_eval_more.chai",
+        "chaiscript/ChaiScript/unittests/3.x/object_clone.chai",
+        "chaiscript/ChaiScript/unittests/3.x/string_find_last_of.chai",
+        "chaiscript/ChaiScript/unittests/class.chai",
+        "chaiscript/ChaiScript/unittests/for_each.chai",
+        "chaiscript/ChaiScript/unittests/map.chai",
+        "chaiscript/ChaiScript/unittests/operator_overload2.chai",
+        "chaiscript/ChaiScript/unittests/string_literal_access.chai"
+      ]
+    },
+    {
+      "repo": "makenowjust/quine",
+      "sha": "5b73557dd13e604cbaef775adc2d263be68a3ccf",
+      "paths": ["quine.chai"]
     }
   ],
   "concurnas": [
@@ -37212,6 +37249,221 @@
       "repo": "ronaaron/reva",
       "sha": "edc8cbef27219ecf8ff00ad9afdf92687796e7a2",
       "paths": ["sha/sha1transform.asm", "sha1hash/dialog.asm", "src/common.asm", "src/macosx.asm"]
+    }
+  ],
+  "gml": [
+    {
+      "repo": "LuwuDynamics/xgoduck_hardware",
+      "sha": "082243a2bc5dbabfc5103d01311c696b5ea846b4",
+      "paths": ["PCBA/ProductionDocuments/GeberFile/ArduinoUnoQV1.1.GML"]
+    },
+    {
+      "repo": "OpenNBS/NoteBlockStudio",
+      "sha": "79b22ad890631a39196d45b9c27881599f9b04ab",
+      "paths": [
+        "extensions/NekoPresence/NekoPresence.gml",
+        "scripts/add_to_recent/add_to_recent.gml",
+        "scripts/buffer_read_string_utf8_int/buffer_read_string_utf8_int.gml",
+        "scripts/dat_writefile/dat_writefile.gml",
+        "scripts/draw_text_edit/draw_text_edit.gml",
+        "scripts/file_exists_lib/file_exists_lib.gml",
+        "scripts/macro_fadeout/macro_fadeout.gml",
+        "scripts/nbt_tag_int/nbt_tag_int.gml",
+        "scripts/schematic_block_set/schematic_block_set.gml",
+        "scripts/selection_invert/selection_invert.gml"
+      ]
+    },
+    {
+      "repo": "JujuAdams/Scribble",
+      "sha": "3e8768423fa5884e1dd551c4bac40bd73aa87a4e",
+      "paths": [
+        "objects/obj_example_basic/Create_0.gml",
+        "objects/obj_test_bilinear_filtering/Create_0.gml",
+        "objects/obj_test_flush_multi/Create_0.gml",
+        "objects/obj_test_linewrap_multi_vbuff/Draw_0.gml",
+        "objects/obj_test_region/Draw_0.gml",
+        "objects/obj_test_stress_multi/Step_0.gml",
+        "objects/obj_test_typewriter_get_state/Create_0.gml",
+        "objects/obj_test_wrap_line_data/Create_0.gml",
+        "scripts/__scribble_gen_8_position_glyphs/__scribble_gen_8_position_glyphs.gml",
+        "scripts/scribble_external_sound_remove/scribble_external_sound_remove.gml"
+      ]
+    },
+    {
+      "repo": "WheatBox/WheatCloudSleep",
+      "sha": "b3580fa32d70dda8f70f0ec2f418cd994e073ec4",
+      "paths": [
+        "Source/CloudSleep/objects/obj_GuiElement_Button/Create_0.gml",
+        "Source/CloudSleep/objects/obj_GuiElement_SlidingRod/Draw_64.gml",
+        "Source/CloudSleep/objects/obj_camera/Step_0.gml",
+        "Source/CloudSleep/objects/obj_client/Step_0.gml",
+        "Source/CloudSleep/objects/obj_inputmynametextbox/Create_0.gml",
+        "Source/CloudSleep/objects/obj_ourAppParent/Create_0.gml",
+        "Source/CloudSleep/objects/obj_ourApp_MusicPlayer/Other_63.gml",
+        "Source/CloudSleep/objects/obj_sleeper/Create_0.gml",
+        "Source/CloudSleep/scripts/GuiElements/GuiElements.gml",
+        "Source/CloudSleep/scripts/gui/gui.gml"
+      ]
+    },
+    {
+      "repo": "offalynne/Input",
+      "sha": "5ca316e1f84f25bcf22b7d97d2b0a6ece8689601",
+      "paths": [
+        "objects/__InputUpdateController/Other_3.gml",
+        "objects/objTest104_Party/Step_0.gml",
+        "scripts/InputCursorElasticRemove/InputCursorElasticRemove.gml",
+        "scripts/InputDirection/InputDirection.gml",
+        "scripts/InputMouseReleased/InputMouseReleased.gml",
+        "scripts/InputPlayerUsingGamepad/InputPlayerUsingGamepad.gml",
+        "scripts/InputTriggerEffectGetStrength/InputTriggerEffectGetStrength.gml",
+        "scripts/InputVibrateSetPause/InputVibrateSetPause.gml",
+        "scripts/__InputGamepadDiscover/__InputGamepadDiscover.gml",
+        "scripts/__InputRegisterCollect/__InputRegisterCollect.gml"
+      ]
+    },
+    {
+      "repo": "Spring-SG/FVM-Reborn",
+      "sha": "0197d0ed2400be98acf34fa0b958143e898254b0",
+      "paths": [
+        "objects/Button/Create_0.gml",
+        "objects/obj_cactussashimi_bullet/Create_0.gml",
+        "objects/obj_coffeepot_bullet/Create_0.gml",
+        "objects/obj_enhanced_howitzer/Other_11.gml",
+        "objects/obj_ice_residue_ball/Create_0.gml",
+        "objects/obj_machine_iron_pan_mouse/Create_0.gml",
+        "objects/obj_page_button/Create_0.gml",
+        "objects/obj_sausage/Other_11.gml",
+        "objects/obj_thor_head/Destroy_0.gml",
+        "objects/obj_xiaolongbao_bullet_vertical/Create_0.gml"
+      ]
+    },
+    {
+      "repo": "FoxyOfJungle/TurboGML",
+      "sha": "8b29b09325f787131251dc56be6789e6cce86c14",
+      "paths": [
+        "TurboGML/objects/objEnemy/Other_0.gml",
+        "TurboGML/objects/objPlayer/Draw_0.gml",
+        "TurboGML/objects/objTests/Draw_0.gml",
+        "TurboGML/scripts/TGM_Arrays/TGM_Arrays.gml",
+        "TurboGML/scripts/TGM_Collisions/TGM_Collisions.gml",
+        "TurboGML/scripts/TGM_DimensionConversion/TGM_DimensionConversion.gml",
+        "TurboGML/scripts/TGM_Files/TGM_Files.gml",
+        "TurboGML/scripts/TGM_Layers/TGM_Layers.gml",
+        "TurboGML/scripts/TGM_Misc/TGM_Misc.gml",
+        "TurboGML/scripts/TGM_Raycasting/TGM_Raycasting.gml"
+      ]
+    },
+    {
+      "repo": "stuffbydavid/Mine-imator",
+      "sha": "eda12dd0db7cb5892fc068491c60259dba0aa154",
+      "paths": [
+        "GmProject/objects/app/Alarm_0.gml",
+        "GmProject/scripts/action_lib_pc_type_alpha/action_lib_pc_type_alpha.gml",
+        "GmProject/scripts/action_res_preview_pack_image/action_res_preview_pack_image.gml",
+        "GmProject/scripts/action_tl_frame_path_point_scale/action_tl_frame_path_point_scale.gml",
+        "GmProject/scripts/action_view_camera/action_view_camera.gml",
+        "GmProject/scripts/debug_info_draw/debug_info_draw.gml",
+        "GmProject/scripts/keyframe_update_item_name/keyframe_update_item_name.gml",
+        "GmProject/scripts/popup_pattern_editor_draw_layer/popup_pattern_editor_draw_layer.gml",
+        "GmProject/scripts/shader_clip_set/shader_clip_set.gml",
+        "GmProject/scripts/texture_set_mipmap_level/texture_set_mipmap_level.gml"
+      ]
+    },
+    {
+      "repo": "yancharkin/SpelunkyClassicHD",
+      "sha": "b4a399950b74fd940aeb2d66e2f98c8ac7f15892",
+      "paths": [
+        "objects/oAlien/Create_0.gml",
+        "objects/oCamel/Step_0.gml",
+        "objects/oEndCustom/Alarm_0.gml",
+        "objects/oHighscores/Create_0.gml",
+        "objects/oLush/Destroy_0.gml",
+        "objects/oParachute/Collision_oItem.gml",
+        "objects/oSkull/Step_0.gml",
+        "objects/oUFO/Create_0.gml",
+        "scripts/__scribble_parse_sound_array_string/__scribble_parse_sound_array_string.gml",
+        "scripts/scrClearGlobals/scrClearGlobals.gml"
+      ]
+    },
+    {
+      "repo": "fachinformatiker/undertale",
+      "sha": "8fe470447df7bd9a374671e58554d0f3a7471693",
+      "paths": [
+        "scripts/SCR_BORDER.gml",
+        "scripts/caster_get_volume.gml",
+        "scripts/draw_self_border_e.gml",
+        "scripts/scr_begin.gml",
+        "scripts/scr_depth.gml",
+        "scripts/scr_getvapordata.gml",
+        "scripts/scr_levelup.gml",
+        "scripts/scr_npc_anim.gml",
+        "scripts/scr_roomname.gml",
+        "scripts/scr_tempsave.gml"
+      ]
+    },
+    {
+      "repo": "abae/BLAWK",
+      "sha": "d2d4b24da91e7e68cf9cec60ce31378d2f0b1f5a",
+      "paths": [
+        "extensions/window_command_hook/window_command_hook.gml",
+        "objects/o_wall/Alarm_0.gml",
+        "scripts/EaseOutBack/EaseOutBack.gml",
+        "scripts/TweenCalcAmount/TweenCalcAmount.gml",
+        "scripts/TweenReverse/TweenReverse.gml",
+        "scripts/cam_move/cam_move.gml",
+        "scripts/gmdebug_disconnect/gmdebug_disconnect.gml",
+        "scripts/jsonrpc_resultmap_push/jsonrpc_resultmap_push.gml",
+        "scripts/polygon_create/polygon_create.gml",
+        "scripts/tween_cubic_out_ext/tween_cubic_out_ext.gml"
+      ]
+    },
+    {
+      "repo": "TML233/UndertaleEngine",
+      "sha": "e3d9ad6e72236ff54358ecbd11ddae03b9c584d3",
+      "paths": [
+        "objects/battle/CleanUp_0.gml",
+        "objects/battle_fader/Draw_0.gml",
+        "objects/char/Other_10.gml",
+        "objects/gameover_shard/Other_0.gml",
+        "objects/ui_box/Draw_64.gml",
+        "scripts/Battle_CallSoulEventBulletCollision/Battle_CallSoulEventBulletCollision.gml",
+        "scripts/Battle_IsFleeable/Battle_IsFleeable.gml",
+        "scripts/CustomItem_PhoneToriel/CustomItem_PhoneToriel.gml",
+        "scripts/Input_IsPressed/Input_IsPressed.gml",
+        "scripts/Player_GetExp/Player_GetExp.gml"
+      ]
+    },
+    {
+      "repo": "sohomsahaun/SnowState",
+      "sha": "0d5fbbf4e7c88fbcc6f4e1d93c8e8be9676dd621",
+      "paths": [
+        "objects/oCamera/Alarm_0.gml",
+        "objects/oCloud/Step_0.gml",
+        "objects/oGame/Create_0.gml",
+        "objects/oPlayerD/Create_0.gml",
+        "objects/oPlayerD/Other_25.gml",
+        "objects/oPlayerT/Create_0.gml",
+        "objects/oPlayerT/Other_25.gml",
+        "objects/oSwordD/Create_0.gml",
+        "objects/oSwordD/Step_0.gml",
+        "objects/oSwordT/Other_25.gml"
+      ]
+    },
+    {
+      "repo": "HelloFangaming/HelloMarioEngine",
+      "sha": "25af13f3ec7e9ac39a7cecff08c9da229ac39073",
+      "paths": [
+        "scripts/outside_view.gml",
+        "scripts/scr_constant_get_sprite.gml",
+        "scripts/scr_mariocarry.gml",
+        "scripts/scr_mariogoal.gml",
+        "scripts/scr_mariokick.gml",
+        "scripts/scr_mariorun.gml",
+        "scripts/scr_marioskid.gml",
+        "scripts/scr_marioswim2.gml",
+        "scripts/scr_mariowarp.gml",
+        "scripts/scr_save.gml"
+      ]
     }
   ]
 }
