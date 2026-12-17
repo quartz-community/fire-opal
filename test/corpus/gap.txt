@@ -1,0 +1,3 @@
+# GAP files on this machine: none found (searched /nix/store, /usr/share and ~ for
+# .g, .gap, .gd, .gi and .tst in December 2026). Real code comes from RosettaCode (166 files)
+# and Prism's fixtures.
