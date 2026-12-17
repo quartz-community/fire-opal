@@ -1,0 +1,2 @@
+# Arduino sketches (.ino, .pde): none on this machine (searched /nix/store, /usr/share and ~).
+# The corpus is the GitHub files (test/corpus/github.json) and Prism's fixtures.
