@@ -1,0 +1,1 @@
+# No MEL sources on this machine (searched /nix/store, /usr/share, ~ for .mel files; only RosettaCode's, which corpus() adds itself): RosettaCode's 4 files, the GitHub files (test/corpus/github.json) and Prism's fixtures make the corpus
