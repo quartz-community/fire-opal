@@ -1,0 +1,1 @@
+# No ChaiScript sources on this machine (searched /nix/store, /usr/share, ~ for .chai files); there is no RosettaCode category for it either: GitHub files (test/corpus/github.json) and Prism's fixtures make the corpus
