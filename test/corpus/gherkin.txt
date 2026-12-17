@@ -1,0 +1,2 @@
+/home/saberzero1/.config/emacs/straight/repos/lsp-mode/features/lsp.feature
+/home/saberzero1/Repos/dev-mode/repos/syncer/node_modules/create-wdio/build/templates/exampleFiles/cucumber/features/login.feature
