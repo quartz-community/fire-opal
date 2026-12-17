@@ -24618,5 +24618,379 @@
         "1603/16/232/2/1603_16_232_2.no1.skos.ttl"
       ]
     }
+  ],
+  "pug": [
+    {
+      "repo": "anders94/blockchain-demo",
+      "sha": "d1f41a36aee5d223262cd265f515c47791d5bc74",
+      "paths": [
+        "views/block.pug",
+        "views/blockchain.pug",
+        "views/coinbase.pug",
+        "views/distributed.pug",
+        "views/error.pug",
+        "views/hash.pug",
+        "views/includes/block.pug",
+        "views/includes/coinbaseblock.pug",
+        "views/includes/tokenblock.pug",
+        "views/index.pug"
+      ]
+    },
+    {
+      "repo": "Bttstrp/bootstrap-switch",
+      "sha": "2b316be8001254ef9f6e229144b625c4674560cb",
+      "paths": [
+        "src/docs/public/404.jade",
+        "src/docs/public/_layout.jade",
+        "src/docs/public/documentation-2.jade",
+        "src/docs/public/events.jade",
+        "src/docs/public/examples.jade",
+        "src/docs/public/index.jade",
+        "src/docs/public/methods.jade",
+        "src/docs/public/options.jade"
+      ]
+    },
+    {
+      "repo": "gudh/ihover",
+      "sha": "e7768476c79654e8052758f2cf19acd1bf76f290",
+      "paths": ["client/templates/layout.jade"]
+    },
+    {
+      "repo": "StartBootstrap/startbootstrap-sb-admin",
+      "sha": "adde34b9616b9840c4da756323131f59ac445090",
+      "paths": [
+        "src/pug/layouts/authentication.pug",
+        "src/pug/layouts/error.pug",
+        "src/pug/layouts/includes/head/css.pug",
+        "src/pug/layouts/includes/head/meta.pug",
+        "src/pug/layouts/includes/navigation/sidenav.pug",
+        "src/pug/layouts/includes/scripts.pug",
+        "src/pug/pages/404.pug",
+        "src/pug/pages/charts.pug",
+        "src/pug/pages/includes/page-header.pug",
+        "src/pug/pages/layout-sidenav-light.pug"
+      ]
+    },
+    {
+      "repo": "StartBootstrap/startbootstrap-freelancer",
+      "sha": "5bc65b4bd01e4ab63186395d5f95c7fdaa26216d",
+      "paths": [
+        "src/pug/includes/portfolio-modal-1.pug",
+        "src/pug/includes/portfolio-modal-2.pug",
+        "src/pug/includes/portfolio-modal-3.pug",
+        "src/pug/includes/portfolio-modal-4.pug",
+        "src/pug/includes/portfolio-modal-5.pug",
+        "src/pug/includes/portfolio-modal-6.pug",
+        "src/pug/index.pug"
+      ]
+    },
+    {
+      "repo": "pronist/hello",
+      "sha": "7cbcae9161bfdec3c56288e2fcc9c8d8ddcd2393",
+      "paths": [
+        "app.pug",
+        "assets/pug/Mixins/Permalink.pug",
+        "assets/pug/Mixins/Permalink/Content/TOC.pug",
+        "assets/pug/Mixins/Permalink/Header.pug",
+        "views/Indicator.pug",
+        "views/Main/Cover/EmptyLine.pug",
+        "views/Main/Entry/Replies.pug",
+        "views/Main/Notice.pug",
+        "views/Sidebar.pug",
+        "views/Sidebar/MyLinks.pug"
+      ]
+    },
+    {
+      "repo": "StartBootstrap/startbootstrap-resume",
+      "sha": "c6fbe5ef431642984d0f17960194632f20cf67bc",
+      "paths": ["src/pug/index.pug"]
+    },
+    {
+      "repo": "StartBootstrap/startbootstrap-creative",
+      "sha": "b1762d8c690a2379c078c776dc0830bdd81c6f55",
+      "paths": ["src/pug/index.pug"]
+    },
+    {
+      "repo": "StartBootstrap/startbootstrap-agency",
+      "sha": "b2d5d5c6b1396bc5b0e8dd92c693b106cfb7cee1",
+      "paths": [
+        "src/pug/includes/portfolio-modal-1.pug",
+        "src/pug/includes/portfolio-modal-2.pug",
+        "src/pug/includes/portfolio-modal-3.pug",
+        "src/pug/includes/portfolio-modal-4.pug",
+        "src/pug/includes/portfolio-modal-5.pug",
+        "src/pug/includes/portfolio-modal-6.pug",
+        "src/pug/index.pug"
+      ]
+    },
+    {
+      "repo": "StartBootstrap/startbootstrap-clean-blog",
+      "sha": "1ebc4f8f3b6194335df237a2a7837955a5a4a9aa",
+      "paths": [
+        "src/pug/about.pug",
+        "src/pug/contact.pug",
+        "src/pug/includes/css.pug",
+        "src/pug/includes/footer.pug",
+        "src/pug/includes/navbar.pug",
+        "src/pug/includes/scripts.pug",
+        "src/pug/index.pug",
+        "src/pug/post.pug"
+      ]
+    },
+    {
+      "repo": "StartBootstrap/startbootstrap-landing-page",
+      "sha": "247a46a2503c91d1157179eab297953438ec498b",
+      "paths": ["src/pug/index.pug"]
+    },
+    {
+      "repo": "pratikborsadiya/vali-admin",
+      "sha": "7130e93e650206d627cbe762ea0827cf592f3b83",
+      "paths": [
+        "src/pug/blank-page.pug",
+        "src/pug/dashboard.pug",
+        "src/pug/form-components.pug",
+        "src/pug/includes/_head.pug",
+        "src/pug/includes/_javascript.pug",
+        "src/pug/includes/_sidebar.pug",
+        "src/pug/layouts/_layout.pug",
+        "src/pug/page-invoice.pug",
+        "src/pug/page-login.pug",
+        "src/pug/page-user.pug"
+      ]
+    },
+    {
+      "repo": "StartBootstrap/startbootstrap-grayscale",
+      "sha": "d974402542d05abcbaa8d21d4dd78e53680f2edd",
+      "paths": ["src/pug/index.pug"]
+    },
+    {
+      "repo": "prism-break/prism-break",
+      "sha": "79b8a5ee75c165d02fd5df752530d20c96b32cfa",
+      "paths": [
+        "source/views/about/index.pug",
+        "source/views/all/index.pug",
+        "source/views/categories/mixins.pug",
+        "source/views/index.pug",
+        "source/views/layouts/footer.pug",
+        "source/views/layouts/header.pug",
+        "source/views/projects/index.pug",
+        "source/views/projects/show.pug",
+        "source/views/protocols/index.pug",
+        "source/views/protocols/show.pug"
+      ]
+    },
+    {
+      "repo": "StartBootstrap/startbootstrap-new-age",
+      "sha": "5f619773a873e44545b9e1e049d6565d3a9e81d7",
+      "paths": [
+        "src/pug/includes/feedback-modal.pug",
+        "src/pug/includes/gradient-circle.pug",
+        "src/pug/includes/shape-1.pug",
+        "src/pug/includes/shape-2.pug",
+        "src/pug/index.pug"
+      ]
+    }
+  ],
+  "haml": [
+    {
+      "repo": "olivierlacan/keep-a-changelog",
+      "sha": "08d0df5a7e93b71d902def8be0f0d40025b56289",
+      "paths": [
+        "source/ar/1.0.0/index.html.haml",
+        "source/de/1.0.0/index.html.haml",
+        "source/es-ES/1.0.0/index.html.haml",
+        "source/fr/1.1.0/index.html.haml",
+        "source/it-IT/1.1.0/index.html.haml",
+        "source/layouts/layout.html.haml",
+        "source/pl/0.3.0/index.html.haml",
+        "source/ro/1.1.0/index.html.haml",
+        "source/sl/1.0.0/index.html.haml",
+        "source/tr-TR/0.3.0/index.html.haml"
+      ]
+    },
+    {
+      "repo": "ASCIIwwdc/asciiwwdc.com",
+      "sha": "84c50b0e655cb46524778536ddf4f3626a5d3a81",
+      "paths": [
+        "views/contribute.haml",
+        "views/error.haml",
+        "views/index.haml",
+        "views/layout.haml",
+        "views/search.haml",
+        "views/session.haml",
+        "views/years/_2010.haml",
+        "views/years/_2011.haml",
+        "views/years/_2012.haml",
+        "views/years/_2013.haml"
+      ]
+    },
+    {
+      "repo": "infinum/cookies_eu",
+      "sha": "3a0ad36b51b4be0b038c41c89912ea301ecfb90a",
+      "paths": ["app/views/cookies_eu/cookies_info.html.haml"]
+    },
+    {
+      "repo": "rvm/rvm-site",
+      "sha": "13d6d1614f0b24e3433bc5dfd0592ae2096c55e9",
+      "paths": [
+        "content/authors/havenwood.haml",
+        "content/credits/thanks.haml",
+        "content/gemsets/clear.haml",
+        "content/index.haml",
+        "content/integration/qtruby.haml",
+        "content/interpreters/macruby.haml",
+        "content/rubies/list.haml",
+        "content/rvm/myths.haml",
+        "content/tags/releases_feed.haml",
+        "content/workflow/completion.haml"
+      ]
+    },
+    {
+      "repo": "ryanfb/loebolus",
+      "sha": "0b93330d8893b4759958d1ba155b61437cab36e1",
+      "paths": ["index.haml"]
+    },
+    {
+      "repo": "ddavison/github-badges",
+      "sha": "73b0bd08baa068c0f3c8d905540a474b23d518cf",
+      "paths": ["btn.haml", "views/index.haml"]
+    },
+    {
+      "repo": "projectatomic/atomic-site",
+      "sha": "6aeb04b9bfa6081a4808866f48d727838ec7c639",
+      "paths": [
+        "source/.htaccess.haml",
+        "source/admin/api/delete.html.haml",
+        "source/admin/index.html.haml",
+        "source/calendar.html.haml",
+        "source/download/index.html.haml",
+        "source/layouts/_blog_post.haml",
+        "source/layouts/_footer.haml",
+        "source/layouts/_navbar.haml",
+        "source/layouts/_social_share.haml",
+        "source/layouts/docs.html.haml"
+      ]
+    },
+    {
+      "repo": "redhat-openstack/website",
+      "sha": "4d25dca7bf623ba92019a1c56538f75aa9f67d21",
+      "paths": [
+        "source/.htaccess.haml",
+        "source/admin/api/delete.html.haml",
+        "source/admin/index.html.haml",
+        "source/calendar.html.haml",
+        "source/events/index.html.haml",
+        "source/layouts/_blog_post.haml",
+        "source/layouts/_footer_custom.haml",
+        "source/layouts/_navbar.haml",
+        "source/layouts/admin.html.haml",
+        "source/layouts/layout.html.haml"
+      ]
+    },
+    {
+      "repo": "mpv-player/mpv.io",
+      "sha": "168e084c1e781a41101b5f22ceb5f56fb4161ae6",
+      "paths": [
+        "source/_guides.html.haml",
+        "source/_manual.html.haml",
+        "source/_overview.html.haml",
+        "source/_package-row.html.haml",
+        "source/bug-reports.html.haml",
+        "source/community.html.haml",
+        "source/index.html.haml",
+        "source/installation.html.haml",
+        "source/layouts/_navbar.html.haml",
+        "source/layouts/layout.haml"
+      ]
+    },
+    {
+      "repo": "jemcode/rails_admin_history_rollback",
+      "sha": "c39e336e0aba75a4059dbf695b9d3d89628b7144",
+      "paths": [
+        "app/views/rails_admin/main/_dashboard_history.html.haml",
+        "app/views/rails_admin/main/_version.html.haml",
+        "app/views/rails_admin/main/history.html.haml"
+      ]
+    },
+    {
+      "repo": "gma/nestacms.com",
+      "sha": "ba6d119b021c06779929c05736581c8d4b65fc2c",
+      "paths": [
+        "content/pages/archives.haml",
+        "content/pages/authors/jacopo-notarstefano.haml",
+        "content/pages/docs/index.haml",
+        "views/analytics.haml",
+        "views/categories.haml",
+        "views/docs_index.haml",
+        "views/error.haml",
+        "views/footer.haml",
+        "views/header.haml",
+        "views/jacopo_notarstefano.haml"
+      ]
+    },
+    {
+      "repo": "hibernate/hibernate.org",
+      "sha": "5db01723b3f9acef0d9e6a1e8692e75a7c9d5124",
+      "paths": [
+        "404.html.haml",
+        "_layouts/project/orm/project-documentation-orm.html.haml",
+        "_layouts/project/project-releases.html.haml",
+        "_partials/head.html.haml",
+        "_partials/menu/mobile-section-support.html.haml",
+        "_partials/project/empty-buttons.html.haml",
+        "_partials/project/series-documentation.html.haml",
+        "community/contributors/validator.html.haml",
+        "metadata/integrations.csv.haml",
+        "nosql/index.html.haml"
+      ]
+    },
+    {
+      "repo": "yegor256/seedramp",
+      "sha": "c72e02784a4a7e67efb5ad7c2b6e11fbd4fd0bd8",
+      "paths": [
+        "pages/404.haml",
+        "pages/_body.haml",
+        "pages/_ga.haml",
+        "pages/_head.haml",
+        "pages/_log.haml",
+        "pages/_logo.haml",
+        "pages/_tail.haml",
+        "pages/consent.haml",
+        "pages/faq.haml",
+        "pages/hiring.haml"
+      ]
+    },
+    {
+      "repo": "openownership/register",
+      "sha": "91e9d4a43acd913d1c9c05688ccf0241a332e0aa",
+      "paths": [
+        "app/views/data_sources/index.html.haml",
+        "app/views/entities/_graph_tooltip.html.haml",
+        "app/views/entities/_opencorporates_additional_info.html.haml",
+        "app/views/entities/graph.html.haml",
+        "app/views/entities/show.html.haml",
+        "app/views/layouts/application.html.haml",
+        "app/views/pages/download.html.haml",
+        "app/views/pages/glossary.html.haml",
+        "app/views/pages/privacy.html.haml",
+        "app/views/relationships/_graph_tooltip.html.haml"
+      ]
+    },
+    {
+      "repo": "bionomia/bionomia",
+      "sha": "2a8e835b81583575904689468f918a4eae6ec07c",
+      "paths": [
+        "views/admin/advanced_search.haml",
+        "views/articles/agents_counts.haml",
+        "views/help/bulk.haml",
+        "views/organizations/organization.haml",
+        "views/partials/dataset/agent_nav.haml",
+        "views/partials/profile/tabs.haml",
+        "views/profile/candidates.haml",
+        "views/roster/signatures.haml",
+        "views/static_i18n/downloads/fr.haml",
+        "views/static_i18n/integrations/es.haml"
+      ]
+    }
   ]
 }
