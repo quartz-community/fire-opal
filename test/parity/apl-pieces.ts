@@ -43,6 +43,20 @@ export const PIECES = [
   "' '",
   "'a\nb'",
   "'a\rb'",
+  // bodies longer than the 64 characters read directly (apl.ts, SHORT_BODY): then by lookup
+  "'" + "x".repeat(70) + "'",
+  "'" + "x".repeat(70),
+  "'" + "x".repeat(61) + "''",
+  "'" + "x".repeat(62) + "''",
+  "'" + "x".repeat(63) + "''",
+  "'" + "x".repeat(62) + "'",
+  "'" + "x".repeat(63) + "'",
+  "'" + "x''".repeat(25),
+  "'" + "x''".repeat(25) + "'",
+  "'" + "a ".repeat(40) + "\n",
+  // long digit runs after a word character (a matcher skips the run in one step)
+  "a" + "1".repeat(70),
+  "a" + "1".repeat(70) + ".5",
   // numbers
   "0",
   "1",

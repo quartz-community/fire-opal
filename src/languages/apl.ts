@@ -36,12 +36,27 @@ function crOrLf(text: string, i: number): number {
   return end < 0 ? text.length : end;
 }
 
+/** Bodies read character by character, up to this many characters after the opening quote. */
+const SHORT_BODY = 64;
+
 /**
  * `'(?:[^'\r\n]|'')*'` at the quote `s`: the end, or -1. The loop takes `''` pairs; it stops at
  * a single quote (the close) or at `\r`, `\n` or the end, where it gives the last pair back and
  * that pair's first quote closes (with no pair: no match).
  */
 function stringEnd(text: string, s: number): number {
+  // a short body: read it (cheaper than the lookups); a long one: by lookup, so that a string
+  // searched for again from every fragment before it costs no scan of its body
+  const limit = Math.min(text.length, s + SHORT_BODY);
+  let pair = -1;
+  for (let i = s + 1; i < limit; i++) {
+    const c = text.charCodeAt(i);
+    if (c === 0x27) {
+      if (at(text, i + 1) !== 0x27) return i + 1;
+      pair = i++;
+    } else if (c === 0x0a || c === 0x0d) return pair < 0 ? -1 : pair + 1;
+  }
+  if (limit === text.length) return pair < 0 ? -1 : pair + 1;
   const stop = crOrLf(text, s + 1);
   let lastPair = -1;
   for (let q = nextOccurrence(text, "'", s + 1); q >= 0 && q < stop;) {

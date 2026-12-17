@@ -15,7 +15,9 @@ generated.
   (U+0020, not a tab or U+00A0) follows it. Otherwise `#` is a `constant`. `.*` stops at every
   line terminator, U+2028 and U+2029 included. The pattern isn't greedy, so a string swallows a
   comment it overlaps (`'⍝'` is a string).
-- **`string`** (`'(?:[^'\r\n]|'')*'`, greedy): `''` inside a string is a doubled quote. Only
+- **`string`** (`'(?:[^'\r\n]|'')*'`, greedy; a body of up to 64 characters is read character
+  by character, a longer one by lookup, so a string searched for again from every fragment before
+  it costs no scan of its body): `''` inside a string is a doubled quote. Only
   `\r` and `\n` end the body, so a string can span U+2028. When the line ends before a lone
   closing quote, the loop gives back its last `''` pair and that pair's first quote closes the
   string: `'a''b` (unclosed) is the string `'a'` followed by `'b`. `''''` is one string (an
@@ -60,9 +62,45 @@ were caught:
 The U+017F plant survived at first: no piece had `ſ`. The pieces `⎕ſ`, `⎕K` (Kelvin sign),
 `ſ`, `K`, `:Aſ`, `1ſ` and `1İ` were added, and the plant is caught now.
 
+A reviewer's planted bugs (exponent sign `+` only, no `\.\d+` imaginary part, comment ending at
+CR/LF only, skipping past a failed digit run, statement tail lower case only, string body not
+stopping at `\r`, imaginary `\d+.` taking the dot) were all caught. One survived: removing the
+digit-run skip in the number matcher (`s = digitsEnd(text, s) - 1`). The tokens stay the same,
+but the matcher becomes quadratic on a word character followed by a long run of digits (4.1 s at
+64k characters). `test/parity/apl.test.ts` now times those texts ("apl: tokenizing time grows
+linearly") and catches it (about 1 s at 16k characters, 17 s at 64k).
+
+The short-body string path (see `string` above) got its own plants, each caught by `string[0]`
+and random input (all three): the lookup path ignoring `\r`, the character path ignoring `\r`,
+the character path forgetting the last `''` pair at the end of the text, and the lookup path
+forgetting the give-back. The pieces with bodies longer than 64 characters (`'` + 70 `x`, `''`
+pairs around the 64th character, `'x''` repeated 25 times) make the lookup path run.
+
 ## Growth
 
-`check-language`'s growth search: 0 of 624 inputs (618 before the case-folding pieces were added) grow faster than 8x for 4x the text.
+`check-language`'s growth search: 0 of 637 inputs grow faster than 8x for 4x the text (618
+before the case-folding pieces, 624 before the long-body and long-digit-run pieces). One run of
+the search flagged `ſ>⊂` as REVIEW (ours 8.7x, Prism 0.9x). A reviewer timed it again, best of
+5, and both sides were linear (ours 0.3, 2.3 and 10.2 ms at 4k, 16k and 64k characters; Prism
+0.4, 2.2 and 9.0 ms). The flag was noise from load on the machine, and this input can show up
+flagged again in another run.
+
+**Prism is quadratic on a word character followed by one long run of digits** (`a111…`,
+`_111…`). In `\d*\.?\b\d+`, `\b` never holds inside the run, so at every start inside the run
+`\d*` backtracks across the rest of it. Ours skips the whole run after a failed start (every later
+start in it has a digit before it, so no boundary, and the same dot after it). Built package, ms,
+ours / Prism:
+
+| Text         | 4k         | 16k         | 64k          |
+| ------------ | ---------- | ----------- | ------------ |
+| `a` + digits | 0.1 / 13.3 | 0.4 / 215.8 | 1.6 / 3443.9 |
+| `_` + digits | 0.1 / 13.4 | 0.4 / 213.8 | 1.6 / 3447.8 |
+
+(The reviewer measured Prism at 57 s for 256k characters.) A repeated unit can't build such a
+run, because each repetition starts a new run, so neither the growth search nor `growth()` can
+find or test it. `test/parity/apl.test.ts` times these texts itself, at 16k characters and up and
+then at 4x that ("apl: tokenizing time grows linearly"), and checks Prism's tokens on them at
+small sizes.
 
 The only greedy pattern is `string`, so the only rematches come from a string swallowing a
 comment it overlaps. I probed repeat units that mix string and comment openers and unclosed
@@ -97,24 +135,36 @@ are a single comment or string to the end of the line, and both take under 0.5 m
 | `x1`                                         | 3.0 / 0.5   | 13.3 / 1.8  |
 | `:Ab`                                        | 5.3 / 3.1   | 27.6 / 28.1 |
 
-I found no input that is superlinear in either implementation, so `test/parity/apl.test.ts`
-has no `growth` cases. The string matcher finds quotes and line ends by lookup
-(`nextOccurrence`), so a text with no `'`, `\r` or `\n` costs no scan to the end.
+Apart from the digit runs above, I found no input that is superlinear in either implementation,
+and none from a repeated unit, so `test/parity/apl.test.ts` has no `growth` cases. The string
+matcher finds quotes and line ends by lookup (`nextOccurrence`) past a 64-character body, so a
+text with no `'`, `\r` or `\n` costs no scan to the end.
+
+The timings above predate the short-body string path. After it (warm, `compare-speed`, ms, ours /
+Prism): `'a''`LF repeated 1.0 / 0.8, 4.4 / 3.4 and 27.9 / 21.8 at 16k, 64k and 256k characters
+(1.3x; 2.7x before: 2.2 / 0.8, 9.4 / 3.5, 46.9 / 17.1), and `'a`LF repeated 6.7 / 1.5 at 256k
+(4.5x; 8.4x before).
 
 ## Speed
 
 `check-language` (239 files, 56,439 characters):
-`{"coldMs":{"ours":16.2,"prism":16.1},"warmMs":{"ours":3.8,"prism":4},"warmRatio":0.94}`
+`{"coldMs":{"ours":16.4,"prism":16.8},"warmMs":{"ours":3.9,"prism":3.9},"warmRatio":0.99}`
 
 Symbol-dense code is as fast as Prism: the one-character classes are `oneOf` table and set
 lookups.
 
 ## For a reviewer
 
-- Two inputs are slower than Prism, though still linear. Text where no pattern matches (`x1`
+- Some inputs are slower than Prism, though still linear. Text where no pattern matches (`x1`
   repeated) takes ours 7x Prism's time, because each pattern makes a JavaScript scan where
-  Prism makes a native regex scan. Lines that each hold an unclosed string (`'a`LF) take 8x.
-  Both stay under 15 ms at 256k characters. Neither was profiled further.
+  Prism makes a native regex scan. Lines that each hold an unclosed string (`'a`LF) take 4.5x
+  (8x before the short-body string path). Both stay under 15 ms at 256k characters. Lines that
+  each hold a string ending in `''` before the line end (`'a''`LF) took 2.7x. A profile showed
+  the string matcher's lookups (`occurrence`, `nextOccurrence`) on top, so short bodies are now
+  read character by character, which brings it to 1.3x.
+- Prism is quadratic on a word character followed by a long digit run (see Growth: 3.4 s at 64k
+  characters, ours 1.6 ms). The digit-run skip in the number matcher keeps ours linear, and the
+  timing tests in `apl.test.ts` guard it.
 - The corpus is small: the corpus counts 239 files, 56k characters in all. They are RosettaCode's
   APL solutions, which are mostly a few lines each, plus Prism's 11 fixtures. There are no
   GitHub files (`test/corpus/github.json` lists none for `apl`) and no local APL files on this
