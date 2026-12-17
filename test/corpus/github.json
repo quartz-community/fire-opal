@@ -42825,5 +42825,1003 @@
       "sha": "794ab1f0c1977c4a73ab8f6295d8c126ae44c057",
       "paths": ["go.mod"]
     }
+  ],
+  "al": [
+    {
+      "repo": "microsoft/ALAppExtensions",
+      "sha": "64f19fc57d7220b6a526452874e8fc6693d5c450",
+      "paths": [
+        "Apps/APAC/EDocumentFormats/PINT A-NZ/app/src/Core/EDocPINTANZFormat.EnumExt.al",
+        "Apps/CZ/CashDeskLocalization/test/Src/CashDocumentAttachmentsCZP.Codeunit.al",
+        "Apps/CZ/FixedAssetLocalization/app/Src/TableExtensions/FASetupCZF.TableExt.al",
+        "Apps/FR/ContosoCoffeeDemoDatasetFR/app/DemoData/Finance/2. Master Data/CreateColumnLayoutFR.Codeunit.al",
+        "Apps/IN/INGST/app/GSTSales/src/Page/SalesInvoiceDialog.page.al",
+        "Apps/IT/ServiceDeclarationIT/test/src/ServDeclITTests.Codeunit.al",
+        "Apps/W1/APIV1/test/src/APIV1AgedARE2E.Codeunit.al",
+        "Apps/W1/CreateProductInformationWithCopilot/app/Setup/CreateProductInfoInstall.Codeunit.al",
+        "Apps/W1/HybridSL/app/src/Permissions/SLMigrationEdit.PermissionSet.al",
+        "Apps/W1/SalesAndInventoryForecast/app/src/pages/PurchaseInvoiceForecastExt.PageExt.al"
+      ]
+    },
+    {
+      "repo": "microsoft/BCTech",
+      "sha": "ccb6c3d36f72b784fb9757316f6f296f0a58ea71",
+      "paths": [
+        "non production apps/EscapeRoomApp/BusPremiumExt.PermissionSetExt.al",
+        "samples/BCAgents/SalesValidationAgent/app/Integration/SalesValAgentInstall.Codeunit.al",
+        "samples/CloudMigration/GenerateALTablesFromSQLSchema/GPTablesPTE/GPTables/MSFTCO00201.Table.al",
+        "samples/CloudMigration/GenerateALTablesFromSQLSchema/GPTablesPTE/GPTables/MSFTIVC10300.Table.al",
+        "samples/CloudMigration/GenerateALTablesFromSQLSchema/GPTablesPTE/GPTables/MSFTPA23501.Table.al",
+        "samples/CloudMigration/GenerateALTablesFromSQLSchema/GPTablesPTE/GPTables/MSFTPOP10160.Table.al",
+        "samples/CloudMigration/GenerateALTablesFromSQLSchema/GPTablesPTE/GPTables/MSFTSVC00105.Table.al",
+        "samples/CloudMigration/GenerateALTablesFromSQLSchema/GPTablesPTE/GPTables/MSFTSVC30601.Table.al",
+        "samples/CloudMigration/GenerateALTablesFromSQLSchema/GPTablesPTE/GPTables/MSFTUPR40100.Table.al",
+        "samples/ExtendingExtensibility/V3/base/LoyaltyLevel.Enum.al"
+      ]
+    },
+    {
+      "repo": "microsoft/BCApps",
+      "sha": "0df5cd7b68b96380d52903cf1fa41e2e0db7aaef",
+      "paths": [
+        "src/Apps/APAC/EDocumentFormats/PINT A-NZ/app/src/Core/EDocPINTANZFormat.EnumExt.al",
+        "src/Apps/FR/PaymentManagementFR/app/src/Enum/PaymentStepActionTypeFR.Enum.al",
+        "src/Apps/W1/AgentDesignExperience/app/CustomAgent/Import/AgentImportAction.Enum.al",
+        "src/Apps/W1/HybridGP/app/src/codeunits/GPMigrationValidator.Codeunit.al",
+        "src/Apps/W1/Subscription Billing/App/APIs/Pages/VendorContractsAPI.Page.al",
+        "src/Layers/DE/BaseApp/Local/Finance/VAT/ExportVIESReport.Report.al",
+        "src/Layers/NA/BaseApp/Local/Bank/ElectronicFundsTransfer/ExportEFTACH.Codeunit.al",
+        "src/Layers/W1/AlCosting/TestUseCase16.Codeunit.al",
+        "src/Layers/W1/BaseApp/Inventory/Item/Substitution/ItemSubstituteType.Enum.al",
+        "src/Layers/W1/BaseApp/Service/Permissions/ServD365CustomerEdit.permissionsetext.al"
+      ]
+    },
+    {
+      "repo": "microsoft/BCQuality",
+      "sha": "63d8cb1e909872e161bea39de2bd92a54fb92bd0",
+      "paths": [
+        "community/knowledge/agents/agent-permissions-intersect-with-assigner.bad.al",
+        "microsoft/knowledge/data-modeling/do-not-change-primary-key.good.al",
+        "microsoft/knowledge/events/do-not-bypass-critical-operations-with-ishandled.bad.al",
+        "microsoft/knowledge/interfaces/handle-unknown-enum-ordinals-with-unknownvalueimplementation.good.al",
+        "microsoft/knowledge/performance/flowfield-source-key-needs-sumindexfields.good.al",
+        "microsoft/knowledge/privacy/flowfield-flowfilter-classification-systemmetadata.good.al",
+        "microsoft/knowledge/sales-purchase/prepayment-posting-uses-its-own-copy-events.bad.al",
+        "microsoft/knowledge/shopify/carry-shopify-order-values-to-the-created-sales-document.bad.al",
+        "microsoft/knowledge/testing/recordref-open-temp-parameter-defeats-real-table-checks.good.al",
+        "microsoft/knowledge/upgrade/minimize-onvalidate-upgrade-triggers.bad.al"
+      ]
+    },
+    {
+      "repo": "Drakonian/data-editor-for-bc",
+      "sha": "9fa81b9cf01fe2ca1f9a3a53660b987fd8d42ef7",
+      "paths": [
+        "Source/Codeunits/Cod81000.DETSingleInstanceStorage.al",
+        "Source/Codeunits/Cod81003.DETDataOperations.al",
+        "Source/Enums/Enum81002.DETFileFormat.al",
+        "Source/Pages/Pag81003.DETRunEditorFromFilter.al",
+        "Source/Pages/Pag81006.DETKey.al",
+        "Source/Pages/Pag81009.DETDataEditorSetup.al",
+        "Source/Permissions/PermissionSet81000.DETDataEditorTool.al",
+        "Source/Tables/Tab81002.DETFindandReplace.al",
+        "Source/Tables/Tab81005.DETDataEditorLog.al",
+        "Test/Handlers/Cod81131.TDETMsgOnCustomerDelete.al"
+      ]
+    },
+    {
+      "repo": "Bertverbeek4PS/bc2adls",
+      "sha": "8c713273c521da2fbf1d835c8a4aaecef4350cb3",
+      "paths": [
+        "archived/30Jun2022/businessCentral/permissions/ADLSEExecute.PermissionSet.al",
+        "archived/30Jun2022/businessCentral/src/ADLSEExecution.Codeunit.al",
+        "archived/30Jun2022/businessCentral/src/ADLSETable.Table.al",
+        "businessCentral/app/src/CDMFormat.Enum.al",
+        "businessCentral/app/src/DeletedRecord.Table.al",
+        "businessCentral/app/src/ExportCategory.Table.al",
+        "businessCentral/app/src/ProcessType.Enum.al",
+        "businessCentral/app/src/SessionMethodImp_IncFileName..al",
+        "businessCentral/app/src/SyncCompanies.Table.al",
+        "businessCentral/test/src/CredentialsTests.Codeunit.al"
+      ]
+    },
+    {
+      "repo": "mynavblog/ALForBeginners",
+      "sha": "65f76176bc344d59067305515ab0b624d3f9aa30",
+      "paths": [
+        "Current Version - 2022/bonus_extension/src/Bonus/BonusCalculation.Codeunit.al",
+        "Current Version - 2022/bonus_extension/src/Bonus/BonusEntry.Table.al",
+        "Current Version - 2022/bonus_extension/src/Bonus/BonusLine.Table.al",
+        "Current Version - 2022/bonus_extension/src/Bonus/BonusOverview.Report.al",
+        "Current Version - 2022/bonus_extension/src/Bonus/BonusSubform.Page.al",
+        "Current Version - 2022/bonus_extension/src/Customer/CustomerList.PageExt.al",
+        "Current Version - 2022/bonus_extension_tests/tests/BonusCardTests.Codeunit.al",
+        "Version 1 - 2019/Final/BonusCard.Page.al",
+        "Version 1 - 2019/Final/BonusHeader.Table.al",
+        "Version 1 - 2019/Final/BonusOverview.Report.al"
+      ]
+    },
+    {
+      "repo": "microsoft/bc2adls",
+      "sha": "b90a69ea182ef2692df23ebaad79af7e0d342e43",
+      "paths": [
+        "archived/30Jun2022/businessCentral/permissions/ADLSEExecute.PermissionSet.al",
+        "archived/30Jun2022/businessCentral/src/ADLSECommunication.Codeunit.al",
+        "archived/30Jun2022/businessCentral/src/ADLSEField.Table.al",
+        "archived/30Jun2022/businessCentral/src/ADLSESetup.Table.al",
+        "archived/30Jun2022/businessCentral/src/ADLSEUtil.Codeunit.al",
+        "businessCentral/src/ADLSECdmFormat.Enum.al",
+        "businessCentral/src/ADLSEExecute.Codeunit.al",
+        "businessCentral/src/ADLSEHttpMethod.Enum.al",
+        "businessCentral/src/ADLSESeekData.Report.al",
+        "businessCentral/src/ADLSESetupFields.Page.al"
+      ]
+    },
+    {
+      "repo": "Gomathikrishna/D365-Business-Central-AL-Programming",
+      "sha": "97fdfe18a7a4417d08af7ea991a8825205cfc540",
+      "paths": [
+        "AL Programs/CardPart.al",
+        "AL Reference code/ActionsDemoPage.al",
+        "Basic Programs/Television Show Report.al",
+        "Custom Function/Simple Programs/Validate age (in fields).al",
+        "File Processing/Excelimport.page.al",
+        "Getfilter/getfilter.query.al",
+        "Simple Project using Code Unit/Page Listener Entry.al",
+        "Simple Project using Code Unit/Table Playlist line.al",
+        "conditional statements.al",
+        "set functions/Cod50100.CustomerCategoryMgtPKT.al"
+      ]
+    },
+    {
+      "repo": "directions4partners/CCMS",
+      "sha": "7c012f43430f010c2761b4fb2b7d1c473750f310",
+      "paths": [
+        "CCMS/src/Auth/D4PBCAppRegType.enum.al",
+        "CCMS/src/Capacity/D4PBCCapacityLine.table.al",
+        "CCMS/src/Connector/RestClientOAuth/Authority/D4POAuthAuthority.Enum.al",
+        "CCMS/src/Connector/RestClientOAuth/Certificate/D4POAuthCertificate.Codeunit.al",
+        "CCMS/src/Connector/RestClientOAuth/Flows/DeviceCodeFlow/ControlAddin/D4PDeviceCodePollingTimer.cai.al",
+        "CCMS/src/Customer/D4PBCCustomerCard.page.al",
+        "CCMS/src/Environment/D4PRenameEnvironmentDialog.page.al",
+        "CCMS/src/Features/D4PBCEnvironmentFeature.table.al",
+        "CCMS/src/Permissions/D4PBCAdmin.permissionset.al",
+        "CCMS/src/Telemetry/D4PAppInsightsConnList.page.al"
+      ]
+    },
+    {
+      "repo": "PacktPublishing/Microsoft-Dynamics-365-Business-Central-Cookbook",
+      "sha": "36ce7ab4211cbe68d700757cbd0bd1c4ed74071d",
+      "paths": [
+        "ch1/2-creating-a-new-al-project/televisionShow/HelloWorld.al",
+        "ch2/8-adding-filter-tokens/televisionShow/Television Show Card.al",
+        "ch3/5-assisted-setup-wizards/televisionShow/Customer Card Extension.al",
+        "ch3/8-task-scheduler/televisionShow/Register Assisted Setups.al",
+        "ch4/4-creating-a-test-app/televisionShow/Debug SQL Example.al",
+        "ch4/7-ui-handlers/televisionShow/Customer Card Extension.al",
+        "ch6/3-design-pattern-discovery/alExtensibleAppProject/Add Custom Post Actions.al",
+        "ch7/2-publish-your-own-web-service/televisionShow/Customer Television Show.al",
+        "ch8/5-create-a-build-pipeline/televisionShow/src/table/Simple Task Result.al",
+        "ch9/2-protecting-your-ip/televisionShow/src/page/Setup Television Shows Wizard.al"
+      ]
+    },
+    {
+      "repo": "PacktPublishing/Programming-Microsoft-Dynamics-365-Business-Central-Sixth-Edition",
+      "sha": "7d9066f70a5984acb37600ff2d2a785c7268578f",
+      "paths": [
+        "Chapter01/page 50100 Radio Show List.al",
+        "Chapter02/table 50105 Radio Show Entry.al",
+        "Chapter03/table 50103 Playlist Line.al",
+        "Chapter04/table 50100 Radio Show.al",
+        "Chapter05/page 50106 Radio Show Entries.al",
+        "Chapter06/Codeunit 50148 Radio Extension Init.al",
+        "Chapter06/table 50100 Radio Show.al",
+        "Chapter07/page 50102 Radio Show Type.al",
+        "Chapter07/table 50104 Playlist Item Rate.al",
+        "Chapter08/page 50102 Radio Show Type.al"
+      ]
+    },
+    {
+      "repo": "waldo1001/waldo.BCPerfTool",
+      "sha": "dce8da78367227cad692877e601d3985ca77418a",
+      "paths": [
+        "BCPerfTool/src/.Install/BCPerfToolInstallWPT.Codeunit.al",
+        "BCPerfTool/src/PerformanceProfiler/FlameGraph/ControlAddin/FlamegraphControlAddInWPT.ControlAddin.al",
+        "BCPerfTool/src/Suites/RunAllSuiteLinesMethWPT.Codeunit.al",
+        "BCPerfToolDemos/src/.Install/InstallDemoDataWPT.Codeunit.al",
+        "BCPerfToolDemos/src/01 Data Access/04 PartialRecords/WithSubscribers/PartialRecordSubscriberWPT.Codeunit.al",
+        "BCPerfToolDemos/src/02 Coding/02 Queries/03 Indexes/DemoQueryIndexWPT.Codeunit.al",
+        "BCPerfToolDemos/src/02 Coding/08 DataTypes/a. Text TextBuilder/DemoTextBuilderWPT.Codeunit.al",
+        "BCPerfToolDemos/src/02 Coding/17 Upgrade Code/3. Upgrade with JobQueue/JobQueueDoUpgradeWPT.Codeunit.al",
+        "BCPerfToolDemos/src/03 Tools/10 FlameGraph/PyroscopeDemoGlobalsWPT.Codeunit.al",
+        "BCPerfToolDemos_Ext5/Src/DemoPartialRecWriteExt5.Codeunit.al"
+      ]
+    },
+    {
+      "repo": "PacktPublishing/Automated-Testing-in-Microsoft-Dynamics-365-Business-Central",
+      "sha": "98ee22632e64b20a41673dde6848fa166570b739",
+      "paths": [
+        "Chapter 2/Test Objects/Cod60000.MyFirstTestCodeunit.al",
+        "Chapter 5 (LookupValue Extension)/Page Extensions/Pag9300-Ext50008.SalesQuotesPageExt.al",
+        "Chapter 6 (LookupValue Extension)/Page Extensions/Pag44-Ext50004.SalesCreditMemoPageExt.al",
+        "Chapter 6 (LookupValue Extension)/Test Codeunits/Cod81000.LookupValueUTCustomer.al",
+        "Chapter 7 (LookupValue Extension) - refactored and completed/Page Extensions/Pag9301-Ext50009.SalesInvoiceListPageExt.al",
+        "Chapter 7 (LookupValue Extension)/Page Extensions/Pag134-Ext50024.PostedSalesCreditMemoPageExt.al",
+        "Chapter 7 (LookupValue Extension)/Table Extensions/Tab114-Ext50004.SalesCrMemoHeaderTableExt.al",
+        "Chapter 9 (LookupValue Extension)/Page Extensions/Pag5162-Ext50042.SalesQuoteArchivePageExt.al",
+        "Chapter 9 (LookupValue Extension)/Test Codeunits/Cod81007.LookupValueContact.al",
+        "LookupValue Extension (app only)/Page Extensions/Pag7336-Ext50034.WhseShipmentSubformPageExt.al"
+      ]
+    },
+    {
+      "repo": "PacktPublishing/Automated-Testing-in-Microsoft-Dynamics-365-Business-Central-Second-Edition",
+      "sha": "cbc51a1df0ae75d53713c2a114011177a6bd76d1",
+      "paths": [
+        "Chapter 02/src/pageextension/SalesInvoiceSubformExt.PageExt.al",
+        "Chapter 06 (LookupValue Extension)/test/LookupValueUTCustomer.Codeunit.al",
+        "Chapter 08 (LookupValue Extension)/src/codeunit/CustomerTemplEvents.Codeunit.al",
+        "Chapter 08 (LookupValue Extension)/test/LookupValueReport.Codeunit.al",
+        "Chapter 09 (LookupValue Extension)/src/tableextension/SalesShipmentHeaderTableExt.TableExt.al",
+        "Chapter 10 (LookupValue Extension)/src/tableextension/CustomerTemplTableExt.TableExt.al",
+        "Chapter 11 (LookupValue Extension)/src/tableextension/CustomerTableExt.TableExt.al",
+        "Chapter 12 (LookupValue Extension)/src/pageextension/SalesReturnOrderListPageExt.PageExt.al",
+        "Chapter 13 (LookupValue Extension)/src/pageextension/SalesInvoiceListPageExt.PageExt.al",
+        "LookupValue Extension/App/src/pageextension/PostedReturnReceiptsPageExt.PageExt.al"
+      ]
+    }
+  ],
+  "avro-idl": [
+    {
+      "repo": "seanpm2001/Learn-Avro-IDL",
+      "sha": "a99802252a7ab2cf99394e7173137e8347bedbdb",
+      "paths": [
+        "LICENSE-GPL.avdl",
+        "LICENSE-GPL3.avdl",
+        "LICENSE.avdl",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.avdl",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.avdl",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.avdl",
+        "OldVersions/LICENSE/GPL3/README.avdl"
+      ]
+    },
+    {
+      "repo": "seanpm2001/SNU_2D_ProgrammingTools_IDE_Avro-IDL",
+      "sha": "80d69be5422104f3e4f8f2c9b290bc5810ac0baa",
+      "paths": [
+        "LICENSE-GPL.avdl",
+        "LICENSE-GPL3.avdl",
+        "LICENSE.avdl",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.avdl",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.avdl",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.avdl",
+        "OldVersions/LICENSE/GPL3/README.avdl"
+      ]
+    },
+    {
+      "repo": "cloudera/flume",
+      "sha": "1d7535638556998e895d55599a2f4a024390edd1",
+      "paths": [
+        "flume-core/src/main/avro/flume.avdl",
+        "flume-core/src/main/avro/flumeconfig.avdl",
+        "flume-core/src/main/avro/flumereportserver.avdl",
+        "flume-core/src/main/avro/mastercontrol.avdl"
+      ]
+    },
+    {
+      "repo": "apicollective/apibuilder",
+      "sha": "e2884f00b1b97f075035cfed6bba86a9b8a69f9f",
+      "paths": ["avro/example.avdl"]
+    },
+    {
+      "repo": "projectnessie/nessie",
+      "sha": "bfd203d055427be2f19afc52507a90ff75769f14",
+      "paths": ["events/ri/src/main/avro/NessieEvents.avdl"]
+    },
+    {
+      "repo": "Unitech/gridcontrol",
+      "sha": "b3f5cc27c5fb24df010133cc34ba101d1561c9e0",
+      "paths": ["research/avro-serialized/math.avdl"]
+    },
+    {
+      "repo": "adevinta/zoe",
+      "sha": "1c7977c4a7c2e384a0ca6d0a8e3b645786769f13",
+      "paths": [
+        "docs/guides/avro/schema.avdl",
+        "zoe-cli/testResources/env/schema-v2.avdl",
+        "zoe-cli/testResources/env/schema.avdl"
+      ]
+    },
+    {
+      "repo": "kafkajs/confluent-schema-registry",
+      "sha": "2ad88945153f61c6a3f396ad4e70d95940b27d43",
+      "paths": [
+        "fixtures/avdl/array.avdl",
+        "fixtures/avdl/array_union.avdl",
+        "fixtures/avdl/complex.avdl",
+        "fixtures/avdl/enum.avdl",
+        "fixtures/avdl/enum_union.avdl",
+        "fixtures/avdl/import.avdl",
+        "fixtures/avdl/import_multiple_namespaces.avdl",
+        "fixtures/avdl/multiple.avdl",
+        "fixtures/avdl/multiple_namespaces.avdl",
+        "fixtures/avdl/multiple_union.avdl"
+      ]
+    },
+    {
+      "repo": "kijiproject/kiji-schema",
+      "sha": "08dbeb5c8f3e04ed3063a82da44c3edd6d1de648",
+      "paths": [
+        "kiji-schema-archetype/src/main/resources/archetype-resources/src/main/avro/MyRecords.avdl",
+        "kiji-schema/src/main/avro/Layout.avdl",
+        "kiji-schema/src/main/avro/Security.avdl",
+        "kiji-schema/src/test/avro/TestSchema.avdl"
+      ]
+    },
+    {
+      "repo": "wibidata/kiji-shopping",
+      "sha": "cf3b036598702ed9f81fd52b974b895d080fc9a6",
+      "paths": ["lib/src/main/avro/types.avdl"]
+    },
+    {
+      "repo": "uc-cdis/pypfb",
+      "sha": "bc42503e1ef66ebe669096a85f7fe2e7376b1066",
+      "paths": ["docs/sample.avdl"]
+    },
+    {
+      "repo": "bigdatagenomics/bdg-formats",
+      "sha": "a4eca8b5b809f106260225538ae4ccd570e57eeb",
+      "paths": ["src/main/resources/avro/bdg.avdl"]
+    },
+    {
+      "repo": "opencb/biodata",
+      "sha": "407b91dac75eff514c639e219ac6f71f01095a9f",
+      "paths": [
+        "biodata-external/src/main/avro/gel_participant_6_2_0/CancerParticipant.avdl",
+        "biodata-external/src/main/avro/gel_participant_6_2_0/CommonInterpreted.avdl",
+        "biodata-external/src/main/avro/gel_participant_6_2_0/CommonRequest.avdl",
+        "biodata-external/src/main/avro/gel_participant_6_2_0/Facade.avdl",
+        "biodata-external/src/main/avro/gel_participant_6_2_0/InterpretationRequestRD.avdl",
+        "biodata-external/src/main/avro/gel_participant_6_2_0/MDTDeliveryProtocol.avdl",
+        "biodata-external/src/main/avro/gel_participant_6_2_0/ParticipantSensitiveInformation.avdl",
+        "biodata-external/src/main/avro/gel_participant_6_2_0/ReportVersionControl.avdl",
+        "biodata-external/src/main/avro/gel_participant_6_2_0/VariantInterpretationLog.avdl",
+        "biodata-models/src/main/avro/evidence.avdl"
+      ]
+    },
+    {
+      "repo": "PacktPublishing/Mastering-Spark-for-Data-Science",
+      "sha": "63952ab3bf8391b7cf601e7ab5eed2c3b4ec3604",
+      "paths": ["Chapter03/src/main/avro/gdelt-gpg-21.avdl"]
+    },
+    {
+      "repo": "GaloisInc/adapt",
+      "sha": "2ccff778d3e77505899266572f8f7caacb5b630f",
+      "paths": [
+        "src/main/avro/CDM14.avdl",
+        "src/main/avro/CDM15.avdl",
+        "src/main/avro/CDM16.avdl",
+        "src/main/avro/CDM17.avdl",
+        "src/main/avro/CDM17.theia.avdl",
+        "src/main/avro/CDM18.avdl",
+        "src/main/avro/CDM18.theia.avdl",
+        "src/main/avro/CDM19.avdl",
+        "src/main/avro/CDM20.avdl"
+      ]
+    },
+    {
+      "repo": "jpatanooga/KnittingBoar",
+      "sha": "58fa7b56db66a366bebccc06d9f7aa2a62309784",
+      "paths": ["src/main/avro/KnittingBoarService.avdl"]
+    },
+    {
+      "repo": "ytchen0323/cloud-scale-bwamem",
+      "sha": "f80bb2882a247973dc3d9a0e2a59cf2d20e78321",
+      "paths": ["src/main/avro/fastq.avdl"]
+    },
+    {
+      "repo": "sysflow-telemetry/sf-apis",
+      "sha": "382270fa878cd723d7336184abc998981f8444a4",
+      "paths": [
+        "avro/avdl/entity/container.avdl",
+        "avro/avdl/entity/file.avdl",
+        "avro/avdl/entity/header.avdl",
+        "avro/avdl/entity/pod.avdl",
+        "avro/avdl/entity/process.avdl",
+        "avro/avdl/event/fileevent.avdl",
+        "avro/avdl/event/k8sevent.avdl",
+        "avro/avdl/event/networkevent.avdl",
+        "avro/avdl/event/processevent.avdl",
+        "avro/avdl/flow/fileflow.avdl"
+      ]
+    },
+    {
+      "repo": "massie/spark-parquet-example",
+      "sha": "a37396f57d888df95ea147a60c7dd904200f14c3",
+      "paths": ["src/main/resources/avro/example.avdl"]
+    },
+    {
+      "repo": "crimson-unicorn/parsers",
+      "sha": "8ae2d9e9c187cc78d8127b3abe1366a7ebc56e23",
+      "paths": ["cdm/schema/CDM18.avdl", "cdm/schema/CDM19.avdl"]
+    },
+    {
+      "repo": "kijiproject/kiji-music",
+      "sha": "284296f445a44e4c365abebd996a247577771213",
+      "paths": ["src/main/avro/KijiMusic.avdl"]
+    },
+    {
+      "repo": "hougs/fantasy-football",
+      "sha": "b0896554f492d0a20d7bf2b8390e47fb13e08336",
+      "paths": ["src/main/avro/football.avdl"]
+    },
+    {
+      "repo": "kijiproject/kiji-express",
+      "sha": "9faa68c35fce8ad4c02a95f74c58fcf94a3d1de0",
+      "paths": [
+        "kiji-express/src/main/avro/express-job-history.avdl",
+        "kiji-express/src/test/avro/TestRecords.avdl"
+      ]
+    },
+    {
+      "repo": "bionimbuz/Bionimbuz",
+      "sha": "b82e71d0da037dda6cbdd832f96b08eca02d79d8",
+      "paths": ["src/main/avro/bioproto.avdl"]
+    },
+    {
+      "repo": "kijiproject/kiji-mapreduce",
+      "sha": "b538a13c8f7bffe9d49a907c2d88112043fcfce5",
+      "paths": [
+        "kiji-mapreduce-archetype/src/main/resources/archetype-resources/src/main/avro/MyRecords.avdl",
+        "kiji-mapreduce/src/main/avro/cell-rewriter.avdl",
+        "kiji-mapreduce/src/main/avro/job-history.avdl"
+      ]
+    },
+    {
+      "repo": "entur/anshar",
+      "sha": "fec6011c7b3642a8deddb651e6a02039f0f4425e",
+      "paths": ["src/main/avro/metrics.avdl"]
+    },
+    {
+      "repo": "ga4gh/metadata-team",
+      "sha": "11817d8a095f1afb11c5652117c0ff908d74c328",
+      "paths": [
+        "avro-playground/Dataset_test.avdl",
+        "avro-playground/Disease.avdl",
+        "avro-playground/metadata_redo.avdl"
+      ]
+    },
+    {
+      "repo": "harishreedharan/usingflumecode",
+      "sha": "dd027214b5ea4cb35260f95562a142c9f28ff166",
+      "paths": ["ch03/src/main/avro/transaction.avdl"]
+    },
+    {
+      "repo": "yjmyzz/dubbox-sample",
+      "sha": "8610f959f776aae0ed3e5464e5675109834d13d2",
+      "paths": ["demo-service-api/src/main/avro/PersonService.avdl"]
+    },
+    {
+      "repo": "callistaenterprise/blog-avro-spring",
+      "sha": "fb3027606cf36a7f98f487f3bc7484cb1d4ed8e5",
+      "paths": ["src/main/resources/avro/car.avdl"]
+    },
+    {
+      "repo": "aws-samples/amazon-managed-service-for-apache-flink-examples",
+      "sha": "2153f99d42f2e26d030adcfe296b0dfefca9898f",
+      "paths": [
+        "java/AvroGlueSchemaRegistryKafka/consumer/src/main/resources/avro/temperature-sample.avdl",
+        "java/AvroGlueSchemaRegistryKafka/producer/src/main/resources/avro/temperature-sample.avdl",
+        "java/AvroGlueSchemaRegistryKinesis/src/main/resources/avro/input-reader-schema.avdl",
+        "java/S3AvroSink/src/main/resources/avro/stockprice.avdl",
+        "java/S3AvroSource/src/main/resources/avro/stockprice.avdl",
+        "java/S3ParquetSink/src/main/resources/avro/stockprice.avdl",
+        "java/S3ParquetSource/src/main/resources/avro/stockprice.avdl"
+      ]
+    },
+    {
+      "repo": "AndreSchumacher/avro-parquet-spark-example",
+      "sha": "c4101d4b343c0416b204dbe6022dc6c9ce1bf999",
+      "paths": ["example-format/src/main/resources/avro/user.avdl"]
+    },
+    {
+      "repo": "openaire/iis",
+      "sha": "b533a4d06ff6288bed17e6a014075721b05b2ca7",
+      "paths": [
+        "iis-3rdparty-avrojsoncoders/src/test/avro/org/apache/avro/io/schemas/nullable_structures.avdl",
+        "iis-schemas/src/main/avro/eu/dnetlib/iis/audit/Fault.avdl",
+        "iis-schemas/src/main/avro/eu/dnetlib/iis/common/Identifier.avdl",
+        "iis-schemas/src/main/avro/eu/dnetlib/iis/documentsclassification/DocumentClasses.avdl",
+        "iis-schemas/src/main/avro/eu/dnetlib/iis/export/DocumentToConceptIds.avdl",
+        "iis-schemas/src/main/avro/eu/dnetlib/iis/importer/Organization.avdl",
+        "iis-schemas/src/main/avro/eu/dnetlib/iis/ingest/pmc/metadata/Author.avdl",
+        "iis-schemas/src/main/avro/eu/dnetlib/iis/metadataextraction/ExtractedDocumentMetadata.avdl",
+        "iis-schemas/src/main/avro/eu/dnetlib/iis/referenceextraction/covid19/MatchedDocument.avdl",
+        "iis-schemas/src/main/avro/eu/dnetlib/iis/referenceextraction/researchinitiative/DocumentToConceptId.avdl"
+      ]
+    },
+    {
+      "repo": "BIDS/Kira",
+      "sha": "870c2364088aef8b114c87aab11c42ff01184cad",
+      "paths": ["src/main/resources/avro/fits.avdl"]
+    },
+    {
+      "repo": "marksl/DotNetFlumeNG.Clients",
+      "sha": "40a93d1e6e420e138d2e1ef3969864b0382ac204",
+      "paths": ["Avro/Flume.avdl"]
+    },
+    {
+      "repo": "kijiproject/kiji",
+      "sha": "37215917be2eaf7c7d63dfcf64955107cf8dc182",
+      "paths": [
+        "kiji-commons/kiji-commons-java/src/test/avro/TestRecords.avdl",
+        "kiji-express-music/src/main/avro/ExpressMusic.avdl",
+        "kiji-express/kiji-express/src/main/avro/express-job-history.avdl",
+        "kiji-express/kiji-express/src/test/avro/TestRecords.avdl",
+        "kiji-mapreduce-lib/kiji-mapreduce-lib/src/main/avro/Descriptor.avdl",
+        "kiji-mapreduce/kiji-mapreduce-archetype/src/main/resources/archetype-resources/src/main/avro/MyRecords.avdl",
+        "kiji-mapreduce/kiji-mapreduce/src/main/avro/cell-rewriter.avdl",
+        "kiji-mapreduce/kiji-mapreduce/src/main/avro/job-history.avdl",
+        "kiji-modeling/kiji-modeling-examples/src/main/avro/ItemItemCF.avdl",
+        "kiji-music/src/main/avro/KijiMusic.avdl"
+      ]
+    },
+    {
+      "repo": "mitll/graph-qube",
+      "sha": "577b66d98d8a8b0fdd14fc0a1a1dde4abb8d37f7",
+      "paths": [
+        "src/main/avro/ClusteringDataAccess_v2.0.avdl",
+        "src/main/avro/Clustering_v2.0.avdl",
+        "src/main/avro/DataAccess_v2.0.avdl",
+        "src/main/avro/DataEnums_v2.0.avdl",
+        "src/main/avro/DataTypes_v2.0.avdl",
+        "src/main/avro/Descriptors_v2.0.avdl",
+        "src/main/avro/EntitySearch_v2.0.avdl",
+        "src/main/avro/FutureResults_v2.0.avdl",
+        "src/main/avro/Geocoding_v2.0.avdl",
+        "src/main/avro/LinkSearch_v2.0.avdl"
+      ]
+    },
+    {
+      "repo": "opfab/operatorfabric-core",
+      "sha": "416b0376047a85372ea30831b4f0cc310c76cca1",
+      "paths": [
+        "backend/cards-publication/src/main/avro/card.avdl",
+        "backend/cards-publication/src/main/avro/cardCommand.avdl",
+        "backend/cards-publication/src/main/avro/i18n.avdl",
+        "backend/cards-publication/src/main/avro/publisherTypeEnum.avdl",
+        "backend/cards-publication/src/main/avro/responseCard.avdl",
+        "backend/cards-publication/src/main/avro/severityType.avdl",
+        "backend/cards-publication/src/main/avro/timeSpan.avdl",
+        "tests/api/karate/kafka/java-client/src/main/avro/card.avdl",
+        "tests/api/karate/kafka/java-client/src/main/avro/cardCommand.avdl",
+        "tests/api/karate/kafka/java-client/src/main/avro/i18n.avdl"
+      ]
+    },
+    {
+      "repo": "trvedata/trvedb",
+      "sha": "78a5587eedd8b6bd9fdcf3390ba94e98b901267c",
+      "paths": ["src/main/avro/ClientProtocol.avdl"]
+    },
+    {
+      "repo": "anuragphadke/Flume-Hive",
+      "sha": "23fe7ca1c322897e5dc59c702d0c0d19411784ef",
+      "paths": [
+        "src/avro/flume.avdl",
+        "src/avro/flumeconfig.avdl",
+        "src/avro/flumereportserver.avdl",
+        "src/avro/mastercontrol.avdl"
+      ]
+    },
+    {
+      "repo": "navikt/vtp",
+      "sha": "63a7d5060cf98ce71a1b374e64a7f7f7d11dbcdb",
+      "paths": [
+        "server/src/main/resources/avro/leesah/Personhendelse.avdl",
+        "server/src/main/resources/avro/leesah/doedfoedtbarn/DoedfoedtBarn.avdl",
+        "server/src/main/resources/avro/leesah/doedsfall/Doedsfall.avdl",
+        "server/src/main/resources/avro/leesah/familierelasjon/Familierelasjon.avdl"
+      ]
+    }
+  ],
+  "cil": [
+    {
+      "repo": "tungstenos/sepolicy",
+      "sha": "4bdb0a8e3cdb1284549b9df44d4a89afdf000704",
+      "paths": [
+        "src/agent.cil",
+        "src/dev/nodedev/gpionodedev.cil",
+        "src/dev/stordev/loopstordev.cil",
+        "src/file/conffile/networksconffile.cil",
+        "src/file/misc/unknownfile.cil",
+        "src/file/varfile/spoolfile.cil",
+        "src/kernel.cil",
+        "src/kernel/procfile/miscprocfile.cil",
+        "src/kernel/procfile/sysctlfile/sunrpcsysctlfile.cil",
+        "src/misc/av/memprotectav.cil"
+      ]
+    },
+    {
+      "repo": "tobiaswaldvogel/selinux-policy",
+      "sha": "3fe8675efdc3c6e578b3c8454f0fc360970ec3fa",
+      "paths": [
+        "src/agent.cil",
+        "src/agent/odhcpd.cil",
+        "src/debugfile.cil",
+        "src/dev/stordev/sdstordev.cil",
+        "src/file/execfile/socatexecfile.cil",
+        "src/fs/seclabelfs/pstoreseclabelfs.cil",
+        "src/initscript/rcunbound.cil",
+        "src/procfile/cmdlineprocfile.cil",
+        "src/procfile/sysrqtriggerprocfile.cil",
+        "src/sysctlfile/netsysctlfile/coresysctlfile.cil"
+      ]
+    },
+    {
+      "repo": "WavyEbuilder/sierra",
+      "sha": "57261b35f16889ecf497c3e33860ceb17620ccd5",
+      "paths": [
+        "contrib/privateuserfile.cil",
+        "src/dev/nodedev/btrfscontrolnodedev.cil",
+        "src/dev/nodedev/uffdnodedev.cil",
+        "src/file/authfile.cil",
+        "src/file/misc/nologinfile.cil",
+        "src/fs/noseclabelfs/binfmtmiscnoseclabelfs.cil",
+        "src/misc/av/kernelserviceav.cil",
+        "src/subj.cil",
+        "src/sys/procfile/meminfoprocfile.cil",
+        "src/sys/procfile/sysctlfile/netsysctlfile/mptcpnetsysctlfile.cil"
+      ]
+    },
+    {
+      "repo": "agarraghu/selinux-policy-myfork",
+      "sha": "329325ea40ea8912cdd7460f002d02e20caeee1a",
+      "paths": [
+        "src/agent.cil",
+        "src/agent/opkg.cil",
+        "src/default.cil",
+        "src/dev/ttydev.cil",
+        "src/file/miscfile.cil",
+        "src/initscript/rcboot.cil",
+        "src/net/netif.cil",
+        "src/net/netport/unreservednetport/ntpntsunreservednetport.cil",
+        "src/procfile/netprocfile.cil",
+        "src/sysctlfile/kernelsysctlfile/seccompsysctlfile.cil"
+      ]
+    },
+    {
+      "repo": "tidalf/selinux-policy",
+      "sha": "4dbed3389d52cceb3c4e985f4e4849cf65e5123c",
+      "paths": [
+        "src/agent.cil",
+        "src/agent/pppd.cil",
+        "src/dev.cil",
+        "src/dev/ttydev/consolettydev.cil",
+        "src/file/miscfile.cil",
+        "src/initscript/rcboot.cil",
+        "src/net/netif.cil",
+        "src/net/netport/unreservednetport/ntpntsunreservednetport.cil",
+        "src/procfile/netprocfile.cil",
+        "src/sysctlfile/kernelsysctlfile/seccompsysctlfile.cil"
+      ]
+    },
+    {
+      "repo": "tidalf/selinux-policy-bpi",
+      "sha": "774d6f54c8856f1f5f27426d7acff2475e97ea70",
+      "paths": [
+        "src/agent.cil",
+        "src/agent/opkg.cil",
+        "src/default.cil",
+        "src/dev/ttydev.cil",
+        "src/file/miscfile.cil",
+        "src/initscript/rcboot.cil",
+        "src/net/netif.cil",
+        "src/net/netport/unreservednetport/ntpntsunreservednetport.cil",
+        "src/procfile/netprocfile.cil",
+        "src/sysctlfile/kernelsysctlfile/seccompsysctlfile.cil"
+      ]
+    },
+    {
+      "repo": "WavyEbuilder/hydrogen",
+      "sha": "29d803aa006a66e4475fd3d40216baf107817250",
+      "paths": [
+        "src/agent.cil",
+        "src/dev/nodedev/cachefilesnodedev.cil",
+        "src/dev/nodedev/usbnodedev.cil",
+        "src/file/conffile/fontconffile.cil",
+        "src/file/misc/lostfoundfile.cil",
+        "src/file/userfile/userrunuserfile/waylanduserrunfile.cil",
+        "src/fs/seclabelfs/pstoreseclabelfs.cil",
+        "src/net/portnet/reservedportnet/nntpreservedport.cil",
+        "src/sys/procfile/loadavgprocfile.cil",
+        "src/sys/procfile/sysctlfile/netsysctlfile/corenetsysctlfile.cil"
+      ]
+    },
+    {
+      "repo": "seanpm2001/SNU_2D_ProgrammingTools_IDE_CIL",
+      "sha": "42ebe34e9efd981f9c20f63f5bbca22b7f8d325f",
+      "paths": [
+        "LICENSE-GPL.cil",
+        "LICENSE-GPL3.cil",
+        "LICENSE.cil",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.cil",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.cil",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.cil",
+        "OldVersions/LICENSE/GPL3/README.cil"
+      ]
+    },
+    {
+      "repo": "seanpm2001/Bliss_Browser_CIL",
+      "sha": "537cb878c49e8aa5e1cc28192f7075b23865c2f5",
+      "paths": [
+        "LICENSE-GPL.cil",
+        "LICENSE-GPL3.cil",
+        "LICENSE.cil",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.cil",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.cil",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.cil",
+        "OldVersions/LICENSE/GPL3/README.cil"
+      ]
+    },
+    {
+      "repo": "seanpm2001/Learn-CIL",
+      "sha": "333bf47226ab5741a72b16307953f53233c8de8d",
+      "paths": [
+        "LICENSE-GPL.cil",
+        "LICENSE-GPL3.cil",
+        "LICENSE.cil",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.cil",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.cil",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.cil",
+        "OldVersions/LICENSE/GPL3/README.cil"
+      ]
+    },
+    {
+      "repo": "WavyEbuilder/mercury",
+      "sha": "8db97e6241ce464b68e3788d449a12b49eaff7be",
+      "paths": [
+        "src/agent.cil",
+        "src/dev/nodedev/drinodedev.cil",
+        "src/dev/nodedev/usbnodedev.cil",
+        "src/file/authfile/shadowauthfile.cil",
+        "src/file/misc/rootfile.cil",
+        "src/fs/noseclabelfs/nfsdnoseclabelfs.cil",
+        "src/misc/av/systemav.cil",
+        "src/sys/procfile/asoundprocfile.cil",
+        "src/sys/procfile/mptprocfile.cil",
+        "src/sys/procfile/sysctlfile/netsysctlfile/ipv6netsysctlfile.cil"
+      ]
+    },
+    {
+      "repo": "WavyEbuilder/neutron",
+      "sha": "d42b2ecba779e3d6c8a7d357726eb7f9bd533ade",
+      "paths": [
+        "src/agent.cil",
+        "src/dev/nodedev/infinibandnodedev.cil",
+        "src/dev/stordev/loopstordev.cil",
+        "src/file/conffile/motdconffile.cil",
+        "src/file/runfile/utmprunfile.cil",
+        "src/fs/noseclabelfs/nsnoseclabelfs.cil",
+        "src/kernel/procfile/dmaprocfile.cil",
+        "src/kernel/procfile/sysctlfile.cil",
+        "src/kernel/procfile/vmallocprocfile.cil",
+        "src/misc/av/socketav.cil"
+      ]
+    }
+  ],
+  "cooklang": [
+    {
+      "repo": "sobolevn/the-best-python-course",
+      "sha": "5a7c631520fda17ebcbc87d991b807282b381fbf",
+      "paths": [
+        "minimal_vscode/dumplings/simple.cook",
+        "minimal_vscode/dumplings/student.cook",
+        "minimal_vscode/dumplings/traditional.cook"
+      ]
+    },
+    {
+      "repo": "nicholaswilde/recipes",
+      "sha": "bfc17083981762637403b8c870bb31d73a81778b",
+      "paths": [
+        "cook/beverages/Blueberry Lemonade.cook",
+        "cook/breakfast/Cinnamon Rolls.cook",
+        "cook/cookies-and-bars/Lemon Energy Bites.cook",
+        "cook/desserts/Peppermint Patties.cook",
+        "cook/desserts/tarts/French Apple Tart.cook",
+        "cook/ingredients/extracts/Mint Extract.cook",
+        "cook/main/Classic Margherita Pizza.cook",
+        "cook/mediterranean/Lemon Garlic Orzo with Roasted Veggies.cook",
+        "cook/sauces-and-dressings/salsas/Salsa Verde.cook",
+        "cook/sides/snacks/Fennel and Potato Cassola.cook"
+      ]
+    },
+    {
+      "repo": "dubadub/cookbook",
+      "sha": "baf0c617901dbe9d1d52b3dca18d597023632063",
+      "paths": [
+        "3 Day Meal Plan.cook",
+        "Breakfast/Draniki.cook",
+        "Christmas Dinner/Herb roasted Chritmas chicken.cook",
+        "Dinners/Meatballs.cook",
+        "Drafts/Quiche lorraine.cook",
+        "Fun/Okroshka.cook",
+        "Lunches/Salmon steak on a bed of courgettes.cook",
+        "Russian New Year/Suppliments.cook",
+        "Slowcooker/Chicken Tikka Masala.cook",
+        "Soups/Borsch.cook"
+      ]
+    },
+    {
+      "repo": "2xAA/cookbook",
+      "sha": "8b432097d799ea99e3948d91b3de3e66664a5852",
+      "paths": [
+        "public/recipes/Basque Burnt Cheesecake.cook",
+        "public/recipes/Butter Tofu Curry.cook",
+        "public/recipes/Classic Jacket Potatoes.cook",
+        "public/recipes/Macaroni and Tomato Cheese.cook",
+        "public/recipes/Mustard-Stuffed Chicken.cook",
+        "public/recipes/One-Pan Coconut Dhal.cook",
+        "public/recipes/Roast Summer Vegetables & Chickpeas.cook",
+        "public/recipes/Sausageball Pasta Bake.cook",
+        "public/recipes/Stir-fried Noodles with Tofu.cook",
+        "public/recipes/V60 Method.cook"
+      ]
+    },
+    {
+      "repo": "bubonicfred/cookbook",
+      "sha": "7683d8acc1b930c8d5215c1cb413f5b7adce5616",
+      "paths": [
+        "Aloo Curry.cook",
+        "Athenian Cabbage.cook",
+        "Baked Cauliflower.cook",
+        "Breakfasts/Steel Cut Oats.cook",
+        "Drinks/Simple Hot Cocoa for One.cook",
+        "Faux Chicken Bouillon Powder.cook",
+        "No Soak Beans.cook",
+        "Quick Smoky Red Lentil Stew.cook",
+        "Smoky and Spicy White Bean Stew with Tomatoes.cook",
+        "Spice Mixes/Celery Salt.cook"
+      ]
+    },
+    {
+      "repo": "derphilipp/rezepte",
+      "sha": "aa5c45fe25adedc39756b65839641f19fb4bbce5",
+      "paths": [
+        "Aufstriche und Dips/Cashew Käse.cook",
+        "Aufstriche und Dips/Senf-Kaviar.cook",
+        "Backwaren und Brot/5 Minuten Baguette.cook",
+        "Backwaren und Brot/Gebackene Langos in der Pfanne.cook",
+        "Backwaren und Brot/Yorkshire Pudding.cook",
+        "Desserts/Vanille Pudding.cook",
+        "Hauptgerichte/Kürbis-Gnocci.cook",
+        "Hauptgerichte/Pizzateig.cook",
+        "Hauptgerichte/Tteokbokki.cook",
+        "Kuchen/Apfelstrudel.cook"
+      ]
+    },
+    {
+      "repo": "jmsbs/DevPTRecipeBook",
+      "sha": "d76a599e2ec910949f53710b8605fac52e9417ab",
+      "paths": [
+        "Recipes/1. Appetizers/Smoked Salmon/Smoked Salmon.cook",
+        "Recipes/4.2 Pork/Sous vide Pork shoulder/Sous vide Pork Shoulder.cook",
+        "Recipes/6. Sauces & Condiments/Cuban Mojo marinade/Cuban Mojo marinade.cook",
+        "Recipes/8. Breakfast & Brunch/Nutella/Nutella.cook"
+      ]
+    },
+    {
+      "repo": "cooklang/CookSublime",
+      "sha": "6b6dd50f6dd1addcc64f899f04ba432328800a17",
+      "paths": [
+        "CookLang/syntax_test_comment.cook",
+        "CookLang/syntax_test_equipment.cook",
+        "CookLang/syntax_test_ingredient.cook",
+        "CookLang/syntax_test_metadata.cook",
+        "CookLang/syntax_test_new_features.cook"
+      ]
+    },
+    {
+      "repo": "ngalaiko/galaiko.rocks",
+      "sha": "f33041a835000d6c9b519aa1ef7484f8ecf68063",
+      "paths": [
+        "assets/cocktails/12-mile-limit.cook",
+        "assets/cocktails/bijou-cocktail.cook",
+        "assets/cocktails/east-side.cook",
+        "assets/cocktails/gin-and-tonic.cook",
+        "assets/cocktails/martini.cook",
+        "assets/cocktails/the-dorchester.cook",
+        "assets/cocktails/the-siesta.cook",
+        "assets/recipes/borscht.cook",
+        "assets/recipes/fluffy-pancakes.cook",
+        "assets/recipes/oatmeal-porridge-in-milk-cooker.cook"
+      ]
+    },
+    {
+      "repo": "leMaik/rezepte",
+      "sha": "fdda23418c1c290c76d61b116457ec730d964e29",
+      "paths": [
+        "recipes/Backen und Süßes/Apfelkuchen Gisela.cook",
+        "recipes/Backen und Süßes/Grantham Gingerbread.cook",
+        "recipes/Backen und Süßes/Schäfchen-Cupcakes.cook",
+        "recipes/Getränke/Feuerzangenbowle.cook",
+        "recipes/Hauptgerichte/Kartoffelsuppe.cook",
+        "recipes/Salate/Bulgursalat.cook",
+        "recipes/Snacks/Blätterteigschnecken.cook",
+        "recipes/examples/Breakfasts/Easy Pancakes.cook",
+        "recipes/examples/Olivier Salad.cook",
+        "recipes/examples/Salads/Beetroot, feta & grain salad.cook"
+      ]
+    },
+    {
+      "repo": "seanpm2001/Learn-CookLang",
+      "sha": "a371d20cbe5ccfe99e86a85daa768d22c73a5725",
+      "paths": [
+        "LICENSE-GPL.cook",
+        "LICENSE-GPL3.cook",
+        "LICENSE.cook",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.cook",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.cook",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.cook",
+        "OldVersions/LICENSE/GPL3/README.cook"
+      ]
+    },
+    {
+      "repo": "johnhkchen/tabular-recipes",
+      "sha": "722d0c14257bd7fb8c8a67051bf753ae0f5a49d4",
+      "paths": [
+        "recipes/bars-and-brownies/baklava.cook",
+        "recipes/cakes-and-loaves/tres-leches-cake.cook",
+        "recipes/dressings-and-dips/coleslaw.cook",
+        "recipes/flatbreads-and-pancakes/dosa.cook",
+        "recipes/noodles/tuna-noodle-casserole.cook",
+        "recipes/rice-beans-and-grains/polenta.cook",
+        "recipes/sauces-and-gravies/marinara-sauce.cook",
+        "recipes/soups/dashi.cook",
+        "recipes/stews-and-braises/beef-stew.cook",
+        "recipes/stews-and-braises/oxtails-slow-cooker.cook"
+      ]
+    },
+    {
+      "repo": "smy20011/menu",
+      "sha": "c42d258795bfb6060da9cf793b65bbbfe9dd3537",
+      "paths": [
+        "babyfood/三文鱼海苔蛋炒饭.cook",
+        "babyfood/照烧鸡.cook",
+        "babyfood/蘑菇炒鸡丁.cook",
+        "diet/低卡版宫保虾球.cook",
+        "diet/娃娃菜牛肉焖饭.cook",
+        "diet/照烧鸡腿饭.cook",
+        "diet/白菜炒豆腐.cook",
+        "diet/菠菜蒸蛋.cook",
+        "diet/虾滑鸡排饭.cook",
+        "diet/香菇滑鸡拌饭.cook"
+      ]
+    },
+    {
+      "repo": "ornicar/recipes",
+      "sha": "d44327f63efdfafbb0a89b4900f23f4b8fbd1e5b",
+      "paths": [
+        "cook/Apéro/Houmous Indien.cook",
+        "cook/Dessert/Gauffres.cook",
+        "cook/Plat/Crumble de tofu épicé et curry de nouilles.cook",
+        "cook/Plat/Tarte à la tomate.cook",
+        "cook/Préparation/Huile pimentée du Sichuan.cook",
+        "cook/Préparation/Véganaise.cook",
+        "docs/src/Dessert/Cookies à toutous.cook",
+        "docs/src/Plat/Chorba aux haricots blancs.cook",
+        "docs/src/Plat/Riz frit et PST.cook",
+        "docs/src/Préparation/Glaçage harissa-citron.cook"
+      ]
+    },
+    {
+      "repo": "seanpm2001/SNU_2D_ProgrammingTools_IDE_CookLang",
+      "sha": "ee330bc4118ab1ed9135ff1c895bc149b7a8c6bb",
+      "paths": [
+        "LICENSE-GPL.cook",
+        "LICENSE-GPL3.cook",
+        "LICENSE.cook",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.cook",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.cook",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.cook",
+        "OldVersions/LICENSE/GPL3/README.cook"
+      ]
+    }
   ]
 }
