@@ -137,6 +137,7 @@ import { definition as lang_powershell } from "./powershell";
 import { definition as lang_prolog } from "./prolog";
 import { definition as lang_promql } from "./promql";
 import { definition as lang_properties } from "./properties";
+import { definition as lang_psl } from "./psl";
 import { definition as lang_puppet } from "./puppet";
 import { definition as lang_pure } from "./pure";
 import { definition as lang_python } from "./python";
@@ -394,6 +395,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["prolog"], definition: lang_prolog },
   { names: ["promql"], definition: lang_promql },
   { names: ["properties"], definition: lang_properties },
+  { names: ["psl"], definition: lang_psl },
   { names: ["puppet"], definition: lang_puppet },
   { names: ["pure"], definition: lang_pure },
   { names: ["python", "py"], definition: lang_python },

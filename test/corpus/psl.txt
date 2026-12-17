@@ -1,0 +1,2 @@
+# PATROL Script Language (.psl): none on this machine (searched /nix/store, /usr/share, ~).
+# RosettaCode has no PSL; the corpus is test/corpus/github.json's files and Prism's fixtures.
