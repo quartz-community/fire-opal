@@ -167,6 +167,10 @@ export const PIECES = [
   "0xG",
   "0x1d",
   "0x1dms",
+  // upper-case `0X` is no hex prefix (no `i` flag): `0` and then `X1F`
+  "0X1F",
+  "0X",
+  "0X1f",
   "1e5",
   "1E-5",
   "1e+",

@@ -38,36 +38,68 @@ string); the rest run on the fragments between tokens.
 Each planted alone in a copy, the parity suite run (`-t "Obsidian|Prism regex"`), the file
 restored from the copy. All caught:
 
-| Bug                                                              | Kind         | Result |
-| ---------------------------------------------------------------- | ------------ | ------ |
-| command: no back-off to a `\b` (only the greedy end checked)     | backtracking | caught |
-| string: `h` before a quote taken even when it lies before `from` | lookbehind   | caught |
-| ISO datetime: sign taken even when it lies before `from`         | lookbehind   | caught |
-| string: `\\.` accepts a line terminator after the backslash      | escape       | caught |
-| verb: `[a-z]` without `i` (lower case only)                      | case folding | caught |
-| string: U+2028/U+2029 end a `"…"` string                         | line breaks  | caught |
-| verbatim string: `\r` doesn't end `@'…'`                         | line breaks  | caught |
-| RFC datetime: letter zone without the `\b` before it             | boundary     | caught |
-| RFC datetime: `\d{1,2}` takes any number of digits               | quantifier   | caught |
-| RFC datetime: time without `:SS` tried before the one with it    | backtracking | caught |
+| Bug                                                              | Kind         | Result     |
+| ---------------------------------------------------------------- | ------------ | ---------- |
+| command: no back-off to a `\b` (only the greedy end checked)     | backtracking | caught     |
+| string: `h` before a quote taken even when it lies before `from` | lookbehind   | caught     |
+| ISO datetime: sign taken even when it lies before `from`         | lookbehind   | caught     |
+| string: `\\.` accepts a line terminator after the backslash      | escape       | caught     |
+| verb: `[a-z]` without `i` (lower case only)                      | case folding | caught     |
+| string: U+2028/U+2029 end a `"…"` string                         | line breaks  | caught     |
+| verbatim string: `\r` doesn't end `@'…'`                         | line breaks  | caught     |
+| RFC datetime: letter zone without the `\b` before it             | boundary     | caught     |
+| RFC datetime: `\d{1,2}` takes any number of digits               | quantifier   | caught     |
+| RFC datetime: time without `:SS` tried before the one with it    | backtracking | caught     |
+| number: hex prefix also takes upper-case `0X` (no `i` flag)      | case folding | caught     |
+| string: one memo for both quote kinds                            | memo         | caught     |
+| ISO datetime: `(?:\.\d+)?` takes a `.` with no digit after it    | optional     | caught     |
+| keyword: lookahead `(?![\w-])` checks only `\w`                  | lookahead    | caught     |
+| string: `[hH]?` prefix only lower-case `h`                       | case folding | caught     |
+| operator: `=>` dropped                                           | alternative  | caught     |
+| verb: `\s*` after `\|` only spaces and tabs                      | whitespace   | caught     |
+| keyword: `matches\s+regex` / `nulls\s+…` take exactly one space  | quantifier   | caught     |
+| ISO datetime: no trailing `Z` after a date without a time        | optional     | caught     |
+| RFC datetime: `\s*` after the day's comma takes at most one      | quantifier   | caught     |
+| verbatim string: bodies use the quoted strings' memos            | memo         | equivalent |
+
+The `0X` plant first survived (no piece had an upper-case `0X`): `0X1F`, `0X` and `0X1f` were
+added. The verbatim-memo plant is equivalent: a memo entry is only shared when a quoted scan and
+a verbatim scan with the same quote visit the same position. A quoted body cannot pass the `"`
+of an `@"` (that quote follows `@`, so it is never escaped), and a verbatim body holds no quote,
+so the two scans can only meet when both start right after the same quote. That happens only
+after the verbatim scan at the `@` failed to the end of the line (no closing quote), and then the
+quoted scan from there fails too: the memo's answer, -1, is right for both. A targeted fuzz with
+the plant (300,000 random strings of `@`, quotes, `\`, `//`, line breaks, ` ``` `, `h`; up to 16
+pieces each) found no difference from the oracle.
 
 ## Growth
 
-`scripts/growth.ts`: 0 of 684 inputs grow faster than 8x. Probed by hand at 4k/16k/64k
-characters (best of three, ms; Prism only up to 16k): mixed greedy openers (`"'`, ` ```" `,
+`scripts/growth.ts`: 0 of 687 inputs grow faster than 8x. Probed by hand at 4k/16k/64k
+characters (best of three, ms): mixed greedy openers (`"'`, ` ```" `,
 ` ```' `, `"//`, `//"\n`, `h"`, `@"`, `@'"`, `"\```, `"\@"`, …), unclosed constructs, verbs,
-commands, functions, datetimes: all linear for us; Prism is quadratic only on strings whose quotes
-are all escaped (each quote's string scans to the end of the line and fails):
+commands, functions, datetimes: all linear for us. Prism is quadratic on two families: strings
+whose quotes are all escaped (each quote's string scans to the end of the line and fails), and
+strings around a comment opener (a rematch cascade: each string swallows the line comment that
+starts inside it, and the earlier patterns are tried again on what follows).
 
-| Unit   | Prism 4k | Prism 16k | ours 4k | ours 16k | ours 64k |
-| ------ | -------- | --------- | ------- | -------- | -------- |
-| `"\`   | 4.6      | 77.1      | 3.9     | 13.0     | 52.2     |
-| `'\`   | 4.6      | 80.8      | 3.2     | 13.2     | 53.6     |
-| `"\'\` | 4.5      | 73.2      | 3.7     | 14.6     | 62.3     |
+| Unit    | Prism 4k | Prism 16k | Prism 64k | ours 4k | ours 16k | ours 64k |
+| ------- | -------- | --------- | --------- | ------- | -------- | -------- |
+| `"\`    | 4.6      | 77.1      |           | 3.9     | 13.0     | 52.2     |
+| `'\`    | 4.6      | 80.8      |           | 3.2     | 13.2     | 53.6     |
+| `"\'\`  | 4.5      | 73.2      |           | 3.7     | 14.6     | 62.3     |
+| `\"'`   | 2.5      | 49.1      | 654.7     | 2.3     | 5.6      | 26.8     |
+| `'"\`   | 2.2      | 42.3      | 581.9     | 1.4     | 7.8      | 23.2     |
+| `"'\`   | 2.5      | 39.6      | 642.2     | 2.4     | 5.9      | 30.7     |
+| `"//"`  | 2.9      | 15.0      | 228.7     | 3.7     | 3.0      | 8.1      |
+| `'//'`  | 1.1      | 14.7      | 232.2     | 0.7     | 1.7      | 8.4      |
+| `"//" ` | 1.0      | 12.7      | 187.8     | 1.4     | 2.5      | 13.6     |
 
-Ours memoizes the string bodies (`kusto-dq`, `kusto-sq`, `kusto-at-dq`, `kusto-at-sq`): these
-three are `growth()` cases in `test/parity/kusto.test.ts`. No rematch cascade found in the hand probes (the only greedy patterns are the comment and
-the string; every mixed unit above is linear in Prism too).
+(The last six rows were measured later, with Prism up to 64k; a reviewer found them after the
+first probe.) Ours memoizes the string bodies (`kusto-dq`, `kusto-sq`, `kusto-at-dq`,
+`kusto-at-sq`), so the cascade's retries don't rescan a body: linear for us on both families.
+All nine are `growth()` cases in
+`test/parity/kusto.test.ts`. The only greedy patterns are the comment and the string, so these
+two families (escaped quotes, a string around `//`) are the cascades this grammar has.
 
 ## Speed
 
@@ -75,7 +107,7 @@ Within 2x of Prism warm after giving the word-start matchers (keyword, function,
 a first-character table and the operator a switch (first measurement: 2.27x). Final speed line
 from `check-language`:
 
-    {"language":"kusto","files":162,"chars":1087749,"coldMs":{"ours":162.5,"prism":71.5},"warmMs":{"ours":68.1,"prism":36.8},"warmRatio":1.85}
+    {"language":"kusto","files":162,"chars":1087749,"coldMs":{"ours":124.2,"prism":69.4},"warmMs":{"ours":62.4,"prism":31.6},"warmRatio":1.98}
 
 The remaining cost is
 spread over keyword, function, the datetimes and number, each a pass over the words of every

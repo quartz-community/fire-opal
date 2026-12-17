@@ -19,5 +19,12 @@ describe("kusto: linear where Prism is quadratic", () => {
     "double-quoted strings whose quotes are escaped": '"\\',
     "single-quoted strings whose quotes are escaped": "'\\",
     "both quotes escaped": "\"\\'\\",
+    "an escaped quote before the other quote": "\\\"'",
+    "single quote, double quote, backslash": "'\"\\",
+    "double quote, single quote, backslash": "\"'\\",
+    // a rematch cascade: each string swallows the line comment that starts inside it
+    "double-quoted strings around a comment opener": '"//"',
+    "single-quoted strings around a comment opener": "'//'",
+    "double-quoted strings around a comment opener, spaced": '"//" ',
   });
 });
