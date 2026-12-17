@@ -79,6 +79,20 @@ tests and tokens; the growth tests left out):
 | comment: `.*` stopped at `\n` only (line terminators)                                     | `parser-comment[0]`, random input (all three)                                           |
 | members: `:` tried before `::` (alternation order)                                        | `variable[0]`, `function[0]` (top, attribute values, expressions)                       |
 
+A reviewer's two memo plants survived the first suite and are caught now (pieces added: long
+quoted runs of each quote, unclosed or closed, and runs of 90 `(y)` groups next to `((x))`, so
+that random texts reach 256 characters and scans pass 64 steps, where `memoized()` looks up and
+records positions):
+
+| Bug                                                                             | Caught by                                   |
+| ------------------------------------------------------------------------------- | ------------------------------------------- |
+| string memo shared by both quotes (`"string-dq"`/`"string-sq"` both `"string"`) | random input (all three), long random input |
+| level 2's memo shared with level 1 (`"expression-2"` named `"expression-1"`)    | random input (all three), long random input |
+
+Without them, an unclosed `"` recorded -1 at positions a later `'…'` string read
+(`("aaa…'bbb…'ccc…)` lost its string), and level 2, failing on a `((x))` too deep for it,
+recorded -1 where level 1 succeeds (`((` + `(y)`×90 + `((x)))` lost its outer expression).
+
 A first lookbehind plant (`q - 1 >= from - 1` alone) survived: it was unreachable, since the
 searches already start at `from + 1` (equivalent), so the plant above changes both.
 
@@ -87,6 +101,10 @@ searches already start at `from + 1` (equivalent), so the plant above changes bo
 `scripts/growth.ts parser` (758 inputs) reported one input above 8x: `(xeq)-` at 8.1x with 13 ms,
 Prism 0.8x; measured again it is linear (64k: 32 ms, 256k: 115 ms, 1M: 429 ms; Prism 33 ms at
 64k): timer noise at a few milliseconds.
+
+A later run, on a loaded machine, flagged 12 inputs at 8-15x with 7-11 ms (Prism alike); at
+64k / 256k / 1M all are linear (`^a::` 37 / 132 / 661 ms, `^a.b.` 60 / 218 / 1,012 ms, `(1.a)`
+207 / 341 / 1,114 ms): timer noise.
 
 Rematch cascades probed by hand (expressions against markup's greedy types, unclosed constructs
 of each kind), 4k / 16k / 64k characters, ours (built package) and Prism, ms:
@@ -105,6 +123,13 @@ of each kind), 4k / 16k / 64k characters, ours (built package) and Prism, ms:
 | `(((`                                                           | 1.8 / 9.4 / 38 | 0.3 / 1.5 / 10    |
 | `("`                                                            | 1.0 / 5.1 / 20 | 0.2 / 1.0 / 7.8   |
 | `(<!--`, `<!--(`, `^if(`, `$a.`, `('"`, `("(`, `(a(b)`, ` #(\n` | linear         | linear            |
+| `<!DOCTYPE x [(`                                                | linear         | 5.8 / 116 / –     |
+
+A reviewer's search (3,174 pairs and triples of openers at 4k and 16k) found nothing
+superlinear in ours; `--><!--` (7 / 22 / 89 ms at 64k / 256k / 1M), mixed-quote and greedy-type
+cascades (`("'`, `(<a b='(`, `(<?`, `(<script>`, `"(<a `, `(<a b="(">)`, `^(<a>`, `( #<a>`,
+`(`+`((a))`×n, deep `(`×n `)`×n) are linear. Prism is also quadratic on `<!DOCTYPE x [(`
+(last row) and `"(<a `.
 
 Prism is quadratic (or worse) on the first eight: an expression that can't close (or a tag
 without `>`) is searched again from every `(` or `<`, and an expression swallowing tags
@@ -129,7 +154,10 @@ alone on the same files is 2.25x (3.7 ms against 1.6 ms).
 
 - **Corpus**: no Parser3 code on RosettaCode, none in `test/corpus/github.json`, none on this
   machine (no `.p` files in `/nix/store`, `/usr/share`, `~`): the real-file comparison is Prism's
-  10 fixtures only. The random inputs (pieces with whole Parser3 lines, markup's pieces) carry the
+  10 fixtures only (`test/corpus/parser.txt` says so). The hand-written realistic files of
+  "Speed" (1.6k and 48k characters, not in the repository: not real code) give Prism's tokens
+  too. Long texts, where the memos take effect, come from the long pieces and the suite's "long
+  random input" (both memo plants fail there). The random inputs (pieces with whole Parser3 lines, markup's pieces) carry the
   parity tests. `.p` files of Parser3 projects on GitHub would be the source to add.
 - The speed gate's ratio swings between 0.75 and 2.8 on 955 characters of fixtures; the
   realistic file (1.15x) is the better measure.

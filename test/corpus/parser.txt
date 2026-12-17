@@ -1,0 +1,4 @@
+# No Parser3 code on this machine (no .p files in /nix/store, /usr/share, ~), none on RosettaCode
+# and none in test/corpus/github.json: corpus("parser") is Prism's 10 fixtures. Long texts, where
+# the expression's and strings' memos take effect, come from the long pieces in
+# test/parity/parser-pieces.ts (see docs/languages/parser.md).

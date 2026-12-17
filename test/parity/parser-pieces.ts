@@ -297,6 +297,18 @@ const OWN = [
   "<script>f(1)</script>",
   "&amp;",
   "&#x20;",
+  // long scans, past the 64 steps after which memoized() looks up and records positions (in
+  // texts of 256 characters or more): an unclosed string of one quote before a string of the
+  // other (each quote has a memo of its own), and runs of groups next to one a level deeper
+  // (each expression level has a memo of its own)
+  ...weight(3, '"' + "a".repeat(100), "'" + "b".repeat(100) + "'", "(y)".repeat(90)),
+  "'" + "a".repeat(100),
+  '"' + "b".repeat(100) + '"',
+  "((x))".repeat(30),
+  "(" + '"' + "a".repeat(100) + "'" + "b".repeat(100) + "'" + "c".repeat(100) + ")",
+  "(" + "'" + "a".repeat(100) + '"' + "b".repeat(100) + '"' + "c".repeat(100) + ")",
+  "((" + "(y)".repeat(90) + "((x)))",
+  "(((" + "(y)".repeat(90) + "((x)))",
   // whole lines
   "@main[]\n$a[^table::create{a}]\n^if($a){^a.menu{$.b}}\n",
   "@CLASS\nfoo\n\n@USE\nbar.p\n",
