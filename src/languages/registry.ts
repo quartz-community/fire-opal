@@ -269,6 +269,7 @@ import { definition as lang_scala } from "./scala";
 import { definition as lang_smarty } from "./smarty";
 import { definition as lang_soy } from "./soy";
 import { definition as lang_stata } from "./stata";
+import { definition as lang_t4_cs } from "./t4-cs";
 import { definition as lang_twig } from "./twig";
 import { definition as lang_arduino } from "./arduino";
 import { definition as lang_chaiscript } from "./chaiscript";
@@ -543,6 +544,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["smarty"], definition: lang_smarty },
   { names: ["soy"], definition: lang_soy },
   { names: ["stata"], definition: lang_stata },
+  { names: ["t4-cs", "t4"], definition: lang_t4_cs },
   { names: ["twig"], definition: lang_twig },
   { names: ["arduino", "ino"], definition: lang_arduino },
   { names: ["chaiscript"], definition: lang_chaiscript },
