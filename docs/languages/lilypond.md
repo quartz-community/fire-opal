@@ -38,7 +38,8 @@ Greedy: `embedded-scheme`, `string`, and `embedded-lilypond` inside Scheme.
 - `embedded-lilypond` `#\{[\s\S]*?#\}` (greedy) inside Scheme, with `punctuation` `^#\{|#\}$`
   and the rest as LilyPond (`language-lilypond`).
 - `class-name` `(\\new\s+)[\w-]+`: case-sensitive, no `\b` after `\new` (so `\newStaff` has none).
-- `keyword` `\\[a-z][-\w]*` with `i` but no `u`: ASCII letters only (`\é` is none).
+- `keyword` `\\[a-z][-\w]*` with `i` but no `u`: ASCII letters only (`\é` is none, and neither
+  is `\K` with U+212A KELVIN SIGN or `\ſ`, which fold to `k`/`s` only with `u`).
 - `operator` `[=|]|<<|>>`.
 - `punctuation`: `(^|[a-z\d])` (lower case only, no `i` flag; `^` is the fragment's start) before
   an articulation `'+|,+|[_^]?-[_^]?(?:[-+^!>._]|(?=\d))|[_^]\.?|[.!]`, tried before the other
@@ -81,13 +82,21 @@ and checked with `cmp`), and `test/parity/lilypond.test.ts` run:
 | `;` in an expression ending only at `\n` (line terminators)                         | random tokens with other whitespace, long random tokens |
 | memo: a unit start recording only the depth after it                                | long random tokens                                      |
 | last-run cache keyed by length instead of the text                                  | `embedded-scheme[0]`, random tokens                     |
+| keyword `[a-z]` taking U+212A KELVIN SIGN and U+017F LONG S (`u`-flag folding)      | `keyword[0]`, random tokens (all kinds)                 |
+
+The Kelvin/long-s plant came from a review: it survived until the pieces `\Key`, `\K`, `\ſ`
+and `\ſet` (Kelvin sign and long s after a backslash) were added; the code was already
+ASCII-only.
 
 A first attempt at the dash bug (no give-back when a digit doesn't follow) was equivalent: the
 fall-through to the class gives the same end. Replaced by the one above.
 
 ## Growth
 
-The growth search (`check-language`) reported nothing in the final run (0 of 575 inputs). An
+The growth search (`check-language`) reported nothing in the final run (0 of 578 inputs). A
+review run flagged `"s"#"` repeated as REVIEW (ours 9.2x for 4x the text, 6 ms at 16k
+characters); the reviewer measured it from `dist/` (CPU time, best of 5): 4.5 ms at 64k, 38.4 ms
+at 256k, 160.6 ms at 1M, about 4x per 4x, so linear (Prism: 39.6, 107.2, 224.1 ms). An
 earlier run flagged a dozen units at 5 to 7 ms (16k characters): measured again from `dist/` at
 16k to 1M characters, all of them grow ~4x per 4x (some 5x to 7x at 256k → 1M, from map growth
 and GC); `#1` repeated was the run memo described above, fixed.
@@ -113,16 +122,21 @@ jobs running):
 | `" #("`   | 7.1 / 115.5 / 1831.7  | 0.3 / 1.8 / 11.1    |
 | ` #(#{ "` | 6.3 / 95.3 / 1240.5   | 0.5 / 1.9 / 8.6     |
 
-These units are in `test/parity/lilypond.test.ts` (`growth`). Other probed units (`"%`, `% "`,
-`" #`, `"=#`, ` #"`, `" #"`, `%{"`, `"%{`, ` #"\`, `" #{`, ` #{"`, `"% "⏎`, ` #"a" "`, `=#"""`,
-`"; ⏎ #(`, ` #(a "%`, ` #a" "`, ` #( #{ %{ #}`, ` #(#{ #} (`, ` #"\⏎`) are linear in both
-(ours checked to 1M characters). No superlinear case is recorded: none was found where ours
-grows faster than linear.
+Prism is also quadratic on unclosed block comments (`%{ ` repeated: its lazy `[\s\S]*?%\}`
+scans to the end from every `%{`): reviewer's measurements, Prism 1026 ms at 64k, 5965 ms at
+256k, 110 s at 1M; ours 6.3, 46.7 and 184 ms.
+
+These units, and `%{ `, are in `test/parity/lilypond.test.ts` (`growth`). Other probed units
+(`"%`, `% "`, `" #`, `"=#`, ` #"`, `" #"`, `%{"`, `"%{`, ` #"\`, `" #{`, ` #{"`, `"% "⏎`,
+` #"a" "`, `=#"""`, `"; ⏎ #(`, ` #(a "%`, ` #a" "`, ` #( #{ %{ #}`, ` #(#{ #} (`, ` #"\⏎`) are
+linear in both (ours checked to 1M characters). No superlinear case is recorded: none was found
+where ours grows faster than linear.
 
 ## Speed
 
-From `check-language` (147 corpus files, 555k characters), the final run: warm ours 44.6 ms,
-Prism 28.9 ms (1.54x); cold ours 120.9 ms, Prism 56.6 ms. (Earlier runs: 1.45x, 1.49x.)
+From `check-language` (147 corpus files, 555k characters), the final run: warm ours 38.1 ms,
+Prism 26.8 ms (1.42x); cold ours 100.5 ms, Prism 47.6 ms. (Earlier runs: 1.50x, 1.54x, 1.45x,
+1.49x.)
 
 ## For a reviewer
 

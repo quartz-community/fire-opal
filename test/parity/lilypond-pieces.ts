@@ -135,6 +135,11 @@ export const PIECES = [
   "\\a-b_c",
   "\\a",
   "\\é",
+  // Kelvin sign and long s fold to k/s only with the `u` flag: not keywords in Prism
+  "\\\u212aey",
+  "\\\u212a",
+  "\\\u017f",
+  "\\\u017fet",
   "\\1",
   "\\-",
   "\\\\",

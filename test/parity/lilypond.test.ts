@@ -32,5 +32,7 @@ describe("LilyPond: tokenizing time grows linearly", () => {
     // strings whose quotes are escaped: each string scanned to the end
     "unclosed strings with escaped quotes": '"\\',
     "escaped quotes": '\\"',
+    // unclosed block comments: Prism's lazy `[\s\S]*?%\}` scans to the end from every `%{`
+    "unclosed block comments": "%{ ",
   });
 });
