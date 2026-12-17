@@ -96,6 +96,7 @@ import { definition as lang_nix } from "./nix";
 import { definition as lang_nsis } from "./nsis";
 import { definition as lang_ocaml } from "./ocaml";
 import { definition as lang_odin } from "./odin";
+import { definition as lang_openqasm } from "./openqasm";
 import { definition as lang_oz } from "./oz";
 import { definition as lang_parigp } from "./parigp";
 import { definition as lang_pascal } from "./pascal";
@@ -321,6 +322,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["nsis"], definition: lang_nsis },
   { names: ["ocaml"], definition: lang_ocaml },
   { names: ["odin"], definition: lang_odin },
+  { names: ["openqasm", "qasm"], definition: lang_openqasm },
   { names: ["oz"], definition: lang_oz },
   { names: ["parigp"], definition: lang_parigp },
   { names: ["pascal", "objectpascal"], definition: lang_pascal },
