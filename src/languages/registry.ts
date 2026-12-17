@@ -155,6 +155,7 @@ import { definition as lang_idris } from "./idris";
 import { definition as lang_java } from "./java";
 import { definition as lang_jolie } from "./jolie";
 import { definition as lang_json5 } from "./json5";
+import { definition as lang_jsonp } from "./jsonp";
 import { definition as lang_kotlin } from "./kotlin";
 import { definition as lang_less } from "./less";
 import { definition as lang_lilypond } from "./lilypond";
@@ -373,6 +374,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["java"], definition: lang_java },
   { names: ["jolie"], definition: lang_jolie },
   { names: ["json5"], definition: lang_json5 },
+  { names: ["jsonp"], definition: lang_jsonp },
   { names: ["kotlin", "kt", "kts"], definition: lang_kotlin },
   { names: ["less"], definition: lang_less },
   { names: ["lilypond", "ly"], definition: lang_lilypond },
