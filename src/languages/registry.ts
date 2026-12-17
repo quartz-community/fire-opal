@@ -68,6 +68,7 @@ import { definition as lang_cpp } from "./cpp";
 import { definition as lang_crystal } from "./crystal";
 import { definition as lang_glsl } from "./glsl";
 import { definition as lang_handlebars } from "./handlebars";
+import { definition as lang_hlsl } from "./hlsl";
 import { definition as lang_objectivec } from "./objectivec";
 import { definition as lang_php } from "./php";
 import { definition as lang_scala } from "./scala";
@@ -140,6 +141,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["crystal"], definition: lang_crystal },
   { names: ["glsl"], definition: lang_glsl },
   { names: ["handlebars", "hbs", "mustache"], definition: lang_handlebars },
+  { names: ["hlsl"], definition: lang_hlsl },
   { names: ["objectivec", "objc"], definition: lang_objectivec },
   { names: ["php"], definition: lang_php },
   { names: ["scala"], definition: lang_scala },
