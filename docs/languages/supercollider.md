@@ -50,6 +50,21 @@ Each planted alone from a saved copy (restored with `cp`); every one was caught:
 | label accepts an upper-case first letter (case)                     | 6            |
 | `[sb]{1,4}` takes five                                              | 5            |
 
+A review planted two more that survived at first, both on upper-case number letters: `0X` as a
+hex prefix and `R` as a radix marker. Prism's regex has `0x`, `r`, `[sb]`, `pi` and `inf` in
+lower case only (`0X1F`, `16RFF`, `1S`, `1PI` are plain text; `INF`, `PI` are class names), but
+no piece put an upper-case `X`, `R`, `S`, `B` or `PI` after digits. The matchers were already
+right; the pieces now include `0`, `0X1F`, `16RFF`, `1S`, `1SB`, `1PI`, `INF` and the bare
+letters, and each of these is caught (5 failed tests each): `0X` hex prefix, upper-case radix
+`R`, upper-case `S`/`B` (in both the first-letter check and the `{1,4}` loop; widening only the
+first-letter check is equivalent, as the loop then takes none and `\b` fails between the digit
+and the letter), upper-case `PI` suffix.
+
+Two plants are equivalent and were not counted: advancing the block-comment search by `q + 2`
+instead of `q + 1` after a failed `/*` at `q` (`q + 1` is its `*`, where no opener starts), and
+one memo for string and symbol bodies (their start positions follow different quote
+characters, so the keys never meet).
+
 ## Growth
 
 `scripts/check-language.ts` growth search: the first run flagged 6 of 588 inputs, all one
@@ -58,7 +73,11 @@ on 8 ms timings (noise: its matcher-call count is linear, 1,334 per matcher at 4
 16k). A later run at a load average of ~30 flagged a dozen more inputs at 8-11x on 5-6 ms
 timings (`;]`, `@*`, `_x)`, …: Prism grows as much on most of them); none of them involves a
 scan longer than its own token. The final run flagged `{1.x$'` (10.2x, 11 ms) and `a""` (9.6x,
-5 ms); by hand, 4k / 16k / 64k: 3.8 / 2.9 / 16.5 ms and 1.3 / 3.2 / 17.5 ms, linear.
+5 ms); by hand, 4k / 16k / 64k: 3.8 / 2.9 / 16.5 ms and 1.3 / 3.2 / 17.5 ms, linear. After the review
+(609 inputs with the new pieces) it flagged only members of the `$"` cascade: `$"` (ours 17.5x,
+4,293 ms; Prism 47.4x, 22,014 ms), `<$"` (18.5x, 2,089 ms; Prism 44.9x, 9,492 ms), `$"<<<`
+(18.7x, 732 ms; Prism 44.5x, 3,456 ms) and `$"` before a line of real code (15.1x, 18 ms;
+Prism 33.6x, 99 ms).
 
 **Known quadratic, as in Prism: `$"` (and `"$`) repeated.** Strings `"$"` are found first; then
 each char `$"` overlaps the next string, swallows it, and the rematch of `comment`/`string`
@@ -72,6 +91,19 @@ fixing it needs a change to the engine (or a single-pass stage), not to this lan
 | ---- | ------------------------ | ------------------- |
 | `$"` | 310 / 5,250 / 89,000     | 819 / 44,700        |
 | `"$` | 250 / 4,750 / 100,900    | 768 / 39,900        |
+
+The same cascade with other openers mixed in (found in review; repeated, best of two, ms, at a
+load average of ~7; Prism once, its 4k / 16k from the review except `$"'`). Prism is far worse
+on each (its `/*` mixes about 16x per doubling, roughly quartic), and ours is quadratic in
+matcher calls for the same reason as `$"` above:
+
+| Unit   | Ours 4k / 16k | Prism                                   |
+| ------ | ------------- | --------------------------------------- |
+| `"'$`  | 139 / 2,018   | 892 / 24,318 (4k / 16k)                 |
+| `'$"`  | 111 / 1,970   | 540 / 21,214 (4k / 16k)                 |
+| `$"'`  | 205 / 2,288   | 496 / 10,527 (4k / 16k)                 |
+| `$"/*` | 76 / 1,285    | 1,100 / 13,300 / 220,000 (1k / 2k / 4k) |
+| `/*$"` | 72 / 1,263    | 800 / 13,300 / 199,000 (1k / 2k / 4k)   |
 
 Other cascades probed by hand (repeated, best of three, ms; measured while other tests ran):
 
@@ -95,10 +127,11 @@ are linear in both.
 
 ## Speed
 
-`scripts/check-language.ts supercollider` (195 files, 990k characters), final run:
-`{"coldMs":{"ours":132.5,"prism":76.8},"warmMs":{"ours":74.6,"prism":40.5},"warmRatio":1.84}`.
-The machine was busy (load average 20-30) and the ratio moved between runs: 1.53 in an earlier
-check-language run, 1.24 with `scripts/compare-speed.ts` alone.
+`scripts/check-language.ts supercollider` (195 files, 990k characters), final run (after the
+review, load average ~7):
+`{"coldMs":{"ours":74.7,"prism":38.6},"warmMs":{"ours":39.7,"prism":27},"warmRatio":1.47}`.
+Earlier runs on a busier machine (load average 20-30) gave 1.84 and 1.53, and 1.24 with
+`scripts/compare-speed.ts` alone.
 
 The first measurement was 2.28: string and symbol bodies were scanned one character per
 `memoized` step; they now jump from backslash to backslash by lookup.
@@ -109,4 +142,5 @@ The first measurement was 2.28: string and symbol bodies were scanned one charac
   `supercollider/tests/sc3-plugins.scd` (the other `.scd` files in `/nix/store` are scdoc man
   pages, not SuperCollider). The corpus is 63 RosettaCode solutions, 120 GitHub files and
   Prism's fixtures (195 files, ~1M characters).
-- The `$"` cascade above is the one superlinear input; it is Prism's own algorithm.
+- The `$"` cascade above (with its mixes `"'$`, `'$"`, `$"'`, `$"/*`, `/*$"`) is the one
+  superlinear family; it is Prism's own algorithm, and Prism is slower on every member.
