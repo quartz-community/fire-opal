@@ -66,6 +66,10 @@ export const PIECES = [
   "GRAPH",
   "graph",
   "graphs",
+  // İ (U+0130) lower-cases to i in full Unicode, not with `i` without `u`
+  "prefİx",
+  "PREFİX",
+  "İ",
   "true",
   "false",
   "trueish",
@@ -114,6 +118,11 @@ export const PIECES = [
   "<a\\u00e9>",
   "<a\\U0001F600>",
   "<a\\u00g>",
+  // \U needs eight hex digits: with four, what follows must be URL characters to close it
+  "<\\U1234>",
+  "<a\\U0001>",
+  "<\\U0001F60>",
+  "<\\u12>",
   "<a\\x>",
   "<a{",
   "<a|b>",
@@ -123,6 +132,9 @@ export const PIECES = [
   "<\u007f>",
   "<é>",
   "<#me>",
+  // a greedy match searched again from one position before the cached search, matching there
+  "<'>''",
+  '<">""',
   "\\",
   "\\u",
   "\\U",

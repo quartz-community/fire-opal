@@ -55,18 +55,27 @@ space, control character (U+007F is allowed), `"{}|^`or backtick inside; a`\` on
 Each bug was planted alone in a copy of `turtle.ts`, the suite (`test/parity/turtle.test.ts`) run,
 and the file restored from the copy (`cp`, compared with `cmp`):
 
-| Bug                                                                                   | Caught by                                                              |
-| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| multiline-string closes on the last three of four quotes (backtracking)               | `multiline-string[0]`, random tokens (all kinds), `trig`               |
-| number: the character before the fragment ignored for `\b` (lookbehind edge)          | `number[0]`                                                            |
-| string: only `\n` after `\` fails, not U+2028/U+2029/`\r` (escape rule)               | `string[0]`, random tokens                                             |
-| string: U+2028 ends a string like `\n` (line-terminator rule)                         | `string[0]`, random tokens                                             |
-| function: µ (U+00B5) not folded into `[\xC0-\uFFFD]` (case folding without `u`)       | `function[0]`, random tokens                                           |
-| function: U+00B7 allowed as the prefix's first character (lookahead)                  | `function[0]`, random tokens                                           |
-| the last-answer cache reused past the match's start (`from <= index + length`)        | random tokens, long random input, `trig`                               |
-| one memo for both triple-quote kinds                                                  | random tokens (all kinds); needed the long pieces (see below)          |
-| one memo for both single-line quote kinds                                             | random tokens (all kinds); needed the long one-line pieces (see below) |
-| the triple-quote memo also records the position after the stop with the stop's result | not caught (see below)                                                 |
+| Bug                                                                                   | Caught by                                                                    |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| multiline-string closes on the last three of four quotes (backtracking)               | `multiline-string[0]`, random tokens (all kinds), `trig`                     |
+| number: the character before the fragment ignored for `\b` (lookbehind edge)          | `number[0]`                                                                  |
+| string: only `\n` after `\` fails, not U+2028/U+2029/`\r` (escape rule)               | `string[0]`, random tokens                                                   |
+| string: U+2028 ends a string like `\n` (line-terminator rule)                         | `string[0]`, random tokens                                                   |
+| function: µ (U+00B5) not folded into `[\xC0-\uFFFD]` (case folding without `u`)       | `function[0]`, random tokens                                                 |
+| function: U+00B7 allowed as the prefix's first character (lookahead)                  | `function[0]`, random tokens                                                 |
+| the last-answer cache reused past the match's start (`from <= index + length`)        | random tokens, long random input, `trig`                                     |
+| one memo for both triple-quote kinds                                                  | random tokens (all kinds); needed the long pieces (see below)                |
+| one memo for both single-line quote kinds                                             | random tokens (all kinds); needed the long one-line pieces (see below)       |
+| the triple-quote memo also records the position after the stop with the stop's result | not caught (see below)                                                       |
+| keyword[1]: letters folded with `toLowerCase` (full Unicode) instead of ASCII only    | `keyword[1]`, random tokens; needed `prefİx` (İ, U+0130, lower-cases to `i`) |
+| url: `\U` with four hex digits instead of eight                                       | `url[0]`, random tokens; needed `<\U1234>`, `<a\U0001>`                      |
+| the last-answer cache reused for a search from one position before its start          | random tokens, long random input; needed `<'>''` (see below)                 |
+
+The last three survived a review at first and are caught with the pieces named. The
+last-answer one needs a greedy pattern searched again from one position before its cached
+search, with its match starting at that very position (`<'>''`: the url swallows the first `'`
+of a string, and `string` is searched again from the `'` right after the url, one before the
+`''` it found before).
 
 The two shared-memo bugs survived at first: memos only act on texts of 256+ characters and scans
 of 65+ steps, and the random lines were short. Pieces of long lines with one quote kind over a
@@ -97,16 +106,30 @@ Fixed (linear; in `test/parity/turtle.test.ts`'s `growth` block, all quadratic i
 Recorded (quadratic in Prism too: its own rematch cascade; each greedy match swallows a token,
 the earlier greedy types are tried again, and their next matches swallow the next):
 
-| Unit                      | 16k: ours / Prism | 32k: ours / Prism    |
-| ------------------------- | ----------------- | -------------------- |
-| `"""'`                    | 518 ms / 3,774 ms | 3,405 ms / 32,280 ms |
-| `'''"`                    | 618 ms / 4,274 ms | 3,495 ms / 29,196 ms |
-| `"'''`                    | 516 ms / 3,875 ms | 3,386 ms / 27,289 ms |
-| `'"""`                    | 514 ms / 3,624 ms | 3,014 ms / 28,197 ms |
-| `"""a'`                   | 338 ms / 2,353 ms | 1,834 ms / 18,723 ms |
-| `<a"b>"""a"b""c"""`       | 383 ms / 2,490 ms | 1,573 ms / 18,065 ms |
-| `<a"b>\t"""x""`           | 215 ms / 1,212 ms | 838 ms / 9,327 ms    |
-| `<#me>"x\'''#c` + `\n'''` | 415 ms / 182 ms   | 1,691 ms / 702 ms    |
+| Unit                      | 16k: ours / Prism   | 32k: ours / Prism     |
+| ------------------------- | ------------------- | --------------------- |
+| `"""'`                    | 518 ms / 3,774 ms   | 3,405 ms / 32,280 ms  |
+| `'''"`                    | 618 ms / 4,274 ms   | 3,495 ms / 29,196 ms  |
+| `"'''`                    | 516 ms / 3,875 ms   | 3,386 ms / 27,289 ms  |
+| `'"""`                    | 514 ms / 3,624 ms   | 3,014 ms / 28,197 ms  |
+| `"""a'`                   | 338 ms / 2,353 ms   | 1,834 ms / 18,723 ms  |
+| `<a"b>"""a"b""c"""`       | 383 ms / 2,490 ms   | 1,573 ms / 18,065 ms  |
+| `<a"b>\t"""x""`           | 215 ms / 1,212 ms   | 838 ms / 9,327 ms     |
+| `<#me>"x\'''#c` + `\n'''` | 415 ms / 182 ms     | 1,691 ms / 702 ms     |
+| `<'''>`                   | 1,480 ms / 9,250 ms | 8,229 ms / 58,659 ms  |
+| `"<'''`                   | 284 ms / 2,864 ms   | 1,977 ms / 21,537 ms  |
+| `'''">`                   | 313 ms / 3,167 ms   | 2,412 ms / 22,029 ms  |
+| `x:'"""`                  | 234 ms / 2,515 ms   | 1,666 ms / 15,594 ms  |
+| `'''\"""`                 | 819 ms / 17,310 ms  | 4,658 ms / 143,680 ms |
+| `\"""'''`                 | 827 ms / 21,560 ms  | 6,264 ms / 146,882 ms |
+
+The last six (measured later, same way) are the same cascade with the url opener (`<'''>`: `'`
+is a URL character, so each url `<'''>` overlaps the triple-quoted string `'''><'''` found
+before it and swallows it; its 4x ratio, 16x to 27x by run, is above the others', but Prism's
+is higher still, about 17x to 36x) or another character between the two quote kinds (`\`, `x:`,
+`>`). The growth search (pairs and random triples of quotes, `\`, `#`, `<`, `>`, `:`, …) finds
+many more units of one triple-quote kind mixed with a quote of the other kind, all quadratic in
+Prism too and slower there (Prism 25x–58x per 4x, ours 14x–20x).
 
 (tsx, source build, single runs.) `check-language`'s growth search reports three more of the same
 kind (triple quotes of one kind around quotes of the other), at 16k: `'''a''''a\'b'''` ours
@@ -121,10 +144,18 @@ quadratic in both, but ours is about 2.4x slower than Prism there: 7 million cal
 answer (`lastAnswer`: a search from a later start up to the last match's index has the same
 answer), which saves about a fifth there.
 
+With the pieces `<'>''` and `<">""` (added for a planted bug), `check-language`'s growth search
+reports the same cascade with single-line strings and the url opener, at 16k: `<'>''` ours 18.2x
+2,204 ms, Prism 61.9x 41,107 ms; `:b<'>''` ours 20.8x 1,556 ms, Prism 56.9x 20,306 ms;
+`<'>''<a\u00g>"` ours 17.5x 148 ms, Prism 55.1x 1,603 ms (each url `<'>` swallows the opening
+`'` of the string `'><'` found before it, and `string` finds the next one). Two more of the
+triple-quote kind: `x:\,"""a\"` ours 17.8x 314 ms, Prism 35.8x 2,206 ms; `'"""x""` ours 18.8x
+205 ms, Prism 37.3x 1,322 ms.
+
 ## Speed
 
 `check-language` (106 files, 2.0 M characters): warm ours 102.4 ms, Prism 87.8 ms (1.17x); cold
-171.5 ms vs 129.5 ms (an earlier run: warm 95.5 vs 84.5 ms, 1.13x).
+171.5 ms vs 129.5 ms (an earlier run: warm 95.5 vs 84.5 ms, 1.13x; after the review: warm 95 vs 81 ms, 1.17x).
 
 ## Corpus
 
