@@ -224,6 +224,12 @@ export const PIECES = [
   '"t": ',
   '"":u',
   '"a\nb":c',
+  // `":` inside a link modifier: the modifiers are taken greedily, so this is one link with
+  // modifier `{a":b c}` (fewest-first would give the link `"{a":b`)
+  '"{a":b c}d":e',
+  '"(a":b c)d":e',
+  '"[a":b c]d":e',
+  '"(x)[a":b]{c}d":e',
   '":',
   '"t',
   'x":y',
@@ -293,6 +299,15 @@ export const PIECES = [
   '<a b="c',
   "<a b='",
   "<a b",
+  // long values of either quote over the same text (scans past 64 steps on texts of 256 or
+  // more characters record their positions per quote kind): `'…<c d="…'z>"/>` is one value of
+  // `<a b='…'`, then `<c d="…'z>"` is a tag of its own
+  "<a b='" + "y".repeat(80) + '<c d="' + "y".repeat(80) + "'z>\"/>" + "x".repeat(120),
+  '<a b="' + "y".repeat(80) + "<c d='" + "y".repeat(80) + "\"z>'/>" + "x".repeat(120),
+  "<a b='" + "y".repeat(80),
+  '<c d="' + "y".repeat(80),
+  "'z>\"/>",
+  "\"z>'/>",
   "<a ",
   "</",
   '<p style="color:red">',

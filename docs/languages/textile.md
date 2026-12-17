@@ -74,18 +74,21 @@ bodies exclude only `\n`: a `\r` or U+2028 can be inside a modifier.
 Each was planted alone in a copy of the module (`cp`) and the suite run
 (`test/parity/textile.test.ts`); all were caught, then the file was restored from the copy:
 
-| Bug                                                                   | Caught by                                                 |
-| --------------------------------------------------------------------- | --------------------------------------------------------- |
-| backtracking: `image` doesn't give modifier units back (`![a]!`)      | `image[0]`, `image > source[0]` (each copy), random input |
-| backtracking: inline content doesn't give modifiers back              | `inline[0]`, `bold[0]`, `italic[0]`, … (10 tests)         |
-| backtracking: `link` doesn't give modifiers back                      | `link[0]` (each copy), random input                       |
-| lookbehind edge: `inline`'s lookbehind character may be before `from` | `inline[0]` (each copy)                                   |
-| lookbehind edge: `table` > `modifier` skips only `\r` of `\|\r\n`     | `table > modifier[0]`, random input (with whitespace)     |
-| escape rule: `tag`'s quoted values without backslash escapes          | `tag[0]`, random and long random input                    |
-| line terminators: memoized inline close scan stops only at `\n`       | `inline[0]` (each copy), random input                     |
-| line terminators: `bold`/`italic`/… content stops only at `\n`        | `bold[0]`, `italic[0]`, `cite[0]`, `code[0]`, …           |
-| line terminators: `phrase` doesn't end at `\r\r`                      | `phrase[0]`, random and long random input                 |
-| case folding: `tag` names lower case only (no `i`)                    | `tag[0]`, random input, real files                        |
+| Bug                                                                   | Caught by                                                    |
+| --------------------------------------------------------------------- | ------------------------------------------------------------ |
+| backtracking: `image` doesn't give modifier units back (`![a]!`)      | `image[0]`, `image > source[0]` (each copy), random input    |
+| backtracking: inline content doesn't give modifiers back              | `inline[0]`, `bold[0]`, `italic[0]`, … (10 tests)            |
+| backtracking: `link` doesn't give modifiers back                      | `link[0]` (each copy), random input                          |
+| lookbehind edge: `inline`'s lookbehind character may be before `from` | `inline[0]` (each copy)                                      |
+| lookbehind edge: `table` > `modifier` skips only `\r` of `\|\r\n`     | `table > modifier[0]`, random input (with whitespace)        |
+| escape rule: `tag`'s quoted values without backslash escapes          | `tag[0]`, random and long random input                       |
+| line terminators: memoized inline close scan stops only at `\n`       | `inline[0]` (each copy), random input                        |
+| line terminators: `bold`/`italic`/… content stops only at `\n`        | `bold[0]`, `italic[0]`, `cite[0]`, `code[0]`, …              |
+| line terminators: `phrase` doesn't end at `\r\r`                      | `phrase[0]`, random and long random input                    |
+| case folding: `tag` names lower case only (no `i`)                    | `tag[0]`, random input, real files                           |
+| memo key: `tag`'s quoted-value scans share one memo for `'` and `"`   | random and long random input (`<a b='…<c d="…'z>"/>` pieces) |
+| backtracking: `link` tries modifier units fewest-first                | `link[0]` (each copy), random input (`"{a":b c}d":e` pieces) |
+| backtracking: `link` > `text` tries modifier units fewest-first       | `link > text[0]`, random input, real files                   |
 
 Not caught, and why: `inlineFind`'s two branches for a fragment that ends before its root text
 does (a close that straddles the fragment's end, and a close at the fragment's very end whose
@@ -140,7 +143,7 @@ quadratic in Prism's regexes (not a rematch cascade: Textile's phrase patterns a
 | `<!DOCTYPE <a b="` | 1.9 / 4.9 / 20   | 2.4 / 31 / 431     | same                                                                      |
 | `<?<a b="`         | 0.8 / 1.5 / 4.9  | 0.7 / 7.9 / 114    | same                                                                      |
 
-These are in `test/parity/textile.test.ts` (`growth`). Mixed openers of different greedy types
+These, and `<a b` from the first table, are in `test/parity/textile.test.ts` (`growth`). Mixed openers of different greedy types
 (`<!--<a b="`, `<a b="<!--`, `<a b="-->`, `<a b="?>`, `<a b="</style>`, `<!-- <a b `) are linear
 for both. At 64k / 256k / 1M characters (ours only) every probe above grows about 4x per 4x
 (e.g. `*a* _b ` 80 / 313 / 1,331 ms, `<b>x` 108 / 385 / 1,463 ms, plain `a ` 1.4 / 5.0 / 19 ms).
@@ -148,12 +151,14 @@ for both. At 64k / 256k / 1M characters (ours only) every probe above grows abou
 ## Speed
 
 `scripts/check-language.ts textile` (final run):
-`{"files":161,"chars":1132788,"coldMs":{"ours":173.5,"prism":100.7},"warmMs":{"ours":69.5,"prism":43.3},"warmRatio":1.61}`
-(earlier runs: 1.62, 1.51).
+`{"files":161,"chars":1132788,"coldMs":{"ours":137.2,"prism":82.5},"warmMs":{"ours":50,"prism":33.5},"warmRatio":1.49}`
+(earlier runs: 1.61, 1.62, 1.51).
 Within 2x; Prism's regexes are fast on ordinary prose, and ours allocates a small array of
 modifier ends per opener (inline, link, image).
 
 ## Corpus
 
 161 files: 150 from GitHub (`test/corpus/github.json`) and Prism's 11 fixtures. RosettaCode has no
-Textile, and this machine has no `.textile` files, so there is no `test/corpus/textile.txt`.
+Textile, and this machine has no `.textile` files, so there is no `test/corpus/textile.txt`
+(`check-language` prints that path as its generic label for the corpus; the files come from
+`test/corpus/github.json` and Prism's fixtures).

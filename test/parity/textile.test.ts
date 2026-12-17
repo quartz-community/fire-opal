@@ -37,5 +37,6 @@ describe("textile: tokenizing time grows linearly", () => {
     "unclosed attribute values in <style>": '<style><a b="',
     "unclosed attribute values in CDATA": "<![CDATA[<a b='",
     "unclosed attribute values in a doctype": '<!DOCTYPE <a b="',
+    "unclosed attribute values in a prolog": '<?<a b="',
   });
 });
