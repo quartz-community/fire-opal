@@ -22,21 +22,20 @@ function fixtures(language: string): string[] {
     .map((f) => path.join(dir, f));
 }
 
-/** Files from GitHub repositories (test/corpus/github.json; fetched into .corpus/github). */
+/**
+ * Files from GitHub repositories: those test/corpus/github.json lists for the language (fetched
+ * into .corpus/github), so files dropped from the list are no longer compared on.
+ */
+let githubList: Record<string, Array<{ repo: string; paths: string[] }>> | undefined;
 function github(language: string): string[] {
-  const dir = path.join(root, ".corpus/github", language);
-  if (!fs.existsSync(dir)) return [];
+  githubList ??= JSON.parse(fs.readFileSync(path.join(root, "test/corpus/github.json"), "utf8"));
   const found: string[] = [];
-  const walk = (d: string) => {
-    for (const e of fs
-      .readdirSync(d, { withFileTypes: true })
-      .sort((a, b) => (a.name < b.name ? -1 : 1))) {
-      const p = path.join(d, e.name);
-      if (e.isDirectory()) walk(p);
-      else found.push(p);
+  for (const { repo, paths } of githubList![language] ?? [])
+    for (const p of paths) {
+      const file = path.join(root, ".corpus/github", language, repo, p);
+      if (fs.existsSync(file) && fs.statSync(file).isFile()) found.push(file);
     }
-  };
-  walk(dir);
+  found.sort();
   const step = Math.max(1, Math.ceil(found.length / ROSETTA_MAX));
   return found.filter((_, i) => i % step === 0);
 }
