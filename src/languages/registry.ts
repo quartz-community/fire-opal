@@ -30,6 +30,7 @@ import { definition as lang_editorconfig } from "./editorconfig";
 import { definition as lang_elixir } from "./elixir";
 import { definition as lang_elm } from "./elm";
 import { definition as lang_erlang } from "./erlang";
+import { definition as lang_factor } from "./factor";
 import { definition as lang_fortran } from "./fortran";
 import { definition as lang_gcode } from "./gcode";
 import { definition as lang_gdscript } from "./gdscript";
@@ -195,6 +196,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["elixir"], definition: lang_elixir },
   { names: ["elm"], definition: lang_elm },
   { names: ["erlang"], definition: lang_erlang },
+  { names: ["factor"], definition: lang_factor },
   { names: ["fortran"], definition: lang_fortran },
   { names: ["gcode"], definition: lang_gcode },
   { names: ["gdscript"], definition: lang_gdscript },
