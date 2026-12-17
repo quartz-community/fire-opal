@@ -133,6 +133,11 @@ re-timed (4x to 6x per step up to 256k):
 | `%%<\|..`               | 2.5, 6.6, 25.7, 88 ms     | 0.6, 2.8, 20.2, 83 ms      |
 | `equals(` LF `=====` LF | 1.0, 2.7, 16.5, 75 ms     | 0.3, 0.6, 5.3, 34 ms       |
 
+The final run (load average 27) flagged `-/!` (9.9x) and LF `!include x` LF LF
+`repeat while (more?) is (yes)` LF (16.3x); re-timed: 10.4, 8.8, 43.6, 197 ms (Prism 4.8, 4.7,
+25.8, 195 ms) and 5.7, 9.3, 20.1, 70 ms (Prism 1.0, 1.0, 6.2, 31 ms), linear. Each run on this
+machine flags a different handful near the 8x line; none has held up when re-timed.
+
 `<-[` LF `skinparam ` is quadratic in Prism (`text`'s scan to the end from each `[`) and is a
 growth test too. The second is linear but about 7 times slower than Prism: one
 divider per two lines leaves a fragment per line, and each of the patterns that aren't greedy
