@@ -35668,5 +35668,1214 @@
         "PROJECT_LANG_1.Po"
       ]
     }
+  ],
+  "abnf": [
+    {
+      "repo": "seanpm2001/SNU_2D_ProgrammingTools_IDE_ABNF",
+      "sha": "ee28a3c1443773e04487b943b17565dc7a8023b1",
+      "paths": [
+        "LICENSE-GPL.abnf",
+        "LICENSE-GPL3.abnf",
+        "LICENSE.abnf",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.abnf",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.abnf",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.abnf",
+        "OldVersions/PROJECT_LANGUAGE/ABNF/PROJECT_LANG_1_V1.abnf",
+        "PROJECT_LANG_1.abnf"
+      ]
+    },
+    {
+      "repo": "seanpm2001/Learn-ABNF",
+      "sha": "6b958771ad4acec4654e3e4de888bdf5140ff0c9",
+      "paths": [
+        "LICENSE-GPL.abnf",
+        "LICENSE-GPL3.abnf",
+        "LICENSE.abnf",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.abnf",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.abnf",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.abnf",
+        "OldVersions/PROJECT_LANGUAGE/ABNF/PROJECT_LANG_1_V1.abnf",
+        "PROJECT_LANG_1.abnf"
+      ]
+    },
+    {
+      "repo": "dhall-lang/dhall-lang",
+      "sha": "56b0997a4800bfc815ea221529a6bb2bfd6723dc",
+      "paths": ["standard/dhall.abnf"]
+    },
+    {
+      "repo": "sile-typesetter/sile",
+      "sha": "d07956942c26b56625c92cdcc46f3124efb54db8",
+      "paths": ["sil.abnf"]
+    },
+    {
+      "repo": "taocpp/PEGTL",
+      "sha": "0b42bafc51e0961cfa8aea7f87b8eb4305ce1cae",
+      "paths": ["src/example/abnf.abnf"]
+    },
+    {
+      "repo": "pelletier/go-toml",
+      "sha": "686c980c47581bf19b6119b60e9a59f2aed04170",
+      "paths": ["toml.abnf"]
+    },
+    {
+      "repo": "unicode-org/message-format-wg",
+      "sha": "f7de92a0593b2700e57bddc28233f17ea0876549",
+      "paths": ["spec/message.abnf"]
+    },
+    {
+      "repo": "httpwg/http-core",
+      "sha": "bde37f634681bd5462568b73aa722af9c9a3ef5e",
+      "paths": [
+        "bap/core.abnf",
+        "httpbis.abnf",
+        "preRFC723x/13/httpbis.abnf",
+        "preRFC723x/14/httpbis.abnf",
+        "preRFC723x/15/httpbis.abnf",
+        "preRFC723x/16/httpbis.abnf",
+        "preRFC723x/17/httpbis.abnf",
+        "preRFC723x/18/httpbis.abnf",
+        "preRFC723x/19/httpbis.abnf",
+        "preRFC723x/20/httpbis.abnf"
+      ]
+    },
+    {
+      "repo": "jdegre/5GC_APIs",
+      "sha": "117674b61cd9ae4f68f5b5f91ec63686b8930cab",
+      "paths": [
+        "TS29500_CustomHeaders.abnf",
+        "TS29502_CustomHeaders.abnf",
+        "TS29504_CustomHeaders.abnf",
+        "TS29573_CustomHeaders.abnf"
+      ]
+    },
+    {
+      "repo": "katef/kgt",
+      "sha": "ca4917ff5b110969a4aa88dfed687b463652f6e4",
+      "paths": [
+        "examples/abnf.abnf",
+        "examples/datetime.abnf",
+        "examples/irc.abnf",
+        "examples/postal.abnf",
+        "examples/utf8.abnf"
+      ]
+    },
+    {
+      "repo": "acl2/acl2",
+      "sha": "8d13819d0b7ed81bdf693a039e41d1d387b0c3ba",
+      "paths": [
+        "books/kestrel/acl2pl/grammar.abnf",
+        "books/kestrel/c/syntax/grammar/comments.abnf",
+        "books/kestrel/c/syntax/grammar/expressions-c23-gcc.abnf",
+        "books/kestrel/c/syntax/grammar/floating-constants-c23-nogcc.abnf",
+        "books/kestrel/c/syntax/grammar/integer-constants-c23.abnf",
+        "books/kestrel/c/syntax/grammar/keywords-c23-noext.abnf",
+        "books/kestrel/c/syntax/grammar/preprocessing-expressions-c17.abnf",
+        "books/kestrel/c/syntax/grammar/simple-escapes-ext.abnf",
+        "books/kestrel/java/language/lexical-grammar.abnf",
+        "books/projects/abnf/examples/imap.abnf"
+      ]
+    },
+    {
+      "repo": "flintlang/flint",
+      "sha": "85a04c6b71c500f991d2987f7aad4e501b5521b5",
+      "paths": ["docs/grammar.abnf", "docs/grammar_ide.abnf", "docs/testing_dsl.abnf"]
+    },
+    {
+      "repo": "FamilySearch/GEDCOM",
+      "sha": "8d3e31181d9a3996631ec374fc0816e96e7de591",
+      "paths": ["extracted-files/grammar.abnf"]
+    },
+    {
+      "repo": "chenyufeng1991/BaiduMap-TrafficAssistant",
+      "sha": "41c066eb907b0cab38e56c3aea5ed33d76d102e8",
+      "paths": ["assets/grammar_sample.abnf", "assets/wake_grammar_sample.abnf"]
+    },
+    {
+      "repo": "processone/xmpp",
+      "sha": "23c8c3f35791b07f33fe7b66158beed71c2aaa12",
+      "paths": ["c_src/lang.abnf", "c_src/uri.abnf", "c_src/utf8.abnf"]
+    },
+    {
+      "repo": "fjolnir/Tranquil",
+      "sha": "b128479bace934c5cc17b0dfd15598463b04acf1",
+      "paths": ["Docs/UnusedOld/tranquil.abnf"]
+    },
+    {
+      "repo": "seagreen/Son",
+      "sha": "f52c54d810b3d711aa94c71b7069aeb9bc83cca6",
+      "paths": ["json.abnf"]
+    },
+    {
+      "repo": "emiliaprotocol/emilia-protocol",
+      "sha": "611483bcca01da8c127dc5c9db588c67db11db51",
+      "paths": ["caid/spec/caid.abnf"]
+    },
+    {
+      "repo": "build-trust/did",
+      "sha": "02ae01ce06d831d9a601e3b57557286332bda329",
+      "paths": ["did.abnf"]
+    },
+    {
+      "repo": "mojo-lang/mojo",
+      "sha": "c7e1f59d3d161c1984c4156b7c52ab34d47799e6",
+      "paths": ["abnf/mojo-template.abnf", "abnf/mojo.abnf"]
+    },
+    {
+      "repo": "w3c-cg/cogai",
+      "sha": "b3c19fbc7eda227553c08f77b1d0e2a67c05da1d",
+      "paths": ["grammar/chunks.abnf"]
+    },
+    {
+      "repo": "Nadrieril/dhall-rust",
+      "sha": "dc305a322bcba491b234dd5ee9f4995f33d543b1",
+      "paths": ["dhall/src/syntax/text/dhall.abnf"]
+    },
+    {
+      "repo": "ubf/ubf",
+      "sha": "c876f684fbd4959548ace1eb1cfc91941f93d377",
+      "paths": [
+        "priv/doc/src/misc-codes/ubf_a.abnf",
+        "priv/doc/src/misc-codes/ubf_b.abnf",
+        "priv/doc/src/misc-codes/ubf_c.abnf"
+      ]
+    },
+    {
+      "repo": "smudgelang/smudge",
+      "sha": "c4f4fc3c7e6344fb0dd39d4679752120c7ff83da",
+      "paths": [
+        "docs/definition/ascii.abnf",
+        "docs/definition/lexer.abnf",
+        "docs/definition/syntax.abnf",
+        "docs/definition/unicode.abnf"
+      ]
+    },
+    {
+      "repo": "vusec/collabfuzz",
+      "sha": "8ccab614a05e71dc2dcd4320fb3288807126d992",
+      "paths": ["docs/protocols.abnf"]
+    },
+    {
+      "repo": "dryruby/ebnf",
+      "sha": "2d26292c12187028cb7a9ac1bdd7a03942d53753",
+      "paths": [
+        "etc/abnf.abnf",
+        "examples/abnf/examples/1star.abnf",
+        "examples/abnf/examples/http.abnf",
+        "examples/abnf/examples/json.abnf",
+        "examples/abnf/examples/postal-address.abnf",
+        "examples/abnf/examples/strs.abnf",
+        "examples/abnf/examples/uri.abnf"
+      ]
+    },
+    {
+      "repo": "Android-L-Porting-Team/Android-L-Mako",
+      "sha": "cef64cfaee6e1b01916321b48f11bbf397444aa9",
+      "paths": [
+        "working/system/usr/srec/en-US/commands.abnf",
+        "working/system/usr/srec/en-US/contacts.abnf"
+      ]
+    },
+    {
+      "repo": "brunoborges/toml-schema",
+      "sha": "60ff76d18698f09499821e331baa6819745c24f6",
+      "paths": ["toml-schema.abnf"]
+    },
+    {
+      "repo": "w3c/rdf-concepts",
+      "sha": "4a2f1d94e3cd035f0c230b482febc08612e68a1c",
+      "paths": [
+        "publication-snapshots/CR-2026-03/iri-grammar.abnf",
+        "publication-snapshots/FPWD/iri-grammar.abnf",
+        "spec/iri-grammar.abnf"
+      ]
+    },
+    {
+      "repo": "CERTCC/SSVC",
+      "sha": "d65fa668eb51c63a090b2b2c4dfa975338b2475a",
+      "paths": [
+        "data/abnf/ssvc_namespace_pattern.abnf",
+        "src/ssvc/utils/ssvc_namespace_pattern.abnf"
+      ]
+    },
+    {
+      "repo": "laowantong/mocodo",
+      "sha": "18b520c69423e8def093eaa3c24c03930e7f13b3",
+      "paths": ["doc/examples/option_syntax_1.abnf", "doc/examples/option_syntax_2.abnf"]
+    },
+    {
+      "repo": "sfx/schema-contrib",
+      "sha": "02cac012a982b40de570f9d5e432b58de54fa24c",
+      "paths": ["resources/date.abnf", "resources/email.abnf", "resources/uri.abnf"]
+    },
+    {
+      "repo": "the-control-group/scim-query-filter-parser-js",
+      "sha": "23ffe716600f6219c96550b676be77e0f1b326c6",
+      "paths": ["grammar.abnf"]
+    },
+    {
+      "repo": "decentralized-identity/did-common-java",
+      "sha": "611d8e29c761d5d23cf929ea7fc650a61da2aa1e",
+      "paths": ["src/main/resources/did.abnf"]
+    },
+    {
+      "repo": "cbor-wg/cddl",
+      "sha": "b7197ee9d176a5c61c49ca6c001e8f756bb8ee39",
+      "paths": ["cddl.abnf"]
+    },
+    {
+      "repo": "MPEGGroup/DASHSchema",
+      "sha": "cc941bd4e2e4fb3ea6c7b1c37d3d5edf2ef3fbfe",
+      "paths": ["DASH.abnf"]
+    },
+    {
+      "repo": "maml-dev/maml.dev",
+      "sha": "abffe559e075e71d048b28efd4c621c3fa1b67f6",
+      "paths": ["spec/v0.1/maml.abnf"]
+    },
+    {
+      "repo": "jaystack/odata-v4-parser",
+      "sha": "41764a43fb5cc412810917707621be30bae686f8",
+      "paths": ["odata-v4-aggregation.abnf", "odata-v4.abnf"]
+    },
+    {
+      "repo": "SwiftTUI/swift-tui",
+      "sha": "72e35cd327eaf4a17ca301a82f07cdb1e55dd1c5",
+      "paths": ["Contracts/1/grammar/attach.abnf", "Contracts/1/grammar/host.abnf"]
+    },
+    {
+      "repo": "kulp/tenyr",
+      "sha": "348605e985805dcbe00b8e3766662b343e991b78",
+      "paths": ["grammar.abnf"]
+    },
+    {
+      "repo": "UniqueVision/plpgsql-lsp",
+      "sha": "bfae0fc69dc575a39b3e311ee007ed1fc4bbd0f3",
+      "paths": ["syntaxes/pgsql.abnf"]
+    },
+    {
+      "repo": "LogicalTrust/minerva_lib",
+      "sha": "dff9c7214b2ff29a4e17877c4e6ae8ee72e7a3a5",
+      "paths": ["target/http/http.abnf", "target/url/url.abnf"]
+    }
+  ],
+  "ebnf": [
+    {
+      "repo": "seanpm2001/SNU_2D_ProgrammingTools_IDE_EBNF",
+      "sha": "7b92d50885c4481ec22ebd56c1fff90f0602342d",
+      "paths": [
+        "LICENSE-GPL.ebnf",
+        "LICENSE-GPL3.ebnf",
+        "LICENSE.ebnf",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.ebnf",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.ebnf",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.ebnf",
+        "OldVersions/PROJECT_LANGUAGE/EBNF/PROJECT_LANG_1_V1.ebnf",
+        "PROJECT_LANG_1.ebnf"
+      ]
+    },
+    {
+      "repo": "seanpm2001/Learn-EBNF",
+      "sha": "6d97025a3d11e06c0ae02b6e3cf827bc2c78fd67",
+      "paths": [
+        "LICENSE-GPL.ebnf",
+        "LICENSE-GPL3.ebnf",
+        "LICENSE.ebnf",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.ebnf",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.ebnf",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.ebnf",
+        "OldVersions/PROJECT_LANGUAGE/EBNF/PROJECT_LANG_1_V1.ebnf",
+        "PROJECT_LANG_1.ebnf"
+      ]
+    },
+    {
+      "repo": "Phantomwise/holixt",
+      "sha": "afd93e9c0d5e301be75ccf8405cc1c4bbef82629",
+      "paths": ["holixt.ebnf"]
+    },
+    {
+      "repo": "remacs/remacs",
+      "sha": "a684a4c282f98fbe21df551030f1859f52f3ac6d",
+      "paths": ["etc/ETAGS.EBNF"]
+    },
+    {
+      "repo": "amber-lang/amber",
+      "sha": "fc2fa93a3f29b3a9eaf07b12f7cacbf4bba96dde",
+      "paths": ["grammar.ebnf"]
+    },
+    {
+      "repo": "emacs-ng/emacs-ng",
+      "sha": "d90af7b852caa1956c584d7c85ecfff605749e0b",
+      "paths": ["etc/ETAGS.EBNF"]
+    },
+    {
+      "repo": "projectfluent/fluent",
+      "sha": "3dbb402ed5af6b64f5c09faeb067acff127a0f34",
+      "paths": ["spec/fluent.ebnf"]
+    },
+    {
+      "repo": "jauhien/iron-kaleidoscope",
+      "sha": "160384d25dc2dbff062b7558926a04b698b6e789",
+      "paths": ["grammar.ebnf"]
+    },
+    {
+      "repo": "onflow/cadence",
+      "sha": "7608ab9871d62be378ff360a5fe43a3949ffe63f",
+      "paths": ["docs/cadence.ebnf"]
+    },
+    {
+      "repo": "aquamacs-emacs/aquamacs-emacs",
+      "sha": "5a2833896341ea02b65ef7ca145a2de3b5f82f30",
+      "paths": ["etc/ETAGS.EBNF"]
+    },
+    {
+      "repo": "goccmack/gocc",
+      "sha": "05e1d8e93f9e3248d41333746bfce4bd9958ddba",
+      "paths": ["spec/gocc2.ebnf"]
+    },
+    {
+      "repo": "ronsavage/SQL",
+      "sha": "19215adc8639d031a44acad7873c209444b71f1f",
+      "paths": ["sql-2003-2.ebnf"]
+    },
+    {
+      "repo": "c9s/c6",
+      "sha": "f352369a91f59bee26b24add695934003c5b0a02",
+      "paths": ["grammar.ebnf"]
+    },
+    {
+      "repo": "we-like-parsers/pegen_experiments",
+      "sha": "2210f733afd0c5450a5a5ab6412d22dccade822b",
+      "paths": ["tatsu/grammar.ebnf", "tatsu/minipy.ebnf", "tatsu/sample.ebnf"]
+    },
+    {
+      "repo": "kuroko-lang/kuroko",
+      "sha": "50e45b4ad9756c5ab96af0b9b8fdffde4e0e404c",
+      "paths": ["docs/grammar.ebnf"]
+    },
+    {
+      "repo": "neogeny/TatSu",
+      "sha": "8f9d741a4652c4b7bb34033cfefa6ce562b856d8",
+      "paths": ["grammar/calc.ebnf", "grammar/tatsu.ebnf", "tatsu/_tatsu.ebnf"]
+    },
+    {
+      "repo": "madlambda/nash",
+      "sha": "f2284521680b8f17b884c6168934f6f4fcc85762",
+      "paths": ["spec.ebnf"]
+    },
+    {
+      "repo": "commercial-emacs/commercial-emacs",
+      "sha": "e5446c96607bf388acd1db69f489eb396f6cb305",
+      "paths": ["etc/ETAGS.EBNF"]
+    },
+    {
+      "repo": "MycroftAI/padatious",
+      "sha": "9d5a22f2b42f6fb1162e3b6143dfdd6ad9725fc9",
+      "paths": ["format.ebnf"]
+    },
+    {
+      "repo": "valum-framework/valum",
+      "sha": "2e055aea4a6bff31e357bf038dfa2d82150f0a41",
+      "paths": ["docs/rule.ebnf"]
+    },
+    {
+      "repo": "rochus-keller/LjTools",
+      "sha": "3b0d0b9ce1856073727bcf79f864c60fa694b958",
+      "paths": ["syntax/LjAsm.ebnf", "syntax2/Lua.ebnf"]
+    },
+    {
+      "repo": "seagreen/Son",
+      "sha": "f52c54d810b3d711aa94c71b7069aeb9bc83cca6",
+      "paths": ["son.ebnf"]
+    },
+    {
+      "repo": "couchbaselabs/query",
+      "sha": "027e8563239c9a036a287782c0c2814a62dd6efa",
+      "paths": [
+        "docs/n1ql-ddl.ebnf",
+        "docs/n1ql-dml.ebnf",
+        "docs/n1ql-logic.ebnf",
+        "docs/n1ql-select.ebnf",
+        "docs/unql-2013.ebnf"
+      ]
+    },
+    {
+      "repo": "couchbaselabs/tuqtng",
+      "sha": "2d137df979f70c3f20296b320bfea6e9de8a7faf",
+      "paths": ["docs/n1ql-v1.ebnf"]
+    },
+    {
+      "repo": "couchbase/query",
+      "sha": "c48e1538950462ec2a54048e95c3f205cc98910b",
+      "paths": [
+        "docs/n1ql-ddl.ebnf",
+        "docs/n1ql-dml.ebnf",
+        "docs/n1ql-logic.ebnf",
+        "docs/n1ql-select.ebnf",
+        "docs/unql-2013.ebnf"
+      ]
+    },
+    {
+      "repo": "veshboo/emacs",
+      "sha": "2ce2c8b76a1ccd0aae660685bd952e4bccef20d1",
+      "paths": ["etc/ETAGS.EBNF"]
+    },
+    {
+      "repo": "w3c-cg/cogai",
+      "sha": "b3c19fbc7eda227553c08f77b1d0e2a67c05da1d",
+      "paths": ["grammar/pkn.ebnf"]
+    },
+    {
+      "repo": "janderland/fql",
+      "sha": "23a72f115145644db0d2ab5f8a2b42ec5e46819d",
+      "paths": ["syntax.ebnf"]
+    },
+    {
+      "repo": "soplang/soplang",
+      "sha": "8f5ccbdd9bb7238251c31a44bfc8b0a636e11979",
+      "paths": ["grammar.ebnf"]
+    },
+    {
+      "repo": "rochus-keller/Luon",
+      "sha": "d63c0e8620acf55bfe8137df2636930c5db42faa",
+      "paths": ["docs/Luon.ebnf"]
+    },
+    {
+      "repo": "burtonsamograd/emacs-jit",
+      "sha": "1b92be5abed7a39f6860395ddf44e70c644c31fe",
+      "paths": ["etc/ETAGS.EBNF"]
+    },
+    {
+      "repo": "Feral-Lang/Feral",
+      "sha": "a6fa3e8c98348218d62671d22143a4b477162af3",
+      "paths": ["Grammar.ebnf"]
+    },
+    {
+      "repo": "dryruby/ebnf",
+      "sha": "2d26292c12187028cb7a9ac1bdd7a03942d53753",
+      "paths": [
+        "etc/abnf-core.ebnf",
+        "etc/abnf.ebnf",
+        "etc/ebnf.ebnf",
+        "etc/iso-ebnf.ebnf",
+        "etc/sparql.ebnf",
+        "etc/turtle.ebnf",
+        "examples/JSON/JSON-ab.ebnf",
+        "examples/JSON/JSON.ebnf",
+        "examples/calc/calc.ebnf"
+      ]
+    },
+    {
+      "repo": "typester/emacs",
+      "sha": "aa6345a3f4f7b261e15ac2bbf3fa07954544196c",
+      "paths": ["etc/ETAGS.EBNF"]
+    },
+    {
+      "repo": "redplait/denvdis",
+      "sha": "90be1da2e51394e129595fee267353d974686f16",
+      "paths": ["cicc13/ptx.ebnf"]
+    },
+    {
+      "repo": "rochus-keller/BUSY",
+      "sha": "31791047bfc59ed710f82ae1ee27f19c7705238b",
+      "paths": ["syntax/BUSY.ebnf"]
+    },
+    {
+      "repo": "hook-lang/hook",
+      "sha": "c330dcf51238e8c18a25b1f0aa39a795c231b5d8",
+      "paths": ["docs/grammar.ebnf"]
+    },
+    {
+      "repo": "rochus-keller/LisaPascal",
+      "sha": "bdbf51ceb2e8eb90ce22092454fbf24d24336dcc",
+      "paths": ["asm/LisaAsm.ebnf", "syntax/LisaPascal.ebnf"]
+    },
+    {
+      "repo": "mwang87/MassQueryLanguage",
+      "sha": "17e8c7496df0188bc2751e13701faf06284266b7",
+      "paths": ["massql/msql.ebnf"]
+    },
+    {
+      "repo": "nanograph/nanograph",
+      "sha": "972a98703bd503d0336f9f095366fbff69f70f9b",
+      "paths": ["grammar.ebnf"]
+    },
+    {
+      "repo": "wotpp/wotpp",
+      "sha": "2bb47027804c5b0939423b2cc63e57f610f55d99",
+      "paths": ["docs/grammar.ebnf", "docs/history/grammar.ebnf"]
+    },
+    {
+      "repo": "ruby-rdf/rdf-n3",
+      "sha": "0a2a201c292b30628e58d2a09fbe3ced97373ecb",
+      "paths": ["etc/n3.ebnf"]
+    },
+    {
+      "repo": "ValKmjolnir/Nasal-Interpreter",
+      "sha": "0fc21c39c7b74f5cf4583e9fd71bd07d3d15d4f0",
+      "paths": ["doc/nasal.ebnf"]
+    },
+    {
+      "repo": "mochilang/mochi",
+      "sha": "d09ff8d479f0e855b1d20216873d19279d3a5fdc",
+      "paths": ["llm/grammar.ebnf"]
+    },
+    {
+      "repo": "drtychai/browser-exploitation",
+      "sha": "768e4751a42a2cb27238542bc5bfbae140a848cf",
+      "paths": ["grammars/es6.ebnf"]
+    },
+    {
+      "repo": "openbsm/bsmtrace",
+      "sha": "ac659ac9415bd6a7525c2d7ff44c36036d68232d",
+      "paths": ["bsmtrace.ebnf"]
+    },
+    {
+      "repo": "badicsalex/peginator",
+      "sha": "ec66eb255dfac1b4a49dce2604fdc0a575919b07",
+      "paths": [
+        "grammar.ebnf",
+        "test/src/boxing/grammar.ebnf",
+        "test/src/char_rule/grammar.ebnf",
+        "test/src/choice/grammar.ebnf",
+        "test/src/custom_whitespace/grammar.ebnf",
+        "test/src/eoi/grammar.ebnf",
+        "test/src/field/grammar.ebnf",
+        "test/src/include_rule/grammar.ebnf",
+        "test/src/memoization/grammar.ebnf",
+        "test/src/optional/grammar.ebnf"
+      ]
+    },
+    {
+      "repo": "adri326/5dchess-notation",
+      "sha": "99f6163a9c95a6a9740b20fb5f3c7f6503a166a0",
+      "paths": ["fen.ebnf"]
+    },
+    {
+      "repo": "mingodad/plgh",
+      "sha": "ca3398c391ac238a25088a94f9d8e1fbff19c3fe",
+      "paths": [
+        "Coco.ebnf",
+        "tree-sitter-abnf.ebnf",
+        "tree-sitter-clojure.ebnf",
+        "tree-sitter-elisp.ebnf",
+        "tree-sitter-hack.ebnf",
+        "tree-sitter-julia.ebnf",
+        "tree-sitter-menhir.ebnf",
+        "tree-sitter-prolog.ebnf",
+        "tree-sitter-sexp.ebnf",
+        "tree-sitter-tablegen.ebnf"
+      ]
+    },
+    {
+      "repo": "Kixiron/crunch-lang",
+      "sha": "b4ef3fc256f30b97cc5abf3eed491111337b3db0",
+      "paths": ["Crunch.ebnf"]
+    },
+    {
+      "repo": "d3x0r/JSOX",
+      "sha": "505e5665497e67e03f0fff85a25ad01af550408b",
+      "paths": ["jsox-parser.ebnf", "jsox.ebnf", "jsox2.ebnf"]
+    },
+    {
+      "repo": "Princess-org/Princess",
+      "sha": "8a928c6539535993c9060bee0c5cc0a57832f8e3",
+      "paths": ["princess.ebnf"]
+    },
+    {
+      "repo": "nushell/grammar",
+      "sha": "53338fb0e02ed4a24351cb7418b49e80c316a73d",
+      "paths": ["grammar.ebnf"]
+    },
+    {
+      "repo": "jecki/ts2python",
+      "sha": "9e9fcda89a2399ba6e27c1efb83e59eeee12f35f",
+      "paths": ["ts2python.ebnf"]
+    },
+    {
+      "repo": "plantuml/language-grammar",
+      "sha": "35d4b31c128cb0aecc1a8a88d409f106241ce323",
+      "paths": ["puml.ebnf"]
+    },
+    {
+      "repo": "lukewilson2002/oxc",
+      "sha": "5e0388fb5c258030b78765a32e984fea62a0f911",
+      "paths": ["grammar.ebnf"]
+    },
+    {
+      "repo": "brack-lang/brack",
+      "sha": "e48c1fd0f8937b63da5d27b25b0353c9b6fe3273",
+      "paths": ["brack.ast.ebnf", "brack.cst.ebnf"]
+    },
+    {
+      "repo": "jordanorelli/moon",
+      "sha": "7b8fe05274d534548b6f990664fb78f6debecede",
+      "paths": ["grammar.ebnf"]
+    },
+    {
+      "repo": "ruby-rdf/shex",
+      "sha": "8a298c3cbfbded9494802d98bd07b9760d895117",
+      "paths": ["etc/shex.ebnf"]
+    },
+    {
+      "repo": "rochus-keller/MUMPS",
+      "sha": "601fdeecf9541757b8931f244a16a6881e494d77",
+      "paths": ["syntax/Mumps76.ebnf"]
+    },
+    {
+      "repo": "bearcove/styx",
+      "sha": "5a8e4669562e560937c27308e2ece70de63e0ba8",
+      "paths": ["docs/grammar.ebnf"]
+    },
+    {
+      "repo": "jave/xwidget-emacs",
+      "sha": "853dcdf4b1f7ca5834308a011544814545d1c849",
+      "paths": ["etc/ETAGS.EBNF"]
+    },
+    {
+      "repo": "kmc-jp/cerussite",
+      "sha": "d30b560bda1fe336aae2528edcb49bc24f58e127",
+      "paths": ["grammar.ebnf"]
+    },
+    {
+      "repo": "medovina/natty",
+      "sha": "a149d8ddf35be6311161aaa556cbbfaa6a5e263b",
+      "paths": ["grammar.ebnf"]
+    },
+    {
+      "repo": "swayf/grako",
+      "sha": "f8ab1cc84b25ed132fb6feaa906cfc31ce140f1f",
+      "paths": [
+        "etc/grako.ebnf",
+        "examples/antlr2grako/grammar/antlr.ebnf",
+        "examples/regex/regex.ebnf"
+      ]
+    },
+    {
+      "repo": "Evertt/Slade",
+      "sha": "a2ec221fb71e7ffc21830366855b1e9f0c560a48",
+      "paths": ["grammar.ebnf"]
+    },
+    {
+      "repo": "rochus-keller/ActiveOberon",
+      "sha": "19a5b61fdba62fc295f4cde311d27657eb4bbcfb",
+      "paths": ["Ao.ebnf"]
+    },
+    {
+      "repo": "zeta-lang/zeta",
+      "sha": "801964539b85bf55981b645f7dac4b36f60a74fc",
+      "paths": ["grammar.ebnf"]
+    },
+    {
+      "repo": "cout970/Elm-interpreter",
+      "sha": "8ddd0b90f70e1e7c89775c7a9854fbd91b5124c6",
+      "paths": ["elm.ebnf"]
+    },
+    {
+      "repo": "pg-format/pgraphs",
+      "sha": "826dd593a9f83f376aecd1a1617072fea3112967",
+      "paths": ["docs/pg.ebnf"]
+    },
+    {
+      "repo": "Dexels/navajo",
+      "sha": "7745f10cefbc550c1cd209b9ee28c08a6077064f",
+      "paths": [
+        "core/com.dexels.navajo.core/src/com/dexels/navajo/mapping/compiler/navascript/parser/navascript.ebnf",
+        "navascript.ebnf"
+      ]
+    },
+    {
+      "repo": "formalsec/explode-js",
+      "sha": "72983de3d56268e5caaf958d83030b56b40e9283",
+      "paths": ["share/code.ebnf", "share/command.ebnf", "share/sql.ebnf"]
+    },
+    {
+      "repo": "rochus-keller/Algol60",
+      "sha": "9b27cd1f877491e5341036fc6d0eb841e20f6bc2",
+      "paths": ["syntax/AIR.ebnf", "syntax/Algol60.ebnf"]
+    },
+    {
+      "repo": "arch-hdl-lang/arch-com",
+      "sha": "8cbb2f2cbd5a5a008a8110575dadfb3e79ad0f93",
+      "paths": ["doc/arch.ebnf"]
+    },
+    {
+      "repo": "CIDARLAB/eugene-v2.0",
+      "sha": "510356c5e3d6cd987ebe91f7b87d3be7b344ca47",
+      "paths": ["doc/rules.ebnf"]
+    },
+    {
+      "repo": "sampersand/squire",
+      "sha": "775c04fe50bd507148ca70a4194ba04cfe6e958e",
+      "paths": ["squire.ebnf"]
+    },
+    {
+      "repo": "M4GNV5/PointerScript",
+      "sha": "188659bb7fff8c313578eb6af795c69054031492",
+      "paths": ["grammar.ebnf"]
+    },
+    {
+      "repo": "souther-lang/souther",
+      "sha": "ea4161c0ea743e0845d09676032e07b820ef62b9",
+      "paths": ["syntax/grammar.ebnf"]
+    },
+    {
+      "repo": "apalala/grako",
+      "sha": "149c4e06c404b65c6cf17630a6391ca08d3bf12a",
+      "paths": [
+        "etc/json.ebnf",
+        "examples/antlr2grako/grammar/antlr.ebnf",
+        "examples/calc/v1/calc.ebnf",
+        "examples/calc/v2/calc.ebnf",
+        "examples/calc/v3/calc.ebnf",
+        "examples/calc/v4/calc.ebnf",
+        "examples/calc/v5/calc.ebnf",
+        "examples/calc/v6/calc.ebnf"
+      ]
+    }
+  ],
+  "antlr4": [
+    {
+      "repo": "antlr/grammars-v4",
+      "sha": "11fff9da9e60f795cad73a4b0fc607d5c24ae4ac",
+      "paths": [
+        "_scripts/templates/st.Arithmetic.g4",
+        "antlr/antlr4/examples/grammars-v4/clf/clf.g4",
+        "antlr/antlr4/examples/grammars-v4/javascript/jsx/JavaScriptParser.g4",
+        "antlr/antlr4/examples/grammars-v4/refal/refal.g4",
+        "antlr/antlr4/examples/grammars-v4/tinyos_nesc/TinyosParser.g4",
+        "c/CLexer.g4",
+        "gedcom/gedcom.g4",
+        "mad/MadLexer.g4",
+        "rcs/RCS.g4",
+        "sql/teradata/TeradataSQLIdentifiersParser.g4"
+      ]
+    },
+    {
+      "repo": "NVNTLabs/switch2-SDEX2M2",
+      "sha": "d2805ec3b087da457216bad5a4070cf2eed27279",
+      "paths": [
+        "MicroSD Express to SD Express Adapter/gerber_to_order/SDEX2M2 MicroSD Express to SD Express Adapter_35.1x77.11mm_for_JLCPCB/SDEX2M2 MicroSD Express to SD Express Adapter-In4_Cu.g4",
+        "SDEX2M2 MicroSD Express to M.2 NVMe Adapter Proto/gerber/SD2X2M2_WIP_GERBER/SDEX2M2 MicroSD Express to M.2-In4_Cu.g4",
+        "SDEX2M2 MicroSD Express to M.2 NVMe Adapter Proto/gerber/SDEX2M2_35.1x77.11mm_for_JLCPCB/SDEX2M2 MicroSD Express to M.2-In4_Cu.g4"
+      ]
+    },
+    {
+      "repo": "melin/superior-sql-parser",
+      "sha": "744d23bbef14f9de96f42dd3ee8f2aef0e3514ec",
+      "paths": [
+        "superior-appjar-parser/src/main/antlr4/io/github/melin/superior/parser/job/antlr4/AppJarLexer.g4",
+        "superior-arithmetic-parser/src/main/antlr4/io/github/melin/superior/parser/antlr4/arithmetic/Arithmetic.g4",
+        "superior-dameng-parser/src/main/antlr4/io/github/melin/superior/parser/dameng/antlr4/DmSqlParser.g4",
+        "superior-flink-parser/src/main/antlr4/io/github/melin/superior/parser/flink/antlr4/FlinkSqlParser.g4",
+        "superior-mysql-parser/src/main/antlr4/io/github/melin/superior/parser/mysql/antlr4/MySqlParser.g4",
+        "superior-postgres-parser/src/main/antlr4/io/github/melin/superior/parser/postgre/antlr4/PostgreSqlLexer.g4",
+        "superior-presto-parser/src/main/antlr4/io/github/melin/superior/parser/presto/antlr4/PrestoSqlBase.g4",
+        "superior-redshift-parser/src/main/antlr4/io/github/melin/superior/parser/redshift/antlr4/RedshiftParser.g4",
+        "superior-spark-parser/src/main/antlr4/io/github/melin/superior/parser/spark/antlr4/SparkSqlParser.g4",
+        "superior-spark-parser/src/main/antlr4/io/github/melin/superior/parser/spark/antlr4/SparkStreamSqlParser.g4"
+      ]
+    },
+    {
+      "repo": "kstenerud/concise-encoding",
+      "sha": "49177ba6907a0dcea0a00af2e623f07cad429469",
+      "paths": ["ANTLR/CTELexer.g4", "ANTLR/CTEParser.g4"]
+    },
+    {
+      "repo": "microsoft/qsharp-language",
+      "sha": "07665458ece47f975761a65cb9016cc29ad58a0a",
+      "paths": [
+        "Specifications/Language/5_Grammar/QSharpLexer.g4",
+        "Specifications/Language/5_Grammar/QSharpParser.g4"
+      ]
+    },
+    {
+      "repo": "DieBieEngineering/DieBieSlave",
+      "sha": "6ae162d277c765069ed74279f2327c88e455eb7e",
+      "paths": ["Project Outputs for DB10012_UniversalSlave/Gerber/DB10012_UniversalSlave.G4"]
+    },
+    {
+      "repo": "polysome/aggregate-1",
+      "sha": "28637591db1e7a7bf5220e0b4dd72cd18f825655",
+      "paths": ["board/gerber/PolysomeCrypto01.G4"]
+    },
+    {
+      "repo": "oasis-open/cti-stix2-json-schemas",
+      "sha": "9af1db41b7b86c06324f899649ae83480134f66e",
+      "paths": ["pattern_grammar/STIXPattern.g4"]
+    },
+    {
+      "repo": "3drobotics/Pixhawk_OS_Hardware",
+      "sha": "0a1bad33b60ea65356833129df0acaa6ad1f8e45",
+      "paths": [
+        "FMUv3_REV_D/Project Outputs for FMU3_REV_D/FMU3_REV_D.G4",
+        "FMUv3_REV_G/Project Outputs for FMU3_REV_G/FMU3_REV_G.G4",
+        "PX4-FLOW-2.1X0/Project Outputs for PX4FLOW2.1_X0/PX4FLOW2.1_X0.G4",
+        "PX4_FLOW2.0_X0/Project Outputs for PX4FLOW2.0_X0/PX4FLOW2.0_X0.G4"
+      ]
+    },
+    {
+      "repo": "solidityj/solidity-antlr4",
+      "sha": "50cf6acb3f14d5b317636f4c162562410f2c58d3",
+      "paths": ["Solidity.g4"]
+    },
+    {
+      "repo": "perbone/luascript",
+      "sha": "e21da4b2feec375620a883fb8127ef6ef6652ff9",
+      "paths": ["Lua.g4", "lib/antlr4/tree/xpath/XPathLexer.g4"]
+    },
+    {
+      "repo": "Koihik/LuaFormatter",
+      "sha": "29afe1046ad015de96ffdb6d361a21882356e801",
+      "paths": ["Lua.g4"]
+    },
+    {
+      "repo": "sirkon/ldetool",
+      "sha": "27cd835afb0cad80a34924abc91c52575783c813",
+      "paths": ["LDE.g4"]
+    },
+    {
+      "repo": "ljw1004/csharpspec",
+      "sha": "0d338ea61bae3a252872f60b7b1f654be68f160f",
+      "paths": ["csharp.g4"]
+    },
+    {
+      "repo": "libris/librisxl",
+      "sha": "db83cb5e7bfe08ac24f90ee4bc70df1f4bf3e750",
+      "paths": ["sru/cql.g4"]
+    },
+    {
+      "repo": "crossoverJie/gscript",
+      "sha": "6df1b29626a166606c6b6ca251186f03933ef48c",
+      "paths": ["GScript.g4"]
+    },
+    {
+      "repo": "formancehq/numscript",
+      "sha": "dacbcaec52e804dece464c411318a046d5d6211c",
+      "paths": ["IR.g4", "Lexer.g4", "Numscript.g4", "internal/oracle/machine/script/NumScript.g4"]
+    },
+    {
+      "repo": "hfoffani/pddl-lib",
+      "sha": "a4e0af4ade4beb00467699e7d793b20cd97860d5",
+      "paths": ["pddl.g4"]
+    },
+    {
+      "repo": "gabriele-tomassetti/antlr-cpp",
+      "sha": "fa0d28ca793b68f2f094d69e44894e5d7af94444",
+      "paths": ["Scene.g4"]
+    },
+    {
+      "repo": "developeron29/PLSQLParser",
+      "sha": "fce85141b72c0221a211689b368a6c2e45d6421b",
+      "paths": ["PLSQL.g4"]
+    },
+    {
+      "repo": "efficient/gopt",
+      "sha": "12539018f8861f1e556a3486f355116e5d700c33",
+      "paths": ["antlr/C.g4"]
+    },
+    {
+      "repo": "ElvisResearchGroup/L42",
+      "sha": "f3cd2a476326a36b5dc278a957d13d75ce81ecbd",
+      "paths": ["L42.g4", "L42Aux.g4", "SettingsFile.g4"]
+    },
+    {
+      "repo": "opengql/grammar",
+      "sha": "16ea71bd320ad07fd2c46a3066afbaef7d226922",
+      "paths": ["GQL.g4"]
+    },
+    {
+      "repo": "bauripalash/mewmew",
+      "sha": "f472dcffcde7830ecb7b9c3177ad58b2125aa35f",
+      "paths": ["mewmew.g4"]
+    },
+    {
+      "repo": "chermehdi/comet",
+      "sha": "959e5aef4afe82b035fdc75d0f26f47a3ab18531",
+      "paths": ["Comet.g4"]
+    },
+    {
+      "repo": "marcelganczak/swift-js-transpiler",
+      "sha": "57f034aec16998f6c02eb97a33cde7156ae43ac0",
+      "paths": ["Swift.g4", "SwiftStable.g4"]
+    },
+    {
+      "repo": "eclipse-agileuml/agileuml",
+      "sha": "2ca7f08578c55ecec5a36f3bde3ef3a98ff3323a",
+      "paths": [
+        "CGTLLexer.g4",
+        "Mamba3Parser.g4",
+        "PlantUML.g4",
+        "executables/Assm.g4",
+        "executables/CGTLParser.g4",
+        "executables/JavaParser.g4",
+        "executables/KotlinLexer.g4",
+        "executables/Mamba3Parser.g4",
+        "executables/PlantUML.g4",
+        "executables/UnicodeClasses.g4"
+      ]
+    },
+    {
+      "repo": "erl-lehigh/PyTeLo",
+      "sha": "b2fc05f9183d2a666ff063034a77b8902b100b36",
+      "paths": ["mtl/mtl.g4", "stl/stl.g4", "wmtl/wmtl.g4", "wstl/wstl.g4"]
+    },
+    {
+      "repo": "blorente/antlr-4.7-cpp-cmake-base",
+      "sha": "7f07372900e77816cd979cbaa7b4407cd64fd53c",
+      "paths": ["TLexer.g4", "TParser.g4"]
+    },
+    {
+      "repo": "esl/ice",
+      "sha": "0bdacf198ef675bfabfbbf1686e1257879bb55ff",
+      "paths": ["ICE.g4"]
+    },
+    {
+      "repo": "viktordanov/abacus",
+      "sha": "defec10946a291f1c239e8e3aa9dabe358f7255b",
+      "paths": ["Abacus.g4"]
+    },
+    {
+      "repo": "thmeitz/ksqldb-go",
+      "sha": "96d102d45b30688b47cf5df5d007ba811635b9de",
+      "paths": ["KSql.g4", "antlr/v0.22.0/SqlBase.g4", "antlr/v0.28.2/SqlBase.g4"]
+    },
+    {
+      "repo": "lifs-tools/goslin",
+      "sha": "61fbc2e95c6c97a9fd2406c6eb270dd603b5272f",
+      "paths": [
+        "FattyAcids.g4",
+        "GoslinFragments.g4",
+        "LDA.g4",
+        "RegularGrammars/Goslin/goslin_reg_GL_chains.g4",
+        "RegularGrammars/Goslin/goslin_reg_SP_chains.g4",
+        "RegularGrammars/LipidMaps/LipidMaps_reg_GL_chains.g4",
+        "RegularGrammars/LipidMaps/LipidMaps_reg_SP_chains.g4",
+        "RegularGrammars/Shorthand2020/shorthand_reg_GL_chains.g4",
+        "RegularGrammars/Shorthand2020/shorthand_reg_SP_chains.g4",
+        "Shorthand2020.g4"
+      ]
+    },
+    {
+      "repo": "gabriele-tomassetti/parsing-sql",
+      "sha": "afa48c425656f0310c04a738919598ba1ac1a4df",
+      "paths": ["SQL.g4"]
+    },
+    {
+      "repo": "Veridise/V",
+      "sha": "11e64afef8067c8416cd773a1ca1c25f401e6ca7",
+      "paths": ["V.g4"]
+    },
+    {
+      "repo": "No-SF-Work/ayame",
+      "sha": "6fb79b9897e75fdcf2a81083d462224226a0e4fa",
+      "paths": ["SysY.g4", "util/SysY.g4"]
+    },
+    {
+      "repo": "jbclements/rust-antlr",
+      "sha": "0bc79f00ce889a090f53d7a03ae7822aedb5677b",
+      "paths": ["Rust-massaged.g4", "Rust.g4", "xidcont.g4", "xidstart.g4"]
+    },
+    {
+      "repo": "janyou/ANTLR-Swift-Target",
+      "sha": "1d8b72a46a29ad0b4b8a72b4bb56ac56982a5bfe",
+      "paths": ["Hello.g4"]
+    },
+    {
+      "repo": "brownplt/LTLTutor",
+      "sha": "5f90a688507d0223c4b5f92287090a320e7d4ed2",
+      "paths": ["src/ltl.g4"]
+    },
+    {
+      "repo": "Center-for-New-Testament-Restoration/transcriptions",
+      "sha": "4e743a41a4b2ca010ece53229cd272aa59b1efe6",
+      "paths": ["MES.g4"]
+    },
+    {
+      "repo": "ljw1004/vbspec",
+      "sha": "4a978476e248a2aae9b5cf0880b9c1d5b050c901",
+      "paths": ["vb.g4"]
+    },
+    {
+      "repo": "hyperjumptech/jiffy",
+      "sha": "c15853ed6476e8489b011c13eae1eb172759a5b5",
+      "paths": ["Jiffy.g4"]
+    },
+    {
+      "repo": "thesues/antlr-calc-golang-example",
+      "sha": "289c35232e80b639984ad346ef28c7c26738c4dd",
+      "paths": ["Calc.g4"]
+    },
+    {
+      "repo": "er-lang/er",
+      "sha": "50714c2327aad02aab7884552ae857780da2f2b6",
+      "paths": ["Er.g4", "Lexer.g4"]
+    },
+    {
+      "repo": "balrok/capl_analysis",
+      "sha": "190ed0e3703f9041c539fc7bfd7e5e9e748a2481",
+      "paths": ["C.g4", "Capl.g4"]
+    },
+    {
+      "repo": "includeos/NaCl",
+      "sha": "dcef70850ec2672e0b51526a79d661d2e98b6f21",
+      "paths": ["NaCl.g4"]
+    },
+    {
+      "repo": "youthlin/SNL-Compiler",
+      "sha": "bb9b7a3730ff4c8e367d14b98383312899dbbaeb",
+      "paths": ["snl/SNL.g4"]
+    },
+    {
+      "repo": "Raudius/Luar",
+      "sha": "ba641e2250509d305a2b50ebd99f5c581ccb0846",
+      "paths": ["Lua.g4"]
+    },
+    {
+      "repo": "tlocke/zish",
+      "sha": "a539488bdc17f12bdd1390493c812d96f8d8fbab",
+      "paths": ["Zish.g4"]
+    },
+    {
+      "repo": "maiermic/antlr4-javascript-examples",
+      "sha": "3f2b99c63b7d4018cf7ce36167d1e4b8ce01d382",
+      "paths": ["CSV.g4", "Expr.g4", "browser-example/Cymbol.g4"]
+    },
+    {
+      "repo": "ftomassetti/antlr-web-example",
+      "sha": "548382680e1c644daf2f2ec14a44f34a8f0bbbbc",
+      "paths": ["todo.g4"]
+    },
+    {
+      "repo": "harmonylang/harmony",
+      "sha": "697476ebf773f3ee32024193f79a68dff50c8ef7",
+      "paths": ["Harmony.g4"]
+    },
+    {
+      "repo": "shexSpec/grammar",
+      "sha": "d9486dbc768041b86dd4be78874473b95055b672",
+      "paths": ["ShExDoc.g4"]
+    },
+    {
+      "repo": "z80rotom/ev-as",
+      "sha": "7290846370ab3ce3ff862e7a20c76fa4539759e3",
+      "paths": ["src/ev.g4"]
+    },
+    {
+      "repo": "jorendorff/rust-grammar",
+      "sha": "372f1aa092a298d789c620ee0e0717d8166a4829",
+      "paths": ["Rust.g4", "xidcontinue.g4", "xidstart.g4"]
+    },
+    {
+      "repo": "gotthardsen/Delphi-ANTRL4-Grammar",
+      "sha": "41b9f08475c7e4bafc7d5f65ac46d29ac8212b70",
+      "paths": ["Delphi.g4"]
+    },
+    {
+      "repo": "AkiraHakuta/antlr4_tex2sym",
+      "sha": "7a7ef4874f64fc2e89cb5e1763219ed76116e0f2",
+      "paths": ["TeX2Sym.g4"]
+    },
+    {
+      "repo": "libtangle/QASM-Grammar",
+      "sha": "15019d8de68e4add9228b90dc4f48b7fbcd3daf1",
+      "paths": ["QASM.g4"]
+    },
+    {
+      "repo": "CNUCOM/compilers_CNU_2022",
+      "sha": "a9e5e9707c739e5c35fa9afb32690b90a3ac3298",
+      "paths": ["MiniGo.g4"]
+    },
+    {
+      "repo": "vodori/rsql-parser",
+      "sha": "05d867330ae3f81b9db03ba0dd0a48cd32ba9cd3",
+      "paths": ["RSQL.g4"]
+    },
+    {
+      "repo": "The127/MScript",
+      "sha": "ff212689e9ed41bc1f313ed45487a99ad1a1c424",
+      "paths": ["MScript.g4"]
+    },
+    {
+      "repo": "opening-hours/opening_hours_grammar",
+      "sha": "bb25f9246708f45793f1ecde246153cfd2d9d9ee",
+      "paths": ["ohmin.g4"]
+    },
+    {
+      "repo": "bramp/goadvent-antlr",
+      "sha": "c08e55aa6f4a6ba745bbe3e9abbeeeaa2a16e225",
+      "paths": ["Calc.g4"]
+    },
+    {
+      "repo": "cocoAutumn/AicEventEditor",
+      "sha": "2a358cea3d5edcbc036c1c0e3d297f3174e00bc8",
+      "paths": ["Aic.g4"]
+    },
+    {
+      "repo": "wu-kan/GoPTX",
+      "sha": "37f9e0b37eb5e2abdc292a85c7c3dca413aac6d9",
+      "paths": ["lib/Ptx.g4"]
+    },
+    {
+      "repo": "wojiaxiaoyueyue/Antlr4.7-Calculator",
+      "sha": "2f4e1ea4cd297dc317ab970974c849817e2ef280",
+      "paths": ["Calc.g4"]
+    },
+    {
+      "repo": "chenshuo/software-tools-in-c",
+      "sha": "b28c36258cd95e6c7d603cbc1b147cfc656cc31d",
+      "paths": ["Pascal.g4"]
+    },
+    {
+      "repo": "xueqilsj/sas-grammar",
+      "sha": "37f7c9820d4620f4c9c4c1f60cb4335885dd3ec7",
+      "paths": [
+        "AbortStmt.g4",
+        "AssignmentStmt.g4",
+        "CallStmt.g4",
+        "CommonLexerRules.g4",
+        "DataStmt.g4",
+        "DatalinesStmt.g4",
+        "Expression.g4",
+        "Hello.g4",
+        "InputStmt.g4",
+        "ProcStmt.g4"
+      ]
+    },
+    {
+      "repo": "cloudprivacylabs/opencypher",
+      "sha": "b4c3894568190456f8144fbc4b622e1eb4a78163",
+      "paths": ["Cypher.g4"]
+    },
+    {
+      "repo": "tereus-project/tereus-transpiler-c-go",
+      "sha": "a1a6cd4f89915f17d2cbd6aea6642cf8d75a8a78",
+      "paths": ["C.g4"]
+    },
+    {
+      "repo": "karpase/pythonpddl",
+      "sha": "f316d3fef828d18c25b4649698df71e9d75c1461",
+      "paths": ["pddl.g4"]
+    },
+    {
+      "repo": "marufabbasi/groot",
+      "sha": "43d9978e34bbcf2819e48d23dec65c6a6cbe8334",
+      "paths": ["groot.g4"]
+    },
+    {
+      "repo": "CIDARLAB/pigeon",
+      "sha": "f99c7a84c5d9f573e00631a8947e5e1461f3bcb8",
+      "paths": ["Pigeon.g4"]
+    },
+    {
+      "repo": "GlenKPeterson/Cymling",
+      "sha": "406a23de0c5996cea76389215a2305b6dc75d74d",
+      "paths": ["cymling.g4"]
+    },
+    {
+      "repo": "OMH4ck/PolyGlot-Grammar",
+      "sha": "d857be160063f330f197e92ea9308577eb61b95a",
+      "paths": ["lua/Lua.g4"]
+    }
   ]
 }
