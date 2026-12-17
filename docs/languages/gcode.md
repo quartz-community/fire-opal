@@ -39,14 +39,30 @@ Each planted alone (from a saved copy, restored with `cp`):
 | only `\n` and `\r` end a parenthesized comment, not U+2028/U+2029 (line-terminator rule)  | `comment[0]`, random input (all three kinds)      |
 | any `)` closes a parenthesized comment (the closing `\B` ignored)                         | `comment[0]`, random input, real files            |
 | `\B` before `(` not checked at `from` (`q > from &&`)                                     | `comment[0]`                                      |
+| a `(` just before the first `;` skipped (`q < limit - 1`: `(;)`)                          | `comment[0]`, random input (all kinds)            |
+| the `)` scan's memo shares its name with the string scan's (`"gcode-string"`)             | long random input, `(` + `""` × 200 + `x`         |
 
-Two mutations survive, both equivalent:
+The last two survived an independent review's plants at first: no piece put a `(` right before
+a `;`, and no input ran two memoized scans past 64 steps over the same positions (a memo only
+records after `MEMO_AFTER` steps). The pieces now have `(;)`, `(; x) ` and `(M3;`, and
+`gcode.test.ts` adds long random inputs from long pieces (`""` × 70, `(` + `""` × 40, `(` + 70
+letters, …) and the reviewer's two inputs (`(` + `""` × 200 + `x`; `(` + 100 letters + `"` +
+`""` × 100 + space): with the shared memo, the string is lost.
+
+Three mutations survive, all equivalent:
 
 - `parenEnd`'s rule for a `)` that is the fragment's last character (the whole text has a word
   character after it, the fragment its end). Fragments end where a comment or a string starts
   (`;`, `(`, `"`), or at the end of the text, never before a word character, so the whole
   text and the fragment always agree; the rule is kept for correctness should that change.
 - Letting a `(` at the `;`'s own position count (`q < semicolon + 1`): no character is both.
+- Memoizing the `)` scan on the fragment (`[text, 0]` in place of `located(text)`). Tokens can't
+  change: on a fragment, the scan sees exactly what the regex sees (its own end included). Only
+  speed could: a fragment's memo dies with it. The reviewer timed every rematch unit (`(`,
+  `"(`, `(a)b"`, `"""("`, …) at 4k to 256k with it planted, and all stay linear (256k: 210 ms or
+  less), because fragments only get as long as the text between two comments or strings. The
+  whole text's memo is kept because it is the safe choice should a unit turn up where fragments
+  overlap a long scan.
 
 ## Growth
 
@@ -82,13 +98,32 @@ Prism is quadratic on the first seven; ours grows linearly on all. `(a)b` on one
 linear for both, but Prism's regex is far faster there (no comment ever closes, and our memo
 records every character of the line once): a constant factor on an input no real file has.
 
-`check-language`'s growth search: 0 of 483 inputs grow faster than 8x.
+`check-language`'s growth search (487 inputs; the last run: none) flags a few short units on some runs; which
+ones changes from run to run. They are timer noise: the times are 1 to 8 ms, where one GC pause
+changes the ratio. The search and an independent review flagged these, measured further (best
+of 3, ms, ours):
+
+| Unit                               | 4k  | 16k | 64k  | 256k  | 1M    |
+| ---------------------------------- | --- | --- | ---- | ----- | ----- |
+| `("x)M3_(`                         | 4.7 | 8.0 | 26.2 | 117.1 | 489.5 |
+| `"(x)"`                            | 1.4 | 3.2 | 13.2 | 42.9  | 187.4 |
+| `"(x)""` ⏎ `"(`                    | 5.9 | 6.5 | 20.1 | 86.1  | 296.4 |
+| ` ()""`                            | 1.3 | 4.2 | 21.9 | 94.2  | 302.9 |
+| `M104 S200 (set temp)` ⏎ `(a))";"` | 1.9 | 2.9 | 12.4 | 44.9  | 206.0 |
+
+All five grow about 4x for 4x the text from 16k on (quadratic would be 16x). The search
+reported `("x)M3_(` at 9.5x (Prism 10.3x), `"(x)"` at 13.0x and `"(x)""` ⏎ `"(` at 12.5x (5 ms
+each), and the review reported ` ()""` at 11.7x (5 ms); the final run flagged only
+`M104 S200 (set temp)` ⏎ `(a))";"` (12.1x, 9 ms; Prism 1.2x). The review also found nothing
+superlinear on `(`, `((((`, `"(`, `("`, `"""("`, `(a)b"`, `"(a)b`, `( "`, `(*`, `"(" `,
+` (""`, `(""`, `x(`, `(a)b`, `"a""`, `;"` and `"` ⏎ `(` at 4k to 256k (64k: `(` Prism 855 ms,
+ours 24.8 ms; `"(` 464 ms against 20.3 ms).
 
 ## Speed
 
 `check-language` (155 files, 1.78M characters):
-`{"coldMs":{"ours":107.5,"prism":69},"warmMs":{"ours":65.2,"prism":44.8},"warmRatio":1.46}`
-(an earlier run: 1.58).
+`{"coldMs":{"ours":104.6,"prism":60.6},"warmMs":{"ours":47.2,"prism":29.5},"warmRatio":1.6}`
+(earlier runs: 1.46, 1.58, 1.66; the last run: 1.33).
 
 ## For reviewers
 
