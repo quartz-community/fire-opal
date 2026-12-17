@@ -19808,5 +19808,537 @@
       "sha": "6a041c4283355daa981f4349b957d2c831d3c126",
       "paths": [".editorconfig"]
     }
+  ],
+  "erb": [
+    {
+      "repo": "jordansissel/fpm",
+      "sha": "635422051988b56625adef045d0d719b19f1d9e8",
+      "paths": [
+        "templates/deb.erb",
+        "templates/deb/changelog.erb",
+        "templates/deb/deb.changes.erb",
+        "templates/deb/ldconfig.sh.erb",
+        "templates/deb/postinst_upgrade.sh.erb",
+        "templates/deb/postrm_upgrade.sh.erb",
+        "templates/deb/preinst_upgrade.sh.erb",
+        "templates/deb/prerm_upgrade.sh.erb",
+        "templates/osxpkg.erb",
+        "templates/p5p_metadata.erb"
+      ]
+    },
+    {
+      "repo": "guard/guard-livereload",
+      "sha": "75c2617c99ad6d000b899dbbe58b6d9aaff74227",
+      "paths": ["js/livereload.js.erb"]
+    },
+    {
+      "repo": "puppetlabs/hiera",
+      "sha": "dfc0b758290bcd285bb325f45d0bac573d1e74c5",
+      "paths": [
+        "ext/debian/changelog.erb",
+        "ext/ips/hiera.p5m.erb",
+        "ext/osx/preflight.erb",
+        "ext/osx/prototype.plist.erb",
+        "ext/redhat/hiera.spec.erb"
+      ]
+    },
+    {
+      "repo": "sous-chefs/apache2",
+      "sha": "c5eaa8911fa40f711019de0b844ac276988902d7",
+      "paths": [
+        "templates/a2enmod.erb",
+        "templates/default-site.conf.erb",
+        "templates/mods/alias.conf.erb",
+        "templates/mods/autoindex.conf.erb",
+        "templates/mods/deflate.conf.erb",
+        "templates/mods/include.conf.erb",
+        "templates/mods/mime_magic.conf.erb",
+        "templates/mods/negotiation.conf.erb",
+        "templates/mods/proxy_ftp.conf.erb",
+        "templates/mods/status.conf.erb"
+      ]
+    },
+    {
+      "repo": "fluent/fluentd-docker-image",
+      "sha": "d4b8fe6966577755085e438d0824bc7f0003af25",
+      "paths": [
+        "Dockerfile.template.erb",
+        "entrypoint.sh.erb",
+        "fluent.conf.erb",
+        "post_checkout.erb",
+        "post_push.erb"
+      ]
+    },
+    {
+      "repo": "WikiEducationFoundation/WikiEduDashboard",
+      "sha": "9dcb02e7172382a1d9b0ab92f596ac3e4458c334",
+      "paths": ["template.erb"]
+    },
+    {
+      "repo": "drewblas/aws-ses",
+      "sha": "f4f2d799111a2327222b02319bce85073d73d258",
+      "paths": ["README.erb"]
+    },
+    {
+      "repo": "marcel/aws-s3",
+      "sha": "c4a99b34618ecc2990305fb52c685a9b0b7b8389",
+      "paths": ["README.erb", "site/index.erb"]
+    },
+    {
+      "repo": "w3c/webappsec-subresource-integrity",
+      "sha": "632bf53a241e927330e491d909da8f0b6ae5f4b2",
+      "paths": ["template.erb"]
+    },
+    {
+      "repo": "tombenner/ru",
+      "sha": "abca78af06a95b5dcfac2e949cac001f95cb78b4",
+      "paths": ["doc/help.erb"]
+    },
+    {
+      "repo": "propublica/daybreak",
+      "sha": "a1ccbe8a24d3f489463d6cdc1916a7212b5c795f",
+      "paths": ["index.erb"]
+    },
+    {
+      "repo": "example42/puppi",
+      "sha": "069035aef0a6faa828959c8d2853fb48914b44fe",
+      "paths": [
+        "templates/helpers/standard.yml.erb",
+        "templates/info.erb",
+        "templates/info/instance.erb",
+        "templates/info/module.erb",
+        "templates/info/puppet.erb",
+        "templates/info/readme.erb",
+        "templates/install_packages.erb",
+        "templates/log.erb",
+        "templates/project/config.erb",
+        "templates/puppi.conf.erb"
+      ]
+    },
+    {
+      "repo": "sous-chefs/openvpn",
+      "sha": "2a0c468192f3b56da84ba6281e032c8798d103c5",
+      "paths": [
+        "templates/Rakefile.erb",
+        "templates/client-inline.conf.erb",
+        "templates/client.conf.erb",
+        "templates/openssl.cnf.erb",
+        "templates/pkitool.erb",
+        "templates/server.conf.erb",
+        "templates/server.up.sh.erb",
+        "templates/vars.erb"
+      ]
+    },
+    {
+      "repo": "pluskid/rmmseg-cpp",
+      "sha": "aad97f171e38a96cd93599d15240cb50d55e31ba",
+      "paths": ["misc/homepage.erb"]
+    },
+    {
+      "repo": "tomekw/whatever",
+      "sha": "be88740fbb1e12ea6a654fd03cde8d061c821d4e",
+      "paths": ["+/ERB.erb"]
+    },
+    {
+      "repo": "datadrivers/terraform-provider-nexus",
+      "sha": "f06e417f90cb37bfb4c48433b8636e5114461b33",
+      "paths": ["nexus.erb"]
+    },
+    {
+      "repo": "ahoward/main",
+      "sha": "f312349caa304c1f6589a772ab45670327e52e0f",
+      "paths": ["README.erb"]
+    },
+    {
+      "repo": "seattlerb/hoe",
+      "sha": "0a9d41bc67c2f417454e96728d55e4ab0e258de5",
+      "paths": [
+        "template/.autotest.erb",
+        "template/History.txt.erb",
+        "template/Manifest.txt.erb",
+        "template/README.txt.erb",
+        "template/Rakefile.erb",
+        "template/bin/file_name.erb",
+        "template/lib/file_name.rb.erb",
+        "template/test/test_file_name.rb.erb"
+      ]
+    },
+    {
+      "repo": "puppetlabs/pdk-templates",
+      "sha": "1d41b2c6b2fafd6bcc222fd08a52f06d3f22162b",
+      "paths": [
+        "moduleroot/.gitattributes.erb",
+        "moduleroot/.github/workflows/nightly.yml.erb",
+        "moduleroot/.pdkignore.erb",
+        "moduleroot/.yardopts.erb",
+        "moduleroot/spec/spec_helper.rb.erb",
+        "moduleroot_init/README.md.erb",
+        "object_templates/defined_type.erb",
+        "object_templates/functions/function_spec.erb",
+        "object_templates/provider.erb",
+        "object_templates/task.erb"
+      ]
+    },
+    {
+      "repo": "voxmedia/ad-server-proxy",
+      "sha": "265277a5cc761c6c4c38571c2e6a5134b9102da5",
+      "paths": ["lib/ad_fragment.js.erb"]
+    },
+    {
+      "repo": "propublica/simpler-tiles",
+      "sha": "9d00f769102acbed02d30429598408c487d6c663",
+      "paths": ["index.erb"]
+    },
+    {
+      "repo": "amatsuda/string_template",
+      "sha": "ce8fff3b6d3679d9362c6c6f83410f5a9a5455a3",
+      "paths": ["hello.erb"]
+    },
+    {
+      "repo": "juliocesar/backbone-book",
+      "sha": "874b397cb30f4891803246745a8307dac6f61340",
+      "paths": [
+        "views/-.erb",
+        "views/frame.erb",
+        "views/home.erb",
+        "views/layout.erb",
+        "views/models-collections-and-data.erb",
+        "views/organising-your-app.erb",
+        "views/overview-and-bullshit-dispelling.erb",
+        "views/preface.erb",
+        "views/routing-and-controllers.erb",
+        "views/testing.erb"
+      ]
+    },
+    {
+      "repo": "ahoward/systemu",
+      "sha": "c910f79a46f739aee0b11e10a6158d8d3545501f",
+      "paths": ["README.erb"]
+    },
+    {
+      "repo": "flaneur2020/lyah",
+      "sha": "79cf0dc68ef407a42f63671a40593c7be71b0ee8",
+      "paths": ["_chapters.erb", "_faq.erb", "_page.erb", "tools/fdoc/src/generators/default.erb"]
+    },
+    {
+      "repo": "deric/puppet-mesos",
+      "sha": "e72f5f3c90cc8c875bd2743eb27a424cf685bad7",
+      "paths": [
+        "templates/default.erb",
+        "templates/master.erb",
+        "templates/mesos.json.erb",
+        "templates/slave.erb",
+        "templates/systemd.master-service.erb",
+        "templates/systemd.slave-service.erb"
+      ]
+    },
+    {
+      "repo": "ahoward/open4",
+      "sha": "2bc378285dcec9c88613fd4def57a58606c0680b",
+      "paths": ["README.erb"]
+    },
+    {
+      "repo": "cypriss/golang-mux-benchmark",
+      "sha": "5c9fb325bb0d042ed38a5d06531faf14e32ecb9f",
+      "paths": ["index.erb"]
+    },
+    {
+      "repo": "bstopp/puppet-aem",
+      "sha": "263e08e96579ddf12c6ce6bb64a5e618eaf5c667",
+      "paths": [
+        "spec/acceptance/files/templates/aem/setup.pp.erb",
+        "templates/dispatcher/dispatcher.any.erb",
+        "templates/dispatcher/dispatcher.conf.erb",
+        "templates/dispatcher/dispatcher.farms.erb",
+        "templates/etc/init.d/init.erb",
+        "templates/etc/init.d/systemd.erb",
+        "templates/license.properties.erb",
+        "templates/start-env.erb",
+        "templates/start.erb"
+      ]
+    },
+    {
+      "repo": "GUI/lua-docker",
+      "sha": "1721cecd26db80468562c2c2bff91e9ad60021fe",
+      "paths": [
+        "Dockerfile.erb",
+        "README.lua.md.erb",
+        "README.luajit.md.erb",
+        "README.md.erb",
+        "docker-build.erb",
+        "docker-push.erb",
+        "test.erb"
+      ]
+    },
+    {
+      "repo": "snyk/scoop-snyk",
+      "sha": "fc8767e2bd62a24c2f30ddfffe810d09f7553d6d",
+      "paths": ["template.erb"]
+    },
+    {
+      "repo": "rhomobile/rhodes-system-api-samples",
+      "sha": "9205f329c45c81b7d33826603d2bd920934ddddd",
+      "paths": [
+        "app/AjaxTest/index.erb",
+        "app/AudioCaptureTest/index.erb",
+        "app/Blob/new.erb",
+        "app/Contacts/show.erb",
+        "app/GeneratePDF/index.erb",
+        "app/JsonTest/index.erb",
+        "app/NativeTabbarTest/index.erb",
+        "app/NlistTest/render_item.erb",
+        "app/RhoVideoCaptureTest/index.erb",
+        "app/SignatureInline/ok.erb"
+      ]
+    },
+    {
+      "repo": "MiniJavaCompiler/MiniJavaLLVM",
+      "sha": "2d9641a5e510773f089886e304c329bdc494f0d0",
+      "paths": ["GPL2.erb"]
+    },
+    {
+      "repo": "shokai/sinatra-rocketio",
+      "sha": "9f1626ec5d88a46dded8e959f962781d1b87dedd",
+      "paths": ["HEADER.erb"]
+    },
+    {
+      "repo": "telefonicaid/perseo-fe",
+      "sha": "a50ecc0646ce39961a190e9be467db3cc501bd16",
+      "paths": ["config.js.erb"]
+    },
+    {
+      "repo": "sroccaserra/object-lua",
+      "sha": "fe8b5d32d3b25e5ac7ca68337810ef30d4da0846",
+      "paths": ["rockspec.erb"]
+    },
+    {
+      "repo": "sunaku/home",
+      "sha": "7177548e00b15c8f182c5a9b751a7c4da8b7dc14",
+      "paths": [
+        ".Xdefaults.erb",
+        ".config/kitty/kitty.conf.erb",
+        ".newsboat/config.erb",
+        ".tigrc.erb",
+        ".tmux.conf.erb"
+      ]
+    },
+    {
+      "repo": "purpleidea/puppet-ipa",
+      "sha": "9e7a1213a9e53b288a0129a919640071a64c81a4",
+      "paths": ["templates/clean.sh.erb"]
+    },
+    {
+      "repo": "minnestar/sessionizer",
+      "sha": "d66d2f27ef3436e67a9cb693008cebfae89ee314",
+      "paths": [
+        "app/views/active_admin/_flash_messages.html.erb",
+        "app/views/active_admin/devise/mailer/unlock_instructions.html.erb",
+        "app/views/active_admin/kaminari/_next_page.html.erb",
+        "app/views/admin/legacy/events/new.html.erb",
+        "app/views/admin/legacy/rooms/edit.html.erb",
+        "app/views/admin/legacy/timeslots/new.html.erb",
+        "app/views/layouts/application.html.erb",
+        "app/views/password_resets/edit.html.erb",
+        "app/views/sessions/edit.html.erb"
+      ]
+    }
+  ],
+  "ejs": [
+    {
+      "repo": "Fechin/reference",
+      "sha": "2e22f6e56a0bb6c26d526fc08eeb6592374c30e8",
+      "paths": [
+        "themes/coo/layout/_partial/buttons/buy-coffee.ejs",
+        "themes/coo/layout/_partial/comment.ejs",
+        "themes/coo/layout/_partial/index/card.ejs",
+        "themes/coo/layout/_partial/index/recommend.ejs",
+        "themes/coo/layout/_partial/note/title.ejs",
+        "themes/coo/layout/_partial/post/popular.ejs",
+        "themes/coo/layout/_partial/post/tag.ejs",
+        "themes/coo/layout/_partial/seo.ejs",
+        "themes/coo/layout/_partial/structured-data.ejs",
+        "themes/coo/layout/layout.ejs"
+      ]
+    },
+    {
+      "repo": "github/haikus-for-codespaces",
+      "sha": "9562ad2835f4b608065e8119d6656fedfedc4f19",
+      "paths": ["views/index.ejs"]
+    },
+    {
+      "repo": "Ovi/DummyJSON",
+      "sha": "3d78fed5f35b7f1087db1c162edc412f2a736722",
+      "paths": [
+        "views/2fa.ejs",
+        "views/docs-auth.ejs",
+        "views/docs-http.ejs",
+        "views/docs-products.ejs",
+        "views/docs-todos.ejs",
+        "views/docs.ejs",
+        "views/partials/docs-head.ejs",
+        "views/partials/sponsors.ejs",
+        "views/partials/tool-landing/content/webhook.ejs",
+        "views/partials/tool-landing/faq.ejs"
+      ]
+    },
+    {
+      "repo": "keikaavousi/fake-store-api",
+      "sha": "d03d27dff14e48fbb612dd070e55d26d99fcc79e",
+      "paths": [
+        "views/home/docs.ejs",
+        "views/home/index.ejs",
+        "views/shared/aside.ejs",
+        "views/shared/authDocs.ejs",
+        "views/shared/cartDocs.ejs",
+        "views/shared/footer.ejs",
+        "views/shared/header.ejs",
+        "views/shared/productDocs.ejs",
+        "views/shared/userDocs.ejs"
+      ]
+    },
+    {
+      "repo": "jaywcjlove/github-rank",
+      "sha": "875251bed2f5fbe564e3026c0ff6eaaf15708923",
+      "paths": [
+        "template/_partial/footer.ejs",
+        "template/_partial/header.ejs",
+        "template/_partial/trending_list.ejs",
+        "template/_partial/trending_nav.ejs",
+        "template/_partial/users_list.ejs",
+        "template/_partial/users_nav.ejs",
+        "template/index.ejs",
+        "template/org.ejs",
+        "template/repos.ejs",
+        "template/trending-monthly.ejs"
+      ]
+    },
+    {
+      "repo": "bradtraversy/node_passport_login",
+      "sha": "6545697043ad713aa1e46da214a13c952a9611ea",
+      "paths": [
+        "views/dashboard.ejs",
+        "views/layout.ejs",
+        "views/login.ejs",
+        "views/partials/messages.ejs",
+        "views/register.ejs",
+        "views/welcome.ejs"
+      ]
+    },
+    {
+      "repo": "aaronshaf/dynamodb-admin",
+      "sha": "a63f0d344160f23db95ff795ebbfc7519b740afb",
+      "paths": [
+        "views/create-table.ejs",
+        "views/get.ejs",
+        "views/item.ejs",
+        "views/meta.ejs",
+        "views/partials/ace-deps.ejs",
+        "views/partials/bootstrap-deps.ejs",
+        "views/partials/breadcrumb.ejs",
+        "views/partials/error-container.ejs",
+        "views/partials/head-tail.ejs",
+        "views/partials/head.ejs"
+      ]
+    },
+    {
+      "repo": "d3ward/toolz",
+      "sha": "549acb67d78a940a131ab07c1ef521822a621389",
+      "paths": [
+        "src/404.ejs",
+        "src/adblock.ejs",
+        "src/fontlist.ejs",
+        "src/index.ejs",
+        "src/partials/adblock/changelog.ejs",
+        "src/partials/adblock/faq.ejs",
+        "src/partials/adblock/logs.ejs",
+        "src/partials/adblock/results.ejs",
+        "src/partials/adblock/settings.ejs",
+        "src/partials/footer.ejs"
+      ]
+    },
+    {
+      "repo": "heroku/nodejs-getting-started",
+      "sha": "8225dc9aa2da5bf03c63b97bf7a05ca9ff3aeb37",
+      "paths": [
+        "views/pages/db.ejs",
+        "views/pages/index.ejs",
+        "views/partials/header.ejs",
+        "views/partials/nav.ejs"
+      ]
+    },
+    {
+      "repo": "essay-org/essay",
+      "sha": "6c6574578f6fe52f32bff6549be13c3db240a7f2",
+      "paths": [
+        "app/view/install.ejs",
+        "app/view/theme/404.ejs",
+        "app/view/theme/board.ejs",
+        "app/view/theme/editor.ejs",
+        "app/view/theme/layout.ejs",
+        "app/view/theme/list.ejs",
+        "app/view/theme/login.ejs",
+        "app/view/theme/post.ejs",
+        "app/view/theme/script.ejs",
+        "app/view/theme/setting.ejs"
+      ]
+    },
+    {
+      "repo": "jaketrent/html-webpack-template",
+      "sha": "cea00fdb1e9e946c895aee375a59ff806ed3008b",
+      "paths": ["index.ejs"]
+    },
+    {
+      "repo": "Haojen/hexo-theme-Anisina",
+      "sha": "0b6f02583b52d64bb3136eff7f2017f60093bbcf",
+      "paths": [
+        "layout/404.ejs",
+        "layout/_partial/footer.ejs",
+        "layout/_partial/head.ejs",
+        "layout/_partial/nav.ejs",
+        "layout/_partial/pagination.ejs",
+        "layout/categories.ejs",
+        "layout/index.ejs",
+        "layout/layout.ejs",
+        "layout/page.ejs",
+        "layout/poetry.ejs"
+      ]
+    },
+    {
+      "repo": "Kaijun/hexo-theme-huxblog",
+      "sha": "34e1314a9cd397f497847be173750ee9305708d8",
+      "paths": [
+        "themes/huxblog/layout/404.ejs",
+        "themes/huxblog/layout/_partial/footer.ejs",
+        "themes/huxblog/layout/_partial/head.ejs",
+        "themes/huxblog/layout/_partial/nav.ejs",
+        "themes/huxblog/layout/_partial/pagination.ejs",
+        "themes/huxblog/layout/about.ejs",
+        "themes/huxblog/layout/archive.ejs",
+        "themes/huxblog/layout/index.ejs",
+        "themes/huxblog/layout/keynote.ejs",
+        "themes/huxblog/layout/layout.ejs"
+      ]
+    },
+    {
+      "repo": "miiiku/hexo-theme-flexblock",
+      "sha": "f9d8236be6be77b6c22ba7c3259ca9f98eba29f2",
+      "paths": [
+        "layout/_partial/archive-article-list.ejs",
+        "layout/_partial/footer-other.ejs",
+        "layout/_partial/header.ejs",
+        "layout/_partial/pagination.ejs",
+        "layout/_widget/category.ejs",
+        "layout/_widget/tag.ejs",
+        "layout/_widget/widget-categories.ejs",
+        "layout/_widget/widget-toc.ejs",
+        "layout/index.ejs",
+        "layout/plug-in/aplayer.ejs"
+      ]
+    },
+    {
+      "repo": "benc-uk/k6-reporter",
+      "sha": "25058f7861695cb4fe6e0ecf6415ea489c489005",
+      "paths": ["src/themes/bootstrap.ejs", "src/themes/classic.ejs", "src/themes/default.ejs"]
+    }
   ]
 }
