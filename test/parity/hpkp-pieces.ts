@@ -1,6 +1,7 @@
 // Every construct of the grammar and the characters around its edges: the seven directives in
-// lower, upper and mixed case (ASCII folding only: `ſ` and the Kelvin sign fold to `S` and `K`
-// only with `u`), cut short or run on (`max-ag`, `pin-sha2567`, `strictly`), after a word
+// lower, upper and mixed case (ASCII folding only: `ſ`, `İ` and dotless `ı` never fold to an
+// ASCII letter without `u`; the Kelvin sign is kept only as a non-word character, since no
+// directive contains `k`), cut short or run on (`max-ag`, `pin-sha2567`, `strictly`), after a word
 // character (no `\b`) or after `-`, `"`, `;`, `=` (a `\b`), and followed by each character the
 // lookahead `[\s;=]|$` takes (space, tab, line breaks, U+00A0, U+2028, U+FEFF, `;`, `=`, the end)
 // or rejects (`,`, `:`, `-`, letters, digits). Then whole header values as servers send them.
@@ -43,7 +44,7 @@ export const PIECES = [
   "9",
   "é",
   "ſ",
-  "K",
+  "\u212a",
   "😀",
   // directives, weighted, in their usual spelling
   "includeSubDomains",
@@ -78,11 +79,21 @@ export const PIECES = [
   "Report-Uri",
   "STRICT",
   "Strict",
-  // non-ASCII look-alikes (no match without `u`)
+  // non-ASCII look-alikes (no match without `u`): U+017F `ſ` (upper-cases to `S`), U+0130 `İ`
+  // (lower-cases to `i`), U+0131 dotless `ı` (upper-cases to `I`). U+212A KELVIN
+  // SIGN is only a non-word character here (`strict` before it is no directive): no directive contains `k`,
+  // so folding it to `k` could never form one.
   "ſtrict",
   "includeſubDomains",
-  "max-aKe",
-  "preloaK",
+  "max-a\u212ae",
+  "preloa\u212a",
+  "strict\u212a",
+  "\u0131",
+  "str\u0131ct",
+  "str\u0131ct;",
+  "\u0131ncludeSubDomains",
+  "p\u0131n-sha256",
+  "report-ur\u0131",
   "\u0130ncludeSubDomains",
   "str\u0130ct",
   "p\u0130n-sha256",

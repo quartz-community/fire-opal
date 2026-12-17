@@ -7,9 +7,12 @@ changes it, no hook). Token types in Obsidian's order: `directive` (alias `prope
 ## Prism quirks reproduced
 
 - **`directive` is case-insensitive, ASCII only.** The `i` flag without `u` folds by
-  `toUpperCase` but never maps a non-ASCII character to an ASCII one: `ſtrict` (U+017F),
-  `İncludeSubDomains` (U+0130) and `preloaK` (U+212A KELVIN SIGN) have no directive, while
-  `MAX-AGE`, `Pin-Sha256` and `INCLUDESUBDOMAINS` do.
+  `toUpperCase` but never maps a non-ASCII character to an ASCII one: `ſtrict` (U+017F, upper
+  case `S`), `İncludeSubDomains` (U+0130, lower case `i`) and `strıct`, `pın-sha256`,
+  `report-urı` (U+0131 dotless `ı`, upper case `I`) have no directive, while `MAX-AGE`,
+  `Pin-Sha256` and `INCLUDESUBDOMAINS` do. U+212A KELVIN SIGN (lower case `k`) can't matter: no
+  directive contains `k`, so the pieces with it (`max-a\u212ae`, `preloa\u212a`,
+  `strict\u212a`) only check that it is neither a word character nor a lookahead character.
 - **`\b` only before the word.** The character before must not be `\w` (`xmax-age`, `_strict`,
   `1preload` have none; `-max-age`, `"strict"`, `=strict` do). The matcher reads the character
   before `from` for it, as the regex does with `lastIndex`.
@@ -24,7 +27,10 @@ changes it, no hook). Token types in Obsidian's order: `directive` (alias `prope
 
 ## Planted bugs (recipe step 5)
 
-Each planted alone (from a saved copy, restored with `cp`):
+Each planted alone (from a saved copy, restored with `cp`). The dotless-`ı` and Kelvin rows come
+from a review: before the `ı` pieces (`\u0131`, `str\u0131ct`, `str\u0131ct;`,
+`\u0131ncludeSubDomains`, `p\u0131n-sha256`, `report-ur\u0131`) the `ı` fold survived all 7 tests;
+with them it fails 4.
 
 | Bug                                                                       | Caught by                                                    |
 | ------------------------------------------------------------------------- | ------------------------------------------------------------ |
@@ -35,13 +41,15 @@ Each planted alone (from a saved copy, restored with `cp`):
 | `$` (end of text) not accepted by the lookahead                           | `directive[0]`, random input (both kinds), long input        |
 | word-run skip runs to the next space (skips over `-`, `;`, `=`)           | `directive[0]`, random input, long input, real files         |
 | after a candidate's text matches but its lookahead fails, stop trying     | not caught: equivalent (no directive is a prefix of another) |
+| `lower()` folds U+0131 dotless `ı` to `i` (`strıct` a directive)          | `directive[0]`, random input (both kinds), long input        |
+| `lower()` folds U+212A KELVIN SIGN to `k`                                 | not caught: equivalent (no directive contains `k`)           |
 
 The `\b`-at-`from` bug shows only at pattern level: `directive` is the first pattern and runs on
 the whole text from 0, so Prism never calls it with a `from` inside a word.
 
 ## Growth
 
-`check-language`'s growth search: 0 of 517 inputs grow faster than 8x. Repeat units probed by
+`check-language`'s growth search: 0 of 523 inputs grow faster than 8x. Repeat units probed by
 hand at 4k / 16k / 64k characters (best of 3, ms, ours / Prism), all linear for both:
 
 | Unit           | 4k        | 16k       | 64k         |
@@ -74,3 +82,6 @@ warm 3.8 against 2.4 ms, ratio 1.62).
   NixOS modules and tests setting HSTS headers (h2o, nextcloud, peertube, canaille), an nginx
   config, Go's and lua-http's HPACK tables, CUPS' `http.h`. They exercise `max-age`,
   `includeSubDomains`, `preload`, `=` and `;` in real text; the pieces carry whole HPKP values.
+- **Merging into `engine`.** `engine` gained json5 and liquid after this branch was cut; this
+  branch touches only its own files plus two lines of `src/languages/registry.ts`, so rerun
+  `scripts/gen-registry.ts` (or merge `registry.ts` by hand) to keep all three registered.
