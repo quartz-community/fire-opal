@@ -1,0 +1,3 @@
+# No firestore-security-rules files on this machine (searched /nix/store, /usr/share, ~ for
+# *.rules, firestore.rules, storage.rules in December 2026). The real code is GitHub's
+# (test/corpus/github.json: 76 files) and Prism's fixtures; RosettaCode has no such language.
