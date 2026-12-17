@@ -26,6 +26,7 @@ import { definition as lang_dax } from "./dax";
 import { definition as lang_diff } from "./diff";
 import { definition as lang_docker } from "./docker";
 import { definition as lang_dot } from "./dot";
+import { definition as lang_ebnf } from "./ebnf";
 import { definition as lang_editorconfig } from "./editorconfig";
 import { definition as lang_elixir } from "./elixir";
 import { definition as lang_elm } from "./elm";
@@ -200,6 +201,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["diff"], definition: lang_diff },
   { names: ["docker", "dockerfile"], definition: lang_docker },
   { names: ["dot", "gv"], definition: lang_dot },
+  { names: ["ebnf"], definition: lang_ebnf },
   { names: ["editorconfig"], definition: lang_editorconfig },
   { names: ["elixir"], definition: lang_elixir },
   { names: ["elm"], definition: lang_elm },
