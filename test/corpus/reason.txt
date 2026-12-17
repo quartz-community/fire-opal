@@ -1,0 +1,34 @@
+# Reason files on this machine (nixpkgs' tests). RosettaCode has no Reason solutions; the real
+# Reason code is GitHub's (test/corpus/github.json) and Prism's fixtures. The OCaml files below
+# share Reason's lexical structure (chars, 'a type variables, constructors, Module.paths, labels).
+/nix/store/93d27xwd7pmgxwbs88b4ghnyzxv2l7wc-nixos-25.05.811874.daf6dc47aa4b/nixos/pkgs/development/compilers/reason/tests/hello/helloreason.re
+/nix/store/93d27xwd7pmgxwbs88b4ghnyzxv2l7wc-nixos-25.05.811874.daf6dc47aa4b/nixos/pkgs/development/ocaml-modules/reason-native/tests/console/console_test.re
+/nix/store/5scz58njqhpvpwcjxzi6pjhkqfhcl2qn-ocaml5.4.1-uuseg-17.0.0/lib/ocaml/5.4.1/site-lib/uuseg/uuseg_grapheme_cluster.ml
+/nix/store/5scz58njqhpvpwcjxzi6pjhkqfhcl2qn-ocaml5.4.1-uuseg-17.0.0/lib/ocaml/5.4.1/site-lib/uuseg/uuseg.ml
+/nix/store/5scz58njqhpvpwcjxzi6pjhkqfhcl2qn-ocaml5.4.1-uuseg-17.0.0/lib/ocaml/5.4.1/site-lib/uuseg/uuseg_string.ml
+/nix/store/6n1kbn91cya3l1mzd7xyc3c44gc32nn9-ocaml5.4.1-re-1.12.0/lib/ocaml/5.4.1/site-lib/re/ast.ml
+/nix/store/6n1kbn91cya3l1mzd7xyc3c44gc32nn9-ocaml5.4.1-re-1.12.0/lib/ocaml/5.4.1/site-lib/re/compile.ml
+/nix/store/6n1kbn91cya3l1mzd7xyc3c44gc32nn9-ocaml5.4.1-re-1.12.0/lib/ocaml/5.4.1/site-lib/re/cset.ml
+/nix/store/6n1kbn91cya3l1mzd7xyc3c44gc32nn9-ocaml5.4.1-re-1.12.0/lib/ocaml/5.4.1/site-lib/re/glob.ml
+/nix/store/6n1kbn91cya3l1mzd7xyc3c44gc32nn9-ocaml5.4.1-re-1.12.0/lib/ocaml/5.4.1/site-lib/re/perl.ml
+/nix/store/6n1kbn91cya3l1mzd7xyc3c44gc32nn9-ocaml5.4.1-re-1.12.0/lib/ocaml/5.4.1/site-lib/re/search.ml
+/nix/store/92ahb2hxj6mf5agzyxbq7nmxkn5rgy07-ocaml5.4.1-astring-0.8.5/lib/ocaml/5.4.1/site-lib/astring/astring_base.ml
+/nix/store/92ahb2hxj6mf5agzyxbq7nmxkn5rgy07-ocaml5.4.1-astring-0.8.5/lib/ocaml/5.4.1/site-lib/astring/astring_escape.ml
+/nix/store/92ahb2hxj6mf5agzyxbq7nmxkn5rgy07-ocaml5.4.1-astring-0.8.5/lib/ocaml/5.4.1/site-lib/astring/astring_sub.ml
+/nix/store/92ahb2hxj6mf5agzyxbq7nmxkn5rgy07-ocaml5.4.1-astring-0.8.5/share/doc/astring/examples.ml
+/nix/store/rx8mpsskffcgchbzrf20v6nhndpklkm9-ocaml5.4.1-ocamlformat-lib-0.29.0/lib/ocaml/5.4.1/site-lib/ocamlformat-lib/Chunk.ml
+/nix/store/rx8mpsskffcgchbzrf20v6nhndpklkm9-ocaml5.4.1-ocamlformat-lib-0.29.0/lib/ocaml/5.4.1/site-lib/ocamlformat-lib/Cmts.ml
+/nix/store/rx8mpsskffcgchbzrf20v6nhndpklkm9-ocaml5.4.1-ocamlformat-lib-0.29.0/lib/ocaml/5.4.1/site-lib/ocamlformat-lib/Conf_t.ml
+/nix/store/rx8mpsskffcgchbzrf20v6nhndpklkm9-ocaml5.4.1-ocamlformat-lib-0.29.0/lib/ocaml/5.4.1/site-lib/ocamlformat-lib/Exposed.ml
+/nix/store/rx8mpsskffcgchbzrf20v6nhndpklkm9-ocaml5.4.1-ocamlformat-lib-0.29.0/lib/ocaml/5.4.1/site-lib/ocamlformat-lib/Fmt.ml
+/nix/store/rx8mpsskffcgchbzrf20v6nhndpklkm9-ocaml5.4.1-ocamlformat-lib-0.29.0/lib/ocaml/5.4.1/site-lib/ocamlformat-lib/format_/camlinternalFormatBasics_.ml
+/nix/store/rx8mpsskffcgchbzrf20v6nhndpklkm9-ocaml5.4.1-ocamlformat-lib-0.29.0/lib/ocaml/5.4.1/site-lib/ocamlformat-lib/Literal_lexer.ml
+/nix/store/rx8mpsskffcgchbzrf20v6nhndpklkm9-ocaml5.4.1-ocamlformat-lib-0.29.0/lib/ocaml/5.4.1/site-lib/ocamlformat-lib/Non_overlapping_interval_tree.ml
+/nix/store/rx8mpsskffcgchbzrf20v6nhndpklkm9-ocaml5.4.1-ocamlformat-lib-0.29.0/lib/ocaml/5.4.1/site-lib/ocamlformat-lib/Normalize_std_ast.ml
+/nix/store/rx8mpsskffcgchbzrf20v6nhndpklkm9-ocaml5.4.1-ocamlformat-lib-0.29.0/lib/ocaml/5.4.1/site-lib/ocamlformat-lib/ocaml_common/longident.ml
+/nix/store/rx8mpsskffcgchbzrf20v6nhndpklkm9-ocaml5.4.1-ocamlformat-lib-0.29.0/lib/ocaml/5.4.1/site-lib/ocamlformat-lib/ocamlformat_lib.ml
+/nix/store/rx8mpsskffcgchbzrf20v6nhndpklkm9-ocaml5.4.1-ocamlformat-lib-0.29.0/lib/ocaml/5.4.1/site-lib/ocamlformat-lib/odoc_parser/odoc_parser.ml
+/nix/store/rx8mpsskffcgchbzrf20v6nhndpklkm9-ocaml5.4.1-ocamlformat-lib-0.29.0/lib/ocaml/5.4.1/site-lib/ocamlformat-lib/odoc_parser/syntax.ml
+/nix/store/rx8mpsskffcgchbzrf20v6nhndpklkm9-ocaml5.4.1-ocamlformat-lib-0.29.0/lib/ocaml/5.4.1/site-lib/ocamlformat-lib/Params.ml
+/nix/store/rx8mpsskffcgchbzrf20v6nhndpklkm9-ocaml5.4.1-ocamlformat-lib-0.29.0/lib/ocaml/5.4.1/site-lib/ocamlformat-lib/parser_extended/ast_mapper.ml
+/nix/store/mmw1k9gblp9dy38nzr4rs9282gqsrmiq-rainbow-delimiters-nvim-a798325b/test/highlight/samples/ocaml/regular.ml
