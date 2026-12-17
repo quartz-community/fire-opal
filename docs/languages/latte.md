@@ -101,6 +101,24 @@ All but bug 4 were caught on the first run. Bug 4 survived: no piece had a backs
 before a line break inside a tag's string. The pieces now have `{a '\` + LF, `{a "\` + LF,
 `{a "\` + CRLF, `{a '\` + U+2028 and `\` + LF, which catch it.
 
+An independent review planted 8 more, each alone. Caught: `latte-tag`'s `(?!\()` skipping spaces
+and tabs first (`{test ()}`); the `*/` / `*}` search cache answering without the `from <= at`
+bound (the worker ran out of memory as ends went backwards); an `n-attr` quoted value that may
+not contain LF; the tag's first character `[^'"\s{}*]` rejecting ASCII spaces only; `n-attr`'s
+`\s*` around `=` taking ASCII whitespace only; `markupLatte`'s doctype using markup's own (its
+internal subset without `n-attr`). Two survived:
+
+- `\` + CRLF in a tag's string taken as one 3-character escape. Equivalent: the LF that
+  `\\[\s\S]` leaves is always taken next by `(?!\1)[^\\]`, so the string ends at the same place.
+- A tag's `/*` comment searched for its `*/` from the `*` on (`/*/` closing itself). Not
+  equivalent: `{a /*/}` became a tag, where Prism's `\/\*(?:[^*]|\*(?!\/))*\*\/` needs a separate
+  `*/` and leaves plain text. No piece had a `/*/` with the tag's `}` before any later `*/`. The
+  pieces now have `{a /*/}`, `{a /*/ b}`, `{/*/}` and `/*/`, and the plant fails 5 tests (tag
+  pattern test, random tokens).
+
+The reviewer's differential fuzz (50,000 inputs of edge pieces and mutated corpus slices) found
+no difference.
+
 ## Growth
 
 `scripts/growth.ts latte` (pieces, pairs and triples at ~4k and ~16k characters): no input grows
@@ -138,8 +156,18 @@ rematch cascades between quote kinds (`docs/languages/php.md`, "Known quadratic 
 | ----------------- | ------- | -------- | -------- | --------- |
 | `"'"`             | 228     | 6,201    | 1,517    | 60,317    |
 | ``"`"``           | 402     | 6,455    | 1,005    | 37,789    |
+| ``'`'``           | 286     | 5,426    | 910      | 32,177    |
+| `"'`              | 355     | 12,620   | 2,478    | 80,708    |
+| `'"`              | 636     | 6,860    | 1,966    | 25,589    |
+| ``"` ``           | 152     | 2,670    | 426      | 14,335    |
+| `` `' ``          | 251     | 3,756    | 667      | 14,905    |
+| `'''"`            | 164     | 3,944    | 698      | 24,802    |
+| `"""'`            | 53      | 1,027    | 185      | 7,547     |
+| `"$a'`            | 54      | 878      | 194      | 6,533     |
+| `"?>'`            | 59      | 1,006    | 177      | 7,782     |
 
-Prism is worse than quadratic on both; ours is quadratic as the engine runs Prism's cascades
+The rows after the first two are the independent review's measurements (another run). Prism is
+superlinear on every one and slower than ours; ours is quadratic as the engine runs Prism's cascades
 (the PHP suite's finding, nothing Latte adds). Other units in one tag are linear for us (`'"'`,
 `"//"; `, `'/*'`, `#'`, `"#"`, `$a `, `/* " */`, `` `'` ``, `'#'`, `"/*"`, `<<<'A'` + LF, `'\'`,
 `"{$a}"`, `a->b `, `n:a `, `#[a]`).
