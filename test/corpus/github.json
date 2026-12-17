@@ -41217,5 +41217,622 @@
         "vhost/v4l2.monkey2"
       ]
     }
+  ],
+  "neon": [
+    {
+      "repo": "seanpm2001/Learn-NEON",
+      "sha": "6d6cc7aac33f0910fad28be141f6ef7ff495134b",
+      "paths": [
+        "LICENSE-GPL.neon",
+        "LICENSE-GPL3.neon",
+        "LICENSE.neon",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.neon",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.neon",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.neon",
+        "OldVersions/LICENSE/GPL3/README.neon"
+      ]
+    },
+    {
+      "repo": "seanpm2001/SNU_2D_ProgrammingTools_IDE_NEON",
+      "sha": "0603c2485334f41b273fe59e366bf8b583e86350",
+      "paths": [
+        "LICENSE-GPL.neon",
+        "LICENSE-GPL3.neon",
+        "LICENSE.neon",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.neon",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.neon",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.neon",
+        "OldVersions/LICENSE/GPL3/README.neon"
+      ]
+    },
+    {
+      "repo": "ApiGen/ApiGen",
+      "sha": "aa151a961053d20e46d2c7da65cbb03c130d12ff",
+      "paths": [
+        "apigen.neon",
+        "tests/Data/Features/Php50/FullObjectModel/MyClassParent.neon",
+        "tests/Data/Features/Php54/Traits/TheWorldIsNotEnough.neon",
+        "tests/Data/Features/Php71/ClassConstantVisibility/ClassConstantVisibility.neon",
+        "tests/Data/Features/Php74/TypedProperties/TypedPropertiesClass.neon",
+        "tests/Data/Features/Php80/MixedType/MixedType.neon",
+        "tests/Data/Features/Php81/Enum/UnitEnum.neon",
+        "tests/Data/Features/Php81/ReadOnlyProperties/ReadOnlyProperties.neon",
+        "tests/Data/Features/Php82/ReadOnlyClasses/ReadOnlyClasses.neon",
+        "tests/Data/Features/PhpDoc/Generics/Comparator.neon"
+      ]
+    },
+    {
+      "repo": "beberlei/DoctrineExtensions",
+      "sha": "2e24c3dc37aa320703d9ee236af1cdded5faaab4",
+      "paths": ["phpstan-baseline.neon", "phpstan.neon"]
+    },
+    {
+      "repo": "awesomemotive/easy-digital-downloads",
+      "sha": "7fb4ce3a47757101e8d49c8533e1be0330d66e37",
+      "paths": ["apigen.neon", "libraries/Carbon/extension.neon"]
+    },
+    {
+      "repo": "alleyinteractive/wordpress-fieldmanager",
+      "sha": "d5f7dc4cea632babb4937319475fc9ec29a0da8b",
+      "paths": ["apigen.neon", "docs-src/templates/bootstrap/config.neon"]
+    },
+    {
+      "repo": "EventSaucePHP/EventSauce",
+      "sha": "33ea9b97ec3ac56991caad03b791fee418a43e41",
+      "paths": ["phpstan.neon"]
+    },
+    {
+      "repo": "rackspace/php-opencloud",
+      "sha": "ea17effa6b532a11c3e6593419653812417f8480",
+      "paths": ["apigen.neon"]
+    },
+    {
+      "repo": "phpro/soap-client",
+      "sha": "449816ea068398dd5b118e424777f96cc98dbba0",
+      "paths": ["phpstan.neon"]
+    },
+    {
+      "repo": "php-http/message",
+      "sha": "17d4d8faf6fc4a40328c741e668b23cb6b0ec518",
+      "paths": ["apigen.neon", "phpstan-baseline.neon"]
+    },
+    {
+      "repo": "cniska/yiistrap",
+      "sha": "0375cf186f2af76e4b26bbaa95a7be4996590b86",
+      "paths": ["apigen.neon"]
+    },
+    {
+      "repo": "phpstan/phpstan-strict-rules",
+      "sha": "0e5d19692dde612e351208625767c191e0bf3598",
+      "paths": [
+        "phpstan.neon",
+        "rules.neon",
+        "tests/Levels/phpstan.neon",
+        "tests/Rules/ForLoop/overwrite-variables-with-for-loop-init-rule.neon"
+      ]
+    },
+    {
+      "repo": "slimphp/Twig-View",
+      "sha": "ef1ea9f27933e807777db944240263e109c77c6a",
+      "paths": ["phpstan.neon"]
+    },
+    {
+      "repo": "phpstan/phpstan-symfony",
+      "sha": "68e34464f985efb1dfc0240b1d356532d38d7c3e",
+      "paths": [
+        "extension.neon",
+        "phpstan-baseline.neon",
+        "phpstan.neon",
+        "rules.neon",
+        "tests/Rules/Symfony/argument.neon",
+        "tests/Rules/Symfony/option.neon",
+        "tests/Symfony/required-autowiring-config.neon",
+        "tests/Type/Symfony/extension-test.neon"
+      ]
+    },
+    {
+      "repo": "eymengunay/php-passbook",
+      "sha": "a737a4347a16b05bbf8ec4830ca5f93c5ec2608c",
+      "paths": ["apigen.neon"]
+    },
+    {
+      "repo": "phpstan/phpstan-doctrine",
+      "sha": "5491276812b6af1b2654f2a6f84871d6c3fa12ea",
+      "paths": [
+        "extension.neon",
+        "phpstan-baseline-dbal-4.neon",
+        "phpstan-baseline-orm-2.neon",
+        "phpstan-baseline.neon",
+        "rules.neon",
+        "tests/DoctrineIntegration/ODM/phpstan.neon",
+        "tests/DoctrineIntegration/ORM/phpstan.neon",
+        "tests/Platform/data/config.neon",
+        "tests/Rules/Doctrine/ORM/entity-manager.neon",
+        "tests/Rules/Doctrine/ORM/magic-repository.neon"
+      ]
+    },
+    {
+      "repo": "afterlogic/webmail-lite-8",
+      "sha": "4a8bd661a0790fd2b949d49e016bcd1a534822f9",
+      "paths": ["apigen.neon", "phpstan.neon"]
+    },
+    {
+      "repo": "afterlogic/aurora-files",
+      "sha": "af1af4fbf9c424c65e2d99c5f91334966730c9f1",
+      "paths": ["apigen.neon", "phpstan.neon"]
+    },
+    {
+      "repo": "isotope/core",
+      "sha": "21fe95215422dd86d996e61270845f17370899cb",
+      "paths": ["phpstan.neon"]
+    },
+    {
+      "repo": "Nayjest/Grids",
+      "sha": "a14880d5367f3f0fd647766f115f1bb7be8bdf78",
+      "paths": ["apigen.neon"]
+    },
+    {
+      "repo": "peridot-php/peridot",
+      "sha": "7e4f1ffe55226fb353362be99fd33f49befcdd6c",
+      "paths": ["apigen.neon"]
+    },
+    {
+      "repo": "phpstan/phpstan-deprecation-rules",
+      "sha": "4b6e0f717cb4259eca57398e637c4123964256f4",
+      "paths": [
+        "phpstan-baseline.neon",
+        "phpstan.neon",
+        "rules.neon",
+        "tests/Rules/Deprecations/custom-deprecated-scope.neon"
+      ]
+    },
+    {
+      "repo": "asbiin/laravel-webauthn",
+      "sha": "fe15e01af89e671a0c1db31f5796ce3e645d6df1",
+      "paths": ["phpstan.neon"]
+    },
+    {
+      "repo": "contao/contao-manager",
+      "sha": "9c033ff0bb7810fe139cc463193dd926d7fc345a",
+      "paths": ["phpstan.neon"]
+    },
+    {
+      "repo": "pods-framework/pods-gravity-forms",
+      "sha": "30bcc90168b7efab61c5d36ba6d3ab94180f4774",
+      "paths": ["phpstan.neon"]
+    },
+    {
+      "repo": "azpanel/azpanel",
+      "sha": "106e86ce5cbb0600aae7d58389de176128d559b6",
+      "paths": ["phpstan.neon"]
+    },
+    {
+      "repo": "auraphp/Aura.Marshal",
+      "sha": "2dd58e171fbb3ff574843fda44f8e0b4173b393c",
+      "paths": ["phpstan.neon"]
+    },
+    {
+      "repo": "ray-di/Ray.Di",
+      "sha": "fa4d2280ddc9b7a57cdfca5c4da4b4885aaf829c",
+      "paths": ["phpstan.neon"]
+    },
+    {
+      "repo": "hicommonwealth/commonwealth",
+      "sha": "fca71cca527b490e3f3ad955044a0506139d0330",
+      "paths": [".neon", "libs/model/.neon"]
+    },
+    {
+      "repo": "simpleid/simpleid",
+      "sha": "8af8694122e00068d5dfd843675c38e1e954d521",
+      "paths": ["apigen.neon"]
+    },
+    {
+      "repo": "easypropertylistings/Easy-Property-Listings",
+      "sha": "ee05035b9b2a4a509eb76e56dd8f1fb9601cf966",
+      "paths": ["apigen.neon", "apigen/theme-easy-property-listings/config.neon"]
+    },
+    {
+      "repo": "pixelead0/tmdb_v3-PHP-API-",
+      "sha": "b69cbcd36f4f5d85e849f60f99d155682d70ae81",
+      "paths": ["apigen.neon"]
+    },
+    {
+      "repo": "Codeinwp/otter-blocks",
+      "sha": "652b846bc0c577fc49d81ec3799c2f1f4ba43e5c",
+      "paths": ["phpstan-baseline.neon", "phpstan.neon"]
+    },
+    {
+      "repo": "mantas-done/subtitles",
+      "sha": "d8e82e2a726f205102cd852724c888d9df6e1a26",
+      "paths": ["phpstan-baseline.neon", "phpstan.neon"]
+    },
+    {
+      "repo": "Roave/no-floaters",
+      "sha": "7901cfb4580bad2ff6a63ea1a1a6ae07098c0869",
+      "paths": ["rules.neon"]
+    },
+    {
+      "repo": "phpstan/phpstan-nette",
+      "sha": "f9f5c7907abc5eeb57cdad8021a33f2358625612",
+      "paths": [
+        "e2e/bug-208/phpstan.neon",
+        "extension.neon",
+        "phpstan.neon",
+        "rules.neon",
+        "tests/Rule/Nette/phpstan.neon",
+        "tests/Type/Nette/phpstan.neon"
+      ]
+    },
+    {
+      "repo": "dereuromark/cakephp-tinyauth",
+      "sha": "45561fa14fafb5e503723eb8c949e6dcc9125dc7",
+      "paths": ["phpstan.neon", "tests/phpstan.neon"]
+    },
+    {
+      "repo": "spryker/architecture-sniffer",
+      "sha": "01318993547a0f969d9c717dbe1fe3cae160f74f",
+      "paths": ["phpstan.neon"]
+    },
+    {
+      "repo": "getherbie/herbie",
+      "sha": "d1f6a544e8d2d5473ed9fef96000953fe14091e0",
+      "paths": ["apigen.neon", "phpstan.neon"]
+    },
+    {
+      "repo": "owncloud/files_external_dropbox",
+      "sha": "97ae0eba644c7d6c95efd462a49977be168c4e6a",
+      "paths": ["phpstan.neon"]
+    },
+    {
+      "repo": "shipmonk-rnd/phpstan-rules",
+      "sha": "ad7de3d91be5b6ff0a9e7e346425bcbc9844bf4e",
+      "paths": [
+        "rules.neon",
+        "tests/NoReflectionInRuleConstructorTest.neon",
+        "tests/Rule/data/BackedEnumGenericsRule/stub.neon",
+        "tests/Rule/data/ForbidCheckedExceptionInCallableRule/allowed.neon",
+        "tests/Rule/data/ForbidCheckedExceptionInCallableRule/no-implicit-throws.neon",
+        "tests/Rule/data/ForbidUnusedExceptionRule/unused-exception-visitor.neon",
+        "tests/Rule/data/ForbidUnusedMatchResultRule/unused-match-visitor.neon",
+        "tests/Rule/data/UselessPrivatePropertyDefaultValueRule/top-level-fetch-visitor.neon"
+      ]
+    },
+    {
+      "repo": "CakeDC/cakephp-phpstan",
+      "sha": "b2b353893f9243bf6ecf9c1a2865e979b684fc79",
+      "paths": [
+        "extension.neon",
+        "phpstan-test-app.neon",
+        "phpstan-test-plugin.neon",
+        "phpstan.neon",
+        "rules.neon"
+      ]
+    },
+    {
+      "repo": "colymba/silverstripe-restfulapi",
+      "sha": "5d9a866da0de08dacd96242d3364926fd637b8df",
+      "paths": ["apigen.neon"]
+    },
+    {
+      "repo": "jasny/audio",
+      "sha": "fe9f984407a0462deb8f4fa1304d058b02bd87e0",
+      "paths": ["apigen.neon"]
+    },
+    {
+      "repo": "StartupAPI/users",
+      "sha": "8503fd57b6571f79255528c3c0cb70d43a3ea509",
+      "paths": ["apigen.neon"]
+    },
+    {
+      "repo": "pear/Spreadsheet_Excel_Writer",
+      "sha": "233fdeb918ee925acff85901eb7cc6da5538f4b9",
+      "paths": ["phpstan.neon"]
+    },
+    {
+      "repo": "mougrim/php-xdebug-proxy",
+      "sha": "b3e911316f72c0e8084ce587c0f7d614cc6f91b7",
+      "paths": ["phpstan.neon"]
+    },
+    {
+      "repo": "OzzyCzech/icalparser",
+      "sha": "017d480ffb2e7b7a0fd6b914e0c76ef86fe2aeee",
+      "paths": ["apigen.neon", "phpstan.neon"]
+    },
+    {
+      "repo": "Riimu/Kit-CSRF",
+      "sha": "7dc3bdfb4a85766d7bb42f9e84c9522ec6386685",
+      "paths": ["apigen.neon"]
+    },
+    {
+      "repo": "isabellaherman/gitmon",
+      "sha": "9e64917bd8e8a4281d5c88f6ce543f6b6fdac6d2",
+      "paths": [".neon"]
+    },
+    {
+      "repo": "Barnetik/tbai-php-lib",
+      "sha": "39b302d1f38308f914cdaaa47fdad14b57bdd5a6",
+      "paths": ["phpstan.neon"]
+    },
+    {
+      "repo": "shipmonk-rnd/doctrine-entity-preloader",
+      "sha": "f7d00c1c20cdacf086110fee97bb36220060fefe",
+      "paths": ["extension.neon", "rules.neon", "tests/PHPStan/phpstan-doctrine.neon"]
+    },
+    {
+      "repo": "sascha-egerer/phpstan-typo3",
+      "sha": "a5e67524fc6f2e9362ebcb170a9374525bfe844f",
+      "paths": [
+        "extension.neon",
+        "phpstan.neon",
+        "rules.neon",
+        "tests/Unit/Rule/ContainerInterfacePrivateServiceRule/configuration.neon",
+        "tests/Unit/Rule/GeneralUtilityMakeInstancePrivateServiceRule/configuration.neon",
+        "tests/Unit/Service/configuration.neon",
+        "tests/Unit/Type/data/context-get-aspect-return-types.neon",
+        "tests/Unit/Type/data/request-get-attribute-return-types.neon",
+        "tests/Unit/Type/data/site-get-attribute-return-types.neon"
+      ]
+    },
+    {
+      "repo": "matthiasnoback/building-autonomous-services-workshop",
+      "sha": "5c36ecbcc1414b59dde93a3c0d87b657225b1baf",
+      "paths": ["phpstan.neon"]
+    },
+    {
+      "repo": "afterlogic/webmail-pro-8",
+      "sha": "c201a23c8a4fc03f5bffff1e99cecb46ec2d295c",
+      "paths": ["apigen.neon", "phpstan.neon"]
+    },
+    {
+      "repo": "slimndap/wp-theatre",
+      "sha": "f72fd538405f600a36574127ae078d587db99436",
+      "paths": ["apigen.neon"]
+    },
+    {
+      "repo": "hgtonight/Application-Yaga",
+      "sha": "f4233cd3ad1ba3c43516ceb847af2df3ac7b931d",
+      "paths": ["apigen.neon"]
+    },
+    {
+      "repo": "ghewgill/neon-lang",
+      "sha": "a16f25aba39d019faf59a074c94ce648a489b42d",
+      "paths": [
+        "contrib/grammar/ebnf_w3c.neon",
+        "t/assign-ignore.neon",
+        "t/const-expression.neon",
+        "t/errors/N2064.neon",
+        "t/errors/N3028.neon",
+        "t/errors/N3147.neon",
+        "t/errors/N3267.neon",
+        "t/errors/N4224.neon",
+        "t/lexer-unicode.neon",
+        "t/repl_enum_tostring.neon"
+      ]
+    }
+  ],
+  "openqasm": [
+    {
+      "repo": "Qiskit/qiskit-metapackage",
+      "sha": "0ef9076e77aa4c0ba429a610f965dbe4be7a8807",
+      "paths": [
+        "test/benchmarks/qasm/20QBT_45CYC_.0D1_.1D2_3.qasm",
+        "test/benchmarks/qasm/53QBT_100CYC_QSE_3.qasm",
+        "test/benchmarks/qasm/54QBT_25CYC_QSE_3.qasm",
+        "test/benchmarks/qasm/depth_4gt10-v1_81.qasm",
+        "test/benchmarks/qasm/depth_4mod5-v0_19.qasm",
+        "test/benchmarks/qasm/depth_mod8-10_178.qasm",
+        "test/benchmarks/qasm/pea_3_pi_8.qasm",
+        "test/benchmarks/qasm/test_eoh_qasm.qasm",
+        "test/benchmarks/qasm/time_cnt3-5_179.qasm",
+        "test/benchmarks/qasm/time_cnt3-5_180.qasm"
+      ]
+    },
+    {
+      "repo": "zxcalc/pyzx",
+      "sha": "c42926d3474cc5bdd8d53c4d4637ae50bcddc351",
+      "paths": [
+        "circuits/feyn_bench/qasm/adder_8.qasm",
+        "circuits/feyn_bench/qasm/generic/inverseqft1.qasm",
+        "circuits/feyn_bench/qasm/gf2^16_mult.qasm",
+        "circuits/feyn_bench/qasm/ham15-med.qasm",
+        "circuits/feyn_bench/qasm/invalid/missing_semicolon.qasm",
+        "circuits/feyn_bench/qasm/tof_10.qasm",
+        "circuits/qasm/csla_mux_3.qasm",
+        "circuits/qasm/gf2^9_mult.qasm",
+        "circuits/qasm/qcla_adder_10.qasm",
+        "circuits/steiner/5qubits/2/Original1.qasm"
+      ]
+    },
+    {
+      "repo": "QCFlow/QLLVM",
+      "sha": "90f56316f4e2fba04a792c425345e4d9d8d59dc4",
+      "paths": [
+        "examples/hybrid/bell.qasm",
+        "test/MQTBench/dj_nativegates_ibm_qiskit_opt0_14.qasm",
+        "test/MQTBench/ghz_nativegates_ibm_qiskit_opt0_29.qasm",
+        "test/MQTBench/grover-v-chain_nativegates_ibm_qiskit_opt0_4.qasm",
+        "test/MQTBench/qft_nativegates_ibm_qiskit_opt0_15.qasm",
+        "test/MQTBench/qftentangled_nativegates_ibm_qiskit_opt0_6.qasm",
+        "test/MQTBench/qpeexact_nativegates_ibm_qiskit_opt0_3.qasm",
+        "test/MQTBench/realamprandom_nativegates_ibm_qiskit_opt0_15.qasm",
+        "test/MQTBench/su2random_nativegates_ibm_qiskit_opt0_27.qasm",
+        "test/MQTBench/vqe_nativegates_ibm_qiskit_opt0_12.qasm"
+      ]
+    },
+    {
+      "repo": "softwareQinc/staq",
+      "sha": "a2acd39e60ed0e5f1978fa530df7e1e0c7cedf7a",
+      "paths": [
+        "misc/bad.qasm",
+        "misc/rz_test1.qasm",
+        "misc/staq_paper/benchmarks/barenco_tof_10.qasm",
+        "misc/staq_paper/benchmarks/gf2^10_mult.qasm",
+        "misc/staq_paper/benchmarks/gf2^7_mult.qasm",
+        "misc/staq_paper/benchmarks/hwb6.qasm",
+        "misc/staq_paper/benchmarks/qcla_adder_10.qasm",
+        "misc/staq_paper/benchmarks/tof_4.qasm",
+        "qasmtools/qasm/generic/adder.qasm",
+        "qasmtools/qasm/generic/qft.qasm"
+      ]
+    },
+    {
+      "repo": "BQSKit/bqskit",
+      "sha": "9324d64a65f147ecffec005a122eb5a491a3fefc",
+      "paths": [
+        "examples/tfim.qasm",
+        "examples/tutorials/heisenberg-16-20.qasm",
+        "tests/compiler/compile/_data/adder9.qasm",
+        "tests/passes/partitioning/_data/adder63.qasm",
+        "tests/passes/partitioning/_data/grover5.qasm",
+        "tests/passes/partitioning/_data/hub18.qasm",
+        "tests/passes/partitioning/_data/qaoa12.qasm",
+        "tests/passes/partitioning/_data/qft5.qasm",
+        "tests/passes/partitioning/_data/qft64.qasm"
+      ]
+    },
+    {
+      "repo": "pnnl/QASMBench",
+      "sha": "357b942396d5c2b7cbc1c229c585a6ef5ccaebac",
+      "paths": [
+        "large/adder_n118/adder_n118.qasm",
+        "large/cat_n35/cat_n35_transpiled.qasm",
+        "large/ghz_n78/ghz_n78.qasm",
+        "large/multiplier_n45/multiplier_n45_transpiled.qasm",
+        "large/swap_test_n83/swap_test_n83_transpiled.qasm",
+        "medium/gcm_n13/gcm_h6.qasm",
+        "medium/seca_n11/seca_n11.qasm",
+        "small/bell_n4/bell_n4_transpiled.qasm",
+        "small/ipea_n2/ipea_n2.qasm",
+        "small/qft_n4/qft_n4_transpiled.qasm"
+      ]
+    },
+    {
+      "repo": "Qiskit/benchpress",
+      "sha": "4c04b38a53fc231a89f1a6bc9541c1b641ed6dcf",
+      "paths": [
+        "benchpress/qasm/bigint/bigint.qasm",
+        "benchpress/qasm/qaoa/qaoa_barabasi_albert_N101_3reps.qasm",
+        "benchpress/qasm/qaoa/qaoa_barabasi_albert_N148_3reps.qasm",
+        "benchpress/qasm/qaoa/qaoa_barabasi_albert_N60_3reps.qasm",
+        "benchpress/qasm/qasmbench-large/adder_n64/adder_n64_transpiled.qasm",
+        "benchpress/qasm/qasmbench-large/knn_n341/knn_341_transpiled.qasm",
+        "benchpress/qasm/qasmbench-medium/ising_n26/ising_n26_transpiled.qasm",
+        "benchpress/qasm/qasmbench-small/grover_n2/grover_n2.qasm",
+        "benchpress/qasm/qasmbench-small/vqe_uccsd_n6/vqe_uccsd_n6.qasm",
+        "benchpress/qasm/qft/qft_N047.qasm"
+      ]
+    },
+    {
+      "repo": "quantum-advantage-tracker/quantum-advantage-tracker.github.io",
+      "sha": "ff6458574c4d46f56e1949d5cf48ba4917c5a763",
+      "paths": [
+        "data/classically-verifiable-problems/circuit-models/doped_random_graph_sampling/nq70_depth70_checks27_doped.qasm",
+        "data/classically-verifiable-problems/circuit-models/random_graph_sampling/nq70_depth70_checks27_basis_fstate.qasm",
+        "data/observable-estimations/circuit-models/floquet_mixed_field_ising/floquet_mixed_field_ising_mag_51qx16c.qasm",
+        "data/observable-estimations/circuit-models/floquet_mixed_field_ising/floquet_mixed_field_ising_zzd3_51qx16c.qasm",
+        "data/variational-problems/hamiltonians/anderson_impurity_model/submission-circuits/submission-5/trotter_circuits_NOs_1_hyb_amplitude-0.16/circuit_trotter-0_U-10_approximate_free-fermion_compilation.qasm",
+        "data/variational-problems/hamiltonians/anderson_impurity_model/submission-circuits/submission-5/trotter_circuits_NOs_1_hyb_amplitude-0.16/circuit_trotter-2_U-10_approximate_free-fermion_compilation.qasm",
+        "data/variational-problems/hamiltonians/anderson_impurity_model/submission-circuits/submission-5/trotter_circuits_NOs_1_hyb_amplitude-0.16/circuit_trotter_double_angles-0_U-10_approximate_free-fermion_compilation.qasm",
+        "data/variational-problems/hamiltonians/anderson_impurity_model/submission-circuits/submission-5/trotter_circuits_NOs_1_hyb_amplitude-0.16/circuit_trotter_double_angles-2_U-10_approximate_free-fermion_compilation.qasm",
+        "data/variational-problems/hamiltonians/anderson_impurity_model/submission-circuits/submission-5/trotter_circuits_trotter_circuits_MOMENTUM_nbath28_n_impurity-4_U-10_hyb_amplitude-0.16/circuit_trotter-0_U-10_approximate_free-fermion_compilation.qasm",
+        "data/variational-problems/hamiltonians/anderson_impurity_model/submission-circuits/submission-5/trotter_circuits_trotter_circuits_MOMENTUM_nbath28_n_impurity-4_U-10_hyb_amplitude-0.16/circuit_trotter-2_U-10_approximate_free-fermion_compilation.qasm"
+      ]
+    },
+    {
+      "repo": "yardstiq/quantum-benchmarks",
+      "sha": "10da865ac090eeca96992cf257619a0b808b3cf4",
+      "paths": [
+        "pyzx/circuits/adder_8.qasm",
+        "pyzx/circuits/cycle_17_3.qasm",
+        "pyzx/circuits/gf2^7_mult.qasm",
+        "pyzx/circuits/hwb6.qasm",
+        "pyzx/circuits/qcla_com_7.qasm",
+        "pyzx/circuits/tof_5.qasm",
+        "zxcalculus/circuits/csla_mux_3.qasm",
+        "zxcalculus/circuits/gf2^5_mult.qasm",
+        "zxcalculus/circuits/ham15-low.qasm",
+        "zxcalculus/circuits/mod_red_21.qasm"
+      ]
+    },
+    {
+      "repo": "zxcalc/quizx",
+      "sha": "cf0e9a183d303514827580aab51bfca51d8c37b5",
+      "paths": [
+        "circuits/buggy/cycle_17_3.qasm",
+        "circuits/small/barenco_tof_10.qasm",
+        "circuits/small/csla_mux_3.qasm",
+        "circuits/small/gf2^4_mult.qasm",
+        "circuits/small/gf2^8_mult.qasm",
+        "circuits/small/ham15-low.qasm",
+        "circuits/small/mod_adder_1024.qasm",
+        "circuits/small/qcla_com_7.qasm",
+        "circuits/small/tof_10.qasm",
+        "circuits/small/vbe_adder_3.qasm"
+      ]
+    },
+    {
+      "repo": "quantum-compiler/quartz",
+      "sha": "03507a9289cd0646f30061a6e6fb44a9cc72aaf8",
+      "paths": [
+        "circuit/MQTBench_28q/ae_indep_qiskit_28.qasm",
+        "circuit/nam-circuits/qasm_files/gf2^E8_mult_after_light.qasm",
+        "experiment/circs/ibm_circs/qcla_com_7.qasm",
+        "experiment/circs/rigetti_circs/vqe_nativegates_rigetti_qiskit_opt0_10.qasm",
+        "experiment/deprecated/ppo/fine-tune/PPO_circs/21/qcla_adder_10_best.qasm",
+        "experiment/deprecated/ppo/ppo-new-pretrain/qasms/114.qasm",
+        "experiment/deprecated/ppo/ppo-new-pretrain/qasms/317.qasm",
+        "experiment/deprecated/ppo/ppo-new-pretrain/qasms/52.qasm",
+        "experiment/deprecated/ppo/ppo-new-pretrain/qasms/722.qasm",
+        "experiment/deprecated/ppo/ppo-new-pretrain/qasms/925.qasm"
+      ]
+    },
+    {
+      "repo": "pnnl/DM-Sim",
+      "sha": "4255f1ecb0fbc350039e2df3724378fc88d43b86",
+      "paths": [
+        "benchmark/adder_n9.qasm",
+        "benchmark/pea3pi8_n5.qasm",
+        "benchmark/w_state_n3.qasm",
+        "qasmbench/large/square_root_n480/square_root_n480.qasm",
+        "qasmbench/medium/multipler_n15/multipler_n15.qasm",
+        "qasmbench/medium/seca_n11_sim/seca_n11.qasm",
+        "qasmbench/small/basis_trotter_n4/basis_trotter_n4.qasm",
+        "qasmbench/small/grover_n2/grover_n2.qasm",
+        "qasmbench/small/pea_n5/pea_n5.qasm",
+        "qasmbench/small/shor_n5/shor_n5.qasm"
+      ]
+    },
+    {
+      "repo": "quantumlib/unitary",
+      "sha": "6c5463bf22680ba3a642a2a5a008791e1167234b",
+      "paths": [
+        "unitary/quantum_chess/experiments/circuits/4gt13_92.qasm",
+        "unitary/quantum_chess/experiments/circuits/4mod5-v1_22.qasm",
+        "unitary/quantum_chess/experiments/circuits/alu-v0_27.qasm",
+        "unitary/quantum_chess/experiments/circuits/cycle10_2_110.qasm",
+        "unitary/quantum_chess/experiments/circuits/decod24-v2_43.qasm",
+        "unitary/quantum_chess/experiments/circuits/ising_model_16.qasm",
+        "unitary/quantum_chess/experiments/circuits/misex1_241.qasm",
+        "unitary/quantum_chess/experiments/circuits/mod5mils_65.qasm",
+        "unitary/quantum_chess/experiments/circuits/qft_10.qasm",
+        "unitary/quantum_chess/experiments/circuits/qft_16.qasm"
+      ]
+    },
+    {
+      "repo": "rakytap/sequential-quantum-gate-decomposer",
+      "sha": "9285d5752c24c65cc8f39df791f7617a1cfd8f79",
+      "paths": [
+        "benchmarks/IBM/3_17_13.qasm",
+        "benchmarks/IBM/linear_topology/4gt5_76.qasm",
+        "benchmarks/partitioning/IBMEagle/gf2^E7_mult.qasm",
+        "benchmarks/partitioning/IBMEagle_results_3qbit_TreeSearch/mod5_4.qasm",
+        "benchmarks/partitioning/IBMEagle_results_3qbit_bqskit/tof_4.qasm",
+        "benchmarks/partitioning/IBMEagle_results_4qbit_TreeSearch/tof_3.qasm",
+        "benchmarks/partitioning/QASMBenchmarks/multiplier_n75.qasm",
+        "benchmarks/partitioning/QASMBenchmarks_results_3qbit_bqskit/bv_n140.qasm",
+        "benchmarks/partitioning/QASMBenchmarks_results_4qbit_TreeSearch/ising_n98.qasm",
+        "benchmarks/partitioning/test_circuit/con1_216_qsearch.qasm"
+      ]
+    }
   ]
 }
