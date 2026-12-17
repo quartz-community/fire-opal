@@ -78,8 +78,8 @@ export const javadocParameter: Matcher = (text, from) => {
   return null;
 };
 
-/** javadoclike (as TypeScript's doc comments have it). */
-const javadoclike: Grammar = {
+/** javadoclike (as TypeScript's doc comments have it, and as a language of its own). */
+export const javadoclike: Grammar = {
   parameter: { match: javadocParameter },
   keyword: { match: tagKeyword },
   punctuation: { match: oneOf("{}") },
