@@ -100,6 +100,7 @@ import { definition as lang_django } from "./django";
 import { definition as lang_ejs } from "./ejs";
 import { definition as lang_erb } from "./erb";
 import { definition as lang_glsl } from "./glsl";
+import { definition as lang_haml } from "./haml";
 import { definition as lang_handlebars } from "./handlebars";
 import { definition as lang_hlsl } from "./hlsl";
 import { definition as lang_liquid } from "./liquid";
@@ -209,6 +210,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["ejs", "eta"], definition: lang_ejs },
   { names: ["erb"], definition: lang_erb },
   { names: ["glsl"], definition: lang_glsl },
+  { names: ["haml"], definition: lang_haml },
   { names: ["handlebars", "hbs", "mustache"], definition: lang_handlebars },
   { names: ["hlsl"], definition: lang_hlsl },
   { names: ["liquid"], definition: lang_liquid },

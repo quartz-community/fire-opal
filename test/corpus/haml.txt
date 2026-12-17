@@ -1,0 +1,2 @@
+# Real Haml files on this machine: none found (no *.haml under /nix/store, /usr/share or ~).
+# The corpus is GitHub files (test/corpus/github.json) and Prism's fixtures.
