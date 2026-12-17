@@ -251,6 +251,7 @@ import { definition as lang_cshtml } from "./cshtml";
 import { definition as lang_django } from "./django";
 import { definition as lang_ejs } from "./ejs";
 import { definition as lang_erb } from "./erb";
+import { definition as lang_etlua } from "./etlua";
 import { definition as lang_flow } from "./flow";
 import { definition as lang_ftl } from "./ftl";
 import { definition as lang_glsl } from "./glsl";
@@ -525,6 +526,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["django", "jinja2"], definition: lang_django },
   { names: ["ejs", "eta"], definition: lang_ejs },
   { names: ["erb"], definition: lang_erb },
+  { names: ["etlua"], definition: lang_etlua },
   { names: ["flow"], definition: lang_flow },
   { names: ["ftl"], definition: lang_ftl },
   { names: ["glsl"], definition: lang_glsl },
