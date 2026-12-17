@@ -71,6 +71,16 @@ Each planted alone (from a saved copy, restored with `cp`):
 | (first version) `email` second part takes its whole run                               | `email[0]`, random input                                                  |
 | (first version) `ip`'s `/\d{1,3}` possessive                                          | not caught: equivalent (a shorter run is followed by a digit, `\b` fails) |
 
+Planted by the review, all caught (comment `.*` stopping only at `\n`, an unescaped `\r` not
+ending a string, `path`'s `\s` narrowed to a space, `email`'s second part needing three
+characters, `variable` not taking `}`, `@^`'s `^` not skipped, IPv4 `/\d{1,3}`, `h::g{0,6}h`,
+`number` after `.`, `constant` lookup cut at five characters, a leading `:` without `\b`, the
+`g{6}ipv4` alternative removed, the drive letter's `\b` removed, octet `2[0-4]\d` accepting
+`25x`, `keepalived.conf`'s `.` needing exactly `\w{10}`), except one equivalent:
+`stringEnd` returning `i + 1` instead of `done: -1` for a backslash that is the text's last
+character. The next step starts at `i + 1 >= text.length` and returns `done: -1`, so the
+string fails either way.
+
 ## Growth
 
 `check-language`'s growth search (596 inputs) reports a few inputs just over 8x at its small
@@ -92,12 +102,23 @@ is linear, with the same steps as Prism's:
 
 Hand probes of rematch cascades (units mixing both quotes, `#`, `!`, backslashes, line breaks,
 paths, addresses; 24 units at 16k, 64k, 256k characters): ours linear on all. Prism is quadratic
-on two, now in `keepalived.test.ts` ("tokenizing time grows linearly"):
+on these, all in `keepalived.test.ts` ("tokenizing time grows linearly"):
 
-| Repeated unit | Prism (16k → 64k → 256k) | Ours               |
-| ------------- | ------------------------ | ------------------ |
-| `"'#'"`       | 11 → 160 → 2,246 ms      | 4.1 → 10.7 → 59 ms |
-| `"!"'`        | 14 → 205 → 3,561 ms      | 2.7 → 16 → 78 ms   |
+| Repeated unit | Prism                                  | Ours                                 |
+| ------------- | -------------------------------------- | ------------------------------------ |
+| `"'#'"`       | 11 → 160 → 2,246 ms (16k → 64k → 256k) | 4.1 → 10.7 → 59 ms                   |
+| `"!"'`        | 14 → 205 → 3,561 ms (16k → 64k → 256k) | 2.7 → 16 → 78 ms                     |
+| `'"#"'`       | 11.8 → 175 ms (4k → 16k, review)       | linear, as `"'#'"`                   |
+| `'!'"`        | 14.7 → 219 ms (4k → 16k, review)       | linear, as `"!"'`                    |
+| `a`           | 27 → 387 ms (4k → 16k)                 | 0.7 → 2.2 → 17 ms (16k → 64k → 256k) |
+| `a-`          | 26 → 455 ms (4k → 16k)                 | 2.3 → 10 → 36 ms (16k → 64k → 256k)  |
+
+The last two are any long run of `[\w-]` without an `@` (also `x_`, `1-`, `-1-`): Prism's
+`email` regex `[\w-]+@…`, at every start in the run, takes the rest of the run and gives it back
+one character at a time looking for an `@` (that regex alone takes 664 ms on `"a-"` × 8,000 and
+8.8 s on × 32,000). Ours looks for the `@` first and walks back over the run before it, so text without an `@` is
+one `indexOf`; the tokens are identical. The mirrored cascades (`'"#"'`, `'!'"`) have the same cause as the first
+two.
 
 The string scan is memoized per quote kind (`keepalived-dq`, `keepalived-sq`), so a cascade's
 rematches don't rescan string bodies.

@@ -83,10 +83,15 @@ describe("keepalived: ip on random addresses", () => {
 
 describe("keepalived: tokenizing time grows linearly", () => {
   // Prism is quadratic on these (docs/languages/keepalived.md, "Growth"): rematch cascades of its
-  // two greedy patterns, strings and comments swallowing each other's openers
+  // two greedy patterns, strings and comments swallowing each other's openers, and `email`'s
+  // `[\w-]+@` giving back a long run of `[\w-]` one character at a time looking for an `@`
   growth("keepalived", {
     "a string, a comment in quotes, a string": `"'#'"`,
     "strings and a comment opener between quotes": `"!"'`,
+    "the same, quotes swapped": `'"#"'`,
+    "the same, quotes swapped (comment opener)": `'!'"`,
+    "a run of word characters without an @": "a",
+    "a run of word characters and hyphens without an @": "a-",
     "an unclosed string on every line": `"a\n`,
   });
 });
