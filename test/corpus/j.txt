@@ -1,0 +1,2 @@
+# No J source files (.ijs, .ijt) exist on this machine (searched /nix/store, /usr/share, ~):
+# J's real code comes from RosettaCode (300 of its 3,397 J solutions) and Prism's fixtures.
