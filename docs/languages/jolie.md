@@ -38,6 +38,13 @@ and the string are greedy, so every rematch retries those two.
 
 ## Planted bugs (recipe step 5)
 
+The last two survived a first suite (no piece had whitespace inside `=>` after `Redirects:`, or
+`with` in another case after `Aggregates:`); the pieces `Redirects: A = > B`,
+`Redirects: A =⏎> B, C => D`, `= >`, `Aggregates: A With B`, `Aggregates: A WITH B, C` and
+` With B` now catch them. An independent review also planted U+00A0 in class-name's blanks,
+`[ \t]*` before the list colon, class-name giving up after a first failed candidate, `.5`
+without an exponent, and a function name starting with a digit: all caught.
+
 Each planted alone (from a saved copy, restored with `cp`), all caught:
 
 | Bug                                                                     | Caught by                           |
@@ -50,6 +57,8 @@ Each planted alone (from a saved copy, restored with `cp`), all caught:
 | redirect item without `=>` taken as a word (backtracking)               | `redirects[0]`, random input (all)  |
 | `1.` needs a digit after the dot                                        | `number[0]`, random input (all)     |
 | class-name keyword without `\b` before it                               | `class-name[0]`                     |
+| redirect's `=>` accepted with whitespace between `=` and `>`            | `redirects[0]`, random input (all)  |
+| aggregates' `with` matched ignoring case (`With`, `WITH`)               | `aggregates[0]`, random input (all) |
 
 ## Growth
 
@@ -68,11 +77,15 @@ Each planted alone (from a saved copy, restored with `cp`), all caught:
   | `/*/*"a`      | 97 / 80   | 1,643 / 1,407 |
   | `/*a"/*`      | 130 / 139 | 3,579 / 6,130 |
   | `//"⏎/*`      | 444 / 247 | 7,014 / 6,144 |
+  | `"/*/*`       | 163 / 145 | 2,849 / 2,611 |
 
   The same kind as JSON's `/*/*"a` (AGENTS.md, known cases); removing either `comment` or
   `string` from Prism's grammar makes it linear (measured). Probed by hand: string openers mixed
   with block and line comment openers, unclosed ones, escaped quotes, `Aggregates: "`, `@"`; the
-  rest are linear for us.
+  rest are linear for us. `"/*/*` (each `/*/` a closed block comment, each `"` closing the
+  previous string) was found later by an independent review: about 55 more units (mixed
+  openers, unclosed constructs, list and keyword repeats) were linear apart from the four in
+  the table.
 
 - **Growth search noise**: a second `check-language` run (load average 30 to 37) flagged 8 inputs
   at 8.4x to 17.3x, all at 5 to 9 ms. Measured again at 16k, 64k and 256k characters each grows
@@ -89,5 +102,5 @@ No Jolie files on this machine and none on RosettaCode: the corpus is the 103 Gi
 
 ## Speed
 
-`check-language` (final run): 111 files, 345,292 characters; warm 17.8 ms ours vs 11.3 ms Prism
-(1.58x); cold 73.9 vs 39.2 ms. Growth search: 0 of 627 inputs above 8x.
+`check-language` (final run): 111 files, 345,292 characters; warm 15.4 ms ours vs 9.6 ms Prism
+(1.6x); cold 53.3 vs 30.9 ms. Growth search: 0 of 634 inputs above 8x.
