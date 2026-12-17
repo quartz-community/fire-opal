@@ -47,6 +47,12 @@ Each planted alone from a saved copy (restored with `cp`):
 | quoted keys accepted after a `.` (lookbehind edge)                      | `property[0]`, random input (all three)                |
 | a failed function chain searched again from its next name (not skipped) | both growth tests (17.3x and 16.6x for 4x the text)    |
 
+An independent review planted nine more, each caught by the suite: the double-quoted string
+searched from `from` (lookbehind before `from`), `\` + `\r` taken as an escape, a comment
+ending at `\n` only, no property at index 0, `\b_\b` without its right boundary, an exponent
+without its closing `\b`, the colon lookahead skipping ASCII spaces only, a dotted name
+starting with a digit, and no leading `-` on numbers.
+
 ## Growth
 
 - **Dotted names without a `(`** (`a.b.c.`, `a . ` repeated): Prism's `function` regex scans the
@@ -61,7 +67,15 @@ Each planted alone from a saved copy (restored with `cp`):
   4k characters and 1,334,002 at 16k (16x), scanning about 2 characters per call. Timings
   (`` `:" ``): 4k Prism 30 ms / ours 32 ms, 16k 582 / 580 ms, 64k 12.0 / 10.4 s; (``"k`:``):
   64k Prism 7.4 s / ours 6.7 s. Fixing it would need a single-pass stage reproducing the
-  cascade's result.
+  cascade's result. Rotations of the same repeated text (``"`:`` and `` :"` ``) are the same
+  input shifted by a character or two: 4k 32 / 31 ms, 16k 563 / 555 ms (ours / Prism).
+- **A double-quoted key overlapping backtick strings**, the mirror of the above, is quadratic
+  in both too: `` `\"k": `` and `` `1\"k": `` repeated. The `"` after `\` opens nothing,
+  but the next `"` (after `k`) opens ``"`:`\"k"``, followed by `:`, so a property overlapping
+  the next backtick string: the same rematch cascade. Tokens equal Prism's; timings (dist, ours /
+  Prism): `` `\"k": `` 4k 14.7 / 8.4 ms, 16k 164 / 134 ms; `` `1\"k": `` 4k 8.1 / 6.0 ms,
+  16k 131 / 97 ms. Found by a review, not by `scripts/growth.ts` (its random pairs didn't
+  combine these pieces).
 - A first growth search reported `truexk :default` (9.6x ours, 10.3x Prism, 5 ms), noise:
   by hand it is linear in both (0.6 / 0.8 / 1.1 ms at 4k / 16k / 64k).
 - Other mixes probed by hand at 4k, 16k and 64k (unclosed `"` then backtick and the reverse,
