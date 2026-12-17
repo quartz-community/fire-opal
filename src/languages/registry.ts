@@ -26,6 +26,7 @@ import { definition as lang_batch } from "./batch";
 import { definition as lang_bbcode } from "./bbcode";
 import { definition as lang_bicep } from "./bicep";
 import { definition as lang_bnf } from "./bnf";
+import { definition as lang_bqn } from "./bqn";
 import { definition as lang_brainfuck } from "./brainfuck";
 import { definition as lang_brightscript } from "./brightscript";
 import { definition as lang_bro } from "./bro";
@@ -275,6 +276,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["bbcode", "shortcode"], definition: lang_bbcode },
   { names: ["bicep"], definition: lang_bicep },
   { names: ["bnf", "rbnf"], definition: lang_bnf },
+  { names: ["bqn"], definition: lang_bqn },
   { names: ["brainfuck"], definition: lang_brainfuck },
   { names: ["brightscript"], definition: lang_brightscript },
   { names: ["bro"], definition: lang_bro },
