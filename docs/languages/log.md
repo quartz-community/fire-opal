@@ -58,15 +58,22 @@ three-pattern fallback.
 
 Each planted alone (from a saved copy of `log.ts`, restored with `cp`):
 
-| Bug                                                                            | Caught by                                                            |
-| ------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
-| url: no give-back to the last character that isn't `>`/`.` (backtracking)      | `url[0]`, random input (all three kinds), real files                 |
-| exception: lookbehind character at `from - 1` accepted (lookbehind edge)       | `exception[0]`                                                       |
-| string: `\` before U+2028/U+2029 an escape (escape / line-terminator rule)     | `string[0]`, random input (all three kinds)                          |
-| time: lower-case `z` accepted as the zone (case rule)                          | `time[0]` (after adding `10:20:30z`), random input (all three kinds) |
-| separator: `^` only after LF (line-terminator rule)                            | `separator[0]` (after adding `\r---`, U+2028/U+2029 pieces)          |
-| word starts: a fragment's first word, after a word character of the text, lost | random input (all three kinds), real files                           |
-| number: `[\da-f]*` never gives back (backtracking)                             | not caught: equivalent (below)                                       |
+| Bug                                                                            | Caught by                                                               |
+| ------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| url: no give-back to the last character that isn't `>`/`.` (backtracking)      | `url[0]`, random input (all three kinds), real files                    |
+| exception: lookbehind character at `from - 1` accepted (lookbehind edge)       | `exception[0]`                                                          |
+| string: `\` before U+2028/U+2029 an escape (escape / line-terminator rule)     | `string[0]`, random input (all three kinds)                             |
+| time: lower-case `z` accepted as the zone (case rule)                          | `time[0]` (after adding `10:20:30z`), random input (all three kinds)    |
+| separator: `^` only after LF (line-terminator rule)                            | `separator[0]` (after adding `\r---`, U+2028/U+2029 pieces)             |
+| word starts: a fragment's first word, after a word character of the text, lost | random input (all three kinds), real files                              |
+| number: `[\da-f]*` never gives back (backtracking)                             | not caught: equivalent (below)                                          |
+| string: `'(?![st] …)` case-insensitive (`'S x'` no string)                     | `string[0]` (after adding `'S x'`, `'T a'`, `'S `, `'T `), random input |
+| date: day of month after up to three spaces (`sp < 3`)                         | `date[0]` (after adding `Jan   5`, `Mon   15`), random input            |
+
+A second review's plants: the case-insensitive `'S ` lookahead survived the whole suite (no
+piece had an upper-case `S`/`T` after `'`); the pieces `'S x'`, `'T a'`, `'S ` and `'T ` make
+`string[0]` and the token tests catch it. The three-space day of month was caught by the long
+random token tests only; `Jan   5`, `Mon   15` and `Jan\t\t\t5` make `date[0]` catch it.
 
 The time plant was at first caught by the token comparisons only; the pieces `10:20:30z` and
 `1:2:3.4z` make `time[0]` catch it too.
@@ -87,23 +94,36 @@ of the regex found no difference. The loop stays as the regex's own order.
 
 ## Growth
 
-`check-language`'s growth search: 0 of 782 inputs grow faster than 8x.
+`check-language`'s growth search: 0 of 788 inputs grow faster than 8x.
+
+A reviewer's run of the same search came back REVIEW: 12 inputs at 8.0x to 10.7x, each about
+5-6 ms at the larger size (among them `1E-5`, `a.b: a@b`, `http://>.FINEhttp://a|b`). At a few
+milliseconds on a busy machine the ratio is noise: measured at 64k, 256k and 1M characters they
+grow ~4x per 4x (`1E-5` 47.7 ms to 185.1 ms, `a.b: a@b` 34.4 ms to 173.5 ms from 256k to 1M),
+and the next run of the search flagged none of them.
 
 Probed by hand (repeat units mixing the greedy openers: quotes of both kinds, summaries, paths,
 drive letters, unclosed constructs), ms, best of 3, ours (tsx) / Prism:
 
-| Unit            | 4k        | 16k        | 64k        |
-| --------------- | --------- | ---------- | ---------- |
-| `aError: `      | 0.6 / 1.2 | 3.7 / 20.5 | 13.3 / 280 |
-| `aError: "`     | 3.3 / 1.9 | 6.0 / 18.2 | 10.3 / 254 |
-| `"aError: `     | 1.7 / 1.8 | 2.4 / 17.7 | 11.4 / 275 |
-| ` /a aError: "` | 1.4 / 1.2 | 3.4 / 13.8 | 12.3 / 197 |
+| Unit            | 4k        | 16k        | 64k         |
+| --------------- | --------- | ---------- | ----------- |
+| `aError: `      | 0.6 / 1.2 | 3.7 / 20.5 | 13.3 / 280  |
+| `aError: "`     | 3.3 / 1.9 | 6.0 / 18.2 | 10.3 / 254  |
+| `"aError: `     | 1.7 / 1.8 | 2.4 / 17.7 | 11.4 / 275  |
+| ` /a aError: "` | 1.4 / 1.2 | 3.4 / 13.8 | 12.3 / 197  |
+| `'aError: "`    | 1.7 / 1.5 | 2.1 / 15.1 | 9.6 / 225   |
+| `(/a"aError: `  | 0.7 / 1.2 | 2.1 / 12.5 | 9.0 / 183   |
+| `\"\'`          | 2.4 / 4.4 | 9.8 / 71.4 | 40.6 / 1161 |
 
 Prism is quadratic on these: on one long line every `aError:` is an exception candidate whose
 `.*` runs to the end of the line before the candidate fails for want of a stack line, and each
-search tries them all again. Ours finds line ends by lookup and keeps, per text, each candidate's
-result and the way from a candidate to the next one that matches (`log-exception-*` memos). These
-are `growth` cases in `log.test.ts`, with five more units that are linear in both (unclosed
+search tries them all again (the first six rows). Ours finds line ends by lookup and keeps, per
+text, each candidate's result and the way from a candidate to the next one that matches
+(`log-exception-*` memos). On `\"\'` (backslash, double quote, backslash, single quote) every
+quote opens a string whose escapes run to the end of the line and then fail, so one Prism search
+alone is quadratic; ours keeps each quote's string end per text (`log-string-dq`/`-sq`) and the
+walk to the next quote that opens a closed string. Ours at 256k / 1M characters: 189 / 867 ms
+(`\"\'`), 45 / 208 ms (`'aError: "`), 58 / 245 ms (`(/a"aError: `). All seven are `growth` cases in `log.test.ts`, with six more units that are linear in both (unclosed
 strings, single quotes, paths before quotes, drive letters, stack lines, properties after `]`).
 
 Also probed, linear in both (ours checked to 1M characters on the slowest): `"`, `'a`, `/a"`,
@@ -128,7 +148,7 @@ The greedy patterns are memoized on the whole text: a string body per quote kind
 ## Speed
 
 From `check-language` (320 corpus files, 3,627,413 characters):
-`warmMs {"ours":231.2,"prism":130.3}`, ratio 1.77; cold 310.9 ms against 164.4 ms.
+`warmMs {"ours":239.8,"prism":135.5}`, ratio 1.77; cold 347.7 ms against 171.2 ms.
 
 A first version was at 3.6: it scanned every fragment character by character once per pattern
 (Prism's regexes do the same, natively). Now:
