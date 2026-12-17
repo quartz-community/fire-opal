@@ -23,6 +23,7 @@ import { definition as lang_julia } from "./julia";
 import { definition as lang_latex } from "./latex";
 import { definition as lang_lua } from "./lua";
 import { definition as lang_makefile } from "./makefile";
+import { definition as lang_mata } from "./mata";
 import { definition as lang_matlab } from "./matlab";
 import { definition as lang_nginx } from "./nginx";
 import { definition as lang_nim } from "./nim";
@@ -96,6 +97,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["latex", "context", "tex"], definition: lang_latex },
   { names: ["lua"], definition: lang_lua },
   { names: ["makefile"], definition: lang_makefile },
+  { names: ["mata"], definition: lang_mata },
   { names: ["matlab"], definition: lang_matlab },
   { names: ["nginx"], definition: lang_nginx },
   { names: ["nim"], definition: lang_nim },
