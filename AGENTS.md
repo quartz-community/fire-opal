@@ -98,7 +98,9 @@ Lessons from the first languages:
   searched again after every match, and a character that doesn't occur (no `"` in the text)
   makes every search scan to the end. Native `indexOf` hides this up to ~64k characters (Go's
   strings: 95 ms at 256k before, 38 ms after); the growth helper now measures at sizes where it
-  shows.
+  shows. Computed needles (a heredoc's tag, `</${tag}>`) are fine too: a substring's positions
+  are listed only once searches for it go backwards, so one searched for once costs a scan to
+  its next occurrence.
 - **Memoize on the whole text when fragments keep changing**: a memo on a fragment dies with it,
   and a pattern that isn't greedy leaves new fragments after every match, so a scan memoized per
   fragment can still run O(n) per fragment (Kotlin's strings after empty `""` matches, C's
