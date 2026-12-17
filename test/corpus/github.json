@@ -31544,5 +31544,1135 @@
         "web_sanitize/init.moon"
       ]
     }
+  ],
+  "cfscript": [
+    {
+      "repo": "razuna/razuna-legacy",
+      "sha": "9b2deab34fdeda4d4ad2dfbe2e6a0c9dce10d45c",
+      "paths": [
+        "WEB-INF/Server.cfc",
+        "bluedragon/adminapi/Mail.cfc",
+        "global/api/user.cfc",
+        "global/cfc/api.cfc",
+        "global/cfc/dropbox.cfc",
+        "global/cfc/modules.cfc",
+        "global/cfc/videos.cfc",
+        "global/fusebox5/corefiles/fuseboxImplicitFuseaction.cfc",
+        "global/fusebox5/scaffolder/templates/ColdSpring/deleteByFields.cfc",
+        "global/fusebox5/scaffolder/templates/ColdSpring/serviceSave.cfc"
+      ]
+    },
+    {
+      "repo": "ghidinelli/cfpayment",
+      "sha": "9fe87671fc133baa83e664a50706d47c3cca1648",
+      "paths": [
+        "api/core.cfc",
+        "api/gateway/authorizenet/authorizenet2016.cfc",
+        "api/gateway/authorizenet/transactionResponse.cfc",
+        "api/gateway/braintree/braintree.cfc",
+        "api/gateway/itransact/itransact_cc.cfc",
+        "api/gateway/merchantware/merchantware.cfc",
+        "api/gateway/paypal/payflow/payflowGateway.cfc",
+        "api/gateway/paypal/wpp/soapgateway.cfc",
+        "api/gateway/stripe/stripe.cfc",
+        "api/model/eft.cfc"
+      ]
+    },
+    {
+      "repo": "cfsimplicity/spreadsheet-cfml",
+      "sha": "42b3faf28fbbc5fbb0345cf8bdcd001e2c61d695",
+      "paths": [
+        "ModuleConfig.cfc",
+        "helpers/cell.cfc",
+        "helpers/column.cfc",
+        "helpers/dataType.cfc",
+        "helpers/file.cfc",
+        "helpers/headerImage.cfc",
+        "helpers/info.cfc",
+        "helpers/row.cfc",
+        "helpers/string.cfc",
+        "javaLoader/JavaLoader.cfc"
+      ]
+    },
+    {
+      "repo": "jcberquist/aws-cfml",
+      "sha": "f47471bafef016b17e89cc3fce37e0488aae9806",
+      "paths": [
+        "ModuleConfig.cfc",
+        "com/credentials.cfc",
+        "com/signature_v4.cfc",
+        "services/cognitoIdentity.cfc",
+        "services/ec2.cfc",
+        "services/kms.cfc",
+        "services/personalizeruntime.cfc",
+        "services/s3.cfc",
+        "services/sns.cfc",
+        "services/translate.cfc"
+      ]
+    },
+    {
+      "repo": "neokoenig/RoomBooking",
+      "sha": "0b451dfbb612fa12da412cf0e9be69c5c35d0308",
+      "paths": [
+        "Application.cfc",
+        "controllers/Controller.cfc",
+        "controllers/Locations.cfc",
+        "controllers/Permissions.cfc",
+        "controllers/Settings.cfc",
+        "install/Application.cfc",
+        "models/Customfieldvalue.cfc",
+        "models/Location.cfc",
+        "models/Settings.cfc",
+        "wheels/Connection.cfc"
+      ]
+    },
+    {
+      "repo": "framework-one/di1",
+      "sha": "c43e29960b76d944af91c8f8833d4a87126c7bc9",
+      "paths": ["ioc.cfc"]
+    },
+    {
+      "repo": "russplaysguitar/UnderscoreCF",
+      "sha": "528519437b598e5abd6f9ecf6f081f1ea9885fd0",
+      "paths": [
+        "ModuleConfig.cfc",
+        "Underscore.cfc",
+        "docs/Application.cfc",
+        "mxunit_tests/Application.cfc",
+        "mxunit_tests/MyClass.cfc",
+        "mxunit_tests/arraysTest.cfc",
+        "mxunit_tests/ci/HttpAntRunner.cfc",
+        "mxunit_tests/collectionsTest.cfc",
+        "mxunit_tests/examplesTest.cfc",
+        "mxunit_tests/functionsTest.cfc"
+      ]
+    },
+    {
+      "repo": "oarevalo/BugLogHQ",
+      "sha": "980766d65fadffec56860cadcd751a0cb63a751d",
+      "paths": [
+        "Application.cfc",
+        "components/bugLogListener.cfc",
+        "components/db/extensionDAO.cfc",
+        "components/entry.cfc",
+        "components/hq/jiraService.cfc",
+        "components/lib/dao/dbDataProvider.cfc",
+        "components/ruleProcessor.cfc",
+        "components/user.cfc",
+        "core/eventHandler.cfc",
+        "hq/Application.cfc"
+      ]
+    },
+    {
+      "repo": "jcberquist/stripe-cfml",
+      "sha": "a5d24e1598fe7fb020c02488e02c2364aa2bc5e1",
+      "paths": [
+        "ModuleConfig.cfc",
+        "lib/config.cfc",
+        "lib/parsers/arguments.cfc",
+        "lib/parsers/response.cfc",
+        "tests/Application.cfc",
+        "tests/resources/app/config/Application.cfc",
+        "tests/resources/app/config/Router.cfc",
+        "tests/resources/app/handlers/Main.cfc",
+        "tests/specs/apiCallArgumentsSpec.cfc",
+        "tests/specs/argumentParserSpec.cfc"
+      ]
+    },
+    {
+      "repo": "coldfumonkeh/oauth2",
+      "sha": "6a78561446fe0b8a428c1efdf2a1656080d7b2db",
+      "paths": [
+        "bitbucket.cfc",
+        "facebook.cfc",
+        "gitlab.cfc",
+        "linkedIn.cfc",
+        "quickbooks.cfc",
+        "spotify.cfc",
+        "tests/resources/HttpAntRunner.cfc",
+        "tests/specs/dropboxTest.cfc",
+        "tests/specs/freshbooksTest.cfc",
+        "tests/specs/instagramTest.cfc"
+      ]
+    },
+    {
+      "repo": "farcrycore/core",
+      "sha": "fa63721d727e28832b55ea4b2baf8f2f8a128942",
+      "paths": [
+        "Application.cfc",
+        "packages/farcry/cache.cfc",
+        "packages/farcry/workflow.cfc",
+        "packages/forms/formTheme.cfc",
+        "packages/formtools/hidden.cfc",
+        "packages/fourq/test/Abstract.cfc",
+        "packages/lib/registerLibraries.cfc",
+        "packages/security/md5ThenBcryptHash.cfc",
+        "packages/types/farBarnacle.cfc",
+        "packages/types/versions.cfc"
+      ]
+    },
+    {
+      "repo": "CFCommunity/CFScript-Community-Components",
+      "sha": "7141081569f266b4e79062f879d49f1e26e1d8f8",
+      "paths": [
+        "base.cfc",
+        "content.cfc",
+        "execute.cfc",
+        "header.cfc",
+        "index.cfc",
+        "loginuser.cfc",
+        "objectcache.cfc",
+        "queryofqueries.cfc",
+        "schedule.cfc",
+        "setting.cfc"
+      ]
+    },
+    {
+      "repo": "jsteinshouer/cf-jwt-simple",
+      "sha": "1c8e87b57a54026dc47ed755de514a616ea6eb42",
+      "paths": ["jwt.cfc", "tests/Application.cfc", "tests/specs/jwtTest.cfc"]
+    },
+    {
+      "repo": "teamcfadvance/cfVideoScript",
+      "sha": "a9b6944bbfb2b4fface157a8d2900d32ab974660",
+      "paths": [
+        "Application.cfc",
+        "admin/Application.cfc",
+        "admin/com/pagination.cfc",
+        "admin/com/video.cfc",
+        "admin/com/youtube.cfc",
+        "tests/Application.cfc",
+        "tests/ci/HttpAntRunner.cfc",
+        "tests/mxunit/dummyTest.cfc",
+        "tests/testbox/dummyTest.cfc"
+      ]
+    },
+    {
+      "repo": "marcins/cf-google-authenticator",
+      "sha": "cfb6ee7fa0f2837d568712b9984e40238a70a515",
+      "paths": [
+        "Application.cfc",
+        "authenticator/GoogleAuthenticator.cfc",
+        "tests/Application.cfc",
+        "tests/TestBase32.cfc",
+        "tests/TestKey.cfc"
+      ]
+    },
+    {
+      "repo": "abramadams/dao",
+      "sha": "199e2b438587ffdd3c6d7a6a94918a2369d2b6a7",
+      "paths": [
+        "database/IDAOConnector.cfc",
+        "examples/breezejs/api/taffy/bonus/ILogAdapter.cfc",
+        "examples/breezejs/api/taffy/examples/ParentApplication/Application.cfc",
+        "examples/breezejs/api/taffy/examples/api_Hoth/resources/HothConfig.cfc",
+        "examples/breezejs/api/taffy/examples/api_anythingtoxml/resources/artMember.cfc",
+        "examples/breezejs/api/taffy/examples/api_img/resources/random.cfc",
+        "examples/breezejs/api/taffy/examples/api_twoFactories/Application.cfc",
+        "examples/breezejs/api/taffy/examples/api_twoFormats/resources/artMember.cfc",
+        "examples/breezejs/api/taffy/tests/resources/BasicAuth.cfc",
+        "examples/breezejs/api/taffy/tests/tests/RemoteFacade.cfc"
+      ]
+    },
+    {
+      "repo": "atuttle/momentcfc",
+      "sha": "4c65019300c8a7d337641511234d3378ecc37200",
+      "paths": ["moment.cfc", "tests/Application.cfc", "tests/testbox/tests.cfc"]
+    },
+    {
+      "repo": "misterdai/cftracker",
+      "sha": "bc386446cd7dc39f92eb63c0d8defaa1f031bf0f",
+      "paths": [
+        "Action.cfc",
+        "libraries/ValidateThis/client/CommonScriptGenerator.cfc",
+        "libraries/ValidateThis/client/qForms/ClientRuleScripter_Custom.cfc",
+        "libraries/ValidateThis/core/annotationTypeReaders/AnnotationTypeReader_JSON.cfc",
+        "libraries/ValidateThis/server/ServerRuleValidator_Range.cfc",
+        "libraries/logbox/system/core/cf/CFMLEngine.cfc",
+        "libraries/logbox/system/core/util/DateUtils.cfc",
+        "libraries/logbox/system/logging/appenders/EmailAppender.cfc",
+        "services/cftracker/demo/templatecache.cfc"
+      ]
+    }
+  ],
+  "opencl": [
+    {
+      "repo": "Samsung/veles",
+      "sha": "96218b8d04ab099d65bfff350a24412a66c26178",
+      "paths": [
+        "ocl/benchmark.cl",
+        "ocl/benchmark.store_output.cl",
+        "ocl/defines.cl",
+        "ocl/fullbatch_loader.cl",
+        "ocl/gemm.cl",
+        "ocl/gemm.store_output.cl",
+        "ocl/highlight.cl",
+        "ocl/matrix_multiplication.cl",
+        "ocl/matrix_multiplication_begin.cl",
+        "ocl/matrix_multiplication_end.cl"
+      ]
+    },
+    {
+      "repo": "hughperkins/DeepCL",
+      "sha": "46a7bba5eb9f0012d9d705e20c64848bad01285a",
+      "paths": [
+        "cl/BackpropWeights2InOutPairs.cl",
+        "cl/PoolingBackwardGpuNaive.cl",
+        "cl/applyActivationDeriv.cl",
+        "cl/backward.cl",
+        "cl/copyBlock.cl",
+        "cl/forward1.cl",
+        "cl/forward_byinputplane.cl",
+        "cl/memset.cl",
+        "cl/per_element_op1.cl",
+        "cl/reduce_segments.cl"
+      ]
+    },
+    {
+      "repo": "m0mchil/poclbm",
+      "sha": "2ae15b77df1d17d2ec2748673ba2e8e0a01891c5",
+      "paths": ["phatk.cl"]
+    },
+    {
+      "repo": "eratosthenesia/lispc",
+      "sha": "a56e73db86d06e706abab76f3073023f950490f8",
+      "paths": ["cuda.cl", "multi.cl", "myls.cl", "test.cl"]
+    },
+    {
+      "repo": "mbevand/silentarmy",
+      "sha": "c6a9ca85a81708589c904d2cbf3c665cd7ce5fa0",
+      "paths": ["input.cl"]
+    },
+    {
+      "repo": "franzinc/aserve",
+      "sha": "c3743106634dce0d815a3818bf33523f64e7e946",
+      "paths": [
+        "authorize.cl",
+        "client.cl",
+        "examples/examples.cl",
+        "examples/urian.cl",
+        "htmlgen/test.cl",
+        "macs.cl",
+        "perf/atest.cl",
+        "publish.cl",
+        "test/testdir/suba/access.cl",
+        "webactions/clpcode/http.cl"
+      ]
+    },
+    {
+      "repo": "mathematical-systems/clml",
+      "sha": "918e41e67ee2a8102c55a84b4e6e85bbdde933f5",
+      "paths": [
+        "assoc-da.cl",
+        "eclat.cl",
+        "hdp-lda.cl",
+        "missing-value.cl",
+        "pca.cl",
+        "som/labels.cl",
+        "som/vsom.cl",
+        "test/test-decision-tree.cl",
+        "test/test-one-class-svm.cl",
+        "test/test-text-utils.cl"
+      ]
+    },
+    {
+      "repo": "smistad/GPU-Marching-Cubes",
+      "sha": "a7c075801e8aa73487cb300e9968e5fc7f6c79a1",
+      "paths": ["gpu-mc-morton.cl", "gpu-mc.cl"]
+    },
+    {
+      "repo": "franzinc/clim2",
+      "sha": "6af41f1a6457ddcafbbde47939b432fe78453fdb",
+      "paths": ["buildclim.cl", "hosts.cl", "misc/clos-preload.cl"]
+    },
+    {
+      "repo": "ghostlander/nsgminer",
+      "sha": "3409ecba0503b15d24a9b1507cc57b0074bfb7ec",
+      "paths": [
+        "diablo.cl",
+        "diakgcn.cl",
+        "neoscrypt.cl",
+        "neoscrypt_vliw.cl",
+        "neoscrypt_vliwp.cl",
+        "phatk.cl",
+        "poclbm.cl",
+        "scrypt.cl"
+      ]
+    },
+    {
+      "repo": "jtesta/rainbowcrackalack",
+      "sha": "7f289da43d308352559c27a148669f0e011282b0",
+      "paths": [
+        "CL/crackalack.cl",
+        "CL/crackalack_ntlm9.cl",
+        "CL/des_bs.cl",
+        "CL/false_alarm_check_ntlm8.cl",
+        "CL/ntlm.cl",
+        "CL/ntlm9_functions.cl",
+        "CL/precompute_ntlm8.cl",
+        "CL/redux_functions_mul32.cl",
+        "CL/string.cl",
+        "CL/test_chain_ntlm9.cl"
+      ]
+    },
+    {
+      "repo": "20k/geodesic_raytracing",
+      "sha": "910116cf4c4007d769b31ebf72d8a9f0ef6ec93a",
+      "paths": ["cl.cl", "common.cl"]
+    },
+    {
+      "repo": "ab25cq/clover2",
+      "sha": "6aaf2de7473ab5d341f3b1f34d6bc48e02a4551f",
+      "paths": [
+        "ExtensionClassTest.cl",
+        "app-sample/vicl/viclone_open_file.cl",
+        "code/SocketTestClient.cl",
+        "code/buffer.cl",
+        "code/delegate.cl",
+        "code/generics4.cl",
+        "code/list.cl",
+        "code/number.cl",
+        "code/result_type.cl",
+        "code/try.cl"
+      ]
+    },
+    {
+      "repo": "jbikker/WrldTmpl8",
+      "sha": "741fd01a7a825107a57ab17b0052f92a5e8c9e36",
+      "paths": ["cl/kernels.cl", "cl/tools.cl", "cl/trace.cl"]
+    },
+    {
+      "repo": "tromp/AIT",
+      "sha": "c134cf1a737b4711ea515e2500d9bcac54ea5d3e",
+      "paths": ["ait/Y.cl"]
+    },
+    {
+      "repo": "eriktmueller/daydreamer",
+      "sha": "8acb2f37ef4deae1da83b8cc7fb17375ea53a576",
+      "paths": [
+        "compat.cl",
+        "dd_compile.cl",
+        "dd_get.cl",
+        "dd_mutation.cl",
+        "dd_ri.cl",
+        "dd_utils.cl",
+        "gate_get.cl",
+        "gate_main.cl",
+        "gate_read_pr.cl",
+        "gate_unify.cl"
+      ]
+    },
+    {
+      "repo": "smistad/Tube-Segmentation-Framework",
+      "sha": "c6f277dbba17d11bb3da6d6fd51f9ec4638cec14",
+      "paths": ["kernels.cl", "kernels_no_3d_write.cl"]
+    },
+    {
+      "repo": "KeplerGO/pyke",
+      "sha": "c74a62e48e3cf1ea367524656cd836283c5ddd94",
+      "paths": ["kepler.cl", "nopyraf.cl", "pyexecute.cl"]
+    },
+    {
+      "repo": "nikitadanilov/3-lisp",
+      "sha": "ca2aed57483949f023531434620345d0066fca51",
+      "paths": ["3-lisp.cl"]
+    },
+    {
+      "repo": "johguse/ERADICATE2",
+      "sha": "41b8c8e4517ebc6801f38efc2d113cd57f42f6e9",
+      "paths": ["eradicate2.cl", "keccak.cl"]
+    },
+    {
+      "repo": "SpectralPack/Immolate",
+      "sha": "26f41efcc313f045bc8bdbf49e5851c56ac40b31",
+      "paths": [
+        "filters/analyzer.cl",
+        "filters/buggy_seeds.cl",
+        "filters/double_orbital.cl",
+        "filters/erratic_ranks.cl",
+        "filters/four_deadly_jokers.cl",
+        "filters/longest_joker_name.cl",
+        "filters/most_jokers.cl",
+        "filters/perkeo_observatory.cl",
+        "filters/showman_double_legendary.cl",
+        "filters/speedrun_skipless.cl"
+      ]
+    },
+    {
+      "repo": "NewProggie/Realtime-Photometric-Stereo",
+      "sha": "947cb01f537b120f76e4cceafdbc626b686070f8",
+      "paths": ["src/ps.cl"]
+    },
+    {
+      "repo": "svtrostov/oclexplorer",
+      "sha": "295991ac82ee5d08e14f9a09d37348f31a790ba4",
+      "paths": ["gpu.cl"]
+    },
+    {
+      "repo": "rebryk/profanity-brute-force",
+      "sha": "b4e93566e7f414c91c899665216cf87fbd455393",
+      "paths": ["keccak.cl", "profanity.cl"]
+    },
+    {
+      "repo": "thorstone25/qups",
+      "sha": "d90cf3e105c5f17e892413c07e062d63f9a558bb",
+      "paths": [
+        "src/bf.cl",
+        "src/convd.cl",
+        "src/greens.cl",
+        "src/interpd.cl",
+        "src/interpolators.cl",
+        "src/slsc.cl",
+        "src/wbilerp.cl"
+      ]
+    },
+    {
+      "repo": "woodrush/lambdalisp",
+      "sha": "78e3724a9a91270997459fb83e28c7c5e05e7448",
+      "paths": [
+        "examples/arithmetic.cl",
+        "examples/backquote.cl",
+        "examples/block.cl",
+        "examples/counter.cl",
+        "examples/lambdacraft.cl",
+        "examples/loop.cl",
+        "examples/number-guessing-game.cl",
+        "examples/object-oriented.cl",
+        "examples/read-print.cl",
+        "examples/reader-macro.cl"
+      ]
+    },
+    {
+      "repo": "mathuin/TopoMC",
+      "sha": "ea5cc2dd1b2ec31815a315e54e9730013b6d31e1",
+      "paths": ["bathy.cl", "elev.cl", "idt.cl"]
+    },
+    {
+      "repo": "Arboreta/arboreta-wasm",
+      "sha": "ed605d899669c09272f31ebfc6bdb178ae68e0fb",
+      "paths": ["test-server.cl", "wasm.cl"]
+    },
+    {
+      "repo": "shibatch/rectdetect",
+      "sha": "2d303e0bcb915a0e82178fa197f7e67de822f4e8",
+      "paths": ["oclimgutil.cl", "oclpolyline.cl", "oclrect.cl"]
+    },
+    {
+      "repo": "Bufius/vertminer-gpu",
+      "sha": "6419989f7863c7587af87a2c2e27488b14168476",
+      "paths": [
+        "diablo130302.cl",
+        "diakgcn121016.cl",
+        "phatk121016.cl",
+        "poclbm130302.cl",
+        "scrypt.cl"
+      ]
+    },
+    {
+      "repo": "nickgildea/qef",
+      "sha": "f62f462068303f46726a751b3a6f677268e79dba",
+      "paths": ["qef.cl"]
+    },
+    {
+      "repo": "franzinc/nfs",
+      "sha": "6df1f6970274e7dd02f0010a7a170369fc09834c",
+      "paths": ["attr.cl", "mountd.cl"]
+    }
+  ],
+  "bison": [
+    {
+      "repo": "marcIhm/yabasic",
+      "sha": "49eee814a7ce82149c097530c986b9d9d06344e3",
+      "paths": ["unix/lang/yabasic.bison"]
+    },
+    {
+      "repo": "mozart/mozart",
+      "sha": "240ec61e71575eac3b7e25ae5124a79870ec1389",
+      "paths": ["contrib/gtk/c.bison"]
+    },
+    {
+      "repo": "dthain/compilerbook-examples",
+      "sha": "0eb2a6cfbfccddcbe82ea1b7b47d3c5b09550fcd",
+      "paths": [
+        "chapter5/calc-ambiguous/calc.bison",
+        "chapter5/calc-expression/calc.bison",
+        "chapter5/calc-interpreter/calc.bison",
+        "chapter5/calc-validator/calc.bison"
+      ]
+    },
+    {
+      "repo": "NecrotekX/thtkx",
+      "sha": "9a6214b0a49454d2639409f48dc0abb958a487c3",
+      "paths": ["COPYING.bison"]
+    },
+    {
+      "repo": "mstorti/petscfem",
+      "sha": "f67fff9470d0c53aad6e7bca02b189f1aa59e5dc",
+      "paths": ["src/Makefile.bison"]
+    },
+    {
+      "repo": "seanpm2001/Git-Templates",
+      "sha": "fa84926e876b56fa3a3b67f247b9c2fe10bbbd8c",
+      "paths": [
+        "Git-Templates/Licenses/GPL3/B/Bison/LICENSE-GPL.bison",
+        "Git-Templates/Licenses/GPL3/B/Bison/LICENSE-GPL3.bison",
+        "Git-Templates/Licenses/GPL3/B/Bison/LICENSE.bison",
+        "Git-Templates/Licenses/GPL3/B/Bison/OldVersions/LICENSE-GPL3_V1.bison",
+        "Git-Templates/Licenses/GPL3/B/Bison/OldVersions/LICENSE-GPL_V1.bison",
+        "Git-Templates/Licenses/GPL3/B/Bison/OldVersions/LICENSE_V1.bison"
+      ]
+    },
+    {
+      "repo": "secondo-database/secondo",
+      "sha": "9b6884fdc70b630474d8f3b5e34efd2218c13b26",
+      "paths": ["Algebras/PropertyGraph/Cypher.bison", "Algebras/PropertyGraph2/Cypher.bison"]
+    },
+    {
+      "repo": "lvln/thayer_parsers",
+      "sha": "27f7cb4250e36f0b5c346ec395b8f28c9663e9b5",
+      "paths": ["Makefile.bison"]
+    },
+    {
+      "repo": "HaikuArchives/Yab",
+      "sha": "e026c2cae2e6a4f005b77a82ad71a4d115a1e4bc",
+      "paths": ["src/yabasic.bison"]
+    },
+    {
+      "repo": "bluewww/ddd",
+      "sha": "c03c544a2b45693f7be8a928fca94ee62edbbf35",
+      "paths": ["ddd/yacctoC.bison"]
+    },
+    {
+      "repo": "bbjimmy/YAB",
+      "sha": "ae087e652d11971bcb3e8d68a7bb005071deea0e",
+      "paths": ["src/yabasic.bison"]
+    },
+    {
+      "repo": "HaikuArchives/Flyab",
+      "sha": "9c6d8a85d760aeae32e5bf7748a1679c9b597ab5",
+      "paths": ["flyab/yabasic.bison"]
+    },
+    {
+      "repo": "fonttools/ttfautohint-mirror",
+      "sha": "4bb8c9dd8007d630a36999a248a39b8f5812fecc",
+      "paths": ["lib/tacontrol.bison"]
+    },
+    {
+      "repo": "JohnDLee/Bminor-Compiler",
+      "sha": "18564cd9038c44f6feca4892496ecf9f20b87d43",
+      "paths": ["parser.bison"]
+    },
+    {
+      "repo": "schmurfy/ufdbguard",
+      "sha": "ab0a1ae6005cbad195b5e3d65f68077a4eb53dab",
+      "paths": ["src/y.tab.c.bison", "src/y.tab.h.bison"]
+    },
+    {
+      "repo": "paytonshaltis/b-minor",
+      "sha": "fa5fbb95796100a4d599260361b1a04eba48681f",
+      "paths": ["src/parser.bison"]
+    },
+    {
+      "repo": "ChristianFrisson/H3DAPI",
+      "sha": "083862ce3d1036d67563d36c8eb951a5e0b264b7",
+      "paths": ["src/vrml.bison"]
+    },
+    {
+      "repo": "usmanghani/smadsql",
+      "sha": "f852663835eb6de686a057a875d304f9a4a7680c",
+      "paths": ["SMADSQLD/sql.bison", "SmadSQL/sql.bison"]
+    },
+    {
+      "repo": "rewq/basicd",
+      "sha": "e866cbbf245cb6f260907eefa1b097d2c5d298af",
+      "paths": ["basicd.bison"]
+    },
+    {
+      "repo": "lorglas/yab",
+      "sha": "3252c98cf2743961ce8baefdda6d6cecf74d3f35",
+      "paths": ["yabasic.bison"]
+    },
+    {
+      "repo": "Distrotech/squidGuard",
+      "sha": "c80abe859c6374a199eb743af8f1996397a0ae32",
+      "paths": ["src/y.tab.c.bison", "src/y.tab.h.bison"]
+    },
+    {
+      "repo": "KnowingNothing/ExprAutodiff",
+      "sha": "e5ff4a8c28f069a5d04e792ced5645ff00dd8920",
+      "paths": ["language-project/parser/auto.bison", "parser/auto.bison"]
+    },
+    {
+      "repo": "thinkum-contrib/ilu",
+      "sha": "503be72ea9ff9ecd26de98162099a39dc5b68245",
+      "paths": ["stubbers/parser/ilu.bison"]
+    },
+    {
+      "repo": "seanpm2001/SNU_2D_ProgrammingTools_IDE_Bison",
+      "sha": "9b910f1d6d4535d575757986793a28c36d61f7d3",
+      "paths": [
+        "LICENSE-GPL.bison",
+        "LICENSE-GPL3.bison",
+        "LICENSE.bison",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.bison",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.bison",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.bison",
+        "OldVersions/LICENSE/GPL3/README.bison"
+      ]
+    },
+    {
+      "repo": "jameschenjav/antlr-plsql",
+      "sha": "2fc1836d42613ce7fe3ad68e6f7c1dc63c85a36f",
+      "paths": ["grammar/plsql.bison"]
+    },
+    {
+      "repo": "giuseppemag/ts-bccc-meta-interpreter",
+      "sha": "bcb76f97545078c3a5cef4c162f6a0fa51652b9f",
+      "paths": ["python_parser/python.bison"]
+    },
+    {
+      "repo": "GSAlex/Linux-Do",
+      "sha": "2684190ae0c8701ec68fdf57707ab5b1226b4b17",
+      "paths": ["src/scaner.bison"]
+    },
+    {
+      "repo": "nardo/cradle",
+      "sha": "034a8dda3813d4eb62856d85fc141c1a09be9cec",
+      "paths": ["kt/parser/parser.bison"]
+    },
+    {
+      "repo": "wasingera/awasing2-compiler",
+      "sha": "9e70087e073e74272c0dbe2cbc8347490f2ad10b",
+      "paths": ["parser.bison"]
+    },
+    {
+      "repo": "ClusterHQ/gentoo",
+      "sha": "788ab0efedd847a20fd99d952fd611ce2f98aaa9",
+      "paths": ["usr/bin/yacc.bison"]
+    },
+    {
+      "repo": "dalthon/Cryml",
+      "sha": "94898786b854d9e5472a1db0e5474c744c380631",
+      "paths": ["src/grammar/cryml.bison"]
+    },
+    {
+      "repo": "Jox0101011/NimbleOS",
+      "sha": "0b65fd96b7bd45a04940ce106c2a79d7fc374803",
+      "paths": ["nimble-v/nimbleosamd64/usr/bin/yacc.bison"]
+    },
+    {
+      "repo": "AlexMouton/purescript-bison",
+      "sha": "bbabe3b35b88354a01067fc77dff967fb49d809b",
+      "paths": ["simple.bison", "webidl2.bison"]
+    },
+    {
+      "repo": "Eznoco/Compiler",
+      "sha": "839fcfc514804325a26df5aeddb30f8dceffe3df",
+      "paths": ["bminor.bison"]
+    },
+    {
+      "repo": "yuito33/own_compiler",
+      "sha": "f9ba15c54f20f24a598c14d4f6b85bb7a67dd1d8",
+      "paths": ["Parser/parser.bison", "SemanticRoutines/parser_ast.bison", "parser.bison"]
+    },
+    {
+      "repo": "emilker/Compiladores",
+      "sha": "2a873b51712fabdd71bd59c029e4f7216fc3f9c0",
+      "paths": ["parser.bison"]
+    },
+    {
+      "repo": "leonardosantoss/c_to_pcode_and_mips",
+      "sha": "cf29b8ee67d201763c411b2efa4d767d3d98149d",
+      "paths": ["parser.bison"]
+    },
+    {
+      "repo": "Jamboii/b-minor-compiler",
+      "sha": "a489e1627b1d504ec68f8447255ddc01cc73897a",
+      "paths": ["parser.bison"]
+    },
+    {
+      "repo": "BoomerEngine/engine",
+      "sha": "db1e18706b905eca5d2d291741ba80ee2240d790",
+      "paths": [
+        "src/core/script_compiler/src/scriptFileStructureParser.bison",
+        "src/core/script_compiler/src/scriptFunctionCodeParser.bison",
+        "src/gpu/shader_compiler/src/fileParser.bison",
+        "src/gpu/shader_compiler/src/structureParser.bison"
+      ]
+    },
+    {
+      "repo": "codyohl/naughtyc",
+      "sha": "e6f16bf94ec8ab92e91ce300fce1f0b6d1a2648a",
+      "paths": ["bloococo/naught.bison"]
+    },
+    {
+      "repo": "zraffo/poker_learn",
+      "sha": "5e12754e9326ac8e991fdee0ca9f3c2a87c8f920",
+      "paths": [
+        "data/IRCdata/limit/holdem 10/199602/pdb/pdb.bison",
+        "data/IRCdata/limit/holdem 12/199603/pdb/pdb.bison",
+        "data/IRCdata/limit/holdem 15/199608/pdb/pdb.bison",
+        "data/IRCdata/limit/holdem 19/199610/pdb/pdb.Bison",
+        "data/IRCdata/limit/holdem 9/199512/pdb/pdb.bison",
+        "data/IRCdata/tourney/holdem 2/199601/pdb/pdb.Bison",
+        "data/IRCdata/tourney/holdem 3/199603/pdb/pdb.Bison",
+        "data/IRCdata/tourney/holdem 3/199605/pdb/pdb.Bison",
+        "data/IRCdata/tourney/holdem 4/199609/pdb/pdb.Bison",
+        "data/IRCdata/tourney/holdem 6/199802/pdb/pdb.Bison"
+      ]
+    },
+    {
+      "repo": "HenryCROSS/EECS_4302_Compiler",
+      "sha": "f69aaed4c0c7c54993e2998d9f3442332444257a",
+      "paths": ["lab1/parser.bison"]
+    },
+    {
+      "repo": "juliusgh/wasp",
+      "sha": "d699aa5f4f14e886e6c876aec40a70850337234f",
+      "paths": [
+        "waspddi/DDIParser.bison",
+        "waspeddi/EDDIParser.bison",
+        "waspexpr/Expr.bison",
+        "wasphit/HIT.bison",
+        "waspjson/JSONObjectParser.bison",
+        "waspjson/JSONParser.bison",
+        "wasplsp/Snippet.bison",
+        "waspsiren/SIRENParser.bison",
+        "waspson/SONParser.bison"
+      ]
+    },
+    {
+      "repo": "TalonBraveInfo/strangerswrath-source-tree",
+      "sha": "6cfb66eab073252dea43e866ae939aa1e5039c9d",
+      "paths": ["exoddus/code/engine/script/script.bison"]
+    },
+    {
+      "repo": "deepin-community/ttfautohint",
+      "sha": "a29864a5381f71d346a25f84d8f2da9fbc4ddda3",
+      "paths": ["lib/tacontrol.bison"]
+    },
+    {
+      "repo": "ornl-neams-workbench/wasp",
+      "sha": "462fc9081b44d7d1a3e7cb8412b1f94c05c84b7b",
+      "paths": [
+        "waspddi/DDIParser.bison",
+        "waspeddi/EDDIParser.bison",
+        "waspexpr/Expr.bison",
+        "waspfiller/Filler.bison",
+        "wasphit/HIT.bison",
+        "waspjson/JSONObjectParser.bison",
+        "waspjson/JSONParser.bison",
+        "wasplsp/Snippet.bison",
+        "waspsiren/SIRENParser.bison",
+        "waspson/SONParser.bison"
+      ]
+    },
+    {
+      "repo": "johntiger1/rainbowlang",
+      "sha": "6b78e4f94369e7db5ba035eed3bdc43894da34cd",
+      "paths": ["yolo.bison"]
+    },
+    {
+      "repo": "serg11dw/ComRgr",
+      "sha": "0279b96dd5597b9c5b341bcaef1a9894ce26261d",
+      "paths": ["cool.bison"]
+    },
+    {
+      "repo": "roflanoff/5labORrgr",
+      "sha": "902eb1db0d3101408e86a41c15570b22e9cb1d9b",
+      "paths": ["cool.bison"]
+    },
+    {
+      "repo": "amigan/phoned",
+      "sha": "3cf7020419f2c93e959e2462f8966ea5e9d53036",
+      "paths": ["phoned/Makefile.bison"]
+    },
+    {
+      "repo": "filhodanuvem/cloudblocks",
+      "sha": "1a09a3753f597ff0a93e67acfae3e26abe1b1196",
+      "paths": ["compiler/parser.bison"]
+    },
+    {
+      "repo": "ZacharyKim7/Swift-to-C-Interpreter",
+      "sha": "f9498b150d639795b2ffafe164a0c5093e67dc64",
+      "paths": ["2_parser/parser.bison", "3_interpreter/backup.bison", "3_interpreter/parser.bison"]
+    },
+    {
+      "repo": "Loxy109/themechanicsmoderasyonaltyapisi",
+      "sha": "03c2e0e94a0fdb78086f452c0e3f79ec8c07bf6f",
+      "paths": ["database/Config.bison", "database/Variables.bison"]
+    },
+    {
+      "repo": "BigBoland41/compilers",
+      "sha": "838b19f3da4567467da5d751f1b20517b7e78855",
+      "paths": ["bminor.bison", "parse.bison"]
+    },
+    {
+      "repo": "joshhchun/bminor-compiler",
+      "sha": "d88b6f15c091fdbf48e998b4361a1b4edd828c51",
+      "paths": ["parser.bison"]
+    },
+    {
+      "repo": "s0ymiranda/MPLInterpreter",
+      "sha": "498228922813b3084f7303f7361de3612cc63693",
+      "paths": ["parser.bison"]
+    },
+    {
+      "repo": "famerca/Tython",
+      "sha": "63f96f414523517b3bb04b98b8df4a699f70ee86",
+      "paths": ["parser.bison"]
+    },
+    {
+      "repo": "wanteatfruit/jan2-compiler",
+      "sha": "f2bab6241c2b0a4e456d1e87d10f9bf8a47ca83c",
+      "paths": ["parser.bison"]
+    },
+    {
+      "repo": "DiogoP98/C-Compiler",
+      "sha": "53b2d2a5e16deed5e6bffc2407482b99c7279d6f",
+      "paths": ["parser.bison"]
+    },
+    {
+      "repo": "Jvasquez77/LJ_Musical_Compiler",
+      "sha": "f25e5eaf47350ff983d95047f29e873a5cce2563",
+      "paths": ["parser.bison"]
+    },
+    {
+      "repo": "dmattia/C-minor-Compiler",
+      "sha": "5bc5bd330891aa0f1e8eaf2723e1b1505b8d0451",
+      "paths": ["parser.bison"]
+    },
+    {
+      "repo": "wyatt-feng/bminor-compiler",
+      "sha": "91f48c354a65270297d749110eda89212a35c725",
+      "paths": ["parser.bison"]
+    }
+  ],
+  "idris": [
+    {
+      "repo": "idris-lang/Idris2",
+      "sha": "7727b3047a6fdb14df02b8076e0f264301204afd",
+      "paths": [
+        "benchmark/benchmarks/mergeInt/mergeInt.idr",
+        "libs/contrib/Data/Telescope/SimpleFun.idr",
+        "src/Core/Core.idr",
+        "src/TTImp/Elab/ImplicitBind.idr",
+        "tests/codegen/pr3871/Main.idr",
+        "tests/idris2/coverage/coverage017/Issue1421.idr",
+        "tests/idris2/evaluator/evaluator005/TypeCase.idr",
+        "tests/idris2/misc/namespace005/LibPre2.idr",
+        "tests/idris2/reg/reg021/case.idr",
+        "tests/node/memo/Memo.idr"
+      ]
+    },
+    {
+      "repo": "edwinb/Idris2-boot",
+      "sha": "0fb1192cd30ec4747cbc727f26ddbfad515d1363",
+      "paths": [
+        "libs/base/Control/App.idr",
+        "libs/contrib/Syntax/WithProof.idr",
+        "src/Core/CaseBuilder.idr",
+        "src/Idris/REPLCommon.idr",
+        "src/Text/Parser.idr",
+        "tests/idris2/basic013/Implicits.idr",
+        "tests/idris2/import003/C.idr",
+        "tests/idris2/literate003/IEdit.lidr",
+        "tests/idris2/total003/Total.idr",
+        "tests/typedd-book/chapter07/Tree.idr"
+      ]
+    },
+    {
+      "repo": "edwinb/Blodwen",
+      "sha": "9f632be50e2bbabd2d34352bcb9e8c0b33dcc153",
+      "paths": [
+        "src/Compiler/Common.idr",
+        "src/Core/CaseBuilder.idr",
+        "src/Core/LinearCheck.idr",
+        "src/Core/Termination.idr",
+        "src/Idris/Elab/Implementation.idr",
+        "src/Idris/Package.idr",
+        "src/Idris/Syntax.idr",
+        "src/TTImp/Elab/Ambiguity.idr",
+        "src/TTImp/MakeLemma.idr",
+        "src/TTImp/Utils.idr"
+      ]
+    },
+    {
+      "repo": "mmhelloworld/idris-jvm",
+      "sha": "de622ee68342e30f9d6f70d6244a41f0c650e7f5",
+      "paths": [
+        "benchmark/benchmarks/mergeInt/mergeInt.idr",
+        "libs/contrib/Data/Telescope/Segment.idr",
+        "src/Core/AutoSearch.idr",
+        "src/Protocol/IDE/Decoration.idr",
+        "tests/chez/newints/IntOps.idr",
+        "tests/idris2/coverage/coverage021/Issue3276.idr",
+        "tests/idris2/interactive/interactive026/TypeAtRecords.idr",
+        "tests/idris2/operators/operators008/Test2.idr",
+        "tests/idris2/reg/reg055/Module25.idr",
+        "tests/node/node005/Filter.idr"
+      ]
+    },
+    {
+      "repo": "idris-hackers/software-foundations",
+      "sha": "03e178fc616e50019c4168fb488f67fbfb46fafa",
+      "paths": [
+        "src/Basics.lidr",
+        "src/Imp.lidr",
+        "src/ImpCEvalFun.lidr",
+        "src/ImpParser.lidr",
+        "src/IndPrinciples.lidr",
+        "src/IndProp.lidr",
+        "src/Induction.lidr",
+        "src/Lists.lidr",
+        "src/Logic.lidr",
+        "src/Maps.lidr"
+      ]
+    },
+    {
+      "repo": "joaomilho/awesome-idris",
+      "sha": "0938a73785ad94c49e41516a6647f81027e9eafe",
+      "paths": ["Nat.idr"]
+    },
+    {
+      "repo": "typedefs/typedefs",
+      "sha": "674e753fc1c9b11d20ac4e0fa53f3e087acf56d3",
+      "paths": [
+        "examples/Examples.idr",
+        "idris2/src/Typedefs/Idris.idr",
+        "idris2/src/Typedefs/TermWrite.idr",
+        "src/Typedefs/Backend.idr",
+        "src/Typedefs/Backend/Haskell/Data.idr",
+        "src/Typedefs/Backend/ReasonML.idr",
+        "src/Typedefs/Either.idr",
+        "src/Typedefs/Names.idr",
+        "src/Typedefs/TermWrite.idr",
+        "src/Typedefs/Test/HaskellTests.idr"
+      ]
+    },
+    {
+      "repo": "statebox/idris-ct",
+      "sha": "fbc7f633e0d86bfe5b56a2c4b9db6f780d59106d",
+      "paths": [
+        "docs/main.lidr",
+        "idris2/Comonad/Comonad.idr",
+        "idris2/Idris/FunctorAsCFunctor.idr",
+        "idris2/MonoidalCategory/SymmetricMonoidalCategory.idr",
+        "src/Basic/DiagonalFunctor.lidr",
+        "src/CoLimits/CoConeCat.lidr",
+        "src/Day/CovariantDayConvolution.lidr",
+        "src/Idris/EitherAsCoProduct.lidr",
+        "src/Monad/KleisliCategory.lidr",
+        "src/MonoidalCategory/SymmetricMonoidalCategory.lidr"
+      ]
+    },
+    {
+      "repo": "ziman/lightyear",
+      "sha": "6f56439ea4bdba6a3ad4a11221c6028ed9d74047",
+      "paths": [
+        "Lightyear.idr",
+        "Lightyear/Char.idr",
+        "Lightyear/Combinators.idr",
+        "Lightyear/Core.idr",
+        "Lightyear/Position.idr",
+        "Lightyear/StringFile.idr",
+        "Lightyear/Strings.idr",
+        "Lightyear/Testing.idr",
+        "examples/Json.idr",
+        "tests/Json.idr"
+      ]
+    },
+    {
+      "repo": "stefan-hoeck/idris2-tutorial",
+      "sha": "41d596a5f59362ca02cfed9225d7c51d5a912dfb",
+      "paths": [
+        "src/Data/HList.idr",
+        "src/Data/List/Magic.idr",
+        "src/Data/Union.idr",
+        "src/Data/Validated.idr",
+        "src/Solutions/DPair.idr",
+        "src/Solutions/DataTypes.idr",
+        "src/Solutions/Dependent.idr",
+        "src/Solutions/Eq.idr",
+        "src/Solutions/Folds.idr",
+        "src/Solutions/Functions1.idr"
+      ]
+    },
+    {
+      "repo": "puffnfresh/iridium",
+      "sha": "2dc438475962b62f6ca8d00f0dff3add87418dec",
+      "paths": [
+        "src/IR.idr",
+        "src/IR/Event.idr",
+        "src/IR/Layout.idr",
+        "src/IR/Lens.idr",
+        "src/IR/Reader.idr",
+        "src/IR/StackSet.idr",
+        "src/Quartz.idr"
+      ]
+    },
+    {
+      "repo": "idris-community/idris2-lsp",
+      "sha": "935bf4d89963a670f8fc8289019bbee4a3c85a39",
+      "paths": [
+        "src/Language/LSP/BrowseNamespace.idr",
+        "src/Language/LSP/CodeAction/CaseSplit.idr",
+        "src/Language/LSP/CodeAction/GenerateDefNext.idr",
+        "src/Language/LSP/CodeAction/MakeLemma.idr",
+        "src/Language/LSP/CodeAction/Utils.idr",
+        "src/Language/LSP/Definition.idr",
+        "src/Language/LSP/Metavars.idr",
+        "src/Server/Configuration.idr",
+        "src/Server/Main.idr",
+        "src/Server/Response.idr"
+      ]
+    },
+    {
+      "repo": "idris-hackers/idris-demos",
+      "sha": "356a5aa1dbd43f869b0eebd8b8fec15f790cc0dc",
+      "paths": [
+        "Effects/Door1.idr",
+        "Effects/Expr.idr",
+        "Effects/Queens.idr",
+        "Effects/TreeLabelLvs.idr",
+        "Hangman/Hangman.idr",
+        "Intro/Adder.idr",
+        "Intro/Vect.idr",
+        "Invaders/Gamestate.idr",
+        "Invaders/Rnd.idr",
+        "RLE/rle-vect.idr"
+      ]
+    },
+    {
+      "repo": "idris-hackers/idris-koans",
+      "sha": "23d335932456db74392be03b3750ba2c3ce09b87",
+      "paths": [
+        "Koans/01-Arithmetic.idr",
+        "Koans/02-Equality.idr",
+        "Koans/03-Boolean.idr",
+        "Koans/04-Ranges.idr",
+        "Koans/05-Lists.idr",
+        "Koans/06-ListComprehensions.idr",
+        "Koans/07-Tuples.idr",
+        "Koans/08-HigherOrderFunctions.idr",
+        "Koans/Misc.idr"
+      ]
+    },
+    {
+      "repo": "channable/dbcritic",
+      "sha": "5ed419bcbfd7697ca146c3cbd3a3504cfa5b5f8b",
+      "paths": [
+        "Dbcritic/Check.idr",
+        "Dbcritic/Check/IndexFkRef.idr",
+        "Dbcritic/Check/PrimaryKey.idr",
+        "Dbcritic/Check/PrimaryKeyBigint.idr",
+        "Dbcritic/Check/TimeZone.idr",
+        "Dbcritic/Check/Timestamptz.idr",
+        "Dbcritic/Config.idr",
+        "Dbcritic/Interface.idr",
+        "Dbcritic/Libpq.idr",
+        "Main.idr"
+      ]
+    }
   ]
 }
