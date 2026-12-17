@@ -44,6 +44,7 @@ import { definition as lang_elixir } from "./elixir";
 import { definition as lang_elm } from "./elm";
 import { definition as lang_erlang } from "./erlang";
 import { definition as lang_factor } from "./factor";
+import { definition as lang_false } from "./false";
 import { definition as lang_fortran } from "./fortran";
 import { definition as lang_gap } from "./gap";
 import { definition as lang_gcode } from "./gcode";
@@ -259,6 +260,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["elm"], definition: lang_elm },
   { names: ["erlang"], definition: lang_erlang },
   { names: ["factor"], definition: lang_factor },
+  { names: ["false"], definition: lang_false },
   { names: ["fortran"], definition: lang_fortran },
   { names: ["gap"], definition: lang_gap },
   { names: ["gcode"], definition: lang_gcode },
