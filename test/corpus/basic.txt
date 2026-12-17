@@ -1,0 +1,5 @@
+# No BASIC (.bas) files on this machine; VBScript files share most of the syntax.
+/nix/store/hbj9jssg1rmjwz0xihac33s9c62fgcsj-apache-httpd-2.4.69/cgi-bin/printenv.vbs
+/home/saberzero1/.cache/appimage-run/f8d1a8d007ac8831222c97bde2ed39f115bbfb8b6c5f3dfe3ec4c6375003a421/resources/app.asar.unpacked/node_modules/font-list/libs/win32/fonts.vbs
+/home/saberzero1/.local/share/Steam/steamapps/common/Tunnel Escape Fates Entwined/output.vbs
+/home/saberzero1/.local/share/Steam/steamapps/common/BAD END THEATER/lib/py3-windows-x86_64/say.vbs

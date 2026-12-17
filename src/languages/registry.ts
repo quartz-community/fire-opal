@@ -10,6 +10,7 @@ import { definition as lang_asciidoc } from "./asciidoc";
 import { definition as lang_autohotkey } from "./autohotkey";
 import { definition as lang_awk } from "./awk";
 import { definition as lang_bash } from "./bash";
+import { definition as lang_basic } from "./basic";
 import { definition as lang_batch } from "./batch";
 import { definition as lang_bicep } from "./bicep";
 import { definition as lang_brainfuck } from "./brainfuck";
@@ -154,6 +155,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["autohotkey"], definition: lang_autohotkey },
   { names: ["awk", "gawk"], definition: lang_awk },
   { names: ["bash", "sh", "shell"], definition: lang_bash },
+  { names: ["basic"], definition: lang_basic },
   { names: ["batch"], definition: lang_batch },
   { names: ["bicep"], definition: lang_bicep },
   { names: ["brainfuck"], definition: lang_brainfuck },
