@@ -141,6 +141,7 @@ import { definition as lang_handlebars } from "./handlebars";
 import { definition as lang_hlsl } from "./hlsl";
 import { definition as lang_liquid } from "./liquid";
 import { definition as lang_objectivec } from "./objectivec";
+import { definition as lang_opencl } from "./opencl";
 import { definition as lang_php } from "./php";
 import { definition as lang_pug } from "./pug";
 import { definition as lang_scala } from "./scala";
@@ -290,6 +291,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["hlsl"], definition: lang_hlsl },
   { names: ["liquid"], definition: lang_liquid },
   { names: ["objectivec", "objc"], definition: lang_objectivec },
+  { names: ["opencl"], definition: lang_opencl },
   { names: ["php"], definition: lang_php },
   { names: ["pug"], definition: lang_pug },
   { names: ["scala"], definition: lang_scala },
