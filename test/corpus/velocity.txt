@@ -1,0 +1,2 @@
+# No Velocity templates (.vtl, .vm) on this machine (searched /nix/store, /usr/share, ~):
+# the corpus is the 150 GitHub files (test/corpus/github.json) and Prism's fixtures.
