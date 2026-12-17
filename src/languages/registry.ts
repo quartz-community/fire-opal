@@ -112,6 +112,7 @@ import { definition as lang_go } from "./go";
 import { definition as lang_gradle } from "./gradle";
 import { definition as lang_groovy } from "./groovy";
 import { definition as lang_haxe } from "./haxe";
+import { definition as lang_idris } from "./idris";
 import { definition as lang_java } from "./java";
 import { definition as lang_json5 } from "./json5";
 import { definition as lang_kotlin } from "./kotlin";
@@ -266,6 +267,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["gradle"], definition: lang_gradle },
   { names: ["groovy"], definition: lang_groovy },
   { names: ["haxe"], definition: lang_haxe },
+  { names: ["idris", "idr"], definition: lang_idris },
   { names: ["java"], definition: lang_java },
   { names: ["json5"], definition: lang_json5 },
   { names: ["kotlin", "kt", "kts"], definition: lang_kotlin },
