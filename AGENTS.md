@@ -17,8 +17,10 @@ Speed against Prism is tracked over time with `npm run perf` / `npm run perf:com
   grammar (after every component that changes it).
 - **Single-pass first stage** (`src/fast/`, JavaScript): the tokens of the first token types
   (comments, strings, template strings) in one left-to-right pass; the engine continues from
-  there (`tokenizeFrom`). It gives up (the engine does all of it) where Prism's pattern order can
-  decide differently. `tokenizerFor(language)` picks it; output is identical either way.
+  there (`tokenizeFrom`). Exported, but **not used by default** since 2026-12: with the index
+  and memos the engine alone is faster (JavaScript 115 vs 131 ms, TypeScript 21 vs 44 ms on their
+  corpora). A single pass only pays where its matchers are anchored (one position, one check)
+  and the engine's are searches; measure against the engine alone before adding one.
 - **Index** (`src/core/textindex.ts`): per-text tables (occurrences, line ends) and per-position
   memos for scans that would otherwise be repeated (Prism's rematches, a regex tried at each `/`).
   Keeps tokenizing linear where Prism is quadratic.
@@ -149,9 +151,9 @@ compares it with Obsidian's bundle (identical for all 400 language names).
 - JSON `/*/*"a` repeated is quadratic (a rematch cascade in Prism's algorithm itself: 64k
   characters, Prism 9.5 s, ours 88 ms). Fixing it needs a single-pass JSON stage that reproduces
   the cascade's result.
-- JavaScript and TypeScript run their first six token types (comments, strings, templates) in
-  one pass (`src/fast/javascript.ts`), inside the same tokenize as the engine: the text index,
-  and so every memoized scan, exists only inside one (outside, `memoized` scans in full).
+- `src/fast/javascript.ts` (not used by default, see above) runs inside the same tokenize as the
+  engine: the text index, and so every memoized scan, exists only inside one (outside,
+  `memoized` scans in full).
 - JavaScript's tagged templates are highlighted with their language by the js-templates hook
   (`src/languages/js-templates.ts`): CSS, HTML, SVG, GraphQL and SQL.
 - Inner patterns (inside tokens) are compared with their own regexes too: the suite walks our

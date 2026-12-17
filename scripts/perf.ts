@@ -8,12 +8,13 @@
 //     warm the best of the rest. The tracked number is the warm ratio, ours / Prism: it holds
 //     across machines and under load far better than either time does. Saved to
 //     bench/history/<date>-<commit>.json (committed: the history is the point).
-//   tsx scripts/perf.ts compare [base.json] [head.json] [--threshold 0.2] [--recheck] [--fail]
+//   tsx scripts/perf.ts compare [base.json] [head.json] [--threshold 0.2] [--recheck] [--cold] [--fail]
 //     Per language, the ratio's change from base to head (default: the two latest runs). Flags a
 //     language whose ratio worsened by more than the threshold (relative, default 0.2: two runs of
 //     one commit stay within it), and every language over
 //     2x Prism. --recheck: measure each flagged language again in 5 processes (the current build)
-//     and keep it only if the median still shows the change. --fail: exit 1 when a language worsened (for CI).
+//     and keep it only if the median still shows the change. --cold: compare the cold ratios
+//     (first passes) instead of the warm ones. --fail: exit 1 when a language worsened (for CI).
 //   tsx scripts/perf.ts report [run.json] [--out bench/REPORT.md]
 //     The latest run (or the one given) as Markdown, with its change from the run before.
 import { execFileSync } from "node:child_process";
@@ -38,6 +39,12 @@ interface LanguageResult {
   warmMs: { ours: number; prism: number };
   /** ours / Prism, the median over adjacent pairs of passes: under 1 is faster than Prism */
   ratio: number;
+  /**
+   * ours / Prism on each side's first pass in a fresh process (median over the processes, which
+   * goes first alternating): code and regexes not compiled yet, as for the first blocks of a
+   * build. Absent in runs made before it was measured.
+   */
+  coldRatio?: number;
 }
 interface Run {
   date: string;
@@ -129,7 +136,8 @@ async function run() {
     }
     runInfo.results.push(result);
     process.stderr.write(
-      `[${n}/${languages.length}] ${language.padEnd(22)} ${result.ratio.toFixed(3)}x  ` +
+      `[${n}/${languages.length}] ${language.padEnd(22)} ${result.ratio.toFixed(3)}x warm, ` +
+        `${(result.coldRatio ?? NaN).toFixed(3)}x cold  ` +
         `(${result.warmMs.ours} vs ${result.warmMs.prism} ms, ${result.chars} chars)\n`,
     );
   }
@@ -137,7 +145,8 @@ async function run() {
 
   const summary = summarize(runInfo);
   console.log(
-    `${runInfo.results.length} languages, median ${summary.median.toFixed(2)}x, ` +
+    `${runInfo.results.length} languages, median ${summary.median.toFixed(2)}x warm, ` +
+      `${summary.coldMedian.toFixed(2)}x cold, ` +
       `${summary.over2.length} over 2x, ${runInfo.failed.length} failed; load ${runInfo.load.join(" -> ")}`,
   );
   if (save) {
@@ -181,12 +190,18 @@ function measureMedian(
 ): LanguageResult | { error: string } {
   const results: LanguageResult[] = [];
   for (let i = 0; i < processes; i++) {
-    const r = measureInChild(language, passes, maxChars);
+    // which side's first pass comes first alternates: the first one can pay for what the
+    // process hasn't warmed yet (the corpus's strings, shared code)
+    const r = measureInChild(language, passes, maxChars, i % 2 === 1);
     if ("error" in r) return r;
     results.push(r);
   }
+  const colds = results.map((r) => r.coldRatio!).sort((a, b) => a - b);
   results.sort((a, b) => a.ratio - b.ratio);
-  return results[Math.floor(results.length / 2)]!;
+  return {
+    ...results[Math.floor(results.length / 2)]!,
+    coldRatio: colds[Math.floor(colds.length / 2)]!,
+  };
 }
 
 /** One language measured in a fresh process (see `measure`). Throws when the process fails. */
@@ -194,6 +209,7 @@ function measureInChild(
   language: string,
   passes: number,
   maxChars: number,
+  prismFirst = false,
 ): LanguageResult | { error: string } {
   const out = execFileSync(
     process.execPath,
@@ -208,6 +224,7 @@ function measureInChild(
       String(passes),
       "--max-chars",
       String(maxChars),
+      ...(prismFirst ? ["--prism-first"] : []),
     ],
     { cwd: root, encoding: "utf8", timeout: 600_000, stdio: ["ignore", "pipe", "pipe"] },
   );
@@ -217,6 +234,7 @@ function measureInChild(
 /** One language, in this process (run with --expose-gc): prints its result as JSON. */
 async function measure() {
   const language = args[0]!;
+  const prismFirst = flag("prism-first") !== undefined;
   const passes = Number(flag("passes") ?? 15);
   const maxChars = Number(flag("max-chars") ?? 400_000);
   const { tokenizerFor } = (await import("../dist/index.js")) as {
@@ -247,7 +265,14 @@ async function measure() {
       }) / reps
     );
   };
-  const cold = { ours: pass(ours), prism: pass(prism) };
+  const cold = { ours: 0, prism: 0 };
+  if (prismFirst) {
+    cold.prism = pass(prism);
+    cold.ours = pass(ours);
+  } else {
+    cold.ours = pass(ours);
+    cold.prism = pass(prism);
+  }
   // the texts are tokenized several times per pass, so the faster side's pass takes at least
   // MIN_PASS_MS: a pass of a few milliseconds is mostly timer and scheduling noise
   const once = Math.max(0.05, Math.min(pass(ours), pass(prism)));
@@ -280,6 +305,7 @@ async function measure() {
     coldMs: { ours: round(cold.ours), prism: round(cold.prism) },
     warmMs: { ours: round(warm.ours), prism: round(warm.prism) },
     ratio: Math.round(median * 1000) / 1000,
+    coldRatio: Math.round((cold.ours / Math.max(cold.prism, 0.001)) * 1000) / 1000,
   };
   console.log(JSON.stringify(result));
 }
@@ -293,7 +319,12 @@ function summarize(r: Run) {
     (t, x) => ({ ours: t.ours + x.warmMs.ours, prism: t.prism + x.warmMs.prism }),
     { ours: 0, prism: 0 },
   );
-  return { median, over2, total };
+  const colds = r.results
+    .map((x) => x.coldRatio)
+    .filter((x): x is number => x !== undefined)
+    .sort((a, b) => a - b);
+  const coldMedian = colds.length ? colds[Math.floor(colds.length / 2)]! : NaN;
+  return { median, over2, total, coldMedian };
 }
 
 function history(): string[] {
@@ -313,15 +344,24 @@ interface Change {
   /** relative change of the ratio: +0.2 = 20% slower relative to Prism */
   change: number;
 }
-function diff(base: Run, head: Run): Change[] {
-  const before = new Map(base.results.map((x) => [x.language, x.ratio]));
+/** The ratio compared: warm (the default) or cold. */
+type Metric = "warm" | "cold";
+const ratioOf = (x: LanguageResult, metric: Metric) => (metric === "cold" ? x.coldRatio : x.ratio);
+
+function diff(base: Run, head: Run, metric: Metric = "warm"): Change[] {
+  const before = new Map(
+    base.results.flatMap((x) => {
+      const r = ratioOf(x, metric);
+      return r === undefined ? [] : [[x.language, r] as const];
+    }),
+  );
   return head.results
-    .filter((x) => before.has(x.language))
+    .filter((x) => before.has(x.language) && ratioOf(x, metric) !== undefined)
     .map((x) => ({
       language: x.language,
       base: before.get(x.language)!,
-      head: x.ratio,
-      change: x.ratio / before.get(x.language)! - 1,
+      head: ratioOf(x, metric)!,
+      change: ratioOf(x, metric)! / before.get(x.language)! - 1,
     }))
     .sort((a, b) => b.change - a.change);
 }
@@ -333,7 +373,8 @@ function compare() {
   if (files.length < 2) throw new Error("need two runs (bench/history has fewer)");
   const [base, head] = files.map(load) as [Run, Run];
   const recheck = flag("recheck") !== undefined;
-  const changes = diff(base, head);
+  const metric: Metric = flag("cold") !== undefined ? "cold" : "warm";
+  const changes = diff(base, head, metric);
   let worse = changes.filter((c) => c.change > threshold);
   let better = changes.filter((c) => c.change < -threshold);
   if (recheck && worse.length + better.length) {
@@ -341,7 +382,7 @@ function compare() {
     // again in 5 fresh processes (the current build) and keep it only if the median still shows the change
     const confirm = (c: Change): Change => {
       const r = measureMedian(c.language, head.passes, head.maxChars, 5);
-      const median = "error" in r ? c.head : r.ratio;
+      const median = "error" in r ? c.head : (ratioOf(r, metric) ?? c.head);
       return { ...c, head: median, change: median / c.base - 1 };
     };
     const total = worse.length + better.length;
@@ -353,7 +394,7 @@ function compare() {
   }
   const describe = (r: Run) =>
     `${r.commit}${r.dirty ? "+" : ""} (${r.date.slice(0, 16)}, load ${r.load[0]})`;
-  console.log(`base ${describe(base)}\nhead ${describe(head)}\n`);
+  console.log(`base ${describe(base)}\nhead ${describe(head)}\n${metric} ratios\n`);
   const row = (c: Change) =>
     `  ${c.language.padEnd(22)} ${c.base.toFixed(2)}x -> ${c.head.toFixed(2)}x  (${c.change >= 0 ? "+" : ""}${(c.change * 100).toFixed(0)}%)`;
   console.log(`worse by more than ${threshold * 100}%: ${worse.length}`);
@@ -383,10 +424,12 @@ function report() {
     "",
     `Generated by \`npx tsx scripts/perf.ts report\` from \`${path.relative(root, file)}\`.`,
     "Ratio = our warm time / Prism's warm time on the language's real files, same process (under 1",
-    "is faster than Prism). Comparable across machines; absolute times are not.",
+    "is faster than Prism). Cold ratio = the same for each side's first pass in a fresh process (no",
+    "code or regex compiled yet, as for the first blocks of a build). Comparable across machines;",
+    "absolute times are not.",
     "",
     `- Commit ${head.commit}${head.dirty ? " (uncommitted changes)" : ""}, ${head.date.slice(0, 16)}, Node ${head.node}, ${head.cpu} (${head.cpus} threads), load ${head.load.join(" → ")}`,
-    `- ${head.results.length} languages; median ratio **${s.median.toFixed(2)}x**; all languages together ${(s.total.ours / s.total.prism).toFixed(2)}x (${Math.round(s.total.ours)} vs ${Math.round(s.total.prism)} ms)`,
+    `- ${head.results.length} languages; median ratio **${s.median.toFixed(2)}x** warm, **${s.coldMedian.toFixed(2)}x** cold; all languages together ${(s.total.ours / s.total.prism).toFixed(2)}x (${Math.round(s.total.ours)} vs ${Math.round(s.total.prism)} ms)`,
     `- Over 2x Prism: ${s.over2.length ? s.over2.map((x) => `${x.language} (${x.ratio.toFixed(2)}x)`).join(", ") : "none"}`,
   ];
   if (head.failed.length)
@@ -415,13 +458,13 @@ function report() {
     "",
     "## All languages",
     "",
-    "| language | ratio | ours (ms) | Prism (ms) | cold ours | cold Prism | files | chars |",
-    "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    "| language | ratio | cold ratio | ours (ms) | Prism (ms) | cold ours | cold Prism | files | chars |",
+    "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ...[...head.results]
       .sort((a, b) => b.ratio - a.ratio)
       .map(
         (x) =>
-          `| ${x.language} | ${x.ratio.toFixed(2)}x | ${x.warmMs.ours} | ${x.warmMs.prism} | ${x.coldMs.ours} | ${x.coldMs.prism} | ${x.files} | ${x.chars} |`,
+          `| ${x.language} | ${x.ratio.toFixed(2)}x | ${x.coldRatio === undefined ? "" : `${x.coldRatio.toFixed(2)}x`} | ${x.warmMs.ours} | ${x.warmMs.prism} | ${x.coldMs.ours} | ${x.coldMs.prism} | ${x.files} | ${x.chars} |`,
       ),
     "",
   );
