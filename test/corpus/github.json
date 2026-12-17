@@ -23093,5 +23093,990 @@
         "lopsided/doc/lopsided.wiki/Use-Cases-for-Linked-Process.textile"
       ]
     }
+  ],
+  "http": [
+    {
+      "repo": "seanpm2001/404",
+      "sha": "198880c4a75638569f56ccaa9e3cb86ec7baa70b",
+      "paths": [
+        "LICENSE-GPL.http",
+        "LICENSE-GPL3.http",
+        "LICENSE.http",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.http",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.http",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.http"
+      ]
+    },
+    {
+      "repo": "seanpm2001/Learn-HTTP",
+      "sha": "5bea44772721c09a7f7f851d0f07fd73a88eb3dd",
+      "paths": [
+        "LICENSE-GPL.http",
+        "LICENSE-GPL3.http",
+        "LICENSE.http",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.http",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.http",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.http",
+        "OldVersions/PROJECT_LANGUAGE/HTTP/PROJECT_LANG_1_V1.http",
+        "PROJECT_LANG_1.http"
+      ]
+    },
+    {
+      "repo": "seanpm2001/SNU_2D_ProgrammingTools_IDE_HTTP",
+      "sha": "5c9611a330e9a9283ecb19b1eeb96d90baeb0b04",
+      "paths": [
+        "LICENSE-GPL.http",
+        "LICENSE-GPL3.http",
+        "LICENSE.http",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.http",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.http",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.http",
+        "OldVersions/PROJECT_LANGUAGE/HTTP/PROJECT_LANG_1_V1.http",
+        "PROJECT_LANG_1.http"
+      ]
+    },
+    {
+      "repo": "seanpm2001/Bliss_Browser_HTTP-Lang",
+      "sha": "1ae62479ff4fa8a8665eff9492d1eb17175273c1",
+      "paths": [
+        "LICENSE-GPL.http",
+        "LICENSE-GPL3.http",
+        "LICENSE.http",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.http",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.http",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.http"
+      ]
+    },
+    {
+      "repo": "open-c3/open-c3",
+      "sha": "039b9a42fdc80f31520ec0918000b8c7a05162e5",
+      "paths": ["AGENT/c3demoslave/python.http"]
+    },
+    {
+      "repo": "Angola-Api/Angola-Api",
+      "sha": "93387625e9f1eacafa21a17e81aa3df887c14b8c",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "unixpunk/PlutoWeb",
+      "sha": "23f79e7d1e52c7ed183aa2c5af6be9cccfc10cbf",
+      "paths": ["plutoweb/overlay/moRFeus_listener/get_status.http"]
+    },
+    {
+      "repo": "Jonathan-Rosewood/haproxy-custom-errors",
+      "sha": "177915ba29ab593c189e951bcc6512f475a53a70",
+      "paths": [
+        "400.http",
+        "404.http",
+        "408.http",
+        "412.http",
+        "416.http",
+        "422.http",
+        "426.http",
+        "451.http",
+        "503.http",
+        "507.http"
+      ]
+    },
+    {
+      "repo": "AxiansITSecurity/Restsh",
+      "sha": "14a331757181e0376c046854faaa3fdde4924acd",
+      "paths": ["restsh/lib/restsh.http"]
+    },
+    {
+      "repo": "oscarychen/building-efficient-api",
+      "sha": "552a263c8eb4bfc5a5c44e21758fae95352c0e70",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "Heapy/komok",
+      "sha": "cbf366eab24961d0748220b4ce5bd84dc40dd2fd",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "PasteUs/PasteMeGoBackend",
+      "sha": "3ea1b23a9a8be8169cf2380a9fc092e86d4e61f9",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "wenjianmin/store-web-backend",
+      "sha": "29105a33f124d6735a9d1e04a2d69d44492cef51",
+      "paths": [".http"]
+    },
+    {
+      "repo": "lsst-dm/qserv-slac",
+      "sha": "df548e0c0cefbe131e1c2682ab1a8d38f3425ae4",
+      "paths": [
+        "tools/common.http",
+        "tools/config_logger.http",
+        "tools/config_service.http",
+        "tools/core_ls.http",
+        "tools/core_rm.http",
+        "tools/log_ls.http",
+        "tools/log_rm.http",
+        "tools/log_tail.http",
+        "tools/pull.http",
+        "tools/restart.http"
+      ]
+    },
+    {
+      "repo": "LamaBleu/moRFeus_listener",
+      "sha": "80823b0ca0422da24096048f5610d236d82c7b25",
+      "paths": ["get_status.http"]
+    },
+    {
+      "repo": "ewigl/gofile-enhanced",
+      "sha": "ae16236622438c8a92586da6afaae9f3e63c8fe2",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "sinedied/ollamazure",
+      "sha": "8f27f73f05877a5cce4477e6bb234fc5c75dc4e2",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "marqueewinq/popug-task-tracker",
+      "sha": "b83653d40b54eca8e2f1080608acabcb114cd94f",
+      "paths": ["requests.http"]
+    },
+    {
+      "repo": "devfullcycle/fc4-rest-niveis-maturidade",
+      "sha": "9977fb5337aa314b94ea713a62b2e535bf786ad9",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "cytechmobile/radicle-jetbrains-plugin",
+      "sha": "1f739e92ad3bf0a7be08de86c24ccbb28c1fa623",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "ddVital/Fun-facts-api",
+      "sha": "29009242b3497588c7a337271880380ba6429e3b",
+      "paths": [".http"]
+    },
+    {
+      "repo": "kurrent-io/training-advanced-go",
+      "sha": "9cc2b5a4f3484dc643757c88480c4b6e371149fd",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "devfullcycle/live-imersao-18-nestjs-multi-tenancy",
+      "sha": "cdfedd2ea40b392a85f5aa08ea108719e82369df",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "dubniczky/VPN-Detect",
+      "sha": "020c546163c01d03161744448a7ce6b056873218",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "linancn/TianGong-AI-Agent",
+      "sha": "ffffd94958f34852b4c5b1425ded0913fe0a2c6b",
+      "paths": [".http"]
+    },
+    {
+      "repo": "khemssharma/StudyNotion",
+      "sha": "401e5bb6f00d08682937a72ed3443ac1bab0cb1f",
+      "paths": [".http"]
+    },
+    {
+      "repo": "marcelom97/scimgateway",
+      "sha": "a0889c1049a40208550559f9bc4a259fea973b8c",
+      "paths": [".http"]
+    },
+    {
+      "repo": "event-driven-io/emmett-starter-postgresql",
+      "sha": "8e9075cc6f8e0c57789b36ba4c04faf845d06ea1",
+      "paths": [".http"]
+    },
+    {
+      "repo": "nomadcoders/nomadcoin",
+      "sha": "8b2564bb6f19d30b643870c6d0005970cb138904",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "os3albert/MinimalNodeApi",
+      "sha": "9d713a30776c0dfe49a8cd466a085753193b89fa",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "azure-modern-apps/enterprise-integration-starter",
+      "sha": "47251d4ad33959ef6581881e3a96e0810319288f",
+      "paths": [".http"]
+    },
+    {
+      "repo": "kurrent-io/training-introduction-nodejs",
+      "sha": "83e62d197d238b05e30433166bbeaacedf69e55d",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "sheenobu/docker-experiments",
+      "sha": "f993ec7e9ca2b3561c50f0a73bca3e22a74ed8c7",
+      "paths": ["util/healthcheck.http"]
+    },
+    {
+      "repo": "louicoder/ONE-WEEK-APP-CHALLENGE",
+      "sha": "2656064059a432a51d2db6f409e0db018e629cd9",
+      "paths": [".http"]
+    },
+    {
+      "repo": "aabbtree77/auth-starter-backend",
+      "sha": "e928d59b623d12b1c3557ae103c3a09d26fb4b19",
+      "paths": [".http"]
+    },
+    {
+      "repo": "marqueewinq/steesh",
+      "sha": "86496a1bf77e1339a03f2305e96be8327bca2334",
+      "paths": ["requests.http"]
+    },
+    {
+      "repo": "piotr-jura-udemy/nestjs-ultimate-masterclass",
+      "sha": "3a189364dc599409c7c1ffbdadfe06a2713e9613",
+      "paths": [".http"]
+    },
+    {
+      "repo": "collective/pyf.aggregator",
+      "sha": "164f77818414703af14fe9cbb75f848f2a8c6d7d",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "lsu-ub-uu/diva-client",
+      "sha": "08898c50cf3fc48ac68f446c5b49654ca3a81d71",
+      "paths": [".http"]
+    },
+    {
+      "repo": "wintree86/fastcampus-nestjs",
+      "sha": "e6396da0bf5ae0904c0a408683a6eb62f17fa3e9",
+      "paths": [".http"]
+    },
+    {
+      "repo": "wxs77577/ado-admin",
+      "sha": "db3352978c23dc765d23b02214a0af80f058e768",
+      "paths": [".http"]
+    },
+    {
+      "repo": "jjeejj/Hertz-Kitex-Micro-Service-Template",
+      "sha": "20002e4ee0f2f0c2ba52f940914a54d0a5b72642",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "codeedu/live-imersao-fullcycle2-nest-api-rest",
+      "sha": "f5c9c50d3b84dc3fe12c9aefa2a79bbfcc65ba44",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "Bikram-Gyawali/Hospital-Management-System-MERN",
+      "sha": "b4dc5b62832da1d3fd8551d87161cf112f9f9272",
+      "paths": [".http"]
+    },
+    {
+      "repo": "jglucian0/clone-tabnews",
+      "sha": "2086af667ef4fdcd1b6436ad52188dfc9b46d2fc",
+      "paths": [".http"]
+    },
+    {
+      "repo": "egiiiiil/code_collaborate_shop_server",
+      "sha": "de974a721196969287ae0939daa87324937bba51",
+      "paths": [".http"]
+    },
+    {
+      "repo": "oldshensheep/place",
+      "sha": "91c70e683e95a11e72de876031d750176be05555",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "KofiPrah/BrushUp",
+      "sha": "7f45c31c76f4229c81c7c6bb6794016ccb1a54f1",
+      "paths": ["archive/main.py.http"]
+    },
+    {
+      "repo": "JanneMattila/webapp-network-tester",
+      "sha": "d8afea298dd8e0c0a5fec9063a4da87ced34fd0d",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "waqaskhan540/QuestionAnswerApp",
+      "sha": "e4af6392763d1927a92f0e2596d2ff3b3ee8de8d",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "RackLabs-Zabbix/zabbix-scripts",
+      "sha": "a62942ca1d60b17d04be237ef874eb50e536f294",
+      "paths": ["externalscripts/uk.co.racklabs.zabbix.http"]
+    },
+    {
+      "repo": "devfullcycle/FC3-admin-catalogo-de-videos-python",
+      "sha": "402e9b47e911384532c9b2f7ab5c636f4ee093b1",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "sjquant/nomadcoin-rs",
+      "sha": "cdd7c1b0abee771e34533e8c76bbe465a86b5024",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "ABGEO/fx-workshop",
+      "sha": "453e572274fe3b798057f489c6130bd828424258",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "danvega/quick-bytes",
+      "sha": "4c482241d63da7aabf91861eb146fad4abdfb71e",
+      "paths": ["qb.http"]
+    },
+    {
+      "repo": "sagarkharabe/diet-monitoring-webapp",
+      "sha": "cfd2c10bbf1d80359b6411fa2e48324d51d4d309",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "ussfranck/nestjs-better-auth-prisma",
+      "sha": "2821ad5ab697f5e5c4e19ec83f8a8af26c8c5a13",
+      "paths": ["app.http"]
+    },
+    {
+      "repo": "natanaelsc/spring-boot-3-jwt-security",
+      "sha": "19fb97997adbfde9d19b16213b73e4d61ec368c8",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "codeedu/live-imersao-fullcycle7-nest-kafka",
+      "sha": "81d7a2fbbe71538c2069eb9bed58033742b60e55",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "what-ive-done/Kiita-nuxt",
+      "sha": "d8a8843d36fb85c71c928494c3d69bb38341557b",
+      "paths": ["API.http"]
+    },
+    {
+      "repo": "MikeTeddyOmondi/locci-proxy",
+      "sha": "ea0e63e7b7940576b2df66bf1b9bf624be326625",
+      "paths": [".http"]
+    },
+    {
+      "repo": "Omegapoint/defence-in-depth-java",
+      "sha": "11ee0257770968362e69f0764425e8a2e9f1c474",
+      "paths": ["API.http"]
+    },
+    {
+      "repo": "devfullcycle/live-imersao-14-next-13",
+      "sha": "f0ceb2e66b198bdf6e241c403a5d44f7cf99c03b",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "pedrosanchez54/comparativa_proyecto",
+      "sha": "7f0d5af39acba300862445e2f3a2642c09e12d82",
+      "paths": [
+        "README-DEPLOYMENT.md.backup.http",
+        "backup_antes_https_20250609_170508/comparativa-backend/server.js.backup.http",
+        "backup_antes_https_20250609_170508/src/services/api.js.backup.http",
+        "backup_antes_https_20250609_171958/comparativa-backend/server.js.backup.http",
+        "backup_antes_https_20250609_171958/src/services/api.js.backup.http",
+        "comparativa-frontend/src/services/api.js.backup.http",
+        "configure-ddns.sh.backup.http",
+        "memoria_proyecto.md.backup.http",
+        "start-production.sh.backup.http"
+      ]
+    },
+    {
+      "repo": "MikeTeddyOmondi/locci-kv",
+      "sha": "9e53a9c9419e7bec6d4d90c905fb6e691d48f7fc",
+      "paths": [".http"]
+    },
+    {
+      "repo": "hannovdm/hass-ontology",
+      "sha": "cdcf03db1082fa720ce8ce7badf6cd0e1b2ab77b",
+      "paths": ["mcp.http"]
+    },
+    {
+      "repo": "emee-dev/tweetpipe",
+      "sha": "9a3876fe8d7b8614734451a15e500b3deb8ae0f6",
+      "paths": [".http"]
+    },
+    {
+      "repo": "tigranbs/nestjs-cookie-jwt-example",
+      "sha": "fdb1edbb3872b6c5881bf5ff4845e67267a3e06e",
+      "paths": ["req.http"]
+    },
+    {
+      "repo": "MRGRAVITY817/rust-coin",
+      "sha": "0999f63d59dbf572e15f2b46e9df2bb4945b5425",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "vishalpande/Books",
+      "sha": "2a42da427bc30afae1aca4f5c72b3439f81103ec",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "imdurgadas/serverless-mongo-atlas",
+      "sha": "ba9c428dcea9d7e58009b54a54db7e8b3f42e4f0",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "icyJoseph/next-battlesnake",
+      "sha": "3fe23d2f6df997678e9714259dc916840b557246",
+      "paths": [".http"]
+    },
+    {
+      "repo": "vipzhicheng/react-admin-demo",
+      "sha": "030dc009cc7e58b79c8aa7670a5c7de5807064ad",
+      "paths": [".http"]
+    },
+    {
+      "repo": "www-splitcells-net/net.splitcells.network",
+      "sha": "933a36db9e48b9974b1457c20b793748e48abf7e",
+      "paths": ["projects/net.splitcells.website.server/bin/serve.to.http"]
+    },
+    {
+      "repo": "MikeTeddyOmondi/locci-docker",
+      "sha": "b056aa91bcfe7eb8cb8a20a0fcf2e2c855fb2e66",
+      "paths": [".http"]
+    },
+    {
+      "repo": "tauseedzaman/laravel-web3",
+      "sha": "d66141d14e3e23b7444db6fab35bc41af491ebbd",
+      "paths": [".http"]
+    },
+    {
+      "repo": "rharkor/my-active-directory__api",
+      "sha": "5851115eb55d09f27263e670290436bbe6df2a1f",
+      "paths": [".http"]
+    },
+    {
+      "repo": "JulliaAP/minha-esuda-back",
+      "sha": "8e8c1dde56259353efc51415f59a247913631907",
+      "paths": [".http"]
+    },
+    {
+      "repo": "ReGetALife/spme.fe",
+      "sha": "cbd8a07984edbb507c7e390d68a5c6d5c5ae11b9",
+      "paths": [".http"]
+    },
+    {
+      "repo": "MikeTeddyOmondi/ujumbe-sms-rs",
+      "sha": "95eef07adacdc673391011aa24a7a3eabc6ae34f",
+      "paths": [".http"]
+    },
+    {
+      "repo": "jngisiro/jiji-clone-api",
+      "sha": "318d26291949ebc39d07c4df94acadd5351e0ca5",
+      "paths": [".http"]
+    },
+    {
+      "repo": "crosspi/stock_tui",
+      "sha": "c78e4e38a30868b4a6129bf9284b72f1b51c9bf7",
+      "paths": [".http"]
+    },
+    {
+      "repo": "borschphp/borsch-skeleton",
+      "sha": "30ac99ff188079ebcdc09397f7544499b3f1fd07",
+      "paths": ["API.http"]
+    },
+    {
+      "repo": "netocosta/php_api",
+      "sha": "fe5c745ac4fa26dd042c88d9fe4546c4bdbbfd6f",
+      "paths": [".http"]
+    },
+    {
+      "repo": "walber-vaz/backend-bun-clean-architecture",
+      "sha": "f9995b37e43e3d7831a7fedd4b3457aeef97a09e",
+      "paths": ["api.http"]
+    },
+    {
+      "repo": "JonathanFerreirar/desInvest",
+      "sha": "4213668c1b4c5b007ec5584c5fffd6eedc3acb61",
+      "paths": ["api.http"]
+    }
+  ],
+  "apex": [
+    {
+      "repo": "trailheadapps/apex-recipes",
+      "sha": "672e64562a4d179410efe18c51ecdb6ef0c6d884",
+      "paths": [
+        "data/setup.apex",
+        "force-app/main/default/classes/Custom Metadata Recipes/CustomMetadataUtilties.cls",
+        "force-app/main/default/classes/Email Recipes/InboundEmailHandlerRecipes.cls",
+        "force-app/main/default/classes/Platform Event Recipes/PlatformEventRecipes.cls",
+        "force-app/main/default/classes/Shared Code/LogSeverity.cls",
+        "force-app/main/default/classes/Trigger Recipes/MDTSecondAccountTriggerHandler.cls",
+        "force-app/tests/Async Apex Recipes/ScheduledApexRecipes_Tests.cls",
+        "force-app/tests/DataWeaveInApex Recipes/MultipleInputRecipes_Tests.cls",
+        "force-app/tests/Platform Cache Recipes/PlatformCacheRecipes_Tests.cls",
+        "force-app/tests/Shared Code/HttpCalloutMockFactory.cls"
+      ]
+    },
+    {
+      "repo": "kevinohara80/sfdc-trigger-framework",
+      "sha": "b7e36c76a3608674979e44fe3a823b55016fff7c",
+      "paths": ["src/classes/TriggerHandler.cls", "src/classes/TriggerHandler_Test.cls"]
+    },
+    {
+      "repo": "apex-enterprise-patterns/fflib-apex-common",
+      "sha": "785a4d23ec874c9f4a1cba8666c3a770d6f8600c",
+      "paths": [
+        "sfdx-source/apex-common/main/classes/fflib_Application.cls",
+        "sfdx-source/apex-common/main/classes/fflib_IDomainFactory.cls",
+        "sfdx-source/apex-common/main/classes/fflib_ISObjectSelector.cls",
+        "sfdx-source/apex-common/main/classes/fflib_ISelectorFactory.cls",
+        "sfdx-source/apex-common/main/classes/fflib_Objects.cls",
+        "sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls",
+        "sfdx-source/apex-common/main/classes/fflib_SObjects.cls",
+        "sfdx-source/apex-common/test/classes/fflib_ApplicationTest.cls",
+        "sfdx-source/apex-common/test/classes/fflib_SObjectDescribeTest.cls",
+        "sfdx-source/apex-common/test/classes/fflib_SObjectUnitOfWorkTest.cls"
+      ]
+    },
+    {
+      "repo": "jongpie/NebulaLogger",
+      "sha": "b792ac8d8b4eb31b14a164a24951c3cb4125a616",
+      "paths": [
+        "config/scratch-orgs/experience-cloud/classes/ChangePasswordController.cls",
+        "nebula-logger/core/main/configuration/classes/LoggerParameter.cls",
+        "nebula-logger/core/main/log-management/triggers/Log.trigger",
+        "nebula-logger/core/tests/configuration/classes/LoggerScenarioRule_Tests.cls",
+        "nebula-logger/core/tests/logger-engine/classes/CallableLogger_Tests.cls",
+        "nebula-logger/extra-tests/integration-tests/classes/LogEntryHandler_Tests_Flow.cls",
+        "nebula-logger/extra-tests/name-shadowing/Schema/FlowDefinitionView.cls",
+        "nebula-logger/extra-tests/name-shadowing/System/Callable.cls",
+        "nebula-logger/extra-tests/name-shadowing/System/Quiddity.cls",
+        "nebula-logger/plugins/async-failure-additions/plugin/classes/LogBatchApexErrorEventHandler.cls"
+      ]
+    },
+    {
+      "repo": "SFDO-Community/declarative-lookup-rollup-summaries",
+      "sha": "823eb0a334ada8662ddd548bb679a247e0981d90",
+      "paths": [
+        "dlrs/libs/fflib-apexmocks/classes/fflib_Answer.cls",
+        "dlrs/libs/fflib-apexmocks/classes/fflib_Inheritor.cls",
+        "dlrs/libs/fflib-apexmocks/classes/fflib_QualifiedMethod.cls",
+        "dlrs/libs/fflib-common/classes/fflib_SObjectDomainTest.cls",
+        "dlrs/main/classes/AsyncApexJobsSelectorTest.cls",
+        "dlrs/main/classes/ManageLookupRollupSummariesNewTest.cls",
+        "dlrs/main/classes/RollupCalculateJobSchedulable.cls",
+        "dlrs/main/classes/RollupServiceTest.cls",
+        "dlrs/main/classes/RollupSummaryScheduleItemsSelector.cls",
+        "unpackaged/config/qa/classes/CaseTest.cls"
+      ]
+    },
+    {
+      "repo": "certinia/apex-mdapi",
+      "sha": "6a34ddf8bdbc185423a4073e9ba3c89db8b933a7",
+      "paths": [
+        "apex-mdapi/src/classes/MetadataDataController.cls",
+        "apex-mdapi/src/classes/MetadataDeployController.cls",
+        "apex-mdapi/src/classes/MetadataRetrieveController.cls",
+        "apex-mdapi/src/classes/MetadataServiceExamples.cls",
+        "apex-mdapi/src/classes/MetadataServicePatcher.cls",
+        "apex-mdapi/src/classes/MetadataServiceTest.cls",
+        "apex-mdapi/src/classes/RemoteSiteHelperController.cls",
+        "apex-mdapi/src/classes/RemoteSiteHelperTest.cls"
+      ]
+    },
+    {
+      "repo": "mitchspano/trigger-actions-framework",
+      "sha": "22e2ea70de07d9b803fdd6890c7f5b1dc9d79ae5",
+      "paths": [
+        "trigger-actions-framework/main/default/classes/FinalizerHandler.cls",
+        "trigger-actions-framework/main/default/classes/FlowChangeEventHeaderTest.cls",
+        "trigger-actions-framework/main/default/classes/MetadataTriggerHandler.cls",
+        "trigger-actions-framework/main/default/classes/TriggerActionConstants.cls",
+        "trigger-actions-framework/main/default/classes/TriggerActionFlowAddErrorTest.cls",
+        "trigger-actions-framework/main/default/classes/TriggerActionFlowBypassTest.cls",
+        "trigger-actions-framework/main/default/classes/TriggerActionFlowClearAllBypasses.cls",
+        "trigger-actions-framework/main/default/classes/TriggerActionFlowClearBypassTest.cls",
+        "trigger-actions-framework/main/default/classes/TriggerActionFlowTest.cls",
+        "trigger-actions-framework/main/default/classes/TriggerBase.cls"
+      ]
+    },
+    {
+      "repo": "UnofficialSF/LightningFlowComponents",
+      "sha": "5de6df2c7ce5d23d50e45887c48920b1bfa4f511",
+      "paths": [
+        "flow_action_components/AIConnect/force-app/main/default/classes/OpenAIConnect.cls",
+        "flow_action_components/CollectionProcessors/force-app/main/default/classes/ReturnNRandomRecordsTest.cls",
+        "flow_action_components/GetCaseThreadToken/force-app/main/default/classes/GetCaseThreadToken.cls",
+        "flow_action_components/MessageBirdActions/force-app/main/default/classes/SendSMSViaMessageBirdTests.cls",
+        "flow_action_components/Quip/mdapi/classes/Response.cls",
+        "flow_action_components/StringChangers/force-app/main/default/classes/StringSplit.cls",
+        "flow_action_components/Summer18/Google/mdapi/classes/GoogleDriveTests.cls",
+        "flow_apps/Flow-Based Knowledge/force-app/main/default/classes/NBARecommendation.cls",
+        "flow_apps/WhatsAppManager/force-app/main/default/classes/SiteLoginControllerTest.cls",
+        "flow_screen_components/ReactiveCollectionProcessors/force-app/main/default/classes/JoinCollectionsController.cls"
+      ]
+    },
+    {
+      "repo": "apex-enterprise-patterns/fflib-apex-mocks",
+      "sha": "58fb017ef709717d3d57b17dcfbec4f9708f1022",
+      "paths": [
+        "sfdx-source/apex-mocks/main/classes/fflib_Answer.cls",
+        "sfdx-source/apex-mocks/main/classes/fflib_ApexMocksConfig.cls",
+        "sfdx-source/apex-mocks/main/classes/fflib_IDGenerator.cls",
+        "sfdx-source/apex-mocks/main/classes/fflib_Inheritor.cls",
+        "sfdx-source/apex-mocks/main/classes/fflib_MatcherDefinitions.cls",
+        "sfdx-source/apex-mocks/main/classes/fflib_MethodCountRecorder.cls",
+        "sfdx-source/apex-mocks/main/classes/fflib_MethodVerifier.cls",
+        "sfdx-source/apex-mocks/main/classes/fflib_System.cls",
+        "sfdx-source/apex-mocks/test/classes/fflib_AnyOrderTest.cls",
+        "sfdx-source/apex-mocks/test/classes/fflib_ArgumentCaptorTest.cls"
+      ]
+    },
+    {
+      "repo": "trailheadapps/automation-components",
+      "sha": "70d9103202480f3ba90f9dec279ab7dc15ec0806",
+      "paths": [
+        "src-apex-formula-evaluator/main/default/classes/EvaluateFormula.cls",
+        "src-apex-formula-evaluator/test/default/classes/FormulaEvaluatorTest.cls",
+        "src-collections/main/default/classes/DedupeRecordList.cls",
+        "src-collections/main/default/classes/SortRecordList.cls",
+        "src-collections/test/default/classes/ExtractStringsFromRecordsTests.cls",
+        "src-collections/test/default/classes/SortRecordListTests.cls",
+        "src-flows/main/default/classes/FlowPickerController.cls",
+        "src-flows/test/default/classes/GetFlowMetadataTests.cls",
+        "src-security/main/default/classes/IsRecordLocked.cls",
+        "src-strings/test/default/classes/FormatStringListAsCsvTests.cls"
+      ]
+    },
+    {
+      "repo": "choudharymanish8585/Apex-Development-Course",
+      "sha": "643bb30b28911273e546d68cb0c23879e54db400",
+      "paths": [
+        "Apex Testing - Part 2/apex-testing-bulk-test/ContactTriggerHandlerTest.cls",
+        "Contact Tracing/Aura-Challenge(15-30)/classes/CTHealthHeaderController.cls",
+        "Contact Tracing/Aura-Challenge(15-30)/classes/CTRecentChangesController.cls",
+        "Contact Tracing/Challenge-11-Solution/classes/CTLocationTracingController.cls",
+        "Contact Tracing/Challenge-12-Solution/classes/CTPersonTriggerHandler.cls",
+        "Contact Tracing/Challenge-13-Solution/triggers/CTPersonTrigger.trigger",
+        "Contact Tracing/Challenge-14-Solution/triggers/CTPersonTrigger.trigger",
+        "Contact Tracing/Challenge-34-Solution/classes/CTLocationStatusUpdateBatch.cls",
+        "Release Updates/Spring 22/force-app/main/default/classes/InAppNotificationSender.cls",
+        "Release Updates/Summer 22/force-app/main/default/classes/SFDCFactsAcademyService.cls"
+      ]
+    },
+    {
+      "repo": "ipavlic/apex-fp",
+      "sha": "2feb1bdd6b73172d15ce5b0d7a51de3fab3e1e83",
+      "paths": [
+        "force-app/main/default/classes/collection/DecimalCollection.cls",
+        "force-app/main/default/classes/collection/ObjectCollection.cls",
+        "force-app/main/default/classes/function/Fn.cls",
+        "force-app/main/default/classes/function/interface/DoublePredicate.cls",
+        "force-app/main/default/classes/function/interface/SObjectPredicate.cls",
+        "force-app/main/default/classes/function/interface/SObjectToSObjectFunction.cls",
+        "force-app/main/default/classes/test/TestUtility.cls",
+        "force-app/main/default/classes/test/collection/DoubleCollectionTest.cls",
+        "force-app/main/default/classes/test/collection/SObjectCollectionTest.cls",
+        "force-app/main/default/classes/test/stream/SObjectStreamTest.cls"
+      ]
+    },
+    {
+      "repo": "sfdx-mass-action-scheduler/sfdx-mass-action-scheduler",
+      "sha": "b07f7c893be7c68d1da0e83c3d870d4e84464367",
+      "paths": [
+        "force-app/main/default/classes/LC_URLController.cls",
+        "force-app/main/default/classes/MA_BatchApexErrorEventInvocableTest.cls",
+        "force-app/main/default/classes/MA_Exceptions.cls",
+        "force-app/main/default/classes/MA_JobChangeEvent.cls",
+        "force-app/main/default/classes/MA_MapUtils.cls",
+        "force-app/main/default/classes/MA_MassActionConfigWrapper.cls",
+        "force-app/main/default/classes/MA_MassActionUtils.cls",
+        "force-app/main/default/classes/MA_ReportSourceBatchableTest.cls",
+        "force-app/main/default/classes/MA_SetupAuthWizardPageController.cls",
+        "force-app/main/default/classes/MA_SoqlSourceIterableTest.cls"
+      ]
+    },
+    {
+      "repo": "dangmai/prettier-plugin-apex",
+      "sha": "35ba996d6640d625e8bb9d22650c9094362e4c99",
+      "paths": [
+        "packages/prettier-plugin-apex/tests/annotated_class/AnnotatedClass.cls",
+        "packages/prettier-plugin-apex/tests/comments/__snapshots__/FormattedDanglingCommentsInContinueBreak1.cls",
+        "packages/prettier-plugin-apex/tests/comments_trailing_after_declaration_name/BlockTrailingCommentAfterClass.cls",
+        "packages/prettier-plugin-apex/tests/comments_trailing_with_final_newline/__snapshots__/FormattedClassDeclarationWithInlineComment1.cls",
+        "packages/prettier-plugin-apex/tests/empty_block/EmptyTrigger.trigger",
+        "packages/prettier-plugin-apex/tests/expression/__snapshots__/FormattedBinaryExpressions1.cls",
+        "packages/prettier-plugin-apex/tests/literal/Literal.cls",
+        "packages/prettier-plugin-apex/tests/parser/ValidClass.cls",
+        "packages/prettier-plugin-apex/tests/safe_navigation_operator/__snapshots__/FormattedSafeNavigationOperator1.cls",
+        "packages/prettier-plugin-apex/tests/sosl/__snapshots__/FormattedSOSL1.cls"
+      ]
+    },
+    {
+      "repo": "jamessimone/apex-rollup",
+      "sha": "33bad3c34c93a8a8077fb1596604f612bd0a74d8",
+      "paths": [
+        "extra-tests/classes/CustomMetadataDrivenTests.cls",
+        "extra-tests/classes/RollupIntegrationTests.cls",
+        "plugins/CustomObjectRollupLogger/classes/RollupCustomObjectLogger.cls",
+        "plugins/NebulaLogger/classes/RollupNebulaLoggerAdapter.cls",
+        "rollup/core/classes/RollupCalculator.cls",
+        "rollup/core/classes/RollupFlowBulkProcessor.cls",
+        "rollup/core/classes/RollupMetaPicklists.cls",
+        "rollup/core/classes/RollupRepository.cls",
+        "rollup/tests/classes/RollupDatetimeTimezoneTests.cls",
+        "rollup/tests/classes/RollupParentResetProcessorTests.cls"
+      ]
+    }
+  ],
+  "arduino": [
+    {
+      "repo": "matsstaff/stc1000p",
+      "sha": "24be0127fb94209f18ca702d9dc7b8461c51b673",
+      "paths": [
+        "com.ino",
+        "picprog.ino",
+        "picprog_com.ino",
+        "picprog_fo433.ino",
+        "picprog_minute.ino",
+        "picprog_minute_com.ino",
+        "picprog_minute_fo433.ino",
+        "picprog_minute_probe2.ino",
+        "picprog_ovbsc.ino",
+        "picprog_probe2.ino"
+      ]
+    },
+    {
+      "repo": "JosephHewitt/wardriver_rev3",
+      "sha": "6974f57e2b1585b3c2101ac53eec509ecd527424",
+      "paths": ["A/A.ino", "B/B.ino"]
+    },
+    {
+      "repo": "ardyesp/DLO-138",
+      "sha": "2989944fad5d5d9ca7170f02ec004d1d93d23a26",
+      "paths": [
+        "DLO-138.ino",
+        "capture.ino",
+        "control.ino",
+        "display.ino",
+        "encoder.ino",
+        "interface.ino",
+        "io.ino",
+        "zconfig.ino"
+      ]
+    },
+    {
+      "repo": "tretyakovsa/Sonoff_WiFi_switch",
+      "sha": "1c03a9530325ef2ad7fea054f36f99d4e54ea77d",
+      "paths": [
+        "Action.ino",
+        "Cmd.ino",
+        "IR.ino",
+        "Json.ino",
+        "MQTT.ino",
+        "Main.ino",
+        "NTP.ino",
+        "RGBJAL.ino",
+        "SSDP.ino",
+        "Scenary.ino"
+      ]
+    },
+    {
+      "repo": "renat2985/rgb",
+      "sha": "116bd4b5765525ae7860c2a19064089ed76bfd61",
+      "paths": [
+        "Event.ino",
+        "FS.ino",
+        "MQTTDDNS.ino",
+        "Main.ino",
+        "NTP.ino",
+        "Relay.ino",
+        "SSDP.ino",
+        "Scenary.ino",
+        "Timers.ino",
+        "Upgrade.ino"
+      ]
+    },
+    {
+      "repo": "lozaning/The_Wifydra",
+      "sha": "a45869bb119cc67ea2b1fcffe49972d7926c5e26",
+      "paths": ["Dom.ino", "Sub.ino"]
+    },
+    {
+      "repo": "dEskoG/rDUINOScope",
+      "sha": "93bfaac5e67dbbbc72453d907d2f564e8e360624",
+      "paths": [
+        "BT.ino",
+        "_2.3.1_Boiana_EQ_Otto_14c.ino",
+        "graphic_screens.ino",
+        "regular_updates.ino",
+        "touch_inputs.ino"
+      ]
+    },
+    {
+      "repo": "wireless-rc-adapter/wireless-rc-adapter",
+      "sha": "f02cfc3d92f2b5e66df0cc1592882c88658e4099",
+      "paths": [
+        "calibration.ino",
+        "joystick.ino",
+        "led.ino",
+        "memory.ino",
+        "ppm.ino",
+        "pwm.ino",
+        "serial.ino",
+        "wireless-rc-adapter-2.1.ino"
+      ]
+    },
+    {
+      "repo": "kolins-cz/Smart-BMS-Bluetooth-ESP32",
+      "sha": "39d5f9dc71bdaabd6753d9bd1a5f69f2aaa65b94",
+      "paths": [
+        "BLE.ino",
+        "BMS_process_data.ino",
+        "LCD.ino",
+        "RGB-LED.ino",
+        "Smart-BMS-Bluetooth-ESP32.ino",
+        "color_magic.ino",
+        "network.ino",
+        "oled.ino",
+        "simulation.ino"
+      ]
+    },
+    {
+      "repo": "SimonRafferty/Webasto-Heater---Replacement-Controller",
+      "sha": "cb82834315cd35cc7afcad8133c19f1f876ffe39",
+      "paths": [
+        "Battery_Voltage.ino",
+        "Flame_Sensor.ino",
+        "Webastardo-SAMD21_Van.ino",
+        "WiFi_Content.ino",
+        "control.ino",
+        "fan.ino",
+        "fuel_pump.ino",
+        "get_webasto_temp.ino",
+        "glow.ino",
+        "logging.ino"
+      ]
+    },
+    {
+      "repo": "PepeTheFroggie/EspCopter32",
+      "sha": "dfcbb44b8a48806199efc02010124282e4f20c43",
+      "paths": [
+        "EspCopter32.ino",
+        "IMU.ino",
+        "MPU6050.ino",
+        "NewCode/MPU6050.ino",
+        "NewCode/NormCopter.ino",
+        "NewCode/esc.ino",
+        "NewCode/imu.ino",
+        "NewCode/pid.ino",
+        "NewCode/rc.ino",
+        "NewCode/web.ino"
+      ]
+    },
+    {
+      "repo": "bor0/evm-esp32",
+      "sha": "519c0b88c4cf924d9a13d64800c0e1e3d3aa44d2",
+      "paths": ["evm-esp32.ino", "opcodes.ino", "vm.ino"]
+    },
+    {
+      "repo": "AmokSolderer/APC",
+      "sha": "4766ee631afa30ed375f064ef14c52a8c06c714d",
+      "paths": [
+        "APC.ino",
+        "BaseCode.ino",
+        "BlackKnight.ino",
+        "DOC/Hardware/APC_LED_exp/APC_LED_exp.ino",
+        "DOC/Software/APC_SoundCheck/APC_SoundCheck.ino",
+        "PinMameExceptions.ino",
+        "Tutorial.ino",
+        "USBcontrol.ino"
+      ]
+    },
+    {
+      "repo": "PepeTheFroggie/EspCopter",
+      "sha": "01ece392022588e4ebcb71d62cb2053599b4527a",
+      "paths": [
+        "EspCopter.ino",
+        "IMU.ino",
+        "MPU6050.ino",
+        "eprom.ino",
+        "espnow_RC_TX/RC.ino",
+        "espnow_RC_TX/espnow_RC_TX.ino",
+        "pid.ino",
+        "rc.ino"
+      ]
+    },
+    {
+      "repo": "happyhappysundays/SparkBox",
+      "sha": "7b67c329bf439e6570ad46654ed34c6c2e1be286",
+      "paths": [
+        "RingBuffer.ino",
+        "Spark.ino",
+        "SparkBox.ino",
+        "SparkComms.ino",
+        "SparkIO.ino",
+        "UI.ino"
+      ]
+    },
+    {
+      "repo": "HexAirbot/HexNanoMWC_HEX",
+      "sha": "2feb73ae1b551cf6fd8e90a2f7c956bd11f9f10a",
+      "paths": [
+        "Alarms.ino",
+        "EEPROM.ino",
+        "GPS.ino",
+        "HexNanoMWC_HEX.ino",
+        "IMU.ino",
+        "LCD.ino",
+        "Output.ino",
+        "RX.ino",
+        "Sensors.ino",
+        "Serial.ino"
+      ]
+    },
+    {
+      "repo": "euphy/polargraph_server_a1",
+      "sha": "95a758b13cb1af3ad92fb4f90b5bfbc4bee8c889",
+      "paths": [
+        "comms.ino",
+        "configuration.ino",
+        "curves.ino",
+        "eeprom.ino",
+        "exec.ino",
+        "impl_uno.ino",
+        "penlift.ino",
+        "pixel.ino",
+        "polargraph_server_a1.ino",
+        "rove.ino"
+      ]
+    },
+    {
+      "repo": "mhendriks/P1-Dongel-ESP32",
+      "sha": "200826a6de3e3cafcfa2b90c19ee95d39caa909e",
+      "paths": [
+        "Accu.ino",
+        "CrashLog.ino",
+        "FSexplorer.ino",
+        "Json.ino",
+        "OtherFiles.ino",
+        "POSTS.ino",
+        "Solar.ino",
+        "Update.ino",
+        "_NetSwitch.ino",
+        "_mbus.ino"
+      ]
+    },
+    {
+      "repo": "daveake/FlexTrack",
+      "sha": "d601ee1cf89a5f8d3bb75aea87ab35dacb91272b",
+      "paths": [
+        "FlexTrack.ino",
+        "adc.ino",
+        "aprs.ino",
+        "cutdown.ino",
+        "ds18b20.ino",
+        "gps.ino",
+        "led.ino",
+        "lora.ino",
+        "misc.ino",
+        "rtty.ino"
+      ]
+    },
+    {
+      "repo": "s-marley/Uno_vu_line",
+      "sha": "9ac8c0e7888acf2196af8bb1fead10d14b82ed4a",
+      "paths": ["Uno_vu_line.ino"]
+    }
   ]
 }
