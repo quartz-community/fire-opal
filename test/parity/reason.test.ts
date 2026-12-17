@@ -33,7 +33,19 @@ describe("reason: tokenizing time grows linearly", () => {
 // string it overlaps (`'"'`), and clike's families (a block comment ending inside the next string
 // or comment). The engine runs Prism's algorithm step for step, so these stay quadratic, as in
 // Prism: the tokens must be Prism's. No timing test.
-const CASCADES = ["'\"'", "\"'", "'\"", '"/*/"', '*/*"', '/*/*"', "'//*/\n"];
+const CASCADES = [
+  "'\"'",
+  "\"'",
+  "'\"",
+  "\"''",
+  "''\"",
+  "'''\"",
+  '"/*/"',
+  '*/*"',
+  '/*/*"',
+  "\"'/*/",
+  "'//*/\n",
+];
 
 describe("reason: Prism's quadratic rematch cascades", () => {
   for (const unit of CASCADES) {
