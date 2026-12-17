@@ -77,6 +77,9 @@ One at a time, from a saved copy, restored with `cp` (`cmp` checked):
 | Class name: `as` in the lookahead without `\b`                                       | `class-name[0]`, token comparisons                                             |
 | Class name: identifiers may start with a digit                                       | `class-name[0]`, `class-name[1]`, token comparisons                            |
 | Class name: segments never given back                                                | not caught: equivalent (see above), and removed                                |
+| String body shares the interpolated string's memo (`qsharp-istring`)                 | the two long-escape-run cases (it survived the suite before they were added)   |
+| All four interpolation levels share one memo                                         | `on long random input`                                                         |
+| The per-start memo of `$"` shares a body memo (`qsharp-istring`, `qsharp-string`)    | long-escape-run random input                                                   |
 
 ## Growth
 
@@ -107,15 +110,35 @@ Prism is quadratic (or worse) on the inputs below, ours linear (each is a `growt
 What keeps ours linear: the comment's end by line-end lookup (`nextLineEnd`; with a character
 scan ours was quadratic too, 2 s at 64k for `"$"//`), the string body from backslash to backslash
 by lookup and memoized, the interpolated string and interpolation bodies memoized (one memo per
-level). Hand probes of other mixes of greedy openers (`"$"`, `$"{"`, `$"{`, `"//`, `\"$"`,
-`$"{{{{{`, `"{$"`, `$"{'`, `$"{a`, `$"{"a`, `"\a`, `$"{\"`, `open a.`, `as as `, …) at 4k to 1M
-characters found nothing superlinear in ours.
+level), and each `$"`'s result memoized by its position (`qsharp-istring-at`: a rematch searches
+from every node it walks over, and most searches find the same `$"` again). Hand probes of other
+mixes of greedy openers (`"$"`, `$"{"`, `$"{`, `"//`, `\"$"`, `$"{{{{{`, `"{$"`, `$"{'`, `$"{a`,
+`$"{"a`, `"\a`, `$"{\"`, `open a.`, `as as `, …) at 4k to 1M characters found nothing
+superlinear in ours, but these do not cover the class below.
+
+**Quadratic in ours too** (found by a reviewer's exhaustive search over units of up to six atoms
+from `$"`, `{`, `}`, `\`, `"`, `a`, `//`, line breaks: exactly these three cycles and their
+rotations, each needing an escaped quote or a nested `$"` inside an interpolation). The plain
+string that starts at the closing quote of an interpolation's inner string swallows the next
+interpolated string, whose rematch starts the next such string, and so on: every rematch walks
+the nodes up to its (growing) reach, so the number of matcher calls itself is quadratic (16k
+characters of `$"{\""}`: 1.3M calls each of `comment` and `interpolation-string`). That is
+Prism's algorithm, not a matcher; making it linear needs a single-pass stage that reproduces the
+cascade's result (as for JSON's `/*/*"a`, AGENTS.md). Tokens equal Prism's (in `CASCADES`). CPU
+time, best of three, load average ~12:
+
+| Repeated     | Prism 4k → 16k  | Ours 4k → 16k | Ours before the per-start memo      |
+| ------------ | --------------- | ------------- | ----------------------------------- |
+| `$"{\""}`    | 207 ms → 3.96 s | 35 → 475 ms   | 50 → 759 ms (reviewer: 36 s at 64k) |
+| `$"{$"{"}`   | 147 ms → 3.34 s | 36 → 495 ms   | 152 ms → 2.25 s (as Prism)          |
+| `$"\"{"}`    | 163 ms → 2.92 s | 31 → 339 ms   | 38 → 665 ms                         |
+| `$"{\"a"}\x` | 85 ms → 1.61 s  | 19 → 234 ms   | 21 → 377 ms (reviewer: 263 s, 256k) |
 
 ## Speed
 
-`check-language` (load average ~42):
-`{"language":"qsharp","files":106,"chars":1053091,"coldMs":{"ours":472.6,"prism":331.4},"warmMs":{"ours":101.3,"prism":67.4},"warmRatio":1.5}`
-(1.57 on the run before).
+`check-language` (load average ~12, after the per-start memo):
+`{"language":"qsharp","files":106,"chars":1053091,"coldMs":{"ours":134.3,"prism":65.8},"warmMs":{"ours":58,"prism":36.4},"warmRatio":1.59}`
+(1.5 and 1.57 on the runs before it, at load average ~42).
 The first version was 3.7x: the string body was scanned a character at a time through
 `memoized`, and closing quotes of `$"…"` strings start plain-string candidates whose bodies run
 to the next quote (often thousands of characters later in real files), scanned again from each
@@ -130,3 +153,7 @@ fragment. The body now goes from one backslash to the next by `nextOccurrence`.
   with nested braces and odd escapes come mostly from the fuzz pieces.
 - `interpolation` tries every `{` after a non-`\` character in the interpolated string token;
   inside a matched token every top-level interpolation closes, so it never scans past one.
+- Memo collisions (two scans sharing one memo name) show only on texts of 256 characters or
+  more whose scans run past 64 steps: `Q#: long escape runs in strings and interpolations` builds
+  such texts from long `\x` runs mixed with `$"`, `{\"a"}`, unclosed `{"` and braces, and holds
+  the reviewer's witness `$"{\"a"}` + `\x` × 300 + `{"` as a fixed case.

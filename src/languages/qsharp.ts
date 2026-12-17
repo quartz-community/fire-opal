@@ -136,8 +136,13 @@ function interpolationStringEnd(text: string, k: number): number {
 
 /** `\$"…"` (greedy): the first `$"` whose string closes. */
 const interpolationString: Matcher = (text, from) => {
+  const ends = memo(text, "qsharp-istring-at")();
   for (let q = nextOccurrence(text, '$"', from); q >= 0; q = nextOccurrence(text, '$"', q + 1)) {
-    const end = interpolationStringEnd(text, q + 2);
+    let end = ends?.get(q);
+    if (end === undefined) {
+      end = interpolationStringEnd(text, q + 2);
+      ends?.set(q, end);
+    }
     if (end >= 0) return { index: q, length: end - q };
   }
   return null;
