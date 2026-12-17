@@ -1,0 +1,2 @@
+/nix/store/160sv9hil2k5a8n95ibj7lr6nk95w1j6-source/doc/manual/anchors.jq
+/nix/store/22wgynxys0wkin1s3g38y9fghidikm0w-source/ci/eval/compare/generate-step-summary.jq

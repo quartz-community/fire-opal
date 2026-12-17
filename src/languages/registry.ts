@@ -39,6 +39,7 @@ import { definition as lang_http } from "./http";
 import { definition as lang_ignore } from "./ignore";
 import { definition as lang_ini } from "./ini";
 import { definition as lang_j } from "./j";
+import { definition as lang_jq } from "./jq";
 import { definition as lang_julia } from "./julia";
 import { definition as lang_kusto } from "./kusto";
 import { definition as lang_latex } from "./latex";
@@ -179,6 +180,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["ignore", "gitignore", "hgignore", "npmignore"], definition: lang_ignore },
   { names: ["ini"], definition: lang_ini },
   { names: ["j"], definition: lang_j },
+  { names: ["jq"], definition: lang_jq },
   { names: ["julia"], definition: lang_julia },
   { names: ["kusto"], definition: lang_kusto },
   { names: ["latex", "context", "tex"], definition: lang_latex },
