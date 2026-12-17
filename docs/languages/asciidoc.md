@@ -83,8 +83,14 @@ whole text the fragment is part of (`located`) and mapped back:
   crosses it, which fails there);
 - a closer followed by `\B` (` ''`, constrained quotes, backtick quotes) is checked against the
   fragment's end, where `\B` holds whatever follows in the whole text;
-- constrained quotes' units that run past the fragment are scanned again in the fragment itself
-  (memoized per fragment): their split ` Q` candidates near the fragment's end differ.
+- constrained quotes' units that run past the fragment are scanned again up to the fragment's
+  end, in the whole text (`quoteUnits` with an `end`; one memo per end): their split ` Q`
+  candidates near the fragment's end differ (a ` Q` whose `Q` ends the fragment closes). The
+  fragments that each match leaves end where the one before did, so they share that memo. An
+  earlier version scanned the fragment itself, memoized per fragment: that memo died with each
+  new fragment, so `_a *b* ` repeated before a callout, a macro or a `[[…]]` (anything that cuts a
+  token after the text) was worse than quadratic (ours 59 / 1728 / 47861 ms at 4k / 16k / 64k,
+  Prism 3.2 / 44.5 / 710).
 
 Line-start patterns walk a long fragment's lines from the text index's table of line ends (a
 binary search per call, then the table in order), a short one's character by character. `macro`
@@ -94,27 +100,39 @@ jumps from colon to colon (a name has to end at one).
 
 Each planted alone (from a saved copy, restored with `cp`), on the final code:
 
-| Bug                                                                                         | Caught by                                                                                                     |
-| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| backtracking: constrained quotes close at the first ` Q` split, not the last                | `inline[0]` (top and in every `rest`), random input (8 tests)                                                 |
-| lookbehind edge: `inline`'s lookbehind character may lie before `from`                      | `inline[0]` in all five grammars that have it                                                                 |
-| escape rule: a backslash before a line terminator escapes it in quoted texts                | `attributes > string[0]`, long random input                                                                   |
-| line terminator: a lazy run continues over U+2028 (only U+2029 ends it)                     | `inline[0]` everywhere (8 tests)                                                                              |
-| case folding: `list-punctuation`'s `[a-z]` lower case only                                  | `list-punctuation[0]` (3 grammars), random input (8 tests)                                                    |
-| fragment mapping: ` ''` closers that end with the fragment not accepted                     | `inline[0]` everywhere (9 tests)                                                                              |
-| fragment mapping: a scan stopping just past the fragment's end accepted (`r <= hi`)         | survived at first; with underlined titles that start with `"`, `'`, `]`, `}`, `` ` ``, `$`: long random input |
-| fragment mapping: constrained units that run past the fragment taken from the whole text    | long random input                                                                                             |
-| fragment mapping: a backtick quote's closer at the fragment's end needs a non-word after it | long random input                                                                                             |
-| `macro`: a failed target's end skips 3 too far                                              | `macro[0]` everywhere (10 tests)                                                                              |
-| `macro`: the name may start before `from`                                                   | `macro[0]` everywhere (6 tests)                                                                               |
-| line-start walk: the table's line end at the line start itself skipped (`<=`)               | long random input, real files                                                                                 |
+| Bug                                                                                          | Caught by                                                                                                       |
+| -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| backtracking: constrained quotes close at the first ` Q` split, not the last                 | `inline[0]` (top and in every `rest`), random input (8 tests)                                                   |
+| lookbehind edge: `inline`'s lookbehind character may lie before `from`                       | `inline[0]` in all five grammars that have it                                                                   |
+| escape rule: a backslash before a line terminator escapes it in quoted texts                 | `attributes > string[0]`, long random input                                                                     |
+| line terminator: a lazy run continues over U+2028 (only U+2029 ends it)                      | `inline[0]` everywhere (8 tests)                                                                                |
+| case folding: `list-punctuation`'s `[a-z]` lower case only                                   | `list-punctuation[0]` (3 grammars), random input (8 tests)                                                      |
+| fragment mapping: ` ''` closers that end with the fragment not accepted                      | `inline[0]` everywhere (9 tests)                                                                                |
+| fragment mapping: a scan stopping just past the fragment's end accepted (`r <= hi`)          | survived at first; with underlined titles that start with `"`, `'`, `]`, `}`, `` ` ``, `$`: long random input   |
+| fragment mapping: constrained units that run past the fragment taken from the whole text     | long random input                                                                                               |
+| fragment mapping: a backtick quote's closer at the fragment's end needs a non-word after it  | long random input                                                                                               |
+| `macro`: a failed target's end skips 3 too far                                               | `macro[0]` everywhere (10 tests)                                                                                |
+| `macro`: the name may start before `from`                                                    | `macro[0]` everywhere (6 tests)                                                                                 |
+| line-start walk: the table's line end at the line start itself skipped (`<=`)                | long random input, real files                                                                                   |
+| table specifiers: `\d+\.` taken without a digit after the dot (`1.+\|` a specifier)          | survived at first; with `1.+\|`, `2.*\|` pieces: `table > specifiers[0]`, random input (5 tests)                |
+| lazy close at the fragment's end: a `''` at a line start accepted (line-start check removed) | survived at first; with ` ``a\n'' ` (+ a token after it) pieces: `inline[0]` everywhere, random input (9 tests) |
+
+A review planted one more that survives and is equivalent: `quoteUnits` storing, for the
+positions a scan records before it reaches another scan's memo, only its own last split (not the
+memo's `tail`). A scan records positions and then hits a memo only if it started before the scan
+that filled the memo (a scan starting at or after it reaches the memo within its first 64 steps,
+which are never recorded), and it has to step over that scan's opening `Q` as a ` Q` unit. Scans
+start in text order (each fragment after the last match, each `inline` start after the last),
+except that `[…]Q` scans from after its `Q` before the starts inside the brackets are tried; a
+scan from inside the brackets stops at that `Q` (it follows `]`, not a space). So the `tail` is
+never needed.
 
 `failedTo + 2` (one more than the planted `+3`) is equivalent: a name before a colon right after
 the failed target's end needs a character there.
 
 ## Growth
 
-`check-language`'s growth search: 0 of 719 inputs grow faster than 8x in the final run. An
+`check-language`'s growth search: 0 of 728 inputs grow faster than 8x in the final run. An
 earlier run flagged `''''__` (12.3x at 21 ms; Prism 0.6x): measured alone it is linear (ours
 80.7 / 345.2 ms at 64k / 256k), timer noise at 4k. Another flagged `:a` (11.9x at 13 ms):
 linear alone (9.2 / 30.2 / 131.7 ms at 16k / 64k / 256k), now 2.3 / 6.7 ms at 16k / 64k after
@@ -157,14 +175,32 @@ start, and again in each new fragment after a match. Some multi-line inputs wher
 quadratic are slower in ours by a constant (`*a` + CRLF: ours 19 ms at 64k, Prism 3 ms; `- `
 66 ms, Prism 41 ms): every line-start pattern goes over every fragment's lines.
 
+Text that a token cuts after the repeated units (`src` under tsx, best of 3, ms at 4k / 16k):
+
+| Unit + end                   | Before the bounded rescan | After      | Prism       |
+| ---------------------------- | ------------------------- | ---------- | ----------- |
+| `_a *b* ` + `<1>`            | 63.3 / 2289.9             | 4.2 / 13.4 | 3.5 / 50.3  |
+| `*a _b_ ` + `<1>`            | 81.4 / 1904.3             | 3.5 / 11.7 | 6.1 / 103.1 |
+| `'a *b* ` + `<1>`            | 54.9 / 1947.3             | 2.8 / 14.7 | 7.0 / 107.7 |
+| `_a [[b]] ` + `<1>`          | 46.6 / 1405.7             | 3.4 / 11.4 | 2.8 / 40.2  |
+| `_a *b* ` + `x:y[]`          | 55.2 / 1911.3             | 2.7 / 12.9 | 3.3 / 48.6  |
+| `_a *b* ` + line break `<1>` | 60.4 / 2173.4             | 3.7 / 14.0 | 3.4 / 50.2  |
+| `_a {b} ` + `<1>`            | 63.5 / 2176.2             | 3.1 / 15.1 | 4.1 / 50.4  |
+
+Line-start-heavy text is a constant factor slower than Prism (reported by a review, built
+package): `\n.` repeated ours 3.8 / 11.3 / 44.9 ms at 16k / 64k / 256k, Prism 0.5 / 1.7 / 6.9
+(about 6.5x); `+\n` ours 77.6 ms at 256k, Prism 52.1. Every line-start pattern (eleven of them)
+goes over each line; linear, so recorded rather than fixed.
+
 `test/parity/asciidoc.test.ts` has growth cases for 17 of these (one per memoized scan, and the
-units that cut fragments between unclosed quotes).
+units that cut fragments between unclosed quotes), and 4 with a token after the repeated text
+(`_a *b* `, `*a _b_ `, `'a *b* `, `_a [[b]] ` before a callout or macro: the bounded rescan).
 
 ## Speed
 
 `check-language` (286 files, 3.1M characters: 113 GitHub files, Prism's fixtures, 150 local
-files): `{"coldMs":{"ours":130.6,"prism":94.7},"warmMs":{"ours":86.9,"prism":85},"warmRatio":1.02}`
-(an earlier run: warm ratio 0.96).
+files): `{"coldMs":{"ours":132,"prism":96.1},"warmMs":{"ours":86.5,"prism":86.2},"warmRatio":1}`
+(earlier runs: warm ratio 0.96, 1.02).
 Before the line-end table and the colon jump, warm was 1.6 to 1.9x Prism.
 
 ## Corpus

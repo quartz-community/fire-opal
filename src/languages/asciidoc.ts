@@ -621,17 +621,25 @@ const macro: Matcher = (text, from) => {
 
 /**
  * The units of a constrained quote `Q…Q` (`_`, or `'`, `*`, `+`, `#`):
- * `(?: Q|(?!Q)[^\\\r\n]|\\.)+(?:(?:\r?\n|\r)(?: Q|(?!Q)[^\\\r\n]|\\.)+)*` from `k`. Returns where
+ * `(?: Q|(?!Q)[^\\\r\n]|\\.)+(?:(?:\r?\n|\r)(?: Q|(?!Q)[^\\\r\n]|\\.)+)*` from `k`, in `s` up to
+ * `end` (a fragment's end in the text it is part of: nothing is read from `end` on). Returns where
  * the units stop (`S`) and the last ` Q` unit whose `Q` could close the quote (a non-word
  * character after it, the `\b` or `\B` after the closing `Q`): giving units back, the regex tries
  * `Q` at `S` and then splits ` Q` units into ` ` and a closing `Q`, last first. Both are
- * memoized (where the units stop doesn't depend on where they started; the last closing split
- * after a position is the last of the run's, if any).
+ * memoized, per `end` (where the units stop doesn't depend on where they started; the last
+ * closing split after a position is the last of the run's, if any).
  */
-function quoteUnits(s: string, k: number, q: number): [stop: number, lastSplit: number] {
-  const n = s.length;
-  const handleS = memo(s, `adoc-units-${q}`);
-  const handleL = memo(s, `adoc-split-${q}`);
+function quoteUnits(
+  s: string,
+  k: number,
+  q: number,
+  end = s.length,
+): [stop: number, lastSplit: number] {
+  const n = end;
+  const at = (i: number) => (i < n ? s.charCodeAt(i) : -1);
+  const suffix = end === s.length ? "" : `-${end}`;
+  const handleS = memo(s, `adoc-units-${q}${suffix}`);
+  const handleL = memo(s, `adoc-split-${q}${suffix}`);
   let mS: Map<number, number> | undefined;
   let mL: Map<number, number> | undefined;
   let path: number[] | undefined;
@@ -660,8 +668,8 @@ function quoteUnits(s: string, k: number, q: number): [stop: number, lastSplit: 
       break;
     }
     const ch = s.charCodeAt(p);
-    if (ch === SPACE && c(s, p + 1) === q) {
-      if (!isWord(c(s, p + 2))) last = p + 1;
+    if (ch === SPACE && at(p + 1) === q) {
+      if (!isWord(at(p + 2))) last = p + 1;
       p += 2;
     } else if (ch === q) {
       stop = p;
@@ -673,8 +681,8 @@ function quoteUnits(s: string, k: number, q: number): [stop: number, lastSplit: 
       }
       p += 2;
     } else if (isNl(ch)) {
-      const next = p + nlLength(s, p);
-      if (!unitAt(s, next, q)) {
+      const next = p + (ch === CR && at(p + 1) === LF ? 2 : 1);
+      if (!unitAt(s, next, q, n)) {
         stop = p;
         break;
       }
@@ -690,13 +698,13 @@ function quoteUnits(s: string, k: number, q: number): [stop: number, lastSplit: 
   return [stop, tail >= 0 ? tail : last];
 }
 
-/** Whether a unit of {@link quoteUnits} starts at `p`. */
-function unitAt(s: string, p: number, q: number): boolean {
-  if (p >= s.length) return false;
+/** Whether a unit of {@link quoteUnits} starts at `p` (in `s` up to `end`). */
+function unitAt(s: string, p: number, q: number, end = s.length): boolean {
+  if (p >= end) return false;
   const ch = s.charCodeAt(p);
   if (ch === SPACE) return true;
   if (ch === q || isNl(ch)) return false;
-  if (ch === BACKSLASH) return p + 1 < s.length && !isLineTerminator(s.charCodeAt(p + 1));
+  if (ch === BACKSLASH) return p + 1 < end && !isLineTerminator(s.charCodeAt(p + 1));
   return true;
 }
 
@@ -708,22 +716,16 @@ function constrainedQuote(text: string, x: number, q: number): number {
   const first = c(text, x + 1);
   if (first < 0 || isSpace(first) || !unitAt(text, x + 1, q)) return -1;
   const [root, offset, hi] = whole(text);
-  if (root !== text) {
-    const [stop, split] = quoteUnits(root, x + 1 + offset, q);
-    if (stop < hi || hi === root.length) {
-      if (
-        stop < hi &&
-        root.charCodeAt(stop) === q &&
-        (stop + 1 === hi || !isWord(c(root, stop + 1)))
-      )
-        return stop + 1 - offset;
-      return split >= 0 ? split + 1 - offset : -1;
-    }
-    // the units run past the fragment: scan the fragment itself
+  let [stop, split] = quoteUnits(root, x + 1 + offset, q);
+  if (stop >= hi && hi < root.length) {
+    // the units run past the fragment: scan them again up to its end, in the whole text (the
+    // fragments after each match end where this one does, so they share the memo); a split ` Q`
+    // whose `Q` ends the fragment closes, whatever follows it
+    [stop, split] = quoteUnits(root, x + 1 + offset, q, hi);
   }
-  const [stop, split] = quoteUnits(text, x + 1, q);
-  if (c(text, stop) === q && !isWord(c(text, stop + 1))) return stop + 1;
-  return split >= 0 ? split + 1 : -1;
+  if (stop < hi && root.charCodeAt(stop) === q && (stop + 1 === hi || !isWord(c(root, stop + 1))))
+    return stop + 1 - offset;
+  return split >= 0 ? split + 1 - offset : -1;
 }
 
 /**

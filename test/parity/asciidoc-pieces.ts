@@ -99,6 +99,11 @@ export const PIECES = [
   ".^|",
   "!=",
   "\\|",
+  // `\d+\.` needs a digit after the dot: `1.+|` is no specifier (`(?:\.\d+)?` is skipped and `[+*]` finds the dot)
+  "1.+|",
+  "2.*|",
+  "|===\n1.+| a\n|===",
+  "|===\n2.*a|x\n|===",
   // list markers and labels
   "- ",
   "* ",
@@ -257,6 +262,13 @@ export const PIECES = [
   "''",
   "``q''",
   "``q\nr''",
+  // a `''` at a line start that ends the text or a fragment (a token right after it): `.+?` on a
+  // continuation line needs a character before it
+  "``a\n''",
+  "\n''",
+  "``a\n''x:y[]",
+  "``a\n''<1>",
+  "``a\nb''<2>",
   "\\_",
   "\\*",
   "\\'",

@@ -1,5 +1,6 @@
-import { describe } from "vitest";
+import { describe, expect, it } from "vitest";
 import { asciidoc } from "../../src/languages/asciidoc";
+import { tokenizerFor } from "../../src/languages";
 import { growth } from "../growth-helper";
 import { PIECES } from "./asciidoc-pieces";
 import { corpus } from "./corpus";
@@ -41,4 +42,55 @@ describe("AsciiDoc: tokenizing time grows linearly on Prism's quadratic inputs",
     "<< without >>": "<<a",
     "((( without )))": "(((a",
   });
+});
+
+/** CPU time (user and system) of `f`, in milliseconds. */
+const cpu = (f: () => unknown) => {
+  const s = process.cpuUsage();
+  f();
+  const d = process.cpuUsage(s);
+  return (d.user + d.system) / 1000;
+};
+
+// As `growth`, with a token after the repeated text: the text before it is one fragment that
+// ends before the text does, and each quote's units run past that fragment's end. Each match
+// leaves a new fragment that ends at the same place, and the units are scanned again up to it.
+describe("AsciiDoc: tokenizing time grows linearly before a token that ends the text", () => {
+  const run = tokenizerFor("asciidoc")!;
+  const cases: Record<string, [unit: string, end: string]> = {
+    "_ quotes between matches, then a callout": ["_a *b* ", "<1>"],
+    "* quotes between matches, then a macro": ["*a _b_ ", "x:y[]"],
+    "' quotes between matches, then a callout on its own line": ["'a *b* ", "\n<1>"],
+    "_ quotes between [[…]], then a callout": ["_a [[b]] ", "<1>"],
+  };
+  for (const [name, [unit, end]] of Object.entries(cases)) {
+    it(
+      name,
+      () => {
+        const text = (size: number) => unit.repeat(Math.ceil(size / unit.length)) + end;
+        let size = 16_000;
+        let small = text(size);
+        run(small); // warm up
+        while (cpu(() => run(small)) < 20 && size < 1_000_000) {
+          size *= 4;
+          small = text(size);
+        }
+        const large = text(size * 4);
+        let a = Infinity;
+        let b = Infinity;
+        for (let i = 0; i < 5; i++) {
+          a = Math.min(
+            a,
+            cpu(() => run(small)),
+          );
+          b = Math.min(
+            b,
+            cpu(() => run(large)),
+          );
+        }
+        expect(b / Math.max(a, 0.5), `${a.toFixed(1)} ms -> ${b.toFixed(1)} ms`).toBeLessThan(10);
+      },
+      180_000,
+    );
+  }
 });
