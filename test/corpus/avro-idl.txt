@@ -1,0 +1,3 @@
+# No Avro IDL files on this machine (searched /nix/store, /usr/share, ~ for *.avdl), and
+# RosettaCode has no Avro IDL: the 150 GitHub files in test/corpus/github.json and Prism's
+# fixtures are the real code.
