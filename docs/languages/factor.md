@@ -72,6 +72,10 @@ are `Set`s (with a first-character and a length filter before slicing). The 15 a
 - `USING:`'s word loop: the answer for a position (the last chain position at or after it where
   the lookahead holds) is memoized per fragment (`factor-using`): chains from different
   `USING:`s join, so `USING: a` repeated (no `;`) is linear. Prism is quadratic there.
+- `! .*` ends at the next line terminator by lookup (`nextLineEnd`): `colon-syntax` (greedy) cuts
+  into a line comment (`:  ! :  ! …` on one line), and the rest matches the comment again from
+  each cut, to the same line end. Scanning for it each time was quadratic (`:  !` 8k → 32k
+  characters: 69 → 575 ms; Prism 43 → 573 ms); looked up, it is linear.
 - Greedy matchers find their openers (`"`, `/*`, `![`, `[`, `STRING:`, `HEREDOC:`, `:`) with
   `nextOccurrence`.
 
@@ -92,12 +96,34 @@ characters, best of three, ms; ours is the built package):
 | `USING: /*`            | 2.4 → 5.1   | 31 → 2,229   | yes                 |
 | ` USING: a`            | 2.8 → 6.5   | 3.3 → 72     | yes                 |
 | ` /* */x`              | 2.5 → 9.8   | 1.2 → 16     | yes                 |
+| `:  !` (see below)     | 18 → 77     | 43 → 573     | yes, and 5 variants |
 | ` [==[ ]=]`            | 0.7 → 2.9   | 1.1 → 23     | yes                 |
 | `: A"`                 | 336 → 8,495 | 891 → 40,120 | no (cascade)        |
 | `A" :`                 | 390 → 4,867 | 502 → 16,203 | no (cascade)        |
 | ` HEREDOC: a\n" /* \n` | 25 → 330    | 200 → 28,934 | no (cascade)        |
 
-The last three are Prism's own rematch cascades, reproduced (ours is the same algorithm, so the
+The `:  !` row is at 16k → 64k characters for ours, 8k → 32k for Prism (before the lookup, ours
+was 49 → 678 ms at 16k → 64k). The line-comment cases in `factor.test.ts` are `:  !`, `::  !`, `NAN:  !`, `USING:  !`,
+`A#:  !` and `a :  !` (Prism 32 → 542, 32 → 466, 29 → 383, 28 → 373, 17 → 249 ms at 8k → 32k).
+
+The last three rows are one family of Prism's own rematch cascades, and it is wider than they
+show: **every `colon-syntax` form (`:`, `::`, `NAN:`, `USING:`, `A#:`, a name before `:`) and
+`HEREDOC:`, paired with a quote (a `custom-string` `A"` or a plain `"`) or with another greedy
+block (`[=[`), cascades.** The pairwise growth search found about 48 such units of 728. Measured
+(4k → 16k characters, ms):
+
+| Unit (repeated)         | Ours        | Prism        |
+| ----------------------- | ----------- | ------------ |
+| ` :  HEREDOC: a\n`      | 80 → 1,209  | 318 → 10,984 |
+| ` NAN:  HEREDOC: a\n`   | 103 → 1,187 | 130 → 6,204  |
+| ` USING:  HEREDOC: a\n` | 49 → 787    | 105 → 6,893  |
+| `"\n HEREDOC: a\n`      | 48 → 733    | 134 → 4,142  |
+| ` HEREDOC: a\n"\n`      | 45 → 669    | 81 → 4,226   |
+| `A" NAN:`               | 207 → 3,983 | 597 → 12,011 |
+| `A" USING:`             | 167 → 2,932 | 521 → 9,662  |
+| `: A" [=[ `             | 244 → 4,575 | 402 → 21,815 |
+
+All of them are Prism's own rematch cascades, reproduced (ours is the same algorithm, so the
 same tokens): `colon-syntax` (greedy) starts in a plain fragment and swallows part of a
 `custom-string` token (`A" : A"`), the rest goes back as text, `custom-string` (greedy, earlier)
 matches again across the next unit, and so on, each step walking the token list. The profile is
@@ -119,11 +145,31 @@ and `test/parity/factor.test.ts` run (`-t '^factor'`):
 | `! .*` runs to `\n` only (line terminators)                                   | `comment[0]`, random tokens                               |
 | three colons accepted (`:{1,2}` backtracking)                                 | `colon-syntax[0]`, random tokens                          |
 | seven `=` accepted in `![=======[` (`={0,6}`)                                 | `comment[2]`, random tokens, real files                   |
+| word lists: `e - s <= max` → `< max` (each list's longest word never matches) | `every listed word` (all five lists)                      |
+
+A review planted 28 more; 24 were caught by the suite as it was. The word-list length filter
+above survived (random input reaches only a few of the 573 listed words), so `factor.test.ts`
+now tokenizes every listed word: each list joined by spaces and by line breaks, and every word
+with a character before or after it and with its last character dropped. The other three
+survivors are equivalent:
+
+- **`USING:` memo stores `tail` instead of `last`**, and **a memo hit forced to -1**: the memo
+  is only read in states where its value is -1. A chain that fails memoizes -1 at every position
+  on it, which is right either way. A chain that succeeds ends the matcher call, and the
+  `special-using` token it gives replaces the fragment, so the positions memoized on it are never
+  looked up again (a later `USING:` starts in a new fragment, with its own memo). Re-tokenizing
+  the same text, and texts with repeated long `USING:` blocks (past 64 steps), gave no
+  difference with either plant.
+- **`quoteClose` takes an escape at the last character** (`b + 1 <= length`): the step after it
+  looks for a quote past the end, finds none and returns -1, as the unplanted loop does.
 
 ## Speed
 
 `scripts/check-language.ts factor`: 314 files, 136,714 characters; warm 46.3 ms against Prism's
-25.1 ms (ratio 1.84), cold 98.9 ms against 60.5 ms.
+25.1 ms (ratio 1.84), cold 98.9 ms against 60.5 ms. After the review fixes (other jobs running on
+the machine): warm 46.5 ms against 23.0 ms (ratio 2.02, the REVIEW), cold 111.2 ms against 69.2
+ms. Ours is unchanged (the line-comment lookup is a plain scan on texts under 256 characters);
+Prism's warm time moved.
 
 Factor's tokens are dense (nearly every word becomes one), so the time goes into ~30 patterns
 each walking every remaining fragment; most corpus files are under 256 characters (no text

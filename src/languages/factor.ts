@@ -5,7 +5,7 @@
 import { isBoundary, isDigit, isSpace, isWord, lineEnd } from "../core/chars";
 import type { Grammar, Matcher } from "../core/grammar";
 import { oneOf } from "../core/match";
-import { memo, memoized, nextOccurrence } from "../core/textindex";
+import { memo, memoized, nextLineEnd, nextOccurrence } from "../core/textindex";
 import type { LanguageDefinition } from "./definition";
 import { COMBINATORS, KERNEL, MATH, OTHER_SYNTAX, SEQUENCES } from "./factor-words";
 
@@ -160,7 +160,7 @@ const commentInside: Grammar = { function: { match: commentFunction } };
 /** `(^|\s)(?:! .*|!$)` */
 const lineComment = afterSpace("!", (text, s) => {
   if (!is(text, s, 0x21)) return -1;
-  if (is(text, s + 1, 0x20)) return lineEnd(text, s + 2);
+  if (is(text, s + 1, 0x20)) return nextLineEnd(text, s + 2);
   return s + 1 === text.length ? s + 1 : -1;
 });
 
