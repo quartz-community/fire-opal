@@ -95,6 +95,7 @@ import { definition as lang_python } from "./python";
 import { definition as lang_r } from "./r";
 import { definition as lang_regex } from "./regex";
 import { definition as lang_rego } from "./rego";
+import { definition as lang_renpy } from "./renpy";
 import { definition as lang_rescript } from "./rescript";
 import { definition as lang_robotframework } from "./robotframework";
 import { definition as lang_rust } from "./rust";
@@ -297,6 +298,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["r"], definition: lang_r },
   { names: ["regex"], definition: lang_regex },
   { names: ["rego"], definition: lang_rego },
+  { names: ["renpy", "rpy"], definition: lang_renpy },
   { names: ["rescript", "res"], definition: lang_rescript },
   { names: ["robotframework", "robot"], definition: lang_robotframework },
   { names: ["rust"], definition: lang_rust },
