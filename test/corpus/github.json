@@ -34248,5 +34248,831 @@
         "_text-crop-ellipsis.cshtml"
       ]
     }
+  ],
+  "latte": [
+    {
+      "repo": "eromatiya/the-glorious-plasma-setup",
+      "sha": "247f3851f5d181740e9e26b1db7ce607aa27b19b",
+      "paths": ["glorious.layout.latte"]
+    },
+    {
+      "repo": "nette/web-project",
+      "sha": "ff25b87b06e8e06360033757aed317ca76313e5b",
+      "paths": [
+        "app/Presentation/@layout.latte",
+        "app/Presentation/Error/Error4xx/403.latte",
+        "app/Presentation/Error/Error4xx/404.latte",
+        "app/Presentation/Error/Error4xx/410.latte",
+        "app/Presentation/Error/Error4xx/4xx.latte",
+        "app/Presentation/Home/default.latte"
+      ]
+    },
+    {
+      "repo": "joshrandall8478/kde-rice",
+      "sha": "6644e16dd7e0586b5e2238daba5660852b3af784",
+      "paths": [
+        "Main Dock.view.latte",
+        "Main Layout.layout.latte",
+        "Main Panel.view.latte",
+        "Second Panel.view.latte"
+      ]
+    },
+    {
+      "repo": "purin-san/cinnamon-latte-setup",
+      "sha": "63f9151b88bdb5d5383647b5cd4fa3e8157ccde3",
+      "paths": ["Used Dock.layout.latte"]
+    },
+    {
+      "repo": "contributte/vercel-bref",
+      "sha": "944c9f638b973ed0b16040bfbb96d30bc0dba8f5",
+      "paths": [
+        "test/examples/nette/app/Presenters/templates/@layout.latte",
+        "test/examples/nette/app/Presenters/templates/Error/403.latte",
+        "test/examples/nette/app/Presenters/templates/Error/404.latte",
+        "test/examples/nette/app/Presenters/templates/Error/405.latte",
+        "test/examples/nette/app/Presenters/templates/Error/410.latte",
+        "test/examples/nette/app/Presenters/templates/Error/4xx.latte",
+        "test/examples/nette/app/Presenters/templates/Homepage/default.latte",
+        "test/examples/nette/app/Presenters/templates/Sign/in.latte",
+        "test/examples/nette/app/Presenters/templates/Sign/out.latte",
+        "test/examples/nette/app/Presenters/templates/Sign/up.latte"
+      ]
+    },
+    {
+      "repo": "zhabbler/zhabbler",
+      "sha": "5d5f9020c7ccdef97c930fbea039143792c5e2ca",
+      "paths": [
+        "Emails/email_verification.latte",
+        "Web/etc/im.latte",
+        "Web/views/admin/ban.latte",
+        "Web/views/admin/users.latte",
+        "Web/views/help/about.latte",
+        "Web/views/includes/login_banner.latte",
+        "Web/views/includes/navbar.latte",
+        "Web/views/includes/post_draft.latte",
+        "Web/views/messages.latte",
+        "Web/views/popular.latte"
+      ]
+    },
+    {
+      "repo": "kasik96/VS-Latte",
+      "sha": "f37bcfc66566fe3121ce351c245366152c6fd895",
+      "paths": ["tests/latte/latte.test.latte"]
+    },
+    {
+      "repo": "lubomirblazekcz/nette-vite",
+      "sha": "0e353b7c86463d772733a9672d046fbf17495c8c",
+      "paths": [
+        "assets/views/layouts/default.latte",
+        "assets/views/presenters/Error/Error4xx/Error403.latte",
+        "assets/views/presenters/Error/Error4xx/Error404.latte",
+        "assets/views/presenters/Error/Error4xx/Error410.latte",
+        "assets/views/presenters/Error/Error4xx/Error4xx.latte",
+        "assets/views/presenters/Home/HomeDefault.latte"
+      ]
+    },
+    {
+      "repo": "aMir733/dotfiles",
+      "sha": "a8a04d4925effe98ec7bf4f8b3d3351d6be41e0b",
+      "paths": [
+        ".config/latte/.multiple-layouts_hidden.layout.latte",
+        ".config/latte/Default.layout.latte",
+        ".config/latte/Empty.layout.latte",
+        ".config/latte/Extended.layout.latte",
+        ".config/latte/Lucys Latte.layout.latte",
+        ".config/latte/My Layout.layout.latte",
+        ".config/latte/Plasma.layout.latte",
+        ".config/latte/Unity.layout.latte"
+      ]
+    },
+    {
+      "repo": "newlogic-digital/ui",
+      "sha": "a3b21840b4d8bc649b62c6af965c25e320838251",
+      "paths": [
+        "src/templates/components/(example)/ControlSelect.latte",
+        "src/templates/components/(example)/PopoverAutocomplete.latte",
+        "src/templates/components/(ui)/Pagination.latte",
+        "src/templates/components/(ui)/Toast.latte",
+        "src/templates/components/Content.latte",
+        "src/templates/components/Example.latte",
+        "src/templates/components/cookieconsent/CookieConsentContent.latte",
+        "src/templates/components/cookieconsent/CookieConsentDialog.latte",
+        "src/templates/components/cookieconsent/CookieConsentForm.latte",
+        "src/templates/components/footer/Footer.latte"
+      ]
+    },
+    {
+      "repo": "ypraw/configDotfiles",
+      "sha": "4eab93ed859b351f33ca2d082405503c4f4e316b",
+      "paths": [
+        "latte/.config/latte/.multiple-layouts_hidden.layout.latte",
+        "latte/.config/latte/Extended.layout.latte",
+        "latte/.config/latte/My Layout.layout.latte",
+        "latte/.config/latte/Plasma.layout.latte",
+        "latte/.config/latte/Unity.layout.latte"
+      ]
+    },
+    {
+      "repo": "contributte/embedded-skeleton",
+      "sha": "42d71cee09b90026637f3b9ea2e3000ba4279d47",
+      "paths": [
+        "app/UI/@Templates/@layout.latte",
+        "app/UI/@Widgets/badge.latte",
+        "app/UI/@Widgets/drawer.latte",
+        "app/UI/@Widgets/popover.latte",
+        "app/UI/@Widgets/switch.latte",
+        "app/UI/@Widgets/tooltip.latte",
+        "app/UI/Home/Templates/@codes/alert1.latte",
+        "app/UI/Home/Templates/@codes/collapse1.latte",
+        "app/UI/Home/Templates/@codes/dropdown2.latte",
+        "app/UI/Home/Templates/@codes/progress1.latte"
+      ]
+    },
+    {
+      "repo": "varlesh/nova-kde",
+      "sha": "c9cfa90afe46b6f226ba449c4d8eacd4d0835275",
+      "paths": ["Nova.layout.latte"]
+    },
+    {
+      "repo": "RandomLegend/dotfiles-catppuccin",
+      "sha": "bcf8d84927b1f9b02bf6a2c9a893d64c8e01ccc6",
+      "paths": ["config/latte/My Layout.layout.latte"]
+    },
+    {
+      "repo": "pablouser1/ProxiTok",
+      "sha": "ca9fcf6192b018fe0199e9e32e080fa6f8556594",
+      "paths": [
+        "templates/components/card.latte",
+        "templates/components/form.latte",
+        "templates/components/navbar.latte",
+        "templates/components/settings/general.latte",
+        "templates/components/themes/common/content.latte",
+        "templates/components/themes/common/share.latte",
+        "templates/components/themes/default.latte",
+        "templates/layouts/hero.latte",
+        "templates/views/following.latte",
+        "templates/views/music.latte"
+      ]
+    },
+    {
+      "repo": "nette/forms",
+      "sha": "b8fb4e30b06472783d818d559a2338b905db45fc",
+      "paths": [
+        "examples/latte/form-bootstrap5.latte",
+        "examples/latte/form.latte",
+        "examples/latte/page.latte",
+        "examples/repeater-table.latte",
+        "examples/repeater-template.latte",
+        "tests/Forms.Latte/templates/forms.button.latte",
+        "tests/Forms.Latte/templates/forms.detached-scope.latte",
+        "tests/Forms.Latte/templates/forms.detached.latte",
+        "tests/Forms.Latte/templates/forms.formContainer.latte",
+        "tests/Forms.Latte/templates/forms.get.latte"
+      ]
+    },
+    {
+      "repo": "OpenVK/openvk",
+      "sha": "a0e6cfc3a3facc86baa235a93a8a621cc576c41a",
+      "paths": [
+        "Email/change-email.eml.latte",
+        "Web/Presenters/templates/Admin/BannedLink.latte",
+        "Web/Presenters/templates/Admin/Voucher.latte",
+        "Web/Presenters/templates/Away/View.latte",
+        "Web/Presenters/templates/Group/Suggested.latte",
+        "Web/Presenters/templates/Photos/EditAlbum.latte",
+        "Web/Presenters/templates/Stickers/Shop.latte",
+        "Web/Presenters/templates/User/TwoFactorAuthCodes.latte",
+        "Web/Presenters/templates/Wall/Wall.latte",
+        "Web/Presenters/templates/components/notifications/2/_22_18_.latte"
+      ]
+    },
+    {
+      "repo": "darius/expr",
+      "sha": "4c750ac1944bcc99f9f4c3d0d5eaa24f2b8f2b61",
+      "paths": ["doc/style.latte", "doc/user-doc.latte"]
+    },
+    {
+      "repo": "webredone/theme-redone",
+      "sha": "1b016b92c4593563c030e995870b9fb6d102cc6e",
+      "paths": [
+        "gutenberg/blocks/breadcrumbs/view.latte",
+        "gutenberg/blocks/image/view.latte",
+        "gutenberg/blocks/repeater-fields-grid/view.latte",
+        "views/layout/footer.latte",
+        "views/layout/main-menu.latte",
+        "views/parts/_collapsible.latte",
+        "views/parts/_slider.latte",
+        "views/parts/dropdown-select.latte",
+        "views/parts/post-card.latte",
+        "views/parts/video.latte"
+      ]
+    },
+    {
+      "repo": "nextras/datagrid",
+      "sha": "69d2b90e21acd28734d58c089b0c0ba06869fb9f",
+      "paths": [
+        "bootstrap-style/@bootstrap3.datagrid.latte",
+        "bootstrap-style/@bootstrap3.extended-pagination.datagrid.latte",
+        "src/Datagrid.blocks.latte",
+        "src/Datagrid.latte"
+      ]
+    },
+    {
+      "repo": "o5/grido",
+      "sha": "17b3917ddfd8531fd592896fd41cd5239bae4fcc",
+      "paths": [
+        "src/templates/bootstrap.latte",
+        "src/templates/default.latte",
+        "tests/Components/files/Column.customRender.latte"
+      ]
+    },
+    {
+      "repo": "osmcz/osmcz",
+      "sha": "3daf1b23c4c4f9db713c68095a40bed7312116f1",
+      "paths": [
+        "@layout.latte",
+        "defaultPage.latte",
+        "inc_komunita.latte",
+        "inc_mastodon.latte",
+        "splash.latte"
+      ]
+    },
+    {
+      "repo": "nextras/mail-panel",
+      "sha": "da47d80b5c4d5a5c3e23000e7e1a4d2d3f846895",
+      "paths": ["src/MailPanel.body.latte", "src/MailPanel.latte"]
+    },
+    {
+      "repo": "qewer33/leaf-kde",
+      "sha": "8308d1583dcebca666938d9ea9668d73e48d265c",
+      "paths": ["latte/Leaf.layout.latte"]
+    },
+    {
+      "repo": "deprecated-packages/ThemeBootstrap",
+      "sha": "4257ef3953b13d61c4266a7fa14df74d9d481600",
+      "paths": [
+        "src/404.latte",
+        "src/@elementlist.latte",
+        "src/@layout.latte",
+        "src/annotation-group.latte",
+        "src/class.latte",
+        "src/combined.js.latte",
+        "src/constant.latte",
+        "src/elementlist.js.latte",
+        "src/function.latte",
+        "src/namespace.latte"
+      ]
+    },
+    {
+      "repo": "ondrejklejch/MT-ComparEval",
+      "sha": "ad33ed8cee1855154cf5aeba77578539924496ee",
+      "paths": [
+        "app/templates/@layout.latte",
+        "app/templates/Error/404.latte",
+        "app/templates/Error/410.latte",
+        "app/templates/Error/500.latte",
+        "app/templates/Experiments/list.latte",
+        "app/templates/Experiments/sentences.latte",
+        "app/templates/Sign/in.latte",
+        "app/templates/Tasks/edit.latte",
+        "app/templates/Tasks/new.latte"
+      ]
+    }
+  ],
+  "soy": [
+    {
+      "repo": "seanpm2001/SNU_2D_ProgrammingTools_IDE_Closure-Templates",
+      "sha": "04e64da44a1fc0bccd834306d04bd2e30eb8df55",
+      "paths": [
+        "LICENSE-GPL.soy",
+        "LICENSE-GPL3.soy",
+        "LICENSE.soy",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.soy",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.soy",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.soy",
+        "OldVersions/PROJECT_LANGUAGE/Closure-Templates/PROJECT_LANG_1_V1.soy",
+        "PROJECT_LANG_1.soy"
+      ]
+    },
+    {
+      "repo": "seanpm2001/Learn-Closure-Templates",
+      "sha": "735bc7b4ad452f8e900fcc06d49e8fd8c9410713",
+      "paths": [
+        "LICENSE-GPL.soy",
+        "LICENSE-GPL3.soy",
+        "LICENSE.soy",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.soy",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.soy",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.soy",
+        "OldVersions/PROJECT_LANGUAGE/Closure-Templates/PROJECT_LANG_1_V1.soy",
+        "PROJECT_LANG_1.soy"
+      ]
+    },
+    {
+      "repo": "napstaa967/GithubPrideFlags",
+      "sha": "116e6e8b39672a881ca343e074d761940dd4695e",
+      "paths": ["stripe1.soy"]
+    },
+    {
+      "repo": "samply/mdr-deployment",
+      "sha": "0c1531a859d30b78af633013db3855b840877a76",
+      "paths": [
+        "samply.auth/templates/mail/footer.soy",
+        "samply.auth/templates/mail/invitation.soy",
+        "samply.auth/templates/mail/main.soy",
+        "samply.auth/templates/mail/recovery.soy",
+        "samply.auth/templates/mail/shibbolethTest.soy",
+        "samply.auth/templates/mail/shibbolethVerification.soy",
+        "samply.auth/templates/mail/verification.soy"
+      ]
+    },
+    {
+      "repo": "yext/pages-components",
+      "sha": "828c35fa14ab9a7feb61efa01b50cc8401e950b4",
+      "paths": [
+        "components/Address/src/templates/Address.soy",
+        "components/Description/src/templates/Description.soy",
+        "components/GoogleAnalytics/src/templates/Geo.soy",
+        "components/Hours/src/templates/Hours.soy",
+        "components/InfoWindow/src/templates/InfoWindow.soy",
+        "components/Maps/src/templates/StaticMap.soy",
+        "components/RecentTweets/src/templates/RecentTweets.soy",
+        "components/Social/src/templates/ShareButton.soy",
+        "components/TealiumAnalytics/src/templates/TrackAsJson.soy",
+        "components/Util/src/templates/Protocolize.soy"
+      ]
+    },
+    {
+      "repo": "bohsen/modalitylist_confluence_blueprint",
+      "sha": "4f973675ec589ab7207eb0088e238994fb7bd4ce",
+      "paths": ["modalitylist/src/main/resources/soy/modalitylist.soy"]
+    },
+    {
+      "repo": "lawrence-lee/soy-yarn-ws",
+      "sha": "e86afa340c3a763b5ace6d0de8ec31efc50e021b",
+      "paths": [
+        "modules/my-soy-form/src/main/resources/META-INF/resources/my-soy-form.soy",
+        "modules/my-soy-form/src/main/resources/META-INF/resources/my-soy-formRegister.soy"
+      ]
+    },
+    {
+      "repo": "kintell33/autismosinazucarniflores",
+      "sha": "80fb15d8d8f88aa84c94237945a5d3df818c5e8e",
+      "paths": ["images/.soy"]
+    },
+    {
+      "repo": "vkarri04/jira-servicedesk-5.12.2-REL-0001",
+      "sha": "c5a44c34d69c8047679096333382a9ea3408882e",
+      "paths": [
+        "soy/admin-email-settings.soy",
+        "soy/backend-cv.soy",
+        "soy/cv-add-participants-view.soy",
+        "soy/cv-feedback-confirm-form.soy",
+        "soy/cv-help-center-portal-title-view.soy",
+        "soy/cv-portal-landing-layout.soy",
+        "soy/cv-request-details-layout.soy",
+        "soy/cv-set-password-form.soy",
+        "soy/help-center-branding.soy",
+        "soy/participants.soy"
+      ]
+    },
+    {
+      "repo": "yext-pages/spruce-cog-testing",
+      "sha": "4f2f22d398e1799333e71621efd25d85400bc232",
+      "paths": ["templates/eps.soy"]
+    },
+    {
+      "repo": "natocesarrego/slider",
+      "sha": "7bf4cde3a43cde8ad2a654d4b8be033ae65df909",
+      "paths": [
+        "slider/src/main/resources/META-INF/resources/Slider/Slider.soy",
+        "slider/src/main/resources/META-INF/resources/Slider/SliderRegister.soy"
+      ]
+    },
+    {
+      "repo": "SaaelCompany/auto-jira",
+      "sha": "2e0473c776968dec10fcbd8209c0d7ed2ad5aac6",
+      "paths": [
+        "page/admin/common/automation-page.soy",
+        "page/admin/project/automation-admin-page.soy",
+        "page/welcome/welcome-page.soy"
+      ]
+    },
+    {
+      "repo": "twhiteyext/soyloadtest",
+      "sha": "1aa3c13fe9b5deaa83df09b8b0d3662a418f2441",
+      "paths": ["templates/location.soy"]
+    },
+    {
+      "repo": "liferay/metaljs.com",
+      "sha": "c07f0051b0dce9e78ad60450e8d4b19b9bc3535e",
+      "paths": [
+        "src/layouts/base.soy",
+        "src/layouts/guide.soy",
+        "src/layouts/main.soy",
+        "src/layouts/tutorial.soy",
+        "src/pages/docs/guides/index.soy",
+        "src/pages/docs/index.soy",
+        "src/pages/docs/search.soy",
+        "src/pages/docs/tutorials/index.soy",
+        "src/pages/docs/tutorials/tutorial-todo-jsx/index.soy",
+        "src/pages/docs/tutorials/tutorial-todo-soy/index.soy"
+      ]
+    },
+    {
+      "repo": "rmc33/polyback",
+      "sha": "5f11c8f0704e8d64da7f815aed57df695b9ade38",
+      "paths": ["src/main/resources/privacy.soy", "src/main/resources/support.soy"]
+    },
+    {
+      "repo": "evilsoft/crocks",
+      "sha": "6dcafb1ce06e0882ab900aa87e1808e0a7044324",
+      "paths": [
+        "docs/src/layouts/base.soy",
+        "docs/src/layouts/guide.soy",
+        "docs/src/layouts/main.soy",
+        "docs/src/layouts/notopic.soy",
+        "docs/src/layouts/tutorial.soy",
+        "docs/src/pages/docs/index.soy",
+        "docs/src/pages/docs/search.soy",
+        "docs/src/pages/index.soy",
+        "docs/src/partials/Sidebar.soy",
+        "docs/src/partials/SocialButtons.soy"
+      ]
+    },
+    {
+      "repo": "Medium/matador",
+      "sha": "328eeef1fc18902dba82b8b11e41cdf81bf5826b",
+      "paths": [
+        "src/all/app/views/index.soy",
+        "src/all/app/views/layout.soy",
+        "tests/integration/template_engine/app/views/layout.soy",
+        "tests/integration/template_engine/app/views/template.soy"
+      ]
+    },
+    {
+      "repo": "google/closure-templates",
+      "sha": "1d8069b02126064aab35f0503c7a5f9d0cbf7cfe",
+      "paths": [
+        "examples/delegates0.soy",
+        "examples/delegates1.soy",
+        "examples/delegates2.soy",
+        "examples/features.soy",
+        "examples/simple.soy",
+        "java/tests/com/google/template/soy/jbcsrc/api/strict.soy",
+        "java/tests/com/google/template/soy/xliffmsgplugin/test_data/test-v2.soy"
+      ]
+    },
+    {
+      "repo": "pragmaticivan/guia-do-trabalho-remoto",
+      "sha": "0aea606f1c2657b4fad746f5f91e6b5b4517a966",
+      "paths": [
+        "src/layouts/base.soy",
+        "src/layouts/guide.soy",
+        "src/layouts/main.soy",
+        "src/pages/guia/index.soy",
+        "src/pages/guia/search.soy",
+        "src/pages/index.soy",
+        "src/partials/Sidebar.soy",
+        "src/partials/Topbar.soy"
+      ]
+    },
+    {
+      "repo": "Medium/soynode",
+      "sha": "6afbd816947bcf4bae7a446c31ba09d3a136b4a4",
+      "paths": [
+        "examples/delegates.soy",
+        "examples/errors.soy",
+        "examples/message.soy",
+        "test/assets/template1.soy",
+        "test/assets/template2.soy",
+        "test/assets/template3.soy"
+      ]
+    },
+    {
+      "repo": "AdguardTeam/PopupBlocker",
+      "sha": "b14a4be23003372c4fed53eb70ea071300dd59c3",
+      "paths": [
+        "src/ui/soy/alert.soy",
+        "src/ui/soy/options.soy",
+        "src/ui/soy/toast.soy",
+        "src/ui/soy/userscript_options.soy"
+      ]
+    },
+    {
+      "repo": "slinso/goTemplateBenchmark",
+      "sha": "bd435958042da441bc63fc7aa2255d4c1a756bf7",
+      "paths": ["soy/simple.soy"]
+    },
+    {
+      "repo": "bolinfest/plovr",
+      "sha": "aead15494f44ff2e5b3257400223f463f31371aa",
+      "paths": [
+        "src/org/plovr/400.soy",
+        "src/org/plovr/list.soy",
+        "src/org/plovr/raw.soy",
+        "src/org/plovr/test.soy",
+        "testdata/issue131/bug.soy",
+        "testdata/soy-server/hello.soy",
+        "testdata/soyweb/tasks.soy",
+        "www/__common.soy",
+        "www/demo/example/templates.soy",
+        "www/demo/raw-demo.soy"
+      ]
+    },
+    {
+      "repo": "blinktrade/frontend-legacy",
+      "sha": "a2526e47a15ffa245d4ca80d12847720059e2b24",
+      "paths": [
+        "jsdev/bitex/templates/templates.ander.soy",
+        "jsdev/bitex/ui/algorithm_runner.whitedev.soy",
+        "jsdev/bitex/ui/bitex_datagrid.default.soy",
+        "jsdev/bitex/ui/change_password.coinage.soy",
+        "jsdev/bitex/ui/dialog.ander.soy",
+        "jsdev/bitex/ui/locked_balance_display.whitedev.soy",
+        "jsdev/bitex/ui/order_manager.default.soy",
+        "jsdev/bitex/ui/simple_order_entry.coinage.soy",
+        "jsdev/bitex/ui/withdraw_method_editor.ander.soy",
+        "jsdev/bitex/ui/withdraw_request_data_entry.whitedev.soy"
+      ]
+    },
+    {
+      "repo": "thefifthmatt/windmill-client",
+      "sha": "d9a80de81b594ccfebfc4e4985018276ed29b53a",
+      "paths": ["src/windmill.soy"]
+    },
+    {
+      "repo": "PropicSignifi/Query.apex",
+      "sha": "b1ec141a5f2207292463fe5b0f97d9f2065d6163",
+      "paths": [
+        "doc/query-apex/src/layouts/base.soy",
+        "doc/query-apex/src/layouts/blog.soy",
+        "doc/query-apex/src/layouts/guide.soy",
+        "doc/query-apex/src/layouts/main.soy",
+        "doc/query-apex/src/layouts/tutorial.soy",
+        "doc/query-apex/src/pages/docs/index.soy",
+        "doc/query-apex/src/pages/docs/search.soy",
+        "doc/query-apex/src/pages/index.soy",
+        "doc/query-apex/src/pages/tutorials/getting_started/index.soy",
+        "doc/query-apex/src/pages/tutorials/index.soy"
+      ]
+    },
+    {
+      "repo": "archimag/cl-closure-template",
+      "sha": "f1983aa525045691e128027d2a2d74831c873d6e",
+      "paths": ["t/js/template.soy"]
+    },
+    {
+      "repo": "PropicSignifi/R.apex",
+      "sha": "28f6198373eec788c0811db0f1089ce8a8b30746",
+      "paths": [
+        "doc/r-apex/src/layouts/base.soy",
+        "doc/r-apex/src/layouts/blog.soy",
+        "doc/r-apex/src/layouts/guide.soy",
+        "doc/r-apex/src/layouts/main.soy",
+        "doc/r-apex/src/layouts/tutorial.soy",
+        "doc/r-apex/src/pages/docs/index.soy",
+        "doc/r-apex/src/pages/docs/search.soy",
+        "doc/r-apex/src/pages/index.soy",
+        "doc/r-apex/src/pages/tutorials/getting_started/index.soy",
+        "doc/r-apex/src/pages/tutorials/index.soy"
+      ]
+    },
+    {
+      "repo": "cra16/cake-core",
+      "sha": "58f1b796a0faf4d81615358479f7dd8fae67db85",
+      "paths": ["blockly/apps/code/template.soy"]
+    }
+  ],
+  "ftl": [
+    {
+      "repo": "mozilla/send",
+      "sha": "ade10e496c064d3b29191dd33b1066bf99607d74",
+      "paths": [
+        "public/locales/an/send.ftl",
+        "public/locales/bs/send.ftl",
+        "public/locales/dsb/send.ftl",
+        "public/locales/es-MX/send.ftl",
+        "public/locales/gor/send.ftl",
+        "public/locales/id/send.ftl",
+        "public/locales/lt/send.ftl",
+        "public/locales/nn-NO/send.ftl",
+        "public/locales/quc/send.ftl",
+        "public/locales/su/send.ftl"
+      ]
+    },
+    {
+      "repo": "lenve/CoolMeeting",
+      "sha": "34b007f735280dbfc5f518d3078893d67ceb50b6",
+      "paths": [
+        "coolmeeting/src/main/webapp/WEB-INF/ftl/addmeetingroom.ftl",
+        "coolmeeting/src/main/webapp/WEB-INF/ftl/bookmeeting.ftl",
+        "coolmeeting/src/main/webapp/WEB-INF/ftl/changepassword.ftl",
+        "coolmeeting/src/main/webapp/WEB-INF/ftl/leftMenu.ftl",
+        "coolmeeting/src/main/webapp/WEB-INF/ftl/meetingdetails.ftl",
+        "coolmeeting/src/main/webapp/WEB-INF/ftl/mybookings.ftl",
+        "coolmeeting/src/main/webapp/WEB-INF/ftl/mymeetings.ftl",
+        "coolmeeting/src/main/webapp/WEB-INF/ftl/register.ftl",
+        "coolmeeting/src/main/webapp/WEB-INF/ftl/searchemployees.ftl",
+        "coolmeeting/src/main/webapp/WEB-INF/ftl/top.ftl"
+      ]
+    },
+    {
+      "repo": "JessYanCoding/MVPArmsTemplate",
+      "sha": "3aa783edaa09b496c56adccbe08abf15f0954416",
+      "paths": [
+        "MVPArmsTemplate/dagger2.gradle.ftl",
+        "MVPArmsTemplate/recipe.xml.ftl",
+        "MVPArmsTemplate/root/src/app_package/ArmsActivity.java.ftl",
+        "MVPArmsTemplate/root/src/app_package/ArmsComponent.kt.ftl",
+        "MVPArmsTemplate/root/src/app_package/ArmsFragment.java.ftl",
+        "MVPArmsTemplate/root/src/app_package/ArmsModel.kt.ftl",
+        "MVPArmsTemplate/root/src/app_package/ArmsPresenter.java.ftl",
+        "MVPArtTemplate/dagger2_macros.ftl",
+        "MVPArtTemplate/root/AndroidManifest.xml.ftl",
+        "MVPArtTemplate/root/src/app_package/ArtActivity.kt.ftl"
+      ]
+    },
+    {
+      "repo": "benoitletondor/Android-Studio-MVP-template",
+      "sha": "8ac7252bd93aaeda3a3f6d9d3c4b8ec21945599b",
+      "paths": [
+        "MVPActivity/activity_layout_recipe.xml.ftl",
+        "MVPActivity/root/dimens.xml.ftl",
+        "MVPActivity/root/src/app_package/classes/InteractorImpl.java.ftl",
+        "MVPActivity/root/src/app_package/classes/View.java.ftl",
+        "MVPBoilerplate/hierarchy_recipe.xml.ftl",
+        "MVPBoilerplate/root/src/app_package/classes/ActivityScope.java.ftl",
+        "MVPBoilerplate/root/src/app_package/classes/BaseActivity.java.ftl",
+        "MVPBoilerplate/root/src/app_package/classes/BasePresenterImpl.java.ftl",
+        "MVPFragment/fragment_layout_recipe.xml.ftl",
+        "MVPFragment/root/src/app_package/classes/Fragment.java.ftl"
+      ]
+    },
+    {
+      "repo": "mozilla-services/screenshots",
+      "sha": "b99f2c0fba45801a7e8870d5c2e6c53068f33d2e",
+      "paths": [
+        "locales/ach/server.ftl",
+        "locales/br/server.ftl",
+        "locales/el/server.ftl",
+        "locales/et/server.ftl",
+        "locales/gn/server.ftl",
+        "locales/is/server.ftl",
+        "locales/lo/server.ftl",
+        "locales/my/server.ftl",
+        "locales/rm/server.ftl",
+        "locales/sv-SE/server.ftl"
+      ]
+    },
+    {
+      "repo": "kanytu/Android-studio-material-template",
+      "sha": "361ba3efc5de5b193bf9955b2ee577c5045529b4",
+      "paths": [
+        "MaterialNavigationDrawerActivity/globals.xml.ftl",
+        "MaterialNavigationDrawerActivity/root/AndroidManifest.xml.ftl",
+        "MaterialNavigationDrawerActivity/root/res/layout/activity_black.xml.ftl",
+        "MaterialNavigationDrawerActivity/root/res/layout/activity_top.xml.ftl",
+        "MaterialNavigationDrawerActivity/root/res/layout/fragment_navigation_drawer.xml.ftl",
+        "MaterialNavigationDrawerActivity/root/res/layout/fragment_simple.xml.ftl",
+        "MaterialNavigationDrawerActivity/root/res/menu/main.xml.ftl",
+        "MaterialNavigationDrawerActivity/root/res/values/attrs.xml.ftl",
+        "MaterialNavigationDrawerActivity/root/res/values/dimens.xml.ftl",
+        "MaterialNavigationDrawerActivity/root/res/values/styles.xml.ftl"
+      ]
+    },
+    {
+      "repo": "dromara/CloudEon",
+      "sha": "d53afbd8043dc4ef88887fab1ddd6165ed902c94",
+      "paths": [
+        "cloudeon-server/src/main/resources/templates/alert-rule-template.ftl",
+        "cloudeon-stack/EDP-2.0.0/dolphinscheduler/k8s-render/metrics-service.yaml.ftl",
+        "cloudeon-stack/EDP-2.0.0/doris/service-render/fe.conf.ftl",
+        "cloudeon-stack/EDP-2.0.0/global/kube-prometheus-render/cloudeon-alertmanager-config.yaml.ftl",
+        "cloudeon-stack/EDP-2.0.0/hdfs/service-render/hadoop-hdfs-env.sh.ftl",
+        "cloudeon-stack/EDP-2.0.0/kafka/k8s-render/metrics-service.yaml.ftl",
+        "cloudeon-stack/EDP-2.0.0/kyuubi/k8s-render/metrics-service.yaml.ftl",
+        "cloudeon-stack/EDP-2.0.0/open-metadata/k8s/open-metadata.yaml.ftl",
+        "cloudeon-stack/EDP-2.0.0/spark/service-render/hive-site.xml.ftl",
+        "cloudeon-stack/EDP-2.0.0/trino/service-render/coordinator-node.properties.ftl"
+      ]
+    },
+    {
+      "repo": "Trendyol/android-guidelines",
+      "sha": "f03bf5662ce869c928da2129df93e59706a91276",
+      "paths": [
+        "android_studio_live_templates/file_and_code_templates/TrendyolData/globals.xml.ftl",
+        "android_studio_live_templates/file_and_code_templates/TrendyolData/recipe.xml.ftl",
+        "android_studio_live_templates/file_and_code_templates/TrendyolData/root/app_package/DataSource.kt.ftl",
+        "android_studio_live_templates/file_and_code_templates/TrendyolData/root/app_package/LocalDataSource.kt.ftl",
+        "android_studio_live_templates/file_and_code_templates/TrendyolData/root/app_package/Module.kt.ftl",
+        "android_studio_live_templates/file_and_code_templates/TrendyolData/root/app_package/RemoteDataSource.kt.ftl",
+        "android_studio_live_templates/file_and_code_templates/TrendyolData/root/app_package/Repository.kt.ftl",
+        "android_studio_live_templates/file_and_code_templates/TrendyolData/root/app_package/RepositoryImpl.kt.ftl",
+        "android_studio_live_templates/file_and_code_templates/TrendyolData/root/app_package/Service.kt.ftl",
+        "android_studio_live_templates/file_and_code_templates/TrendyolMapper/globals.xml.ftl"
+      ]
+    },
+    {
+      "repo": "API-Security/APISandbox",
+      "sha": "b200dde9e1d6de5543cb0d20cb17b2139bb74edc",
+      "paths": [
+        "InfoSystem/source/infosystem/src/main/resources/templates/common/error.ftl",
+        "InfoSystem/source/infosystem/src/main/resources/templates/topnav.ftl",
+        "InfoSystem/source/infosystem/src/main/resources/templates/view/agent/com_list.ftl",
+        "InfoSystem/source/infosystem/src/main/resources/templates/view/agreement/qianyue.ftl",
+        "InfoSystem/source/infosystem/src/main/resources/templates/view/commission/agentCommission.ftl",
+        "InfoSystem/source/infosystem/src/main/resources/templates/view/data/statIncome_data.ftl",
+        "InfoSystem/source/infosystem/src/main/resources/templates/view/firm/view.ftl",
+        "InfoSystem/source/infosystem/src/main/resources/templates/view/news/list_page.ftl",
+        "InfoSystem/source/infosystem/src/main/resources/templates/view/project/add3.ftl",
+        "InfoSystem/source/infosystem/src/main/resources/templates/view/project/edit_list.ftl"
+      ]
+    },
+    {
+      "repo": "iamcksamy/RecyclerViewTemplate",
+      "sha": "56c5861ce0c334d583419e6dd9266af126691938",
+      "paths": [
+        "globals.xml.ftl",
+        "root/res/layout/activity_recycler_view.xml.ftl",
+        "root/res/layout/include_recycler_list.xml.ftl",
+        "root/res/layout/item_recycler_banner_list.xml.ftl",
+        "root/res/layout/item_recycler_item_google_play.xml.ftl",
+        "root/res/layout/item_recycler_simple_grid.xml.ftl",
+        "root/res/values/templates_colors.xml.ftl",
+        "root/src/app_package/ItemTouchHelperAdapter.java.ftl",
+        "root/src/app_package/RecyclerAdapter.java.ftl",
+        "root/src/app_package/SelectableAdapter.java.ftl"
+      ]
+    },
+    {
+      "repo": "AweiLoveAndroid/The-pit-of-the-Android-Studio",
+      "sha": "40db6d200e50035a23e7bdce55480477ff179fe6",
+      "paths": ["备份/build.gradle.ftl"]
+    },
+    {
+      "repo": "chenchengyin/android-studio-template",
+      "sha": "c096bc8fb9f987e00aa0518d7d84682388d72a9f",
+      "paths": [
+        "activities/MarshonGuideActivity/globals.xml.ftl",
+        "activities/MarshonGuideActivity/root/src/app_package/GuidePagerAdapter.java.ftl",
+        "activities/MarshonListActivity/root/res/layout/default_loading.xml.ftl",
+        "activities/MarshonSlideTabActivity/recipe.xml.ftl",
+        "activities/MarshonSlideTabActivity/root/src/app_package/MainActivity.java.ftl",
+        "activities/MarshonStartActivity/globals.xml.ftl",
+        "other/MVP/globals.xml.ftl",
+        "other/MVP/root/src/app_package/mvp/base/BaseView.java.ftl",
+        "other/RecyclerAdapter-halfraw/globals.xml.ftl",
+        "other/RecyclerAdapter-raw/globals.xml.ftl"
+      ]
+    },
+    {
+      "repo": "JessYanCoding/ArmsComponent-Template",
+      "sha": "dcf9b9ed096b6a84c9ce4120dc023d9a4d9d9f73",
+      "paths": [
+        "NewArmsComponent/globals.xml.ftl",
+        "NewArmsComponent/recipe.xml.ftl",
+        "NewArmsComponent/root/CMakeLists.txt.ftl",
+        "NewArmsComponent/root/DebugAndroidManifest.xml.ftl",
+        "NewArmsComponent/root/ReleaseAndroidManifest.xml.ftl",
+        "NewArmsComponent/root/build.gradle.ftl",
+        "NewArmsComponent/root/native-lib.cpp.ftl",
+        "NewArmsComponent/root/res/values/dimens.xml.ftl",
+        "NewArmsComponent/root/res/values/strings.xml.ftl",
+        "NewArmsComponent/root/res/values/styles.xml.ftl"
+      ]
+    },
+    {
+      "repo": "mozilla/testpilot",
+      "sha": "52a95193669f2efa20f9189bb14946c8b2ece832",
+      "paths": [
+        "locales/ar/app.ftl",
+        "locales/bs/experiments.ftl",
+        "locales/de/app.ftl",
+        "locales/en-US/experiments.ftl",
+        "locales/fa/app.ftl",
+        "locales/hsb/experiments.ftl",
+        "locales/ka/app.ftl",
+        "locales/nb-NO/experiments.ftl",
+        "locales/ro/app.ftl",
+        "locales/sq/experiments.ftl"
+      ]
+    },
+    {
+      "repo": "JessYanCoding/MVPArms-Module-Template",
+      "sha": "ebd27eb9d02b3c76662dbc861c7dd25cbc622045",
+      "paths": [
+        "NewArmsModule/dagger2_macros.ftl",
+        "NewArmsModule/recipe.xml.ftl",
+        "NewArmsModule/root/CMakeLists.txt.ftl",
+        "NewArmsModule/root/native-lib.cpp.ftl",
+        "NewArmsModule/root/res/values/dimens.xml.ftl",
+        "NewArmsModule/root/res/values/styles.xml.ftl",
+        "NewArmsModule/root/settings.gradle.ftl",
+        "NewArmsModule/root/src/app_package/Api.java.ftl",
+        "NewArmsModule/root/src/app_package/EventBusTags.java.ftl",
+        "NewArmsModule/root/src/app_package/GlobalConfiguration.java.ftl"
+      ]
+    }
   ]
 }
