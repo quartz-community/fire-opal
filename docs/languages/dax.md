@@ -51,17 +51,29 @@ Each planted alone in a copy of `dax.ts`, the parity suite run, the file restore
 | measure class without U+00A0                                      | character set  | caught     |
 | function: `\s*` before `(` only space, tab, `\n`                  | whitespace     | caught     |
 | string and quoted name share one memo                             | memo           | equivalent |
+| measure / column class without surrogates (U+D800–U+DFFF)         | character set  | caught     |
+| function: no `\b` before the name (`XSUM(` gives `SUM`)           | boundary       | caught     |
+| operator: `<=>` as `<=`                                           | optional group | caught     |
+| keyword: `ORDER\s*BY` / `START\s*AT`                              | quantifier     | caught     |
+| function: longest names never tried (window off by one)           | search window  | caught     |
+| comment: block close searched from the `*` (`/*/` closes)         | overlap        | caught     |
+| number: no `\b` after `\B\.\d+` (`.5a` gives `.5`)                | boundary       | caught     |
+| data-field: column accepted after a space (`'x' [a]`)             | adjacency      | caught     |
 
 The case-folding plant first survived: the only word starts it could affect are ASCII (they are
 found through an ASCII table), so it needed a keyword with an `i` after its first letter:
-`DEFİNE` and `defİne` were added. The shared memo is equivalent: memo entries are recorded at
+`DEFİNE` and `defİne` were added. The surrogate plant (a reviewer's) also first survived: no
+piece had a character outside the BMP. Without the `u` flag `\xA0-\uFFFF` is a range of UTF-16
+code units, surrogates included, so Prism gives `[😀]` as a measure and `'x'[😀]`, `t[a😀]` as
+data fields; pieces with an emoji and lone surrogates (in brackets, a comment, a string) were
+added. The shared memo is equivalent: memo entries are recorded at
 the position right after a doubled quote (the scan hops from quote pair to quote pair), and a
 position can't follow both a `""` and a `''`; scan starts (right after an opening quote) are
 never recorded (only positions after the 64th step are).
 
 ## Growth
 
-`scripts/growth.ts`: 0 of 614 inputs grow faster than 8x. The first run found one input family
+`scripts/growth.ts`: 0 of 627 inputs grow faster than 8x. The first run found one input family
 where ours was quadratic and Prism linear: quoted table names with columns (`'Sales'[Amount]`
 repeated: 19.6x for 4x the text). The data-field matcher looked for the next `[` after a word
 character through every `[` up to the end of the text on each call (every `[` there follows a
@@ -78,13 +90,16 @@ Probed by hand (best of three, ms; built package), mixing greedy and comment ope
 | `"--" `    | 3.2      | 12.9      | 141.4     | 3.2     | 2.1      | 8.9      |
 | `''"/*`    | 1.0      | 6.7       | 105.1     | 1.6     | 1.9      | 14.4     |
 | `'' "" /*` | 0.5      | 4.9       | 68.2      | 0.4     | 1.6      | 19.0     |
+| `"//" `    | 2.0      | 12.2      | 180.0     | 2.6     | 2.1      | 8.4      |
 | `x("/*`    | 0.9      | 7.3       | 90.2      | 0.4     | 2.2      | 5.3      |
 
 Prism is quadratic wherever unclosed `/*`s repeat (each is scanned to the end of the text by the
-comment regex) and on `"--" ` (a rematch cascade: each string swallows the line comment that
+comment regex) and on `"--" ` and `"//" ` (a rematch cascade: each string swallows the line comment that
 starts inside it). Ours finds `*/` and line ends by lookup and memoizes the quoted bodies
 (`dax-sq`, `dax-dq`), and is linear on all of them (checked further at 256k and 1M characters
-for `'' "" /*`, `''"/*`, `"/*`, `[a"`, `'[`: about 4x per 4x). Also probed, linear for both:
+for `'' "" /*`, `''"/*`, `"/*`, `[a"`, `'[`: about 4x per 4x; `"//" ` at 256k: Prism 3033 ms, ours
+64 ms). The spaced forms matter: without the space after the closing quote (`"--"`, `"//"`) the
+next string's opening quote directly follows, and Prism is linear. Also probed, linear for both:
 `"--"`, `"//"`, `'"--`, `"'--`, `x['`, `'a[b]`, `a[b]'`, `[a"`, `'[`, `"[a] `, `'--\n`,
 `"-- "`, `x.y.z`, `a[b`. The Prism-quadratic ones and the data-field fix are `growth()` cases in
 `test/parity/dax.test.ts`.
@@ -96,9 +111,17 @@ of calling a step per character, keyword and boolean skip whole words and try on
 first letter starts one of theirs, number and operator skip words, and function goes from `(`
 to `(` (a name must end right before one). Final speed line from `check-language`:
 
-    {"language":"dax","files":159,"chars":446051,"coldMs":{"ours":64.9,"prism":27.2},"warmMs":{"ours":16.6,"prism":11.6},"warmRatio":1.44}
+    {"language":"dax","files":159,"chars":446051,"coldMs":{"ours":69.6,"prism":30.3},"warmMs":{"ours":16.2,"prism":11},"warmRatio":1.47}
 
 (1.22 in the last run, `{"ours":18.9,"prism":15.5}` warm: the machine was busy.)
+
+Linear but far slower than Prism on long runs of quotes: `'` repeated, ours 15.8 ms at 256k
+characters (83 ms at 1M), Prism 0.3 ms; `"//"` repeated, ours 9.8 ms at 256k, Prism 0.3 ms.
+Prism's regex runs natively over the run once; ours steps through the quoted body pair by pair
+and records a memo entry per pair after the 64th step. Taking a whole run of doubled quotes in
+one step would make it quadratic instead: a start inside the run (the other parity, tried after
+a start fails) would scan the rest of the run again with nothing recorded on the way. Left as
+is: below the growth gate and not seen in real files.
 
 ## Corpus
 

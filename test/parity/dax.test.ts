@@ -22,5 +22,6 @@ describe("dax: linear on long repeated input", () => {
     "spaced doubled quotes before a block comment opener": "'' \"\" /*",
     // a rematch cascade: each string swallows the line comment that starts inside it
     "strings around a line comment opener, spaced": '"--" ',
+    "strings around a slash line comment opener, spaced": '"//" ',
   });
 });

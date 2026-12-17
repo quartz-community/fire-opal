@@ -86,6 +86,16 @@ export const PIECES = [
   "[[a]]",
   "[a",
   "a]",
+  // characters outside the BMP and lone surrogates: `\xA0-\uFFFF` without `u` takes every
+  // UTF-16 code unit from U+00A0 up, surrogates included
+  "😀",
+  "[😀]",
+  "'x'[😀]",
+  "t[a😀]",
+  "[\uD800]",
+  "x[\uDC00 a]",
+  "-- 😀\n",
+  '"😀"',
   // strings
   '"s"',
   '"a""b"',
