@@ -53,9 +53,17 @@ for (const unit of new Set(units)) {
   if (b < 5) continue; // too fast to tell
   const ratio = b / Math.max(a, 0.05);
   if (ratio < Number(thresholdArg)) continue;
-  // Prism with its hooks, as Obsidian runs it
-  const pa = time(() => prismTokens(small, language));
-  const pb = time(() => prismTokens(large, language));
+  // Prism with its hooks, as Obsidian runs it; it can throw where we don't (its stack overflows
+  // on deeply nested insides): reported as NaN, not a crash of the search
+  const prism = (text: string) => {
+    try {
+      return time(() => prismTokens(text, language));
+    } catch {
+      return NaN;
+    }
+  };
+  const pa = prism(small);
+  const pb = prism(large);
   results.push({ unit, ratio, ms: b, prismRatio: pb / Math.max(pa, 0.05), prismMs: pb });
 }
 results.sort((x, y) => y.ms - x.ms);
@@ -64,6 +72,6 @@ console.log(
 );
 for (const r of results.slice(0, 40)) {
   console.log(
-    `${JSON.stringify(r.unit).padEnd(40)} ours ${r.ratio.toFixed(1).padStart(5)}x ${r.ms.toFixed(0).padStart(5)} ms   Prism ${r.prismRatio.toFixed(1).padStart(5)}x ${r.prismMs.toFixed(0).padStart(5)} ms`,
+    `${JSON.stringify(r.unit).padEnd(40)} ours ${r.ratio.toFixed(1).padStart(5)}x ${r.ms.toFixed(0).padStart(5)} ms   ${Number.isNaN(r.prismMs) ? "Prism throws" : `Prism ${r.prismRatio.toFixed(1).padStart(5)}x ${r.prismMs.toFixed(0).padStart(5)} ms`}`,
   );
 }
