@@ -1,9 +1,17 @@
 // Avro IDL as Obsidian has it: prism-avro-idl.js (alias `avdl`; no other component changes it, no
 // hook). Token types in Obsidian's order.
 import { at, isDigit, isLineTerminator, isSpace, isWord, skipSpace } from "../core/chars";
-import type { Grammar, Matcher } from "../core/grammar";
+import type { Grammar, Match, Matcher } from "../core/grammar";
 import { literal, oneOf, words } from "../core/match";
-import { memo, memoized, nextBlockClose, nextLineEnd, nextOccurrence } from "../core/textindex";
+import {
+  indexOf,
+  memo,
+  memoized,
+  nextBlockClose,
+  nextLineEnd,
+  nextOccurrence,
+  type TextIndex,
+} from "../core/textindex";
 import type { LanguageDefinition } from "./definition";
 
 /** The earlier of two positions from searches that give -1 for none. */
@@ -16,8 +24,11 @@ const nextBreak = (text: string, p: number) =>
 /** `[$\w]` */
 const isIdChar = (c: number) => c === 0x24 || isWord(c);
 
-/** `\/\/.*|\/\*[\s\S]*?\*\/`: the first `/` where either holds (a block needs its `*\/`). */
-const comment: Matcher = (text, from) => {
+/**
+ * `\/\/.*|\/\*[\s\S]*?\*\/` by searching: the first `/` where either holds (a block needs its
+ * `*\/`).
+ */
+function searchComment(text: string, from: number): Match | null {
   const next = (q: number) => first(nextOccurrence(text, "//", q), nextOccurrence(text, "/*", q));
   for (let q = next(from); q >= 0; q = next(q + 1)) {
     if (text.charCodeAt(q + 1) === 0x2f) return { index: q, length: nextLineEnd(text, q + 2) - q };
@@ -28,6 +39,77 @@ const comment: Matcher = (text, from) => {
     return line < 0 ? null : { index: line, length: nextLineEnd(text, line + 2) - line };
   }
   return null;
+}
+
+/**
+ * Per text: where the comment found from each position starts (-1: none), and its end there. A
+ * comment's start and end depend only on the position searched from, and Prism's rematches
+ * search for comments again after every string or backtick name that swallows one (`"/*\/*`
+ * repeated: O(n²) searches, as in Prism), so after a few searches in a long text a table answers
+ * them. Kept on the text's index, so it goes when the tokenize ends.
+ */
+interface CommentTable {
+  /** Searches so far, while there is no table. */
+  calls: number;
+  start?: Int32Array;
+  end?: Int32Array;
+}
+const COMMENTS = Symbol("avro-idl comments");
+type Indexed = TextIndex & { [COMMENTS]?: CommentTable };
+
+/** Searches in one text before its table is built (most texts have a few comments). */
+const TABLE_AFTER = 64;
+
+function commentTable(text: string): CommentTable | undefined {
+  const index = indexOf(text) as Indexed | undefined;
+  if (!index) return undefined;
+  let t = index[COMMENTS];
+  if (!t) index[COMMENTS] = t = { calls: 0 };
+  if (!t.start && ++t.calls > TABLE_AFTER) {
+    // one pass backwards: the next line terminator, `*/` and comment start after each position
+    const n = text.length;
+    const start = new Int32Array(n + 1).fill(-1);
+    const end = new Int32Array(n + 1);
+    let lineEnd = n;
+    let close = -1;
+    /** The `*\/` after `close` (for a `/*` just before `close`: `/*\/` is unclosed). */
+    let after = -1;
+    let next = -1;
+    for (let i = n - 1; i >= 0; i--) {
+      const c = text.charCodeAt(i);
+      if (isLineTerminator(c)) lineEnd = i;
+      else if (c === 0x2a && text.charCodeAt(i + 1) === 0x2f) {
+        after = close;
+        close = i;
+      } else if (c === 0x2f) {
+        const d = text.charCodeAt(i + 1);
+        if (d === 0x2f) {
+          // `.*` from i + 2: a line terminator at i + 1 isn't possible (it is a `/`)
+          next = i;
+          end[i] = lineEnd;
+        } else if (d === 0x2a) {
+          // the `*/` must start at i + 2 or later (`/*/` is unclosed)
+          const e = close === i + 1 ? after : close;
+          if (e >= 0) {
+            next = i;
+            end[i] = e + 2;
+          }
+        }
+      }
+      start[i] = next;
+    }
+    t.start = start;
+    t.end = end;
+  }
+  return t;
+}
+
+/** `\/\/.*|\/\*[\s\S]*?\*\/`: by table in a long text searched often, else by searching. */
+const comment: Matcher = (text, from) => {
+  const t = commentTable(text);
+  if (!t?.start) return searchComment(text, from);
+  const q = t.start[from] ?? -1;
+  return q < 0 ? null : { index: q, length: t.end![q]! - q };
 };
 
 /**
@@ -52,8 +134,9 @@ function stringEnd(text: string, k: number): number {
 /** `(^|[^\\])"(?:[^\r\n"\\]|\\.)*"` */
 const string: Matcher = (text, from) => {
   for (let q = nextOccurrence(text, '"', from); q >= 0; q = nextOccurrence(text, '"', q + 1)) {
-    // the lookbehind starts at the search start or later: `^` only when the search starts at 0
-    if (q === 0 ? from !== 0 : q - 1 < from || text.charCodeAt(q - 1) === 0x5c) continue;
+    // the lookbehind starts at the search start or later; a quote at 0 is found only from 0,
+    // where `^` holds
+    if (q > 0 && (q - 1 < from || text.charCodeAt(q - 1) === 0x5c)) continue;
     const end = stringEnd(text, q + 1);
     if (end >= 0) return { index: q, length: end - q };
   }
