@@ -148,6 +148,7 @@ import { definition as lang_regex } from "./regex";
 import { definition as lang_rego } from "./rego";
 import { definition as lang_renpy } from "./renpy";
 import { definition as lang_rescript } from "./rescript";
+import { definition as lang_rest } from "./rest";
 import { definition as lang_rip } from "./rip";
 import { definition as lang_roboconf } from "./roboconf";
 import { definition as lang_robotframework } from "./robotframework";
@@ -412,6 +413,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["rego"], definition: lang_rego },
   { names: ["renpy", "rpy"], definition: lang_renpy },
   { names: ["rescript", "res"], definition: lang_rescript },
+  { names: ["rest"], definition: lang_rest },
   { names: ["rip"], definition: lang_rip },
   { names: ["roboconf"], definition: lang_roboconf },
   { names: ["robotframework", "robot"], definition: lang_robotframework },
