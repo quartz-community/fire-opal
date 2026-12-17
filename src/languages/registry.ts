@@ -10,6 +10,7 @@ import { definition as lang_autohotkey } from "./autohotkey";
 import { definition as lang_awk } from "./awk";
 import { definition as lang_bash } from "./bash";
 import { definition as lang_batch } from "./batch";
+import { definition as lang_bicep } from "./bicep";
 import { definition as lang_clike } from "./clike";
 import { definition as lang_clojure } from "./clojure";
 import { definition as lang_cmake } from "./cmake";
@@ -137,6 +138,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["awk", "gawk"], definition: lang_awk },
   { names: ["bash", "sh", "shell"], definition: lang_bash },
   { names: ["batch"], definition: lang_batch },
+  { names: ["bicep"], definition: lang_bicep },
   { names: ["clike"], definition: lang_clike },
   { names: ["clojure"], definition: lang_clojure },
   { names: ["cmake"], definition: lang_cmake },
