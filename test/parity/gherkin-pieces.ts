@@ -206,6 +206,12 @@ export const PIECES = [
   ...LINE_BREAKS.map((b) => b + "|"),
   ...LINE_BREAKS.map((b) => b + "| a | b |"),
   ...LINE_BREAKS.map((b) => b + "|a|<b>|"),
+  // a lone row, then an empty line, then a table of two or more rows: the search for the next
+  // table resumes at the lone row's own line break
+  ...["\n", "\r", "\r\n"].map((b) => b + "|a|" + b + b + "|b|" + b + "|c|"),
+  ...["\n", "\r", "\r\n"].map((b) => b + "|a|" + b + b + "|b|" + b + "|c|" + b + "|d|" + b),
+  "x\n|a|\n\n|b|\n|c|\n",
+  "\n|a|\r\r\n|b|\n|c|",
   ...LINE_BREAKS.map((b) => b + "# comment"),
   ...LINE_BREAKS.map((b) => b + "@tag"),
   ...KEYWORDS,

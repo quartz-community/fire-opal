@@ -50,20 +50,28 @@ character). None of the three regexes has the `i` flag: keywords are case-sensit
 
 Each planted alone (from a saved copy, restored with `cp`):
 
-| Bug                                                                             | Caught by                                                           |
-| ------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| a row's second pipe right after the first (`.+` backtracking: `\|\|` is no row) | `table-body[0]`, `table-head[0]`, random input (all three kinds)    |
-| `comment`/`tag`'s line start may lie before `from` (lookbehind edge)            | `comment[0]`, `tag[0]`                                              |
-| an escape may take U+2028 (escape rule)                                         | `string[0]`, random input (all three kinds), after adding pieces    |
-| a string not ended by CR                                                        | `string[0]`, random input (all three kinds)                         |
-| keywords matched ignoring case (case folding: no `i` flag)                      | `feature[0]`, `atrule[0]`, random input, real files                 |
-| a table row ends at CR/LF only, not U+2028 (line-terminator rule for `.`)       | `table-body[0]`, `table-head[0]`, random input (all three kinds)    |
-| a feature description's CRLF taken as CR, then an empty line                    | `feature[0]`, random input (all three kinds), real files            |
-| feature `important` with `*` instead of `+`                                     | `feature[0] > important[0]`, random input, real files               |
-| one memo for both quote kinds (long texts only)                                 | random input (all kinds), after adding long string-body pieces      |
-| the string scans memoized per fragment instead of on the whole text             | growth tests (`\'"a" ` and `\"'a' ` repeated)                       |
-| CR searched with `indexOf` instead of by lookup                                 | not caught (see Growth: shows only at ~1M characters)               |
-| `outline` searches the next `>` again for every `<`                             | not caught: equivalent (a `<` with no `>` after it ends the search) |
+| Bug                                                                             | Caught by                                                            |
+| ------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| a row's second pipe right after the first (`.+` backtracking: `\|\|` is no row) | `table-body[0]`, `table-head[0]`, random input (all three kinds)     |
+| `comment`/`tag`'s line start may lie before `from` (lookbehind edge)            | `comment[0]`, `tag[0]`                                               |
+| an escape may take U+2028 (escape rule)                                         | `string[0]`, random input (all three kinds), after adding pieces     |
+| a string not ended by CR                                                        | `string[0]`, random input (all three kinds)                          |
+| keywords matched ignoring case (case folding: no `i` flag)                      | `feature[0]`, `atrule[0]`, random input, real files                  |
+| a table row ends at CR/LF only, not U+2028 (line-terminator rule for `.`)       | `table-body[0]`, `table-head[0]`, random input (all three kinds)     |
+| a feature description's CRLF taken as CR, then an empty line                    | `feature[0]`, random input (all three kinds), real files             |
+| feature `important` with `*` instead of `+`                                     | `feature[0] > important[0]`, random input, real files                |
+| one memo for both quote kinds (long texts only)                                 | random input (all kinds), after adding long string-body pieces       |
+| the string scans memoized per fragment instead of on the whole text             | growth tests (`\'"a" ` and `\"'a' ` repeated)                        |
+| CR searched with `indexOf` instead of by lookup                                 | not caught (see Growth: shows only at ~1M characters)                |
+| `outline` searches the next `>` again for every `<`                             | not caught: equivalent (a `<` with no `>` after it ends the search)  |
+| `tableBody` resumes after a lone row at `head + 1` instead of `head`            | `table-body[0]`, random input (all three kinds), after adding pieces |
+
+The `tableBody` plant (from the review) first survived too: after a lone row (a row whose next
+line is no row), skipping the line break at its end misses a table that starts on the very next
+line, so the first row of a table right after one empty line became a lookbehind and its second
+row another `table-head`. Neither the fuzz texts nor the corpus had a one-row table, an empty
+line, then a table of two or more rows; pieces such as `\n|a|\n\n|b|\n|c|` (with CR and CRLF)
+catch it now.
 
 The escape plant first survived: `\` followed by U+2028 inside a string never occurred in the
 fuzz texts (the whitespace mutation rarely puts U+2028 right after a backslash). Pieces with `\`
@@ -73,7 +81,7 @@ each kind, closed and not, with the other kind's quotes in them, catch it.
 
 ## Growth
 
-`check-language`'s growth search: 0 of 998 inputs grow faster than 8x.
+`check-language`'s growth search: 0 of 1006 inputs grow faster than 8x.
 
 Before the final version it reported 12 inputs (line-per-construct units such as `\nFeature:`,
 `\n  Then `, `\r| a | b |`). Two causes, both fixed:
@@ -103,6 +111,19 @@ Units probed by hand at 4k / 16k / 64k characters (ms, best of 3, ours / Prism):
 | `\n\|a\|`             | 0.8 / 1.5  | 4.0 / 1.7   | 17.0 / 11.4   |
 | `\nFeature:a\n`       | 1.1 / 1.7  | 3.0 / 1.9   | 9.4 / 12.9    |
 | `\n  Given 'a`        | 0.5 / 0.1  | 2.0 / 0.9   | 7.8 / 3.8     |
+| `"\` (one line)       | 2.9 / 4.9  | 8.9 / 82.2  | 33.4 / 1515.7 |
+| `'\` (one line)       | 2.1 / 5.5  | 8.9 / 88.0  | 41.3 / 1453.0 |
+| `\n\|<\|`             | 1.5 / 3.1  | 2.0 / 35.8  | 12.5 / 589.0  |
+| `\n\| <a \|`          | 0.2 / 1.5  | 0.9 / 20.9  | 9.2 / 322.5   |
+| `Feature:x\n` + `a`×n | 0.2 / 12.6 | 0.1 / 197.9 | 0.3 / 3443.3  |
+
+(`'\'`, with its closing quote, is linear in Prism; `'\` and `"\` without it are not: the
+escape takes the next quote, so each string scans to the line's end and fails, and the fragment
+after the quote starts with the next one.) The last five rows came from the review: Prism is
+quadratic on them too, ours linear (the review also measured 256k and 1M). In `Feature:x\n` + `a`×n the cost is
+in the feature's inside grammar: `keyword` (`[^:\r\n]+:`) scans the colon-less description line
+from every position of it. They are growth cases as well (the description line as a test of its
+own, since it is one feature and not a repeated unit).
 
 Prism is quadratic on the first four (there are no rematches in this grammar: these are its
 regexes scanning past their match again on every fragment): an unclosed `'` scans to the line's
