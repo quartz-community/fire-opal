@@ -24992,5 +24992,790 @@
         "views/static_i18n/integrations/es.haml"
       ]
     }
+  ],
+  "powerquery": [
+    {
+      "repo": "KiaraGrouwstra/pquery",
+      "sha": "b3ed8da2f12e2a261333809260acb047081fc254",
+      "paths": [
+        "ByD.GetReportData.pq",
+        "Date.StartOfCurrentYear.pq",
+        "F.pq",
+        "List.Dates.R12MExcCurMonth.pq",
+        "List.RemoveErrorsV2.pq",
+        "M.UDFs.pq",
+        "Record.Transform.pq",
+        "Table.ExpandTablesRecursive.pq",
+        "Text.AsciiOnly.pq",
+        "Text.PowerTrim.pq"
+      ]
+    },
+    {
+      "repo": "CreativeDataEU/PowerBITrinoConnector",
+      "sha": "910dda9edf9fa9b68de9e5210c799cada97657e7",
+      "paths": ["Trino/Trino.pq", "Trino/Trino.query.pq"]
+    },
+    {
+      "repo": "motherduckdb/duckdb-power-query-connector",
+      "sha": "e6161e6388903b7186435da2751f20010ad19086",
+      "paths": [
+        "DuckDB.pq",
+        "DuckDB.query.pq",
+        "test/native_query.query.pq",
+        "test/no_token.query.pq",
+        "test/smoke.query.pq"
+      ]
+    },
+    {
+      "repo": "ClickHouse/power-bi-clickhouse",
+      "sha": "e46bf7b30ec86452d1129added17376198751d35",
+      "paths": [
+        "ClickHouseConnector.pq",
+        "ClickHouseConnector.query.pq",
+        "tests/ConnectorConfigs/ClickHouse/ParameterQueries/ClickHouse.parameterquery.pq"
+      ]
+    },
+    {
+      "repo": "wanderleihuttel/powerbi",
+      "sha": "ca57fe2d0acf663c0c98bac10a6b82bcd4279135",
+      "paths": [
+        "PowerQuery/CoalesceOperator.pq",
+        "PowerQuery/DividirTextoECriarColunasDinamicamente.pq",
+        "PowerQuery/Join_TableSelectRows.pq",
+        "PowerQuery/RenomearColunas.pq",
+        "PowerQuery/dCalendario.pq",
+        "PowerQuery/dimDate2_enUS.pq",
+        "PowerQuery/fnIsNumber.pq",
+        "PowerQuery/fxDeslocRows.pq",
+        "PowerQuery/fxTextReplace.pq",
+        "PowerQuery/pqConsultaSedex.pq"
+      ]
+    },
+    {
+      "repo": "blackbaud/powerbi-connector",
+      "sha": "de8a4e95de8b40d8863388ce8f9c1a7ed74e486f",
+      "paths": ["Blackbaud/Blackbaud.query.pq"]
+    },
+    {
+      "repo": "kerski/powerquery-connector-pbi-rest-api-commercial",
+      "sha": "954e0a46d8386b95a827896c60ce6bc245f7713c",
+      "paths": [
+        "PBIRESTAPIComm.tests.apps.query.pq",
+        "PBIRESTAPIComm.tests.arrow.helpers.query.pq",
+        "PBIRESTAPIComm.tests.connector.proof.query.pq",
+        "PBIRESTAPIComm.tests.dataflows.query.pq",
+        "PBIRESTAPIComm.tests.datasets.parity.query.pq",
+        "PBIRESTAPIComm.tests.groups.query.pq",
+        "PBIRESTAPIComm.tests.multievaluate.heterogeneous.query.pq",
+        "PBIRESTAPIComm.tests.pipelines.query.pq",
+        "PBIRESTAPIComm.tests.reports.query.pq",
+        "PBIRESTAPIComm.tests.showdata.query.pq"
+      ]
+    },
+    {
+      "repo": "Hugoberry/powerquery-driverless",
+      "sha": "ae596456026a64369143de8adbe389fd31c5ba46",
+      "paths": [
+        "access/AccessReader.Database.pq",
+        "evtx/Evtx.Document.pq",
+        "stata/Stata.Document.pq",
+        "tests/perf/queries/dbf-bulk.query.pq",
+        "tests/perf/queries/spss-bulk.query.pq",
+        "tests/perf/queries/stata-data.query.pq",
+        "tests/queries/avro/scalars-snappy.query.pq",
+        "tests/queries/evtx/multichunk.query.pq",
+        "tests/queries/spss/types-zsav.query.pq",
+        "tests/queries/stata/types118.query.pq"
+      ]
+    },
+    {
+      "repo": "OscarValerock/Clockify-PowerBI",
+      "sha": "ccb3e689c24d78dbae4384ad9d570c5f6a8f60b0",
+      "paths": ["Clockify/Clockify.pq", "Clockify/Clockify.query.pq"]
+    },
+    {
+      "repo": "Hugoberry/PowerQueryDecompiler",
+      "sha": "f97e46a2c8beecbacc8c05d2362e70139d0e72f6",
+      "paths": [
+        "AST.pq",
+        "AST2json.pq",
+        "Decompile.pq",
+        "Decompiler/Decompiler/Decompiler.pq",
+        "Decompiler/Decompiler/Decompiler.query.pq",
+        "Decompiler/Decompiler/Diagnostics.pq",
+        "Decompiler/Decompiler/RowExpression.From.pq",
+        "Expression.pq",
+        "FunctionSignature.pq",
+        "Test.pq"
+      ]
+    },
+    {
+      "repo": "m-dekorte/melissa-de-korte-youtube-resources",
+      "sha": "1b1bf11e9800e85392e5e8a748589fa2a3d1becf",
+      "paths": [
+        "examples/m-code/extractDigitSequence.pq",
+        "examples/m-code/isLower.pq",
+        "examples/m-code/isUpper.pq",
+        "videos/0001 each explained/01-Syntax.pq",
+        "videos/0001 each explained/02-SelectRows.pq",
+        "videos/0001 each explained/03-Select.pq",
+        "videos/0001 each explained/04-Select2.pq",
+        "videos/0001 each explained/05-SelectRows2.pq",
+        "videos/0002 fixed width/01-FileLocation.pq",
+        "videos/0002 fixed width/02-RAW_DATA.pq"
+      ]
+    },
+    {
+      "repo": "exasol/powerbi-exasol",
+      "sha": "393502ba86055ba9a991d5961dc559dd41860e00",
+      "paths": [
+        "Exasol/Exasol.pq",
+        "UIAutomationTests/QueryPqFiles/DSN/DSN6.query.pq",
+        "UIAutomationTests/QueryPqFiles/GetCellType.query.pq",
+        "UIAutomationTests/QueryPqFiles/OdbcQueryGetTableSchema.query.pq",
+        "tests/TestSuites/Standard/Datatypes/AddColumnSpecialCharacters.query.pq",
+        "tests/TestSuites/Standard/Datatypes/Sort.query.pq",
+        "tests/TestSuites/Standard/Date/DateFunctions_over_Datetime_2b.query.pq",
+        "tests/TestSuites/Standard/Functions/Count.query.pq",
+        "tests/TestSuites/Standard/Functions/FoldListSum.query.pq",
+        "tests/TestSuites/Standard/Math/NumberFunctions.query.pq"
+      ]
+    },
+    {
+      "repo": "gizmodata/gizmosql-powerbi-connector",
+      "sha": "8365c7b831c8324d3233334bc57b73135a2cc465",
+      "paths": [
+        "GizmoSQL.pq",
+        "GizmoSQL.query.pq",
+        "tests/Aggregation.query.pq",
+        "tests/ColumnSelection.query.pq",
+        "tests/DataTypes.query.pq",
+        "tests/Filtering.query.pq",
+        "tests/Navigation.query.pq",
+        "tests/Relationships.query.pq",
+        "tests/RowCount.query.pq",
+        "tests/Sorting.query.pq"
+      ]
+    },
+    {
+      "repo": "kerski/powerquery-connector-pbi-rest-api-usgovdod",
+      "sha": "687618904adee52130c758bc2f89263d857b034d",
+      "paths": ["powerquery-connector-pbi-rest-api-usgovdod.query.pq"]
+    },
+    {
+      "repo": "cbaragao/PQ-Shared-Library",
+      "sha": "abcc5b2f4610a42006b13f1ad5d483cda1befe49",
+      "paths": [
+        "functions/DateTime/ConvertToRoundedDateTime.pq",
+        "functions/Math/TestBenford.pq",
+        "functions/String/RemoveChars.pq",
+        "functions/Tbl/GetKeyCandidates.pq",
+        "functions/UX/GetMedianAspectRatio.pq",
+        "functions/Utils/SelectDynamicList.pq",
+        "tests/Math/NewRandomNumbers.query.pq",
+        "tests/String/GetFileText.query.pq",
+        "tests/Tbl/GetKeyCandidates.query.pq",
+        "tests/UX/GetMedianAspectRatio.query.pq"
+      ]
+    }
+  ],
+  "kusto": [
+    {
+      "repo": "ibondarenko1/azure-sentinel-detection-engineering",
+      "sha": "bf1e2e8e141db19069b00e5b6814ccb765ea7d77",
+      "paths": [
+        "kql/detections/DET-001.kql",
+        "kql/detections/DET-002.kql",
+        "kql/detections/DET-003.kql",
+        "kql/detections/DET-004.kql",
+        "kql/detections/DET-005.kql",
+        "kql/detections/DET-006.kql",
+        "kql/detections/DET-007.kql",
+        "kql/detections/DET-008.kql",
+        "kql/detections/DET-009.kql",
+        "kql/detections/DET-010.kql"
+      ]
+    },
+    {
+      "repo": "nocticdr/azure-resource-graph-explorer-queries",
+      "sha": "620eea55751ac29b0c6f93f0d2d30f4719b0e23b",
+      "paths": [
+        "get-subnet-used-space.csl",
+        "get-vm-sqliaas_extension-disabled.csl",
+        "get-vm-with-windows_hybrid_benefit-disabled.csl",
+        "get-vmss-vm-non_hdd_disks.csl",
+        "sum-disk-storage.csl",
+        "total-snapshot-size.csl",
+        "total-vmss-vm-inventory-by-type-sum.csl",
+        "total-vmss-vm-inventory-by-type.csl"
+      ]
+    },
+    {
+      "repo": "seanpm2001/SNU_2D_ProgrammingTools_IDE_Kusto",
+      "sha": "0742407bd852ae4f79b4772a36cdfda1ec5301ae",
+      "paths": [
+        "LICENSE-GPL.csl",
+        "LICENSE-GPL3.csl",
+        "LICENSE.csl",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.csl",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.csl",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.csl",
+        "OldVersions/LICENSE/GPL3/README.csl"
+      ]
+    },
+    {
+      "repo": "seanpm2001/Learn-Kusto",
+      "sha": "412f17be81b6ef3ebf9a5a0a6dc3ac1ae769a22d",
+      "paths": [
+        "LICENSE-GPL.csl",
+        "LICENSE-GPL3.csl",
+        "LICENSE.csl",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.csl",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.csl",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.csl",
+        "OldVersions/LICENSE/GPL3/README.csl"
+      ]
+    },
+    {
+      "repo": "seanpm2001/Bliss_Browser_Kusto",
+      "sha": "6ffab37498509807b729699a072dfdd244fa3873",
+      "paths": [
+        "LICENSE-GPL.csl",
+        "LICENSE-GPL3.csl",
+        "LICENSE.csl",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.csl",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.csl",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.csl",
+        "OldVersions/LICENSE/GPL3/README.csl"
+      ]
+    },
+    {
+      "repo": "TheHiddenOwl/Defender-Advanced-Hunting-Queries",
+      "sha": "84a677fe3382f0ff7f42b45015c008a42712d807",
+      "paths": [
+        "01-InitialAccess/T1078-AnonymousIPSignIn.kql",
+        "02-Execution/T1059-PowerShellEncodedHidden.kql",
+        "03-Persistence/T1547-RegistryRunKeys.kql",
+        "05-DefenseEvasion/T1070-ClearWindowsEventLogs.kql",
+        "05-DefenseEvasion/T1564-GhostTree-Query4.kql",
+        "07-Discovery/T1046-InternalPortScanning.kql",
+        "08-LateralMovement/T1047-WmiLateralMovement.kql",
+        "10-CommandAndControl/T1071-DNSBeaconing.kql",
+        "11-Exfiltration/T1567-LargeCloudExfiltration.kql",
+        "DFIR/EntraID-SignInsByCompromisedAccount.kql"
+      ]
+    },
+    {
+      "repo": "JMeisels/Security-Research-and-Engineering",
+      "sha": "d342b344f62742b45318805855c1f83bb70c3548",
+      "paths": [
+        "002-Hunts/twill-typhoon-persistence-hunt/original-hunt.kql",
+        "002-Hunts/twill-typhoon-persistence-hunt/scheduled-task-persistence.kql"
+      ]
+    },
+    {
+      "repo": "aosabook/500lines",
+      "sha": "fba689d101eb5600f5c8f4d7fd79912498e950e2",
+      "paths": [
+        "minutiae/pdf/ieee-with-url.csl",
+        "minutiae/pdf/ieee.csl",
+        "tex/ieee-with-url.csl",
+        "tex/ieee.csl"
+      ]
+    },
+    {
+      "repo": "teaxyz/white-paper",
+      "sha": "eee77661fc078d595c3fbfbb0a42785fb44f7dd5",
+      "paths": ["tea.csl"]
+    },
+    {
+      "repo": "yangkky/Machine-learning-for-proteins",
+      "sha": "4afcaab06caeae1dbc8b976148f8fe48fab1d4ae",
+      "paths": ["style.csl"]
+    },
+    {
+      "repo": "citation-style-language/styles",
+      "sha": "5ab74ab5f743620ff84c46b5648aa358b701bd96",
+      "paths": [
+        "academy-of-management-perspectives.csl",
+        "dependent/annual-review-of-marine-science.csl",
+        "dependent/cognitive-neuropsychiatry.csl",
+        "dependent/fermentation.csl",
+        "dependent/international-journal-of-law-and-psychiatry.csl",
+        "dependent/journal-of-nonlinear-science.csl",
+        "dependent/neurobiology-of-aging.csl",
+        "dependent/scientia-horticulturae.csl",
+        "digital-humanities-im-deutschsprachigen-raum.csl",
+        "midwestern-baptist-theological-seminary.csl"
+      ]
+    },
+    {
+      "repo": "rod-trent/SentinelKQL",
+      "sha": "87a82b94253370e962b907a1a7a2674a6d8b1758",
+      "paths": [
+        "AMAAgent.kql",
+        "AzureServiceIPs.kql",
+        "Defender_Tampering.kql",
+        "IncidentURL.kql",
+        "MITRE_JSON_Parser.kql",
+        "Overview_Page/Automation/Actions performed.kql",
+        "Overview_Page/Data/Unhealthy connectors.kql",
+        "Overview_Page/Incidents/Mean time to close.kql",
+        "StoppedServices.kql",
+        "UEBAEstimate.kql"
+      ]
+    },
+    {
+      "repo": "timothywarner/az500",
+      "sha": "6902b2fec1d2107d95b532d19ffbda4caf257665",
+      "paths": ["code-samples/kusto/kusto.kql", "kusto.kql", "templates/generative-ai/kusto.kql"]
+    },
+    {
+      "repo": "eshlomo1/Microsoft-Sentinel-SecOps",
+      "sha": "e8470db5c6cf8a3e84080a89453107980be5c66e",
+      "paths": [
+        "AAD-IR/AAD-CA-Policy-Changes.kql",
+        "AAD-IR/Azure-AD-failed-logon-attempts.kql",
+        "AAD-IR/Check-Disable-Account.kql",
+        "AAD-IR/Office-Activity-Location-Match.kql",
+        "AAD-IR/Suspicious-Logon-Detection-DC's.kql",
+        "AD/ActiveDirectoryPermissionChanges.kql",
+        "CommunityPost/Count number of failed authentication 4625.kql",
+        "Cost/Cost_By_Billable.kql",
+        "Cost/cost-eps-1.kql",
+        "Hunting/EntraIDAccess.kql"
+      ]
+    },
+    {
+      "repo": "urcuqui/WhiteHat",
+      "sha": "ae82fcc2ba4eb190937273329ad0f42104a66f17",
+      "paths": ["kql/ex1.kql", "kql/ex2.kql", "kql/help.Samples.kql"]
+    },
+    {
+      "repo": "Azure/ADX-in-a-Day",
+      "sha": "7ccc7a0a89c8217a26261b5500b39ef260956fc9",
+      "paths": ["assets/spoiler/RLS.kql", "assets/spoiler/lab1.kql", "assets/spoiler/lab2.kql"]
+    },
+    {
+      "repo": "microsoft/K2Bridge",
+      "sha": "20dd6f5c8d919f62a62392949ab0442c85cfbdea",
+      "paths": [".devcontainer/adx/table.kql", "docs/tables.kql"]
+    },
+    {
+      "repo": "OluOlus/guardduty-sentinel-integration",
+      "sha": "c8c0589fbdeea8d649f20c9a7994d17e8d103007",
+      "paths": [
+        "kql/AWSGuardDuty_ASIMNetworkSession.kql",
+        "kql/AWSGuardDuty_Config.kql",
+        "kql/AWSGuardDuty_EKS.kql",
+        "kql/AWSGuardDuty_IAM.kql",
+        "kql/AWSGuardDuty_Main.kql",
+        "kql/AWSGuardDuty_Malware.kql",
+        "kql/AWSGuardDuty_Network.kql",
+        "kql/AWSGuardDuty_RDS.kql",
+        "kql/AWSGuardDuty_S3.kql",
+        "kql/AWSGuardDuty_Schema.kql"
+      ]
+    },
+    {
+      "repo": "SlimKQL/Detections.AI",
+      "sha": "77dcda37e13a4e7c3975ff2c785c6e4057b49fbe",
+      "paths": [
+        "KQL/CVE-2026-26119-Privilege-Escalation-in-Windows-Admin-Center.kql",
+        "KQL/axios-compromise-detection-via-3rd-party.kql",
+        "KQL/cve-2026-31431-copyfail.kql",
+        "KQL/detect-77-evil-twin-open-vsx-extensions.kql",
+        "KQL/detecting-ntlm-leakage-in-windows-search.kql",
+        "KQL/forg365-phaas-detection-using-silent-push.kql",
+        "KQL/hunting-novacookies-campaign.kql",
+        "KQL/m365-connector-for-claude-detection.kql",
+        "KQL/oauth-ms-phish-targeting-docusign-users.kql",
+        "KQL/rise-in-kali365-de-domains.kql"
+      ]
+    },
+    {
+      "repo": "microsoft/FabricRTA-in-a-Day",
+      "sha": "6a7adf16c38f027f91774d1837eb3c2fdc81969c",
+      "paths": [
+        "assets/Lab1.kql",
+        "assets/Lab2.kql",
+        "assets/Lab3.kql",
+        "assets/more/RLS.kql",
+        "assets/spoiler/lab1.kql",
+        "assets/spoiler/lab2.kql"
+      ]
+    },
+    {
+      "repo": "daltskin/VSCode_SysML_Extension",
+      "sha": "7ebe83c49069b3e9bf99d02247df8f6c1437248d",
+      "paths": ["infra/app-events.kql"]
+    },
+    {
+      "repo": "0xAnalyst/DefenderATPQueries",
+      "sha": "2bf6c800508ddc2c291bce026b3fb53916a31f0b",
+      "paths": [
+        "C2/C2IntelFeedsIPs.KQL",
+        "C2/SuspiciousNSLookup.kql",
+        "Defense Evasion/ADSRootProcessCreation.kql",
+        "Execution/CSCSuspiciousExecutions.kql",
+        "Execution/OneNoteZeroday.kql",
+        "Execution/WMISBMExec.KQL",
+        "Exfiltration/Rclone/RcloneMSThreatReport.kql",
+        "Linux/XclipExecutions.kql",
+        "MacOS/tempexecutions.kql",
+        "Privilege Escalation/UAC/ChangePKSLUITampering.kql"
+      ]
+    },
+    {
+      "repo": "erjosito/azcli",
+      "sha": "b6401f622b0bf43db29981d2f367e253e4c9dcbe",
+      "paths": ["flowlogs.kql"]
+    },
+    {
+      "repo": "CyberAutomationX/SecureAzCloud-Scripts",
+      "sha": "2017bbfc06e811d36732e5d8b602e1eee2f09f2c",
+      "paths": [
+        "KQL/AI API Abuse.kql",
+        "KQL/AI Brand Domain Mismatch in Email.kql",
+        "KQL/AI Themed Email from Bulk Sender.kql",
+        "KQL/Agentic Sign-in to AI App from High Risk Session.kql",
+        "KQL/Azure OpenAI Request Failures Spike.kql",
+        "KQL/Cloud AI App Access from Rare ISP.kql",
+        "KQL/First Time User to Unsanctioned AI App.kql",
+        "KQL/OAuth App Granted High Risk Permissions with AI Keywords.kql",
+        "KQL/Proxy Burst to Multiple AI Domains.kql",
+        "KQL/Risky Sign-in to AI App.kql"
+      ]
+    },
+    {
+      "repo": "EEN421/KQL-Queries",
+      "sha": "e888f6a46ae610e4a5be542b9f6bd310908e97fb",
+      "paths": [
+        "'Sort' function result comparison.kql",
+        "External eMail Accounts Synced to Outlook used to Send Attachments.kql",
+        "Top 10 Security Events with Cost (Enhanced).kql",
+        "Which EventID fires the most in a month?.kql"
+      ]
+    }
+  ],
+  "cypher": [
+    {
+      "repo": "harblaith7/Neo4j-Crash-Course",
+      "sha": "81e4e6d65421393c2eaa418616d4396477e24d34",
+      "paths": [
+        "01-initial-data.cypher",
+        "02-query.cypher",
+        "03-delete.cypher",
+        "04-create.cypher",
+        "05-update.cypher"
+      ]
+    },
+    {
+      "repo": "mdhabibi/one-graph-two-worlds",
+      "sha": "51988d6e76195f2e38b061caf73d43facc4e5c64",
+      "paths": [
+        "lab/catalog.cypher",
+        "lab/practice_queries.cypher",
+        "lab/queries.cypher",
+        "research/equivalence/source/catalog.cypher",
+        "research/equivalence/source/queries.cypher"
+      ]
+    },
+    {
+      "repo": "amberzovitis/GraphKer",
+      "sha": "aa52a8559ed0200726badbb35530cc8783514d1b",
+      "paths": [
+        "CypherScripts/CAPECs.cypher",
+        "CypherScripts/CAPECs_attack.cypher",
+        "CypherScripts/CAPECs_category.cypher",
+        "CypherScripts/CAPECs_reference.cypher",
+        "CypherScripts/CAPECs_view.cypher",
+        "CypherScripts/CPEs.cypher",
+        "CypherScripts/CVEs.cypher",
+        "CypherScripts/CWEs.cypher",
+        "CypherScripts/CWEs_category.cypher",
+        "CypherScripts/CWEs_reference.cypher"
+      ]
+    },
+    {
+      "repo": "neo4j-graph-examples/fraud-detection",
+      "sha": "2ddf804a70ded7f0686ee7207993b1428e12e483",
+      "paths": [
+        "scripts/degreeStream.cypher",
+        "scripts/firstPartyFraudScoreWrite.cypher",
+        "scripts/firstPartyFraudstersTransferTo.cypher",
+        "scripts/louvainWrite.cypher",
+        "scripts/onePairSimilarity.cypher",
+        "scripts/secondPartyFraudNamedGraph.cypher",
+        "scripts/secondPartyFraudWccWrite.cypher",
+        "scripts/sharingPIIUniqueQuery.cypher",
+        "scripts/similarityStream.cypher",
+        "scripts/wccDisplay.cypher"
+      ]
+    },
+    {
+      "repo": "huangjia2019/rag-project02-medical-nlp-box",
+      "sha": "854fb010b692f697acac5515b22557350b67ce62",
+      "paths": ["backend/tools/build.cypher"]
+    },
+    {
+      "repo": "neo4j-examples/discoveraurafree",
+      "sha": "fc19b3ddfba1026ecab83d541216ba994bde6cde",
+      "paths": [
+        "code/podcasts.cypher",
+        "data/esc/esc-import.cypher",
+        "data/esc/esc-load-tests.cypher"
+      ]
+    },
+    {
+      "repo": "neo4j-graph-examples/movies",
+      "sha": "51cf90d18c1a7f74bce7a77083543697dfb0139d",
+      "paths": ["scripts/movies.cypher"]
+    },
+    {
+      "repo": "neo4j-the-definitive-guide/book",
+      "sha": "0cdc1d8590a31ef6ff5e940cbca1ad71257f6a26",
+      "paths": [
+        "chapter01/cypher/000-create-database.cypher",
+        "chapter01/cypher/014-recommendation.cypher",
+        "chapter02/cypher/012-tab-2-2.cypher",
+        "chapter04/cypher/004-artistNameIndex.cypher",
+        "chapter05/cypher/005-disconnected-collect.cypher",
+        "chapter05/cypher/019-degrees-2.cypher",
+        "chapter05/cypher/033-runtime-2.cypher",
+        "chapter07/cypher/014-more-test-data.cypher",
+        "chapter08/cypher/003-subquery.cypher",
+        "chapter09/cypher/001-create-staging-db.cypher"
+      ]
+    },
+    {
+      "repo": "neo4j-graph-examples/northwind",
+      "sha": "56ee0507d33eecd8ef2a9c960ec967cd432eb57e",
+      "paths": ["scripts/northwind.cypher"]
+    },
+    {
+      "repo": "Agh42/oscal4neo4j",
+      "sha": "3a9cb0275e2113dd7e5d16b96423366b73c90a12",
+      "paths": [
+        "data/FedRAMP/script/load-profile-fedramp-HIGH.cypher",
+        "data/FedRAMP/script/load-profile-fedramp-LOW.cypher",
+        "data/FedRAMP/script/load-profile-fedramp-LowImpact-SaaS.cypher",
+        "data/FedRAMP/script/load-profile-fedramp-MODERATE.cypher",
+        "data/NIST-800-53/script/load-profiles.cypher",
+        "data/NIST-800-53/script/load.cypher",
+        "data/NIST-800-53/script/queries.cypher"
+      ]
+    },
+    {
+      "repo": "praetorian-inc/konstellation",
+      "sha": "c553e90167a7ae5db6b160b3c43422d48c8bfc35",
+      "paths": [
+        "resources/k8s/node_generic.cypher",
+        "resources/k8s/query_aggregate_perms.cypher",
+        "resources/k8s/query_bad_pods_4.cypher",
+        "resources/k8s/query_crb_to_role_pods_exec.cypher",
+        "resources/k8s/query_entities_use_psps.cypher",
+        "resources/k8s/query_roles_clusterroles_use_psps.cypher",
+        "resources/k8s/query_use_psps_create_patch_pods.cypher",
+        "resources/k8s/rel_clusterroles.cypher",
+        "resources/k8s/rel_resource_to_owner.cypher",
+        "resources/k8s/rel_roles.cypher"
+      ]
+    },
+    {
+      "repo": "neo4j-graph-examples/network-management",
+      "sha": "15d4a47c0f579d8f2c73ecd76d4e3d9c74f7ecea",
+      "paths": ["scripts/network-management.cypher"]
+    },
+    {
+      "repo": "zhaoke2020/Arch-Dataset",
+      "sha": "24e608252994d453051fcc4b5c298afb0f71113b",
+      "paths": ["消防疏散领域本体_第一版.cypher"]
+    },
+    {
+      "repo": "leachim6/hello-world",
+      "sha": "a152253b102999bf31988fef077101022e2ad1a5",
+      "paths": ["c/CypherNeo4j.cypher", "o/OSTRAJava.cyp"]
+    },
+    {
+      "repo": "tkohout/OSTRAJava",
+      "sha": "1c9031fe7350e895b357c344f4f68658c319fc70",
+      "paths": [
+        "examples/Expressions/Expressions.cyp",
+        "examples/HeapDirty/HeapDirty.cyp",
+        "examples/Overload/Overload.cyp",
+        "examples/Prints/Prints.cyp",
+        "examples/SATSolver/Klauzule.cyp",
+        "examples/SATSolver/Parsovac.cyp",
+        "examples/SATSolver/Reseni.cyp",
+        "examples/Super/Super.cyp",
+        "osrc/HeapOverflow.cyp",
+        "ostrajava_lib/src/Bazmek.cyp"
+      ]
+    },
+    {
+      "repo": "gustavo-depaula/stalin-sort",
+      "sha": "3c339f430e1d31069d44d1ff528f172523aef0d9",
+      "paths": ["OSTRAjava/StalinSort.cyp"]
+    },
+    {
+      "repo": "yantisj/netgrph",
+      "sha": "0ebc72efbd970e0ce76d44d91a27d167103633b5",
+      "paths": ["cypher/buildfw.cyp", "cypher/constraints.cyp", "cypher/sample-queries.cyp"]
+    },
+    {
+      "repo": "openoakland/opendisclosure",
+      "sha": "ba10e1426cbce986a0cf6d24102e0b87ba91c294",
+      "paths": ["neo4j/import.cyp"]
+    },
+    {
+      "repo": "opencypher/cypher-for-gremlin",
+      "sha": "9bdf6299b6bb3d318dff8043b688f3fee8ce36ed",
+      "paths": [
+        "testware/performance-tests/src/jmh/resources/movies.cyp",
+        "testware/testware-common/src/main/resources/modern.cyp",
+        "testware/testware-common/src/main/resources/snMini.cyp"
+      ]
+    },
+    {
+      "repo": "GraphAlchemist/GraphofThings",
+      "sha": "19a1fb2c7cf4f3e25ec22ec97248602fced0a234",
+      "paths": ["source_data/locations.cyp"]
+    },
+    {
+      "repo": "mneedham/neo4j-worldcup",
+      "sha": "5387e3ab148e73d93fbb2793e4f3dd4a8cc2e499",
+      "paths": [
+        "data/2018/import/indexes.cypher",
+        "data/2018/import/loadEvents.cypher",
+        "data/2018/import/loadLineups.cypher",
+        "data/2018/import/loadMatches.cypher",
+        "data/2018/import/loadSquads.cypher",
+        "data/2018/import/loadTeams.cypher",
+        "data/import/addContinents.cyp",
+        "data/import/addGeoLocations.cyp",
+        "data/import/clear.cyp",
+        "data/import/connectAdjacentWorldCups.cyp"
+      ]
+    },
+    {
+      "repo": "jonmircha/youtube-bd",
+      "sha": "f7464c1832a3758a7af9b30cbff8bb94657194fd",
+      "paths": ["NoSQL/Neo4j.cyp"]
+    },
+    {
+      "repo": "FreePeak/LeanKG",
+      "sha": "7ce98f97c2662eef2d1f9e96c63f01199f49e007",
+      "paths": [
+        "examples/cypher-api/graph.cyp",
+        "internal/index/testdata/langexp2/cypher/queries.cyp",
+        "internal/index/testdata/langexp2/cypher/schema.cyp"
+      ]
+    },
+    {
+      "repo": "neo4j-contrib/sandbox-guides",
+      "sha": "3785ca4c5eec6e4539f20a6ee20c9d77a174a54d",
+      "paths": [
+        "fraud-detection/scripts/degreeStream.cypher",
+        "fraud-detection/scripts/firstPartyFraudScoreWrite.cypher",
+        "fraud-detection/scripts/firstPartyFraudstersTransferTo.cypher",
+        "fraud-detection/scripts/louvainWrite.cypher",
+        "fraud-detection/scripts/onePairSimilarity.cypher",
+        "fraud-detection/scripts/secondPartyFraudNamedGraph.cypher",
+        "fraud-detection/scripts/secondPartyFraudWccWrite.cypher",
+        "fraud-detection/scripts/sharingPIIUniqueQuery.cypher",
+        "fraud-detection/scripts/similarityStream.cypher",
+        "fraud-detection/scripts/wccDisplay.cypher"
+      ]
+    },
+    {
+      "repo": "maxdemarzi/neo_visual_search",
+      "sha": "cf5ca6fe7a1de4fea930863c6012293bcc8a64de",
+      "paths": ["data/movies.cyp", "data/upgrade.cyp"]
+    },
+    {
+      "repo": "redapple/sql2graph",
+      "sha": "b2792618f0f5345200a444f4d1b119c9605877cf",
+      "paths": ["examples/musicbrainz/queries.cyp"]
+    },
+    {
+      "repo": "nmdp-bioinformatics/gfe-db",
+      "sha": "05e37f7afaa94bb7e8a906e6b8d2aea50a8ba0fd",
+      "paths": [
+        "gfe-db/database/neo4j/cypher/create_constraints.cyp",
+        "gfe-db/database/neo4j/cypher/create_user.cyp",
+        "gfe-db/database/neo4j/cypher/drop_constraints.cyp",
+        "gfe-db/database/neo4j/cypher/init.cyp",
+        "gfe-db/database/neo4j/cypher/load.cyp"
+      ]
+    },
+    {
+      "repo": "CharlBest/nean-stack-starter",
+      "sha": "aea6815ddf6feb7b79c68694f45a32c832b72bfc",
+      "paths": [
+        "src/server/database/comments/create.cyp",
+        "src/server/database/comments/update.cyp",
+        "src/server/database/items/createFavourite.cyp",
+        "src/server/database/items/getFavourites.cyp",
+        "src/server/database/notifications/deleteSubscription.cyp",
+        "src/server/database/payments/anonymousPayment.cyp",
+        "src/server/database/startup/createUser.cyp",
+        "src/server/database/users/addForgottenPasswordCode.cyp",
+        "src/server/database/users/doesUserHavePermissions.cyp",
+        "src/server/database/users/getUserProfile.cyp"
+      ]
+    },
+    {
+      "repo": "Seneca-CDOT/simengine",
+      "sha": "a85fcb65b5471e98faa61e935f3fa8d1145d4af9",
+      "paths": ["enginecore/script/db_config.cyp"]
+    },
+    {
+      "repo": "memgraph/jupyter-memgraph-tutorials",
+      "sha": "9194f89238c422480f4e906e5a08dd853726e4ba",
+      "paths": ["internet_infrastructure_analysis/data/input.cyp"]
+    },
+    {
+      "repo": "AmigosKazz/CypLang",
+      "sha": "c16b68ca82b7dc1bd4db9a6af10d0c498bb79823",
+      "paths": [
+        "examples/hello.cyp",
+        "tests/cases/01_arithmetic_priority.cyp",
+        "tests/cases/02_unary_and_expr.cyp",
+        "tests/cases/03_multiple_vars.cyp",
+        "tests/cases/04_float_literal.cyp",
+        "tests/cases/05_function_with_params.cyp",
+        "tests/cases/06_hello_world.cyp"
+      ]
+    },
+    {
+      "repo": "kuczera/Graphentechnologien",
+      "sha": "6c6341191ad68b56b68284d06541b60698acade8",
+      "paths": [
+        "cypher/Friedrich3Verwandtschaft.cyp",
+        "cypher/Friedrich3VerwandtschaftExport.cyp",
+        "cypher/cypher-graph-examples.cyp",
+        "docs/cypher/5-Humboldt2neo4j.cyp",
+        "docs/cypher/cypher-graph-examples.cyp",
+        "docs/xml2neo4j/xml2neo4j.cyp"
+      ]
+    },
+    {
+      "repo": "neo4j-examples/neo4j-foodmart-dataset",
+      "sha": "8e4a5366541fc034dcbe91ea26a34e5bdfa4492e",
+      "paths": ["foodmart-import.cyp"]
+    },
+    {
+      "repo": "dlcgold/Appunti",
+      "sha": "c1d343bfa092a039cdabe275e4b02a7aed5d8666",
+      "paths": [
+        "Magistrale/Primo Anno/Architetture Dati/ese/neo4j/1/load.cyp",
+        "Magistrale/Primo Anno/Architetture Dati/ese/neo4j/1/query.cyp",
+        "Magistrale/Primo Anno/Architetture Dati/ese/neo4j/2/load.cyp",
+        "Magistrale/Primo Anno/Architetture Dati/ese/neo4j/2/query.cyp",
+        "Magistrale/Primo Anno/Architetture Dati/ese/neo4j/3/load.cyp",
+        "Magistrale/Primo Anno/Architetture Dati/ese/neo4j/3/query.cyp"
+      ]
+    }
   ]
 }
