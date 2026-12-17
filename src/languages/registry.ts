@@ -162,6 +162,7 @@ import { definition as lang_bison } from "./bison";
 import { definition as lang_coffeescript } from "./coffeescript";
 import { definition as lang_cpp } from "./cpp";
 import { definition as lang_crystal } from "./crystal";
+import { definition as lang_cshtml } from "./cshtml";
 import { definition as lang_django } from "./django";
 import { definition as lang_ejs } from "./ejs";
 import { definition as lang_erb } from "./erb";
@@ -349,6 +350,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["coffeescript", "coffee"], definition: lang_coffeescript },
   { names: ["cpp", "cilk", "cilk-cpp", "cilkcpp"], definition: lang_cpp },
   { names: ["crystal"], definition: lang_crystal },
+  { names: ["cshtml", "razor"], definition: lang_cshtml },
   { names: ["django", "jinja2"], definition: lang_django },
   { names: ["ejs", "eta"], definition: lang_ejs },
   { names: ["erb"], definition: lang_erb },
