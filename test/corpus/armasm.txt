@@ -1,0 +1,14 @@
+/nix/store/1ilnmbxl548p2938avckxfzi1hqnfdpv-libpng/arm/filter_neon.S
+/nix/store/pwj3x44pp735yb038fnmqckyyra9k29x-go-1.26.5/share/go/src/runtime/sys_linux_arm64.s
+/nix/store/pwj3x44pp735yb038fnmqckyyra9k29x-go-1.26.5/share/go/src/runtime/vlop_arm.s
+/nix/store/pwj3x44pp735yb038fnmqckyyra9k29x-go-1.26.5/share/go/src/runtime/memclr_arm.s
+/nix/store/pwj3x44pp735yb038fnmqckyyra9k29x-go-1.26.5/share/go/src/runtime/duff_arm.s
+/nix/store/pwj3x44pp735yb038fnmqckyyra9k29x-go-1.26.5/share/go/src/runtime/cgo/gcc_arm.S
+/nix/store/pwj3x44pp735yb038fnmqckyyra9k29x-go-1.26.5/share/go/src/runtime/cgo/gcc_arm64.S
+/nix/store/pwj3x44pp735yb038fnmqckyyra9k29x-go-1.26.5/share/go/src/cmd/dist/vfp_arm.s
+/nix/store/pwj3x44pp735yb038fnmqckyyra9k29x-go-1.26.5/share/go/src/crypto/md5/md5block_arm.s
+/nix/store/pwj3x44pp735yb038fnmqckyyra9k29x-go-1.26.5/share/go/src/crypto/sha1/sha1block_arm.s
+/nix/store/pwj3x44pp735yb038fnmqckyyra9k29x-go-1.26.5/share/go/src/crypto/internal/fips140/aes/aes_arm64.s
+/nix/store/pwj3x44pp735yb038fnmqckyyra9k29x-go-1.26.5/share/go/src/internal/bytealg/compare_arm.s
+/nix/store/pwj3x44pp735yb038fnmqckyyra9k29x-go-1.26.5/share/go/src/internal/runtime/atomic/atomic_arm.s
+/nix/store/pwj3x44pp735yb038fnmqckyyra9k29x-go-1.26.5/share/go/src/math/big/arith_arm.s
