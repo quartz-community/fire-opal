@@ -77,10 +77,41 @@ or `-` after `json`/`xml` fails anyway; and a `[\w-]` after a line break is alwa
 another header-line iteration, so the body's first character can never be `\w` or `-`. Only the
 space and tab exclusions matter (and they are caught).
 
+A reviewer's later plants: two survived the first suite and are not equivalent; pieces now catch
+them (`Content-Type: a.b/c+json\n`, `x-y/a+xml\n`, `/b+json\n`, `/+xml\n`; checked by
+planting each again):
+
+| Bug                                                           | Caught by                                                 |
+| ------------------------------------------------------------- | --------------------------------------------------------- |
+| the suffix form's main type `\w+` widened to `[\w.-]+`        | `application-json[0]`, `application-xml[0]`, random input |
+| the suffix form's main type `\w+` may be empty (no `w === p`) | `application-json[0]`, random input                       |
+
+Prism gives `Content-Type: a.b/c+json\n{}` and `Content-Type: /b+json\n{}` a header and then
+plain text (no body); either plant gave them a JSON body. A third survivor of that review, the
+`headerLinesEnd` memo recording a walk's own position instead of its end for the positions it
+passes, is equivalent: an entry is only read after a walk from that fragment has failed, and a
+walk from an intermediate position fails as well (a `[\w-]` line follows the last break); it
+only changes the speed.
+
 ## Growth
 
-No pattern is greedy, so Prism has no rematch cascade here. `check-language`'s growth search, final
-run: 0 of 571 inputs grow faster than 8x.
+No pattern of http's own is greedy, so http itself has no rematch cascade. Bodies inherit the
+embedded language's: `application/json` and `application/javascript` bodies are JavaScript, and
+JavaScript's rematch cascades are superlinear, in ours and in Prism (ms, ours / Prism; load
+average about 7):
+
+| Text                                                     | 4k         | 16k       | 64k      |
+| -------------------------------------------------------- | ---------- | --------- | -------- |
+| `Content-Type: application/json\n{` + `` `"' `` repeated | 109 / 1283 | 2708 / -  | -        |
+| `Content-Type: application/json\n{` + `/*/*"a` repeated  | 28 / 41    | 164 / 608 | 4334 / - |
+| `javascript` alone, `/*/*"a` repeated                    | 12 / 37    | 155 / 545 |          |
+
+(the reviewer measured the first at 114 / 4,472 / 94,934 ms ours, 1,144 / 47,189 ms Prism at
+4k / 16k / 64k). Ours is not slower than Prism on them, and the same text behaves the same in
+standalone `javascript`: JavaScript's growth, not http's (the growth search's units are short,
+so it does not reach these sizes).
+
+`check-language`'s growth search, final run: 0 of 578 inputs grow faster than 8x.
 
 Earlier runs, on a heavily loaded machine (load average 15 to 24), flagged a few inputs each
 time (different ones), all at a few milliseconds at 4k -> 16k characters. Probed at larger sizes:
@@ -135,8 +166,8 @@ pattern scans a fragment once: it now uses `indexOf` and checks the `e` before t
 
 ## Speed
 
-`check-language` (final run): warm ours 53.7 ms, Prism 32.5 ms on 147 files, 1.17M characters
-(1.66x; earlier runs 1.49x to 1.77x, and 2.28x once at load average 24). Most of the time is in
+`check-language` (final run): warm ours 54.4 ms, Prism 32.6 ms on 147 files, 1.17M characters
+(1.67x; earlier runs 1.64x, 1.66x, 1.49x to 1.77x, and 2.28x once at load average 24). Most of the time is in
 the embedded JavaScript, markup and CSS bodies; the line patterns skip lines by their first
 character, and the body patterns check the `e` before each `:` before comparing
 `content-type`.

@@ -151,6 +151,13 @@ export const PIECES = [
   "Content-Type: a/b+json+\n",
   "Content-Type: a/b+JSON.\n",
   "Content-Type: a+json\n",
+  // the main type of a suffix form is `\w+`: not empty, no `.` or `-`
+  "Content-Type: a.b/c+json\n",
+  "Content-Type: x-y/a+xml\n",
+  "Content-Type: /b+json\n",
+  "Content-Type: /+xml\n",
+  "a.b/",
+  "x-y/",
   "application/json",
   "text/html",
   "text/css",
