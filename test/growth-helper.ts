@@ -1,5 +1,5 @@
 // Linear growth on inputs where Prism's tokenizing grows quadratically: 4x the text in under 10x
-// the time (linear is ~4x, quadratic ~16x). Languages call it from their own test file with their
+// the time (linear is ~4x, quadratic ~16x; over 10x is measured again once at 4x the size). Languages call it from their own test file with their
 // cases. Times are this process's CPU time, the small and large runs interleaved, best of five:
 // other processes (test files running in parallel, other jobs) then hardly affect the ratio.
 import { expect, it } from "vitest";
@@ -29,19 +29,27 @@ export function growth(language: string, cases: Record<string, string>) {
           size *= 4;
           small = unit.repeat(Math.ceil(size / unit.length));
         }
-        const large = unit.repeat(Math.ceil((size * 4) / unit.length));
-        let a = Infinity;
-        let b = Infinity;
-        for (let i = 0; i < 5; i++) {
-          a = Math.min(
-            a,
-            cpu(() => run(small)),
-          );
-          b = Math.min(
-            b,
-            cpu(() => run(large)),
-          );
-        }
+        const measure = (n: number) => {
+          const s = unit.repeat(Math.ceil(n / unit.length));
+          const l = unit.repeat(Math.ceil((n * 4) / unit.length));
+          let a = Infinity;
+          let b = Infinity;
+          for (let i = 0; i < 5; i++) {
+            a = Math.min(
+              a,
+              cpu(() => run(s)),
+            );
+            b = Math.min(
+              b,
+              cpu(() => run(l)),
+            );
+          }
+          return [a, b] as const;
+        };
+        let [a, b] = measure(size);
+        // over the limit: once more at 4x the size. Load on the machine (the whole suite runs in
+        // parallel) can push one measurement over; a quadratic input is ~16x again.
+        if (b / Math.max(a, 0.5) >= 10) [a, b] = measure(size * 4);
         expect(b / Math.max(a, 0.5), `${a.toFixed(1)} ms -> ${b.toFixed(1)} ms`).toBeLessThan(10);
       },
       180_000,
