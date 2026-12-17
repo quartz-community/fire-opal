@@ -1,0 +1,7 @@
+/nix/store/46h33mr45gs5rv4crmk17r0aymw1yrf0-source/src/libexpr/parser.y
+/nix/store/ppwjpmi6jxq3vb4zkjb8binvh2yb1fgb-ruby3.4-rubocop-ast-1.48.0/lib/ruby/gems/3.4.0/gems/rubocop-ast-1.48.0/lib/rubocop/ast/node_pattern/parser.y
+/nix/store/b35rb0kd1x06m8a7pdjb5br8gi6v2ad7-source/src/libexpr/parser.y
+/nix/store/yaxvc7xmcxdjp3l2s2mn1nswvhdd0x5b-gettext/gettext-tools/src/read-po-gram.y
+/nix/store/yaxvc7xmcxdjp3l2s2mn1nswvhdd0x5b-gettext/gettext-tools/src/cldr-plural.y
+/nix/store/yaxvc7xmcxdjp3l2s2mn1nswvhdd0x5b-gettext/gettext-runtime/intl/plural.y
+/nix/store/79x05v4qhij6ywvp9vilsg5s355rrzmc-ruby3.4-nokogiri-1.18.10/lib/ruby/gems/3.4.0/gems/nokogiri-1.18.10/lib/nokogiri/css/parser.y
