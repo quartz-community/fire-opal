@@ -50,10 +50,17 @@ Each one alone, restored from a copy of the file afterwards:
 | `${…}` body not stopping at `{`                                                | `interpolated-string[0]`, `interpolation[0]`  |
 | quoted property's line break looked for before `from`                          | `property[1]` matcher                         |
 | triple close searched from `q + 3` instead of `q + 4`                          | not caught: equivalent (`q + 3` is not a `'`) |
+| `datatype`: one blank skipped after `param`/`output` (`k + 1` for `blanksEnd`) | `datatype[0]` matcher, token runs             |
+| `datatype`: one blank skipped after the name (`e + 1` for `blanksEnd`)         | `datatype[0]` matcher, token runs             |
+
+The two `datatype` plants survived until the pieces had runs of blanks around the name
+(`param  x  int`, `output\t \tx \t y`): `param  x int` is `[keyword param]`, `"  x "`,
+`[class-name int]` in Prism.
 
 ## Growth
 
-The growth search (`scripts/growth.ts bicep 8 400`) reports 6 of 606 inputs, all the same rematch
+The growth search (`scripts/growth.ts bicep 8 400`) reports 6 of 606 inputs (2 of 610 with the
+later `datatype` pieces: `..5E1''''` and `'a\\'!'''`, ours 17x, Prism 55x), all the same rematch
 cascade of Prism's: triple-quoted strings (`string[0]`, matched first) next to single quotes. A
 single-quoted string (`string[1]` or `interpolated-string`) that closes on the first quote of a
 later `'''` swallows that triple token; Prism then rematches the patterns before it from there,
@@ -72,8 +79,18 @@ scan, so Prism grows by about 50x per 4x and ours by 16x:
 | `''''...1f(`         |   16 ms |   280 ms |    5.2 s |    80 ms |     5.1 s |
 | `'''a'${{}'${a.b}`   |   11 ms |   193 ms |    3.2 s |    33 ms |     1.9 s |
 | `${a.b}'''a'${a{b}'` |   10 ms |   148 ms |    2.6 s |    32 ms |     1.4 s |
+| `'''${a}'`           |   25 ms |   393 ms |    7.0 s |   126 ms |     6.9 s |
+| `'a'''`              |   56 ms |  1061 ms |   18.1 s |   320 ms |    17.9 s |
+| `'''\n'`             |   60 ms |  1114 ms |   19.6 s |   496 ms |    29.2 s |
+| `/*'''a'*/`          |    9 ms |   170 ms |    3.0 s |     6 ms |    101 ms |
 
-(Best of three, one process, this machine under load from other jobs.) Making these linear would
+(Best of three, one process, this machine under load from other jobs; in the last four rows the
+64k timings and Prism's 16k ones are a single run.) `/*'''a'*/` is the same cascade behind closed
+block comments: `comment[0]`'s lookbehind (`(^|[^\\])`) needs its character at or after the
+position Prism searches from, so a `/*` right after a comment's `*/` doesn't open a comment, and
+`'''a'*//*'''` becomes a triple-quoted string that swallows the next comment's start. Prism's
+comment regex scans little there, so on this input ours is about as fast as Prism (1.4x to 1.7x
+slower, as on the corpus), not faster. Making these linear would
 take a single-pass stage that reproduces the cascade's result, as for JSON's `/*/*"a`.
 
 Probed by hand (4k, 16k, 64k): a string opener before a comment opener (`'/*`, `'//`, `'''/*`,
@@ -90,8 +107,8 @@ quote without a close after it ends the search (no later one has one either).
 
 ## Speed
 
-`check-language`: 141 files, 775,557 characters, warm 34.5 ms against Prism's 21.2 ms (1.63x),
-cold 95.3 ms against 54.5 ms. Most of the rest is the engine's own loop; `operator` (a first-
+`check-language`: 141 files, 775,557 characters, warm 33.1 ms against Prism's 19.8 ms (1.67x),
+cold 80.4 ms against 37.3 ms. Most of the rest is the engine's own loop; `operator` (a first-
 character table) and `function` (jumps from `(` back over the word) were the matchers that cost.
 
 ## For a reviewer
