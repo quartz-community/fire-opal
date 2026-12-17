@@ -1,0 +1,4 @@
+# Mono's web service help page (ASP.NET 1.0 and 4.5 versions): the only ASP.NET files on this
+# machine; GitHub's files (github.json) give the rest.
+/home/saberzero1/Downloads/NightofRevenge_HellGate1.2.6/NightofRevenge_Data/Mono/etc/mono/1.0/DefaultWsdlHelpGenerator.aspx
+/home/saberzero1/.wine/drive_c/windows/mono/mono-2.0/etc/mono/4.5/DefaultWsdlHelpGenerator.aspx
