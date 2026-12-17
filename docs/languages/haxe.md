@@ -78,6 +78,22 @@ folding (a word starting with a capital at a word start is a `class-name[1]` tok
 `function` runs, so a greedy `function` match there starts inside a token and is dropped; a
 capital after a word character, as in `gFoo(` after a regex's flags, has no `\b`).
 
+An independent review planted six more. Four were caught (`regex-flags` without its `\b`, and
+`interpolation-punctuation`'s `\}$` with the `m` flag, only by the matcher tests, as neither can
+show in tokens; a keyword length limit that drops `implements`; a backslash that doesn't escape
+U+2029 in apostrophe strings). Two survived:
+
+- **One memo for both quote kinds** in `bodyClose` (`haxe-q` for `haxe-dq` and `haxe-sq`). Not
+  equivalent: the body scans memoize positions only after 64 steps in texts of 256 characters or
+  more, and no piece had that many escapes, so the two kinds' scans never met. `"`, 80 `\x`, `'`,
+  100 `\x`, `"`, `'` gives a string to the final apostrophe under the plant (the double-quoted scan
+  reads the apostrophe scan's memo), and Prism ends it at the double quote. The pieces now have
+  that text, its mirror (quotes swapped) and a run of 70 escapes; with them the plant fails the
+  random, other-whitespace and long token tests.
+- **`regex` and `function` sharing one memo** (`haxe-function` in `regex`). Equivalent: the regex
+  search memoizes positions right after the `~` of a `~/`, the function search memoizes word ends,
+  which always follow a word character, so their keys never meet.
+
 ## Growth
 
 `check-language.ts`'s growth search flagged 5 of its 680 inputs (6 of 683 after more pieces); probes by hand (units mixing
@@ -85,6 +101,13 @@ quotes, `~/`, comment openers, unclosed constructs) found the rest. All flagged 
 run, `/**/~/"/` (below), `~/"/` alone, and four random pairs and triples that contain `~/"/`
 (`<<=x~/a/~/"/`, `~/"/class` LF `B.5`, `~/"/#elsexclassB`, and one with a whole statement),
 ours 13x to 17.5x for 4x the text, Prism 27x to 59x at 10 to 35 times our time.
+
+After the review's pieces (686 inputs) it flagged 3: `~/"/` (ours 17.3x, 1,380 ms; Prism 50x,
+48,851 ms), `<<=~/"/~ /a/` (ours 16.5x, 158 ms; Prism 47x, 4,781 ms) and `/*/x~/a/` (ours 18.5x,
+274 ms; Prism 17x, 176 ms). The last is clike's block comment family: each unit's `/*` closes at
+the next unit's `/*/`, swallowing a regex, and the rematch cascades to the end of the text, so it
+is as steep as Prism, at 1.6x Prism's time (the comment family's range below). Its tokens are
+Prism's (`CASCADES`).
 
 Prism's own rematch cascades: superlinear in Prism and in ours. Times at 4k and 16k characters
 (built package, best of three), tokens equal at 1, 2, 5 and 300 repetitions (`CASCADES` in
@@ -107,6 +130,21 @@ Prism's own rematch cascades: superlinear in Prism and in ours. Times at 4k and 
 | a line comment swallows a block comment (clike's)               | `//*/` LF                       | 31.4 → 540 ms  | 25.9 → 389 ms   |
 |                                                                 | `*/` LF `//`                    | 33.1 → 531 ms  | 21.8 → 376 ms   |
 | comments and regexes (U+2028 is a regex character, not a break) | `~/a` LF `b/~/a` U+2028 `b//*/` | 12.7 → 77 ms   | 5.1 → 65 ms     |
+
+Mixed openers fall in the same families (a string of one kind swallows the other; a block comment
+or a regex before strings): tokens equal (also `CASCADES`), superlinear in both, ours faster.
+Times at 2k, 4k and 16k characters (the review's run):
+
+| Unit repeated | Ours 2k → 4k → 16k  | Prism 2k → 4k → 16k     |
+| ------------- | ------------------- | ----------------------- |
+| `'''"`        | 34 → 89 → 3,511 ms  | 91 → 552 → 39,541 ms    |
+| `'$"`         | 28 → 189 → 5,462 ms | 131 → 819 → 37,826 ms   |
+| `'${~/"/}`    | 41 → 103 → 3,715 ms | 248 → 1,216 → 48,226 ms |
+| `/**/'"`      | 36 → 74 → 954 ms    | 54 → 177 → 7,962 ms     |
+| `/**/~/'"`    | 36 → 234 → 5,663 ms | 67 → 465 → 22,359 ms    |
+
+Linear to 256k characters (probed by hand in the review): `#if '`, `//'` LF `"`, `f('`, `f<'`,
+`a '`, `a "`, `f<"`, `#if x` LF `'`.
 
 Worse still, cubic in Prism (8x to 9x for twice the text) and in ours: a block comment before a
 regex that swallows a string, `/**/~/"/` and `/**/~/'/` repeated (also `CASCADES`). Times at 1k,
@@ -150,7 +188,8 @@ grow linearly to 256k characters.
 ## Speed
 
 `check-language.ts` on the 237 corpus files (825k characters: RosettaCode, GitHub and Prism's
-fixtures; no Haxe files on this machine, so `test/corpus/haxe.txt` doesn't exist):
+fixtures, all under `.corpus/`; no Haxe files on this machine, so `test/corpus/haxe.txt` doesn't
+exist, and the gate's label "237 real files (test/corpus/haxe.txt)" is the script's generic one):
 warm, ours 53.0 ms against Prism's 36.7 ms (1.45x); cold 112 ms against 63.2 ms (an earlier
 run: 47.7 against 31.8 ms warm, 1.50x). Within the
 2x the recipe asks for.

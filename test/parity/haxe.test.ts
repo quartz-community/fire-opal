@@ -48,6 +48,15 @@ const CASCADES = [
   // and the regex to the end of the text
   '/**/~/"/',
   "/**/~/'/",
+  // mixed openers, in the same families (a string of one kind swallows the other; a block comment
+  // or a regex before strings)
+  "'''\"",
+  "'$\"",
+  "'${~/\"/}",
+  "/**/'\"",
+  "/**/~/'\"",
+  // a block comment ending in the next unit's `/*/` before a regex (growth search, 2026-12-17)
+  "/*/x~/a/",
 ];
 
 describe("Haxe: Prism's superlinear rematch cascades", () => {

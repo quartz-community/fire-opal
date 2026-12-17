@@ -86,6 +86,12 @@ export const PIECES = [
   '"a\nb"',
   '"$a"',
   '"\\\u2028"',
+  // long escape runs: the string bodies memoize positions only after 64 steps in texts of 256
+  // characters or more, one memo per quote kind. Here both kinds' scans meet on the same
+  // positions (after each escape of the second run), and the bodies end at different quotes.
+  '"' + "\\x".repeat(80) + "'" + "\\x".repeat(100) + '"' + "'",
+  "'" + "\\x".repeat(80) + '"' + "\\x".repeat(100) + "'" + '"',
+  "\\x".repeat(70),
   // regexes
   "~/",
   "~/a/",
