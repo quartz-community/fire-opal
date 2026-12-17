@@ -1,0 +1,2 @@
+# No Brainfuck files (.b, .bf) on this machine: the corpus is RosettaCode's solutions
+# (Brainf---) and Prism's fixtures.
