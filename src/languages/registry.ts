@@ -36,6 +36,7 @@ import { definition as lang_clike } from "./clike";
 import { definition as lang_clojure } from "./clojure";
 import { definition as lang_cmake } from "./cmake";
 import { definition as lang_cobol } from "./cobol";
+import { definition as lang_concurnas } from "./concurnas";
 import { definition as lang_cooklang } from "./cooklang";
 import { definition as lang_coq } from "./coq";
 import { definition as lang_csp } from "./csp";
@@ -286,6 +287,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["clojure"], definition: lang_clojure },
   { names: ["cmake"], definition: lang_cmake },
   { names: ["cobol"], definition: lang_cobol },
+  { names: ["concurnas", "conc"], definition: lang_concurnas },
   { names: ["cooklang"], definition: lang_cooklang },
   { names: ["coq"], definition: lang_coq },
   { names: ["csp"], definition: lang_csp },
