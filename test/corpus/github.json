@@ -38937,5 +38937,638 @@
         "tests/defs/streams.webidl"
       ]
     }
+  ],
+  "q": [
+    {
+      "repo": "sambacha/q-evm",
+      "sha": "c6d460069a7f9c7a3b452fa77e5654725943238a",
+      "paths": [
+        "aave/userVaults.q",
+        "src/bundler.q",
+        "src/core.q",
+        "src/env.q",
+        "src/kdb_schema.q",
+        "src/routine.q",
+        "src/utils/assert.q",
+        "src/utils/globals.q"
+      ]
+    },
+    {
+      "repo": "DataIntellectTech/TorQ",
+      "sha": "f7babe989d3baeb0302cf25a8d862c38a6813da8",
+      "paths": [
+        "code/common/analyticslib.q",
+        "code/common/help.q",
+        "code/dqc/advanceddtd.q",
+        "code/dqcommon/connection.q",
+        "code/handlers/ldap.q",
+        "code/processes/rdb.q",
+        "config/settings/dqc.q",
+        "tests/dataaccess/common/settings.q",
+        "tests/performance/code/observer.q",
+        "tests/stp/custommode/settings.q"
+      ]
+    },
+    {
+      "repo": "psaris/qtips",
+      "sha": "b8e0a684ae6abc87d1973cbb595a629a02c708ce",
+      "paths": [
+        "cep.q",
+        "deriv.q",
+        "hist.q",
+        "log.q",
+        "md.q",
+        "net.q",
+        "opt.q",
+        "prof.q",
+        "qtips.q",
+        "sim.q"
+      ]
+    },
+    {
+      "repo": "psaris/funq",
+      "sha": "9c95cc27bbdcd977fa0fe498efb0a331e4a5b581",
+      "paths": [
+        "adaboost.q",
+        "bitstamp.q",
+        "em.q",
+        "hiragana.q",
+        "linear.q",
+        "mlens.q",
+        "onp.q",
+        "plot.q",
+        "silhouette.q",
+        "testporter.q"
+      ]
+    },
+    {
+      "repo": "qbists/studyq",
+      "sha": "efe1da1a9c31044580c573f59e9f669d5a646e67",
+      "paths": [
+        "aoc/2022/q/01.q",
+        "aoc/2022/q/04.q",
+        "aoc/2022/q/07.q",
+        "aoc/2022/q/10.q",
+        "aoc/2022/q/13.q",
+        "aoc/2022/q/16.q",
+        "aoc/2022/q/19.q",
+        "aoc/2022/q/22.q",
+        "aoc/2022/q/25.q",
+        "euler/05.q"
+      ]
+    },
+    {
+      "repo": "nsneverhax/guitar-hero-3-deluxe",
+      "sha": "150287d1dce66737544d4f33a27dff64fcfba57d",
+      "paths": [
+        "_qb/dx/dx_fc_hud.q",
+        "_qb/dx/menu/deluxe_menu_flow.q",
+        "_qb/guitar/guitar_cameras.q",
+        "_qb/guitar/guitar_highway.q",
+        "_qb/guitar/guitar_score.q",
+        "_qb/guitar/menu/menu_press_any_button.q",
+        "dependencies/linux/Honeycomb-CLI/Resources/GH3/blank_songlist_f.q",
+        "dependencies/linux/Honeycomb-CLI/Resources/GHA/blank_songlist_f.q",
+        "dependencies/loadpak_patches/pc/scripts/guitar/guitar.q",
+        "dependencies/windows/Honeycomb-CLI/Resources/GH3/blank_songlist_g.q"
+      ]
+    },
+    {
+      "repo": "KxSystems/kdb-tick",
+      "sha": "85c08ff192b0a103b323246c7300a37919be6159",
+      "paths": ["tick.q", "tick/r.q", "tick/u.q"]
+    },
+    {
+      "repo": "hanssmail/quantQ",
+      "sha": "7a50cc9d3067ce365307b9cb211bd34561db2722",
+      "paths": [
+        "exa/quantQ_hmm_example.q",
+        "lib/quantQ_ephys.q",
+        "lib/quantQ_mat.q",
+        "lib/quantQ_pois.q",
+        "lib/quantQ_so.q",
+        "lib/quantQ_ts.q",
+        "tests/test_quantQ_art.q",
+        "tests/test_quantQ_io.q",
+        "tests/test_quantQ_nn.q",
+        "tests/test_quantQ_reg.q"
+      ]
+    },
+    {
+      "repo": "DataIntellectTech/TorQ-Finance-Starter-Pack",
+      "sha": "a75d193f3e6d58589bccf819495cd480ed3db43e",
+      "paths": [
+        "appconfig/settings/chainedtp.q",
+        "appconfig/settings/default.q",
+        "appconfig/settings/filealerter.q",
+        "appconfig/settings/killtick.q",
+        "appconfig/settings/monitor.q",
+        "appconfig/settings/segmentedchainedtickerplant.q",
+        "appconfig/settings/sort.q",
+        "appconfig/settings/tickerplant.q",
+        "appconfig/settings/wdb.q",
+        "code/hdb/examplequeries.q"
+      ]
+    },
+    {
+      "repo": "KxSystems/ml",
+      "sha": "5509fa6cfc454c68bf3441672fe1a26cb5a19088",
+      "paths": [
+        "automl/automl.q",
+        "automl/code/nodes/featureCreation/featureCreation.q",
+        "automl/code/nodes/featureSignificance/init.q",
+        "automl/code/nodes/runModels/runModels.q",
+        "automl/code/nodes/selectModels/funcs.q",
+        "ml/clust/score.q",
+        "ml/mlops/init.q",
+        "ml/registry/q/local/new.q",
+        "ml/registry/q/main/utils/load.q",
+        "ml/util/init.q"
+      ]
+    },
+    {
+      "repo": "FZR1314521/-",
+      "sha": "ec5cbcc31bd66c14d48c146f950252df3de786f4",
+      "paths": [
+        "关卡脚本/BOSS.Q",
+        "关卡脚本/六七八.Q",
+        "关卡脚本/第一关.Q",
+        "关卡脚本/第三关.Q",
+        "关卡脚本/第二关.Q",
+        "关卡脚本/第五关.Q",
+        "关卡脚本/第四关.Q",
+        "关卡脚本/角色移动.Q",
+        "关卡脚本/角色移动2.Q"
+      ]
+    },
+    {
+      "repo": "BuaBook/kdb-common",
+      "sha": "d836de1eac943aa1fbc8b4c6237ed49e91333206",
+      "paths": [
+        "boot.q",
+        "src/convert.q",
+        "src/env.q",
+        "src/file.kdb.q",
+        "src/http.status.q",
+        "src/log.loggers.q",
+        "src/ns.q",
+        "src/require.q",
+        "src/terminal.q",
+        "src/type.q"
+      ]
+    }
+  ],
+  "metafont": [
+    {
+      "repo": "GrinonBarrett/Taksidos",
+      "sha": "d6222d3e05a3f3ed18793aaad5d388c61cb4925a",
+      "paths": ["This.mf"]
+    },
+    {
+      "repo": "pvasanta200-eng/Smart-Electricity-Bill-Management-System",
+      "sha": "e9ecf6d543e712262c09b5bea697be5b74ae0632",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "Amarthgul/ZemaxSims",
+      "sha": "5499329e8ad28d495cf61e7c4fffa7ecf3970310",
+      "paths": ["Vivitar/28mmf2/OriginalRecp.MF"]
+    },
+    {
+      "repo": "laurenti02/ProjetoStrategy",
+      "sha": "52204c94bac207f9392783c5a50018f6aea4b539",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "jericoagulto/databricks-medallion-architecture",
+      "sha": "0bdedcd339b8d0b9f75f047664164215c7e66c40",
+      "paths": ["Transformation SQL/manifest.mf"]
+    },
+    {
+      "repo": "ABHINAV3656R/Employee-Management-System",
+      "sha": "1a06b39d912766f6237e59e8000dc50db9f8fd08",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "Rishav4994/Hospital_Management_System",
+      "sha": "0063028f3f0f699dbec2ab0c306c8f584b283b31",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "maihongthe2412-bit/QuanLyCuaHangSieuThiMini",
+      "sha": "d1fee9f5e98f9a621c2463c176fee80eb19cef20",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "juanru05/PGRF1-Task2",
+      "sha": "517708d8deefe337aaea831b79f7156d258504e9",
+      "paths": ["APGR1Task2/manifest.mf"]
+    },
+    {
+      "repo": "NickAstaiza/Matrices",
+      "sha": "ad09f78930ca04a77a40f0392a2e66aa23d5322c",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "pvasanta200-eng/Smart-Electricity-Bill-_Management_System",
+      "sha": "5e957b708dbf1d1c4278f70c0484c5e72248765f",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "jaopedrom/poo-gui",
+      "sha": "0b5ac0166e78c009adc92498e40a84f3ec9f51f0",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "josedanieldelgadoquiros-web/SistemaBancario",
+      "sha": "eb44012e27644c4e08c52de36d541e37c842a69f",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "irhamnanadhifah/WPL-Project-Gojek",
+      "sha": "9a6ea2873cfc037838cb42a2e3b7fbdab9ba2e0e",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "Shaiksadiq123/IOT",
+      "sha": "b6dce117d64a5cf548fd725ea143f0fe05a84a39",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "notnoop/java-apns",
+      "sha": "4b02c9e9196087530590bf6442abbf3c35423216",
+      "paths": ["template.mf"]
+    },
+    {
+      "repo": "restfb/restfb",
+      "sha": "63adbe555de3ea7099acaf2b6784996e59593fd7",
+      "paths": ["template.mf"]
+    },
+    {
+      "repo": "lilypond/lilypond",
+      "sha": "0ed416a0f7225704fedaafb53394db22bdb28644",
+      "paths": [
+        "mf/common-modules-and-initialization.mf",
+        "mf/feta-alphabet18.mf",
+        "mf/feta-braces-d.mf",
+        "mf/feta-dots.mf",
+        "mf/feta-flags23.mf",
+        "mf/feta-noteheads16.mf",
+        "mf/feta-rests.mf",
+        "mf/feta16.mf",
+        "mf/parmesan-macros.mf",
+        "mf/parmesan-noteheads26.mf"
+      ]
+    },
+    {
+      "repo": "agirbal/umongo",
+      "sha": "44dfa90603f41d3aac4b1c8e942d5fa93dc6b891",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "cnlohr/esp82xx",
+      "sha": "d87cd4f1862e5ac8a83c277df232a2d2e9e632e1",
+      "paths": ["common.mf", "main.mf"]
+    },
+    {
+      "repo": "Everlaw/nbts",
+      "sha": "a20bda9d4993e133a6f7f865eb1220489cc66f1b",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "milg0/onvif-java-lib",
+      "sha": "040671809ee31edec2a3db403a573e6629232b94",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "madflow/flow-netbeans-markdown",
+      "sha": "69e00006c85e69c2a1e798a7bd5624af0e5aac59",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "polyworld/polyworld",
+      "sha": "99debe8c40fd9f8e58eaae49bb86a68fd1af3703",
+      "paths": ["etc/adaptivity.mf", "etc/gui.mf", "etc/term.mf"]
+    },
+    {
+      "repo": "hazelcast/spring-data-hazelcast",
+      "sha": "5ddfb49d70002e60ebb62e9751bb7af5f5393dbe",
+      "paths": ["template.mf"]
+    },
+    {
+      "repo": "SensorsINI/jaer",
+      "sha": "be0469c9d63bb608204a032cd5c3e73caf583ec5",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "databricks/tmm",
+      "sha": "bfcdfa542a7dea26c1a58b3fa8ab471490e975da",
+      "paths": ["Governance-lab/manifest.mf", "manifest.mf"]
+    },
+    {
+      "repo": "DimitrisAndreou/memory-measurer",
+      "sha": "19bfa2387a9a46348436e6794a786421deba783c",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "ntp-project/ntp-missing-author-attribution",
+      "sha": "1a399a03e674da08cfce2cdb847bfb65d65df237",
+      "paths": [
+        "bincheck.mf",
+        "check-libopts.mf",
+        "depsver.mf",
+        "includes.mf",
+        "sntp/check-libntp.mf",
+        "sntp/check-libopts.mf",
+        "sntp/includes.mf"
+      ]
+    },
+    {
+      "repo": "gtrxAC/discord-j2me",
+      "sha": "7468c90afece547e75de90a82f2ca8bd8ea640da",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "akshath/SocketTest",
+      "sha": "d105d6433ff039b6399a04412c1e30867fb3a076",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "tushartushar/DesigniteJava",
+      "sha": "3321c56970d509323f72fbb8c50ca7683cda8fa1",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "MaxCamillo/android-keystore-password-recover",
+      "sha": "79f907a3770148b09c8cad60f17ecb6781f43303",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "wandora-team/wandora",
+      "sha": "2b8bd0897a80a347a94a63329d9d5430cd158c9b",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "wakatime/netbeans-wakatime",
+      "sha": "8ef49ec3123956ec112e2504631e0887df8fe339",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "nbphpcouncil/nb-yii-plugin",
+      "sha": "b4e0222ae2795f6c0daddc4d98c8d21f84b33c42",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "nbphpcouncil/nb-yii2-plugin",
+      "sha": "d9da35836afe537b0bca0260c038cf308b4b07c0",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "junichi11/netbeans-wordpress-plugin",
+      "sha": "12a0ae837044bd241153f8ba2e3fc0409dbc7323",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "osl/jcute",
+      "sha": "3b2105b34addbb5757fc85f0b0fb8029fe8e1d17",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "tusharjoshi/netbeans-php-drupal",
+      "sha": "1cf17484b2fccc8cbd1f7c8a4e8533a8fbe3e6a4",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "beberlei/netbeans-php-enhancements",
+      "sha": "ded6cd89e606c2d56556c701a8426423ea05cae9",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "databrickslabs/sandbox",
+      "sha": "c3ad04807b4bbfe3a4aebf7dd70cf9198e0bf1f2",
+      "paths": ["manifest (1).mf", "manifest.mf"]
+    },
+    {
+      "repo": "sparameswaran/threadlogic",
+      "sha": "29e0bf60a2d0c0f8681ccec28143e456d18a0764",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "junichi11/cakephp3-netbeans",
+      "sha": "c355404beb0751025ac04c6f3585adf054e2fab1",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "ddarriba/prottest3",
+      "sha": "b6120b99a7d7fa48263f97bb79a0a5bc290a0070",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "junichi11/netbeans-php-enhancements",
+      "sha": "bc50790a4ce485ea35819384f281fcfbeb1a73df",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "Chris2011/minifierbeans",
+      "sha": "69a097f50ac82dd528d3cecd8a0fa09a56d70701",
+      "paths": ["manifest.mf", "src/main/nbm/manifest.mf"]
+    },
+    {
+      "repo": "cooperative-computing-lab/makeflow-examples",
+      "sha": "9e09b090a99ca287068e00d67733b53e3ae79fc5",
+      "paths": [
+        "benchmark/benchmark.mf",
+        "blast/blast.mf",
+        "blast/image.mf",
+        "bwa-gatk/image.mf",
+        "bwa/bwa.mf",
+        "bwa/image.mf",
+        "hecil/image.mf",
+        "hello-world/hello_world.mf",
+        "lifemapper/image.mf",
+        "shakespeare/image.mf"
+      ]
+    },
+    {
+      "repo": "davidbcook/led-controller",
+      "sha": "1b1e58a925a14665d07b469b6ed298efa331b7b4",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "Process-in-Chains/MINERful",
+      "sha": "a5c5054e91c77d6b6525a63faa7ee3e7576067c8",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "relu91/niftyeditor",
+      "sha": "fe6cd852c5cb48f3a6119fe5137067352988ee73",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "odf/gavrog",
+      "sha": "15f3cad6c8150847fa9347397235a24f728274a9",
+      "paths": ["SYSTRE.MF"]
+    },
+    {
+      "repo": "jMonkeyEngine/sdk-plugin-wizard",
+      "sha": "283c948e9629b4485aaa977b472b767c3861bd4b",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "boyland/sasylf",
+      "sha": "0ac5d98bef6df95e146fde8fbeab02f32853693e",
+      "paths": ["META-INF/MANIFEST.MF", "sasylf.mf"]
+    },
+    {
+      "repo": "junichi11/netbeans-rainbow-braces",
+      "sha": "6b5182ab6c3293eee87f2b9d45efc8f6bd09e941",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "dfranek/NetBeans-TypoScript",
+      "sha": "89922d68048e270c0089b5be2c818b2434755a9c",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "OpegitStudio/SCW",
+      "sha": "bb4ae497980feefde0e31709500ad910e563ac69",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "damellis/A4S",
+      "sha": "b584ce4201a7fe60afaca3c4b1b0d53bb7b2ff95",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "danielkec/NodeJS",
+      "sha": "587d18e7dc2ca3ed5caa7154501f53aded2f2fc5",
+      "paths": ["manifest.mf", "src/main/nbm/manifest.mf"]
+    },
+    {
+      "repo": "lfcnassif/MultiContentViewer",
+      "sha": "048c3a3507682ee35e270f1dcc8e140e2d278db2",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "eclipse-ee4j/glassfish-shoal",
+      "sha": "aa287de9049b206e5906035dba501f8f63c7e3eb",
+      "paths": ["gms/gms.mf"]
+    },
+    {
+      "repo": "jlpoolen/libreveris",
+      "sha": "7b98325f129cdce0e885b3f5ccd2c47e665b6d97",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "golo-lang/golo-netbeans",
+      "sha": "21c71bd08ffdbc28ba56525b6361d5d1bdef7b99",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "haidubogdan/netbeans-php-blade-plugin",
+      "sha": "e58d6c67f8ebbf6c1cebd7e78f5e61dc6105061b",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "andrewtholt/minforth",
+      "sha": "b26bbde742082800f433982862534e3aa209103c",
+      "paths": [
+        "ansiterm.mf",
+        "examples/matmult.mf",
+        "fsl/adaptint.mf",
+        "fsl/crc.mf",
+        "fsl/elip12.mf",
+        "fsl/gaussj.mf",
+        "fsl/lagrange.mf",
+        "fsl/randdist.mf",
+        "fsl/svd.mf",
+        "search.mf"
+      ]
+    },
+    {
+      "repo": "paraplegic/OneFileForth",
+      "sha": "f3b73efe9299cbfe297f9a95602ac2990d0d4929",
+      "paths": ["code/.mf"]
+    },
+    {
+      "repo": "WebcamStudio/webcamstudio",
+      "sha": "0e7abe0b8fc0f235a7ababd3add13cb0e7125e48",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "junichi11/netbeans-php-cs-fixer-plugin",
+      "sha": "1ac23bce6e9ee6bd30f916a8ef06dcce391236cf",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "Recoskie/JDasm",
+      "sha": "80f7f2a56e4d7b487fc7527f72dc61ccfdbba426",
+      "paths": ["m.mf"]
+    },
+    {
+      "repo": "tosbourn/Netbeans-Redmine-Integration",
+      "sha": "e260c28b07f846a8f278fb81d28e069fb494e7aa",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "QuBiT/cucumber-netbeans-plugin",
+      "sha": "bb250b30dab249edb135bc504f929ab61887795c",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "chipKIT32/chipKIT-importer",
+      "sha": "dd375f7c09df45d8d42622ce5867f1026e2e8c3b",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "rostanek/freemarker-support-for-netbeans",
+      "sha": "54dc87a8c1f3ed5b1cef36ded41774a3b1cd449c",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "lfern/dnieprov",
+      "sha": "52d99b44d7873e8baa0df77be81ed42471febdfe",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "junichi11/fuelphp-netbeans",
+      "sha": "993b502a1f60982e62eba9636330add0164fc4cb",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "ThizThizzyDizzy/nc-reactor-generator",
+      "sha": "bfc89126207e7e29cf847e8c134ec92c58596541",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "minexew/Lsh",
+      "sha": "b4ee77cf6db63a5b0a4b9e98d9c8fe5042a63c2a",
+      "paths": ["Lsh.MF"]
+    },
+    {
+      "repo": "jaroslav-kuchar/Social-Network-Analysis",
+      "sha": "8e4467f37b7b7320277f35b48eb150b80c3ce974",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "felixbur/Emofilt",
+      "sha": "ecf30815081c8a126b6119a5f0144b7c8e6ee6bf",
+      "paths": ["LICENSE.mf", "README.mf"]
+    },
+    {
+      "repo": "ernestbies/iOSDeviceDataExtractor",
+      "sha": "e1d70842d85a5dcccd36b6e0aa8c561bebce6fe7",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "bob123456678/TrainControl",
+      "sha": "6588644aa99352193cec0dcd9c98642fa1f56f8a",
+      "paths": ["manifest.mf"]
+    },
+    {
+      "repo": "SED-EEW/EEWD",
+      "sha": "30c649ea9a19415f1df27ed4e52ad9746517de97",
+      "paths": ["manifest.mf"]
+    }
   ]
 }
