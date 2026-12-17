@@ -4,8 +4,9 @@
 types in Obsidian's order: `comment` (inside: `keyword`), `string` (greedy), `number`,
 `keyword`, `function`, `operator`, `punctuation`. VB.NET (`prism-vbnet.js`) extends this
 grammar: the module exports the grammar, every matcher, `wordsDollar` (the `\b(?:…)(?:\$|\b)`
-builder with ASCII-only case folding), `stringEnd`, `lower`/`startsWithI` and the keyword and
-function lists (`KEYWORDS`, `FUNCTIONS`, lower case, optional groups spelled out) for it.
+builder with ASCII-only case folding), `stringEnd` (not memoized: see "Growth"),
+`lower`/`startsWithI` and the keyword and function lists (`KEYWORDS`, `FUNCTIONS`, lower case,
+optional groups spelled out) for it.
 
 ## Prism quirks reproduced
 
@@ -19,8 +20,9 @@ function lists (`KEYWORDS`, `FUNCTIONS`, lower case, optional groups spelled out
   `]`, `\`, `` ` ``, `{`, `|`, `}`, `~` and every non-ASCII character end the string attempt.
   Where the loop stops on such a character (or the end of the text), the regex gives back
   iterations down to the last doubled quote and closes on its first half: `"a""b@` is the string
-  `"a"`, and `""""` is `""` then `""`. Without a doubled quote there is no string from that
-  quote.
+  `"a"` (the rest, `"b@`, is no string). A single quote after a doubled one closes as usual:
+  `""""` is one string (a doubled quote inside). Without a doubled quote there is no string from
+  that quote.
 - **`(?:\$|\b)` after keywords and functions**: a `$` directly after the word is part of the
   token (`STRING$`, `LEFT$`). Alternatives are tried in the regex's order with that tail, so
   `ELSE` loses to `ELSEIF` only because the tail fails, `CALL ABSOLUTE` and `ON ERROR` take the
@@ -50,9 +52,16 @@ The case-folding plant first survived: a non-ASCII letter at a word's start can'
 so it only matters after the first letter. Pieces such as `DEFİNT`, `LOCK` (Kelvin sign) and
 `ON TİMER` were added; it is caught since.
 
-While writing the matcher, the long random input caught a real bug of the string memo: a
-recorded "last doubled quote" lying before the position it is read at was taken over (strings of
-length 0). A reader now keeps its own doubled quote then (as SQL's `quotedEnd` does).
+`stringEnd` had a memo (a closing quote or the last doubled quote, recorded per position). A
+review showed the whole suite read it once, so a planted bug in its read paths (a recorded last
+doubled quote equal to the reader's position ignored) survived. No input needs it (see
+"Growth"), so it was removed rather than tested: there is no memo left to plant bugs in.
+
+Planted in review (all caught, besides the memo plant above): an exponent sign without digits
+kept (`1e+` one number), `wordsDollar` without fallback to a later alternative (`COM` before
+`COMMON`, `CALL` after `CALL ABSOLUTE`), `>>` as one operator, a digit after `_` or another
+digit starting a number, the string class without `'`, `REM_` as a comment, `1AND` with the
+operator `AND`.
 
 ## Growth
 
@@ -72,14 +81,35 @@ inside string, doubled quotes before a stop character, unclosed strings on every
 | `ANDY `     | 1.6 / 2.9 / 11.7      | 0.1 / 0.5 / 2.0        |
 | `" x`       | 1.0 / 3.2 / 15.6      | 0.6 / 2.4 / 13.9       |
 
-No unit is superlinear for either. Prism has no quadratic cascade here: only `string` is greedy,
-the comment before it is not, and a string that swallows a comment leaves a rest on which the
-comment is found again from that rest's start (linear). The string memo isn't needed for
-linearity in any input found (disabling it changes nothing in the growth search or the probes);
-it is kept for scans repeated in rematches, and records only two neighbouring positions in every
-32 (a scan steps 1 or 2, so it can't pass both): recording every position made one 256k-character
-string cost 18 ms instead of 2 ms. Three of these units are `growth` cases in
-`test/parity/basic.test.ts`.
+**Quadratic in Prism**: `x"!"` and `e1"!"` repeated on one line (found in review; the growth
+search, 0 of 567, didn't surface them). Each string `"!"` swallows the comment `!"x"!"…` that
+runs to the end of the line; the rematch finds the comment again on the rest after the string,
+and Prism's `.+` runs to the line's end every time. Ours finds the end with `nextLineEnd`
+(indexed), so it is linear. Best of 3, ms, a busy machine (the other rows above ran ~2x faster;
+Prism at 256k measured once):
+
+| Unit    | Ours 16k / 64k / 256k | Prism 16k / 64k / 256k |
+| ------- | --------------------- | ---------------------- |
+| `x"!"`  | 15.2 / 17.8 / 89.0    | 36.0 / 474.3 / 8,895   |
+| `e1"!"` | 5.9 / 17.6 / 85.2     | 25.9 / 386.1 / 6,891   |
+
+The reviewer's quieter run, best of 5: `x"!"` 16k 3.9/15.8, 64k 10.0/229.6 (ours/Prism), ours
+51.7 at 256k; `e1"!"` 16k 2.2/12.2, 64k 9.6/180.3, ours 47.7 at 256k. Planting a plain loop to
+the line's end in place of `nextLineEnd` makes both growth cases fail (15.6x and 16.1x per 4x).
+
+The other units are linear for both. The reviewer also measured 34 further units against Prism at
+4k/16k/64k (quote runs, `"\n!`, `"\r!`, `"` + U+2028, `"a""@`, `REM "`, `FOREM "`, `!REM"`,
+`ON COM`, `CALL ABSOLUTEX `, `1e+`, `.5.`, `ANDY `, long doubled-quote strings with stop
+characters): all linear for ours up to 256k. BASIC has a single greedy pattern, so there are no
+cascades of mixed greedy openers.
+
+**No string memo.** No position is scanned by `stringEnd` more than twice: a failed scan passes
+no quote (the next opener lies past where it stopped), and a string that closes on the first half
+of its last doubled quote leaves only the rest after that quote, which holds no quote, to be
+scanned once more from the second half. A string can't contain a line terminator, so one that
+starts inside a comment ends inside it too, and the next greedy search starts after the comment.
+The memo the first version had was read once in the whole suite; removing it changed none of the
+growth cases. Five of these units are `growth` cases in `test/parity/basic.test.ts`.
 
 On one-line inputs with nothing to match (`"@`, `ON COM`, `ANDY `) Prism's native regex scans
 are faster per character than our loops (each of the seven matchers walks the text), up to ~7x
@@ -88,8 +118,8 @@ at 256k, linear for both.
 ## Speed
 
 From `check-language` (285 corpus files, 171,780 characters):
-`warmMs {"ours":11,"prism":7.5}`, ratio 1.46; cold 47.1 ms against 42.5 ms (an earlier run:
-10 against 7.5, ratio 1.34).
+`warmMs {"ours":9.9,"prism":7}`, ratio 1.4; cold 32.6 ms against 23.8 ms (after removing the
+string memo; before: 11 against 7.5, ratio 1.46, and 10 against 7.5, ratio 1.34).
 
 ## For a reviewer
 

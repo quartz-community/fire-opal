@@ -2,7 +2,7 @@
 import { at, isBoundary, isDigit, isLineTerminator, isWord } from "../core/chars";
 import type { Grammar, Matcher } from "../core/grammar";
 import { oneOf } from "../core/match";
-import { memo, nextLineEnd, nextOccurrence } from "../core/textindex";
+import { nextLineEnd, nextOccurrence } from "../core/textindex";
 import type { LanguageDefinition } from "./definition";
 
 /** An ASCII letter in lower case (`/i` without `u` folds only ASCII letters onto each other). */
@@ -51,52 +51,25 @@ for (let c = 0; c < 128; c++) if (isWord(c)) STRING_CHAR[c] = 1;
  * The end of `"(?:""|[…])*"` at the quote `i`, or -1. The loop takes doubled quotes and the
  * class's characters; where it stops on anything but a single `"`, the regex gives iterations
  * back down to the last doubled quote and closes on its first half (none: no match).
+ *
+ * Not memoized: no position is scanned more than twice. A failed scan passes no quote (the next
+ * opener lies past it); a match that closes on a doubled quote's first half leaves only the rest
+ * after that quote to be scanned again (from its second half), and that rest holds no quote.
  */
 export function stringEnd(text: string, i: number): number {
-  // Where the scan from a position ends doesn't depend on where the string started, so long
-  // scans are remembered (from the 65th step on): a closing quote's end, or, without one, the
-  // last doubled quote found (stored as -(position + 2); -1 for none; one before the position
-  // it is read at isn't on that reader's way, and it keeps its own).
   const n = text.length;
-  let m: Map<number, number> | undefined;
-  let path: number[] | undefined;
-  let k = i + 1;
-  let steps = 0;
-  let close = -1;
   let lastDoubled = -1;
-  for (;;) {
-    if (++steps > 64) {
-      if (steps === 65) m = memo(text, "basic-string")();
-      // only at two neighbouring positions in every 32: a scan steps 1 or 2, so it can't pass
-      // both, and the memo stays small for one long string
-      if (m && (k & 31) < 2) {
-        const v = m.get(k);
-        if (v !== undefined) {
-          if (v >= 0) close = v;
-          else if (-v - 2 >= k) lastDoubled = -v - 2;
-          break;
-        }
-        (path ??= []).push(k);
-      }
-    }
-    if (k >= n) break;
+  for (let k = i + 1; k < n;) {
     const c = text.charCodeAt(k);
     if (c === 0x22) {
       if (k + 1 < n && text.charCodeAt(k + 1) === 0x22) {
         lastDoubled = k;
         k += 2;
-      } else {
-        close = k + 1;
-        break;
-      }
+      } else return k + 1;
     } else if (c < 128 && STRING_CHAR[c]) k++;
     else break;
   }
-  if (m && path) {
-    const v = close >= 0 ? close : lastDoubled >= 0 ? -(lastDoubled + 2) : -1;
-    for (const p of path) m.set(p, v);
-  }
-  return close >= 0 ? close : lastDoubled >= 0 ? lastDoubled + 1 : -1;
+  return lastDoubled >= 0 ? lastDoubled + 1 : -1;
 }
 
 /** `"(?:""|[!#$%&'()*,\/:;<=>?^\w +\-.])*"` (greedy) */
