@@ -35074,5 +35074,599 @@
         "NewArmsModule/root/src/app_package/GlobalConfiguration.java.ftl"
       ]
     }
+  ],
+  "cue": [
+    {
+      "repo": "mmorejon/microservices-docker-go-mongodb",
+      "sha": "44dc85ee7569e0ca538ff463c37e0e1973537b7d",
+      "paths": [
+        "timoni/api/cue.mod/gen/k8s.io/api/admission/v1/register_go_gen.cue",
+        "timoni/api/cue.mod/gen/k8s.io/api/events/v1/types_go_gen.cue",
+        "timoni/api/cue.mod/gen/k8s.io/apimachinery/pkg/apis/meta/v1/types_go_gen.cue",
+        "timoni/api/cue.mod/pkg/timoni.sh/core/v1alpha1/selector.cue",
+        "timoni/mongodb/cue.mod/gen/k8s.io/api/coordination/v1/types_go_gen.cue",
+        "timoni/mongodb/cue.mod/gen/k8s.io/apimachinery/pkg/api/resource/math_go_gen.cue",
+        "timoni/mongodb/cue.mod/gen/k8s.io/apimachinery/pkg/util/intstr/intstr_go_gen.cue",
+        "timoni/website/cue.mod/gen/k8s.io/api/autoscaling/v1/register_go_gen.cue",
+        "timoni/website/cue.mod/gen/k8s.io/api/scheduling/v1/register_go_gen.cue",
+        "timoni/website/cue.mod/gen/k8s.io/apimachinery/pkg/runtime/splice_go_gen.cue"
+      ]
+    },
+    {
+      "repo": "buildsec/frsca",
+      "sha": "ba6b1b21b53da6947dcf2ab01ef9a1bafe22840e",
+      "paths": [
+        "cue.mod/gen/github.com/tektoncd/pipeline/pkg/apis/config/default_go_gen.cue",
+        "cue.mod/gen/github.com/tektoncd/pipeline/pkg/apis/pipeline/v1/pipeline_validation_go_gen.cue",
+        "cue.mod/gen/github.com/tektoncd/pipeline/pkg/apis/pipeline/v1beta1/customrun_types_go_gen.cue",
+        "cue.mod/gen/github.com/tektoncd/pipeline/pkg/apis/pipeline/v1beta1/task_interface_go_gen.cue",
+        "cue.mod/gen/github.com/tektoncd/triggers/pkg/apis/triggers/v1beta1/event_listener_types_go_gen.cue",
+        "cue.mod/gen/k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1/doc_go_gen.cue",
+        "cue.mod/gen/k8s.io/apimachinery/pkg/apis/meta/v1/types_go_gen.cue",
+        "cue.mod/gen/k8s.io/apimachinery/pkg/types/namespacedname_go_gen.cue",
+        "cue.mod/gen/knative.dev/pkg/apis/duck/v1/binding_types_go_gen.cue",
+        "cue.mod/gen/knative.dev/pkg/apis/duck/v1beta1/source_types_go_gen.cue"
+      ]
+    },
+    {
+      "repo": "linktimecloud/kubernetes-data-platform",
+      "sha": "f3a153aaad516f8b57db47ed340ee9e3a1a7b9ac",
+      "paths": [
+        "catalog/airbyte/x-definitions/app-airbyte.cue",
+        "catalog/hdfs/x-definitions/setting-httpfs.cue",
+        "catalog/kafka/x-definitions/app-schema-registry.cue",
+        "catalog/neo4j/x-definitions/app-neo4j.cue",
+        "infra/fluxcd/definitions/json-patch.cue",
+        "infra/fluxcd/resources/crds/git-repo.cue",
+        "infra/kdp-core/definitions/component-bdos-cluster-role-binding.cue",
+        "infra/kdp-core/definitions/trait-bdos-pvc.cue",
+        "infra/kdp-core/resources/shared-configs.cue",
+        "infra/mysql/parameter.cue"
+      ]
+    },
+    {
+      "repo": "techcraftco/rpi-usb-gadget",
+      "sha": "b3822c8cba11c06c40616adf2b73228673db6019",
+      "paths": [
+        "cue/cue.mod/module.cue",
+        "cue/gen_tool.cue",
+        "cue/gha/gha.cue",
+        "cue/images/images.cue",
+        "cue/images/raspios.cue",
+        "cue/images/ubuntu.cue",
+        "cue/packer/packer.cue"
+      ]
+    },
+    {
+      "repo": "stefanprodan/flux-local-dev",
+      "sha": "d218b61a39cb0a348253a34dbe0d16bb172a5231",
+      "paths": [
+        "cue/cue.mod/gen/k8s.io/api/admission/v1/register_go_gen.cue",
+        "cue/cue.mod/gen/k8s.io/api/apps/v1/register_go_gen.cue",
+        "cue/cue.mod/gen/k8s.io/api/autoscaling/v2/register_go_gen.cue",
+        "cue/cue.mod/gen/k8s.io/api/core/v1/annotation_key_constants_go_gen.cue",
+        "cue/cue.mod/gen/k8s.io/api/flowcontrol/v1alpha1/register_go_gen.cue",
+        "cue/cue.mod/gen/k8s.io/api/networking/v1beta1/register_go_gen.cue",
+        "cue/cue.mod/gen/k8s.io/api/rbac/v1alpha1/types_go_gen.cue",
+        "cue/cue.mod/gen/k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1/doc_go_gen.cue",
+        "cue/cue.mod/gen/k8s.io/apimachinery/pkg/runtime/codec_go_gen.cue",
+        "cue/cue.mod/gen/k8s.io/apimachinery/pkg/watch/filter_go_gen.cue"
+      ]
+    },
+    {
+      "repo": "holos-run/holos",
+      "sha": "8cdb6911f666e51f02f1103ae04d9ac3aba3b764",
+      "paths": [
+        "doc/hugo/v1alpha5/tutorial/_hello-holos/script-02-hello-holos/podinfo-component-body.cue",
+        "internal/component/platform/components/v1alpha6/typemeta.cue",
+        "internal/generate/components/v1alpha3/gateway-api/platform/gateway-api.cue",
+        "internal/generate/platforms/cue.mod/gen/external-secrets.io/clustersecretstore/v1beta1/types_gen.cue",
+        "internal/generate/platforms/cue.mod/gen/github.com/holos-run/holos/api/core/v1alpha3/kubernetesobjects_go_gen.cue",
+        "internal/generate/platforms/cue.mod/gen/k8s.io/apimachinery/pkg/apis/meta/v1/time_proto_go_gen.cue",
+        "internal/generate/platforms/cue.mod/gen/networking.istio.io/serviceentry/v1alpha3/types_gen.cue",
+        "internal/generate/platforms/cue.mod/gen/sigs.k8s.io/kustomize/api/types/kvpairsources_go_gen.cue",
+        "internal/generate/platforms/cue.mod/pkg/github.com/holos-run/holos/api/v1alpha1/apiobjects.cue",
+        "internal/testutil/fixtures/v1alpha6/components/generator/helm-no-url/typemeta.cue"
+      ]
+    },
+    {
+      "repo": "kubevela/catalog",
+      "sha": "a7085580bb8d47ff9aef5aefd6fd409c64ac206c",
+      "paths": [
+        "addons/cert-manager/parameter.cue",
+        "addons/grafana/resources/common.cue",
+        "addons/loki/parameter.cue",
+        "addons/prometheus-server/template.cue",
+        "addons/vela-workflow/resources/privileges.cue",
+        "experimental/addons/bytebase/parameter.cue",
+        "experimental/addons/crossplane-azure/definitions/azure-vnet.cue",
+        "experimental/addons/istio/definitions/istio-vs.cue",
+        "experimental/addons/postgres-operator/parameter.cue",
+        "experimental/addons/spire/tests/traits_test.cue"
+      ]
+    },
+    {
+      "repo": "monogon/NetMeta",
+      "sha": "b93a56d13f7333d5368f950f96faa7488f1719f2",
+      "paths": [
+        "cue.mod/gen/github.com/monogon-dev/netmeta/reconciler/config_go_gen.cue",
+        "cue.mod/gen/k8s.io/api/rbac/v1/register_go_gen.cue",
+        "cue.mod/gen/k8s.io/apimachinery/pkg/api/resource/quantity_go_gen.cue",
+        "cue.mod/gen/k8s.io/apimachinery/pkg/apis/meta/v1/time_proto_go_gen.cue",
+        "cue.mod/gen/k8s.io/apimachinery/pkg/runtime/embedded_go_gen.cue",
+        "cue.mod/gen/k8s.io/apimachinery/pkg/types/namespacedname_go_gen.cue",
+        "cue.mod/gen/k8s.io/apimachinery/pkg/watch/streamwatcher_go_gen.cue",
+        "deploy/dashboards/types.cue",
+        "deploy/single-node/dump_tool.cue",
+        "deploy/single-node/k8s/kafka/metrics.cue"
+      ]
+    },
+    {
+      "repo": "stefanprodan/flux-aio",
+      "sha": "31e7372782c6b2617091e6608f7151260f50802b",
+      "paths": [
+        "bundles/flux-aio.cue",
+        "modules/flux-aio/templates/pvc.cue",
+        "modules/flux-git-sync/templates/gitrepository.cue",
+        "modules/flux-oci-sync/cue.mod/module.cue",
+        "modules/flux-tenant/templates/config.cue",
+        "schemas/cue.mod/gen/k8s.io/api/core/v1/well_known_labels_go_gen.cue",
+        "schemas/cue.mod/gen/k8s.io/apimachinery/pkg/apis/meta/v1/meta_go_gen.cue",
+        "schemas/cue.mod/gen/k8s.io/apimachinery/pkg/runtime/helper_go_gen.cue",
+        "schemas/cue.mod/gen/k8s.io/apimachinery/pkg/watch/doc_go_gen.cue",
+        "schemas/cue.mod/module.cue"
+      ]
+    },
+    {
+      "repo": "hofstadter-io/cuetorials.com",
+      "sha": "82db2ec0d6543e57c687902e3937c6eae4bdacf7",
+      "paths": [
+        "ci/cuelm.cue",
+        "code/deep-dives/recursion/depth.cue",
+        "code/first-steps/modules-and-packages/cue.mod/module.cue",
+        "code/go-api/basics/printing/print.cue",
+        "code/overview/expressions/interpolate.cue",
+        "code/overview/foundations/tav-schema.cue",
+        "code/overview/types-and-values/errors.cue",
+        "code/patterns/functions/function.cue",
+        "code/patterns/scripts-and-tasks/load/secret.cue",
+        "code/puzzles/advent-of-code/2020/day04-input.cue"
+      ]
+    },
+    {
+      "repo": "pollypkg/polly",
+      "sha": "725abf6f589141916f6fa595295e47789af02b61",
+      "paths": [
+        "cue.mod/module.cue",
+        "cue.mod/pkg/github.com/grafana/grafana/packages/grafana-schema/src/schema/graph.cue",
+        "cue.mod/pkg/github.com/grafana/grafana/packages/grafana-schema/src/schema/table.cue",
+        "cue.mod/pkg/github.com/grafana/grafana/packages/grafana-schema/src/scuemata/dashboard/dashboard.cue",
+        "cue.mod/pkg/github.com/grafana/grafana/public/app/plugins/panel/canvas/models.cue",
+        "cue.mod/pkg/github.com/grafana/grafana/public/app/plugins/panel/histogram/models.cue",
+        "cue.mod/pkg/github.com/grafana/grafana/public/app/plugins/panel/state-timeline/models.cue",
+        "cue.mod/pkg/github.com/grafana/grafana/public/app/plugins/panel/text/models.cue",
+        "cue.mod/pkg/github.com/prometheus/prometheus/schema/rule.cue",
+        "pkg/pop/mix.cue"
+      ]
+    },
+    {
+      "repo": "pyrox0/fursona-schema",
+      "sha": "cd764773f9da7718476f65677853fb948d81f89b",
+      "paths": ["schema.cue"]
+    },
+    {
+      "repo": "cue-labs/cue-by-example",
+      "sha": "775df475332a0858c32f7cc8c7cf09f778d64236",
+      "paths": [
+        "003_kubernetes_tutorial/manual/services/cloud.cue",
+        "003_kubernetes_tutorial/manual/services/infra/kube.cue",
+        "003_kubernetes_tutorial/manual/services/kitchen/souschef/kube.cue",
+        "003_kubernetes_tutorial/manual/services/proxy/goget/kube.cue",
+        "003_kubernetes_tutorial/quick/cue.mod/gen/k8s.io/apimachinery/pkg/api/resource/math_go_gen.cue",
+        "003_kubernetes_tutorial/quick/cue.mod/gen/k8s.io/apimachinery/pkg/runtime/converter_go_gen.cue",
+        "003_kubernetes_tutorial/quick/cue.mod/gen/k8s.io/apimachinery/pkg/util/intstr/intstr_go_gen.cue",
+        "003_kubernetes_tutorial/quick/services/frontend/valeter/kube.cue",
+        "003_kubernetes_tutorial/quick/services/kitchen/dishwasher/kube.cue",
+        "003_kubernetes_tutorial/quick/services/mon/nodeexporter/kube.cue"
+      ]
+    },
+    {
+      "repo": "fluxcd/cues",
+      "sha": "38af8c20069dcdd10f09149931b56b5afb35616c",
+      "paths": [
+        "cue.mod/gen/github.com/fluxcd/helm-controller/api/v2beta1/condition_types_go_gen.cue",
+        "cue.mod/gen/github.com/fluxcd/notification-controller/api/v1beta1/reference_types_go_gen.cue",
+        "cue.mod/gen/k8s.io/api/admissionregistration/v1/doc_go_gen.cue",
+        "cue.mod/gen/k8s.io/api/authentication/v1beta1/register_go_gen.cue",
+        "cue.mod/gen/k8s.io/api/coordination/v1beta1/register_go_gen.cue",
+        "cue.mod/gen/k8s.io/api/flowcontrol/v1beta1/types_go_gen.cue",
+        "cue.mod/gen/k8s.io/api/policy/v1/register_go_gen.cue",
+        "cue.mod/gen/k8s.io/api/storage/v1beta1/register_go_gen.cue",
+        "cue.mod/gen/k8s.io/apimachinery/pkg/runtime/embedded_go_gen.cue",
+        "generators/releases/env.staging.secrets.cue"
+      ]
+    },
+    {
+      "repo": "cuebernetes/cuebectl",
+      "sha": "ceb5d49cbac206c97da0cf1f303c6ab917df7e7c",
+      "paths": [
+        "example/cue.mod/gen/github.com/operator-framework/api/pkg/lib/version/version_go_gen.cue",
+        "example/cue.mod/gen/github.com/operator-framework/api/pkg/operators/v1alpha1/catalogsource_types_go_gen.cue",
+        "example/cue.mod/gen/github.com/operator-framework/api/pkg/operators/v1alpha1/meta.cue",
+        "example/cue.mod/gen/k8s.io/api/core/v1/annotation_key_constants_go_gen.cue",
+        "example/cue.mod/gen/k8s.io/api/rbac/v1/register_go_gen.cue",
+        "example/cue.mod/gen/k8s.io/apimachinery/pkg/apis/meta/v1/group_version_go_gen.cue",
+        "example/cue.mod/gen/k8s.io/apimachinery/pkg/apis/meta/v1/time_proto_go_gen.cue",
+        "example/cue.mod/gen/k8s.io/apimachinery/pkg/runtime/converter_go_gen.cue",
+        "example/cue.mod/gen/k8s.io/apimachinery/pkg/runtime/swagger_doc_generator_go_gen.cue",
+        "example/cue.mod/gen/k8s.io/apimachinery/pkg/types/nodename_go_gen.cue"
+      ]
+    }
+  ],
+  "dhall": [
+    {
+      "repo": "dhall-lang/dhall-lang",
+      "sha": "56b0997a4800bfc815ea221529a6bb2bfd6723dc",
+      "paths": [
+        "Prelude/Bool/and.dhall",
+        "Prelude/XML/attribute.dhall",
+        "tests/import/success/unit/asLocation/Canonicalize5A.dhall",
+        "tests/normalization/success/unit/ListIndexedEmptyA.dhall",
+        "tests/normalization/success/unit/RecursiveRecordTypeMergeDeepB.dhall",
+        "tests/parser/success/missingFooA.dhall",
+        "tests/parser/success/unit/operators/ImportAltA.dhall",
+        "tests/type-inference/failure/unit/RecordProjectionByTypeNotPresent.dhall",
+        "tests/type-inference/success/prelude/Optional/any/1A.dhall",
+        "tests/type-inference/success/unit/NaturalShowB.dhall"
+      ]
+    },
+    {
+      "repo": "dhall-lang/dhall-kubernetes",
+      "sha": "efdc17471d607ab796c0d1002f0b8d8e99fea615",
+      "paths": [
+        "1.12/defaults.dhall",
+        "1.13/types/io.k8s.api.batch.v2alpha1.CronJobSpec.dhall",
+        "1.16/defaults/io.k8s.api.coordination.v1beta1.LeaseList.dhall",
+        "1.18/schemas/io.k8s.api.core.v1.AzureDiskVolumeSource.dhall",
+        "1.20/types/io.k8s.api.flowcontrol.v1beta1.ServiceAccountSubject.dhall",
+        "1.23/schemas/io.k8s.api.core.v1.LimitRangeSpec.dhall",
+        "1.26/defaults/io.k8s.api.storage.v1.VolumeAttachmentSource.dhall",
+        "1.29/defaults/io.k8s.api.autoscaling.v2.PodsMetricSource.dhall",
+        "1.31/schemas/io.k8s.api.rbac.v1.ClusterRoleBinding.dhall",
+        "1.33/types/io.k8s.api.resource.v1alpha3.DeviceClassList.dhall"
+      ]
+    },
+    {
+      "repo": "regadas/github-actions-dhall",
+      "sha": "b8fd5616935fb4062226d0c009717247a82e3788",
+      "paths": [
+        "defaults.dhall",
+        "defaults/Step.dhall",
+        "defaults/events/Release.dhall",
+        "schemas.dhall",
+        "schemas/Secret.dhall",
+        "schemas/events/PullRequestTarget.dhall",
+        "steps/JamesIves/ghpages-deploy.dhall",
+        "steps/olafurpg/setup-gpg.dhall",
+        "types/InputType.dhall",
+        "types/Strategy.dhall"
+      ]
+    },
+    {
+      "repo": "softwarefactory-project/dhall-ansible",
+      "sha": "9a087f622f91e32873dc4e2a8212204c633bb5ea",
+      "paths": [
+        "Ansible/BasePlay/Type.dhall",
+        "Ansible/Builtin/Assert/package.dhall",
+        "Ansible/Builtin/Dnf/Type.dhall",
+        "Ansible/Builtin/GetUrl/Type.dhall",
+        "Ansible/Builtin/IncludeRole/Type.dhall",
+        "Ansible/Builtin/Lineinfile/insertbefore.dhall",
+        "Ansible/Builtin/Reboot/package.dhall",
+        "Ansible/Builtin/Slurp/package.dhall",
+        "Ansible/Builtin/Unarchive/default.dhall",
+        "Ansible/Builtin/YumRepository/failovermethod.dhall"
+      ]
+    },
+    {
+      "repo": "vmchale/cpkg",
+      "sha": "8357d47800b4cdca6c5a54c8a7c2788af759b973",
+      "paths": ["dhall/cpkg-prelude.dhall", "dhall/cpkg-types.dhall"]
+    },
+    {
+      "repo": "mujx/dhall-terraform",
+      "sha": "4f7249d4bd08dbef55181387bfadb319b71b8362",
+      "paths": [
+        "examples/main.dhall",
+        "lib/aws/data_sources/aws_region.dhall",
+        "lib/aws/resources/aws_cloudformation_stack_set_instance.dhall",
+        "lib/aws/resources/aws_ec2_fleet.dhall",
+        "lib/aws/resources/aws_lambda_function.dhall",
+        "lib/aws/resources/aws_route_table_association.dhall",
+        "lib/aws/resources/aws_wafregional_ipset.dhall",
+        "lib/azurerm/data_sources/azurerm_user_assigned_identity.dhall",
+        "lib/azurerm/resources/azurerm_dns_a_record.dhall",
+        "lib/azurerm/resources/azurerm_network_interface_backend_address_pool_association.dhall"
+      ]
+    },
+    {
+      "repo": "sellout/caterwaul",
+      "sha": "69fe100fd458ab25d2c59771b03ab6de91d4c592",
+      "paths": [
+        "dhall/Adjunction/package.dhall",
+        "dhall/Category/Kleisli/package.dhall",
+        "dhall/Category/Profunctor/types.dhall",
+        "dhall/Comonoid/package.dhall",
+        "dhall/Eq/functor/package.dhall",
+        "dhall/Functor/Pair/package.dhall",
+        "dhall/Identity/functor/package.dhall",
+        "dhall/Monad/package.dhall",
+        "dhall/Quasigroup/package.dhall",
+        "dhall/Semigroup/Commutative/package.dhall"
+      ]
+    },
+    {
+      "repo": "vmchale/github-actions-dhall",
+      "sha": "6b16ba2472e3c124763e478d81003fc9a7e8ecd4",
+      "paths": [
+        "ats-ci.dhall",
+        "dhall-ci.dhall",
+        "egison-ci.dhall",
+        "example.dhall",
+        "futhark-ci.dhall",
+        "haskell-ci.dhall",
+        "python-ci.dhall",
+        "self-ci.dhall",
+        "toml-ci.dhall",
+        "yaml-ci.dhall"
+      ]
+    },
+    {
+      "repo": "bgamari/dhall-gitlab-ci",
+      "sha": "eaa32660c024b3205dc3a32da3d1990243d61870",
+      "paths": [
+        "GitLab/ArtifactsSpec/Type.dhall",
+        "GitLab/CacheSpec/append.dhall",
+        "GitLab/Duration/fromHours.dhall",
+        "GitLab/Environment/Type.dhall",
+        "GitLab/GitSubmoduleStrategy/package.dhall",
+        "GitLab/Include/package.dhall",
+        "GitLab/Kubernetes/default.dhall",
+        "GitLab/Script/package.dhall",
+        "GitLab/Trigger/Type.dhall",
+        "GitLab/When/package.dhall"
+      ]
+    },
+    {
+      "repo": "purescript-react/react-basic-starter",
+      "sha": "d591c6adfa5d455d94160e22b7ece058c8f0a302",
+      "paths": ["packages.dhall", "spago.dhall"]
+    },
+    {
+      "repo": "dhall-lang/dhall-nethack",
+      "sha": "2b7ea599ae09c077bd8bda82cfb3c2601925e300",
+      "paths": [
+        "Prelude.dhall",
+        "render/Attributes.dhall",
+        "render/Disclosure.dhall",
+        "render/MsgType.dhall",
+        "render/PickupBurden.dhall",
+        "render/SortLoot.dhall",
+        "types/Alignment.dhall",
+        "types/Disclosure.dhall",
+        "types/MsgType.dhall",
+        "types/PileLimit.dhall"
+      ]
+    },
+    {
+      "repo": "Gabriella439/dhall-dot",
+      "sha": "a90387c42b60e9389e898385e368a8420081ff9e",
+      "paths": ["package.dhall", "render.dhall", "schemas.dhall", "types.dhall"]
+    },
+    {
+      "repo": "pelotom/purescript-easy-ffi",
+      "sha": "b8b6891277839167cd65af0857315acce0e9c6b6",
+      "paths": ["packages.dhall", "spago.dhall"]
+    },
+    {
+      "repo": "softwarefactory-project/dhall-containerfile",
+      "sha": "6dfb6970d3a69464405271cb723908b6c22c094c",
+      "paths": [
+        "Containerfile/Statement.dhall",
+        "Containerfile/arg.dhall",
+        "Containerfile/copyFrom.dhall",
+        "Containerfile/env.dhall",
+        "Containerfile/exposeTcp.dhall",
+        "Containerfile/label.dhall",
+        "Containerfile/package.dhall",
+        "Containerfile/render/Label.dhall",
+        "Containerfile/render/textEntry.dhall",
+        "Containerfile/user.dhall"
+      ]
+    }
+  ],
+  "gettext": [
+    {
+      "repo": "norbusan/nautilus-sendto-scripts",
+      "sha": "3af8d6eadc2e89ccbcd02c1013089c3b5fe5787d",
+      "paths": [
+        "po/af.po",
+        "po/bg.po",
+        "po/da.po",
+        "po/eo.po",
+        "po/fur.po",
+        "po/it.po",
+        "po/lt.po",
+        "po/nds.po",
+        "po/pl.po",
+        "po/sl.po"
+      ]
+    },
+    {
+      "repo": "shedrock/skin.aeon.shednox.helix",
+      "sha": "1d32ab9033ec2e0e1c35b8fdabfd80f6c4abb451",
+      "paths": [
+        "language/Afrikaans/strings.po",
+        "language/Belarusian/strings.po",
+        "language/Chinese (Traditional)/strings.po",
+        "language/English (US)/strings.po",
+        "language/French/strings.po",
+        "language/Hebrew/strings.po",
+        "language/Italian/strings.po",
+        "language/Macedonian/strings.po",
+        "language/Persian (Iran)/strings.po",
+        "language/Romanian/strings.po"
+      ]
+    },
+    {
+      "repo": "davidsansome/gtk-qt-engine",
+      "sha": "0dc6c26daeb18764da1a4d765f77f7f31c0e6b24",
+      "paths": [
+        "gtk-qt-engine/po/bg.po",
+        "gtk-qt-engine/po/cs.po",
+        "gtk-qt-engine/po/de.po",
+        "gtk-qt-engine/po/es.po",
+        "gtk-qt-engine/po/fr.po",
+        "gtk-qt-engine/po/gtkqtengine.pot",
+        "gtk-qt-engine/po/it.po",
+        "gtk-qt-engine/po/ko.po",
+        "gtk-qt-engine/po/lt.po",
+        "gtk-qt-engine/po/nl.po"
+      ]
+    },
+    {
+      "repo": "arpruss/plucker",
+      "sha": "1c46fc7cab3a420eaaa0bfae02985cbed0860d94",
+      "paths": [
+        "plucker_desktop/langs/ca/plucker-desktop.po",
+        "plucker_desktop/langs/da/plucker-desktop.po",
+        "plucker_desktop/langs/es/plucker-desktop.po",
+        "plucker_desktop/langs/fo/plucker-desktop.po",
+        "plucker_desktop/langs/it/plucker-desktop.po",
+        "plucker_desktop/langs/nl/plucker-desktop.po",
+        "plucker_desktop/langs/ru/plucker-desktop.po",
+        "tools/explode/libs/libjpeg/.deps/cdjpeg.Po",
+        "tools/explode/libs/libjpeg/.deps/rdbmp.Po",
+        "tools/explode/libs/libjpeg/.deps/rdppm.Po"
+      ]
+    },
+    {
+      "repo": "opendatatrentino/ckan-custom-translations",
+      "sha": "096466ddc54f3191f6920fe59f7e3e67bed2d0ee",
+      "paths": ["i18n/all.pot", "i18n/custom.pot"]
+    },
+    {
+      "repo": "HearthSim/hsreplaynet-i18n",
+      "sha": "cae0987abe5506af15da69daf8b77aae34453dd8",
+      "paths": [
+        "hsreplaynet/django/de_DE/LC_MESSAGES/django.po",
+        "hsreplaynet/django/en/LC_MESSAGES/django.po",
+        "hsreplaynet/django/es_ES/LC_MESSAGES/django.po",
+        "hsreplaynet/django/es_MX/LC_MESSAGES/django.po",
+        "hsreplaynet/django/fr_FR/LC_MESSAGES/django.po",
+        "hsreplaynet/django/it_IT/LC_MESSAGES/django.po",
+        "hsreplaynet/django/ja_JP/LC_MESSAGES/django.po",
+        "hsreplaynet/django/ko_KR/LC_MESSAGES/django.po",
+        "hsreplaynet/django/pl_PL/LC_MESSAGES/django.po",
+        "hsreplaynet/django/pt_BR/LC_MESSAGES/django.po"
+      ]
+    },
+    {
+      "repo": "holmes-app/holmes-web",
+      "sha": "093ec33058944766ca7556c4562f5aac9d90d9d6",
+      "paths": [
+        "app/i18n/locale/af_ZA/web.po",
+        "app/i18n/locale/cs_CZ/web.po",
+        "app/i18n/locale/el_GR/web.po",
+        "app/i18n/locale/fi_FI/web.po",
+        "app/i18n/locale/hu_HU/web.po",
+        "app/i18n/locale/ko_KR/web.po",
+        "app/i18n/locale/pl_PL/web.po",
+        "app/i18n/locale/ro_RO/web.po",
+        "app/i18n/locale/tr_TR/web.po",
+        "app/i18n/locale/zh_CN/web.po"
+      ]
+    },
+    {
+      "repo": "trevd/android_external_make",
+      "sha": "f9490df88bf418a09fe0eab0c86dd1efa525143a",
+      "paths": [
+        "glob/.deps/fnmatch.Po",
+        "po/da.po",
+        "po/fi.po",
+        "po/gl.po",
+        "po/id.po",
+        "po/make.pot",
+        "po/pt_BR.po",
+        "po/sv.po",
+        "po/vi.po",
+        "w32/compat/.deps/libw32_a-posixfcn.Po"
+      ]
+    },
+    {
+      "repo": "DayBreakZhang/filezilla-filezillserver-vs2013",
+      "sha": "408767890ec05b0ae3633f99d1700dda4fcafcb5",
+      "paths": ["clien/locales/km_KH.po"]
+    },
+    {
+      "repo": "victorevector/FischerRandom-Web",
+      "sha": "6d72c635b529417ccbc98bbc4d338b081c0d8df0",
+      "paths": [
+        "venv_fischer/lib/python2.7/site-packages/django/conf/locale/af/LC_MESSAGES/django.po",
+        "venv_fischer/lib/python2.7/site-packages/django/contrib/admin/locale/es_MX/LC_MESSAGES/django.po",
+        "venv_fischer/lib/python2.7/site-packages/django/contrib/admin/locale/zh_TW/LC_MESSAGES/djangojs.po",
+        "venv_fischer/lib/python2.7/site-packages/django/contrib/auth/locale/ka/LC_MESSAGES/django.po",
+        "venv_fischer/lib/python2.7/site-packages/django/contrib/comments/locale/zh_Hant/LC_MESSAGES/django.po",
+        "venv_fischer/lib/python2.7/site-packages/django/contrib/flatpages/locale/ja/LC_MESSAGES/django.po",
+        "venv_fischer/lib/python2.7/site-packages/django/contrib/formtools/locale/zh_Hans/LC_MESSAGES/django.po",
+        "venv_fischer/lib/python2.7/site-packages/django/contrib/humanize/locale/it/LC_MESSAGES/django.po",
+        "venv_fischer/lib/python2.7/site-packages/django/contrib/messages/locale/zh_CN/LC_MESSAGES/django.po",
+        "venv_fischer/lib/python2.7/site-packages/django/contrib/sessions/locale/is/LC_MESSAGES/django.po"
+      ]
+    },
+    {
+      "repo": "seanpm2001/PolyGlot",
+      "sha": "ff70649bc5beea7d22ebc31f57e0b79a9411fe48",
+      "paths": [
+        "LICENSE-GPL.Po",
+        "LINGUISTIC_LEARN/!Compilation/2022/02_February/05/LEARN_LANG_COMPILATION_2022.02.05.Po",
+        "LINGUISTIC_LEARN/Arabic/Arabic_TranslationBook_V1.ar.Po",
+        "LINGUISTIC_LEARN/French/French_TranslationBook_V1.fr.Po",
+        "LINGUISTIC_LEARN/Greek/Greek_TranslationBook_V1.el.Po",
+        "LINGUISTIC_LEARN/Korean(South)/Korean(South)_TranslationBook_V1.ko-south.Po",
+        "LINGUISTIC_LEARN/Latin/Latin_TranslationBook_V1.la.Po",
+        "LINGUISTIC_LEARN/Punjabi/Punjabi_TranslationBook_V1.pa.Po",
+        "LINGUISTIC_LEARN/Swedish/Swedish_TranslationBook_V1.sv.Po",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.Po"
+      ]
+    },
+    {
+      "repo": "seanpm2001/SNU_2D_ProgrammingTools_IDE_GetText",
+      "sha": "cc2e2197d5fed8d49829a57485d6243912c2fd1d",
+      "paths": [
+        "LICENSE-GPL.Po",
+        "LICENSE-GPL3.Po",
+        "LICENSE.Po",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.Po",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.Po",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.Po",
+        "OldVersions/PROJECT_LANGUAGE/GetText-Catalog/PROJECT_LANG_1_V1.Po",
+        "PROJECT_LANG_1.Po"
+      ]
+    },
+    {
+      "repo": "seanpm2001/Learn-GetText",
+      "sha": "83ff3cdbc00eefdbbc6e22336b508a7ced271b7d",
+      "paths": [
+        "LICENSE-GPL.Po",
+        "LICENSE-GPL3.Po",
+        "LICENSE.Po",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL3_V1.Po",
+        "OldVersions/LICENSE/GPL3/LICENSE-GPL_V1.Po",
+        "OldVersions/LICENSE/GPL3/LICENSE_V1.Po",
+        "OldVersions/PROJECT_LANGUAGE/GetText-Catalog/PROJECT_LANG_1_V1.Po",
+        "PROJECT_LANG_1.Po"
+      ]
+    }
   ]
 }
