@@ -79,6 +79,9 @@ export const PIECES = [
   "$F:a?b,c=$=$",
   "$F:a?b,c$d$",
   "$F:a?b,=x\n=$",
+  // `\$\w:` inside a call's body after an `=`: `\w` is a digit or `_` too
+  ...weight(3, "=$1:", "=$_:", "=$9:a", "$F:a?b,c=$1:x$", "$F:a?b,c=$_:$", "$F:a?b,=$0:y$"),
+  ...weight(2, "$XF:{a?b,c=$1:}:XF$", "$F:a?b,c=$a1:x$"),
   // `=\S`: every kind of whitespace after the `=` (U+00A0 and U+2028 are \s too)
   ...weight(3, ",=\u00a0", ",=\u2028", ",=\t", ",=\v", "$F:a?b,=\u00a0x$", "$XF:{a?b,=\u3000}:XF$"),
   "$F:a?b,c\n$",
@@ -96,6 +99,8 @@ export const PIECES = [
   // inline directives
   ...weight(4, "$C:Control2$", "$C#1:Control2$", "$C[Parent]:Control2$", "$C#1[Parent]:Ctl$"),
   ...weight(3, "$P:a/b.c$", "$C#12+:a$", "$S:a-b$", "$C#:a$", "$C#1+[p.q-r]:a$", "$C[]:a$"),
+  // `\$\w:` with a digit or `_` (punctuation `$9:`, `$_:`)
+  ...weight(3, "$9:a$", "$_:a$", "$1#2:a$", "$_[p]:a$", "$9:a:{", "$_:a:{!X", "$1:", "$_:"),
   ...weight(2, "$C#1", "$C[a", "$C[a]", "$C:a/", "$C#a", "$x:", "$x:a", "$C#1+", "#1", "C#1"),
   // block opens, separators, closes
   ...weight(4, "$C:Control2:{", "$S:Statement:{!NOCACHE", "$C#1[Parent]:Ctl:{", "$Name:{"),

@@ -63,6 +63,22 @@ Each was planted alone in the module (from a saved copy, restored with `cp`) and
 | whitespace: `=\S` rejects only U+0020                                      | `function-inline[0]`, `function-block[0]`, random input (4 kinds) |
 | case folding: `[A-Z]` in the flags takes lower case                        | `directive-block-open[0]` (and its `attribute[0]`), random input  |
 
+A reviewer's later plants:
+
+| Bug                                                              | Caught by                                                                                    |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `lastDollar` searches one character past the fragment's end      | caught                                                                                       |
+| `directiveHeadEnd` drops the optional `+` after `#\d+`           | caught                                                                                       |
+| an item's `[\w+.]` doesn't accept `+`                            | caught                                                                                       |
+| `function-inline`'s punctuation `\$\w:` takes only ASCII letters | `function-inline[0] > punctuation[0]`, random input (4 kinds)                                |
+| `directive-block-open`'s `\$\w+:\{` also takes `-` and `.`       | caught                                                                                       |
+| directives' punctuation `\$\w:` takes only ASCII letters         | `directive-inline[0]` and `directive-block-open[0] > punctuation[0]`, random input (4 kinds) |
+
+The first `\$\w:` plant survived and the second was caught only by long random input: no piece
+put `$`, a digit or `_` and `:` together (in a call's body that takes an `=` before them:
+`$F:a?b,c=$1:x$` has punctuation `$1:`). Pieces `=$1:`, `=$_:`, `$F:a?b,c=$1:x$`, `$9:a$`,
+`$_:a$` and others were added, after which both are caught by the matcher tests.
+
 The whitespace bug first survived: the pieces had no `=` followed by other whitespace. Pieces
 `,= `, `,= `, `,=\t`, `,=\v`, `$F:a?b,= x$` and `$XF:{a?b,=　}:XF$` were added,
 after which it is caught.
@@ -85,6 +101,35 @@ text and fail; the first free `$` is memoized on the whole text (`located`), sin
 `function-block` isn't greedy and each match leaves a new fragment. The last is markup's tag
 attributes without a `>` (markup's memoized `attributes` scan). The inline form of the first
 (`=$F:a?b,c`) is linear in Prism too: its first call matches up to the last `$`.
+
+A reviewer found twelve more that are quadratic in Prism, mostly cascades of markup's greedy
+types (`comment`, `prolog`, `cdata`, `style`, `script`, the doctype's subset) and unclosed tags or
+attribute values inside Xeora. Each is linear here and in `test/parity/xeora.test.ts` (best of
+three, one run):
+
+| Repeated unit       | 4k: Prism / ours | 16k: Prism / ours | 64k: Prism / ours |
+| ------------------- | ---------------- | ----------------- | ----------------- |
+| `<?$`               | 2.6 / 4.4 ms     | 21.5 / 2.1 ms     | 353 / 8.9 ms      |
+| `<!--<?`            | 0.4 / 0.2 ms     | 5.1 / 0.8 ms      | 89.6 / 3.2 ms     |
+| `<?<!--`            | 0.3 / 0.2 ms     | 5.3 / 0.8 ms      | 80.6 / 3.4 ms     |
+| `<?<![CDATA[`       | 0.4 / 0.4 ms     | 6.8 / 0.5 ms      | 102 / 4.9 ms      |
+| `<style>$F:`        | 8.5 / 4.1 ms     | 41.5 / 5.8 ms     | 596 / 22.5 ms     |
+| `<script>$F:`       | 2.4 / 1.1 ms     | 41.9 / 8.1 ms     | 619 / 23.5 ms     |
+| `<!DOCTYPE x [<!--` | 3.7 / 2.9 ms     | 71.3 / 11.4 ms    | 976 / 38.1 ms     |
+| `<!DOCTYPE x [<?`   | 4.8 / 2.6 ms     | 99.9 / 11.2 ms    | 1503 / 58.8 ms    |
+| `<p a="`            | 6.7 / 8.7 ms     | 94.0 / 21.6 ms    | 1176 / 75.2 ms    |
+| `<p a='$F:a?b,c`    | 2.3 / 4.5 ms     | 30.9 / 13.8 ms    | 488 / 56.7 ms     |
+| `<p $XF:{a?b,c`     | 3.1 / 4.5 ms     | 52.7 / 18.1 ms    | 932 / 69.7 ms     |
+| `$XF:{a?b,@a.b=`    | 1.4 / 2.4 ms     | 20.3 / 7.7 ms     | 361 / 31.3 ms     |
+
+check-language's growth search later reported `$C#1[Parent]:Ctl$<!DOCTYPE x [` (ours 9.2x at
+7 ms, Prism 11.8x): Prism is quadratic (2.2 / 24.8 / 408 ms at 4k / 16k / 64k), ours linear
+(8.3 / 17.4 / 39.1 ms; 3.8x, 4.5x and 4.0x from 16k to 1M characters). The 9.2x came from timing
+noise at 7 ms. The case is in the test file too.
+
+On a busy machine the search flags other inputs at 5 to 7 ms (a run flagged twelve, such as
+`$XF:{Lib?Cls.Fn,a}:XF$$`, `==$F:a?b,c==$d=$#` and `$^a$.&amp;`, between 8.0x and 10.9x). Taken
+to 1M characters, each of them grows 2.5x to 5.3x per 4x: they are noise, not growth.
 
 ## Speed
 
