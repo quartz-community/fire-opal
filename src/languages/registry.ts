@@ -140,6 +140,7 @@ import { definition as lang_textile } from "./textile";
 import { definition as lang_v } from "./v";
 import { definition as lang_vala } from "./vala";
 import { definition as lang_vbnet } from "./vbnet";
+import { definition as lang_xquery } from "./xquery";
 import { definition as lang_actionscript } from "./actionscript";
 import { definition as lang_coffeescript } from "./coffeescript";
 import { definition as lang_cpp } from "./cpp";
@@ -306,6 +307,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["v"], definition: lang_v },
   { names: ["vala"], definition: lang_vala },
   { names: ["vbnet"], definition: lang_vbnet },
+  { names: ["xquery"], definition: lang_xquery },
   { names: ["actionscript"], definition: lang_actionscript },
   { names: ["coffeescript", "coffee"], definition: lang_coffeescript },
   { names: ["cpp", "cilk", "cilk-cpp", "cilkcpp"], definition: lang_cpp },
