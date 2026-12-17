@@ -1,0 +1,5 @@
+# No IEC 61131-3 Structured Text sources exist on this machine: the only *.st files in
+# /nix/store, /usr/share and ~ are Smalltalk (and no *.scl, *.iecst or *.TcPOU files exist).
+# iecst's real code is test/corpus/github.json's files (21 of them Structured Text: PLC-lang/rusty,
+# imkishan96/Inverted_Pendulum, WengerAG/structured-text-utilities; the rest Smalltalk, which
+# shares the .st extension) and Prism's fixtures. RosettaCode has no Structured Text.
