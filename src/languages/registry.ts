@@ -59,6 +59,7 @@ import { definition as lang_git } from "./git";
 import { definition as lang_go_module } from "./go-module";
 import { definition as lang_haskell } from "./haskell";
 import { definition as lang_hcl } from "./hcl";
+import { definition as lang_hoon } from "./hoon";
 import { definition as lang_hpkp } from "./hpkp";
 import { definition as lang_hsts } from "./hsts";
 import { definition as lang_http } from "./http";
@@ -291,6 +292,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["go-module", "go-mod"], definition: lang_go_module },
   { names: ["haskell", "hs"], definition: lang_haskell },
   { names: ["hcl"], definition: lang_hcl },
+  { names: ["hoon"], definition: lang_hoon },
   { names: ["hpkp"], definition: lang_hpkp },
   { names: ["hsts"], definition: lang_hsts },
   { names: ["http"], definition: lang_http },
