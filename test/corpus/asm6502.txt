@@ -1,0 +1,2 @@
+/home/saberzero1/Repos/highlighter/.corpus/github/nasm/microsoft/BASIC-M6502/m6502.asm
+/home/saberzero1/Repos/highlighter/.corpus/github/nasm/leachim6/hello-world/a/Assembler 6502appleII.asm
