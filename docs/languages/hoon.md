@@ -42,6 +42,7 @@ Each planted alone (from a saved copy, restored with `cp`):
 | `constant`'s run without `-`                                                     | caught: 5 tests                                                               |
 | `%.N` taken as a constant (case of `[ny]`)                                       | survived at first; caught (4 tests) after adding `%.N`, `%.Y`                 |
 | the escape-chain memo never consulted                                            | caught: `"\` 16k -> 64k takes 5.5 s -> 98 s (the `growth` cases never finish) |
+| function prefix accepts `+=` besides `+-`/`++` (second character)                | survived at first (review); caught (4 tests) after adding `+=  a`, `+         | a`, … |
 
 Two first attempts turned out equivalent, not bugs: requiring only `s + 3 < length` for the `++`
 prefix (the letter check at `s + 4` reads NaN past the end and fails anyway), and letting `%.x`
@@ -49,7 +50,7 @@ fall through to the `[\w-]+` branch (it can't start at a `.`).
 
 ## Growth
 
-`scripts/growth.ts hoon 8 400` (final run): 0 of 650 inputs grow faster than 8x for 4x the text.
+`scripts/growth.ts hoon 8 400` (final run): 0 of 660 inputs grow faster than 8x for 4x the text.
 
 Probed by hand (units repeated to 4k and 16k characters, then 64k and 256k, compared with
 Prism): strings and comment openers mixed (`"::`, `'::`, `::"`, `'"::\n`, `"::'`, `"::\n'::\n`,
@@ -90,10 +91,16 @@ one token every one or two characters; the garbage collector decides the ratio.
 
 These five cases are in `test/parity/hoon.test.ts` (`growth`).
 
+Unclosed escapes before a line break (`"\` + LF + `'`, `'\` + LF + `"`, CR, U+2028) are linear
+for both, but ours took ~30 ms at 256k characters against Prism's ~1.2 ms (its regex fails at
+once): every quote went through `quoteEnd`'s memo. A quote whose first escape fails now returns
+before the memo: ~12 ms. The rest is the lookup tables and the tokenize pass over a text with no
+token at all; a constant factor, not growth.
+
 ## Speed
 
 `scripts/check-language.ts hoon` (158 files, 1.02M characters, same process, alternating):
-final run: warm 22.9 ms ours, 20.8 ms Prism (1.1x); cold 60 ms, 43 ms (an earlier run on a
+final run: warm 18.5 ms ours, 16.3 ms Prism (1.13x); cold 45 ms, 32 ms (an earlier run on a
 loaded machine: 1.17x warm). The first version (quote bodies
 scanned character by character through `memoized`) was 2.17x warm; finding the closing quote
 and the next backslash by lookup brought it to 1.1-1.2x. Hoon is dense in runes; `keyword` is a pair table,

@@ -40,6 +40,8 @@ function quoteEnd(text: string, k: number, quote: string, name: string): number 
   const q0 = nextOccurrence(text, quote, k);
   const b0 = nextOccurrence(text, "\\", k);
   if (b0 < 0 || (q0 >= 0 && q0 < b0)) return q0 < 0 ? -1 : q0 + 1;
+  // nor one whose first escape fails (a backslash before a line terminator or at the end)
+  if (b0 + 1 >= text.length || isLineTerminator(text.charCodeAt(b0 + 1))) return -1;
   // escapes: looked up from the first one on (an escape chain is shared by every quote in it)
   const m = memo(text, name)();
   const path: number[] = [];
