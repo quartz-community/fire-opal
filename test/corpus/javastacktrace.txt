@@ -1,0 +1,4 @@
+/home/saberzero1/Repos/highlighter/.corpus/prism/log/_java_stack_trace.txt
+/home/saberzero1/Repos/highlighter/.corpus/prism/log/_hadoop.txt
+/home/saberzero1/Repos/highlighter/.corpus/prism/log/_minecraft.txt
+/home/saberzero1/Repos/highlighter/.corpus/prism/log/exception_feature.txt
