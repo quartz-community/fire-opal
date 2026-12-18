@@ -281,7 +281,13 @@ import { definition as lang_chaiscript } from "./chaiscript";
 import { definition as lang_latte } from "./latte";
 import { definition as lang_phpdoc } from "./phpdoc";
 
-export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDefinition }> = [
+// `wrap`: the definition has a wrap hook (known without loading it: the bundle loads each
+// language on first use, scripts/lazy-registry.ts)
+export const REGISTRY: Array<{
+  names: readonly string[];
+  definition: LanguageDefinition;
+  wrap?: true;
+}> = [
   { names: ["abap"], definition: lang_abap },
   { names: ["abnf"], definition: lang_abnf },
   { names: ["ada"], definition: lang_ada },
@@ -494,7 +500,7 @@ export const REGISTRY: Array<{ names: readonly string[]; definition: LanguageDef
   { names: ["kotlin", "kt", "kts"], definition: lang_kotlin },
   { names: ["less"], definition: lang_less },
   { names: ["lilypond", "ly"], definition: lang_lilypond },
-  { names: ["markdown", "md"], definition: lang_markdown },
+  { names: ["markdown", "md"], definition: lang_markdown, wrap: true },
   { names: ["markup-templating"], definition: lang_markup_templating },
   { names: ["parser"], definition: lang_parser },
   { names: ["plsql"], definition: lang_plsql },

@@ -39,7 +39,7 @@ export function toHast(
       if (type) properties.dataTokenType = type;
       // a wrap hook may write other code in its place (Markdown's fenced blocks, highlighted)
       let children: ElementContent[] | undefined;
-      for (const wrap of wrapHooks) {
+      for (const wrap of wrapHooks()) {
         const inner = wrap(t);
         const tokenizer = inner && tokenizerFor(inner.language);
         if (tokenizer) children = toHast(tokenizer(inner!.code), inner!.language, options);

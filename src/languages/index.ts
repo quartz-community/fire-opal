@@ -46,19 +46,53 @@ export const languages: Record<string, Grammar> = {
 const definitions: Record<string, LanguageDefinition> = {};
 
 // the languages that are modules of their own (src/languages/registry.ts, generated), after
-// these: none of the above is built on them
-for (const { names, definition } of REGISTRY) {
-  for (const name of names) {
+// these: none of the above is built on them. Each name is a getter that reads the definition on
+// first use and then becomes a plain property: in the bundle that first read loads the language
+// module (scripts/lazy-registry.ts).
+for (const entry of REGISTRY) {
+  const settle = () => {
+    const definition = entry.definition;
+    for (const name of entry.names) {
+      Object.defineProperty(languages, name, {
+        value: definition.grammar,
+        enumerable: true,
+        writable: true,
+        configurable: true,
+      });
+      Object.defineProperty(definitions, name, {
+        value: definition,
+        enumerable: true,
+        writable: true,
+        configurable: true,
+      });
+    }
+    return definition;
+  };
+  for (const name of entry.names) {
     if (Object.hasOwn(languages, name)) throw new Error(`language name "${name}" registered twice`);
-    languages[name] = definition.grammar;
-    definitions[name] = definition;
+    Object.defineProperty(languages, name, {
+      get: () => settle().grammar,
+      enumerable: true,
+      configurable: true,
+    });
+    Object.defineProperty(definitions, name, {
+      get: settle,
+      enumerable: true,
+      configurable: true,
+    });
   }
 }
 
-/** Every language's `wrap` hook (Prism runs each on every token it writes, in any language). */
-export const wrapHooks: Array<NonNullable<LanguageDefinition["wrap"]>> = REGISTRY.flatMap(
-  ({ definition }) => (definition.wrap ? [definition.wrap] : []),
-);
+let wraps: Array<NonNullable<LanguageDefinition["wrap"]>> | undefined;
+/**
+ * Every language's `wrap` hook (Prism runs each on every token it writes, in any language): the
+ * registry marks the languages that have one, so only those are loaded for it.
+ */
+export function wrapHooks(): Array<NonNullable<LanguageDefinition["wrap"]>> {
+  return (wraps ??= REGISTRY.flatMap((entry) =>
+    entry.wrap && entry.definition.wrap ? [entry.definition.wrap] : [],
+  ));
+}
 
 /** The grammar for a code fence's language name, if we have it. */
 export function grammarFor(name: string): Grammar | undefined {
