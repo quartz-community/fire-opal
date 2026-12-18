@@ -8,9 +8,13 @@ import type { Grammar, Matcher } from "../core/grammar";
 import { nextLineEnd, nextOccurrence } from "../core/textindex";
 import type { LanguageDefinition } from "./definition";
 
-/** `[\s\x00-\x1f\x22-\x2f\x3a-\x3f\x5b-\x5e\x60\x7b-\x7e]`, by UTF-16 code unit: 1 for N. */
+/**
+ * `[\s\x00-\x1f\x22-\x2f\x3a-\x3f\x5b-\x5e\x60\x7b-\x7e]`, by UTF-16 code unit: 1 for N.
+ * Filled from the ASCII part and `\s`'s few characters above it (not by testing every code unit:
+ * that cost every process importing the package a few milliseconds).
+ */
 const NON_ID = new Uint8Array(0x10000);
-for (let c = 0; c < 0x10000; c++) {
+for (let c = 0; c < 0x80; c++) {
   NON_ID[c] =
     isSpace(c) ||
     c <= 0x1f ||
@@ -22,6 +26,8 @@ for (let c = 0; c < 0x10000; c++) {
       ? 1
       : 0;
 }
+for (const c of [0xa0, 0x1680, 0x2028, 0x2029, 0x202f, 0x205f, 0x3000, 0xfeff]) NON_ID[c] = 1;
+NON_ID.fill(1, 0x2000, 0x200b);
 
 function isNonId(c: number): boolean {
   return NON_ID[c] === 1;
@@ -38,9 +44,13 @@ function endsWord(text: string, i: number): boolean {
  * core. Starts are tried in order: `p` with N before it (or the text's start, from 0).
  */
 function word(first: (c: number) => boolean, core: (text: string, p: number) => number): Matcher {
-  const starts = new Uint8Array(0x10000);
-  for (let c = 0; c < 0x10000; c++) starts[c] = first(c) ? 1 : 0;
+  // built on first use: a table per matcher, testing every code unit, is too much for import
+  let starts: Uint8Array | undefined;
   return (text, from) => {
+    if (!starts) {
+      starts = new Uint8Array(0x10000);
+      for (let c = 0; c < 0x10000; c++) starts[c] = first(c) ? 1 : 0;
+    }
     const n = text.length;
     // a core at `from + 1` has its lookbehind character at `from`; at 0 it has `^`
     for (let p = from === 0 ? 0 : from + 1; p < n; p++) {
