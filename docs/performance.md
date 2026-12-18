@@ -117,6 +117,13 @@ spans; fewer nodes (merging adjacent text, no `data-token-type` where unused) wo
 
 Kept:
 
+- **Each language loaded on first use** (2026-12-18, `scripts/lazy-registry.ts`): in the bundle
+  every registry language is a synchronous lazy initializer, so importing the package neither
+  runs nor compiles the ~280 languages a page doesn't use (import ~150 → ~90 ms). An earlier
+  estimate from the profile (about 30 ms) missed that V8 then skips compiling them too.
+  `test/bundle.test.ts` checks the bundle against the sources. Before it, Kumir alone built
+  64K-entry tables at import (148 → 131 ms); they are now filled from ranges or built on first use.
+
 - **SQL** (2.2x → about 1.5x): its keyword, function, boolean and operator matchers look only at
   word starts (they all begin with a letter), and strings go from quote to quote, instead of
   testing every character.
@@ -140,9 +147,7 @@ Measured and dropped:
   once): our matchers are searches (the next match from a position), not anchored checks at one
   position, so combining them still scans once per pattern; it would need an anchored variant
   of every language's matchers, and the one hand-written stage we had lost to the engine.
-- **Loading languages lazily** or **minifying the bundle**: importing the whole package takes
-  about 130 ms and 17.5 MB once per process (a Quartz build pays it once); minified it imported
-  more slowly (V8 parses lazily anyway). Not worth an asynchronous API.
+- **Minifying the bundle**: it imported more slowly (V8 parses lazily anyway).
 
 Not done: working on offsets instead of slicing a string per fragment and token (garbage
 collection is 3–9% of the time, the engine loop 11–23% with its bookkeeping); it would change
