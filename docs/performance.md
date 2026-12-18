@@ -57,6 +57,62 @@ noisy base run). A real slowdown planted in one matcher (+56%) was flagged and c
 Growth (linear time where Prism is quadratic) is a separate check: the `growth()` tests and
 `scripts/growth.ts`. This tracks constant factors on real code.
 
+## A site (`perf.ts site`)
+
+The language runs above tokenize up to 400,000 characters of whole files, again and again. A
+build is different: hundreds of small blocks (in real Markdown the median fence is about 130
+characters, 90% are under 560), in many languages, each highlighted once. `perf.ts site` measures
+that: about 1,000 blocks cut from the corpora to the sizes found in real Markdown, in a mix of 32
+languages (`SITE_MIX`), each side in 5 fresh processes. A full `run` measures it too and saves it.
+
+First result (2026-12-18, 996 blocks, 274,358 characters):
+
+|                                             |   ours |  Prism |     ratio |
+| ------------------------------------------- | -----: | -----: | --------: |
+| loading (import / Prism and its components) | 197 ms | 165 ms |      1.2x |
+| first pass, wall time                       | 123 ms | 134 ms | **0.92x** |
+| first pass, CPU time                        | 376 ms | 200 ms |      1.9x |
+| warm, wall time                             |  47 ms |  31 ms |      1.5x |
+| warm, CPU time                              | 143 ms |  46 ms |      3.1x |
+
+The difference between wall and CPU time is V8's optimizing compiler, which runs on background
+threads (with `--no-concurrent-recompilation` our first pass takes 348 ms of wall time). One pass
+over the site makes V8 optimize 184 of our functions, 277 ms of compiling, against 51 and 105 ms
+for Prism: our matchers are hand-written code per language, each compiled on its own, where
+Prism's grammars are data for one small loop and the regex engine. With a free core a build waits
+for the wall time (we are a little faster than Prism); with every core busy it pays the CPU time.
+Fewer, shared matcher functions (data-driven, like `words()`) would compile less.
+
+Small blocks also cost more per character once warm (1.5x against 1.27x on whole files): a fixed
+cost per block (entering a tokenize, the grammar's setup, the hooks).
+
+### Against sugar-high (`@sugar-high/remark` 1.0.5, `sugar-high` 2.8.0)
+
+The same blocks, wall time, median of 5 fresh processes. "Markdown" is remark-parse →
+(`@sugar-high/remark`) → remark-rehype → (our rehype plugin) → rehype-stringify on pages of 10
+blocks; without a highlighter that pipeline takes 182 ms first, 122 ms warm.
+
+|                               |   ours | sugar-high |  Prism |
+| ----------------------------- | -----: | ---------: | -----: |
+| loading                       | 226 ms |      17 ms | 185 ms |
+| HTML per block, first pass    | 243 ms |      42 ms | 148 ms |
+| HTML per block, warm          | 150 ms |      16 ms |  50 ms |
+| Markdown pipeline, first pass | 425 ms |     500 ms |        |
+| Markdown pipeline, warm       | 302 ms |     391 ms |        |
+| HTML written                  | 3.0 MB |     5.5 MB | 1.8 MB |
+
+sugar-high's lexer is about 3x faster than Prism (one hand-written JavaScript-like scanner with
+a keyword list per language), but its remark plugin loses that: it copies the whole tree
+(`unist-util-map`) and writes every token with an inline style, so in the Markdown pipeline it
+is slower than ours. It also isn't a replacement: about 9 token classes (`sh__token--keyword`, …)
+instead of Prism's, so Obsidian themes don't style it; 33 languages (5 of the site's 32 — nix,
+haskell, ini, latex, mermaid — fall back to JavaScript highlighting); and its tokens are
+approximations, not any grammar's.
+
+Our HTML per block is mostly serializing: tokenizing 38 ms, `toHast` 19 ms, `hast-util-to-html`
+87 ms (97,000 nodes). In a build the page's serializer does that whichever highlighter made the
+spans; fewer nodes (merging adjacent text, no `data-token-type` where unused) would be the lever.
+
 ## What has been tried (December 2026)
 
 Kept:
