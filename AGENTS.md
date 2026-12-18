@@ -1,6 +1,6 @@
 # AGENTS.md
 
-`@quartz-community/highlighter` tokenizes code exactly as Obsidian does, without regular
+`@quartz-community/opal` (Opal) tokenizes code exactly as Obsidian does, without regular
 expressions. Obsidian's reading view highlights with Prism 1.30.0 (its own `prism.min.js`, no
 plugins); this package reproduces Prism's tokens, token for token, so Obsidian themes' `.token`
 rules apply unchanged.

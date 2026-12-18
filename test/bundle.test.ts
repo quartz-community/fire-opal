@@ -20,7 +20,7 @@ let dir: string;
 let bundle: Api;
 
 beforeAll(async () => {
-  dir = fs.mkdtempSync(path.join(os.tmpdir(), "highlighter-bundle-"));
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), "opal-bundle-"));
   await build({
     config: false,
     entry: { index: path.join(root, "src/index.ts") },

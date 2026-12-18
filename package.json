@@ -1,7 +1,19 @@
 {
-  "name": "@quartz-community/highlighter",
+  "name": "@quartz-community/opal",
   "version": "0.0.0",
-  "description": "Regex-free syntax highlighter that tokenizes code the way Obsidian (Prism) does, with a rehype plugin.",
+  "description": "Regex-free syntax highlighter with Obsidian's tokens: 291 languages token-for-token with Prism 1.30, a rehype plugin and Obsidian's code colours.",
+  "author": "Quartz Community",
+  "homepage": "https://github.com/quartz-community/opal",
+  "bugs": "https://github.com/quartz-community/opal/issues",
+  "keywords": [
+    "syntax-highlighting",
+    "highlighter",
+    "prism",
+    "obsidian",
+    "quartz",
+    "rehype",
+    "rehype-plugin"
+  ],
   "type": "module",
   "license": "MIT",
   "exports": {
@@ -60,6 +72,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/quartz-community/highlighter"
+    "url": "https://github.com/quartz-community/opal"
   }
 }
