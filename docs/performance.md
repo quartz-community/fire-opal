@@ -113,6 +113,31 @@ Our HTML per block is mostly serializing: tokenizing 38 ms, `toHast` 19 ms, `has
 87 ms (97,000 nodes). In a build the page's serializer does that whichever highlighter made the
 spans; fewer nodes (merging adjacent text, no `data-token-type` where unused) would be the lever.
 
+## In a Quartz build (December 2026)
+
+Measured in a Quartz build (`@quartz-community/syntax-highlighting` 2.0, Quartz's docs plus 1,000
+generated notes with three of the site's code blocks each, about 3,000 blocks; warm image cache):
+
+- **Highlighting is mostly downstream.** With highlighting on, the build takes about 16 s more CPU
+  than with it off, but Opal itself (tokenizing, `toHast`) is about 1.7 s of that, across all
+  worker threads (about 100 ms each). The rest is everything after it handling bigger trees:
+  Obsidian Flavored Markdown walking and re-parsing them (rehype-raw), passing them between
+  threads, other plugins' walks, rendering. Fewer nodes per block help everyone (the plugin no
+  longer wraps plain text in spans unless characters are highlighted: a quarter fewer elements).
+- **V8's optimizing compiler.** In one process, TurboFan's background compiling is most of the
+  CPU of a site's first pass (`--no-opt`: 404 → 230 ms CPU, 147 → 215 ms wall). In a Quartz build
+  it pays for itself: capping it (`--max-opt=2`) cost 51% more wall time for 3% less CPU on the
+  generated site. Opal's language-specific compiles are about 50 ms per thread, so shared,
+  data-driven matchers (fewer distinct functions to compile) would save about 2–3% of a build's
+  CPU: not worth rewriting hundreds of matchers for.
+- **`matchGrammar`'s greedy branch in its own function** (so the loop compiles smaller and doesn't
+  deoptimize when a greedy pattern first runs): no change (site first pass 404 vs 416 ms CPU).
+- **The plugin order.** Highlighting runs at order 20, before Bases, GitHub and Obsidian Flavored
+  Markdown, which then walk the highlighted trees. At order 44 the generated site builds about 7%
+  faster (10% less CPU), but titles get lost (rehype-raw drops the code element's `data.meta`;
+  fixable by also passing it as a property) and Bases stop rendering: bases-page finds ` ```base `
+  blocks by rehype-pretty-code's figure, so it needs highlighting first.
+
 ## What has been tried (December 2026)
 
 Kept:
