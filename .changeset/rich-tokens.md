@@ -9,3 +9,5 @@ Java gets rich tokens: parameters (methods, constructors, records, lambdas, `cat
 C# gets rich tokens: parameters (`out`/`ref`/`params`, lambdas, delegates, indexers, `catch`), fields, properties, events, enum members, object initializers' members and tuple element names (`property`), member access (`property-access`), casts' types (`class-name`).
 
 Kotlin gets rich tokens: types (`class-name`: annotations, generics, `as`/`is`, receivers, supertypes, class names), parameters, named arguments and lambda parameters (`parameter`), class properties and enum entries (`property`), member access (`property-access`) and generic and trailing-lambda calls (`function`).
+
+C gets rich tokens: parameters of definitions, prototypes and function pointers (`parameter`), struct and union fields, bit fields, enum constants and designated initializers (`property`), member access `.x`/`->x` (`property-access`), and the types Prism misses where only a type can be: declarations, parameters, members, typedefs, casts and `sizeof` (`class-name`). Ambiguous code (`a * b;`, `(a) - b`) stays plain unless the name is a known type.

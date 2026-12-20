@@ -1,0 +1,1365 @@
+// Rich tokens for C and C++: what Prism's C and C++ grammars leave as plain text. One classifier
+// for both, set by a dialect (`cpp` for what C++ adds):
+//
+//   int f(const char *s, Foo **p, int a[])   s, p, a: parameter;  Foo: class-name
+//   void (*cb)(int), int (*fp)(int x)        cb, x: parameter (a function pointer's name and its)
+//   struct S { int x, *y; Foo z : 3; }       x, y, z: property;  Foo: class-name
+//   enum E { A, B = 2 }                      A, B: property
+//   s.x, p->x, this->x                       x: property-access
+//   { .x = 1 }                               x: property (designated initializers)
+//   typedef struct {…} T;  typedef int (*F)(int);   T, F: class-name (and known as types)
+//   Foo x;  Foo *p = …;  FILE *f;  (Foo *) p;  (Foo) x   Foo, FILE: class-name
+//   std::vector<int> v;  ns::T x               std, ns: class-name (scopes);  vector, T: class-name
+//   template <typename T, int N>  [&](int a) {}  auto f() -> T   N, a: parameter;  T: class-name
+//   Foo(int x) : x_{x} {}                    x: parameter;  x_: property (brace member init)
+//
+// Prism already has calls and declared functions (any ASCII `name(`, also `Foo x(1)` and
+// member initializers `x(1)`), `struct`/`enum`/`class` names (C++: `typename T` too), C's
+// lowercase `*_t` types, C++'s capitalised `A::f(` scopes, base clauses, generic calls, keywords
+// and macros. Preprocessor lines stay as they are.
+//
+// Conservative where C is ambiguous: `a * b;`, `a & b;` and `a < b > c;` might be declarations or
+// expressions, so a name before them stays plain unless it is known to be a type (a typedef, a
+// struct or class name earlier in the block, a standard type such as `FILE`, `std::string`), the
+// declaration has an initializer (`Foo *p = …`: `a * b = c` assigns to no variable) or it is in a
+// parameter list, a struct body or after a specifier (`static`, `const`). C++'s `Foo x(a, b)` may
+// be a variable: its parentheses are parameters only when they hold declarations or a body
+// follows. `(a) b` can only be a cast; `(a) - b`, `(a) * b` and `(a)(b)` need a known type.
+// Locals, labels, `case` labels, macros' arguments, unnamed parameters (`f(Foo, Bar)`: types or
+// K&R names) and namespace names stay plain.
+//
+// One pass over the units with a stack of brackets, each knowing what it holds; every lookahead
+// is the next unit, a bracket's partner or bounded (`SCAN`): linear.
+import type { TokenStream } from "../core/token";
+import {
+  asciiIdentifiers,
+  glued,
+  ID,
+  identifier,
+  isKeyword,
+  isPunct,
+  isText,
+  isWord,
+  type Lexicon,
+  refiner,
+  type Refiner,
+  TOKEN,
+  TokenKind,
+  type Unit,
+} from "./engine";
+
+/** C or C++. */
+interface Dialect {
+  cpp: boolean;
+  /** Keywords that are (or start) a type: a name after one is declared. */
+  types: ReadonlySet<string>;
+  /** Keywords that may come before a declaration's type and keep its start (`static`, `const`). */
+  specifiers: ReadonlySet<string>;
+  /** Type names Prism leaves plain that every program may use (`FILE`, `string`). */
+  known: ReadonlySet<string>;
+}
+
+/** How far the refiner looks for the end of a template's `<…>`. */
+const SCAN = 48;
+
+const enum Role {
+  /** declarations and statements: the top level, a function's body, a namespace, `for (…)` */
+  Block,
+  /** a struct's, union's or class's members */
+  ClassBody,
+  EnumBody,
+  /** declared parameters */
+  Params,
+  /** a call's arguments */
+  Call,
+  /** an initializer list `{ … }` */
+  Init,
+  /** anything else (an expression in parentheses, an index, a condition) */
+  Other,
+}
+
+interface Frame {
+  role: Role;
+  close: number;
+  /** At the start of a statement or a member (after specifiers, a qualifier `a::`). */
+  start: boolean;
+  /**
+   * The declaration: 0 none yet, 1 after its type (a name is declared next), 2 after the declared
+   * name, 3 in its value, 4 a function's (no more names). Params: per parameter.
+   */
+  decl: number;
+  /** A specifier (`static`, `const`) started the statement: the next name is a type. */
+  spec: boolean;
+  /** A `typedef`: the declared names are types. */
+  typedef: boolean;
+  /** The body the next `{` opens (after `struct`, `enum`, `namespace`). */
+  pending: Role | undefined;
+  /** In a class's head (`class A final : B`): its name, base classes. */
+  header: boolean;
+  /** The class's name in its head. */
+  head: string;
+  /** ClassBody: the class's name (its constructors'). */
+  name: string;
+  /** A `case`, `default` or statement label: plain up to its `:`. */
+  label: boolean;
+  /** A constructor's member initializers (`: x(1), y{2}`). */
+  init: boolean;
+  /** A trailing return type (`-> T`), a `using X = T`'s type: names are types. */
+  trailing: boolean;
+  /** Right after a parameter list's `)` (and `const`, `noexcept`): `->` starts a return type. */
+  afterParams: boolean;
+  /** `using X =`: 1 before the `=`; `using a::b;`, `using namespace`: 2, left alone. */
+  using: number;
+  /** After `new`: the next name is a type. */
+  newType: boolean;
+  /** The `(` of a function pointer's parameters (`(*f)(`). */
+  fnParams: number;
+  /** Other: a cast's parentheses (a `{` after them is a compound literal). */
+  cast: boolean;
+}
+
+function frame(role: Role, close: number): Frame {
+  return {
+    role,
+    close,
+    start: role === Role.Block || role === Role.ClassBody || role === Role.EnumBody,
+    decl: 0,
+    spec: false,
+    typedef: false,
+    pending: undefined,
+    header: false,
+    head: "",
+    name: "",
+    label: false,
+    init: false,
+    trailing: false,
+    afterParams: false,
+    using: 0,
+    newType: false,
+    fnParams: -1,
+    cast: false,
+  };
+}
+
+const isOp = (u: Unit | undefined, text: string): boolean =>
+  u !== undefined && u.kind === TOKEN && u.type === "operator" && u.text === text;
+const isScope = (u: Unit | undefined): boolean =>
+  u !== undefined && u.kind === TOKEN && u.type === "double-colon";
+/** A type Prism has: a `class-name`, OpenCL's host types. */
+const isTypeToken = (u: Unit | undefined): boolean =>
+  u !== undefined &&
+  u.kind === TOKEN &&
+  (u.type === "class-name" || u.type === "type-opencl-host" || u.type === "type-opencl-host-cpp");
+/** A function's name Prism has. */
+const isFunction = (u: Unit | undefined): boolean =>
+  u !== undefined &&
+  u.kind === TOKEN &&
+  (u.type === "function" || u.type === "generic-function" || u.type === "function-opencl-host");
+/** `*`, `&`, `&&`: a declarator's pointer or reference. */
+const isPointer = (u: Unit | undefined): boolean =>
+  u !== undefined &&
+  u.kind === TOKEN &&
+  u.type === "operator" &&
+  (u.text === "*" || u.text === "&" || u.text === "&&");
+
+/** Qualifiers and calling conventions that are no type of their own (`char *restrict s`). */
+const QUALIFIER_WORDS = [
+  "restrict",
+  "__restrict",
+  "__restrict__",
+  "__inline",
+  "__inline__",
+  "__forceinline",
+  "__extension__",
+  "__cdecl",
+  "__stdcall",
+  "__fastcall",
+];
+
+const NAMED_CASTS: ReadonlySet<string> = new Set([
+  "static_cast",
+  "dynamic_cast",
+  "const_cast",
+  "reinterpret_cast",
+]);
+/** Keywords whose `(…)` holds a type or an expression. */
+const SIZEOF: ReadonlySet<string> = new Set([
+  "sizeof",
+  "alignof",
+  "_Alignof",
+  "typeof",
+  "decltype",
+]);
+/** Keywords whose `(…)` is no code of the declaration (`__attribute__((…))`). */
+const ATTRIBUTES: ReadonlySet<string> = new Set([
+  "__attribute__",
+  "_Alignas",
+  "alignas",
+  "_Static_assert",
+  "static_assert",
+]);
+/** Keywords after a parameter list's `)`. */
+const AFTER_PARAMS: ReadonlySet<string> = new Set([
+  "const",
+  "volatile",
+  "noexcept",
+  "override",
+  "final",
+  "mutable",
+  "throw",
+  "try",
+  "constexpr",
+]);
+const ACCESS: ReadonlySet<string> = new Set(["public", "private", "protected"]);
+
+/** A refiner for C or C++. */
+function cfamily(d: Dialect): Refiner {
+  const lexicon: Lexicon = {
+    ascii: asciiIdentifiers(),
+    hash: false,
+    // comments are spaces; a preprocessor line is left alone
+    kind: (type) => (type === "comment" || type === "macro" ? TokenKind.Space : TokenKind.Unit),
+  };
+  return refiner(lexicon, (units, partner, host) => classify(d, units, partner, host));
+}
+
+function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStream): void {
+  const n = units.length;
+  const cpp = d.cpp;
+  const stack: Frame[] = [frame(Role.Block, -1)];
+  /** Type names declared in this code (`typedef … T;`, `struct S`, `class C`, `using X =`). */
+  const declared = new Set<string>();
+  let prev: Unit | undefined;
+  let prev2: Unit | undefined;
+  /** The frame a bracket just closed (for the unit right after it). */
+  let closed: Frame | undefined;
+  /** `templateClose`: the arguments can only be types (a keyword, `::`, `*>`, a nested `<`). */
+  let evidence = false;
+
+  const set = (u: Unit, cls: string): void => {
+    if (!glued(u, host)) u.cls = cls;
+  };
+  const name = (u: Unit): string =>
+    u.kind === ID ? identifier(u, host) : typeof u.text === "string" ? u.text : "";
+  /** A name known as a type: declared here, a standard one, C++'s `*_t`. */
+  const known = (u: Unit): boolean => {
+    const s = name(u);
+    return (
+      declared.has(s) ||
+      d.known.has(s) ||
+      (cpp && s.length > 2 && s.endsWith("_t") && s.charCodeAt(0) >= 0x61)
+    );
+  };
+  /** A macro's name: `A`-`Z`, `0`-`9`, `_`, two characters or more. */
+  const isMacro = (s: string): boolean => {
+    if (s.length < 2) return false;
+    for (let k = 0; k < s.length; k++) {
+      const c = s.charCodeAt(k);
+      if (!((c >= 0x41 && c <= 0x5a) || (c >= 0x30 && c <= 0x39) || c === 0x5f)) return false;
+    }
+    return true;
+  };
+  const qualifierWord = (u: Unit): boolean => {
+    if (u.kind !== ID) return false;
+    // (they all start with `_` or `r`)
+    const c = (host[u.at] as string).charCodeAt(u.offset);
+    if (c !== 0x5f && c !== 0x72) return false;
+    for (const w of QUALIFIER_WORDS) if (isWord(u, host, w)) return true;
+    return false;
+  };
+  const isType = (u: Unit | undefined): boolean =>
+    u !== undefined &&
+    ((u.kind === TOKEN && u.type === "keyword" && d.types.has(u.text)) || isTypeToken(u));
+
+  /**
+   * The index of the `>` (or `>>`) that closes the `<` at `i` as template arguments (names,
+   * types, `::`, `,`, `*`, `&`, numbers, nested `<…>`, parenthesised function types), within
+   * `SCAN` units; -1 otherwise. Sets `evidence` when they can only be types. `header`: template
+   * parameters (with `=` defaults).
+   */
+  const templateClose = (i: number, header: boolean): number => {
+    let depth = 0;
+    evidence = false;
+    for (let k = i; k < n && k < i + SCAN; k++) {
+      const u = units[k]!;
+      if (u.kind === ID) continue;
+      if (u.kind !== TOKEN) return -1;
+      const t = u.text;
+      const type = u.type;
+      if (type === "operator") {
+        if (t === "<") {
+          if (++depth > 1) evidence = true;
+        } else if (t === ">") {
+          if (--depth === 0) return k;
+        } else if (t === ">>") {
+          if (depth === 2) {
+            evidence = true;
+            return k;
+          }
+          if (depth < 2) return -1;
+          depth -= 2;
+        } else if (t === "*" || t === "&" || t === "&&") {
+          // `Foo*>`, `T&&,`: a type's (`a < b * c > d` multiplies)
+          const after = units[k + 1];
+          if (
+            after === undefined ||
+            !(
+              isText(after, ">") ||
+              isText(after, ">>") ||
+              isText(after, ",") ||
+              isText(after, ")") ||
+              isPointer(after) ||
+              isKeyword(after, "const") ||
+              (isText(after, ".") && isText(units[k + 2], "."))
+            )
+          )
+            return -1;
+          evidence = true;
+        } else if (!(header && t === "=")) return -1;
+      } else if (type === "punctuation") {
+        if (t === ",") continue;
+        if (t === "." && isText(units[k + 1], ".") && isText(units[k + 2], ".")) {
+          evidence = true;
+          k += 2;
+        } else if (t === "(" || t === "[") {
+          const p = partner[k]!;
+          if (p < 0 || p >= i + SCAN) return -1;
+          if (p === k + 1 && t === "[") evidence = true; // `T[]`
+          k = p;
+        } else return -1;
+      } else if (type === "double-colon" || isTypeToken(u)) {
+        evidence = true;
+      } else if (type === "keyword") {
+        if (
+          d.types.has(t) ||
+          d.specifiers.has(t) ||
+          t === "typename" ||
+          t === "template" ||
+          t === "class"
+        )
+          evidence = true;
+        else return -1;
+      } else if (!(type === "number" || type === "boolean" || type === "constant")) return -1;
+    }
+    return -1;
+  };
+
+  /** Template arguments `<…>` from `i` to `c`: their names are types. */
+  const typeArguments = (i: number, c: number): void => {
+    for (let k = i + 1; k < c; k++) {
+      const u = units[k]!;
+      if (u.kind === ID && !qualifierWord(u)) {
+        set(u, "class-name");
+      }
+    }
+  };
+
+  /** `template <typename T, int N = 3>` from `i` (`<`) to `c`: T: class-name;  N: parameter. */
+  const templateParameters = (i: number, c: number): void => {
+    let depth = 0;
+    let typed = false;
+    let value = false;
+    for (let k = i; k <= c; k++) {
+      const u = units[k]!;
+      const t = u.kind === ID ? "" : u.text;
+      if (u.kind !== ID) {
+        if (t === "<") depth++;
+        else if (t === ">") depth--;
+        else if (t === ">>") depth -= 2;
+        else if (depth === 1 && t === ",") {
+          typed = false;
+          value = false;
+        } else if (depth === 1 && t === "=") value = true;
+        else if (isType(u) || isKeyword(u, "typename") || isKeyword(u, "class")) {
+          typed = true;
+          if (
+            isTypeToken(u) &&
+            (isKeyword(units[k - 1], "typename") || isKeyword(units[k - 1], "class"))
+          )
+            declared.add(u.text);
+        }
+        continue;
+      }
+      if (qualifierWord(u)) continue;
+      const next = units[k + 1];
+      if (depth > 1 || isScope(next) || isOp(next, "<")) set(u, "class-name");
+      else if (value) {
+        // a default: a type's or a value's
+        if (isPointer(next)) set(u, "class-name");
+      } else if (
+        isText(units[k - 1], ".") ||
+        isKeyword(units[k - 1], "typename") ||
+        isKeyword(units[k - 1], "class")
+      ) {
+        // `typename... Ts`, `class T` (Prism has most)
+        set(u, "class-name");
+        declared.add(name(u));
+      } else if (next !== undefined && (next.kind === ID || isPointer(next))) {
+        set(u, "class-name");
+        typed = true;
+      } else if (typed && (isText(next, ",") || k + 1 === c || isOp(next, "="))) {
+        set(u, "parameter");
+      }
+    }
+  };
+
+  /**
+   * Whether the `(` at `o` holds declarations rather than a C++ variable's initializer (`Foo
+   * x(a, b)`): empty, or starts with a type keyword, a specifier, a type, a known type or `T name`.
+   */
+  const declarative = (o: number): boolean => {
+    const u = units[o + 1];
+    if (u === undefined) return false;
+    if (o + 1 === partner[o]) return true;
+    if (u.kind === ID) {
+      if (known(u)) return true;
+      // `ns::T x`, `ns::T<A> x`
+      let k = o + 1;
+      while (k < o + 9 && isScope(units[k + 1]) && units[k + 2]?.kind === ID) k += 2;
+      const next = units[k + 1];
+      if (next !== undefined && next.kind === ID) return !qualifierWord(next);
+      if (!cpp || !isOp(next, "<")) return false;
+      const c = templateClose(k + 1, false);
+      return c >= 0 && (units[c + 1]?.kind === ID || isPointer(units[c + 1]));
+    }
+    if (u.kind !== TOKEN) return false;
+    if (isType(u)) return true;
+    if (u.type === "keyword") return d.specifiers.has(u.text) || u.text === "typename";
+    return isText(u, ".") && isText(units[o + 2], ".");
+  };
+  /** What follows a parameter list's `)` at `c` (a body, `const`, `->`, `: x(1)`). */
+  const afterParams = (c: number): boolean => {
+    const u = units[c + 1];
+    if (u === undefined) return false;
+    if (isPunct(u, "{")) return true;
+    if (u.kind !== TOKEN) return false;
+    if (u.type === "keyword") return AFTER_PARAMS.has(u.text);
+    return u.type === "operator" && (u.text === "->" || u.text === ":");
+  };
+  /** What follows a constructor's parameters in a class body (`;`, `= default`, `{`, `: x(1)`). */
+  const constructorEnd = (c: number): boolean => {
+    const u = units[c + 1];
+    return afterParams(c) || isText(u, ";") || isOp(u, "=");
+  };
+  /** A place an operand starts (a cast's, a lambda's). */
+  const operandPlace = (p: Unit | undefined): boolean => {
+    if (p === undefined) return false;
+    if (p.kind === ID) return false;
+    if (p.kind !== TOKEN) return false;
+    if (p.type === "operator") return !(p.text === "++" || p.text === "--");
+    if (p.type === "punctuation")
+      return p.text === "(" || p.text === "," || p.text === "[" || p.text === "{";
+    return (
+      p.type === "keyword" &&
+      (p.text === "return" || p.text === "co_return" || p.text === "co_yield" || p.text === "throw")
+    );
+  };
+
+  /**
+   * `(T) x`, `(T *) p`, `(const T &) r`, `(ns::T) x`, `(struct S) {…}`: a cast's type. Without a
+   * pointer, a specifier or a known type, only when what follows can only start an operand (a
+   * name, a literal, `!`, `~`, `{`): `(a) - b`, `(a) * b`, `(f)(x)` are expressions. Whether the
+   * parentheses are a cast.
+   */
+  const cast = (i: number, close: number): boolean => {
+    if (close - i > 12 || close <= i + 1 || !operandPlace(prev)) return false;
+    let names = 0;
+    let pointer = false;
+    let keyword = false;
+    let single: Unit | undefined;
+    for (let k = i + 1; k < close; k++) {
+      const u = units[k]!;
+      const before = units[k - 1]!;
+      if (u.kind === ID) {
+        if (qualifierWord(u)) continue;
+        // `(a b)`, `(a * b)` are no types
+        if (pointer || (before.kind === ID && !qualifierWord(before))) return false;
+        names++;
+        single = u;
+      } else if (isScope(u)) {
+        if (!(units[k + 1]?.kind === ID)) return false;
+        names--; // `a::b` is one name
+      } else if (isPointer(u)) {
+        if (k === i + 1) return false;
+        pointer = true;
+      } else if (isTypeToken(u)) {
+        if (pointer) return false;
+        keyword = true;
+      } else if (u.kind === TOKEN && u.type === "keyword") {
+        if (!(d.types.has(u.text) || d.specifiers.has(u.text))) return false;
+        keyword = true;
+      } else return false;
+    }
+    const after = units[close + 1];
+    if (after === undefined) return false;
+    let operand = false;
+    let ambiguous = false; // starts an operand, or continues an expression
+    if (after.kind === ID) operand = true;
+    else if (after.kind === TOKEN) {
+      const t = after.type;
+      if (t === "operator")
+        ambiguous =
+          after.text === "-" || after.text === "+" || after.text === "*" || after.text === "&";
+      if (t === "operator") operand = after.text === "!" || after.text === "~";
+      else if (t === "punctuation") {
+        operand = after.text === "{";
+        ambiguous = after.text === "(";
+      } else
+        operand =
+          t === "number" ||
+          t === "string" ||
+          t === "char" ||
+          t === "boolean" ||
+          t === "constant" ||
+          t === "function" ||
+          t === "generic-function" ||
+          (t === "keyword" && (after.text === "sizeof" || after.text === "this"));
+    }
+    if (!operand && !ambiguous) return false;
+    if (names <= 0 && !keyword) return false;
+    const sure =
+      pointer || (keyword && names > 0) || (single !== undefined && names === 1 && known(single));
+    if (!sure && (ambiguous || names !== 1)) return names <= 0 && keyword && operand;
+    for (let k = i + 1; k < close; k++) {
+      const u = units[k]!;
+      if (u.kind === ID && !qualifierWord(u)) set(u, "class-name");
+    }
+    return true;
+  };
+
+  /** `sizeof(T *)`, `sizeof(Known)`: a type (`sizeof(x)` stays plain). */
+  const sizeofType = (i: number, close: number): void => {
+    if (close - i > 8) return;
+    let sure = false;
+    for (let k = i + 1; k < close; k++) {
+      const u = units[k]!;
+      if (u.kind === ID) {
+        if (qualifierWord(u)) continue;
+        if (units[k - 1]!.kind === ID || isPointer(units[k - 1])) return;
+        if (known(u)) sure = true;
+      } else if (isPointer(u)) {
+        if (k === i + 1) return;
+        sure = true;
+      } else if (isScope(u)) {
+        if (units[k + 1]?.kind !== ID) return;
+      } else if (
+        isType(u) ||
+        (u.kind === TOKEN && u.type === "keyword" && d.specifiers.has(u.text))
+      ) {
+        sure = true;
+      } else return;
+    }
+    if (!sure) return;
+    for (let k = i + 1; k < close; k++) {
+      const u = units[k]!;
+      if (u.kind === ID && !qualifierWord(u)) set(u, "class-name");
+    }
+  };
+
+  /** Resets a statement's (a member's) state at its end. */
+  const reset = (f: Frame): void => {
+    f.start = true;
+    f.decl = 0;
+    f.spec = false;
+    f.typedef = false;
+    f.pending = undefined;
+    f.header = false;
+    f.label = false;
+    f.init = false;
+    f.trailing = false;
+    f.afterParams = false;
+    f.using = 0;
+    f.newType = false;
+  };
+
+  for (let i = 0; i < n; i++) {
+    const u = units[i]!;
+    const f = stack[stack.length - 1]!;
+    const next = units[i + 1];
+    const t = u.kind === ID ? "" : u.text;
+    const justClosed = closed;
+    closed = undefined;
+
+    // ---- closing brackets
+    if (u.kind === TOKEN && u.type === "punctuation" && (t === ")" || t === "]" || t === "}")) {
+      if (partner[i]! >= 0 && stack.length > 1) {
+        let popped: Frame;
+        do popped = stack.pop()!;
+        while (popped.close !== i && stack.length > 1);
+        const parent = stack[stack.length - 1]!;
+        closed = popped;
+        if (t === "}") {
+          if (popped.role === Role.ClassBody || popped.role === Role.EnumBody) {
+            // `struct {…} s;`: a name may follow
+            parent.decl = 1;
+            parent.start = false;
+            parent.header = false;
+          } else if (popped.role === Role.Block && parent.role !== Role.Init) {
+            reset(parent);
+          }
+        } else if (t === ")") {
+          parent.afterParams = popped.role === Role.Params;
+        }
+      }
+      prev2 = prev;
+      prev = u;
+      continue;
+    }
+
+    // ---- `using a::b;`, `using namespace std;`: left alone
+    if (f.using === 2) {
+      if (t === ";") reset(f);
+      else if (
+        u.kind === TOKEN &&
+        u.type === "punctuation" &&
+        (t === "(" || t === "[" || t === "{")
+      )
+        stack.push(frame(Role.Other, partner[i]!));
+      prev2 = prev;
+      prev = u;
+      continue;
+    }
+
+    let to = i;
+    if (u.kind === ID) to = ident(i, u, f, next);
+    else if (u.kind === TOKEN && u.type === "keyword") to = keyword(i, u, f, next);
+    else if (isPunct(u, "(")) to = paren(i, f);
+    else if (isPunct(u, "{")) brace(i, f, justClosed);
+    else if (isPunct(u, "[")) to = bracket(i, f);
+    else to = other(i, u, f, next, justClosed);
+    if (to !== i) {
+      // a span read at once (template arguments, an attribute)
+      prev2 = units[to - 1];
+      prev = units[to];
+      i = to;
+    } else {
+      prev2 = prev;
+      prev = u;
+    }
+  }
+
+  /** A template's arguments after the name at `i` (when `sure`, or with `evidence`): to skip to. */
+  function template(i: number, sure: boolean, after?: (u: Unit | undefined) => boolean): number {
+    const c = templateClose(i + 1, false);
+    if (c < 0 || !(sure || evidence) || (after !== undefined && !after(units[c + 1]))) return -1;
+    typeArguments(i + 1, c);
+    return c;
+  }
+
+  // ---- identifiers
+  function ident(i: number, u: Unit, f: Frame, next: Unit | undefined): number {
+    const dotted = (isText(prev, ".") && !isText(prev2, ".")) || (isOp(prev, "->") && !f.trailing);
+    const scoped = isScope(prev);
+    f.afterParams = false;
+    if (dotted) {
+      // `{ .x = 1 }`: a designator; `s.x`, `p->x`: a member
+      if (isPunct(prev, ".") && (isPunct(prev2, "{") || isPunct(prev2, ",")) && isOp(next, "="))
+        set(u, "property");
+      else set(u, isPunct(next, "(") ? "function" : "property-access");
+      f.start = false;
+      return i;
+    }
+    if (isPunct(next, "(")) {
+      // a call or a declared function Prism misses (a name beyond ASCII)
+      set(u, "function");
+      u.flag = f.start;
+      f.start = false;
+      return i;
+    }
+    if (cpp && isScope(next)) {
+      // `std::`, `A::`: a namespace's or a class's (the statement's start is kept)
+      set(u, "class-name");
+      return i;
+    }
+    if (f.pending === Role.Block) return i; // a namespace's name
+    if (f.header) {
+      // `union U`, `struct alignas(8) S`, `class A final : B, C`: the class, its bases
+      const macro = f.head !== "" && isMacro(f.head) && (prev!.kind === ID || isTypeToken(prev));
+      if (
+        (f.head === "" &&
+          (isKeyword(prev) || isPunct(prev, ")") || isPunct(prev, "]")) &&
+          !isKeyword(prev, "final")) ||
+        // `class API A : B {`: a macro before the name
+        (macro &&
+          (isPunct(next, "{") || isOp(next, ":") || isKeyword(next, "final") || isOp(next, "<")))
+      ) {
+        set(u, "class-name");
+        f.head = name(u);
+        declared.add(f.head);
+        if (cpp && isOp(next, "<")) return Math.max(i, template(i, true));
+        return i;
+      }
+      if (
+        isOp(prev, ":") ||
+        isText(prev, ",") ||
+        scoped ||
+        (isKeyword(prev) && (ACCESS.has(prev!.text) || prev!.text === "virtual"))
+      ) {
+        set(u, "class-name");
+        if (cpp && isOp(next, "<")) return Math.max(i, template(i, true));
+        return i;
+      }
+      // `struct S s`: a declarator follows the type
+      f.header = false;
+      f.pending = undefined;
+    }
+    if (f.newType || f.trailing || f.using === 1) {
+      // `new T`, `-> T`, `using X = T`
+      set(u, "class-name");
+      f.newType = false;
+      if (f.using === 1 && isOp(next, "=")) declared.add(name(u));
+      if (cpp && isOp(next, "<")) return Math.max(i, template(i, true));
+      return i;
+    }
+    if (f.label) {
+      f.start = false;
+      return i;
+    }
+    switch (f.role) {
+      case Role.Params:
+        return parameter(i, u, f, next);
+      case Role.ClassBody:
+        return member(i, u, f, next);
+      case Role.EnumBody:
+        if (f.start) set(u, "property");
+        f.start = false;
+        return i;
+      case Role.Block:
+        return statement(i, u, f, next, scoped);
+      default:
+        return expression(i, u, f, next, scoped);
+    }
+  }
+
+  /** A name in an expression: plain, but a known template's (`vector<int>{}`, `ns::T<U>()`). */
+  function expression(
+    i: number,
+    u: Unit,
+    f: Frame,
+    next: Unit | undefined,
+    scoped: boolean,
+  ): number {
+    f.start = false;
+    if (cpp && isOp(next, "<") && (scoped || known(u))) {
+      const c = template(
+        i,
+        known(u),
+        (a) => isPunct(a, "(") || isPunct(a, "{") || isScope(a) || a?.kind === ID,
+      );
+      if (c >= 0) {
+        set(u, "class-name");
+        return c;
+      }
+    }
+    return i;
+  }
+
+  /** A name in a parameter list: its type, or the parameter it declares. */
+  function parameter(i: number, u: Unit, f: Frame, next: Unit | undefined): number {
+    if (f.decl === 3) return expression(i, u, f, next, false);
+    if (f.decl === 2 || qualifierWord(u)) return i;
+    if (cpp && isOp(next, "<")) {
+      const c = template(i, true);
+      if (c >= 0) {
+        set(u, "class-name");
+        f.decl = 1;
+        return c;
+      }
+    }
+    if (typeFollowsAt(i)) {
+      set(u, "class-name");
+      declared.add(name(u));
+      f.decl = 1;
+    } else if (
+      f.decl === 1 &&
+      (isText(next, ",") ||
+        i + 1 === f.close ||
+        isOp(next, "=") ||
+        isPunct(next, "[") ||
+        isKeyword(next, "__attribute__"))
+    ) {
+      set(u, "parameter");
+      f.decl = 2;
+    }
+    return i;
+  }
+
+  /** What follows the name at `i` makes it a type: a name, `*`, `&`, `const`, `...` (a pack). */
+  function typeFollowsAt(i: number): boolean {
+    const next = units[i + 1];
+    if (next === undefined) return false;
+    if (isText(next, ".")) return isText(units[i + 2], ".") && isText(units[i + 3], ".");
+    return (
+      (next.kind === ID && !qualifierWord(next)) ||
+      isFunction(next) ||
+      (isTypeToken(next) && isScope(units[i + 2])) ||
+      isPointer(next) ||
+      isKeyword(next, "const") ||
+      isKeyword(next, "volatile") ||
+      (cpp && isKeyword(next, "operator"))
+    );
+  }
+
+  /** A name in a struct's or class's body: a member's type or the field it declares. */
+  function member(i: number, u: Unit, f: Frame, next: Unit | undefined): number {
+    f.start = false;
+    if (f.init && isPunct(next, "{")) {
+      set(u, "property");
+      return i;
+    }
+    if (f.decl === 3 || f.decl === 4) return expression(i, u, f, next, false);
+    if (qualifierWord(u)) return i;
+    if (f.decl === 0 && isOp(next, ":")) {
+      f.label = true; // Qt's `signals:`
+      return i;
+    }
+    if (f.decl <= 1 && cpp && isOp(next, "<")) {
+      const c = template(i, true);
+      if (c >= 0) {
+        set(u, "class-name");
+        if (!isScope(units[c + 1])) f.decl = 1;
+        return c;
+      }
+    }
+    if (f.decl <= 1 && typeFollowsAt(i)) {
+      set(u, "class-name");
+      declared.add(name(u));
+      f.decl = 1;
+    } else if (
+      f.decl === 1 &&
+      next !== undefined &&
+      next.kind !== ID &&
+      (next.text === ";" ||
+        next.text === "," ||
+        next.text === "=" ||
+        next.text === "[" ||
+        next.text === "{" ||
+        next.text === ":")
+    ) {
+      if (f.typedef) {
+        set(u, "class-name");
+        declared.add(name(u));
+      } else set(u, "property");
+      f.decl = 2;
+    }
+    return i;
+  }
+
+  /** A name in a block: a declaration's type (where it can only be one), or plain. */
+  function statement(
+    i: number,
+    u: Unit,
+    f: Frame,
+    next: Unit | undefined,
+    scoped: boolean,
+  ): number {
+    if (f.init && isPunct(next, "{")) {
+      set(u, "property");
+      return i;
+    }
+    if (f.decl === 3 || f.decl === 4) return expression(i, u, f, next, scoped);
+    if (qualifierWord(u)) return i;
+    const start = f.start || (f.spec && f.decl === 0);
+    if (f.typedef) {
+      f.start = false;
+      if (f.decl <= 1 && cpp && isOp(next, "<")) {
+        const c = template(i, true);
+        if (c >= 0) {
+          set(u, "class-name");
+          f.decl = 1;
+          return c;
+        }
+      }
+      if (f.decl <= 1 && typeFollowsAt(i)) {
+        set(u, "class-name");
+        f.decl = 1;
+      } else if (f.decl === 1) {
+        // the type's name
+        set(u, "class-name");
+        declared.add(name(u));
+        f.decl = 2;
+      }
+      return i;
+    }
+    if (f.decl === 1) {
+      // the declared name (a local: plain); `int WINAPI f(`, `API T *f(`: a calling convention,
+      // a macro before the type
+      f.start = false;
+      if (!(
+        next !== undefined &&
+        (next.kind === ID || isFunction(next) || isPointer(next) || isType(next))
+      )) {
+        f.decl = 2;
+        f.pending = undefined;
+      }
+      return i;
+    }
+    if (!start || f.decl !== 0) return expression(i, u, f, next, scoped);
+    f.start = false;
+    if (isOp(next, ":") && !scoped) {
+      f.label = true; // a statement's label
+      return i;
+    }
+    if (cpp && isOp(next, "<")) {
+      // `vector<int> v;` (`a < b > c;` compares)
+      const c = template(
+        i,
+        scoped || known(u) || f.spec,
+        (a) => a !== undefined && (a.kind === ID || isFunction(a) || isPointer(a) || isScope(a)),
+      );
+      if (c >= 0) {
+        set(u, "class-name");
+        if (isScope(units[c + 1])) f.start = true;
+        else f.decl = 1;
+        return c;
+      }
+      return expression(i, u, f, next, scoped);
+    }
+    if (
+      next !== undefined &&
+      ((next.kind === ID && !qualifierWord(next)) ||
+        isFunction(next) ||
+        // `T A::f(`: Prism's `A`
+        (isTypeToken(next) && isScope(units[i + 2])) ||
+        isKeyword(next, "const") ||
+        isKeyword(next, "volatile") ||
+        (cpp && isKeyword(next, "operator")))
+    ) {
+      // `Foo x`, `Foo f(`, `Foo const *p`, `Foo operator+(`
+      set(u, "class-name");
+      declared.add(name(u));
+      f.decl = 1;
+      return i;
+    }
+    if (isPointer(next)) {
+      if (known(u) || f.spec || pointerDeclaration(i + 1)) {
+        set(u, "class-name");
+        declared.add(name(u));
+        f.decl = 1;
+      }
+      return i;
+    }
+    return i;
+  }
+
+  /**
+   * `Foo *p = …`, `Foo *f(int a)`, `Foo **f(…) {`: from the `*` at `k`, a declaration (`a * b;`
+   * stays ambiguous).
+   */
+  function pointerDeclaration(k: number): boolean {
+    let m = k;
+    while (m < k + 4 && (isPointer(units[m]) || isKeyword(units[m], "const"))) m++;
+    const target = units[m];
+    if (target === undefined) return false;
+    if (cpp && isKeyword(target, "operator")) return true; // `T& operator=(`
+    if (target.kind === ID) return isOp(units[m + 1], "=") && !isOp(units[k], "&");
+    if (!isFunction(target) || !isPunct(units[m + 1], "(")) return false;
+    const c = partner[m + 1]!;
+    return c >= 0 && (isPunct(units[c + 1], "{") || declarative(m + 1));
+  }
+
+  function keyword(i: number, u: Unit, f: Frame, next: Unit | undefined): number {
+    const k = u.text;
+    if (!AFTER_PARAMS.has(k)) f.afterParams = false;
+    if (ATTRIBUTES.has(k) && isPunct(next, "(") && partner[i + 1]! > i) {
+      // `__attribute__((…))`, `alignas(…)`: no part of the declaration
+      return partner[i + 1]!;
+    }
+    if (f.role === Role.Params) {
+      if (f.decl === 0 && (d.types.has(k) || d.specifiers.has(k) || k === "typename")) f.decl = 1;
+      if (k === "struct" || k === "union" || k === "enum" || k === "class") f.header = false;
+      return i;
+    }
+    if (k === "operator") {
+      f.start = false;
+      return i;
+    }
+    if (d.specifiers.has(k)) {
+      // keeps the start
+      f.spec = true;
+      if (k === "typedef") f.typedef = true;
+      return i;
+    }
+    if (k === "struct" || k === "union" || k === "class" || k === "enum") {
+      if (f.role === Role.Block || f.role === Role.ClassBody) {
+        if (!(isKeyword(prev, "enum") && (k === "class" || k === "struct"))) {
+          f.pending = k === "enum" ? Role.EnumBody : Role.ClassBody;
+          f.header = true;
+          f.head = "";
+        }
+        if (f.decl === 0) f.decl = 1;
+      }
+      f.start = false;
+      return i;
+    }
+    if (k === "namespace") {
+      if (isKeyword(prev, "using")) {
+        f.using = 2;
+        return i;
+      }
+      f.pending = Role.Block;
+      f.start = false;
+      return i;
+    }
+    if (k === "using") {
+      f.using = next?.kind === ID && isOp(units[i + 2], "=") ? 1 : 2;
+      f.start = false;
+      return i;
+    }
+    if (k === "template") {
+      if (isOp(next, "<")) {
+        // `template <…>`: the declaration starts after it
+        const c = templateClose(i + 1, true);
+        if (c >= 0) {
+          templateParameters(i + 1, c);
+          return c;
+        }
+      }
+      return i;
+    }
+    if (k === "new") {
+      f.newType = true;
+      return i;
+    }
+    f.newType = false;
+    if (NAMED_CASTS.has(k) && isOp(next, "<")) {
+      const c = templateClose(i + 1, false);
+      if (c >= 0) {
+        typeArguments(i + 1, c);
+        return c;
+      }
+      return i;
+    }
+    if (ACCESS.has(k) && f.role === Role.ClassBody) return i;
+    if (k === "case" || k === "default") {
+      f.label = !isOp(prev, "=");
+      f.start = false;
+      return i;
+    }
+    if (k === "else" || k === "do" || k === "try") {
+      f.start = true;
+      f.decl = 0;
+      return i;
+    }
+    if (d.types.has(k)) {
+      if ((f.role === Role.Block || f.role === Role.ClassBody) && f.decl === 0) f.decl = 1;
+      f.start = false;
+      return i;
+    }
+    f.start = false;
+    return i;
+  }
+
+  function paren(i: number, f: Frame): number {
+    const close = partner[i]!;
+    const p = prev;
+    const p2 = prev2;
+    let role = Role.Other;
+    let isCast = false;
+    const holder = f.role === Role.Block || f.role === Role.ClassBody;
+    f.newType = false;
+    f.afterParams = false;
+    if (f.header) {
+      f.header = false;
+      f.pending = undefined;
+    }
+    if (close < 0) {
+      role = Role.Other;
+    } else if (i === f.fnParams) {
+      // `(*f)(int a)`: a function pointer's parameters
+      role = Role.Params;
+      f.fnParams = -1;
+    } else if (isKeyword(p, "catch")) {
+      role = Role.Params;
+    } else if (f.role === Role.Params && p === units[partner[f.close]!] && close + 1 === f.close) {
+      // `int f P_((int a))`: a prototype through a macro
+      role = Role.Params;
+    } else if (isKeyword(p, "for")) {
+      const fr = frame(Role.Block, close);
+      stack.push(fr);
+      f.start = false;
+      return i;
+    } else if (isKeyword(p) && SIZEOF.has(p!.text)) {
+      sizeofType(i, close);
+    } else if (
+      cpp &&
+      (isKeyword(p2, "operator") || isKeyword(units[i - 3], "operator")) &&
+      !isKeyword(p, "operator")
+    ) {
+      // `operator==(`, `operator bool(`, `operator()(`, `operator[](`, `operator"" _x(`
+      role = Role.Params;
+      f.decl = 4;
+    } else if (cpp && isPunct(p, "]") && partner[i - 1]! >= 0 && units[partner[i - 1]!]!.flag) {
+      role = Role.Params; // a lambda's
+    } else if (
+      (holder || f.role === Role.Params) &&
+      f.decl <= 1 &&
+      (f.decl === 1 ||
+        f.role === Role.Params ||
+        // `T (*f)(int)`: Prism takes `T (` for a call
+        (isFunction(p) && p!.flag && isPunct(units[close + 1], "("))) &&
+      isPointer(units[i + 1]) &&
+      (units[i + 2]?.kind === ID || isTypeToken(units[i + 2])) &&
+      i + 3 === close
+    ) {
+      // `int (*f)(int)`, `void (*cb)(int)`: a function pointer's name (Prism's `*_t` stays)
+      const id = units[i + 2]!;
+      if (id.kind === ID) {
+        if (f.role === Role.Params) set(id, "parameter");
+        else if (f.typedef) {
+          set(id, "class-name");
+          declared.add(name(id));
+        } else if (f.role === Role.ClassBody) set(id, "property");
+      }
+      f.decl = 2;
+      if (isPunct(units[close + 1], "(")) f.fnParams = close + 1;
+      return close;
+    } else if (
+      holder &&
+      f.decl === 1 &&
+      (isFunction(p) ||
+        p?.kind === ID ||
+        // `void foo_t(`: a name Prism takes for a type (C's `*_t`)
+        (isTypeToken(p) && (isType(p2) || isPointer(p2) || p2?.kind === ID))) &&
+      !isText(p2, ".") &&
+      !isOp(p2, "->") &&
+      (!cpp || f.role === Role.ClassBody || declarative(i) || afterParams(close))
+    ) {
+      // `int f(`, `Foo *f(`, `void A::f(` (C++'s `Foo x(a, b)` may be a variable)
+      role = Role.Params;
+      f.decl = 4;
+    } else if (
+      f.role === Role.ClassBody &&
+      isFunction(p) &&
+      f.decl === 0 &&
+      ((f.name !== "" && p!.text === f.name) ||
+        (p!.flag && declarative(i) && constructorEnd(close)))
+    ) {
+      // a constructor, a destructor
+      role = Role.Params;
+      f.decl = 4;
+    } else if (cpp && holder && isFunction(p) && p!.flag && isScope(p2) && afterParams(close)) {
+      // `A::A(int x) : …`, `A::f(int x) {`
+      role = Role.Params;
+      f.decl = 4;
+    } else if (
+      p !== undefined &&
+      (p.kind === ID ||
+        isFunction(p) ||
+        isTypeToken(p) ||
+        isPunct(p, ")") ||
+        isPunct(p, "]") ||
+        isOp(p, ">"))
+    ) {
+      role = Role.Call;
+    } else {
+      isCast = cast(i, close);
+    }
+    const fr = frame(role, close);
+    fr.cast = isCast;
+    stack.push(fr);
+    f.start = false;
+    return i;
+  }
+
+  function bracket(i: number, f: Frame): number {
+    const close = partner[i]!;
+    if (
+      isPunct(units[i + 1], "[") &&
+      close > i &&
+      (f.role === Role.Block || f.role === Role.ClassBody || f.role === Role.Params)
+    ) {
+      // `[[nodiscard]]`: an attribute
+      return close;
+    }
+    if (
+      cpp &&
+      close > i &&
+      (operandPlace(prev) || prev === undefined || f.start) &&
+      (isPunct(units[close + 1], "(") ||
+        isPunct(units[close + 1], "{") ||
+        isKeyword(units[close + 1], "mutable"))
+    ) {
+      units[i]!.flag = true; // a lambda's captures
+    }
+    stack.push(frame(Role.Other, close));
+    if (f.role !== Role.Params) f.start = false;
+    return i;
+  }
+
+  function brace(i: number, f: Frame, justClosed: Frame | undefined): void {
+    const close = partner[i]!;
+    let role = Role.Init;
+    if (f.pending !== undefined) role = f.pending;
+    else if (f.trailing) role = Role.Block;
+    else if (f.init && (isPunct(prev, ")") || isPunct(prev, "}"))) role = Role.Block;
+    else if ((f.role === Role.Block || f.role === Role.ClassBody) && f.start) role = Role.Block;
+    else if (isPunct(prev, ")")) role = justClosed?.cast ? Role.Init : Role.Block;
+    else if (isPunct(prev, "]")) role = Role.Block;
+    else if (isKeyword(prev) && (AFTER_PARAMS.has(prev!.text) || prev!.text === "else"))
+      role = Role.Block;
+    else if (prev?.type === "string" && isKeyword(prev2, "extern")) role = Role.Block;
+    else if (f.decl === 2 && f.role === Role.ClassBody) role = Role.Init;
+    const fr = frame(role, close);
+    if (role === Role.ClassBody) fr.name = f.head;
+    f.pending = undefined;
+    f.header = false;
+    f.trailing = false;
+    f.afterParams = false;
+    if (role === Role.Block) f.init = false;
+    f.start = false;
+    stack.push(fr);
+  }
+
+  function other(
+    i: number,
+    u: Unit,
+    f: Frame,
+    next: Unit | undefined,
+    justClosed: Frame | undefined,
+  ): number {
+    const t = u.text;
+    const after = f.afterParams;
+    f.afterParams = false;
+    if (u.kind !== TOKEN) {
+      f.start = false;
+      return i;
+    }
+    if (isTypeToken(u)) {
+      if (
+        isKeyword(prev) &&
+        (prev!.text === "struct" ||
+          prev!.text === "class" ||
+          prev!.text === "union" ||
+          prev!.text === "enum" ||
+          prev!.text === "typename" ||
+          prev!.text === "concept")
+      ) {
+        declared.add(t);
+        if (f.header && f.head === "") f.head = t;
+      }
+      if (f.header && cpp && isOp(next, "<")) {
+        // `struct hash<T> {`: a specialization's arguments
+        const c = templateClose(i + 1, false);
+        if (c >= 0) {
+          typeArguments(i + 1, c);
+          return c;
+        }
+      }
+      if (isScope(next)) return i; // a qualifier: the start is kept
+      if (f.newType) f.newType = false;
+      else if (f.role === Role.Params ? f.decl === 0 : f.decl === 0 && !f.label) {
+        if (f.role !== Role.Other && f.role !== Role.Call && f.role !== Role.Init) f.decl = 1;
+      }
+      f.start = false;
+      return i;
+    }
+    if (u.type === "double-colon") return i;
+    if (isFunction(u)) {
+      u.flag = f.start;
+      f.start = false;
+      f.newType = false;
+      return i;
+    }
+    if (u.type === "base-clause") return i;
+    if (f.role === Role.Params) {
+      if (t === ",") f.decl = 0;
+      else if (t === "=" && u.type === "operator") f.decl = 3;
+      return i;
+    }
+    if (t === ";") {
+      reset(f);
+      return i;
+    }
+    if (t === ",") {
+      if (f.role === Role.EnumBody) f.start = true;
+      if (f.role === Role.Block || f.role === Role.ClassBody) {
+        if (f.decl === 2 || f.decl === 3) f.decl = 1;
+        f.trailing = false;
+      }
+      return i;
+    }
+    if (u.type === "operator") {
+      if (t === "=") {
+        if (f.decl === 1 || f.decl === 2) f.decl = 3;
+        if (f.using === 1) {
+          f.using = 0;
+          f.trailing = true; // `using X = T`
+        } else f.trailing = false;
+        f.pending = undefined;
+        f.header = false;
+        f.start = false;
+        return i;
+      }
+      if (t === ":") {
+        if (f.label) {
+          f.label = false;
+          f.start = true;
+          f.decl = 0;
+        } else if (
+          justClosed?.role === Role.Params &&
+          (f.role === Role.Block || f.role === Role.ClassBody)
+        ) {
+          f.init = true; // a constructor's member initializers
+        } else if (f.role === Role.ClassBody && f.decl === 2) {
+          f.decl = 3; // a bit field's width
+        } else if (f.role === Role.ClassBody && isKeyword(prev) && ACCESS.has(prev!.text)) {
+          reset(f);
+        }
+        return i;
+      }
+      if (t === "->" && (after || justClosed?.role === Role.Params)) {
+        f.trailing = true; // `auto f() -> T`, `[](int a) -> T`
+        return i;
+      }
+      if (t === "*" || t === "&" || t === "&&" || t === "^") {
+        if (f.header) {
+          f.header = false;
+          f.pending = undefined;
+        }
+        f.start = false;
+        return i;
+      }
+      if (t === "~") return i; // `~A()`
+    }
+    f.start = false;
+    return i;
+  }
+}
+
+/** C's type keywords (Prism's), and those of its standard headers Prism leaves plain. */
+const C_TYPES = [
+  "_Bool",
+  "_Complex",
+  "_Imaginary",
+  "char",
+  "double",
+  "float",
+  "int",
+  "long",
+  "short",
+  "signed",
+  "unsigned",
+  "void",
+  "typeof",
+  "_Atomic",
+];
+const C_SPECIFIERS = [
+  "auto",
+  "const",
+  "extern",
+  "inline",
+  "register",
+  "static",
+  "typedef",
+  "volatile",
+  "_Noreturn",
+  "_Thread_local",
+];
+
+export const c = cfamily({
+  cpp: false,
+  types: new Set(C_TYPES),
+  specifiers: new Set(C_SPECIFIERS),
+  known: new Set(["FILE", "DIR", "bool", "va_list", "jmp_buf"]),
+});
