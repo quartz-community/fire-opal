@@ -18,6 +18,7 @@ import {
   pinned,
   type Step,
 } from "./lib";
+import { type ScopeRules, up, withParameterUses } from "./scopes";
 
 const F = ["function"];
 const P = ["property"];
@@ -190,6 +191,55 @@ export function kind(path: Step[]): [string, Array<string | null>] | undefined {
   return ["other", PLAIN];
 }
 
+// ---- C's and C++'s scopes, for the parameters' uses: a function's definition and a lambda (their
+// parameters), blocks, loops, `if`/`switch` (C++'s init statements), `catch`. A prototype's, a
+// function pointer's or a function type's parameter list is a scope of its own: its names name
+// nothing. A variable (the labeller's "variable decl") is visible from its declarator on (C's
+// rule: `int x = x;` is the new `x`). A qualified name (`S::x`) is a member, not a variable.
+
+const FUNCTIONS = new Set(["function_definition", "lambda_expression", "requires_expression"]);
+const BLOCKS = new Set([
+  "compound_statement",
+  "for_statement",
+  "for_range_loop",
+  "if_statement",
+  "while_statement",
+  "switch_statement",
+  "catch_clause",
+]);
+/** Declarators a definition's function declarator may be inside (`int *f(int a)`). */
+const AROUND = new Set([
+  "pointer_declarator",
+  "reference_declarator",
+  "parenthesized_declarator",
+  "attributed_declarator",
+]);
+
+/** Whether a parameter list is a function definition's or a lambda's (their scope has it). */
+function ownParameters(list: import("web-tree-sitter").Node): boolean {
+  const d = list.parent;
+  if (d?.type === "abstract_function_declarator") return d.parent?.type === "lambda_expression";
+  if (d?.type !== "function_declarator")
+    return list.parent?.type === "catch_clause" || list.parent?.type === "requires_expression";
+  let n = d;
+  while (n.parent && AROUND.has(n.parent.type)) n = n.parent;
+  return n.parent?.type === "function_definition";
+}
+
+export const SCOPES: ScopeRules = {
+  names: new Set(["identifier"]),
+  parameterRows: new Set(["parameter decl"]),
+  uses: { other: "parameter use" },
+  scope(node) {
+    if (FUNCTIONS.has(node.type)) return "function";
+    if (BLOCKS.has(node.type)) return "block";
+    if (node.type === "parameter_list" && !ownParameters(node)) return "block";
+    return undefined;
+  },
+  declares: (path) => kind(path)?.[0] === "variable decl",
+  ignore: (path) => up(path)!.type === "qualified_identifier",
+};
+
 /** C++ in a C file (headers): tree-sitter-c can't label it. */
 const CPP = /::|\btemplate\s*<|\bnamespace\s|\bclass\s+\w+\s*[:{]/;
 
@@ -220,7 +270,7 @@ export function oracle(
       const { parser: p } = await parser(await wasm());
       parse = (code) => {
         const tree = p.parse(code)!;
-        const out = labelTree(tree, IDS, kind);
+        const out = withParameterUses(tree, labelTree(tree, IDS, kind), SCOPES);
         tree.delete();
         return out;
       };
@@ -244,6 +294,7 @@ export function oracle(
       "enum constant",
       "member init",
       "parameter decl",
+      "parameter use",
       "other member",
       "label",
       "variable decl",

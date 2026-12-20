@@ -6,6 +6,7 @@
 // property colour. No editor column: nvim-treesitter's query is written for a newer grammar.
 import { corpus } from "../../test/parity/corpus";
 import { labelTree, type Label, type OracleLanguage, parser, pinned, type Step } from "./lib";
+import { type ScopeRules, up, withParameterUses } from "./scopes";
 
 const VERSION = "0.1.18";
 const SHA256 = "2346f891b73e741b35d33be6cc450ec6b471cf42e80515182f8fa89dc479fd69";
@@ -87,6 +88,77 @@ function kind(path: Step[], code: string): [string, Array<string | null>] | unde
   return OTHER;
 }
 
+// ---- Dart's scopes, for the parameters' uses: a function's or a method's signature and its body
+// are siblings in tree-sitter-dart's tree (`function_signature`, `function_body`), so the scope
+// opens at the signature and lasts through the body (and a constructor's initializer list);
+// function expressions, blocks, loops, `catch`, switch cases and `if (… case …)` are scopes too. A
+// function-typed parameter's own parameters (`void cb(int x)`, `int Function(int y)`) bind
+// nothing. A local is visible after its declaration (`var a = a`). Fields aren't tracked: a
+// parameter hides one.
+
+const SIGNATURES = new Set([
+  "function_signature",
+  "method_signature",
+  "getter_signature",
+  "setter_signature",
+  "constructor_signature",
+  "factory_constructor_signature",
+  "redirecting_factory_constructor_signature",
+  "constant_constructor_signature",
+  "operator_signature",
+]);
+/** What may follow a signature as its code. */
+const BODIES = new Set(["function_body", "initializers", "redirection"]);
+const BLOCKS = new Set([
+  "block",
+  "for_statement",
+  "catch_clause",
+  "switch_statement_case",
+  "switch_expression_case",
+  "if_statement",
+  "function_type",
+]);
+
+const SCOPES: ScopeRules = {
+  names: new Set(["identifier"]),
+  parameterRows: new Set(["parameter decl"]),
+  uses: { other: "parameter use" },
+  scope(node) {
+    if (SIGNATURES.has(node.type)) {
+      if (node.parent?.type === "method_signature") return undefined;
+      let last: typeof node | null = null;
+      for (let n = node.nextNamedSibling; n && BODIES.has(n.type); n = n.nextNamedSibling) last = n;
+      return last ? ["function", last] : "function";
+    }
+    if (node.type === "function_expression") return "function";
+    if (BLOCKS.has(node.type)) return "block";
+    // `void f(int cb(int x))`: parameters of no code
+    if (node.type === "formal_parameter_list" && node.parent?.type === "formal_parameter")
+      return "block";
+    return undefined;
+  },
+  declares(path) {
+    const id = path.at(-1)!;
+    const p = up(path)!;
+    if (p.type === "initialized_variable_definition" && id.field === "name")
+      return { after: p.node };
+    if (p.type === "initialized_identifier" && up(path, 2)?.type === "local_variable_declaration")
+      return { after: p.node };
+    if (p.type === "for_loop_parts" && id.field === "name") return true;
+    if (p.type === "variable_pattern" || p.type === "catch_parameters") return true;
+    if (p.type === "typed_identifier") return true;
+    // `final (a, b) = r;`: its names are declared (tree-sitter-dart: constant patterns)
+    if (p.type === "constant_pattern")
+      for (let a = path.length - 3; a >= 0; a--) {
+        const t = path[a]!.type;
+        if (t === "pattern_variable_declaration") return { after: path[a]!.node };
+        if (!t.endsWith("pattern") && t !== "pattern_field") break;
+      }
+    return undefined;
+  },
+  ignore: (path) => up(path)!.type === "label",
+};
+
 let parse: ((code: string) => Label[]) | undefined;
 
 const language: OracleLanguage = {
@@ -97,7 +169,11 @@ const language: OracleLanguage = {
     const { parser: p } = await parser(await wasm());
     parse = (code) => {
       const tree = p.parse(code)!;
-      const out = labelTree(tree, IDS, (path) => kind(path, code));
+      const out = withParameterUses(
+        tree,
+        labelTree(tree, IDS, (path) => kind(path, code)),
+        SCOPES,
+      );
       tree.delete();
       return out;
     };
@@ -115,6 +191,7 @@ const language: OracleLanguage = {
     "cascade",
     "field decl",
     "parameter decl",
+    "parameter use",
     "named argument",
     "enum constant",
     "import",

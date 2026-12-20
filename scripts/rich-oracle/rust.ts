@@ -8,6 +8,7 @@
 import type { Node } from "web-tree-sitter";
 import { corpus } from "../../test/parity/corpus";
 import { type Label, nvimHighlighter, type OracleLanguage, parser, releaseWasm } from "./lib";
+import { type ScopeRules, up, withParameterUses } from "./scopes";
 
 const TAG = "v0.24.2";
 const SHA256 = "24c89bd9252255e4aebbcbd7d2d308bd92c86dd95a130fdc80efa49577b8d738";
@@ -108,6 +109,66 @@ function kind(node: Node): [string, Array<string | null>] {
   return ["other", [null, "property"]];
 }
 
+// ---- Rust's scopes, for the parameters' uses: a `fn` sees none of the names around it (a gate:
+// an inner `fn` captures nothing), a closure sees them all; blocks, `match` arms, `if let`,
+// `while let` and `for` are scopes. `let x = x` declares after the statement, `if let Some(x) = x`
+// after its condition, `for x in x` after the value; a pattern's lowercase names bind (not `None`,
+// `E::V`, a struct pattern's field). Names in a macro's arguments are looked up too (`println!("{}",
+// x)`): "parameter use in a macro".
+
+const BLOCKS = new Set([
+  "block",
+  "match_arm",
+  "if_expression",
+  "while_expression",
+  "for_expression",
+  // `fn(x: i32)`: parameters of no code
+  "function_type",
+]);
+/** Nodes a pattern is made of (looking up from a name to what the pattern belongs to). */
+const PATTERN_PARTS = new Set([...PATTERNS, "match_pattern"]);
+
+const SCOPES: ScopeRules = {
+  names: new Set(["identifier", "shorthand_field_identifier"]),
+  parameterRows: new Set(["parameter decl"]),
+  uses: { other: "parameter use", "in a macro": "parameter use in a macro" },
+  scope(node) {
+    if (node.type === "function_item" || node.type === "function_signature_item") return "gate";
+    if (node.type === "closure_expression") return "function";
+    if (BLOCKS.has(node.type)) return "block";
+    return undefined;
+  },
+  declares(path) {
+    const id = path.at(-1)!;
+    if (!/^[\p{Ll}_]/u.test(id.node.text)) return undefined;
+    let a = path.length - 1;
+    while (a > 0 && PATTERN_PARTS.has(path[a - 1]!.type)) {
+      const f = path[a]!.field;
+      // a struct pattern's type, a field's name (`Point { x: a }`: `a` binds), a guard
+      if (f === "type" || f === "condition") return undefined;
+      if (
+        path[a - 1]!.type === "field_pattern" &&
+        f === "name" &&
+        id.type !== "shorthand_field_identifier"
+      )
+        return undefined;
+      a--;
+    }
+    const owner = path[a - 1];
+    if (!owner || path[a]!.field !== "pattern") return undefined;
+    if (owner.type === "let_declaration" || owner.type === "let_condition")
+      return { after: owner.node };
+    if (owner.type === "for_expression")
+      return { after: owner.node.childForFieldName("value") ?? owner.node };
+    if (owner.type === "match_arm" || owner.type === "parameter") return true;
+    return undefined;
+  },
+  ignore(path) {
+    const p = up(path)!.type;
+    return p === "label" || p === "scoped_identifier" || p === "scoped_type_identifier";
+  },
+};
+
 let parse: ((code: string) => Label[]) | undefined;
 
 const language: OracleLanguage = {
@@ -141,6 +202,7 @@ const language: OracleLanguage = {
         }
       }
       cursor.delete();
+      withParameterUses(tree, out, SCOPES);
       tree.delete();
       return out;
     };
@@ -162,6 +224,8 @@ const language: OracleLanguage = {
     "pattern field",
     "shorthand field",
     "parameter decl",
+    "parameter use",
+    "parameter use in a macro",
     "in a macro",
     "attribute",
     "use",
