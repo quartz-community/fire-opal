@@ -14,6 +14,7 @@ import {
   pinned,
   type Step,
 } from "./lib";
+import { type ScopeRules, up, withParameterUses } from "./scopes";
 
 const TAG = "v0.25.0";
 const SHA256 = "4be20411b807f72245e339ffafb8cfb9ffcc1e870221ed83f15bd1402c93b2b5";
@@ -128,6 +129,8 @@ function kind(path: Step[]): [string, Array<string | null>] | undefined {
   }
   if (
     (p.type === "parameter" && id.field === "name") ||
+    // `params int[] xs`: tree-sitter-c-sharp leaves out its `parameter` node
+    (p.type === "parameter_list" && id.field === "name") ||
     id.type === "implicit_parameter" ||
     (p.type === "catch_declaration" && id.field === "name")
   )
@@ -152,6 +155,91 @@ function kind(path: Step[]): [string, Array<string | null>] | undefined {
   return ["other", [null, "property"]];
 }
 
+// ---- C#'s scopes, for the parameters' uses: methods, constructors, operators, local functions,
+// lambdas, anonymous methods, accessors and indexers (their parameters; a `set`, `init`, `add` or
+// `remove` accessor has `value`), blocks, loops, `catch`, `using`, `fixed`, switch sections and
+// arms, and LINQ queries. A type's primary constructor parameters (`class C(int x)`) are visible
+// in all its members (C# 12). A local is visible after its declarator; pattern and `out var`
+// variables bind in the scope around them. Fields aren't tracked: a parameter hides a field anyway.
+
+const FUNCTIONS = new Set([
+  "method_declaration",
+  "constructor_declaration",
+  "destructor_declaration",
+  "operator_declaration",
+  "conversion_operator_declaration",
+  "local_function_statement",
+  "lambda_expression",
+  "anonymous_method_expression",
+  "accessor_declaration",
+  "indexer_declaration",
+]);
+const BLOCKS = new Set([
+  "block",
+  "for_statement",
+  "foreach_statement",
+  "catch_clause",
+  "using_statement",
+  "fixed_statement",
+  "switch_section",
+  "switch_expression_arm",
+  "query_expression",
+  "class_declaration",
+  "struct_declaration",
+  "record_declaration",
+]);
+/** Accessors with an implicit `value`. */
+const SETTERS = new Set(["set", "init", "add", "remove"]);
+
+const SCOPES: ScopeRules = {
+  names: new Set(["identifier", "implicit_parameter"]),
+  parameterRows: new Set(["parameter decl"]),
+  uses: { other: "parameter use" },
+  scope(node) {
+    if (FUNCTIONS.has(node.type)) return "function";
+    if (BLOCKS.has(node.type)) return "block";
+    return undefined;
+  },
+  implicit: (scope) =>
+    scope.type === "accessor_declaration" &&
+    SETTERS.has(scope.childForFieldName("name")?.text ?? "")
+      ? ["value"]
+      : [],
+  declares(path) {
+    const id = path.at(-1)!;
+    const p = up(path)!;
+    if (
+      id.field !== "name" &&
+      id.field !== "left" &&
+      p.type !== "parenthesized_variable_designation"
+    )
+      return undefined;
+    if (p.type === "variable_declarator") {
+      const decl = up(path, 2)?.type;
+      if (decl === "field_declaration" || decl === "event_field_declaration") return undefined;
+      return { after: p.node };
+    }
+    if (
+      (p.type === "foreach_statement" && id.field === "left") ||
+      p.type === "declaration_expression" ||
+      p.type === "parenthesized_variable_designation" ||
+      p.type === "declaration_pattern" ||
+      p.type === "var_pattern" ||
+      p.type === "from_clause" ||
+      p.type === "let_clause" ||
+      p.type === "join_clause" ||
+      p.type === "join_into_clause" ||
+      p.type === "query_continuation"
+    )
+      return true;
+    return undefined;
+  },
+  ignore(path) {
+    const p = up(path)!.type;
+    return p === "labeled_statement" || p === "goto_statement";
+  },
+};
+
 let parse: ((code: string) => Label[]) | undefined;
 
 const language: OracleLanguage = {
@@ -162,7 +250,7 @@ const language: OracleLanguage = {
     const { parser: p } = await parser(await wasm());
     parse = (code) => {
       const tree = p.parse(code)!;
-      const out = labelTree(tree, IDS, kind);
+      const out = withParameterUses(tree, labelTree(tree, IDS, kind), SCOPES);
       tree.delete();
       return out;
     };
@@ -182,6 +270,7 @@ const language: OracleLanguage = {
     "tuple element",
     "initializer member",
     "parameter decl",
+    "parameter use",
     "named argument",
     "attribute",
     "using",

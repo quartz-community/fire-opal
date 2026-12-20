@@ -7,6 +7,7 @@
 import type { Node } from "web-tree-sitter";
 import { corpus } from "../../test/parity/corpus";
 import { type Label, nvimHighlighter, type OracleLanguage, parser, pinned } from "./lib";
+import { type ScopeRules, up, withParameterUses } from "./scopes";
 
 const TAG = "v0.5.0";
 const SHA256 = "df08a1704e504c70b8dba4a3e6f8e0c99a4fb94e1b1693d2969f53141d09f0d4";
@@ -59,6 +60,55 @@ function kind(node: Node): [string, Array<string | null>] {
   return ["other", [null, "property"]];
 }
 
+// ---- Lua's scopes, for the parameters' uses: a function (its parameters), each block, and a
+// `for` (its variables). `local x = x` declares `x` after the statement (the `x` on the right is
+// the parameter); `local function f` binds `f` around the function, before its body. Only `local`
+// declares: `x = 1` assigns (a parameter `x`, or a global). `function t:m()` has `self`.
+
+const SCOPES: ScopeRules = {
+  names: new Set(["identifier"]),
+  parameterRows: new Set(["parameter decl"]),
+  uses: { other: "parameter use" },
+  scope(node) {
+    if (node.type === "function_declaration" || node.type === "function_definition")
+      return "function";
+    if (node.type === "for_statement" || node.type === "repeat_statement") return "block";
+    // (a `repeat` body's locals are visible in its `until`: the `repeat` is their scope)
+    if (node.type === "block" && node.parent?.type !== "repeat_statement") return "block";
+    return undefined;
+  },
+  implicit: (scope) =>
+    scope.type === "function_declaration" &&
+    scope.childForFieldName("name")?.type === "method_index_expression"
+      ? ["self"]
+      : [],
+  declares(path) {
+    const id = path.at(-1)!;
+    const p = up(path)!;
+    if (p.type === "variable_list" && id.field === "name") {
+      const g = up(path, 1)!;
+      if (g.type === "variable_declaration") return { after: g.node };
+      if (g.type === "assignment_statement" && up(path, 2)?.type === "variable_declaration")
+        return { after: up(path, 2)!.node };
+      if (g.type === "for_generic_clause") return { after: g.node };
+      return undefined;
+    }
+    if (p.type === "for_numeric_clause" && id.field === "name") return { after: p.node };
+    // `local function f`: in the scope around the function
+    if (
+      p.type === "function_declaration" &&
+      id.field === "name" &&
+      p.node.firstChild?.type === "local"
+    )
+      return { out: 1 };
+    return undefined;
+  },
+  ignore(path) {
+    const p = up(path)!.type;
+    return p === "attribute" || p === "goto_statement" || p === "label_statement";
+  },
+};
+
 let parse: ((code: string) => Label[]) | undefined;
 
 const language: OracleLanguage = {
@@ -88,6 +138,7 @@ const language: OracleLanguage = {
         }
       }
       cursor.delete();
+      withParameterUses(tree, out, SCOPES);
       tree.delete();
       return out;
     };
@@ -103,6 +154,7 @@ const language: OracleLanguage = {
     "field read",
     "table key",
     "parameter decl",
+    "parameter use",
     "other",
   ],
   thresholds: {

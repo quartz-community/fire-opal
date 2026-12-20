@@ -14,6 +14,7 @@ import {
   pinned,
   type Step,
 } from "./lib";
+import { type ScopeRules, up, withParameterUses } from "./scopes";
 
 const TAG = "v0.23.5";
 const SHA256 = "4fdeac4ca6ca089f06c6f7e562abcac1733cd465728cc7031ebb73c2019122c4";
@@ -79,6 +80,69 @@ function kind(path: Step[]): [string, Array<string | null>] | undefined {
   return ["other", [null, "property"]];
 }
 
+// ---- Java's scopes, for the parameters' uses: methods, constructors and lambdas (their
+// parameters), blocks, loops, `catch`, `try (…)` and switch cases. A local is visible after its
+// declarator; pattern variables (`o instanceof Foo f`, `case P(var x)`) bind in the scope around
+// them. A record's components are the parameters of its compact constructor (`record P(int x)
+// { P { … x … } }`) and fields elsewhere (a `class` scope: not seen from methods). Fields aren't
+// tracked: a parameter hides a field anyway.
+
+const FUNCTIONS = new Set([
+  "method_declaration",
+  "constructor_declaration",
+  "compact_constructor_declaration",
+  "lambda_expression",
+]);
+const BLOCKS = new Set([
+  "block",
+  "for_statement",
+  "enhanced_for_statement",
+  "catch_clause",
+  "try_with_resources_statement",
+  "switch_block_statement_group",
+  "switch_rule",
+]);
+
+const SCOPES: ScopeRules = {
+  names: new Set(["identifier"]),
+  parameterRows: new Set(["parameter decl"]),
+  uses: { other: "parameter use" },
+  scope(node) {
+    if (FUNCTIONS.has(node.type)) return "function";
+    if (BLOCKS.has(node.type)) return "block";
+    if (node.type === "record_declaration") return "class";
+    return undefined;
+  },
+  implicit(scope) {
+    if (scope.type !== "compact_constructor_declaration") return [];
+    const record = scope.parent?.parent;
+    const params =
+      record?.type === "record_declaration" ? record.childForFieldName("parameters") : null;
+    return (params?.namedChildren ?? []).flatMap((c) => c?.childForFieldName("name")?.text ?? []);
+  },
+  declares(path) {
+    const id = path.at(-1)!;
+    const p = up(path)!;
+    if (p.type === "variable_declarator" && id.field === "name") {
+      const decl = up(path, 1)!.type;
+      return decl === "local_variable_declaration" ? { after: p.node } : undefined;
+    }
+    if ((p.type === "enhanced_for_statement" || p.type === "resource") && id.field === "name")
+      return true;
+    if (
+      p.type === "type_pattern" ||
+      p.type === "record_pattern_component" ||
+      (p.type === "instanceof_expression" && id.field === "name")
+    )
+      return true;
+    return undefined;
+  },
+  ignore(path) {
+    const p = up(path)!.type;
+    return p === "labeled_statement" || p === "break_statement" || p === "continue_statement";
+  },
+};
+
 let parse: ((code: string) => Label[]) | undefined;
 
 const language: OracleLanguage = {
@@ -89,7 +153,7 @@ const language: OracleLanguage = {
     const { parser: p } = await parser(await wasm());
     parse = (code) => {
       const tree = p.parse(code)!;
-      const out = labelTree(tree, IDS, kind);
+      const out = withParameterUses(tree, labelTree(tree, IDS, kind), SCOPES);
       tree.delete();
       return out;
     };
@@ -107,6 +171,7 @@ const language: OracleLanguage = {
     "field access",
     "field decl",
     "parameter decl",
+    "parameter use",
     "annotation argument",
     "enum constant",
     "import",
