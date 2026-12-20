@@ -1,0 +1,72 @@
+type Point struct {
+    Point:class-name
+	X, Y float64 `json:"x"`
+    X:property  Y:property
+	io.Reader
+    io:class-name  Reader:class-name
+	*Base
+    Base:class-name
+	Names []string
+    Names:property
+	List[int]
+    List:class-name
+	OnClose func(err error) bool
+    OnClose:property  err:parameter
+type Shape interface {
+    Shape:class-name
+	fmt.Stringer
+    fmt:class-name  Stringer:class-name
+	Read(p []byte) (n int, err error)
+    p:parameter  n:parameter  err:parameter
+type Number interface {
+    Number:class-name
+type Pair[K comparable, V any] struct{ Key K; Val V }
+    Pair:class-name  K:class-name  comparable:class-name  V:class-name  any:class-name  Key:property  K:class-name  Val:property  V:class-name
+	ID    string
+    ID:class-name
+	Alias = h.Handler
+    Alias:class-name  h:class-name  Handler:class-name
+	Monday Weekday = iota
+    Weekday:class-name
+var mu sync.Mutex
+    sync:class-name  Mutex:class-name
+var x, y T = 1, 2
+    T:class-name
+func (s *Server) Handle(w h.ResponseWriter, r *h.Request, opts ...Option) (n int, err error) {
+    s:parameter  Server:class-name  w:parameter  h:class-name  ResponseWriter:class-name  r:parameter  h:class-name  Request:class-name  opts:parameter  Option:class-name  n:parameter  err:parameter
+	p := Point{X: 1, Y: s.cfg.Scale}
+    Point:class-name  X:property  Y:property  cfg:property-access  Scale:property-access
+	q := []Point{{X: 1}, {Y: 2}}
+    Point:class-name  X:property  Y:property
+	c := &config.Options{Name: "x", Timeout: time.Second}
+    config:class-name  Options:class-name  Name:property  Timeout:property  Second:property-access
+	if v, ok := r.Body.(io.Closer); ok && v != nil {
+    Body:property-access  io:class-name  Closer:class-name
+	case *Point, Circle:
+    Point:class-name  Circle:class-name
+		fmt.Println(t.X)
+    X:property-access
+		if tt.ok {
+    ok:property-access
+	ch := make(chan Event, 10)
+    Event:class-name
+	done := func(a int) bool { return a > 0 }
+    a:parameter
+func Map[T, U any](xs []T, f func(T) U) []U {
+    Map:function  T:class-name  U:class-name  any:class-name  xs:parameter  T:class-name  f:parameter  T:class-name  U:class-name  U:class-name
+	out := make([]U, 0, len(xs))
+    U:class-name
+func TestArea(t *testing.T) {
+    t:parameter  testing:class-name  T:class-name
+		name string
+    name:property
+		in   Shape
+    in:property  Shape:class-name
+		want float64
+    want:property
+		{name: "unit", in: Point{X: 1}, want: 1},
+    name:property  in:property  Point:class-name  X:property  want:property
+		t.Run(tc.name, func(t *testing.T) {
+    name:property-access  t:parameter  testing:class-name  T:class-name
+			if got := tc.in.Area(); got != tc.want {
+    in:property-access  want:property-access

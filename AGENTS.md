@@ -121,6 +121,24 @@ Lessons from the first languages:
   for `hooks.add('after-tokenize'`) goes in `definition.hook`; port it to give Prism's tokens,
   rewriting quadratic splicing as one pass if the result is the same.
 
+## Rich tokens (`tokens: "rich"`)
+
+`src/rich/`: opt-in refiners, run after the exact tokens (`tokenizerFor(name, { tokens: "rich"
+})`): a shared engine (`engine.ts`), one module per language family (`js.ts`: JavaScript,
+TypeScript, JSX, TSX; `python.ts`) and a registry by Prism id (`registry.ts`). A refiner only
+splits plain text into `RefinedToken`s (or wraps a token Obsidian leaves uncoloured), with classes
+Obsidian already colours; it never changes an exact token, and `withoutRefinements` gives the
+exact stream back (`test/rich/<language>.test.ts` checks it on fuzz pieces and the corpus;
+`test/rich/fixtures/` holds a reviewed listing per language). One linear pass over the units
+(tokens and the identifiers between them) with a bracket stack that knows what each bracket holds;
+lookaheads are O(1) or bounded. How to add a language: `src/rich/README.md`. The parity suites run
+the default (exact) mode and are unaffected. `npm run oracle:rich` scores the rich tokens per
+language (`scripts/rich-oracle/<language>.ts`): TypeScript against the compiler's semantic
+classification, Python against tree-sitter-python's syntax tree (a pinned release wasm), with
+tree-sitter and nvim-treesitter's queries as a comparison column; it fails under each language's
+thresholds. It needs the corpora (`npx tsx scripts/fetch-corpus.ts typescript tsx python`) and
+downloads the wasm and queries into `.corpus/` once. It is not part of `npm test`.
+
 ## The oracle
 
 `test/parity/oracle.ts`: prismjs 1.30.0 with the 297 components Obsidian 1.15.1 bundles, loaded

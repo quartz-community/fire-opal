@@ -48,9 +48,10 @@ Each `<code class="language-…">` inside a `<pre>` whose language Obsidian's Pr
 its names, case-insensitive, also `lang-…`) gets Prism's `<span class="token …">` markup; other
 blocks are left as they are, as Obsidian leaves them.
 
-| Option       | Type      | Default | Description                                                                                                                        |
-| ------------ | --------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `tokenTypes` | `boolean` | `true`  | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …). |
+| Option       | Type                     | Default      | Description                                                                                                                                                                                                        |
+| ------------ | ------------------------ | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).                                                                                 |
+| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++, Go, Rust, Ruby, PHP and Lua. |
 
 ### Colours
 
@@ -76,6 +77,170 @@ const hast = toHast(tokens, "ts"); // the spans Prism writes, as hast
 `tokenizerFor(name)` gives what `Prism.highlight` tokenizes, with the hooks Obsidian's Prism runs
 for that language; `tokenize(text, grammar)` runs a grammar alone, and `grammarFor(name)` and
 `languages` give the grammars by name.
+
+## Rich tokens
+
+Obsidian's tokens are the default, and stay exactly Prism's and Obsidian's (the parity tests hold
+them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as plain text, in
+classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
+tokens: JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++,
+Go, Rust, Ruby, PHP and Lua; the others are unchanged in rich mode.
+
+JavaScript, TypeScript, JSX and TSX:
+
+| What                                                                | Token             | Colour            |
+| ------------------------------------------------------------------- | ----------------- | ----------------- |
+| types: after `:`, in `<…>`, unions, `as`, `satisfies`, `implements` | `class-name`      | `--code-function` |
+| keys of object literals, interfaces, type literals, classes, enums  | `property`        | `--code-property` |
+| parameters: plain, optional, defaulted, rest, destructured, arrow   | `parameter`       | `--code-property` |
+| `.prop` that isn't called (TypeScript; JavaScript already has it)   | `property-access` | `--code-function` |
+| keys and constants bound to functions (`emit: async (ctx): R => …`) | `function`        | `--code-function` |
+
+Python:
+
+| What                                                                           | Token             | Colour            |
+| ------------------------------------------------------------------------------ | ----------------- | ----------------- |
+| type hints: after `:` and `->`, in `[…]`, unions, `type X = …`, base classes   | `class-name`      | `--code-function` |
+| exceptions in `except` clauses                                                 | `class-name`      | `--code-function` |
+| calls: `f(x)`, `obj.m(x)`, `Foo(x)`                                            | `function`        | `--code-function` |
+| `.attr` that isn't called                                                      | `property-access` | `--code-function` |
+| parameters (`def`, `lambda`; defaults, `*args`, `**kwargs`), keyword arguments | `parameter`       | `--code-property` |
+| fields of a class body (`name: str = ""`, `count = 0`)                         | `property`        | `--code-property` |
+
+Import statements, strings and f-strings are left alone; a name Prism already colours (a
+builtin such as `int` or `len`, a keyword, a decorator) stays as it is.
+
+Java, C# and Kotlin (Prism already has Java's and C#'s types; Kotlin's are the refiner's):
+
+| What                                                                               | Token             | Colour            |
+| ---------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| Kotlin's types: after `:`, in `<…>`, `as`/`is`, receivers, supertypes, class names | `class-name`      | `--code-function` |
+| types Prism misses: lowercase (`foo bar;`), casts (`(T) x`), `T operator +`        | `class-name`      | `--code-function` |
+| parameters: methods, constructors, records, lambdas, `catch`, C#'s `out`/`params`  | `parameter`       | `--code-property` |
+| named arguments: Kotlin's `f(name = v)`, Java's annotations `@A(name = v)`         | `parameter`       | `--code-property` |
+| fields, C#'s properties and events, Kotlin's `val`/`var` in a class body           | `property`        | `--code-property` |
+| enum members, C#'s object initializers (`new T { P = 1 }`) and tuple element names | `property`        | `--code-property` |
+| `.field`, `?.field` that isn't called                                              | `property-access` | `--code-function` |
+| calls Prism misses: `f (x)`, Kotlin's `f<T>()` and `run { }`                       | `function`        | `--code-function` |
+
+Local variables, labels, case patterns and comparisons (`a < b && c > d`) stay plain; Kotlin's
+string templates and C#'s interpolated strings are refined as code.
+
+Swift, Dart and Scala (Prism has Swift's and Dart's capitalised types and calls; Scala's types and
+calls are the refiner's):
+
+| What                                                                                  | Token             | Colour            |
+| ------------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| Scala's types: after `:`, in `[…]`, `new T`, `extends`/`with`, `type X =`, patterns   | `class-name`      | `--code-function` |
+| Dart's lowercase types (`int x`, `double f(`, `x as int`)                             | `class-name`      | `--code-function` |
+| parameters, Swift's argument labels (`_ a`, `to b`), closure and lambda parameters    | `parameter`       | `--code-property` |
+| Dart's named, optional and field parameters (`{required int a, this.x}`)              | `parameter`       | `--code-property` |
+| labelled and named arguments: `f(name: v)` (Swift, Dart), `f(name = v)` (Scala)       | `parameter`       | `--code-property` |
+| members: `let`/`var` in a Swift type, Dart's fields and getters, `val`/`var` in Scala | `property`        | `--code-property` |
+| enum cases (`case a, b`) and Dart's enum values                                       | `property`        | `--code-property` |
+| `.field`, `?.field`, Swift's `.member`, Dart's cascades (`..field`) not called        | `property-access` | `--code-function` |
+| calls Prism misses: trailing closures (`xs.map { }`), `f<T>()`, all of Scala's calls  | `function`        | `--code-function` |
+
+Swift's conditions (`if x {`, `for x in xs {`) call no trailing closure; Scala's infix calls
+(`xs map f`) and packages (`java.util`) stay plain, as do imports and case patterns' bindings.
+
+Go:
+
+| What                                                                                    | Token             | Colour            |
+| --------------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| types: in signatures, fields, `var`/`const`/`type`, `[]T`, `map[K]V`, `chan T`, `pkg.T` | `class-name`      | `--code-function` |
+| type parameters and constraints (`[T any]`), type assertions, type switch cases         | `class-name`      | `--code-function` |
+| parameters, results and receivers (grouped `a, b int`, variadic `...T`)                 | `parameter`       | `--code-property` |
+| struct fields, and the keys of composite literals (`Point{X: 1}`)                       | `property`        | `--code-property` |
+| `.field` that isn't called                                                              | `property-access` | `--code-function` |
+
+Map keys, array indexes, labels, imports, strings and struct tags are left alone; a package or
+variable before `.` in an expression stays plain.
+
+Rust (Prism already colours capitalised names, calls, paths, macros and lifetimes):
+
+| What                                                                                 | Token                    | Colour            |
+| ------------------------------------------------------------------------------------ | ------------------------ | ----------------- |
+| parameters of functions and closures, in patterns (`mut x`, `(a, b)`, `S { x, y }`)  | `parameter`              | `--code-property` |
+| struct, union and variant fields; struct literal and struct pattern fields (`x: 1`)  | `property`               | `--code-property` |
+| `.field` that isn't called                                                           | `property-access`        | `--code-function` |
+| lower-case types (`c_int`): after `:` and `->`, in aliases, casts, turbofish, `impl` | `class-name`             | `--code-function` |
+| the last name of a `crate::`/`super::`/`self::` path: a type, or a call              | `class-name`, `function` | `--code-function` |
+
+`use` declarations, `let` and `match` bindings and shorthand fields (`S { x }`) are left alone.
+
+Ruby:
+
+| What                                                                                  | Token             | Colour            |
+| ------------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| constants: `Foo::Bar`, base classes, `rescue` classes, `include` modules              | `class-name`      | `--code-function` |
+| calls: `f(x)`, `puts x`, `attr_reader :a`, `empty?`, `select { … }`                   | `function`        | `--code-function` |
+| `.name`, `&.name`, `::name` (methods on a receiver; `function` with `(`)              | `property-access` | `--code-function` |
+| parameters (`def`, with or without parentheses; blocks' `\|a, b\|`; lambdas' `->(x)`) | `parameter`       | `--code-property` |
+
+A call without parentheses needs an argument on its line (`puts x`, not a bare `x`); locals and
+hash keys stay plain, and `#{…}` interpolations are refined as code.
+
+Lua (Prism already colours calls with parentheses or a table, `f(x)`, `t:m{…}`):
+
+| What                                                          | Token             | Colour            |
+| ------------------------------------------------------------- | ----------------- | ----------------- |
+| parameters (`function f(a, b)`, `local function`, `obj:m(x)`) | `parameter`       | `--code-property` |
+| `.field` reads                                                | `property-access` | `--code-function` |
+| calls with a string argument (`require "x"`, `obj:m [[s]]`)   | `function`        | `--code-function` |
+| field names in table constructors (`{ key = v }`)             | `property`        | `--code-property` |
+
+PHP (Prism already colours nearly every name: variables, `->property`, calls, type hints, `new`):
+
+| What                                                                        | Token        | Colour            |
+| --------------------------------------------------------------------------- | ------------ | ----------------- |
+| the class before `::` (`Foo::bar()`, `Foo::class`; with its `::`)           | `class-name` | `--code-function` |
+| the second and later names after `implements`, types before `...$a` / `&$a` | `class-name` | `--code-function` |
+| named arguments (`f(name: 1)`)                                              | `parameter`  | `--code-property` |
+
+C and C++ (Prism already has calls, declared functions, `struct`/`enum`/`class` names, C's `*_t`
+types and C++'s base classes):
+
+| What                                                                                    | Token             | Colour            |
+| --------------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| types where only a type can be: `Foo x;`, `Foo *p = …;`, parameters, members, `typedef` | `class-name`      | `--code-function` |
+| casts' and `sizeof`'s types: `(Foo *) p`, `(Foo) x`, `sizeof(Foo *)`                    | `class-name`      | `--code-function` |
+| parameters: definitions, prototypes, function pointers (`void (*cb)(int)`)              | `parameter`       | `--code-property` |
+| struct and union fields (bit fields too), enum constants, designators (`{ .x = 1 }`)    | `property`        | `--code-property` |
+| `.x`, `->x` that isn't called                                                           | `property-access` | `--code-function` |
+| C++: scopes (`std::`), template arguments, `using X = T`, `-> T`, `new T`               | `class-name`      | `--code-function` |
+| C++: lambdas', operators', constructors' and templates' (`int N`) parameters            | `parameter`       | `--code-property` |
+| C++: class members (after `public:` too), brace member initializers (`: x_{v}`)         | `property`        | `--code-property` |
+
+What C leaves ambiguous stays plain: `a * b;`, `a & b;` and C++'s `a < b > c;` (a declaration or
+an expression), C++'s `Foo x(a, b)` (a variable's initializer or a function's parameters),
+`(a) - b`, `(a) * b`, `(f)(x)` (a cast or an expression), unnamed parameters (`f(Foo, Bar)`),
+unless the name is a known type: declared in the same code block (`typedef`, `struct`, used as a
+type, a template's parameter) or a standard one (`FILE`, `std::string`, `std::vector`). Locals,
+labels, `case` labels, namespaces' names, macros' arguments and preprocessor lines stay plain;
+Prism's `function` for member initializers `: x(1)` stays.
+
+```js
+const tokenize = tokenizerFor("ts", { tokens: "rich" });
+```
+
+The rich tokens never change one of Obsidian's: they only split plain text, or wrap a token
+Obsidian leaves uncoloured (TSX's `maybe-class-name` in a type, PHP's `Foo::`). Removing them
+(`withoutRefinements`) gives Obsidian's tokens back, which the tests check on every test input.
+In JavaScript and TypeScript, capitalised names outside types (a class used as a value, a
+namespace) stay as Obsidian has them.
+They are found in one linear pass over the tokens with a stack of brackets (parameters, object
+literal, class or interface body, type). What they add to the exact tokens' time, warm, on a
+~200 KB block of each language (`npx tsx scripts/rich-bench.ts`; the most where the exact
+tokenizing is fastest, 7–15 ms for C, Dart, Python, Lua and Scala against 43–64 ms for
+JavaScript and TypeScript):
+
+| Rich tokens add | Languages                                                          |
+| --------------- | ------------------------------------------------------------------ |
+| under 10%       | JavaScript 5%, JSX 5%, TSX 7%, Java 7%, Kotlin 8%, Ruby 9%, PHP 2% |
+| 10–20%          | TypeScript 12%, C# 10%, Swift 17%, C++ 17%, Rust 17%               |
+| 20–30%          | Python 22%, Go 22%, Lua 26%                                        |
+| 30–45%          | C 33%, Dart 34%, Scala 41%                                         |
 
 ## Speed
 

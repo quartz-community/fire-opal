@@ -1,0 +1,44 @@
+        private const int DefaultSize = 16;
+    DefaultSize:property
+        private readonly List<T> shapes = new(DefaultSize);
+    shapes:property
+        private int count, limit = 100;
+    count:property  limit:property
+        public string Name { get; set; } = "";
+    Name:property
+        public int? Limit { get; private set; }
+    Limit:property
+        public double Total => shapes.Sum(s => s.Area);
+    Total:property  s:parameter  Area:property-access
+        public event EventHandler Changed;
+    Changed:property
+        public Registry(int limit, params string[] names) : base()
+    limit:parameter  names:parameter
+            this.limit = limit;
+    limit:property-access
+        public T this[int index] => shapes[index];
+    index:parameter
+        public static Registry<T> operator +(Registry<T> left, T right)
+    left:parameter  right:parameter
+            left.shapes.Add(right);
+    shapes:property-access
+        public bool TryFind(string name, out T found, int start = 0)
+    name:parameter  found:parameter  start:parameter
+            var match = shapes.Where((s, i) => i >= start && s.Name == name).FirstOrDefault();
+    s:parameter  i:parameter  Name:property-access
+                yield return (shape.Name, shape.Area);
+    Name:property-access  Area:property-access
+            var report = new Report { Title = "areas", Count = shapes.Count };
+    Title:property  Count:property  Count:property-access
+            (int lo, int hi) range = (0, count);
+    lo:property  hi:property
+            string text = $"{report.Title}: {range.lo}..{range.hi}";
+    Title:property-access  lo:property-access  hi:property-access
+            Changed?.Invoke(this, EventArgs.Empty);
+    Empty:property-access
+            try { Log(text); } catch (InvalidOperationException e) { Log(e.Message); }
+    e:parameter  Message:property-access
+        enum Kind { Circle, Square = 2 }
+    Circle:property  Square:property
+        public delegate void Handler(object sender, int code);
+    sender:parameter  code:parameter

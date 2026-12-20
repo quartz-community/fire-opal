@@ -1,0 +1,58 @@
+# frozen_string_literal: true
+
+require "json"
+
+module Shop
+  class Cart < ApplicationRecord
+    include Enumerable
+    attr_reader :items, :owner
+
+    MAX_ITEMS = 50
+
+    def initialize(owner, items = [], *extra, discount: 0, **options, &on_change)
+      @owner = owner
+      @items = items
+      @discount = discount
+      @on_change = on_change || ->(cart) { cart.touch }
+    end
+
+    def each(&block) = items.each(&block)
+
+    def empty? = items.none?
+
+    def add item, quantity = 1
+      raise Errors::Full, "cart is full" if items.size >= MAX_ITEMS
+      items << LineItem.new(item, quantity)
+      @on_change&.call(self)
+      self
+    end
+
+    def total
+      items.sum { |line| line.price * line.quantity } - @discount
+    end
+
+    def to_h
+      { owner: owner.id, total: total, items: items.map(&:to_h) }
+    end
+
+    def summary
+      lines = items.each_with_index.map do |(item, qty), index|
+        "#{index + 1}. #{item.name} x#{qty}"
+      end
+      puts lines.join("\n")
+      log :info, "summary for #{owner.name}"
+    end
+
+    private
+
+    def log(level, message)
+      Rails.logger.public_send level, message
+    rescue IOError => e
+      warn e.message
+    end
+  end
+end
+
+loop do
+  break unless Shop::Cart.exists?(id: 1)
+end
