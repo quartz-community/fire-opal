@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { corpus } from "../parity/corpus";
 import { PIECES } from "../parity/python-pieces";
-import { refined, richGrowth, supersetSuite } from "./helpers";
+import { params, refined, richGrowth, supersetSuite } from "./helpers";
 
 /** The parity pieces, and what the refiner looks at: headers, annotations, calls, lambdas. */
 const RICH_PIECES = [
@@ -15,6 +15,13 @@ const RICH_PIECES = [
   "lambda ",
   "lambda x: ",
   "lambda x=1, *a: ",
+  "def f(a, b):\n    ",
+  "\n    ",
+  "\n  ",
+  "\n",
+  " a ",
+  "[a for a in ",
+  " for b in ",
   "except ",
   "except (A, b.C) as e:",
   " -> ",
@@ -81,9 +88,10 @@ describe("Python refinements", () => {
       "y:parameter",
       "a:parameter",
       "k:parameter",
+      "x:parameter",
       "real:property-access",
     ]);
-    expect(py("d = {k: lambda: 0, j: lambda v: v}")).toEqual(["v:parameter"]);
+    expect(py("d = {k: lambda: 0, j: lambda v: v}")).toEqual(["v:parameter", "v:parameter"]);
   });
   it("type hints: annotations, return types, generics, unions, dotted, PEP 695", () => {
     expect(py("x: Dict[str, List[Foo]] = {}")).toEqual([
@@ -153,6 +161,49 @@ describe("Python refinements", () => {
   });
 });
 
+describe("Python parameter uses", () => {
+  const p = (code: string) => params("python", code);
+  it("in the function's code, assignments included; `self` too", () => {
+    expect(p("def f(a, b=1, *args, **kw):\n    a += b\n    return g(a, *args, k=kw[a])")).toBe(
+      "def f([a], [b]=1, *[args], **[kw]):\n    [a] += [b]\n    return g([a], *[args], [k]=[kw][[a]])",
+    );
+    expect(p("class A:\n    def m(self, x):\n        self.x = x\n        return {x: self}")).toBe(
+      "class A:\n    def m([self], [x]):\n        [self].x = [x]\n        return {[x]: [self]}",
+    );
+    expect(p("def f(x): return x\nx")).toBe("def f([x]): return [x]\nx");
+  });
+  it("in lambdas, and lambdas' own", () => {
+    expect(p("def f(a):\n    g = lambda b, c=a: a + b + c\n    return g, b")).toBe(
+      "def f([a]):\n    g = lambda [b], [c]=[a]: [a] + [b] + [c]\n    return g, b",
+    );
+    expect(p("h = lambda x: x\nx")).toBe("h = lambda [x]: [x]\nx");
+    expect(p("k = (lambda x: x, x)")).toBe("k = (lambda [x]: [x], x)");
+  });
+  it("defaults and decorators are the code around the function", () => {
+    expect(p("def f(a):\n    @d(a)\n    def g(b=a):\n        pass")).toBe(
+      "def f([a]):\n    @d([a])\n    def g([b]=[a]):\n        pass",
+    );
+  });
+  it("leaves alone: after the function, nested functions and classes, comprehensions' targets", () => {
+    expect(p("def f(a):\n    pass\na = 1\nprint(a)")).toBe(
+      "def f([a]):\n    pass\na = 1\nprint(a)",
+    );
+    // (a nested function may assign the name anywhere: it would be its own)
+    expect(p("def f(a):\n    def g():\n        return a\n    return a")).toBe(
+      "def f([a]):\n    def g():\n        return a\n    return [a]",
+    );
+    expect(p("def f(a):\n    class B:\n        x = a\n    a")).toBe(
+      "def f([a]):\n    class B:\n        x = a\n    [a]",
+    );
+    expect(p("def f(x, n):\n    return [x * n for x in range(n)], x")).toBe(
+      "def f([x], [n]):\n    return [x * [n] for x in range([n])], [x]",
+    );
+    expect(p("def f(a, b):\n    a.b\n    import a\n    return f'{a}'")).toBe(
+      "def f([a], [b]):\n    [a].b\n    import a\n    return f'{a}'",
+    );
+  });
+});
+
 describe("Python rich tokens: linear time", () => {
   richGrowth("python", {
     "nested parentheses": "f(a=(b, ",
@@ -163,5 +214,9 @@ describe("Python rich tokens: linear time", () => {
     indentation: "class A:\n" + "    ",
     attributes: "a.b.c(",
     imports: "from a import (b,\n",
+    "parameter uses": "def f(a, b):\n    a + b\n",
+    "nested functions": "def f(a):\n  a\n  ",
+    comprehensions: "def f(a):\n    [a for a in [a for b in ",
+    "lambda bodies": "lambda a: lambda b: a + b, ",
   });
 });
