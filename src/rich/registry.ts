@@ -2,6 +2,7 @@
 // one line per language, its refiner in a module of its own (README.md here).
 import type { Refiner } from "./engine";
 import { javascript, typescript } from "./js";
+import { lua } from "./lua";
 import { python } from "./python";
 
 export const REFINERS: Record<string, Refiner> = {
@@ -9,5 +10,6 @@ export const REFINERS: Record<string, Refiner> = {
   jsx: javascript,
   typescript,
   tsx: typescript,
+  lua,
   python,
 };
