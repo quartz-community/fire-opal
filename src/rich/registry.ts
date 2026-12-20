@@ -3,6 +3,7 @@
 import type { Refiner } from "./engine";
 import { javascript, typescript } from "./js";
 import { lua } from "./lua";
+import { php } from "./php";
 import { python } from "./python";
 
 export const REFINERS: Record<string, Refiner> = {
@@ -11,5 +12,6 @@ export const REFINERS: Record<string, Refiner> = {
   typescript,
   tsx: typescript,
   lua,
+  php,
   python,
 };

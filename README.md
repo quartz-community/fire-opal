@@ -48,10 +48,10 @@ Each `<code class="language-…">` inside a `<pre>` whose language Obsidian's Pr
 its names, case-insensitive, also `lang-…`) gets Prism's `<span class="token …">` markup; other
 blocks are left as they are, as Obsidian leaves them.
 
-| Option       | Type                     | Default      | Description                                                                                                                                     |
-| ------------ | ------------------------ | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).              |
-| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX, Python and Lua. |
+| Option       | Type                     | Default      | Description                                                                                                                                          |
+| ------------ | ------------------------ | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).                   |
+| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX, Python, Lua and PHP. |
 
 ### Colours
 
@@ -83,7 +83,7 @@ for that language; `tokenize(text, grammar)` runs a grammar alone, and `grammarF
 Obsidian's tokens are the default, and stay exactly Prism's and Obsidian's (the parity tests hold
 them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as plain text, in
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
-tokens: **JavaScript, TypeScript, JSX, TSX**, **Python** and **Lua**; the others are unchanged in rich mode.
+tokens: **JavaScript, TypeScript, JSX, TSX**, **Python**, **Lua** and **PHP**; the others are unchanged in rich mode.
 
 JavaScript, TypeScript, JSX and TSX:
 
@@ -117,6 +117,14 @@ Lua (Prism already colours calls with parentheses or a table, `f(x)`, `t:m{…}`
 | `.field` reads                                                | `property-access` | `--code-function` |
 | calls with a string argument (`require "x"`, `obj:m [[s]]`)   | `function`        | `--code-function` |
 | field names in table constructors (`{ key = v }`)             | `property`        | `--code-property` |
+
+PHP (Prism already colours nearly every name: variables, `->property`, calls, type hints, `new`):
+
+| What                                                                        | Token        | Colour            |
+| --------------------------------------------------------------------------- | ------------ | ----------------- |
+| the class before `::` (`Foo::bar()`, `Foo::class`; with its `::`)           | `class-name` | `--code-function` |
+| the second and later names after `implements`, types before `...$a` / `&$a` | `class-name` | `--code-function` |
+| named arguments (`f(name: 1)`)                                              | `parameter`  | `--code-property` |
 
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });
