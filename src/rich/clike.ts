@@ -21,10 +21,11 @@
 // One pass over the units with a stack of brackets, each knowing what it holds (statements, a
 // class body, declared parameters, call arguments, a type, …). Every lookahead is the next unit,
 // a bracket's partner or bounded (`SCAN`): linear.
-import type { TokenStream } from "../core/token";
+import type { Token, TokenStream } from "../core/token";
 import {
   glued,
   ID,
+  identifier as nameOf,
   isWord,
   isKeyword,
   isPunct,
@@ -35,9 +36,11 @@ import {
   refiner,
   type Refiner,
   TOKEN,
+  TokenKind,
   tokenOf,
   type Unit,
 } from "./engine";
+import { Scope } from "./scope";
 
 /** A C-like language: its keywords, and which constructs it has. */
 export interface CLike {
@@ -179,6 +182,8 @@ export interface CLike {
   functionTypes?: boolean;
   /** `_E.x` in a case label: `_` and a capital letter make a private type's name (Dart). */
   privateTypes?: boolean;
+  /** A parameter's uses in its function's code are `parameter` too (see "Parameter uses"). */
+  parameterUses?: boolean;
 }
 
 /** `typeModifiers`' default: keywords in a Kotlin type. */
@@ -261,7 +266,41 @@ interface Frame {
   square: boolean;
   /** Params: a function type's (`Function(int, String s)`): a lone name is a type. */
   types: boolean;
+  /** Where the bindings made in it start (unwound when it closes). */
+  mark: number;
+  /** Bindings waiting for a body (a function's parameters) or in an expression body: from here, or -1. */
+  bound: number;
+  /** `bound` holds a function's parameters, waiting for its body (`throws A, B {`): a `,` keeps them. */
+  waiting: boolean;
+  /** Params: its names are a function's or a lambda's, bound for the body after it. */
+  binds: boolean;
 }
+
+// ---- Parameter uses (`parameterUses`)
+//
+// A name in a function's or a lambda's code that refers to one of its parameters (or an enclosing
+// function's) gets `parameter`, as its declaration does. Scopes are the bracket frames: a binding is
+// pushed on the scope's trail, and a frame unwinds the trail to its `mark` when it closes, so each
+// binding is made and undone once (linear). Parameters are bound in their `(…)` (a default value
+// sees the ones before it); when the `)` closes they wait in the frame around it (`bound`,
+// `waiting`) for the body: the `{` after it takes them (`throws A, B {`, `: base(a) {` before it),
+// an arrow or `=` starts an expression body, which ends at the frame's `,`, `;`, its end or (with
+// `lineStatements`) a line that ends the statement. A lambda's `x ->` binds in the frame it is in,
+// to the same ends. Ending a parameter's scope early leaves names plain: never a wrong colour where
+// unsure.
+//
+// Declarations that hide a visible parameter (and only those) are bound too, as non-parameters, to
+// the end of their block (`int x`, `var x`, `Foo x` in a pattern); one in a bracket other than a
+// block (`for (int x …)`) makes the parameter plain for the rest of its scope. Not coloured as uses:
+// members (`a.x`), labels (`x:`, `break x`), case patterns, declared names. Code in its own stream
+// (C#'s `{…}` in interpolated strings) gets the parameters visible where it is (`envs`).
+
+/** The names in scope (reused: one classify at a time). */
+const scope = new Scope();
+/** The parameters visible at a code token's stream, for its own classify. */
+const envs = new WeakMap<TokenStream, string[]>();
+/** At most this many visible names are handed to a code token's stream. */
+const ENV_MAX = 64;
 
 function frame(role: Role, close: number, type = Type.None): Frame {
   return {
@@ -289,6 +328,10 @@ function frame(role: Role, close: number, type = Type.None): Frame {
     returns: false,
     square: false,
     types: false,
+    mark: scope.mark,
+    bound: -1,
+    waiting: false,
+    binds: role === Role.Params,
   };
 }
 
@@ -408,6 +451,7 @@ function complete(d: CLike): CLike {
     heritageKeywords: d.heritageKeywords,
     functionTypes: d.functionTypes,
     privateTypes: d.privateTypes,
+    parameterUses: d.parameterUses,
   } satisfies Record<keyof CLike, unknown>;
 }
 
@@ -558,6 +602,12 @@ function classify(
 ): void {
   const n = units.length;
   const postfix = d.postfix;
+  const uses = d.parameterUses === true;
+  scope.clear();
+  if (uses) {
+    const env = envs.get(host);
+    if (env !== undefined) for (const name of env) scope.bind(name, true, 0);
+  }
   const stack: Frame[] = [frame(Role.Block, -1)];
   let prev: Unit | undefined;
   let prev2: Unit | undefined;
@@ -820,6 +870,32 @@ function classify(
     return o > 0 && units[o - 1]!.kind === TOKEN && units[o - 1]!.type === "annotation";
   };
 
+  /** A parameter's name: bound in its `(…)`, or (a lambda's `x ->`) in the frame it is in. */
+  const declare = (u: Unit, f: Frame, lambda: boolean): void => {
+    if (!uses || glued(u, host)) return;
+    if (lambda && f.bound < 0) f.bound = scope.mark;
+    scope.bind(nameOf(u, host), true, 0);
+  };
+  /** The frame's waiting or expression-body bindings end. */
+  const release = (f: Frame): void => {
+    if (f.bound >= 0) {
+      scope.unwind(f.bound);
+      f.bound = -1;
+    }
+    f.waiting = false;
+  };
+  /** Hands the parameters visible now to the code streams inside a token. */
+  const handOver = (t: Token): void => {
+    if (typeof t.content === "string") return;
+    const kind = d.lexicon.tokens[t.type];
+    if (kind === TokenKind.Code) {
+      const names = scope.parameters(ENV_MAX);
+      if (names !== undefined && names.length > 0) envs.set(t.content, names);
+    } else if (kind === TokenKind.Holder) {
+      for (const x of t.content) if (typeof x !== "string") handOver(x);
+    }
+  };
+
   for (let i = 0; i < n; i++) {
     const u = units[i]!;
     const f = stack[stack.length - 1]!;
@@ -864,6 +940,7 @@ function classify(
       f.cond = false;
       f.returns = false;
       if (f.role === Role.Switch) f.label = true;
+      if (uses) release(f);
     }
 
     // ---- the end of a type
@@ -896,8 +973,18 @@ function classify(
     if (u.kind === TOKEN && u.type === "punctuation" && (t === ")" || t === "]" || t === "}")) {
       if (partner[i]! >= 0 && stack.length > 1) {
         let popped: Frame;
-        do popped = stack.pop()!;
-        while (popped.close !== i && stack.length > 1);
+        do {
+          popped = stack.pop()!;
+          if (uses) {
+            if (popped.close === i && popped.role === Role.Params && popped.binds) {
+              // a function's or a lambda's parameters: they wait for its body
+              if (popped.bound >= 0) scope.unwind(popped.bound);
+              const around = stack[stack.length - 1]!;
+              if (around.bound < 0) around.bound = popped.mark;
+              around.waiting = true;
+            } else scope.unwind(popped.mark);
+          }
+        } while (popped.close !== i && stack.length > 1);
         const parent = stack[stack.length - 1]!;
         closed = popped;
         if (d.returnArrow !== undefined && popped.role === Role.Params && popped.flag)
@@ -978,6 +1065,7 @@ function classify(
       continue;
     }
 
+    if (uses && u.kind === TOKEN && u.text === "" && scope.size > 0) handOver(tokenOf(u, host));
     if (u.kind === ID) identifier(i, u, f, next);
     else if (u.kind === TOKEN && u.type === "keyword") keyword(i, u, f, next);
     else if (isPunct(u, "(")) paren(i, f, justClosed);
@@ -1123,6 +1211,7 @@ function classify(
         ) {
           cls = "parameter";
           f.state = 1;
+          declare(u, f, false);
         } else if (d.argumentLabels && (next?.kind === ID || next?.type === "omit")) {
           // `label name: T`: the argument label
           cls = "parameter";
@@ -1143,9 +1232,11 @@ function classify(
       ) {
         cls = "parameter";
         f.state = 1;
+        declare(u, f, false);
       } else if (d.optionalParams && isPunct(next, "(") && f.close >= 0) {
         // Dart's `void f(void action(K key))`: a function-typed parameter
         cls = "parameter";
+        declare(u, f, false);
       } else if (
         next?.kind === ID ||
         nullableName(i) ||
@@ -1229,6 +1320,7 @@ function classify(
       cls = "class-name";
     } else if (arrowAt(i + 1)) {
       cls = "parameter";
+      declare(u, f, true);
     } else if (
       f.role === Role.Call &&
       f.state === 0 &&
@@ -1266,10 +1358,61 @@ function classify(
       // `T name`: a type Prism misses (it finds those with a capital letter)
       cls = "class-name";
     }
+    if (cls === undefined && uses && scope.size > 0 && !dotted) cls = use(i, u, f, next, start);
     // (a piece of a name Prism split is no name: its class is dropped, its role kept)
     if (cls !== undefined && !glued(u, host)) u.cls = cls;
     if (f.role === Role.Call) f.state = 1;
     if (!postfix && f.role === Role.ClassBody && cls === "class-name" && f.decl <= 1) f.decl = 1;
+  }
+
+  /**
+   * A plain name where parameters are visible: `parameter` if it is one's use; a declaration that
+   * hides one binds (see "Parameter uses").
+   */
+  function use(
+    i: number,
+    u: Unit,
+    f: Frame,
+    next: Unit | undefined,
+    start: boolean,
+  ): string | undefined {
+    const b = scope.lookup(u, host);
+    if (b === undefined) return undefined;
+    // (a case pattern, a parameter list's types, a label `x:`, `break x`)
+    if (f.label || (f.role === Role.Params && f.state === 0)) return undefined;
+    if (start && isText(next, ":")) return undefined;
+    if (
+      isKeyword(prev) &&
+      (prev!.text === "break" || prev!.text === "continue" || prev!.text === "goto")
+    )
+      return undefined;
+    if (!postfix && localDeclaration(i, f, next)) {
+      // `int x = …`, `var x`, `Foo x` (a pattern): hides the parameter
+      if (b.param) {
+        if (f.role === Role.Block) scope.bind(nameOf(u, host), false, 0);
+        else b.param = false;
+      }
+      return undefined;
+    }
+    return b.param ? "parameter" : undefined;
+  }
+
+  /** `T x =`, `var x;`, `T x,`, `T x)`, `T x :`, `T x in`: a name a type declares. */
+  function localDeclaration(i: number, f: Frame, next: Unit | undefined): boolean {
+    if (!typeEnd(i - 1)) return false;
+    if (next === undefined) return true;
+    if (next.kind === ID) return false;
+    const t = next.text;
+    return (
+      t === "=" ||
+      t === ";" ||
+      t === "," ||
+      t === ")" ||
+      t === ":" ||
+      t === "in" ||
+      t === "&&" ||
+      t === "||"
+    );
   }
 
   /**
@@ -1332,6 +1475,9 @@ function classify(
       // Swift's `{ a, b in`: the closure's parameters end, statements follow
       f.role = Role.Block;
       f.start = true;
+      // (destructured `{ (a, b) in`: to the closure's end)
+      f.bound = -1;
+      f.waiting = false;
       return;
     }
     // `Foo.class`, `T::class`: a class literal, no declaration
@@ -1429,6 +1575,8 @@ function classify(
     // Swift's `super.init(`: a member's call
     const member = d.dottedKeywords === true && isKeyword(p) && isText(p2, ".");
     let types = false;
+    /** Params: its names are bound for a body (not a class's header, a function type's). */
+    let binds = true;
     if (close < 0) {
       role = Role.Other;
     } else if (d.functionTypes && functionType(i - 1)) {
@@ -1446,6 +1594,7 @@ function classify(
       // `fun f(`, `class C(`, `record R(`
       role = Role.Params;
       flag = f.header === 1;
+      binds = f.header === 1;
       f.header = 0;
     } else if (
       d.curried &&
@@ -1469,6 +1618,7 @@ function classify(
     } else if (d.optionalParams && f.role === Role.Params && f.state === 0 && isName(p)) {
       // Dart's `void action(K key)`: a function-typed parameter's parameters
       role = Role.Params;
+      binds = false;
     } else if (
       d.blockLambdas &&
       ((f.role === Role.Call && f.state === 0) || isOp(p, "=") || isKeyword(p, "return")) &&
@@ -1550,6 +1700,7 @@ function classify(
     const fr = frame(role, close, type);
     fr.flag = flag;
     fr.types = types;
+    fr.binds = role === Role.Params && binds && !types;
     // (Scala's `case Some(Foo(x))`: the pattern goes on)
     if (d.patternTypes) fr.label = f.label;
     stack.push(fr);
@@ -1653,6 +1804,12 @@ function classify(
     f.cond = false;
     f.returns = false;
     const fr = frame(role, close);
+    if (f.bound >= 0) {
+      // a function's body: its parameters' scope (an expression body's `{` ends theirs, early)
+      fr.mark = f.bound;
+      f.bound = -1;
+      f.waiting = false;
+    }
     // C#'s switch expressions (`=>`) and Kotlin's `when` start with an arm's pattern; Java's and
     // C#'s switch statements with `case`
     if (role === Role.Switch) fr.label = d.arrow !== "->";
@@ -1661,6 +1818,11 @@ function classify(
 
   function other(i: number, u: Unit, f: Frame, justClosed: Frame | undefined): void {
     const t = u.text;
+    if (uses && f.bound >= 0) {
+      // the end of an expression body; its start (a function's parameters wait no more)
+      if (t === ";" || (t === "," && !f.waiting)) release(f);
+      else if (t === "=" || t === "=>" || t === d.arrow) f.waiting = false;
+    }
     if (t === ";") {
       f.start = true;
       f.decl = 0;
@@ -1741,6 +1903,8 @@ function classify(
       // a brace lambda's parameters end: statements follow
       f.role = Role.Block;
       f.start = true;
+      f.bound = -1;
+      f.waiting = false;
       return;
     }
     if (postfix && t === ":") {

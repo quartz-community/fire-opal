@@ -75,4 +75,5 @@ export const java = clike({
   tuples: false,
   casts: true,
   typeArguments: "generics",
+  parameterUses: true,
 });
