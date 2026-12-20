@@ -173,12 +173,12 @@ Rust (Prism already colours capitalised names, calls, paths, macros and lifetime
 
 Ruby:
 
-| What                                                                                  | Token             | Colour            |
-| ------------------------------------------------------------------------------------- | ----------------- | ----------------- |
-| constants: `Foo::Bar`, base classes, `rescue` classes, `include` modules              | `class-name`      | `--code-function` |
-| calls: `f(x)`, `puts x`, `attr_reader :a`, `empty?`, `select { … }`                   | `function`        | `--code-function` |
-| `.name`, `&.name`, `::name` (methods on a receiver; `function` with `(`)              | `property-access` | `--code-function` |
-| parameters (`def`, with or without parentheses; blocks' `\|a, b\|`; lambdas' `->(x)`) | `parameter`       | `--code-property` |
+| What                                                                                                             | Token             | Colour            |
+| ---------------------------------------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| constants: `Foo::Bar`, base classes, `rescue` classes, `include` modules                                         | `class-name`      | `--code-function` |
+| calls: `f(x)`, `puts x`, `attr_reader :a`, `empty?`, `select { … }`                                              | `function`        | `--code-function` |
+| `.name`, `&.name`, `::name` (methods on a receiver; `function` with `(`)                                         | `property-access` | `--code-function` |
+| parameters (`def`, with or without parentheses, `def [](k)`, `def x.== o`; blocks' `\|a, b\|`; lambdas' `->(x)`) | `parameter`       | `--code-property` |
 
 A call without parentheses needs an argument on its line (`puts x`, not a bare `x`); locals and
 hash keys stay plain, and `#{…}` interpolations are refined as code.

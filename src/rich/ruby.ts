@@ -1,6 +1,7 @@
 // Rich tokens for Ruby: what Prism's Ruby grammar leaves as plain text.
 //
 //   def m(a, b = 1, *r, k:, **o, &blk)   a, b, r, k, o, blk: parameter (also `def m a, b`)
+//   def [](k), def []=(k, v), def x.== o  k, v, o: parameter (operator methods)
 //   { |a, (b, c)| … }, do |x; y| … end    a, b, c, x, y: parameter (block parameters)
 //   ->(x) { … }, -> x { … }               x: parameter
 //   Foo::Bar, class A < Base, rescue E    Foo, Bar, Base, E: class-name (a capitalised name is a
@@ -132,7 +133,12 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
   const afterName = (next: Unit | undefined, adjacent: boolean): boolean => {
     if (next === undefined || next.nl) return false;
     if (isPunct(next, "(")) return true;
-    if (adjacent && (isText(next, "?") || isText(next, "!") || isText(next, "="))) return true;
+    // (`def x.==`: a singleton method's receiver, then its name)
+    if (
+      adjacent &&
+      (isText(next, "?") || isText(next, "!") || isText(next, "=") || isText(next, "."))
+    )
+      return true;
     if (next.kind === ID || isText(next, "*") || isText(next, "**") || isText(next, "&"))
       stack.push({ role: Role.Bare, close: -1, state: 0 });
     return false;
@@ -149,7 +155,8 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
       arrow = false;
       // `def m a, b` ends with its line, block parameters too (unless a `,` goes on)
       while (
-        (f.role === Role.Bare || (f.role === Role.Block && !isText(prev, ","))) &&
+        (f.role === Role.Bare || f.role === Role.Block) &&
+        !isText(prev, ",") &&
         stack.length > 1
       ) {
         stack.pop();
@@ -198,6 +205,13 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
 
     const t = u.text;
     if (u.kind === TOKEN && u.type === "punctuation") {
+      if (t === "[" && header && partner[i] === i + 1) {
+        // `def [](k)`, `def []=(k, v)`, `def self.[](k)`: the index operators' names
+        i++;
+        prev = units[i];
+        header = afterName(units[i + 1], units[i + 1]?.at === units[i]!.at + 1);
+        continue;
+      }
       if (t === "(" || t === "[" || t === "{") {
         const close = partner[i]!;
         let role = Role.Other;
@@ -276,7 +290,10 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
       header = false;
     } else if (!isText(u, "*") && !isText(u, "**") && !isText(u, "&")) {
       // an operator's method: `def ==(other)`, `def <=>(other)`
-      header = isKeyword(prev, "def") ? afterName(next, next?.at === u.at + 1) : false;
+      header =
+        isKeyword(prev, "def") || (header && isText(prev, "."))
+          ? afterName(next, next?.at === u.at + 1)
+          : false;
       if (params && f.state === 0 && u.kind === TOKEN) f.state = 1;
     }
     prev = u;

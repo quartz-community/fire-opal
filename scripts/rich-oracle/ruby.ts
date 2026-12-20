@@ -135,7 +135,7 @@ const language: OracleLanguage = {
     // (without parentheses: a name followed by an argument on its line, not a bare name)
     "command call": 0.95,
     method: 0.95,
-    "parameter decl": 0.95,
+    "parameter decl": 0.99,
     "block parameter": 0.95,
     // names that aren't any of these keep Obsidian's colour (none): precision
     other: 0.99,

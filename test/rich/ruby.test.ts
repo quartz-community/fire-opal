@@ -14,6 +14,10 @@ const RICH_PIECES = [
   "def m=(",
   "def ==(",
   "def self.m ",
+  "def [](",
+  "def []=(",
+  "def x.=~ ",
+  "def m a,\n",
   "a, ",
   "b = 1",
   "*r",
@@ -79,6 +83,25 @@ describe("Ruby refinements", () => {
         "other:parameter",
       ],
     );
+  });
+  it("operator methods' parameters: index operators, singleton operators, bare lists going on", () => {
+    expect(rb("def [](key)\nend\ndef []=(*args, value)\nend\ndef self.[](k)\nend")).toEqual([
+      "key:parameter",
+      "args:parameter",
+      "value:parameter",
+      "k:parameter",
+    ]);
+    expect(rb("def pattern.=~ _; true end\ndef o.== other\nend")).toEqual([
+      "_:parameter",
+      "other:parameter",
+    ]);
+    expect(rb("def object a, b,\n           c\n  x\nend")).toEqual([
+      "a:parameter",
+      "b:parameter",
+      "c:parameter",
+    ]);
+    // (an index, an index assignment: no method's)
+    expect(rb("x = a[](1)\nb[] = c\nd [1]")).toEqual([]);
   });
   it("block and lambda parameters", () => {
     expect(rb("xs.each_with_index { |(a, b), i; t| a }\nys.map do |y| y end")).toEqual([
@@ -147,6 +170,8 @@ describe("Ruby rich tokens: linear time", () => {
     "unclosed brackets": "f(",
     parameters: "def m(a, b = 1, *r)\nend\n",
     "bare parameters": "def m a, ",
+    "bare parameter lines": "def m a,\n",
+    "index operators": "def [](a, ",
     "block parameters": "do |a, ",
     lambdas: "->(x) { ",
     commands: "puts x ",
