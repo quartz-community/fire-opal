@@ -8,6 +8,7 @@ import { refined, richGrowth, supersetSuite } from "./helpers";
 /** The parity pieces, and what the refiner looks at: members, parameters, lambdas, tuples. */
 const RICH_PIECES = [
   ...PIECES,
+  "bool I.P { get; } ",
   "class A {",
   "struct S {",
   "enum E { A, B = 2 }",
@@ -142,6 +143,13 @@ describe("C# refinements", () => {
     expect(cs("if (done) return;\nwhile (ok) Step();")).toEqual([]);
     expect(cs("foreach (var item in list) {} var q = from p in people select p;")).toEqual([]);
     expect(cs('using System.Linq;\nstring s = "a.b(c)"; // x.y')).toEqual([]);
+  });
+  it("explicit interface members", () => {
+    expect(
+      cs(
+        "class A { bool ICollection.IsSynchronized { get { return false; } } int IList.Count => 1; }",
+      ),
+    ).toEqual(["IsSynchronized:property", "Count:property"]);
   });
 });
 

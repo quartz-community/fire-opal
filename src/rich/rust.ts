@@ -359,7 +359,12 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
       if (k === "fn") {
         f.fn = true;
         f.angle = 0;
-      } else if (k === "struct" || k === "union" || k === "enum") {
+      } else if (
+        k === "struct" ||
+        k === "enum" ||
+        // (`h.union(&mut h2)` calls a method named `union`)
+        (k === "union" && !isPunct(next, "("))
+      ) {
         f.decl = k === "enum" ? Decl.Enum : Decl.Struct;
         f.where = false;
         f.angle = 0;

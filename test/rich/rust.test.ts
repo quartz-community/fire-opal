@@ -8,6 +8,7 @@ import { refined, richGrowth, supersetSuite } from "./helpers";
 /** The parity pieces, and what the refiner looks at: signatures, types, literals, closures. */
 const RICH_PIECES = [
   ...PIECES,
+  "h.union(",
   "fn f(",
   "fn f<T: Tr>(",
   "pub fn new(&self, ",
@@ -155,6 +156,9 @@ describe("Rust refinements", () => {
   it("leaves alone: names Prism split (its \\w is ASCII-only), names after digits", () => {
     expect(rs("éif(x)")).toEqual([]);
     expect(rs("m!(2b (x))")).toEqual([]);
+  });
+  it("a method named union", () => {
+    expect(rs("fn f() { h.union(&mut h2); }\nunion U { a: i32 }")).toEqual(["a:property"]);
   });
 });
 

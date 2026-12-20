@@ -494,6 +494,17 @@ function braceLambdaAt(units: Unit[], partner: Int32Array, i: number, arrow?: st
   return false;
 }
 
+/** How many type arguments `t` closes: `>` 1, `>>` 2, `>?` and `>!` 1 (Swift's); 0 otherwise. */
+function closers(t: string): number {
+  let k = 0;
+  while (k < t.length && t.charCodeAt(k) === 0x3e) k++;
+  for (let m = k; m < t.length; m++) {
+    const c = t.charCodeAt(m);
+    if (c !== 0x3f && c !== 0x21) return 0;
+  }
+  return k;
+}
+
 /** A space or a tab or a line break. */
 const isSpaceCode = (c: number): boolean => c === 0x20 || c === 0x09 || c === 0x0a || c === 0x0d;
 
@@ -937,9 +948,16 @@ function classify(
           if (!isText(next, "?") || isText(units[i + 2], ".")) f.type = Type.None;
       } else if (t === "<") {
         if (i > typeUntil) f.angle++;
-      } else if (t === ">") {
-        if (i > typeUntil && f.angle > 0) f.angle--;
-        if (f.type === Type.One && f.angle === 0 && !isText(next, ".") && !isText(next, "?"))
+      } else if (closers(t) > 0) {
+        // `>`, and Swift's `>>`, `>?`, `>!` (one operator each)
+        if (i > typeUntil) f.angle = Math.max(0, f.angle - closers(t));
+        if (
+          f.type === Type.One &&
+          f.angle === 0 &&
+          !isText(next, ".") &&
+          !isText(next, "?") &&
+          t === ">"
+        )
           f.type = Type.None;
       } else if (
         isPunct(u, "(") &&
@@ -1069,6 +1087,8 @@ function classify(
       postfix &&
       (f.decl === 1 || f.header === 1) &&
       !dotted &&
+      // right after `val`, `fun`, `fun <T>` (`if let a, b.c(`, `!b.c`: an expression)
+      (isKeyword(prev) || isText(prev, ">")) &&
       (isText(next, ".") || isOp(next, "<") || (isText(next, "?") && isText(units[i + 2], ".")))
     ) {
       // `val T.x`, `fun T.f()`, `fun List<T>.f()`: the receiver's type
@@ -1190,6 +1210,16 @@ function classify(
       cls = "property";
       f.decl = 2;
       f.fields = true;
+    } else if (
+      dotted &&
+      !postfix &&
+      f.role === Role.ClassBody &&
+      f.decl === 1 &&
+      (isPunct(next, "{") || isText(next, "=>"))
+    ) {
+      // C#'s `bool ICollection.IsSynchronized { get … }`: a property's name
+      cls = "property";
+      f.decl = 2;
     } else if (dotted) {
       cls = "property-access";
     } else if (d.methodReferences && isText(prev, "::")) {
@@ -1302,6 +1332,13 @@ function classify(
       // Swift's `{ a, b in`: the closure's parameters end, statements follow
       f.role = Role.Block;
       f.start = true;
+      return;
+    }
+    // `Foo.class`, `T::class`: a class literal, no declaration
+    if (k === "class" && (isText(prev, ".") || isText(prev, "::"))) return;
+    if (postfix && f.role === Role.Params && f.state === 0 && isText(next, ":")) {
+      // Kotlin's `data: T`, `override: T`: a keyword as a parameter's name (its type follows)
+      f.state = 1;
       return;
     }
     if ((is & MODIFIER) !== 0) return; // keeps the start

@@ -8,6 +8,7 @@ import { refined, richGrowth, supersetSuite } from "./helpers";
 /** The parity pieces, and what the refiner looks at: declarations, parameters, lambdas, casts. */
 const RICH_PIECES = [
   ...PIECES,
+  "Foo.class, ",
   "class A {",
   "class a {",
   "enum E { a, b; ",
@@ -142,6 +143,12 @@ describe("Java refinements", () => {
     expect(java("if (done) return;\nwhile (ok) step();")).toEqual([]);
     expect(java("int x = 1; String s = t; for (String u : list) {}")).toEqual([]);
     expect(java('import java.util.List;\nString s = "a.b(c)"; // x.y')).toEqual([]);
+  });
+  it("class literals declare nothing", () => {
+    // (`Foo.class, id`: `id` is an argument, not a class's name)
+    expect(
+      java("class A { void f() { g(Foo.class, engineId); h(X.class, y::z); } class B {} }"),
+    ).toEqual([]);
   });
 });
 

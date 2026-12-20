@@ -8,6 +8,9 @@ import { refined, richGrowth, supersetSuite } from "./helpers";
 /** The parity pieces, and what the refiner looks at: declarations, labels, closures, conditions. */
 const RICH_PIECES = [
   ...PIECES,
+  "Array<Array<Int>>, ",
+  "Ptr<T>? = nil, ",
+  "if let a, b.c(",
   "struct S<T: P>: Q {",
   "class C {",
   "class func ",
@@ -133,6 +136,17 @@ describe("Swift refinements", () => {
     ).toEqual(["a:property-access"]);
     expect(sw("let c = a < b && c > d\nvar e = a < b")).toEqual([]);
     expect(sw("import Foundation\nlet (a, b) = t")).toEqual([]);
+  });
+  it("nested and optional generics close their types; conditions' clauses are expressions", () => {
+    // (Prism's `>>`, `>?` are one operator)
+    expect(sw("func f(a: Array<Array<Int>>, b: Int) {}")).toEqual(["a:parameter", "b:parameter"]);
+    expect(sw("init(prev: Ptr<T>? = nil, next: Ptr<T>? = nil) {}")).toEqual([
+      "prev:parameter",
+      "next:parameter",
+    ]);
+    expect(
+      sw("if let a, message.contains(a) {}\nguard let f = g(), !phrase.isEmpty else {}"),
+    ).toEqual(["isEmpty:property-access"]);
   });
 });
 

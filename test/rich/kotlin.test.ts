@@ -8,6 +8,8 @@ import { refined, richGrowth, supersetSuite } from "./helpers";
 /** The parity pieces, and what the refiner looks at: declarations, types, lambdas, generics. */
 const RICH_PIECES = [
   ...PIECES,
+  "data: ",
+  "::class",
   "class A",
   "data class P(val x: Int, var y: T = 1) : B(x), I {",
   "object O {",
@@ -152,6 +154,21 @@ describe("Kotlin refinements", () => {
     expect(kt("import kotlin.math.*\npackage a.b\nval x = 1")).toEqual([]);
     // (`every { }` is a call; `answers` an infix function's name)
     expect(kt("every { x } returns y\nz answers { }")).toEqual(["every:function"]);
+  });
+  it("keywords as parameters' names, class literals, receivers", () => {
+    // (`data`, `override`: keywords Prism colours; the type after them is a type)
+    expect(kt("fun f(override: PathOverride, data: Any, x: Int) = 1")).toEqual([
+      "PathOverride:class-name",
+      "Any:class-name",
+      "x:parameter",
+      "Int:class-name",
+    ]);
+    expect(kt("val c = Foo::class.java\nfun <T> T.g() = 1")).toEqual([
+      "Foo:class-name",
+      "java:property-access",
+      "T:class-name",
+      "T:class-name",
+    ]);
   });
 });
 
