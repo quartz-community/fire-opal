@@ -167,13 +167,15 @@ calls are the refiner's):
 
 Swift's conditions (`if x {`, `for x in xs {`) call no trailing closure; Scala's infix calls
 (`xs map f`) and packages (`java.util`) stay plain, as do imports and case patterns' bindings.
-A Dart or Swift parameter's use is a name that refers to it in its function's code: arrow bodies,
-closures, interpolations and Dart's constructors' initializer lists included, and Swift's `$0`,
-`newValue` and `oldValue`; a Swift parameter's argument label (`from` in `from start: Int`) is no
-name in its code. A field parameter (`this.x`) names
+A Dart, Swift or Scala parameter's use is a name that refers to it in its function's code: arrow
+bodies, closures, lambdas, interpolations, Dart's constructors' initializer lists and Scala's case
+guards included, Swift's `$0`, `newValue` and `oldValue`, and a Scala class's parameters in its
+whole body; a Swift parameter's argument label (`from` in `from start: Int`) is no name in its
+code. Scala's `= …` bodies end with the line that ends them (an indentation-only body's later lines
+stay plain). A field parameter (`this.x`) names
 the field in the body, as an initializer's `x = …` does: plain; so is the name after a local, a
 loop variable or a pattern's variable of the same name hides it (Swift: `if let x = x` in its
-block, `guard let x = x` after it).
+block, `guard let x = x` after it; Scala: `case x =>`, `x <- xs`).
 
 Go:
 

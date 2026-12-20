@@ -11,7 +11,7 @@ Obsidian's stylesheet already colours. Languages without a refiner are unchanged
 | `<family>.ts` | one refiner per language family: `js.ts` (JavaScript, TypeScript, JSX, TSX), `python.ts`, `go.ts`, `rust.ts`, `ruby.ts`, `php.ts`, `lua.ts` |
 | `clike.ts`    | one classifier for C-like languages, set by a `CLike` dialect: `java.ts`, `csharp.ts`, `kotlin.ts`, `swift.ts`, `dart.ts`, `scala.ts`       |
 | `c.ts`        | C and C++ (declarators, macros, templates: no `CLike` dialect), a `cpp` switch                                                              |
-| `scope.ts`    | names in scope, for colouring parameters' uses (`js.ts`, `python.ts`): bindings, and a trail a scope's end unwinds                          |
+| `scope.ts`    | names in scope, for colouring parameters' uses (`js.ts`, `python.ts`, `clike.ts`): bindings, and a trail a scope's end unwinds              |
 | `index.ts`    | the public API (`RefinedToken`, `withoutRefinements`, `refinerFor`)                                                                         |
 
 ## Rules
@@ -61,6 +61,15 @@ parameter's scope early and a hiding declaration's late (`js.ts`: a concise arro
 line break that may end its statement; a `for (const x …)` head's names last to the end of the
 block around the loop): both leave a name plain rather than colour it wrongly. `Scope.lookup`
 doesn't slice an identifier whose length and first character no binding has.
+
+`clike.ts` does it once for its dialects (`parameterUses`, see its "Parameter uses"): a
+function's parameters wait in the frame around their `(…)` for the body (the `{` after it, or an
+expression body to the frame's `,`, `;`, end or the line that ends it), and switches add what a
+language has: `classParameters` (C#'s primary constructors), `initializerParameters` (Kotlin's
+class parameters, not in its functions: a binding's `owner` is the class), `implicitIt`,
+`accessorValues` (Swift's `newValue`), `shortArguments` (`$0`), `expressionCases` (Kotlin's
+`when` conditions). A declaration it can't scope (a loop's or a pattern's variable outside a block)
+makes the parameter plain for the rest of its scope (`binding.param = false`).
 
 The usual shape (see `python.ts`): a stack of frames, one per open bracket, each knowing what it
 holds (parameters, call arguments, a type, …); a frame is pushed at an opening bracket with

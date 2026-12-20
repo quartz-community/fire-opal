@@ -202,6 +202,7 @@ const language: OracleLanguage = {
     member: 0.95,
     "parameter decl": 0.95,
     "lambda parameter": 0.95,
+    "parameter use": 0.98,
     "named argument": 0.95,
     other: 0.99,
   },

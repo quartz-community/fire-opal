@@ -644,6 +644,8 @@ function classify(
   let fns = 0;
   /** The frame whose statement is a `guard` (its `let x` hides from the statement's end, not in its `{`). */
   let guard: Frame | undefined;
+  /** The frame whose case pattern has reached its guard (Scala's `case x if a > 0 =>`): an expression. */
+  let caseGuard: Frame | undefined;
   /** `initializerParameters`: each class's body (once open) and `fns` where it is, by its id. */
   const classBodies: Array<Frame | undefined> = [undefined];
   const classFns: number[] = [0];
@@ -909,9 +911,15 @@ function classify(
   };
 
   /** A parameter's name: bound in its `(…)`, or (a lambda's `x ->`) in the frame it is in. */
-  const declare = (u: Unit, f: Frame, lambda: boolean): void => {
+  const declare = (u: Unit, f: Frame, lambda: boolean, i = -1): void => {
     if (!uses || glued(u, host)) return;
-    if (lambda && f.bound < 0) f.bound = scope.mark;
+    // (a lambda's at a block's start, Scala's `{ x =>`: to the block's end)
+    if (
+      lambda &&
+      f.bound < 0 &&
+      !(f.role === Role.Block && f.close >= 0 && partner[f.close] === i - 1)
+    )
+      f.bound = scope.mark;
     scope.bind(nameOf(u, host), true, f.classId);
   };
   /** Whether a parameter's binding is visible here (a class's: not in its functions, lambdas). */
@@ -990,7 +998,8 @@ function classify(
       f.cond = false;
       f.returns = false;
       if (f.role === Role.Switch) f.label = true;
-      if (uses) release(f);
+      // (`if (c) a\n else b`: the expression goes on)
+      if (uses && !isKeyword(u, "else")) release(f);
     }
 
     // ---- the end of a type
@@ -1032,9 +1041,13 @@ function classify(
               popped.close === i &&
               popped.role === Role.Params &&
               popped.binds &&
-              around.role === Role.Params
+              (around.role === Role.Params ||
+                (around.role === Role.Block &&
+                  around.close >= 0 &&
+                  partner[around.close] === partner[i]! - 1))
             ) {
-              // Dart's `{required int a}`, `[int b]`, Kotlin's `{ (a, b) ->`: the list's own
+              // Dart's `{required int a}`, `[int b]`, Kotlin's `{ (a, b) ->`: the list's own;
+              // Scala's `{ (a, b) =>`: the block's
             } else if (popped.close === i && popped.role === Role.Params && popped.binds) {
               // a function's or a lambda's parameters: they wait for its body
               if (popped.bound >= 0) scope.unwind(popped.bound);
@@ -1396,7 +1409,7 @@ function classify(
     } else if (arrowAt(i + 1) && !(start && isWord(u, host, "init"))) {
       // (C#'s `init => …` is an accessor)
       cls = "parameter";
-      declare(u, f, true);
+      declare(u, f, true, i);
     } else if (
       f.role === Role.Call &&
       f.state === 0 &&
@@ -1463,7 +1476,27 @@ function classify(
     const b = scope.lookup(u, host);
     if (b === undefined || !visible(b.owner)) return undefined;
     // (a case pattern, a parameter list's types, a label `x:`, `break x`)
-    if (f.label && d.expressionCases !== true) {
+    // Scala's `x <- xs`: a generator's variable (to be sure, for the rest of the parameter's scope)
+    if (d.patternTypes === true && isText(next, "<-")) {
+      b.param = false;
+      return undefined;
+    }
+    if (f.label && d.patternTypes === true && caseGuard !== f) {
+      // `case x =>`, `case Some(x) if …`, `case (a, b)`: a pattern's variable
+      if (
+        (isKeyword(prev, "case") || isPunct(prev, "(") || isText(prev, ",")) &&
+        (next === undefined ||
+          isKeyword(next, "=>") ||
+          isKeyword(next, "if") ||
+          isText(next, ",") ||
+          isPunct(next, ")") ||
+          isText(next, ":") ||
+          isText(next, "@"))
+      )
+        b.param = false;
+      return undefined;
+    }
+    if (f.label && d.expressionCases !== true && caseGuard !== f) {
       // `case int x`, `case var x`: a pattern's variable hides the parameter (to be sure, for the
       // rest of its scope)
       if (
@@ -1585,9 +1618,13 @@ function classify(
 
   function keyword(i: number, u: Unit, f: Frame, next: Unit | undefined): void {
     const k = u.text;
+    // (Scala's `=>` keyword: a lambda's expression body starts)
+    if (uses && k === d.arrow && f.bound >= 0) f.waiting = false;
     const is = bits.get(k) ?? 0;
+    if (d.patternTypes && f.label && k === "if") caseGuard = f;
     if (d.patternTypes && f.label && k === d.arrow) {
       // Scala's `case x: T =>`: the pattern ends
+      if (caseGuard === f) caseGuard = undefined;
       f.label = false;
       f.type = Type.None;
       return;
