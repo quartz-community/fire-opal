@@ -164,6 +164,7 @@ const language: OracleLanguage = {
     "field read": 0.95,
     "table key": 0.95,
     "parameter decl": 0.95,
+    "parameter use": 0.99,
     // names that aren't any of these keep Obsidian's colour (none): precision
     other: 0.99,
   },

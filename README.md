@@ -199,9 +199,15 @@ Lua (Prism already colours calls with parentheses or a table, `f(x)`, `t:m{…}`
 | What                                                          | Token             | Colour            |
 | ------------------------------------------------------------- | ----------------- | ----------------- |
 | parameters (`function f(a, b)`, `local function`, `obj:m(x)`) | `parameter`       | `--code-property` |
+| parameters' uses (`self` in `function a:m()` too)             | `parameter`       | `--code-property` |
 | `.field` reads                                                | `property-access` | `--code-function` |
 | calls with a string argument (`require "x"`, `obj:m [[s]]`)   | `function`        | `--code-function` |
 | field names in table constructors (`{ key = v }`)             | `property`        | `--code-property` |
+
+A parameter's use is a name that refers to it in its function or in a function inside it, up to
+a `local` of the same name (after its statement: in `local x = x or d` the right side is still
+the parameter), a `for` variable or a `local function`, to the end of their block. A plain
+`x = …` assigns the parameter. Fields, labels and `goto`'s target stay plain.
 
 PHP (Prism already colours nearly every name: variables, `->property`, calls, type hints, `new`):
 
