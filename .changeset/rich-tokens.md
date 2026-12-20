@@ -3,3 +3,9 @@
 ---
 
 Rich tokens: `tokens: "rich"` (in `tokenizerFor`, `rehypeOpal` and `highlightElement`) adds tokens for what Obsidian leaves plain in TypeScript, TSX and JavaScript: type references (`class-name`), property keys (`property`), parameters (`parameter`), property access (`property-access`) and function-valued keys and constants (`function`). Python gets rich tokens too: type hints (`class-name`: annotations, return types, generics, base classes, exceptions), calls (`function`), attribute reads (`property-access`), parameters and keyword arguments (`parameter`) and class fields (`property`). Obsidian's tokens are never changed; the default stays `"obsidian"`, exactly Obsidian's reading view.
+
+Java gets rich tokens: parameters (methods, constructors, records, lambdas, `catch`) and annotation arguments (`parameter`), fields and enum constants (`property`), field access (`property-access`), lowercase types and casts' types (`class-name`).
+
+C# gets rich tokens: parameters (`out`/`ref`/`params`, lambdas, delegates, indexers, `catch`), fields, properties, events, enum members, object initializers' members and tuple element names (`property`), member access (`property-access`), casts' types (`class-name`).
+
+Kotlin gets rich tokens: types (`class-name`: annotations, generics, `as`/`is`, receivers, supertypes, class names), parameters, named arguments and lambda parameters (`parameter`), class properties and enum entries (`property`), member access (`property-access`) and generic and trailing-lambda calls (`function`).

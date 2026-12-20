@@ -235,3 +235,45 @@ export async function nvimHighlighter(wasm: string, query: string): Promise<Engi
     return out;
   };
 }
+
+/** A node on the path from a syntax tree's root to a node: its type and its field in its parent. */
+export interface Step {
+  node: import("web-tree-sitter").Node;
+  type: string;
+  field: string | null;
+}
+
+/**
+ * Labels every node of the given types (identifiers) by its path from the root (`path.at(-1)` is
+ * the node), walking iteratively (deep trees overflow a recursion). Nodes inside an `ERROR` are
+ * left out: tree-sitter couldn't parse them, so their roles are guesses.
+ */
+export function labelTree(
+  tree: import("web-tree-sitter").Tree,
+  types: ReadonlySet<string>,
+  kind: (path: Step[]) => [string, Array<string | null>] | undefined,
+): Label[] {
+  const out: Label[] = [];
+  const cursor = tree.walk();
+  const path: Step[] = [];
+  let errors = 0;
+  for (;;) {
+    const node = cursor.currentNode;
+    path.push({ node, type: node.type, field: cursor.currentFieldName });
+    if (node.type === "ERROR") errors++;
+    if (types.has(node.type) && errors === 0) {
+      const k = kind(path);
+      if (k) out.push({ from: node.startIndex, to: node.endIndex, row: k[0], expect: k[1] });
+    }
+    if (cursor.gotoFirstChild()) continue;
+    for (;;) {
+      const left = path.pop()!;
+      if (left.type === "ERROR") errors--;
+      if (cursor.gotoNextSibling()) break;
+      if (!cursor.gotoParent()) {
+        cursor.delete();
+        return out;
+      }
+    }
+  }
+}

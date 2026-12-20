@@ -9,6 +9,7 @@ Obsidian's stylesheet already colours. Languages without a refiner are unchanged
 | `engine.ts`   | units, bracket pairs, writing refinements back, `withoutRefinements`, helpers            |
 | `registry.ts` | Prism id -> refiner, one line per language (a fence's aliases resolve to the Prism id)   |
 | `<family>.ts` | one refiner per language family: `js.ts` (JavaScript, TypeScript, JSX, TSX), `python.ts` |
+| `clike.ts`    | one classifier for C-like languages, set by a `CLike` dialect: `java.ts`, `csharp.ts`, … |
 | `index.ts`    | the public API (`RefinedToken`, `withoutRefinements`, `refinerFor`)                      |
 
 ## Rules
