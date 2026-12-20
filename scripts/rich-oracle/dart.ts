@@ -156,7 +156,14 @@ const SCOPES: ScopeRules = {
       }
     return undefined;
   },
-  ignore: (path) => up(path)!.type === "label",
+  // a label; `: x = …` in a constructor's initializers (a field)
+  ignore(path) {
+    const p = up(path)!;
+    return (
+      p.type === "label" ||
+      (p.type === "field_initializer" && p.node.firstNamedChild?.id === path.at(-1)!.node.id)
+    );
+  },
 };
 
 let parse: ((code: string) => Label[]) | undefined;

@@ -83,7 +83,11 @@ Each language touches only its own files, plus one line in `registry.ts`:
    (review it).
 5. `scripts/rich-oracle/<id>.ts`: the oracle's labels from a tree-sitter grammar (a pinned
    release wasm, `releaseWasm`), rows for each kind and thresholds (`python.ts` is the model).
-   `npm run oracle:rich -- --language <id>` (`--misses "<row>"` lists misses).
+   `npm run oracle:rich -- --language <id>` (`--misses "<row>"` lists misses). Its "parameter
+   use" row comes from `scripts/rich-oracle/scopes.ts`: one scope resolver, a table per language
+   (`SCOPES` in its oracle: scopes, declarations, implicit parameters);
+   `npx tsx scripts/rich-oracle-uses/check.ts go|ruby` checks it against Go's and Ruby's own
+   resolution.
 6. The README's rich-tokens section lists the language.
 
 Measure: `npm run oracle:rich`, and the rich mode's cost over the exact tokens on a ~200 KB block
