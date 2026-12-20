@@ -48,9 +48,10 @@ Each `<code class="language-…">` inside a `<pre>` whose language Obsidian's Pr
 its names, case-insensitive, also `lang-…`) gets Prism's `<span class="token …">` markup; other
 blocks are left as they are, as Obsidian leaves them.
 
-| Option       | Type      | Default | Description                                                                                                                        |
-| ------------ | --------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `tokenTypes` | `boolean` | `true`  | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …). |
+| Option       | Type                     | Default      | Description                                                                                                                        |
+| ------------ | ------------------------ | ------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …). |
+| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX and TSX. |
 
 ### Colours
 
@@ -76,6 +77,33 @@ const hast = toHast(tokens, "ts"); // the spans Prism writes, as hast
 `tokenizerFor(name)` gives what `Prism.highlight` tokenizes, with the hooks Obsidian's Prism runs
 for that language; `tokenize(text, grammar)` runs a grammar alone, and `grammarFor(name)` and
 `languages` give the grammars by name.
+
+## Rich tokens
+
+Obsidian's tokens are the default, and stay exactly Prism's and Obsidian's (the parity tests hold
+them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as plain text in
+JavaScript, TypeScript, JSX and TSX, in classes Obsidian's stylesheet already colours, so themes
+colour them too:
+
+| What                                                                | Token             | Colour            |
+| ------------------------------------------------------------------- | ----------------- | ----------------- |
+| types: after `:`, in `<…>`, unions, `as`, `satisfies`, `implements` | `class-name`      | `--code-function` |
+| keys of object literals, interfaces, type literals, classes, enums  | `property`        | `--code-property` |
+| parameters: plain, optional, defaulted, rest, destructured, arrow   | `parameter`       | `--code-property` |
+| `.prop` that isn't called (TypeScript; JavaScript already has it)   | `property-access` | `--code-function` |
+| keys and constants bound to functions (`emit: async (ctx): R => …`) | `function`        | `--code-function` |
+
+```js
+const tokenize = tokenizerFor("ts", { tokens: "rich" });
+```
+
+The rich tokens never change one of Obsidian's: they only split plain text, or wrap a token
+Obsidian leaves uncoloured (TSX's `maybe-class-name` in a type). Removing them
+(`withoutRefinements`) gives Obsidian's tokens back, which the tests check on every test input.
+Capitalised names outside types (a class used as a value, a namespace) stay as Obsidian has them.
+They are found in one linear pass over the tokens with a stack of brackets (parameters, object
+literal, class or interface body, type), so they cost about a tenth of the tokenizing time.
+`npm run oracle:rich` scores them against the TypeScript compiler's classification (dev only).
 
 ## Speed
 

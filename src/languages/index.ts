@@ -11,6 +11,7 @@ import { markup, xml } from "./markup";
 import { sql } from "./sql";
 import { typescript } from "./typescript";
 import type { LanguageDefinition } from "./definition";
+import { refiner, type TokenStyle } from "../rich";
 import { REGISTRY } from "./registry";
 
 /**
@@ -120,9 +121,33 @@ export function tokenizeWithHooks(text: string, grammar: Grammar, language: stri
   return tokens;
 }
 
+export interface TokenizerOptions {
+  /**
+   * `"obsidian"` (the default): Obsidian's tokens, exactly. `"rich"`: those, plus tokens for what
+   * Obsidian leaves as plain text in JavaScript, TypeScript, JSX and TSX (types, property keys,
+   * parameters, property access), with classes Obsidian's themes already colour.
+   */
+  tokens?: TokenStyle;
+}
+
+const refineJs = refiner({ types: false });
+const refineTs = refiner({ types: true });
+
+/** The rich mode's refiner for a grammar, if it has one. */
+function refinerFor(grammar: Grammar): ((stream: TokenStream) => TokenStream) | undefined {
+  if (grammar === typescript || grammar === tsx) return refineTs;
+  if (grammar === javascript || grammar === jsx) return refineJs;
+  return undefined;
+}
+
 /** How a code fence's language is tokenized, if we have it. */
-export function tokenizerFor(name: string): ((text: string) => TokenStream) | undefined {
+export function tokenizerFor(
+  name: string,
+  options: TokenizerOptions = {},
+): ((text: string) => TokenStream) | undefined {
   const grammar = grammarFor(name);
   if (!grammar) return undefined;
+  const refine = options.tokens === "rich" ? refinerFor(grammar) : undefined;
+  if (refine) return (text) => refine(tokenizeWithHooks(text, grammar, name));
   return (text) => tokenizeWithHooks(text, grammar, name);
 }

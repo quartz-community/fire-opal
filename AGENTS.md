@@ -121,6 +121,20 @@ Lessons from the first languages:
   for `hooks.add('after-tokenize'`) goes in `definition.hook`; port it to give Prism's tokens,
   rewriting quadratic splicing as one pass if the result is the same.
 
+## Rich tokens (`tokens: "rich"`)
+
+`src/rich.ts`: an opt-in refiner for JavaScript, TypeScript, JSX and TSX, run after the exact
+tokens (`tokenizerFor(name, { tokens: "rich" })`). It only splits plain text into
+`RefinedToken`s (or wraps a token Obsidian leaves uncoloured), with classes Obsidian already
+colours; it never changes an exact token, and `withoutRefinements` gives the exact stream back
+(`test/rich.test.ts` checks it on the fuzz pieces and corpus). One linear pass over the units
+(tokens and the identifiers between them) with a bracket stack that knows what each bracket holds;
+lookaheads are O(1) or bounded (`ARROW_SCAN`). The parity suites run the default (exact) mode and
+are unaffected. `npm run oracle:rich` scores the rich tokens against the TypeScript compiler's
+semantic classification (and tree-sitter with nvim-treesitter's queries, for comparison) and fails
+under its thresholds; it needs the TypeScript corpus (`npx tsx scripts/fetch-corpus.ts typescript
+tsx`) and downloads nvim-treesitter's queries into `.corpus/` once. It is not part of `npm test`.
+
 ## The oracle
 
 `test/parity/oracle.ts`: prismjs 1.30.0 with the 297 components Obsidian 1.15.1 bundles, loaded
