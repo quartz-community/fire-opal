@@ -19,8 +19,10 @@ export const java = clike({
   lexicon: {
     ascii: asciiIdentifiers("$"),
     hash: false,
-    kind: (type) =>
-      type === "comment" || type === "doc-comment" ? TokenKind.Space : TokenKind.Unit,
+    tokens: {
+      comment: TokenKind.Space,
+      "doc-comment": TokenKind.Space,
+    },
   },
   postfix: false,
   typeKeywords: new Set([

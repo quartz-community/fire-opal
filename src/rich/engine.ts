@@ -92,10 +92,34 @@ export interface Lexicon {
   /** `#name` is one identifier (JavaScript's private names). */
   hash: boolean;
   /**
-   * What a token of this type is to the units (`TokenKind`). Plain comparisons (`type ===
-   * "comment"`): this runs on every token, where a `Set` lookup costs a tenth of the refiner.
+   * What a token of these types is to the units (`TokenKind`): `{ comment: TokenKind.Space }`.
+   * Every other type is a `TokenKind.Unit`. (Data, not a function: one function per language
+   * made the engine's call to it megamorphic where several languages are refined, as in a site's
+   * build, and the units took twice as long to collect.)
    */
-  kind: (type: string) => TokenKind;
+  tokens: Readonly<Record<string, TokenKind>>;
+}
+
+/**
+ * A lexicon as the engine reads it: the same shape for every language (so that `collect`'s reads
+ * stay monomorphic however many languages are refined), the special token types in an array.
+ */
+interface Lex {
+  ascii: Uint8Array;
+  hash: boolean;
+  /** The token types that aren't `TokenKind.Unit`, and what each is. */
+  types: string[];
+  kinds: Uint8Array;
+}
+
+function lexOf(lexicon: Lexicon): Lex {
+  const types = Object.keys(lexicon.tokens).filter((t) => lexicon.tokens[t] !== TokenKind.Unit);
+  return {
+    ascii: lexicon.ascii,
+    hash: lexicon.hash,
+    types,
+    kinds: Uint8Array.from(types, (t) => lexicon.tokens[t]!),
+  };
 }
 
 /** What a token is to the units. */
@@ -160,7 +184,7 @@ function hasLineBreak(s: string): boolean {
  * no units, only the queue); comments are like spaces.
  */
 function collect(
-  lex: Lexicon,
+  lex: Lex,
   stream: TokenStream,
   count: number,
   queue: TokenStream[],
@@ -168,7 +192,9 @@ function collect(
 ): number {
   const ascii = lex.ascii;
   const hash = lex.hash;
-  const kindOf = lex.kind;
+  const types = lex.types;
+  const kinds = lex.kinds;
+  const special = types.length;
   let nl = false;
   for (let i = 0; i < stream.length; i++) {
     const item = stream[i]!;
@@ -216,7 +242,13 @@ function collect(
       continue;
     }
     const type = item.type;
-    const kind = kindOf(type);
+    let kind = TokenKind.Unit;
+    for (let t = 0; t < special; t++) {
+      if (types[t] === type) {
+        kind = kinds[t]! as TokenKind;
+        break;
+      }
+    }
     if (kind === TokenKind.Space) {
       // as a space (with its line breaks)
       if (code && typeof item.content === "string" && hasLineBreak(item.content)) nl = true;
@@ -279,7 +311,8 @@ const shared: Unit[] = [];
 const SHARED = 8192;
 
 /** A refiner from a language's lexicon and its classifier. */
-export function refiner(lex: Lexicon, classify: Classify): Refiner {
+export function refiner(lexicon: Lexicon, classify: Classify): Refiner {
+  const lex = lexOf(lexicon);
   return (stream) => {
     const queue: TokenStream[] = [stream];
     for (let s = queue.pop(); s; s = queue.pop()) {

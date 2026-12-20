@@ -46,7 +46,9 @@ const LEXICON: Lexicon = {
   ascii: asciiIdentifiers(),
   hash: false,
   // block comments can hold line breaks, which end statements
-  kind: (type) => (type === "comment" ? TokenKind.Space : TokenKind.Unit),
+  tokens: {
+    comment: TokenKind.Space,
+  },
 };
 
 const enum Role {

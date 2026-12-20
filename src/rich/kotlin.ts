@@ -20,14 +20,12 @@ export const kotlin = clike({
   lexicon: {
     ascii: asciiIdentifiers(),
     hash: false,
-    kind: (type) =>
-      type === "comment"
-        ? TokenKind.Space
-        : type === "expression"
-          ? TokenKind.Code
-          : type === "string-literal" || type === "interpolation"
-            ? TokenKind.Holder
-            : TokenKind.Unit,
+    tokens: {
+      comment: TokenKind.Space,
+      expression: TokenKind.Code,
+      "string-literal": TokenKind.Holder,
+      interpolation: TokenKind.Holder,
+    },
   },
   postfix: true,
   typeKeywords: none,

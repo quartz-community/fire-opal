@@ -43,12 +43,10 @@ const LEXICON: Lexicon = {
   ascii: asciiIdentifiers(),
   hash: false,
   // line breaks mean nothing to Rust; a closure's parameters are refined as code of their own
-  kind: (type) =>
-    type === "comment"
-      ? TokenKind.LineSpace
-      : type === "closure-params"
-        ? TokenKind.Code
-        : TokenKind.Unit,
+  tokens: {
+    comment: TokenKind.LineSpace,
+    "closure-params": TokenKind.Code,
+  },
 };
 
 const enum Role {

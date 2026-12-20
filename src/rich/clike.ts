@@ -148,13 +148,13 @@ export interface CLike {
   declaredNames?: boolean;
   /** `f[T](x)`, `class C[T]`, `List[Int]`: type arguments in square brackets (Scala). */
   squareGenerics?: boolean;
-  /** `def f(a: A)(b: B)`, `class C(a: A)(b: B)`: more parameter lists follow the first (Scala). */
   /** `java.util.List`, `mutable.Map[K, V]`: a type's lowercase qualifiers are packages, plain (Scala). */
   packagePaths?: boolean;
   /** `import a.{B => C}`: brackets in an import are left alone too (Scala). */
   importGroups?: boolean;
   /** `xs map (f)`, `a max b`: a name right after an operand is an infix method's, plain (Scala). */
   infix?: boolean;
+  /** `def f(a: A)(b: B)`, `class C(a: A)(b: B)`: more parameter lists follow the first (Scala). */
   curried?: boolean;
   /**
    * Case patterns end with the arrow only (`case x: T =>`): their `: T` types and `Name(`
@@ -316,8 +316,77 @@ function isWordOf(u: Unit, host: TokenStream, words: ReadonlySet<string>): boole
   return false;
 }
 
+/**
+ * A dialect with every switch present, in one order: the same shape for every language, so that
+ * `classify`'s reads of `d` stay monomorphic where several C-like languages are refined (as in a
+ * site's build). A dialect object of its own shape each made them megamorphic: Java's classifier
+ * took twice as long.
+ */
+function complete(d: CLike): CLike {
+  return {
+    lexicon: d.lexicon,
+    postfix: d.postfix,
+    typeKeywords: d.typeKeywords,
+    modifiers: d.modifiers,
+    classKeywords: d.classKeywords,
+    enumKeywords: d.enumKeywords,
+    paramKeywords: d.paramKeywords,
+    headerKeywords: d.headerKeywords,
+    functionKeywords: d.functionKeywords,
+    typeNameKeywords: d.typeNameKeywords,
+    declKeywords: d.declKeywords,
+    typeAfter: d.typeAfter,
+    caseKeywords: d.caseKeywords,
+    switchKeywords: d.switchKeywords,
+    imports: d.imports,
+    arrow: d.arrow,
+    braceLambdas: d.braceLambdas,
+    namedArguments: d.namedArguments,
+    trailingLambdas: d.trailingLambdas,
+    genericCalls: d.genericCalls,
+    methodReferences: d.methodReferences,
+    lineStatements: d.lineStatements,
+    newBody: d.newBody,
+    tuples: d.tuples,
+    casts: d.casts,
+    typeModifiers: d.typeModifiers,
+    headingKeywords: d.headingKeywords,
+    aliasKeywords: d.aliasKeywords,
+    returnArrow: d.returnArrow,
+    lambdaArrow: d.lambdaArrow,
+    argumentLabels: d.argumentLabels,
+    dottedKeywords: d.dottedKeywords,
+    labelArguments: d.labelArguments,
+    declLists: d.declLists,
+    classModifier: d.classModifier,
+    enumCases: d.enumCases,
+    conditionKeywords: d.conditionKeywords,
+    bodyKeywords: d.bodyKeywords,
+    splitArrow: d.splitArrow,
+    optionalParams: d.optionalParams,
+    thisParams: d.thisParams,
+    blockLambdas: d.blockLambdas,
+    cascades: d.cascades,
+    nullable: d.nullable,
+    wordModifiers: d.wordModifiers,
+    returnTypes: d.returnTypes,
+    forDeclarations: d.forDeclarations,
+    typeOperators: d.typeOperators,
+    accessors: d.accessors,
+    annotation: d.annotation,
+    declaredNames: d.declaredNames,
+    squareGenerics: d.squareGenerics,
+    packagePaths: d.packagePaths,
+    importGroups: d.importGroups,
+    infix: d.infix,
+    curried: d.curried,
+    patternTypes: d.patternTypes,
+  } satisfies Record<keyof CLike, unknown>;
+}
+
 /** A refiner for a C-like language. */
-export function clike(d: CLike): Refiner {
+export function clike(dialect: CLike): Refiner {
+  const d = complete(dialect);
   const bits = keywordBits(d);
   return refiner(d.lexicon, (units, partner, host) => classify(d, bits, units, partner, host));
 }

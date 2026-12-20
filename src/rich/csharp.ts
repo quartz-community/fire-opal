@@ -19,16 +19,14 @@ export const csharp = clike({
   lexicon: {
     ascii: asciiIdentifiers(),
     hash: false,
-    kind: (type) =>
-      type === "comment"
-        ? TokenKind.Space
-        : type === "doc-comment" || type === "preprocessor"
-          ? TokenKind.LineSpace
-          : type === "expression"
-            ? TokenKind.Code
-            : type === "interpolation-string" || type === "interpolation"
-              ? TokenKind.Holder
-              : TokenKind.Unit,
+    tokens: {
+      comment: TokenKind.Space,
+      "doc-comment": TokenKind.LineSpace,
+      preprocessor: TokenKind.LineSpace,
+      expression: TokenKind.Code,
+      "interpolation-string": TokenKind.Holder,
+      interpolation: TokenKind.Holder,
+    },
   },
   postfix: false,
   typeKeywords: new Set([

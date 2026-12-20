@@ -2,7 +2,7 @@
 // refiner, on the built package (`npm run build` first):
 //
 //   npx tsx scripts/rich-bench.ts [--languages a,b] [--processes 2] [--ms 3000] [--chars 200000]
-//                                 [--base <bundle.js>] [--json]
+//                                 [--base <bundle.js>] [--mixed] [--json]
 //
 // One block of ~200 KB per language: its rich fixture and corpus files (test/parity/corpus.ts)
 // joined whole until the block is long enough, repeated if they are too few. Exact and rich each
@@ -14,6 +14,11 @@
 // collected in an exact pass, or not at all.) The overhead is the median rich time over the median
 // exact time, minus one. `--base` measures another build too (a copy of an earlier
 // `dist/index.js`, say), each in the same number of processes, for a before and after.
+//
+// `--mixed` runs every language in one process instead, a pass of each in turn (as a site's build
+// meets them): code the languages share (the engine, `clike.ts`, `c.ts`) then sees all of their
+// objects and functions, which one language per process hides (a megamorphic call there doubled
+// the units' collecting). Each language's block is `--chars` long (default 50000 here).
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -109,7 +114,8 @@ const flag = (name: string): string | undefined => {
 };
 const processes = Number(flag("processes") ?? 2);
 const ms = Number(flag("ms") ?? 3000);
-const chars = Number(flag("chars") ?? 200_000);
+const mixed = args.includes("--mixed");
+const chars = Number(flag("chars") ?? (mixed ? 50_000 : 200_000));
 
 const median = (xs: number[]) => {
   const s = [...xs].sort((a, b) => a - b);
@@ -124,8 +130,11 @@ interface Result {
   overhead: number;
 }
 
-/** One language's exact or rich passes, in this process: prints the mean pass and the block's size. */
-async function one(language: string, rich: boolean, bundle: string | undefined): Promise<void> {
+/**
+ * Languages' exact or rich passes, in this process: prints each one's mean pass and its block's
+ * size. One language: its passes one after the other. Several (`--mixed`): a pass of each in turn.
+ */
+async function one(languages: string[], rich: boolean, bundle: string | undefined): Promise<void> {
   const gc = (globalThis as { gc?: () => void }).gc;
   if (!gc) throw new Error("run with --expose-gc");
   const { tokenizerFor } = (await import(
@@ -136,21 +145,35 @@ async function one(language: string, rich: boolean, bundle: string | undefined):
       o?: { tokens?: string },
     ) => ((text: string) => unknown) | undefined;
   };
-  const exact = tokenizerFor(language)!;
-  const text = block(language, chars, exact as Tokenize);
-  const tokenize = rich ? tokenizerFor(language, { tokens: "rich" })! : exact;
+  const texts = languages.map((l) => block(l, chars, tokenizerFor(l)! as Tokenize));
+  const tokenizers = languages.map((l) =>
+    rich ? tokenizerFor(l, { tokens: "rich" })! : tokenizerFor(l)!,
+  );
+  const round = () => {
+    for (let i = 0; i < texts.length; i++) tokenizers[i]!(texts[i]!);
+  };
   let s = performance.now();
-  for (let k = 0; k < 10; k++) tokenize(text);
+  for (let k = 0; k < 10; k++) round();
   const passes = Math.max(10, Math.round(ms / ((performance.now() - s) / 10)));
+  const times = texts.map(() => 0);
   gc();
-  s = performance.now();
-  for (let k = 0; k < passes; k++) tokenize(text);
+  for (let k = 0; k < passes; k++) {
+    for (let i = 0; i < texts.length; i++) {
+      s = performance.now();
+      tokenizers[i]!(texts[i]!);
+      times[i]! += performance.now() - s;
+    }
+  }
   process.stdout.write(
-    JSON.stringify({ ms: (performance.now() - s) / passes, chars: text.length }),
+    JSON.stringify(texts.map((t, i) => ({ ms: times[i]! / passes, chars: t.length }))),
   );
 }
 
-function child(language: string, rich: boolean, bundle?: string): { ms: number; chars: number } {
+function child(
+  languages: string[],
+  rich: boolean,
+  bundle?: string,
+): Array<{ ms: number; chars: number }> {
   const out = execFileSync(
     process.execPath,
     [
@@ -159,7 +182,7 @@ function child(language: string, rich: boolean, bundle?: string): { ms: number; 
       "tsx",
       path.join(import.meta.dirname, "rich-bench.ts"),
       "--one",
-      language,
+      languages.join(","),
       ...(rich ? ["--rich"] : []),
       "--ms",
       String(ms),
@@ -169,23 +192,34 @@ function child(language: string, rich: boolean, bundle?: string): { ms: number; 
     ],
     { cwd: root, encoding: "utf8", timeout: 300_000, maxBuffer: 1 << 20 },
   );
-  return JSON.parse(out) as { ms: number; chars: number };
+  return JSON.parse(out) as Array<{ ms: number; chars: number }>;
 }
 
-/** A language's result for a build (`bundle`, or dist/): its processes, alternating. */
-function measure(language: string, bundle?: string): Result {
-  const exact: number[] = [];
-  const rich: number[] = [];
-  let size = 0;
+/**
+ * Languages' results for a build (`bundle`, or dist/): their processes, alternating. One language
+ * per process, or (`--mixed`) all of them in each.
+ */
+function measure(languages: string[], bundle?: string): Result[] {
+  const exact: number[][] = languages.map(() => []);
+  const rich: number[][] = languages.map(() => []);
+  const size: number[] = languages.map(() => 0);
   for (let p = 0; p < processes; p++) {
-    const e = child(language, false, bundle);
-    rich.push(child(language, true, bundle).ms);
-    exact.push(e.ms);
-    size = e.chars;
+    for (const group of mixed ? [languages] : languages.map((l) => [l])) {
+      const e = child(group, false, bundle);
+      const r = child(group, true, bundle);
+      group.forEach((l, k) => {
+        const i = languages.indexOf(l);
+        exact[i]!.push(e[k]!.ms);
+        rich[i]!.push(r[k]!.ms);
+        size[i] = e[k]!.chars;
+      });
+    }
   }
-  const exactMs = median(exact);
-  const richMs = median(rich);
-  return { language, chars: size, exactMs, richMs, overhead: richMs / exactMs - 1 };
+  return languages.map((language, i) => {
+    const exactMs = median(exact[i]!);
+    const richMs = median(rich[i]!);
+    return { language, chars: size[i]!, exactMs, richMs, overhead: richMs / exactMs - 1 };
+  });
 }
 
 const percent = (x: number) =>
@@ -195,21 +229,36 @@ const percent = (x: number) =>
 
 async function main(): Promise<void> {
   const only = flag("one");
-  if (only !== undefined) return one(only, args.includes("--rich"), flag("bundle"));
+  if (only !== undefined) return one(only.split(","), args.includes("--rich"), flag("bundle"));
   const languages = flag("languages")?.split(",").filter(Boolean) ?? RICH_LANGUAGES;
   const base = flag("base");
   const results: Array<Result & { base?: Result }> = [];
-  for (const language of languages) {
-    const before = base ? measure(language, base) : undefined;
-    const r = { ...measure(language), base: before };
-    results.push(r);
-    if (args.includes("--json")) continue;
-    const line = `${language.padEnd(11)} ${String(r.chars).padStart(7)} chars  exact ${r.exactMs.toFixed(1).padStart(6)} ms  rich ${r.richMs.toFixed(1).padStart(6)} ms  ${percent(r.overhead)}`;
+  const print = (r: Result, before: Result | undefined) => {
+    const line = `${r.language.padEnd(11)} ${String(r.chars).padStart(7)} chars  exact ${r.exactMs.toFixed(1).padStart(6)} ms  rich ${r.richMs.toFixed(1).padStart(6)} ms  ${percent(r.overhead)}`;
     console.log(
       before
         ? `${line}   (base: rich ${before.richMs.toFixed(1)} ms ${percent(before.overhead)})`
         : line,
     );
+  };
+  // one language at a time (its processes, then the next's), or all at once (`--mixed`)
+  for (const group of mixed ? [languages] : languages.map((l) => [l])) {
+    const before = base ? measure(group, base) : undefined;
+    const after = measure(group);
+    after.forEach((r, k) => {
+      results.push({ ...r, base: before?.[k] });
+      if (!args.includes("--json")) print(r, before?.[k]);
+    });
+  }
+  if (mixed && !args.includes("--json")) {
+    // all languages together: the sums of their times
+    const sum = (rs: Result[]): Result => {
+      const exactMs = rs.reduce((a, r) => a + r.exactMs, 0);
+      const richMs = rs.reduce((a, r) => a + r.richMs, 0);
+      const chars = rs.reduce((a, r) => a + r.chars, 0);
+      return { language: "all", chars, exactMs, richMs, overhead: richMs / exactMs - 1 };
+    };
+    print(sum(results), base ? sum(results.map((r) => r.base!)) : undefined);
   }
   if (args.includes("--json")) console.log(JSON.stringify(results, null, 2));
 }

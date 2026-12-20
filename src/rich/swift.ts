@@ -21,14 +21,11 @@ export const swift = clike({
   lexicon: {
     ascii: asciiIdentifiers(),
     hash: false,
-    kind: (type) =>
-      type === "comment"
-        ? TokenKind.Space
-        : type === "interpolation"
-          ? TokenKind.Code
-          : type === "string-literal"
-            ? TokenKind.Holder
-            : TokenKind.Unit,
+    tokens: {
+      comment: TokenKind.Space,
+      interpolation: TokenKind.Code,
+      "string-literal": TokenKind.Holder,
+    },
   },
   postfix: true,
   typeKeywords: none,

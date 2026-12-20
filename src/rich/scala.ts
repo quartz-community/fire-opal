@@ -20,14 +20,13 @@ export const scala = clike({
   lexicon: {
     ascii: asciiIdentifiers("$"),
     hash: false,
-    kind: (type) =>
-      type === "comment" || type === "doc-comment"
-        ? TokenKind.Space
-        : type === "expression"
-          ? TokenKind.Code
-          : type === "string-interpolation" || type === "interpolation"
-            ? TokenKind.Holder
-            : TokenKind.Unit,
+    tokens: {
+      comment: TokenKind.Space,
+      "doc-comment": TokenKind.Space,
+      expression: TokenKind.Code,
+      "string-interpolation": TokenKind.Holder,
+      interpolation: TokenKind.Holder,
+    },
   },
   postfix: true,
   typeKeywords: none,

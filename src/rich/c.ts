@@ -221,7 +221,10 @@ function cfamily(d: Dialect): Refiner {
     ascii: asciiIdentifiers(),
     hash: false,
     // comments are spaces; a preprocessor line is left alone
-    kind: (type) => (type === "comment" || type === "macro" ? TokenKind.Space : TokenKind.Unit),
+    tokens: {
+      comment: TokenKind.Space,
+      macro: TokenKind.Space,
+    },
   };
   return refiner(lexicon, (units, partner, host) => classify(d, units, partner, host));
 }

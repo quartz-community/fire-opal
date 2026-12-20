@@ -37,19 +37,15 @@ import {
 const LEXICON: Lexicon = {
   ascii: asciiIdentifiers(),
   hash: false,
-  kind: (type) =>
-    type === "comment"
-      ? TokenKind.Space
-      : type === "content"
-        ? TokenKind.Code
-        : type === "string-literal" ||
-            type === "interpolation" ||
-            type === "command-literal" ||
-            type === "regex-literal"
-          ? TokenKind.Holder
-          : type === "delimiter"
-            ? TokenKind.Skip
-            : TokenKind.Unit,
+  tokens: {
+    comment: TokenKind.Space,
+    content: TokenKind.Code,
+    "string-literal": TokenKind.Holder,
+    interpolation: TokenKind.Holder,
+    "command-literal": TokenKind.Holder,
+    "regex-literal": TokenKind.Holder,
+    delimiter: TokenKind.Skip,
+  },
 };
 
 const enum Role {

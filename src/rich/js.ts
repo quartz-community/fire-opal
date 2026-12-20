@@ -31,16 +31,17 @@ export interface Dialect {
 const LEXICON: Lexicon = {
   ascii: asciiIdentifiers("$"),
   hash: true,
-  kind: (type) =>
-    type === "comment" || type === "doc-comment" || type === "hashbang"
-      ? TokenKind.Space
-      : type === "interpolation" || type === "script"
-        ? TokenKind.Code
-        : type === "template-string" || type === "tag"
-          ? TokenKind.Holder
-          : type === "interpolation-punctuation" || type === "script-punctuation"
-            ? TokenKind.Skip
-            : TokenKind.Unit,
+  tokens: {
+    comment: TokenKind.Space,
+    "doc-comment": TokenKind.Space,
+    hashbang: TokenKind.Space,
+    interpolation: TokenKind.Code,
+    script: TokenKind.Code,
+    "template-string": TokenKind.Holder,
+    tag: TokenKind.Holder,
+    "interpolation-punctuation": TokenKind.Skip,
+    "script-punctuation": TokenKind.Skip,
+  },
 };
 
 const MODIFIERS = new Set([

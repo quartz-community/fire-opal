@@ -35,10 +35,12 @@ Obsidian's stylesheet already colours. Languages without a refiner are unchanged
 
 - `Lexicon`: `ascii` (`asciiIdentifiers("$")`: which ASCII characters start or continue an
   identifier; beyond ASCII every non-space from U+00A0 does), `hash` (`#name` is one name), and
-  `kind(type)`: what each token type is to the units (`TokenKind.Unit`, `Space` for comments with
-  line breaks, `LineSpace` for line comments, `Code` for interpolations refined as code of their
-  own, `Holder` for tokens holding code tokens, `Skip` for their delimiters). Write `kind` with
-  plain `===` comparisons (it runs on every token).
+  `tokens`: what a token type is to the units, for the types that aren't `TokenKind.Unit`
+  (`{ comment: TokenKind.Space }`: `Space` for comments with line breaks, `LineSpace` for line
+  comments, `Code` for interpolations refined as code of their own, `Holder` for tokens holding
+  code tokens, `Skip` for their delimiters). Data, not code: the engine reads every language's
+  lexicon the same way, and a function per language would make its call megamorphic in a build
+  that refines several languages.
 - `classify(units, partner, host)`: give units a class (`unit.cls = "parameter"`). A `Unit` is
   an `ID` (an identifier in a string of the stream: `at`, `offset`, `end`), a `TOKEN` (an exact
   token: `text`, `type`; `tokenOf(u, host)` is the token) or an `OTHER` character of plain text
@@ -52,7 +54,8 @@ Obsidian's stylesheet already colours. Languages without a refiner are unchanged
 The usual shape (see `python.ts`): a stack of frames, one per open bracket, each knowing what it
 holds (parameters, call arguments, a type, …); a frame is pushed at an opening bracket with
 `close = partner[i]` and popped at the unit that closes it. Keep per-unit work small: the
-refiner's budget is a fraction of the exact tokenizing.
+refiner's budget is a fraction of the exact tokenizing. Code shared by several languages (`clike.ts`, `c.ts`, the
+engine) sees every language's objects: give them one shape (`complete()` in `clike.ts`).
 
 ## Adding a language
 

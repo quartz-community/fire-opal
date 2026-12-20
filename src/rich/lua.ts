@@ -31,7 +31,9 @@ const LEXICON: Lexicon = {
   ascii: asciiIdentifiers(),
   hash: false,
   // `--[[ … ]]` comments span lines; `--` ones don't (the engine tells them apart)
-  kind: (type) => (type === "comment" ? TokenKind.Space : TokenKind.Unit),
+  tokens: {
+    comment: TokenKind.Space,
+  },
 };
 
 const enum Role {

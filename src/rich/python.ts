@@ -37,7 +37,9 @@ const LEXICON: Lexicon = {
   ascii: asciiIdentifiers(),
   hash: false,
   // f-strings (`string-interpolation`) are one unit: their code isn't refined
-  kind: (type) => (type === "comment" ? TokenKind.LineSpace : TokenKind.Unit),
+  tokens: {
+    comment: TokenKind.LineSpace,
+  },
 };
 
 const enum Role {
