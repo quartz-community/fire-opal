@@ -15,7 +15,7 @@ import {
   releaseWasm,
   type Step,
 } from "./lib";
-import { type ScopeRules, up, withParameterUses } from "./scopes";
+import { type ScopeRules, withParameterUses } from "./scopes";
 
 const TAG = "v0.26.15";
 const SHA256 = "25c4c27e5bf60ccfae0b4dc7a986b3f18de59ebfb809259583f9fb7ca348669d";
