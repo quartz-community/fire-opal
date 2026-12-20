@@ -7,6 +7,7 @@ import { java } from "./java";
 import { javascript, typescript } from "./js";
 import { kotlin } from "./kotlin";
 import { python } from "./python";
+import { scala } from "./scala";
 import { swift } from "./swift";
 
 export const REFINERS: Record<string, Refiner> = {
@@ -19,5 +20,6 @@ export const REFINERS: Record<string, Refiner> = {
   typescript,
   tsx: typescript,
   python,
+  scala,
   swift,
 };
