@@ -190,9 +190,13 @@ Ruby:
 | calls: `f(x)`, `puts x`, `attr_reader :a`, `empty?`, `select { … }`                                              | `function`        | `--code-function` |
 | `.name`, `&.name`, `::name` (methods on a receiver; `function` with `(`)                                         | `property-access` | `--code-function` |
 | parameters (`def`, with or without parentheses, `def [](k)`, `def x.== o`; blocks' `\|a, b\|`; lambdas' `->(x)`) | `parameter`       | `--code-property` |
+| parameters' uses: in the method, its blocks and lambdas, and `#{…}`; a block's or lambda's in its body           | `parameter`       | `--code-property` |
 
-A call without parentheses needs an argument on its line (`puts x`, not a bare `x`); locals and
-hash keys stay plain, and `#{…}` interpolations are refined as code.
+A call without parentheses needs an argument on its line (`puts x`, not a bare `x`); a name that
+is a parameter in scope is the parameter, not a call (`x -1`, `x [1]`; but `x(1)`, `x y`,
+`x { … }` call). `def`, `class` and `module` see no parameters around them; a block's own
+parameters hide the names they share (its locals `|x; y|` too). Other locals and hash keys stay
+plain, and `#{…}` interpolations are refined as code.
 
 Lua (Prism already colours calls with parentheses or a table, `f(x)`, `t:m{…}`):
 
@@ -253,9 +257,9 @@ JavaScript and TypeScript):
 
 | Rich tokens add | Languages                                                     |
 | --------------- | ------------------------------------------------------------- |
-| under 10%       | JavaScript 9%, JSX 8%, Java 7%, Kotlin 8%, Ruby 9%, PHP 2%    |
+| under 10%       | JavaScript 9%, JSX 8%, Java 7%, Kotlin 8%, PHP 2%             |
 | 10–20%          | TypeScript 14%, TSX 10%, C# 10%, Swift 17%, C++ 17%, Rust 17% |
-| 20–30%          | Go 22%, Lua 26%                                               |
+| 20–30%          | Go 22%, Lua 26%, Ruby 23%                                     |
 | 30–45%          | C 33%, Dart 34%, Python 37%, Scala 41%                        |
 
 ## Speed
