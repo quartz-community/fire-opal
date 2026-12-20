@@ -215,6 +215,7 @@ const language: OracleLanguage = {
     selector: 0.95,
     "field decl": 0.95,
     "parameter decl": 0.95,
+    "parameter use": 0.99,
     "literal key": 0.95,
     other: 0.99,
   },

@@ -35,13 +35,13 @@ var x, y T = 1, 2
 func (s *Server) Handle(w h.ResponseWriter, r *h.Request, opts ...Option) (n int, err error) {
     s:parameter  Server:class-name  w:parameter  h:class-name  ResponseWriter:class-name  r:parameter  h:class-name  Request:class-name  opts:parameter  Option:class-name  n:parameter  err:parameter
 	p := Point{X: 1, Y: s.cfg.Scale}
-    Point:class-name  X:property  Y:property  cfg:property-access  Scale:property-access
+    Point:class-name  X:property  Y:property  s:parameter  cfg:property-access  Scale:property-access
 	q := []Point{{X: 1}, {Y: 2}}
     Point:class-name  X:property  Y:property
 	c := &config.Options{Name: "x", Timeout: time.Second}
     config:class-name  Options:class-name  Name:property  Timeout:property  Second:property-access
 	if v, ok := r.Body.(io.Closer); ok && v != nil {
-    Body:property-access  io:class-name  Closer:class-name
+    r:parameter  Body:property-access  io:class-name  Closer:class-name
 	case *Point, Circle:
     Point:class-name  Circle:class-name
 		fmt.Println(t.X)
@@ -51,11 +51,13 @@ func (s *Server) Handle(w h.ResponseWriter, r *h.Request, opts ...Option) (n int
 	ch := make(chan Event, 10)
     Event:class-name
 	done := func(a int) bool { return a > 0 }
-    a:parameter
+    a:parameter  a:parameter
 func Map[T, U any](xs []T, f func(T) U) []U {
     Map:function  T:class-name  U:class-name  any:class-name  xs:parameter  T:class-name  f:parameter  T:class-name  U:class-name  U:class-name
 	out := make([]U, 0, len(xs))
-    U:class-name
+    U:class-name  xs:parameter
+	for _, x := range xs {
+    xs:parameter
 func TestArea(t *testing.T) {
     t:parameter  testing:class-name  T:class-name
 		name string
@@ -67,6 +69,8 @@ func TestArea(t *testing.T) {
 		{name: "unit", in: Point{X: 1}, want: 1},
     name:property  in:property  Point:class-name  X:property  want:property
 		t.Run(tc.name, func(t *testing.T) {
-    name:property-access  t:parameter  testing:class-name  T:class-name
+    t:parameter  name:property-access  t:parameter  testing:class-name  T:class-name
 			if got := tc.in.Area(); got != tc.want {
     in:property-access  want:property-access
+				t.Errorf("got %v", got)
+    t:parameter

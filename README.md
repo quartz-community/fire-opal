@@ -164,11 +164,16 @@ Go:
 | types: in signatures, fields, `var`/`const`/`type`, `[]T`, `map[K]V`, `chan T`, `pkg.T` | `class-name`      | `--code-function` |
 | type parameters and constraints (`[T any]`), type assertions, type switch cases         | `class-name`      | `--code-function` |
 | parameters, results and receivers (grouped `a, b int`, variadic `...T`)                 | `parameter`       | `--code-property` |
+| parameters', results' and receivers' uses in the function's body and its closures       | `parameter`       | `--code-property` |
 | struct fields, and the keys of composite literals (`Point{X: 1}`)                       | `property`        | `--code-property` |
 | `.field` that isn't called                                                              | `property-access` | `--code-function` |
 
 Map keys, array indexes, labels, imports, strings and struct tags are left alone; a package or
-variable before `.` in an expression stays plain.
+variable before `.` in an expression stays plain. A parameter's use follows Go's scopes: `:=`
+in the function body's top level reuses a parameter (`x, err := f()` assigns `err`), in a nested
+block, an `if`/`for`/`switch` header or a `case` it declares a new name that hides it (after its
+statement: in `x := x + 1` the right side is the parameter), as do `var` and `const`. A function
+type's or an interface method's parameters name nothing.
 
 Rust (Prism already colours capitalised names, calls, paths, macros and lifetimes):
 
