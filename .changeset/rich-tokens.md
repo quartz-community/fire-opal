@@ -7,3 +7,5 @@ Rich tokens: `tokens: "rich"` (in `tokenizerFor`, `rehypeOpal` and `highlightEle
 Java gets rich tokens: parameters (methods, constructors, records, lambdas, `catch`) and annotation arguments (`parameter`), fields and enum constants (`property`), field access (`property-access`), lowercase types and casts' types (`class-name`).
 
 C# gets rich tokens: parameters (`out`/`ref`/`params`, lambdas, delegates, indexers, `catch`), fields, properties, events, enum members, object initializers' members and tuple element names (`property`), member access (`property-access`), casts' types (`class-name`).
+
+Kotlin gets rich tokens: types (`class-name`: annotations, generics, `as`/`is`, receivers, supertypes, class names), parameters, named arguments and lambda parameters (`parameter`), class properties and enum entries (`property`), member access (`property-access`) and generic and trailing-lambda calls (`function`).
