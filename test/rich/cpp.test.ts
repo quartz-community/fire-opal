@@ -70,6 +70,8 @@ const RICH_PIECES = [
   "namespace n {",
   "Foo f(a, b);",
   "a < b > c;",
+  "Vec<D> v = ",
+  "Foo& r = ",
   "a < b && c > d",
   "T&& ",
   "...",
@@ -195,8 +197,20 @@ describe("C++ refinements", () => {
       "vector:class-name",
     ]);
   });
+  it("declarations with an initializer: templates, references", () => {
+    expect(cpp("Vec<D> v = w; Small<T, 2> xs{1}; ImGuiIO& io = Get(); Box<T> *p = q;")).toEqual([
+      "Vec:class-name",
+      "D:class-name",
+      "Small:class-name",
+      "T:class-name",
+      "ImGuiIO:class-name",
+      "Box:class-name",
+      "T:class-name",
+    ]);
+  });
   it("leaves alone: comparisons, direct initialization, range-for, locals, namespaces", () => {
     expect(cpp("a < b > c; x = a < b && c > d; if (i < n && j > m) {}")).toEqual([]);
+    expect(cpp("a < b > c == d; a & b; x & y == z;")).toEqual([]);
     expect(cpp("int x(5); Foo f(a, b); std::string t(10, 'x');")).toEqual([
       "Foo:class-name",
       "std:class-name",

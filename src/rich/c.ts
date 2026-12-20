@@ -907,10 +907,12 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       return i;
     }
     if (cpp && isOp(next, "<")) {
-      // `vector<int> v;` (`a < b > c;` compares)
+      // `vector<int> v;` (`a < b > c;` compares); `Vec<D> v = x;`, `Vec<D> v{x}`, `A<B> &r = x`
+      // declare (`(a < b > c) = x` assigns to no lvalue)
+      const end = templateClose(i + 1, false);
       const c = template(
         i,
-        scoped || known(u) || f.spec,
+        scoped || known(u) || f.spec || (end >= 0 && initialized(end + 1)),
         (a) => a !== undefined && (a.kind === ID || isFunction(a) || isPointer(a) || isScope(a)),
       );
       if (c >= 0) {
@@ -949,8 +951,8 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
   }
 
   /**
-   * `Foo *p = …`, `Foo *f(int a)`, `Foo **f(…) {`: from the `*` at `k`, a declaration (`a * b;`
-   * stays ambiguous).
+   * `Foo *p = …`, `Foo *f(int a)`, `Foo **f(…) {`, C++'s `Foo &r = …`: from the `*` at `k`, a
+   * declaration (`a * b;` stays ambiguous; `a * b = c` assigns to no lvalue).
    */
   function pointerDeclaration(k: number): boolean {
     let m = k;
@@ -958,10 +960,23 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     const target = units[m];
     if (target === undefined) return false;
     if (cpp && isKeyword(target, "operator")) return true; // `T& operator=(`
-    if (target.kind === ID) return isOp(units[m + 1], "=") && !isOp(units[k], "&");
+    if (target.kind === ID) return isOp(units[m + 1], "=") && (cpp || !isOp(units[k], "&"));
     if (!isFunction(target) || !isPunct(units[m + 1], "(")) return false;
     const c = partner[m + 1]!;
     return c >= 0 && (isPunct(units[c + 1], "{") || declarative(m + 1));
+  }
+
+  /**
+   * C++'s `x = …`, `x{…}`, `*x = …`, `&x = …` at `k`: after a template's `>`, a declared variable
+   * with its initializer (an expression can't assign to `a < b > x`).
+   */
+  function initialized(k: number): boolean {
+    let m = k;
+    while (m < k + 4 && (isPointer(units[m]) || isKeyword(units[m], "const"))) m++;
+    const target = units[m];
+    if (target === undefined || target.kind !== ID) return false;
+    const after = units[m + 1];
+    return isOp(after, "=") || (isPunct(after, "{") && m === k);
   }
 
   function keyword(i: number, u: Unit, f: Frame, next: Unit | undefined): number {

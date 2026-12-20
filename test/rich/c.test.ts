@@ -149,6 +149,8 @@ describe("C refinements", () => {
   });
   it("leaves alone: products, expressions in parentheses, ternaries, labels, cases, locals", () => {
     expect(c("a * b; a & b; x = a * b;")).toEqual([]);
+    // (no references in C: `a & b = c` is no declaration)
+    expect(c("a & b = c;")).toEqual([]);
     expect(c("w = (a) - b; v = (a) * b; u = (f)(x); r = (int) q; t = (a) + (b);")).toEqual([]);
     expect(c("x = c ? a : b;")).toEqual([]);
     expect(c("switch (x) { case FOO: break; default: goto out; }\nout: return;")).toEqual([]);

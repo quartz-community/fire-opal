@@ -210,11 +210,12 @@ types and C++'s base classes):
 | struct and union fields (bit fields too), enum constants, designators (`{ .x = 1 }`)    | `property`        | `--code-property` |
 | `.x`, `->x` that isn't called                                                           | `property-access` | `--code-function` |
 | C++: scopes (`std::`), template arguments, `using X = T`, `-> T`, `new T`               | `class-name`      | `--code-function` |
+| C++: declarations with an initializer: `Vec<T> v = x;`, `Vec<T> v{x}`, `Foo &r = x;`    | `class-name`      | `--code-function` |
 | C++: lambdas', operators', constructors' and templates' (`int N`) parameters            | `parameter`       | `--code-property` |
 | C++: class members (after `public:` too), brace member initializers (`: x_{v}`)         | `property`        | `--code-property` |
 
 What C leaves ambiguous stays plain: `a * b;`, `a & b;` and C++'s `a < b > c;` (a declaration or
-an expression), C++'s `Foo x(a, b)` (a variable's initializer or a function's parameters),
+an expression; with `= x` after them, only a declaration), C++'s `Foo x(a, b)` (a variable's initializer or a function's parameters),
 `(a) - b`, `(a) * b`, `(f)(x)` (a cast or an expression), unnamed parameters (`f(Foo, Bar)`),
 unless the name is a known type: declared in the same code block (`typedef`, `struct`, used as a
 type, a template's parameter) or a standard one (`FILE`, `std::string`, `std::vector`). Locals,
