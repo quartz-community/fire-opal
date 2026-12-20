@@ -48,10 +48,10 @@ Each `<code class="language-…">` inside a `<pre>` whose language Obsidian's Pr
 its names, case-insensitive, also `lang-…`) gets Prism's `<span class="token …">` markup; other
 blocks are left as they are, as Obsidian leaves them.
 
-| Option       | Type                     | Default      | Description                                                                                                                                |
-| ------------ | ------------------------ | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).         |
-| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX and Python. |
+| Option       | Type                     | Default      | Description                                                                                                                                    |
+| ------------ | ------------------------ | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).             |
+| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX, Python and Go. |
 
 ### Colours
 
@@ -83,7 +83,8 @@ for that language; `tokenize(text, grammar)` runs a grammar alone, and `grammarF
 Obsidian's tokens are the default, and stay exactly Prism's and Obsidian's (the parity tests hold
 them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as plain text, in
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
-tokens: **JavaScript, TypeScript, JSX, TSX** and **Python**; the others are unchanged in rich mode.
+tokens: **JavaScript, TypeScript, JSX, TSX**, **Python** and **Go**; the others are unchanged in rich
+mode.
 
 JavaScript, TypeScript, JSX and TSX:
 
@@ -109,6 +110,19 @@ Python:
 Import statements, strings and f-strings are left alone; a name Prism already colours (a
 builtin such as `int` or `len`, a keyword, a decorator) stays as it is.
 
+Go:
+
+| What                                                                                    | Token             | Colour            |
+| --------------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| types: in signatures, fields, `var`/`const`/`type`, `[]T`, `map[K]V`, `chan T`, `pkg.T` | `class-name`      | `--code-function` |
+| type parameters and constraints (`[T any]`), type assertions, type switch cases         | `class-name`      | `--code-function` |
+| parameters, results and receivers (grouped `a, b int`, variadic `...T`)                 | `parameter`       | `--code-property` |
+| struct fields, and the keys of composite literals (`Point{X: 1}`)                       | `property`        | `--code-property` |
+| `.field` that isn't called                                                              | `property-access` | `--code-function` |
+
+Map keys, array indexes, labels, imports, strings and struct tags are left alone; a package or
+variable before `.` in an expression stays plain.
+
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });
 ```
@@ -121,7 +135,7 @@ They are found in one linear pass over the tokens with a stack of brackets (para
 literal, class or interface body, type), so they cost about a tenth of the tokenizing time in
 JavaScript and TypeScript, and about a quarter in Python (whose tokenizing is six times faster).
 `npm run oracle:rich` scores them against the TypeScript compiler's classification and, for
-Python, tree-sitter's syntax tree (dev only). Adding a language: `src/rich/README.md`.
+Python and Go, tree-sitter's syntax tree (dev only). Adding a language: `src/rich/README.md`.
 
 ## Speed
 
