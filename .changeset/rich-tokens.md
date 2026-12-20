@@ -19,3 +19,9 @@ Lua gets rich tokens: parameters (`parameter`), field reads (`property-access`),
 PHP gets rich tokens: the class before `::` and every interface after `implements` (`class-name`), and named arguments (`parameter`).
 
 Ruby gets rich tokens: constants (`class-name`: `Foo::Bar`, base classes, rescued classes), calls with and without parentheses (`function`), methods on a receiver (`property-access`), and method, block and lambda parameters (`parameter`).
+
+Swift gets rich tokens: parameters and argument labels (`func f(_ a: T, to b: U)`, `init`, `subscript`), labelled arguments in calls and subscripts, closure parameters (`{ [weak self] a, b in }`) (`parameter`), a type's `let`/`var` members and enum cases (`property`), member access and implicit members (`.red`) (`property-access`), and trailing-closure and generic calls (`function`); conditions (`if x {`) call no trailing closure.
+
+Dart gets rich tokens: lowercase types (`int`, `double`, also before a function's name and after `as`/`is`) (`class-name`), parameters, named, optional and field-initialising parameters (`{required int a, this.x}`), named arguments and lambda parameters (`parameter`), fields, getters and enum values (`property`), member access and cascades (`..x`) (`property-access`), and generic calls (`function`).
+
+Scala gets rich tokens: types (`class-name`: after `:`, in `[…]`, `new T`, `extends`/`with`, `type X =`, case patterns' types and extractors), `def` names, calls and generic calls (`function`), parameters (all parameter lists, `implicit`/`using`), named arguments and lambda parameters (`parameter`), `val`/`var` members of classes, objects and traits and Scala 3 enum cases (`property`), and member access (`property-access`); infix calls (`xs map f`) and packages stay plain.
