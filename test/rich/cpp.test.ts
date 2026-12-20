@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { corpus } from "../parity/corpus";
 import { PIECES } from "../parity/cpp-pieces";
-import { refined, richGrowth, supersetSuite } from "./helpers";
+import { params, refined, richGrowth, supersetSuite } from "./helpers";
 
 /** The parity pieces, and what the refiner looks at (C's and C++'s: scopes, templates, classes). */
 const RICH_PIECES = [
@@ -86,6 +86,18 @@ const RICH_PIECES = [
   ">",
   ">>",
   "::",
+  // parameters' uses: lambdas, captures, structured bindings, range-for, member initializers
+  "void f(int x) {",
+  "[x, &y, z = x](int k) { ",
+  "auto [a, b] = ",
+  "for (auto& [k, v] : m) ",
+  "Foo(int x) : x_(x), y_{x} {}",
+  "template <int N> ",
+  "static_assert(N > 0);",
+  ") HWY_ATTR {",
+  " x ",
+  "{",
+  "}",
 ];
 
 supersetSuite("cpp", RICH_PIECES, corpus("cpp"), 10000);
@@ -135,6 +147,8 @@ describe("C++ refinements", () => {
     expect(cpp("auto l = [&](int a, const auto& b) { return a + b.x; };")).toEqual([
       "a:parameter",
       "b:parameter",
+      "a:parameter",
+      "b:parameter",
       "x:property-access",
     ]);
     expect(cpp("auto f(int a) -> std::vector<T> { return {}; }")).toEqual([
@@ -163,6 +177,8 @@ describe("C++ refinements", () => {
     ).toEqual([
       "n:parameter",
       "size_:property",
+      "n:parameter",
+      "n:parameter",
       "size_:property",
       "cap:property",
       "std:class-name",
@@ -175,10 +191,13 @@ describe("C++ refinements", () => {
       cpp("Foo::Foo(int x) : a(x), b{x} {}\nvoid Foo::bar(const Foo& o) const { this->x = o.x; }"),
     ).toEqual([
       "x:parameter",
+      "x:parameter",
       "b:property",
+      "x:parameter",
       "Foo:class-name",
       "o:parameter",
       "x:property-access",
+      "o:parameter",
       "x:property-access",
     ]);
     // (Prism has `API_EXPORT` for the class's name)
@@ -270,6 +289,7 @@ describe("C++ refinements", () => {
       "function:class-name",
       "f:parameter",
       "f_:property",
+      "f:parameter",
     ]);
     expect(cpp("template <size_t N, enum alg A = alg::std> struct M {};")).toEqual([
       "size_t:class-name",
@@ -292,6 +312,45 @@ describe("C++ refinements", () => {
       cpp("auto f = [n, i{0}]() {}; void g() { Foo x{1}; } y = RGB{1}; z = a * B{1};"),
     ).toEqual(["Foo:class-name"]);
     expect(cpp("a * b; a * b, c; if (a < f(x) > b) {}")).toEqual([]);
+  });
+  it("parameters' uses: lambdas, captures, member initializers, `catch`, templates", () => {
+    const p = (code: string) => params("cpp", code);
+    expect(p("Foo::Foo(int x, int y) : x_(x), y_{y} { use(x); }")).toBe(
+      "Foo::Foo(int [x], int [y]) : x_([x]), y_{[y]} { use([x]); }",
+    );
+    expect(
+      p("void f(int v, int w) {\n  auto g = [v, &w, u = v](int k) { return u + v + k; };\n}"),
+    ).toBe(
+      "void f(int [v], int [w]) {\n  auto g = [[v], &[w], u = [v]](int [k]) { return u + [v] + [k]; };\n}",
+    );
+    // (an init-capture hides a parameter in the lambda's body)
+    expect(p("void f(int v) {\n  auto g = [v = v + 1]() { return v; };\n  v;\n}")).toBe(
+      "void f(int [v]) {\n  auto g = [v = [v] + 1]() { return v; };\n  [v];\n}",
+    );
+    expect(p("void f(int v) {\n  try {} catch (const E &e) { e.what(); v; }\n  e;\n}")).toBe(
+      "void f(int [v]) {\n  try {} catch (const E &[e]) { [e].what(); [v]; }\n  e;\n}",
+    );
+    expect(
+      p(
+        "template <int N> T f(T (&a)[N]) {\n  static_assert(N > 0);\n  return a[N - 1];\n}\nint g = N;",
+      ),
+    ).toBe(
+      "template <int [N]> T f(T (&[a])[[N]]) {\n  static_assert([N] > 0);\n  return [a][[N] - 1];\n}\nint g = N;",
+    );
+    expect(p("auto l = [&](auto v) HWY_ATTR { return v; };")).toBe(
+      "auto l = [&](auto [v]) HWY_ATTR { return [v]; };",
+    );
+  });
+  it("parameters' uses: hidden by range-for and structured bindings to their block's end", () => {
+    const p = (code: string) => params("cpp", code);
+    expect(
+      p("void f(int k, int v) {\n  for (auto& [k, w] : m) { k; }\n  auto [v, u] = p;\n  k + v;\n}"),
+    ).toBe(
+      "void f(int [k], int [v]) {\n  for (auto& [k, w] : m) { k; }\n  auto [v, u] = p;\n  [k] + v;\n}",
+    );
+    expect(p("void f(int x) {\n  for (auto x : xs) { x; }\n  x;\n}")).toBe(
+      "void f(int [x]) {\n  for (auto x : xs) { x; }\n  [x];\n}",
+    );
   });
   it("leaves alone: comparisons, direct initialization, range-for, locals, namespaces", () => {
     expect(cpp("a < b > c; x = a < b && c > d; if (i < n && j > m) {}")).toEqual([]);
@@ -317,5 +376,9 @@ describe("C++ rich tokens: linear time", () => {
     comparisons: "a < b && c > ",
     "brace values": "f(T{",
     "namespace macros": "NS_START { ",
+    "parameter uses": "void f(int a) { g(a); }\n",
+    "nested lambdas": "[&](int a) { [a](int b) { a + b + ",
+    "structured bindings": "void f(int a) { auto [a, b] = ",
+    templates: "template <int N> struct S { int x[N]; ",
   });
 });

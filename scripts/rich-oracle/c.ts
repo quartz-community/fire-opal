@@ -7,6 +7,7 @@
 // highlight query over the same tree is scored too, for comparison with an editor.
 //
 // C++ (scripts/rich-oracle/cpp.ts) uses the same labeller over tree-sitter-cpp's tree.
+import type { Tree } from "web-tree-sitter";
 import fs from "node:fs";
 import { corpus } from "../../test/parity/corpus";
 import {
@@ -240,6 +241,24 @@ export const SCOPES: ScopeRules = {
   ignore: (path) => up(path)!.type === "qualified_identifier",
 };
 
+/**
+ * In a file tree-sitter can't parse whole, the resolver leaves the names in an error alone (a
+ * parameter declared there binds nothing), and a declaration around an error may hold a function
+ * whose parameters it takes for a function type's (`M(…) T f(int a) {`: `f(int a)` a parameter of
+ * `M`'s): an "other" name that a name in an error or a parameter has is undecided (row
+ * "unresolved": no colour or the parameter's).
+ */
+function unresolved(tree: Tree, labels: Label[]): void {
+  const code = tree.rootNode.text;
+  const names = new Set<string>();
+  for (const e of tree.rootNode.descendantsOfType("ERROR"))
+    for (const id of e?.descendantsOfType("identifier") ?? []) if (id) names.add(id.text);
+  for (const l of labels) if (l.row === "parameter decl") names.add(code.slice(l.from, l.to));
+  for (const l of labels)
+    if (l.row === "other" && names.has(code.slice(l.from, l.to)))
+      [l.row, l.expect] = ["unresolved", [null, "property"]];
+}
+
 /** C++ in a C file (headers): tree-sitter-c can't label it. */
 const CPP = /::|\btemplate\s*<|\bnamespace\s|\bclass\s+\w+\s*[:{]/;
 
@@ -271,6 +290,7 @@ export function oracle(
       parse = (code) => {
         const tree = p.parse(code)!;
         const out = withParameterUses(tree, labelTree(tree, IDS, kind), SCOPES);
+        if (tree.rootNode.hasError) unresolved(tree, out);
         tree.delete();
         return out;
       };
@@ -295,6 +315,7 @@ export function oracle(
       "member init",
       "parameter decl",
       "parameter use",
+      "unresolved",
       "other member",
       "label",
       "variable decl",
@@ -304,6 +325,8 @@ export function oracle(
       "field access": 0.95,
       "field decl": 0.95,
       "parameter decl": 0.98,
+      // (its misses: parameters the refiner doesn't declare, `T A<B>::f(`, macro-made functions)
+      "parameter use": 0.985,
       designator: 0.95,
       label: 0.995,
       "variable decl": 0.995,

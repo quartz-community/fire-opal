@@ -19,15 +19,15 @@ static Node *node_new(int value, Node *next) {
     Node *n = malloc(sizeof(Node));
     Node:class-name  Node:class-name
     n->value = value;
-    value:property-access
+    value:property-access  value:parameter
     n->next = next;
-    next:property-access
+    next:property-access  next:parameter
     n->flags = 0;
     flags:property-access
 int list_sum(const Node *head) {
     Node:class-name  head:parameter
     for (const Node *p = head; p != NULL; p = p->next)
-    Node:class-name  next:property-access
+    Node:class-name  head:parameter  next:property-access
         total += p->value;
     value:property-access
 struct point { double x, y; };
@@ -37,10 +37,12 @@ static const struct point origin = { .x = 0.0, .y = 0.0 };
 double distance(struct point a, struct point b) {
     a:parameter  b:parameter
     double dx = a.x - b.x, dy = a.y - b.y;
-    x:property-access  x:property-access  y:property-access  y:property-access
+    a:parameter  x:property-access  b:parameter  x:property-access  a:parameter  y:property-access  b:parameter  y:property-access
 int main(int argc, char *argv[]) {
     argc:parameter  argv:parameter
     FILE *fp = fopen(argv[1], "r");
-    FILE:class-name
+    FILE:class-name  argv:parameter
     Node *list = NULL;
     Node:class-name
+    long count = (long) argc;
+    argc:parameter

@@ -200,9 +200,13 @@ Ruby:
 | calls: `f(x)`, `puts x`, `attr_reader :a`, `empty?`, `select { … }`                                              | `function`        | `--code-function` |
 | `.name`, `&.name`, `::name` (methods on a receiver; `function` with `(`)                                         | `property-access` | `--code-function` |
 | parameters (`def`, with or without parentheses, `def [](k)`, `def x.== o`; blocks' `\|a, b\|`; lambdas' `->(x)`) | `parameter`       | `--code-property` |
+| parameters' uses: in the method, its blocks and lambdas, and `#{…}`; a block's or lambda's in its body           | `parameter`       | `--code-property` |
 
-A call without parentheses needs an argument on its line (`puts x`, not a bare `x`); locals and
-hash keys stay plain, and `#{…}` interpolations are refined as code.
+A call without parentheses needs an argument on its line (`puts x`, not a bare `x`); a name that
+is a parameter in scope is the parameter, not a call (`x -1`, `x [1]`; but `x(1)`, `x y`,
+`x { … }` call). `def`, `class` and `module` see no parameters around them; a block's own
+parameters hide the names they share (its locals `|x; y|` too). Other locals and hash keys stay
+plain, and `#{…}` interpolations are refined as code.
 
 Lua (Prism already colours calls with parentheses or a table, `f(x)`, `t:m{…}`):
 
@@ -235,6 +239,7 @@ types and C++'s base classes):
 | types where only a type can be: `Foo x;`, `Foo *p = …;`, `Foo *a, *b;`, parameters, members, `typedef` | `class-name`      | `--code-function` |
 | casts' and `sizeof`'s types: `(Foo *) p`, `(Foo) x`, `sizeof(Foo *)`                                   | `class-name`      | `--code-function` |
 | parameters: definitions, prototypes, function pointers (`void (*cb)(int)`)                             | `parameter`       | `--code-property` |
+| parameters' uses in the body (C++: member initializers, lambdas, captures, `catch`)                    | `parameter`       | `--code-property` |
 | struct and union fields (bit fields too), enum constants, designators (`{ .x = 1 }`)                   | `property`        | `--code-property` |
 | `.x`, `->x` that isn't called                                                                          | `property-access` | `--code-function` |
 | C++: scopes (`std::`), template arguments, `using X = T`, `-> T`, `new T`                              | `class-name`      | `--code-function` |
@@ -251,6 +256,12 @@ type, a template's parameter) or a standard one (`FILE`, `std::string`, `std::ve
 labels, `case` labels, namespaces' names, macros' arguments and preprocessor lines stay plain;
 Prism's `function` for member initializers `: x(1)` stays. Macros standing for keywords keep the declarations around
 them: a namespace's (`NS_START {`), a calling convention (`T API f(`), `f() NOEXCEPT {`.
+A parameter's use needs the function's body: a prototype's and a function pointer's parameters
+(`void (*cb)(int x)`) have none, nor does a body whose `{` an `#if` arm leaves unpaired. A local
+of the same name hides it to the end of its block (a `for (int x …)` head's, C++'s range-for and
+`auto [a, b]` names to the end of the loop's body); C++'s template value parameters (`int N`) are
+visible in their declaration. Members (`s.x`, `S::x`), labels, `goto`'s target and macros' bodies
+stay plain.
 
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });
@@ -267,12 +278,12 @@ literal, class or interface body, type). What they add to the exact tokens' time
 tokenizing is fastest, 7–15 ms for C, Dart, Python, Lua and Scala against 43–64 ms for
 JavaScript and TypeScript):
 
-| Rich tokens add | Languages                                                     |
-| --------------- | ------------------------------------------------------------- |
-| under 10%       | JavaScript 9%, JSX 8%, Java 7%, Kotlin 8%, Ruby 9%, PHP 2%    |
-| 10–20%          | TypeScript 14%, TSX 10%, C# 10%, Swift 17%, C++ 17%, Rust 17% |
-| 20–30%          | Go 22%, Lua 26%                                               |
-| 30–45%          | C 33%, Dart 34%, Python 37%, Scala 41%                        |
+| Rich tokens add | Languages                                            |
+| --------------- | ---------------------------------------------------- |
+| under 10%       | JavaScript 9%, JSX 8%, Java 7%, Kotlin 8%, PHP 2%    |
+| 10–20%          | TypeScript 14%, TSX 10%, C# 10%, Swift 17%, Rust 17% |
+| 20–30%          | Go 22%, Lua 26%, Ruby 20%, C++ 21%                   |
+| 30–45%          | C 41%, Dart 34%, Python 37%, Scala 41%               |
 
 ## Speed
 

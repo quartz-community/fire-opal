@@ -2,6 +2,7 @@
 // for both, set by a dialect (`cpp` for what C++ adds):
 //
 //   int f(const char *s, Foo **p, int a[])   s, p, a: parameter;  Foo: class-name
+//   { return s[0] + a[1]; }                  s, a: parameter (uses: see "Parameter uses")
 //   void (*cb)(int), int (*fp)(int x)        cb, x: parameter (a function pointer's name and its)
 //   struct S { int x, *y; Foo z : 3; }       x, y, z: property;  Foo: class-name
 //   enum E { A, B = 2 }                      A, B: property
@@ -49,6 +50,7 @@ import {
   TokenKind,
   type Unit,
 } from "./engine";
+import { Scope } from "./scope";
 
 /** C or C++. */
 interface Dialect {
@@ -118,6 +120,27 @@ interface Frame {
   fnParams: number;
   /** Other: a cast's parentheses (a `{` after them is a compound literal). */
   cast: boolean;
+  /** A `{`: where the bindings made in it start (unwound at its end); -1 for other brackets. */
+  mark: number;
+  /**
+   * Parameters just bound (a parameter list closed here): where they start, for the body that
+   * takes them (`{`), or -1. Unwound when no body follows (`;`, `,`, `=`).
+   */
+  bound: number;
+  /** Params: the parameters' names, bound when the list closes (if `binds`). */
+  names: string[] | undefined;
+  /** Params: a definition's, a lambda's or a `catch`'s (not a function pointer's). */
+  binds: boolean;
+  /** A structured binding's `[a, b]` (C++'s `auto [a, b] = …`): the names are declared. */
+  binding: boolean;
+  /** A lambda's init-captures (`[y = x]`) that hide a parameter, for its body. */
+  captures: string[] | undefined;
+  /** A `for (…)`'s head: where its declarations' bindings start. */
+  loop: number;
+  /** After a `for (…)` that declared names: where they start, for the loop's `{` body to end. */
+  body: number;
+  /** A `template <int N>`'s value parameters: where they start (to the declaration's end). */
+  templ: number;
 }
 
 function frame(role: Role, close: number): Frame {
@@ -140,8 +163,35 @@ function frame(role: Role, close: number): Frame {
     newType: false,
     fnParams: -1,
     cast: false,
+    mark: -1,
+    bound: -1,
+    names: undefined,
+    binds: true,
+    binding: false,
+    captures: undefined,
+    loop: -1,
+    body: -1,
+    templ: -1,
   };
 }
+
+// ---- Parameter uses
+//
+// A name in a function's code that is one of its parameters gets `parameter`, as the declaration
+// does: in a definition's body (and its member initializers, `Foo(int x) : x_(x)`), a lambda's
+// (its captures `[x]` too), a `catch (E e)`'s. A parameter list's names are bound when it closes
+// and handed to the `{` that follows (with a partner: an `#if` arm may leave a brace unpaired);
+// `;`, `,`, `=` (a prototype, `= delete`) unwind them, as does any other bracket's end. A function
+// pointer's parameters (`void (*cb)(int x)`) bind nothing. A local declared with a parameter's
+// name hides it (from its name on) to the end of its block (a `for (int x …)` head's to the end of
+// the block around the loop: late, never a wrong colour); so do a structured binding's names
+// (`auto [a, b]`) and an init-capture's (`[x = y]`) in the lambda's body. Members (`s.x`, `p->x`,
+// `S::x`), designators, labels and `goto`'s target, class bodies, template parameters and
+// preprocessor lines (macros' bodies) stay plain; a macro declaring a local
+// (`list_for_each_entry(pos, …)`) is a call to the refiner.
+
+/** The names in scope (reused: one classify at a time). */
+const scope = new Scope();
 
 const isOp = (u: Unit | undefined, text: string): boolean =>
   u !== undefined && u.kind === TOKEN && u.type === "operator" && u.text === text;
@@ -243,6 +293,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
   let closed: Frame | undefined;
   /** `templateClose`: the arguments can only be types (a keyword, `::`, `*>`, a nested `<`). */
   let evidence = false;
+  scope.clear();
 
   const set = (u: Unit, cls: string): void => {
     if (!glued(u, host)) u.cls = cls;
@@ -366,8 +417,11 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     }
   };
 
-  /** `template <typename T, int N = 3>` from `i` (`<`) to `c`: T: class-name;  N: parameter. */
-  const templateParameters = (i: number, c: number): void => {
+  /**
+   * `template <typename T, int N = 3>` from `i` (`<`) to `c`: T: class-name;  N: parameter. The
+   * value parameters' names go to `names`.
+   */
+  const templateParameters = (i: number, c: number, names: string[]): void => {
     let depth = 0;
     let typed = false;
     let value = false;
@@ -411,6 +465,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         typed = true;
       } else if (typed && (isText(next, ",") || k + 1 === c || isOp(next, "="))) {
         set(u, "parameter");
+        if (u.cls !== undefined && depth === 1) names.push(name(u));
       }
     }
   };
@@ -572,6 +627,13 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
 
   /** Resets a statement's (a member's) state at its end. */
   const reset = (f: Frame): void => {
+    unbind(f);
+    if (f.templ >= 0) {
+      scope.unwind(f.templ);
+      f.templ = -1;
+    }
+    f.captures = undefined;
+    f.body = -1;
     f.start = true;
     f.decl = 0;
     f.spec = false;
@@ -586,6 +648,26 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     f.newType = false;
   };
 
+  /** Unwinds the parameters bound in `f` that no body took. */
+  function unbind(f: Frame): void {
+    if (f.bound >= 0) {
+      scope.unwind(f.bound);
+      f.bound = -1;
+    }
+  }
+  /** A local's declaration: hides a visible parameter of its name. */
+  function hide(u: Unit): void {
+    if (scope.size === 0) return;
+    const b = scope.lookup(u, host);
+    if (b !== undefined) scope.bind(name(u), false, 0);
+  }
+  /** A plain name in code: a parameter's use, if one is visible (not `::x`, `goto x`). */
+  function use(u: Unit): void {
+    if (scope.size === 0 || u.cls !== undefined || isScope(prev) || isKeyword(prev, "goto")) return;
+    const b = scope.lookup(u, host);
+    if (b !== undefined && b.param) set(u, "parameter");
+  }
+
   for (let i = 0; i < n; i++) {
     const u = units[i]!;
     const f = stack[stack.length - 1]!;
@@ -598,10 +680,28 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     if (u.kind === TOKEN && u.type === "punctuation" && (t === ")" || t === "]" || t === "}")) {
       if (partner[i]! >= 0 && stack.length > 1) {
         let popped: Frame;
-        do popped = stack.pop()!;
-        while (popped.close !== i && stack.length > 1);
+        do {
+          popped = stack.pop()!;
+          unbind(popped);
+          if (popped.mark >= 0) scope.unwind(popped.mark);
+        } while (popped.close !== i && stack.length > 1);
         const parent = stack[stack.length - 1]!;
         closed = popped;
+        if (
+          popped.close === i &&
+          popped.role === Role.Params &&
+          popped.binds &&
+          popped.names !== undefined &&
+          parent.role !== Role.Params
+        ) {
+          // a parameter list: its names are visible from here, for the body that follows
+          unbind(parent);
+          parent.bound = scope.mark;
+          for (const p of popped.names) scope.bind(p, true, 0);
+        }
+        // a `for (int x …)`'s names: to the end of its `{` body (else of the block around it)
+        if (popped.close === i && popped.loop >= 0 && scope.mark > popped.loop)
+          parent.body = popped.loop;
         if (t === "}") {
           if (popped.role === Role.ClassBody || popped.role === Role.EnumBody) {
             // `struct {…} s;`: a name may follow
@@ -662,6 +762,10 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
 
   // ---- identifiers
   function ident(i: number, u: Unit, f: Frame, next: Unit | undefined): number {
+    if (f.binding) {
+      hide(u); // `auto [a, b]`
+      return i;
+    }
     const dotted = (isText(prev, ".") && !isText(prev2, ".")) || (isOp(prev, "->") && !f.trailing);
     const scoped = isScope(prev);
     f.afterParams = false;
@@ -756,6 +860,20 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     f.start = false;
     if (
       cpp &&
+      f.role === Role.Other &&
+      isOp(next, "=") &&
+      (isPunct(prev, "[") || isPunct(prev, ",") || isOp(prev, "&")) &&
+      units[partner[f.close] ?? -1]?.flag === true
+    ) {
+      // a lambda's init-capture (`[y = x]`): a name of its body's
+      if (scope.size > 0 && scope.lookup(u, host) !== undefined) {
+        const around = stack[stack.length - 2];
+        if (around !== undefined) (around.captures ??= []).push(name(u));
+      }
+      return i;
+    }
+    if (
+      cpp &&
       isPunct(next, "{") &&
       // (`[n, i{0}]`: a lambda's capture)
       !isPunct(units[f.close], "]") &&
@@ -780,6 +898,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         return c;
       }
     }
+    use(u);
     return i;
   }
 
@@ -808,6 +927,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         isKeyword(next, "__attribute__"))
     ) {
       set(u, "parameter");
+      if (u.cls !== undefined) (f.names ??= []).push(name(u));
       f.decl = 2;
     }
     return i;
@@ -933,6 +1053,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       )) {
         f.decl = 2;
         f.pending = undefined;
+        hide(u); // a local (`int x = …`): it hides a parameter `x`
       }
       return i;
     }
@@ -996,9 +1117,10 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         set(u, "class-name");
         declared.add(name(u));
         f.decl = 1;
-      }
+      } else use(u); // (`x * y;`, `x & 1;` where `x` is a parameter: an expression)
       return i;
     }
+    use(u);
     return i;
   }
 
@@ -1074,7 +1196,25 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     if (!AFTER_PARAMS.has(k)) f.afterParams = false;
     if (ATTRIBUTES.has(k) && isPunct(next, "(") && partner[i + 1]! > i) {
       // `__attribute__((…))`, `alignas(…)`: no part of the declaration
-      return partner[i + 1]!;
+      const c = partner[i + 1]!;
+      if (scope.size > 0 && (k === "static_assert" || k === "_Static_assert")) {
+        // (an assertion's condition is code: its parameters' uses)
+        for (let m = i + 2; m < c; m++) {
+          const x = units[m]!;
+          const before = units[m - 1]!;
+          if (
+            x.kind === ID &&
+            !isText(before, ".") &&
+            !isOp(before, "->") &&
+            !isScope(before) &&
+            !isPunct(units[m + 1], "(")
+          ) {
+            const b = scope.lookup(x, host);
+            if (b !== undefined && b.param) set(x, "parameter");
+          }
+        }
+      }
+      return c;
     }
     if (f.role === Role.Params) {
       if (f.decl === 0 && (d.types.has(k) || d.specifiers.has(k) || k === "typename")) f.decl = 1;
@@ -1122,7 +1262,13 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         // `template <…>`: the declaration starts after it
         const c = templateClose(i + 1, true);
         if (c >= 0) {
-          templateParameters(i + 1, c);
+          const names: string[] = [];
+          templateParameters(i + 1, c, names);
+          if (names.length) {
+            // visible to the end of the declaration it starts (its `;`, or its body's `}`)
+            if (f.templ < 0) f.templ = scope.mark;
+            for (const p of names) scope.bind(p, true, 0);
+          }
           return c;
         }
       }
@@ -1167,6 +1313,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     const p2 = prev2;
     let role = Role.Other;
     let isCast = false;
+    let binds = true;
     const holder = f.role === Role.Block || f.role === Role.ClassBody;
     f.newType = false;
     f.afterParams = false;
@@ -1180,6 +1327,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       // `(*f)(int a)`: a function pointer's parameters
       role = Role.Params;
       f.fnParams = -1;
+      binds = false;
     } else if (isKeyword(p, "catch")) {
       role = Role.Params;
     } else if (f.role === Role.Params && p === units[partner[f.close]!] && close + 1 === f.close) {
@@ -1187,6 +1335,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       role = Role.Params;
     } else if (isKeyword(p, "for")) {
       const fr = frame(Role.Block, close);
+      fr.loop = scope.mark;
       stack.push(fr);
       f.start = false;
       return i;
@@ -1216,8 +1365,10 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       // `int (*f)(int)`, `void (*cb)(int)`: a function pointer's name (Prism's `*_t` stays)
       const id = units[i + 2]!;
       if (id.kind === ID) {
-        if (f.role === Role.Params) set(id, "parameter");
-        else if (f.typedef) {
+        if (f.role === Role.Params) {
+          set(id, "parameter");
+          if (id.cls !== undefined) (f.names ??= []).push(name(id));
+        } else if (f.typedef) {
           set(id, "class-name");
           declared.add(name(id));
         } else if (f.role === Role.ClassBody) set(id, "property");
@@ -1272,6 +1423,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     }
     const fr = frame(role, close);
     fr.cast = isCast;
+    fr.binds = binds;
     stack.push(fr);
     f.start = false;
     return i;
@@ -1297,7 +1449,15 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     ) {
       units[i]!.flag = true; // a lambda's captures
     }
-    stack.push(frame(Role.Other, close));
+    const fr = frame(Role.Other, close);
+    if (
+      cpp &&
+      f.role === Role.Block &&
+      f.decl === 1 &&
+      (isKeyword(prev, "auto") || (isPointer(prev) && isKeyword(prev2, "auto")))
+    )
+      fr.binding = true; // `auto [a, b] = …`, `for (auto &[k, v] : m)`
+    stack.push(fr);
     if (f.role !== Role.Params) f.start = false;
     return i;
   }
@@ -1311,6 +1471,8 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     else if ((f.role === Role.Block || f.role === Role.ClassBody) && f.start) role = Role.Block;
     else if (isPunct(prev, ")")) role = justClosed?.cast ? Role.Init : Role.Block;
     else if (isPunct(prev, "]")) role = Role.Block;
+    else if (f.bound >= 0 && prev?.kind === ID && isMacro(name(prev)) && isPunct(prev2, ")"))
+      role = Role.Block; // `[](auto v) HWY_ATTR {`: a macro for an attribute
     else if (isKeyword(prev) && (AFTER_PARAMS.has(prev!.text) || prev!.text === "else"))
       role = Role.Block;
     else if (prev?.type === "string" && isKeyword(prev2, "extern")) role = Role.Block;
@@ -1318,6 +1480,22 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     else if (f.decl === 4 && prev?.kind === ID && isMacro(name(prev))) role = Role.Block; // `f(…) NOEXCEPT {`
     const fr = frame(role, close);
     if (role === Role.ClassBody) fr.name = f.head;
+    if (close >= 0) fr.mark = scope.mark;
+    if (f.bound >= 0) {
+      if (role === Role.Block && close >= 0 && !isKeyword(prev2, "extern")) {
+        // a function's (a lambda's, a `catch`'s) body: its parameters' scope
+        fr.mark = f.bound;
+        f.bound = -1;
+      } else if (!(role === Role.Init && f.init)) unbind(f);
+    }
+    if (f.body >= 0) {
+      if (role === Role.Block && close >= 0 && isPunct(prev, ")")) fr.mark = f.body;
+      f.body = -1;
+    }
+    if (f.captures !== undefined) {
+      if (role === Role.Block && close >= 0) for (const c of f.captures) scope.bind(c, false, 0);
+      f.captures = undefined;
+    }
     f.pending = undefined;
     f.header = false;
     f.trailing = false;
@@ -1405,6 +1583,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       return i;
     }
     if (t === ",") {
+      if (!f.init) unbind(f);
       if (f.role === Role.EnumBody) f.start = true;
       if (f.role === Role.Block || f.role === Role.ClassBody) {
         if (f.decl === 2 || f.decl === 3) f.decl = 1;
@@ -1414,6 +1593,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     }
     if (u.type === "operator") {
       if (t === "=") {
+        unbind(f); // `f(int x) = delete;`
         if (f.decl === 1 || f.decl === 2) f.decl = 3;
         if (f.using === 1) {
           f.using = 0;

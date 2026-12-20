@@ -178,6 +178,8 @@ const language: OracleLanguage = {
     method: 0.95,
     "parameter decl": 0.99,
     "block parameter": 0.95,
+    // (its misses: names after code Prism tokenizes differently, `'%d' % (i)` as a string)
+    "parameter use": 0.995,
     // names that aren't any of these keep Obsidian's colour (none): precision
     other: 0.99,
   },

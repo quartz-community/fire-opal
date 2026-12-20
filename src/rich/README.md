@@ -11,7 +11,7 @@ Obsidian's stylesheet already colours. Languages without a refiner are unchanged
 | `<family>.ts` | one refiner per language family: `js.ts` (JavaScript, TypeScript, JSX, TSX), `python.ts`, `go.ts`, `rust.ts`, `ruby.ts`, `php.ts`, `lua.ts` |
 | `clike.ts`    | one classifier for C-like languages, set by a `CLike` dialect: `java.ts`, `csharp.ts`, `kotlin.ts`, `swift.ts`, `dart.ts`, `scala.ts`       |
 | `c.ts`        | C and C++ (declarators, macros, templates: no `CLike` dialect), a `cpp` switch                                                              |
-| `scope.ts`    | names in scope, for parameters' uses (`js.ts`, `python.ts`, `lua.ts`, `go.ts`, `rust.ts`): bindings, a trail a scope's end unwinds          |
+| `scope.ts`    | names in scope, for parameters' uses (every refiner but PHP's: its variables are Prism tokens): bindings, a trail a scope's end unwinds     |
 | `index.ts`    | the public API (`RefinedToken`, `withoutRefinements`, `refinerFor`)                                                                         |
 
 ## Rules
@@ -65,6 +65,9 @@ no names around them (Rust's `fn`) gives each binding its function as `owner` an
 current one's; Go's `:=` reuses a name its own block has (`owner`: the block) and declares the
 others. `Scope.lookup`
 doesn't slice an identifier whose length and first character no binding has.
+
+Where keywords end scopes (`ruby.ts`), each `end` closes the last construct that takes one, so
+the refiner must know which do: a modifier (`x if y`) takes none, nor does a `while … do`'s `do`.
 
 The usual shape (see `python.ts`): a stack of frames, one per open bracket, each knowing what it
 holds (parameters, call arguments, a type, …); a frame is pushed at an opening bracket with
