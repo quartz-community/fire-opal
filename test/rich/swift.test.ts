@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { corpus } from "../parity/corpus";
 import { PIECES } from "../parity/swift-pieces";
-import { refined, richGrowth, supersetSuite } from "./helpers";
+import { params, refined, richGrowth, supersetSuite } from "./helpers";
 
 /** The parity pieces, and what the refiner looks at: declarations, labels, closures, conditions. */
 const RICH_PIECES = [
@@ -66,6 +66,16 @@ const RICH_PIECES = [
   " in ",
   "\n",
   "\n    ",
+  "a + b",
+  "$0 ",
+  "let a = a",
+  "if let a = a {",
+  "guard let a = a else {",
+  "for a in xs ",
+  "case .x(let a): ",
+  "set { newValue }",
+  '"\\(a)"',
+  "} ",
 ];
 
 supersetSuite("swift", RICH_PIECES, corpus("swift"), 10000);
@@ -114,11 +124,14 @@ describe("Swift refinements", () => {
       "map:function",
       "a:parameter",
       "b:parameter",
+      "a:parameter",
       "count:property-access",
       "filter:function",
+      "$0:parameter",
     ]);
     expect(sw("f { [weak self] (a: Int, _) -> Int in a }\nfoo<Int>(1)")).toEqual([
       "f:function",
+      "a:parameter",
       "a:parameter",
       "foo:function",
     ]);
@@ -150,6 +163,38 @@ describe("Swift refinements", () => {
   });
 });
 
+describe("Swift parameter uses", () => {
+  const p = (code: string) => params("swift", code);
+  it("the internal name (not the label), closures, `$0`, interpolations, accessors", () => {
+    expect(
+      p('func f(from start: Int, _ x: Int) -> Int {\n  return g(x: x, s: "\\(start)")\n}'),
+    ).toBe(
+      'func f([from] [start]: Int, _ [x]: Int) -> Int {\n  return g([x]: [x], [s]: "\\([start])")\n}',
+    );
+    expect(p("func f(n: Int) {\n  let z = xs.map { a in a + n }.filter { $0 > n }\n}\nn")).toBe(
+      "func f([n]: Int) {\n  let z = xs.map { [a] in [a] + [n] }.filter { [$0] > [n] }\n}\nn",
+    );
+    expect(
+      p("var p: Int {\n  get { q }\n  set { q = newValue }\n  didSet { log(oldValue) }\n}"),
+    ).toBe("var p: Int {\n  get { q }\n  set { q = [newValue] }\n  didSet { log([oldValue]) }\n}");
+    expect(p("init(a: Int) { self.a = a }")).toBe("init([a]: Int) { self.a = [a] }");
+  });
+  it("leaves alone: `if let`'s and `guard let`'s locals, loop and pattern variables", () => {
+    expect(p("func f(x: Int?) {\n  if let x = x { use(x) }\n  use(x)\n}")).toBe(
+      "func f([x]: Int?) {\n  if let x = [x] { use(x) }\n  use([x])\n}",
+    );
+    expect(p("func f(x: Int?) {\n  guard let x = x else { return use(x) }\n  use(x)\n}")).toBe(
+      "func f([x]: Int?) {\n  guard let x = [x] else { return use([x]) }\n  use(x)\n}",
+    );
+    expect(
+      p("func f(a: Int, b: E) {\n  let a = a + 1\n  use(a)\n  for b in bs { use(b) }\n}"),
+    ).toBe("func f([a]: Int, [b]: E) {\n  let a = [a] + 1\n  use(a)\n  for b in bs { use(b) }\n}");
+    expect(p("func f(y: Int) {\n  switch v { case .some(let y): use(y) }\n}")).toBe(
+      "func f([y]: Int) {\n  switch v { case .some(let y): use(y) }\n}",
+    );
+  });
+});
+
 describe("Swift rich tokens: linear time", () => {
   richGrowth("swift", {
     "nested parentheses": "f((a, ",
@@ -159,5 +204,8 @@ describe("Swift rich tokens: linear time", () => {
     generics: "f<A<B<",
     comparisons: "a < b && ",
     conditions: "if a { ",
+    "parameter uses": "func f(a: Int) {\n  a + a\n",
+    "if let": "func f(a: Int?) {\n  if let a = a { ",
+    "short arguments": "xs.map { $0 + ",
   });
 });

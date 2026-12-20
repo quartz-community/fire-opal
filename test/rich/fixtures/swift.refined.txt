@@ -9,7 +9,7 @@
     func distance(to other: Point) -> Double {
     to:parameter  other:parameter
         let dx = x - other.x, dy = y - other.y
-    x:property-access  y:property-access
+    other:parameter  x:property-access  other:parameter  y:property-access
     case circle, square
     circle:property  square:property
     private(set) var center: Point
@@ -23,23 +23,25 @@
     init(center: Point = .origin, radius r: Double) {
     center:parameter  origin:property-access  radius:parameter  r:parameter
         self.center = center
-    center:property-access
+    center:property-access  center:parameter
         self.radius = r
-    radius:property-access
+    radius:property-access  r:parameter
     convenience init?(_ json: [String: Any]) {
+    json:parameter
+        guard let r = json["radius"] as? Double else { return nil }
     json:parameter
         self.init(radius: r)
     radius:parameter
     class func unit() -> Circle { Circle(radius: 1) }
     radius:parameter
     static func < (lhs: Circle, rhs: Circle) -> Bool { lhs.radius < rhs.radius }
-    lhs:parameter  rhs:parameter  radius:property-access  radius:property-access
+    lhs:parameter  rhs:parameter  lhs:parameter  radius:property-access  rhs:parameter  radius:property-access
     func describe() -> String { "circle of \(area.rounded()) at \(center.x)" }
     x:property-access
 func largest<T: Shape>(_ shapes: [T], where keep: (T) -> Bool = { _ in true }) throws -> T? {
     shapes:parameter  keep:parameter
     let kept = shapes.filter { keep($0) }.sorted { a, b in a.area > b.area }
-    filter:function  sorted:function  a:parameter  b:parameter  area:property-access  area:property-access
+    shapes:parameter  filter:function  $0:parameter  sorted:function  a:parameter  b:parameter  a:parameter  area:property-access  b:parameter  area:property-access
     for shape in kept where shape.area > 0 {
     area:property-access
         if shape.area.isFinite { return shape }
@@ -51,10 +53,10 @@ func largest<T: Shape>(_ shapes: [T], where keep: (T) -> Bool = { _ in true }) t
     return kept.first
     first:property-access
 let circles = [1.0, 2.0].map { Circle(radius: $0) }
-    map:function  radius:parameter
+    map:function  radius:parameter  $0:parameter
 DispatchQueue.main.async { [weak self] in self?.reload(animated: true) }
     main:property-access  animated:parameter
 let total = circles.reduce(0) { (sum: Double, c: Circle) -> Double in sum + c.area }
-    sum:parameter  c:parameter  area:property-access
+    sum:parameter  c:parameter  sum:parameter  c:parameter  area:property-access
 let kind: Kind = .square
     square:property-access

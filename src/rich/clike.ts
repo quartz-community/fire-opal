@@ -38,6 +38,7 @@ import {
   TOKEN,
   TokenKind,
   tokenOf,
+  uncoloured,
   type Unit,
 } from "./engine";
 import { Scope } from "./scope";
@@ -190,6 +191,10 @@ export interface CLike {
   expressionCases?: boolean;
   /** `{ it + 1 }`: a lambda without parameters has `it` (Kotlin). */
   implicitIt?: boolean;
+  /** The token type of a closure's implicit parameters (Swift's `short-argument`, `$0`): `parameter`. */
+  shortArguments?: string;
+  /** `set { newValue }`, `willSet { newValue }`, `didSet { oldValue }`: an accessor's implicit parameter (Swift). */
+  accessorValues?: boolean;
   /**
    * `class C(x: Int) : B(x) { val y = x; init { f(x) } }`: a class's parameters are visible in its
    * header, its properties' initializers and `init` blocks, not in its functions and lambdas (Kotlin).
@@ -285,8 +290,8 @@ interface Frame {
   waiting: boolean;
   /** Params: its names are a function's or a lambda's, bound for the body after it. */
   binds: boolean;
-  /** `val x = x`: a local that hides a parameter from the statement's end ("" none). */
-  hide: string;
+  /** `val x = x`, `if let a = a, b = b`: locals that hide parameters from the statement's end. */
+  hide: string[] | null;
   /** A function's body or a lambda (`initializerParameters`: a class's parameters aren't seen in it). */
   fn: boolean;
   /** `initializerParameters`: the class whose parameters it binds (its header) or waits with (0 none). */
@@ -349,7 +354,7 @@ function frame(role: Role, close: number, type = Type.None): Frame {
     bound: -1,
     waiting: false,
     binds: role === Role.Params,
-    hide: "",
+    hide: null,
     fn: false,
     classId: 0,
   };
@@ -476,6 +481,8 @@ function complete(d: CLike): CLike {
     expressionCases: d.expressionCases,
     implicitIt: d.implicitIt,
     initializerParameters: d.initializerParameters,
+    accessorValues: d.accessorValues,
+    shortArguments: d.shortArguments,
   } satisfies Record<keyof CLike, unknown>;
 }
 
@@ -635,6 +642,8 @@ function classify(
   const stack: Frame[] = [frame(Role.Block, -1)];
   /** Function bodies and lambdas open (`initializerParameters`). */
   let fns = 0;
+  /** The frame whose statement is a `guard` (its `let x` hides from the statement's end, not in its `{`). */
+  let guard: Frame | undefined;
   /** `initializerParameters`: each class's body (once open) and `fns` where it is, by its id. */
   const classBodies: Array<Frame | undefined> = [undefined];
   const classFns: number[] = [0];
@@ -919,10 +928,11 @@ function classify(
     }
     f.waiting = false;
     f.classId = 0;
-    if (f.hide !== "") {
-      scope.bind(f.hide, false, 0);
-      f.hide = "";
+    if (f.hide !== null) {
+      for (const name of f.hide) scope.bind(name, false, 0);
+      f.hide = null;
     }
+    if (guard === f) guard = undefined;
   };
   /** Hands the parameters visible now to the code streams inside a token. */
   const handOver = (t: Token): void => {
@@ -1114,7 +1124,11 @@ function classify(
       continue;
     }
 
-    if (uses && u.kind === TOKEN && u.text === "" && scope.size > 0) handOver(tokenOf(u, host));
+    if (uses && u.kind === TOKEN) {
+      if (u.text === "" && scope.size > 0) handOver(tokenOf(u, host));
+      // Swift's `$0`: a closure's parameter, a token Obsidian leaves uncoloured
+      else if (u.type === d.shortArguments && uncoloured(tokenOf(u, host))) u.cls = "parameter";
+    }
     if (u.kind === ID) identifier(i, u, f, next);
     else if (u.kind === TOKEN && u.type === "keyword") keyword(i, u, f, next);
     else if (isPunct(u, "(")) paren(i, f, justClosed);
@@ -1239,9 +1253,14 @@ function classify(
         // Scala's `val Some(x) = …`: an extractor
         if (capital(u)) cls = "class-name";
       } else if (f.role === Role.ClassBody) cls = "property";
-      else if (uses && scope.size > 0 && scope.lookup(u, host)?.param === true) {
-        // `val x = x`: the local hides the parameter after its declaration
-        f.hide = nameOf(u, host);
+      else if (uses && scope.size > 0) {
+        const b = scope.lookup(u, host);
+        // `val x = x`: the local hides the parameter after its declaration (in a pattern,
+        // `case .a(let x)`, for the rest of the parameter's scope)
+        if (b !== undefined && b.param) {
+          if (f.role === Role.Block) (f.hide ??= []).push(nameOf(u, host));
+          else b.param = false;
+        }
       }
       declared = true;
       f.decl = 2;
@@ -1447,7 +1466,12 @@ function classify(
     if (f.label && d.expressionCases !== true) {
       // `case int x`, `case var x`: a pattern's variable hides the parameter (to be sure, for the
       // rest of its scope)
-      if (!postfix && (typeEnd(i - 1) || prev?.kind === ID)) b.param = false;
+      if (
+        postfix
+          ? isKeyword(prev, "let") || isKeyword(prev, "var")
+          : typeEnd(i - 1) || prev?.kind === ID
+      )
+        b.param = false;
       return undefined;
     }
     if (f.role === Role.Params && f.state === 0) return undefined;
@@ -1459,7 +1483,11 @@ function classify(
       (prev!.text === "break" || prev!.text === "continue" || prev!.text === "goto")
     )
       return undefined;
-    if (postfix && isKeyword(next, "in") && isPunct(prev, "(") && isKeyword(units[i - 2], "for")) {
+    if (
+      postfix &&
+      isKeyword(next, "in") &&
+      (isKeyword(prev, "for") || (isPunct(prev, "(") && isKeyword(units[i - 2], "for")))
+    ) {
       // `for (x in xs)`: hides the parameter (for the rest of its scope, to be sure)
       b.param = false;
       return undefined;
@@ -1477,7 +1505,12 @@ function classify(
     if (!postfix && f.role === Role.Other && (isText(next, ",") || i + 1 === f.close)) {
       // `var (a, b) = r`: a pattern's variables
       const o = partner[f.close]!;
-      if (o > 0 && isKeyword(units[o - 1]) && d.typeKeywords.has(units[o - 1]!.text)) {
+      if (
+        o > 0 &&
+        isPunct(units[o], "(") &&
+        isKeyword(units[o - 1]) &&
+        d.typeKeywords.has(units[o - 1]!.text)
+      ) {
         b.param = false;
         return undefined;
       }
@@ -1611,7 +1644,10 @@ function classify(
       return;
     }
     f.start = false;
-    if ((is & CONDITION) !== 0 && f.role !== Role.Params) f.cond = true;
+    if ((is & CONDITION) !== 0 && f.role !== Role.Params) {
+      f.cond = true;
+      if (k === "guard") guard = f;
+    }
     if (
       f.role === Role.Params &&
       f.state === 0 &&
@@ -1900,6 +1936,7 @@ function classify(
     } else if (d.braceLambdas && braceLambdaAt(units, partner, i, d.lambdaArrow)) {
       role = Role.Params;
     }
+    const cond = f.cond;
     f.pending = undefined;
     f.header = 0;
     f.typeName = false;
@@ -1936,6 +1973,16 @@ function classify(
       scope.bind("it", true, 0);
       fr.fn = true;
     }
+    if (uses && f.hide !== null && cond && guard !== f) {
+      // `if let x = x {`: the local in the block
+      for (const name of f.hide) scope.bind(name, false, 0);
+      f.hide = null;
+    }
+    if (d.accessorValues === true && uses && isKeyword(prev)) {
+      const k = prev!.text;
+      if (k === "set" || k === "willSet") scope.bind("newValue", true, 0);
+      else if (k === "didSet") scope.bind("oldValue", true, 0);
+    }
     if (fr.fn && uses) fns++;
     // C#'s switch expressions (`=>`) and Kotlin's `when` start with an arm's pattern; Java's and
     // C#'s switch statements with `case`
@@ -1945,9 +1992,9 @@ function classify(
 
   function other(i: number, u: Unit, f: Frame, justClosed: Frame | undefined): void {
     const t = u.text;
-    if (uses && (f.bound >= 0 || f.hide !== "")) {
+    if (uses && (f.bound >= 0 || f.hide !== null)) {
       // the end of an expression body; its start (a function's parameters wait no more)
-      if (t === ";" || (t === "," && !f.waiting && f.hide === "")) release(f);
+      if (t === ";" || (t === "," && !f.waiting && f.hide === null)) release(f);
       else if (
         t === "=>" ||
         t === d.arrow ||
