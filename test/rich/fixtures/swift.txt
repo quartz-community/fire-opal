@@ -1,0 +1,65 @@
+import Foundation
+import SwiftUI
+
+protocol Shape {
+    var area: Double { get }
+    func describe() -> String
+}
+
+struct Point: Hashable, Codable {
+    let x: Double
+    var y: Double = 0
+    static let origin = Point(x: 0, y: 0)
+
+    func distance(to other: Point) -> Double {
+        let dx = x - other.x, dy = y - other.y
+        return (dx * dx + dy * dy).squareRoot()
+    }
+}
+
+enum Kind: Int, CaseIterable {
+    case circle, square
+    indirect case group([Kind])
+}
+
+final class Circle: Shape, Comparable {
+    private(set) var center: Point
+    let radius: Double
+    weak var delegate: ShapeDelegate?
+
+    var area: Double { .pi * radius * radius }
+
+    init(center: Point = .origin, radius r: Double) {
+        self.center = center
+        self.radius = r
+    }
+
+    convenience init?(_ json: [String: Any]) {
+        guard let r = json["radius"] as? Double else { return nil }
+        self.init(radius: r)
+    }
+
+    class func unit() -> Circle { Circle(radius: 1) }
+
+    static func < (lhs: Circle, rhs: Circle) -> Bool { lhs.radius < rhs.radius }
+
+    func describe() -> String { "circle of \(area.rounded()) at \(center.x)" }
+}
+
+func largest<T: Shape>(_ shapes: [T], where keep: (T) -> Bool = { _ in true }) throws -> T? {
+    let kept = shapes.filter { keep($0) }.sorted { a, b in a.area > b.area }
+    for shape in kept where shape.area > 0 {
+        if shape.area.isFinite { return shape }
+    }
+    switch kept.count {
+    case 0: return nil
+    case let n where n > 1: print("\(n) shapes", terminator: "")
+    default: break
+    }
+    return kept.first
+}
+
+let circles = [1.0, 2.0].map { Circle(radius: $0) }
+DispatchQueue.main.async { [weak self] in self?.reload(animated: true) }
+let total = circles.reduce(0) { (sum: Double, c: Circle) -> Double in sum + c.area }
+let kind: Kind = .square

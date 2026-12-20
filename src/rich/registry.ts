@@ -6,6 +6,7 @@ import { java } from "./java";
 import { javascript, typescript } from "./js";
 import { kotlin } from "./kotlin";
 import { python } from "./python";
+import { swift } from "./swift";
 
 export const REFINERS: Record<string, Refiner> = {
   csharp,
@@ -16,4 +17,5 @@ export const REFINERS: Record<string, Refiner> = {
   typescript,
   tsx: typescript,
   python,
+  swift,
 };

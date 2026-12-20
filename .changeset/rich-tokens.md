@@ -9,3 +9,5 @@ Java gets rich tokens: parameters (methods, constructors, records, lambdas, `cat
 C# gets rich tokens: parameters (`out`/`ref`/`params`, lambdas, delegates, indexers, `catch`), fields, properties, events, enum members, object initializers' members and tuple element names (`property`), member access (`property-access`), casts' types (`class-name`).
 
 Kotlin gets rich tokens: types (`class-name`: annotations, generics, `as`/`is`, receivers, supertypes, class names), parameters, named arguments and lambda parameters (`parameter`), class properties and enum entries (`property`), member access (`property-access`) and generic and trailing-lambda calls (`function`).
+
+Swift gets rich tokens: parameters and argument labels (`func f(_ a: T, to b: U)`, `init`, `subscript`), labelled arguments in calls and subscripts, closure parameters (`{ [weak self] a, b in }`) (`parameter`), a type's `let`/`var` members and enum cases (`property`), member access and implicit members (`.red`) (`property-access`), and trailing-closure and generic calls (`function`); conditions (`if x {`) call no trailing closure.
