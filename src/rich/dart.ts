@@ -7,6 +7,9 @@
 //   f(name: v), xs.forEach((x) { … }), (a) => …   name, x, a: parameter
 //   obj.field, obj?.field, obj..field = 1          field: property-access
 //   List<int>, <num>[], class A<T extends num>     int, num: class-name (in Prism's `generics`)
+//   class _A extends _B with _M implements int   _A, _B, _M, int: class-name (and `on _E`)
+//   int Function(String, int b) f                 int, String: class-name;  b, f: parameter
+//   operator []=(K k, V v), void set(K k), A._(x)  k, v, x: parameter;  get y => 1: y property
 //
 // Prism already has types with a capital letter (`class-name`), calls and declared functions
 // (`function`), generics, metadata and string interpolations (whose code is refined as code).
@@ -77,4 +80,7 @@ export const dart = clike({
   annotation: "metadata",
   accessors: new Set(["get", "set"]),
   typeArguments: "generics",
+  heritageKeywords: new Set(["extends", "with", "implements", "on"]),
+  functionTypes: true,
+  privateTypes: true,
 });

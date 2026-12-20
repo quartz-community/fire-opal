@@ -123,15 +123,15 @@ const language: OracleLanguage = {
   // the kinds Obsidian leaves plain and the refiner finds (declared types and functions are
   // mostly Prism's)
   thresholds: {
-    "type use": 0.95,
+    "type use": 0.99,
     "type argument": 0.95,
-    "getter or setter": 0.95,
+    "getter or setter": 0.99,
     call: 0.95,
     "member access": 0.95,
     cascade: 0.95,
-    "field decl": 0.95,
-    "parameter decl": 0.95,
-    "named argument": 0.95,
+    "field decl": 0.99,
+    "parameter decl": 0.99,
+    "named argument": 0.99,
     "enum constant": 0.95,
     other: 0.99,
   },

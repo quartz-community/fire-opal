@@ -125,6 +125,13 @@ describe("Java refinements", () => {
       "foo:class-name",
       "bar:class-name",
     ]);
+    // a lowercase generic type before a declared name
+    expect(java("class C { box<T> x; void f(box<T> y) {} }")).toEqual([
+      "box:class-name",
+      "x:property",
+      "box:class-name",
+      "y:parameter",
+    ]);
     // a comparison's (Prism's `generics` too)
     expect(java("f(a < b, c > d);")).toEqual([]);
   });

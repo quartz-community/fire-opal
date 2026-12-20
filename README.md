@@ -130,17 +130,18 @@ string templates and C#'s interpolated strings are refined as code.
 Swift, Dart and Scala (Prism has Swift's and Dart's capitalised types and calls; Scala's types and
 calls are the refiner's):
 
-| What                                                                                  | Token             | Colour            |
-| ------------------------------------------------------------------------------------- | ----------------- | ----------------- |
-| Scala's types: after `:`, in `[…]`, `new T`, `extends`/`with`, `type X =`, patterns   | `class-name`      | `--code-function` |
-| Dart's lowercase types (`int x`, `double f(`, `x as int`, `List<int>`)                | `class-name`      | `--code-function` |
-| parameters, Swift's argument labels (`_ a`, `to b`), closure and lambda parameters    | `parameter`       | `--code-property` |
-| Dart's named, optional and field parameters (`{required int a, this.x}`)              | `parameter`       | `--code-property` |
-| labelled and named arguments: `f(name: v)` (Swift, Dart), `f(name = v)` (Scala)       | `parameter`       | `--code-property` |
-| members: `let`/`var` in a Swift type, Dart's fields and getters, `val`/`var` in Scala | `property`        | `--code-property` |
-| enum cases (`case a, b`) and Dart's enum values                                       | `property`        | `--code-property` |
-| `.field`, `?.field`, Swift's `.member`, Dart's cascades (`..field`) not called        | `property-access` | `--code-function` |
-| calls Prism misses: trailing closures (`xs.map { }`), `f<T>()`, all of Scala's calls  | `function`        | `--code-function` |
+| What                                                                                    | Token             | Colour            |
+| --------------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| Scala's types: after `:`, in `[…]`, `new T`, `extends`/`with`, `type X =`, patterns     | `class-name`      | `--code-function` |
+| Dart's lowercase and private types (`int x`, `x as int`, `List<int>`, `extends _Base`)  | `class-name`      | `--code-function` |
+| Dart's function types: `int Function(String, int b)` (`String`, `int`; `b` a parameter) | `class-name`      | `--code-function` |
+| parameters, Swift's argument labels (`_ a`, `to b`), closure and lambda parameters      | `parameter`       | `--code-property` |
+| Dart's named, optional and field parameters (`{required int a, this.x}`)                | `parameter`       | `--code-property` |
+| labelled and named arguments: `f(name: v)` (Swift, Dart), `f(name = v)` (Scala)         | `parameter`       | `--code-property` |
+| members: `let`/`var` in a Swift type, Dart's fields and getters, `val`/`var` in Scala   | `property`        | `--code-property` |
+| enum cases (`case a, b`) and Dart's enum values                                         | `property`        | `--code-property` |
+| `.field`, `?.field`, Swift's `.member`, Dart's cascades (`..field`) not called          | `property-access` | `--code-function` |
+| calls Prism misses: trailing closures (`xs.map { }`), `f<T>()`, all of Scala's calls    | `function`        | `--code-function` |
 
 Swift's conditions (`if x {`, `for x in xs {`) call no trailing closure; Scala's infix calls
 (`xs map f`) and packages (`java.util`) stay plain, as do imports and case patterns' bindings.
