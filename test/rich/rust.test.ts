@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { corpus } from "../parity/corpus";
 import { PIECES } from "../parity/rust-pieces";
-import { refined, richGrowth, supersetSuite } from "./helpers";
+import { params, refined, richGrowth, supersetSuite } from "./helpers";
 
 /** The parity pieces, and what the refiner looks at: signatures, types, literals, closures. */
 const RICH_PIECES = [
@@ -58,6 +58,24 @@ const RICH_PIECES = [
   "_",
   "2b",
   "é",
+  "let x = x.trim();",
+  "let ",
+  "if let Some(x) = ",
+  "while let ",
+  " && ",
+  "match x {",
+  " => ",
+  " if ",
+  "for x in ",
+  " in ",
+  "|x| ",
+  "|x| {",
+  "|",
+  "x",
+  "fn g(x: u8) {",
+  "println!(",
+  "V3 { x, y }",
+  "else ",
   "éif",
 ];
 
@@ -89,6 +107,9 @@ describe("Rust refinements", () => {
       "c_int:class-name",
       "b:parameter",
       "c:parameter",
+      "a:parameter",
+      "b:parameter",
+      "v:parameter",
       "v:parameter",
       "len:property-access",
     ]);
@@ -116,6 +137,7 @@ describe("Rust refinements", () => {
       "a:parameter",
       "::pthread_attr_t:class-name",
       "::memchr:function",
+      "a:parameter",
     ]);
   });
   it("struct, union and enum fields; impl headers", () => {
@@ -162,6 +184,79 @@ describe("Rust refinements", () => {
   });
 });
 
+describe("Rust parameter uses", () => {
+  const p = (code: string) => params("rust", code);
+  it("in the function's body, its closures and macros' arguments", () => {
+    expect(
+      p(
+        'fn f(a: u8, b: &str) -> u8 {\n    let n = a + 1;\n    println!("{} {a}", b);\n    xs.iter().map(|x| x + a).sum()\n}\na',
+      ),
+    ).toBe(
+      'fn f([a]: u8, [b]: &str) -> u8 {\n    let n = [a] + 1;\n    println!("{} {a}", [b]);\n    xs.iter().map(|[x]| [x] + [a]).sum()\n}\na',
+    );
+    // closures' own parameters, Prism's and a closure Prism doesn't know (after `=>`)
+    expect(
+      p(
+        "fn f(o: Option<u8>) {\n    let g = |v, w| v + w;\n    match o { Some(_) => |x| x, None => |x| x };\n}",
+      ),
+    ).toBe(
+      "fn f([o]: Option<u8>) {\n    let g = |[v], [w]| [v] + [w];\n    match [o] { Some(_) => |[x]| [x], None => |[x]| [x] };\n}",
+    );
+  });
+  it("a `fn` is a gate: an inner `fn` sees none of its parameters", () => {
+    expect(p("fn f(a: u8) {\n    fn g(b: u8) -> u8 { a + b }\n    g(a)\n}")).toBe(
+      "fn f([a]: u8) {\n    fn g([b]: u8) -> u8 { a + [b] }\n    g([a])\n}",
+    );
+  });
+  it("`let` hides a parameter after its statement; its right side is still the parameter", () => {
+    expect(p("fn f(s: &str) {\n    let s = s.trim();\n    g(s)\n}")).toBe(
+      "fn f([s]: &str) {\n    let s = [s].trim();\n    g(s)\n}",
+    );
+    expect(
+      p(
+        "fn f(a: u8, b: u8) {\n    { let (a, mut b): (u8, u8) = (b, a); g(a, b); }\n    g(a, b)\n}",
+      ),
+    ).toBe(
+      "fn f([a]: u8, [b]: u8) {\n    { let (a, mut b): (u8, u8) = ([b], [a]); g(a, b); }\n    g([a], [b])\n}",
+    );
+    expect(p("fn f(p: P) {\n    let P { x, y: a } = p;\n    g(x, a, p)\n}")).toBe(
+      "fn f([p]: P) {\n    let P { x, y: a } = [p];\n    g(x, a, [p])\n}",
+    );
+  });
+  it("patterns: `if let`, `while let`, `match` arms (guards are uses), `for`", () => {
+    expect(
+      p("fn f(x: Option<u8>) {\n    if let Some(x) = x { g(x) } else { g(x) }\n    g(x)\n}"),
+    ).toBe(
+      "fn f([x]: Option<u8>) {\n    if let Some(x) = [x] { g(x) } else { g(x) }\n    g([x])\n}",
+    );
+    expect(p("fn f(it: I, v: u8) {\n    while let Some(v) = it.next() { g(v) }\n    g(v)\n}")).toBe(
+      "fn f([it]: I, [v]: u8) {\n    while let Some(v) = [it].next() { g(v) }\n    g([v])\n}",
+    );
+    expect(
+      p(
+        "fn f(o: Option<u8>, n: u8) -> u8 {\n    match o {\n        Some(n) if n > 0 => n,\n        Some(m) => { m + n }\n        None => n,\n    }\n}",
+      ),
+    ).toBe(
+      "fn f([o]: Option<u8>, [n]: u8) -> u8 {\n    match [o] {\n        Some(n) if n > 0 => n,\n        Some(m) => { m + [n] }\n        None => [n],\n    }\n}",
+    );
+    expect(p("fn f(xs: V, x: u8) {\n    for x in xs { g(x) }\n    g(x)\n}")).toBe(
+      "fn f([xs]: V, [x]: u8) {\n    for x in [xs] { g(x) }\n    g([x])\n}",
+    );
+  });
+  it("leaves alone: shorthand fields, paths, fields, function types' parameters", () => {
+    expect(p("fn f(x: u8, y: u8) -> V3 {\n    V3 { x, y: y }\n}")).toBe(
+      "fn f([x]: u8, [y]: u8) -> V3 {\n    V3 { x, y: [y] }\n}",
+    );
+    expect(p("fn f(a: u8, cb: fn(b: u8)) {\n    m::a; s.a; b\n}")).toBe(
+      "fn f([a]: u8, [cb]: fn([b]: u8)) {\n    m::a; s.a; b\n}",
+    );
+    // a trait method's declaration has no body
+    expect(p("trait T { fn f(a: u8); }\nfn g() { a }")).toBe(
+      "trait T { fn f([a]: u8); }\nfn g() { a }",
+    );
+  });
+});
+
 describe("Rust rich tokens: linear time", () => {
   richGrowth("rust", {
     "nested parentheses": "f(a, (b, ",
@@ -172,5 +267,10 @@ describe("Rust rich tokens: linear time", () => {
     structs: "struct S { pub a: c_int, b: Vec<u8> }\n",
     casts: "x as *mut libc::c_void as ",
     turbofish: "f::<Vec<",
+    "parameter uses": "fn f(a: u8, b: u8) {\n    let a = a + b;\n",
+    "match arms": "match x { Some(a) if a > 0 => ",
+    "closure bodies": "|a| |b| a + b, ",
+    "unknown closures": "=> |a, ",
+    patterns: "let (a, (b, ",
   });
 });

@@ -180,12 +180,17 @@ Rust (Prism already colours capitalised names, calls, paths, macros and lifetime
 | What                                                                                 | Token                    | Colour            |
 | ------------------------------------------------------------------------------------ | ------------------------ | ----------------- |
 | parameters of functions and closures, in patterns (`mut x`, `(a, b)`, `S { x, y }`)  | `parameter`              | `--code-property` |
+| parameters' uses in their function, its closures and macros' arguments (`f!(x)`)     | `parameter`              | `--code-property` |
 | struct, union and variant fields; struct literal and struct pattern fields (`x: 1`)  | `property`               | `--code-property` |
 | `.field` that isn't called                                                           | `property-access`        | `--code-function` |
 | lower-case types (`c_int`): after `:` and `->`, in aliases, casts, turbofish, `impl` | `class-name`             | `--code-function` |
 | the last name of a `crate::`/`super::`/`self::` path: a type, or a call              | `class-name`, `function` | `--code-function` |
 
 `use` declarations, `let` and `match` bindings and shorthand fields (`S { x }`) are left alone.
+A `fn` sees only its own parameters (not an outer `fn`'s); a closure sees those around it. A
+`let` hides a parameter after its statement (`let x = x.trim();`: the right side is the
+parameter), `if let`/`while let` in their blocks, a `match` arm's pattern in its guard and value,
+a `for` pattern in its body. Format strings stay as they are.
 
 Ruby:
 
