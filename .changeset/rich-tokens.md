@@ -9,3 +9,7 @@ Java gets rich tokens: parameters (methods, constructors, records, lambdas, `cat
 C# gets rich tokens: parameters (`out`/`ref`/`params`, lambdas, delegates, indexers, `catch`), fields, properties, events, enum members, object initializers' members and tuple element names (`property`), member access (`property-access`), casts' types (`class-name`).
 
 Kotlin gets rich tokens: types (`class-name`: annotations, generics, `as`/`is`, receivers, supertypes, class names), parameters, named arguments and lambda parameters (`parameter`), class properties and enum entries (`property`), member access (`property-access`) and generic and trailing-lambda calls (`function`).
+
+Go gets rich tokens: types (`class-name`: in signatures, fields, declarations, composite literals, type parameters, assertions and type switches), parameters, results and receivers (`parameter`), struct fields and composite-literal keys (`property`) and field reads (`property-access`).
+
+Rust gets rich tokens: parameters of functions and closures (`parameter`), struct, variant and struct-literal fields (`property`), field reads (`property-access`) and lower-case types such as `c_int` (`class-name`).

@@ -2,13 +2,16 @@
 // one line per language, its refiner in a module of its own (README.md here).
 import { csharp } from "./csharp";
 import type { Refiner } from "./engine";
+import { go } from "./go";
 import { java } from "./java";
 import { javascript, typescript } from "./js";
 import { kotlin } from "./kotlin";
 import { python } from "./python";
+import { rust } from "./rust";
 
 export const REFINERS: Record<string, Refiner> = {
   csharp,
+  go,
   java,
   javascript,
   jsx: javascript,
@@ -16,4 +19,5 @@ export const REFINERS: Record<string, Refiner> = {
   typescript,
   tsx: typescript,
   python,
+  rust,
 };
