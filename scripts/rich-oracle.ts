@@ -13,7 +13,7 @@
 // when one of its rows falls under the language's threshold.
 //
 // Usage: tsx scripts/rich-oracle.ts [--language python,typescript] [--no-tree-sitter]
-//        [--files a.py,b.py] [--misses "type use"]
+//        [--files a.py,b.py] [--misses "type use"] [--limit 40] [--where]
 import fs from "node:fs";
 import path from "node:path";
 import { tokenizerFor } from "../src/index";
@@ -37,7 +37,9 @@ async function score(oracle: OracleLanguage, args: string[]): Promise<boolean> {
     ...(!args.includes("--no-tree-sitter") && oracle.engines ? await oracle.engines() : {}),
   };
   const misses = option(args, "--misses");
+  const limit = Number(option(args, "--limit") ?? 40);
   const shown: string[] = [];
+  let missed = 0;
   const scores: Record<string, Record<string, [number, number]>> = {};
   // the identifiers Obsidian leaves plain: the only ones the rich mode may colour (it never
   // changes an exact token)
@@ -72,13 +74,16 @@ async function score(oracle: OracleLanguage, args: string[]): Promise<boolean> {
         else if (
           name === "rich" &&
           l.row === misses &&
-          shown.length < 40 &&
-          exact.slice(l.from, l.to).every((x) => x === null)
+          exact.slice(l.from, l.to).every((x) => x === null) &&
+          ++missed <= limit
         ) {
           const line = code
             .slice(code.lastIndexOf("\n", l.from) + 1, code.indexOf("\n", l.to) >>> 0)
             .trim();
-          shown.push(`${code.slice(l.from, l.to)} (${colour}): ${line.slice(0, 110)}`);
+          const where = args.includes("--where")
+            ? `${file}:${code.slice(0, l.from).split("\n").length}: `
+            : "";
+          shown.push(`${where}${code.slice(l.from, l.to)} (${colour}): ${line.slice(0, 110)}`);
         }
       }
     }
@@ -86,6 +91,7 @@ async function score(oracle: OracleLanguage, args: string[]): Promise<boolean> {
 
   console.log(`## ${oracle.name}\n`);
   if (shown.length) console.log(shown.join("\n") + "\n");
+  if (misses !== undefined) console.log(`${missed} reachable misses of "${misses}"\n`);
   const names = Object.keys(engines);
   console.log(`${inputs.length} files, ${total} identifiers labelled by ${oracle.reference}\n`);
   console.log(`| kind (n) | ${names.join(" | ")} |\n|---|${names.map(() => "---").join("|")}|`);
