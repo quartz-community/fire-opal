@@ -74,4 +74,5 @@ export const java = clike({
   newBody: "class",
   tuples: false,
   casts: true,
+  typeArguments: "generics",
 });

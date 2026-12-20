@@ -15,6 +15,7 @@ const RICH_PIECES = [
   "interface I {",
   "int x, y = 1;",
   "private final List<T> xs;",
+  "Map<foo, BAR> ",
   "void f(",
   "public A(",
   "int a, ",
@@ -114,6 +115,18 @@ describe("Java refinements", () => {
     expect(java('@Named(value = "x", k = 1) int x;')).toEqual(["value:parameter", "k:parameter"]);
     expect(java("class foo {}\nfoo bar = null;")).toEqual(["foo:class-name", "foo:class-name"]);
     expect(java("Object o = (thing) x;")).toEqual(["thing:class-name"]);
+  });
+  it("type arguments: the names Prism leaves plain in its `generics`", () => {
+    expect(java("interface F<IN, OUT> extends Function<IN, OUT> {}\nMap<foo, bar> m;")).toEqual([
+      "IN:class-name",
+      "OUT:class-name",
+      "IN:class-name",
+      "OUT:class-name",
+      "foo:class-name",
+      "bar:class-name",
+    ]);
+    // a comparison's (Prism's `generics` too)
+    expect(java("f(a < b, c > d);")).toEqual([]);
   });
   it("leaves alone: comparisons, ternaries, parenthesised expressions, labels, cases, locals", () => {
     expect(java("boolean c = a < b && c > d;\nx = cond ? a : b;\ny = (a) + b;")).toEqual([]);

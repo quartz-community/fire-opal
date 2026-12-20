@@ -120,10 +120,11 @@ const language: OracleLanguage = {
     "import",
     "other",
   ],
-  // the kinds Obsidian leaves plain and the refiner finds (type arguments are inside Prism's
-  // `generics` tokens, out of reach; declared types and functions are mostly Prism's)
+  // the kinds Obsidian leaves plain and the refiner finds (declared types and functions are
+  // mostly Prism's)
   thresholds: {
     "type use": 0.95,
+    "type argument": 0.95,
     "getter or setter": 0.95,
     call: 0.95,
     "member access": 0.95,

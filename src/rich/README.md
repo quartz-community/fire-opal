@@ -49,7 +49,8 @@ Obsidian's stylesheet already colours. Languages without a refiner are unchanged
   the refiner.
 - Helpers: `isPunct(u, "(")`, `isText(u, ":")` (operator or punctuation), `isKeyword(u, "def")`,
   `isWord(u, host, "satisfies")`, `identifier(u, host)`, `glued(u, host)` (a piece of a name a
-  grammar split: Prism's `\w` and `\b` are ASCII-only), `uncoloured(token)`, `isIdText(text)`.
+  grammar split: Prism's `\w` and `\b` are ASCII-only), `uncoloured(token)`, `isIdText(text)`, `nameAll(content, ascii, cls)` (every plain name in a
+  token's content, e.g. Prism's `generics`: no units needed).
 
 The usual shape (see `python.ts`): a stack of frames, one per open bracket, each knowing what it
 holds (parameters, call arguments, a type, …); a frame is pushed at an opening bracket with

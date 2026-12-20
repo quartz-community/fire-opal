@@ -116,6 +116,7 @@ Java, C# and Kotlin (Prism already has Java's and C#'s types; Kotlin's are the r
 | ---------------------------------------------------------------------------------- | ----------------- | ----------------- |
 | Kotlin's types: after `:`, in `<…>`, `as`/`is`, receivers, supertypes, class names | `class-name`      | `--code-function` |
 | types Prism misses: lowercase (`foo bar;`), casts (`(T) x`), `T operator +`        | `class-name`      | `--code-function` |
+| Java's type arguments Prism leaves plain (`Map<foo, OUT>`)                         | `class-name`      | `--code-function` |
 | parameters: methods, constructors, records, lambdas, `catch`, C#'s `out`/`params`  | `parameter`       | `--code-property` |
 | named arguments: Kotlin's `f(name = v)`, Java's annotations `@A(name = v)`         | `parameter`       | `--code-property` |
 | fields, C#'s properties and events, Kotlin's `val`/`var` in a class body           | `property`        | `--code-property` |
@@ -132,7 +133,7 @@ calls are the refiner's):
 | What                                                                                  | Token             | Colour            |
 | ------------------------------------------------------------------------------------- | ----------------- | ----------------- |
 | Scala's types: after `:`, in `[…]`, `new T`, `extends`/`with`, `type X =`, patterns   | `class-name`      | `--code-function` |
-| Dart's lowercase types (`int x`, `double f(`, `x as int`)                             | `class-name`      | `--code-function` |
+| Dart's lowercase types (`int x`, `double f(`, `x as int`, `List<int>`)                | `class-name`      | `--code-function` |
 | parameters, Swift's argument labels (`_ a`, `to b`), closure and lambda parameters    | `parameter`       | `--code-property` |
 | Dart's named, optional and field parameters (`{required int a, this.x}`)              | `parameter`       | `--code-property` |
 | labelled and named arguments: `f(name: v)` (Swift, Dart), `f(name = v)` (Scala)       | `parameter`       | `--code-property` |

@@ -30,9 +30,11 @@ import {
   isPunct,
   isText,
   type Lexicon,
+  nameAll,
   refiner,
   type Refiner,
   TOKEN,
+  tokenOf,
   type Unit,
 } from "./engine";
 
@@ -161,6 +163,12 @@ export interface CLike {
    * extractors are `class-name`, the rest stays plain; `case class` is no pattern (Scala).
    */
   patternTypes?: boolean;
+  /**
+   * The token type of Prism's type arguments (`generics`: `List<int>`, `<int>[]`): the names it
+   * leaves plain in one are types, `class-name` (Dart's `int`, `num`; Java's `INPUTS`), unless it
+   * is a comparison's (`a < b, c > d`, Dart's `i < n && j > m`) (Java, Dart).
+   */
+  typeArguments?: string;
 }
 
 /** `typeModifiers`' default: keywords in a Kotlin type. */
@@ -381,6 +389,7 @@ function complete(d: CLike): CLike {
     infix: d.infix,
     curried: d.curried,
     patternTypes: d.patternTypes,
+    typeArguments: d.typeArguments,
   } satisfies Record<keyof CLike, unknown>;
 }
 
@@ -465,6 +474,23 @@ function braceLambdaAt(units: Unit[], partner: Int32Array, i: number, arrow?: st
     if (depth < 0) return false;
   }
   return false;
+}
+
+/** A space or a tab or a line break. */
+const isSpaceCode = (c: number): boolean => c === 0x20 || c === 0x09 || c === 0x0a || c === 0x0d;
+
+/** A unit an operand may end with: a name, a literal, a closing bracket (`a <`, `f(x) <`). */
+function operandEnd(u: Unit): boolean {
+  if (u.kind === ID) return true;
+  if (u.kind !== TOKEN) return false;
+  const t = u.type;
+  return (
+    t === "number" ||
+    t === "string" ||
+    t === "boolean" ||
+    t === "constant" ||
+    (t === "punctuation" && (u.text === ")" || u.text === "]"))
+  );
 }
 
 /** A name before a `(`: plain, or Prism's `function`, `class-name` (a constructor's). */
@@ -796,6 +822,10 @@ function classify(
       continue;
     }
 
+    // ---- Prism's type arguments: their plain names are types
+    if (d.typeArguments !== undefined && u.kind === TOKEN && u.type === d.typeArguments)
+      typeArguments(i, u);
+
     // ---- a type (and a generic call's type arguments)
     if (i <= typeUntil || f.type !== Type.None) {
       if (u.kind === ID) {
@@ -1083,6 +1113,39 @@ function classify(
     if (cls !== undefined && !glued(u, host)) u.cls = cls;
     if (f.role === Role.Call) f.state = 1;
     if (!postfix && f.role === Role.ClassBody && cls === "class-name" && f.decl <= 1) f.decl = 1;
+  }
+
+  /**
+   * Prism's type arguments `<…>` (`typeArguments`): their plain names are `class-name`, unless
+   * they are a comparison's: after an operand and a space (`a < b, c > d`), or with `&&` in them
+   * (Dart's grammar takes `i < n && j > m` for type arguments).
+   */
+  function typeArguments(i: number, u: Unit): void {
+    const content = tokenOf(u, host).content;
+    if (typeof content === "string") return;
+    const before = host[u.at - 1];
+    if (
+      typeof before === "string" &&
+      before.length > 0 &&
+      isSpaceCode(before.charCodeAt(before.length - 1)) &&
+      i > 0 &&
+      operandEnd(units[i - 1]!)
+    )
+      return;
+    for (let k = 0; k + 1 < content.length; k++) {
+      const a = content[k]!;
+      const b = content[k + 1]!;
+      if (
+        typeof a !== "string" &&
+        typeof b !== "string" &&
+        a.type === "operator" &&
+        b.type === "operator" &&
+        a.content === "&" &&
+        b.content === "&"
+      )
+        return;
+    }
+    nameAll(content, d.lexicon.ascii, "class-name");
   }
 
   /** `f<T>(`, `f<T> {`: a generic call (its type arguments up to `typeUntil`). */

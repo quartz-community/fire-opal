@@ -405,6 +405,58 @@ function edge(item: string | Token, last: boolean): number {
   return content.length ? content.charCodeAt(last ? content.length - 1 : 0) : -1;
 }
 
+/**
+ * Gives every name in the plain text of a token's content a class (`class-name` for the names in
+ * Prism's `generics`, `<int>`): for a token whose content is all one kind of name, so the classifier
+ * needs no units of it. In place, before `apply` (which leaves tokens' contents alone). A piece of
+ * a name Prism split (`glued`) is left alone; so are nested tokens.
+ */
+export function nameAll(content: TokenStream, ascii: Uint8Array, cls: string): void {
+  const out: TokenStream = [];
+  let changed = false;
+  for (let i = 0; i < content.length; i++) {
+    const item = content[i]!;
+    if (typeof item !== "string") {
+      out.push(item);
+      continue;
+    }
+    let from = 0;
+    let k = 0;
+    const n = item.length;
+    while (k < n) {
+      if (!idStart(ascii, item.charCodeAt(k))) {
+        k++;
+        continue;
+      }
+      const start = k;
+      k++;
+      while (k < n) {
+        const d = item.charCodeAt(k);
+        if (d < 0x80 ? (ascii[d]! & 2) !== 0 : isIdPart(d)) k++;
+        else break;
+      }
+      // (a piece of a name: a token before or after it ends or starts with a name's character)
+      if (start === 0 && i > 0) {
+        const c = edge(content[i - 1]!, true);
+        if (c >= 0 && isIdPart(c)) continue;
+      }
+      if (k === n && i + 1 < content.length) {
+        const c = edge(content[i + 1]!, false);
+        if (c >= 0 && isIdPart(c)) continue;
+      }
+      if (start > from) out.push(item.slice(from, start));
+      const name = item.slice(start, k);
+      out.push(new RefinedToken(cls, name, undefined, name));
+      from = k;
+      changed = true;
+    }
+    if (from < n) out.push(from === 0 ? item : item.slice(from));
+  }
+  if (!changed) return;
+  content.length = 0;
+  for (const x of out) content.push(x);
+}
+
 /** Whether a string is one identifier (`[_$\p{L}][$\w\p{L}]*`, roughly: Prism's `\xA0-\uFFFF`). */
 export function isIdText(s: string): boolean {
   if (!s || !isIdStart(s.charCodeAt(0))) return false;

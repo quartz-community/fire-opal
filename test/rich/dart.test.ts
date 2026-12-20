@@ -37,6 +37,9 @@ const RICH_PIECES = [
   "@override\n",
   "@A(b: 1)",
   "a < b && c > d",
+  "List<int> ",
+  "<num>[]",
+  "a < b, c > d",
   "obj.prop",
   "obj?.prop",
   '"${a.b} $c"',
@@ -126,8 +129,24 @@ describe("Dart refinements", () => {
       "int:class-name",
     ]);
   });
+  it("type arguments: the names Prism leaves plain in its `generics`", () => {
+    expect(
+      dt(
+        "List<int> xs = <double>[];\nclass A<T extends num> {}\nFuture<Map<String, _Node>> f() => g<bool>();",
+      ),
+    ).toEqual([
+      "int:class-name",
+      "double:class-name",
+      "num:class-name",
+      "_Node:class-name",
+      "g:function",
+      "bool:class-name",
+    ]);
+  });
   it("leaves alone: locals, comparisons, spreads, maps, case patterns", () => {
     expect(dt("var a = 1;\nfinal b = a < c && d > e;")).toEqual([]);
+    // (Prism's `generics`, both: comparisons)
+    expect(dt("f(a < b, c > d);\nif (i < n && j > m) {}")).toEqual([]);
     expect(dt("final l = [...xs];\nfinal m = {a: 1};")).toEqual([]);
     expect(dt("switch (x) {\n  case a:\n    break;\n}")).toEqual([]);
   });

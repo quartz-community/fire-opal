@@ -6,6 +6,7 @@
 //   int get area => …, enum E { a, b }            area, a, b: property
 //   f(name: v), xs.forEach((x) { … }), (a) => …   name, x, a: parameter
 //   obj.field, obj?.field, obj..field = 1          field: property-access
+//   List<int>, <num>[], class A<T extends num>     int, num: class-name (in Prism's `generics`)
 //
 // Prism already has types with a capital letter (`class-name`), calls and declared functions
 // (`function`), generics, metadata and string interpolations (whose code is refined as code).
@@ -75,4 +76,5 @@ export const dart = clike({
   typeOperators: new Set(["as", "is", "is!"]),
   annotation: "metadata",
   accessors: new Set(["get", "set"]),
+  typeArguments: "generics",
 });
