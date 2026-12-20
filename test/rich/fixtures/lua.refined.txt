@@ -1,0 +1,30 @@
+local util = require "util"
+    require:function
+  width = 80,
+    width:property
+  height = 24,
+    height:property
+  colors = { fg = "white", bg = "black" },
+    colors:property  fg:property  bg:property
+function M.new(opts, ...)
+    opts:parameter
+  local self = setmetatable({}, { __index = M })
+    __index:property
+  self.width = opts.width or defaults.width
+    width:property-access  width:property-access  width:property-access
+  self.items = { ... }
+    items:property-access
+function M:add(item, index)
+    item:parameter  index:parameter
+  table.insert(self.items, index or #self.items + 1, item)
+    items:property-access  items:property-access
+  self.log:write "added"
+    log:property-access  write:function
+local function map(t, fn)
+    t:parameter  fn:parameter
+M.on_change = function(event, value)
+    on_change:property-access  event:parameter  value:parameter
+  if event.kind == "resize" then
+    kind:property-access
+    util.notify { title = "resize", body = value.size }
+    title:property  body:property  size:property-access

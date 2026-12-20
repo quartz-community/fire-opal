@@ -48,10 +48,10 @@ Each `<code class="language-…">` inside a `<pre>` whose language Obsidian's Pr
 its names, case-insensitive, also `lang-…`) gets Prism's `<span class="token …">` markup; other
 blocks are left as they are, as Obsidian leaves them.
 
-| Option       | Type                     | Default      | Description                                                                                                                                                            |
-| ------------ | ------------------------ | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).                                     |
-| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Go and Rust. |
+| Option       | Type                     | Default      | Description                                                                                                                                                                            |
+| ------------ | ------------------------ | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).                                                     |
+| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Go, Rust, Ruby, PHP and Lua. |
 
 ### Colours
 
@@ -83,7 +83,7 @@ for that language; `tokenize(text, grammar)` runs a grammar alone, and `grammarF
 Obsidian's tokens are the default, and stay exactly Prism's and Obsidian's (the parity tests hold
 them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as plain text, in
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
-tokens: **JavaScript, TypeScript, JSX, TSX**, **Python**, **Java**, **C#**, **Kotlin**, **Go** and **Rust**; the
+tokens: **JavaScript, TypeScript, JSX, TSX**, **Python**, **Java**, **C#**, **Kotlin**, **Go**, **Rust**, **Ruby**, **PHP** and **Lua**; the
 others are unchanged in rich mode.
 
 JavaScript, TypeScript, JSX and TSX:
@@ -151,20 +151,51 @@ Rust (Prism already colours capitalised names, calls, paths, macros and lifetime
 
 `use` declarations, `let` and `match` bindings and shorthand fields (`S { x }`) are left alone.
 
+Ruby:
+
+| What                                                                                  | Token             | Colour            |
+| ------------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| constants: `Foo::Bar`, base classes, `rescue` classes, `include` modules              | `class-name`      | `--code-function` |
+| calls: `f(x)`, `puts x`, `attr_reader :a`, `empty?`, `select { … }`                   | `function`        | `--code-function` |
+| `.name`, `&.name`, `::name` (methods on a receiver; `function` with `(`)              | `property-access` | `--code-function` |
+| parameters (`def`, with or without parentheses; blocks' `\|a, b\|`; lambdas' `->(x)`) | `parameter`       | `--code-property` |
+
+A call without parentheses needs an argument on its line (`puts x`, not a bare `x`); locals and
+hash keys stay plain, and `#{…}` interpolations are refined as code.
+
+Lua (Prism already colours calls with parentheses or a table, `f(x)`, `t:m{…}`):
+
+| What                                                          | Token             | Colour            |
+| ------------------------------------------------------------- | ----------------- | ----------------- |
+| parameters (`function f(a, b)`, `local function`, `obj:m(x)`) | `parameter`       | `--code-property` |
+| `.field` reads                                                | `property-access` | `--code-function` |
+| calls with a string argument (`require "x"`, `obj:m [[s]]`)   | `function`        | `--code-function` |
+| field names in table constructors (`{ key = v }`)             | `property`        | `--code-property` |
+
+PHP (Prism already colours nearly every name: variables, `->property`, calls, type hints, `new`):
+
+| What                                                                        | Token        | Colour            |
+| --------------------------------------------------------------------------- | ------------ | ----------------- |
+| the class before `::` (`Foo::bar()`, `Foo::class`; with its `::`)           | `class-name` | `--code-function` |
+| the second and later names after `implements`, types before `...$a` / `&$a` | `class-name` | `--code-function` |
+| named arguments (`f(name: 1)`)                                              | `parameter`  | `--code-property` |
+
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });
 ```
 
 The rich tokens never change one of Obsidian's: they only split plain text, or wrap a token
-Obsidian leaves uncoloured (TSX's `maybe-class-name` in a type). Removing them
+Obsidian leaves uncoloured (TSX's `maybe-class-name` in a type, PHP's `Foo::`). Removing them
 (`withoutRefinements`) gives Obsidian's tokens back, which the tests check on every test input.
-Capitalised names outside types (a class used as a value, a namespace) stay as Obsidian has them.
+In JavaScript and TypeScript, capitalised names outside types (a class used as a value, a
+namespace) stay as Obsidian has them.
 They are found in one linear pass over the tokens with a stack of brackets (parameters, object
 literal, class or interface body, type), so they cost about a tenth of the tokenizing time in
 JavaScript and TypeScript, about a quarter in Python (whose tokenizing is six times faster),
-10–17% in Java, C# and Kotlin, and 22% in Rust and 55% in Go (both fast to tokenize exactly).
-`npm run oracle:rich` scores them against the TypeScript compiler's classification and, for the
-others, tree-sitter's syntax trees (dev only). Adding a language: `src/rich/README.md`.
+10–17% in Java, C# and Kotlin, a sixth in Ruby, a third in Lua, a twentieth in PHP, and 22% in Rust
+and 55% in Go (both fast to tokenize exactly). `npm run oracle:rich` scores them against the
+TypeScript compiler's classification and, for the others, tree-sitter's syntax trees (dev only).
+Adding a language: `src/rich/README.md`.
 
 ## Speed
 

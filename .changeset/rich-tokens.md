@@ -13,3 +13,9 @@ Kotlin gets rich tokens: types (`class-name`: annotations, generics, `as`/`is`, 
 Go gets rich tokens: types (`class-name`: in signatures, fields, declarations, composite literals, type parameters, assertions and type switches), parameters, results and receivers (`parameter`), struct fields and composite-literal keys (`property`) and field reads (`property-access`).
 
 Rust gets rich tokens: parameters of functions and closures (`parameter`), struct, variant and struct-literal fields (`property`), field reads (`property-access`) and lower-case types such as `c_int` (`class-name`).
+
+Lua gets rich tokens: parameters (`parameter`), field reads (`property-access`), calls with a string argument (`function`) and table constructors' field names (`property`).
+
+PHP gets rich tokens: the class before `::` and every interface after `implements` (`class-name`), and named arguments (`parameter`).
+
+Ruby gets rich tokens: constants (`class-name`: `Foo::Bar`, base classes, rescued classes), calls with and without parentheses (`function`), methods on a receiver (`property-access`), and method, block and lambda parameters (`parameter`).

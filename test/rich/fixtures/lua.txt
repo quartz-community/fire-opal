@@ -1,0 +1,40 @@
+-- A small module: tables, methods, closures.
+local M = {}
+local util = require "util"
+
+local defaults = {
+  width = 80,
+  height = 24,
+  colors = { fg = "white", bg = "black" },
+  [1] = "first",
+}
+
+function M.new(opts, ...)
+  local self = setmetatable({}, { __index = M })
+  self.width = opts.width or defaults.width
+  self.items = { ... }
+  return self
+end
+
+function M:add(item, index)
+  table.insert(self.items, index or #self.items + 1, item)
+  self.log:write "added"
+  return self
+end
+
+local function map(t, fn)
+  local out = {}
+  for i, v in ipairs(t) do
+    out[i] = fn(v, i)
+  end
+  return out
+end
+
+M.on_change = function(event, value)
+  if event.kind == "resize" then
+    util.notify { title = "resize", body = value.size }
+  end
+end
+
+::continue::
+return M
