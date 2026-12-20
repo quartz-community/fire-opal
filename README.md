@@ -83,8 +83,8 @@ for that language; `tokenize(text, grammar)` runs a grammar alone, and `grammarF
 Obsidian's tokens are the default, and stay exactly Prism's and Obsidian's (the parity tests hold
 them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as plain text, in
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
-tokens: **JavaScript, TypeScript, JSX, TSX**, **Python**, **Java**, **C#**, **Kotlin**, **Swift**, **Dart**, **Scala**, **C**, **C++**, **Go**, **Rust**, **Ruby**, **PHP** and **Lua**; the
-others are unchanged in rich mode.
+tokens: JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++,
+Go, Rust, Ruby, PHP and Lua; the others are unchanged in rich mode.
 
 JavaScript, TypeScript, JSX and TSX:
 
@@ -230,8 +230,17 @@ Obsidian leaves uncoloured (TSX's `maybe-class-name` in a type, PHP's `Foo::`). 
 In JavaScript and TypeScript, capitalised names outside types (a class used as a value, a
 namespace) stay as Obsidian has them.
 They are found in one linear pass over the tokens with a stack of brackets (parameters, object
-literal, class or interface body, type), so they cost about a tenth of the tokenizing time in
-SPEED_PLACEHOLDER (rewritten after all languages are merged)
+literal, class or interface body, type). What they add to the exact tokens' time, warm, on a
+~200 KB block of each language (`npx tsx scripts/rich-bench.ts`; the most where the exact
+tokenizing is fastest, 7–15 ms for C, Dart, Python, Lua and Scala against 43–64 ms for
+JavaScript and TypeScript):
+
+| Rich tokens add | Languages                                                          |
+| --------------- | ------------------------------------------------------------------ |
+| under 10%       | JavaScript 5%, JSX 5%, TSX 7%, Java 7%, Kotlin 8%, Ruby 9%, PHP 2% |
+| 10–20%          | TypeScript 12%, C# 10%, Swift 17%, C++ 17%, Rust 17%               |
+| 20–30%          | Python 22%, Go 22%, Lua 26%                                        |
+| 30–45%          | C 33%, Dart 34%, Scala 41%                                         |
 
 ## Speed
 
