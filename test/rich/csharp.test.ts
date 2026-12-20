@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { corpus } from "../parity/corpus";
 import { PIECES } from "../parity/csharp-pieces";
-import { refined, richGrowth, supersetSuite } from "./helpers";
+import { params, refined, richGrowth, supersetSuite } from "./helpers";
 
 /** The parity pieces, and what the refiner looks at: members, parameters, lambdas, tuples. */
 const RICH_PIECES = [
@@ -58,6 +58,22 @@ const RICH_PIECES = [
   "=",
   ".",
   "=>",
+  "a + b",
+  "x = a;",
+  "this.a = a;",
+  "goto a;",
+  "a: ",
+  "int a = ",
+  "o is T a && ",
+  "class C(int a) : B(a) {",
+  "record R(int a) {",
+  "int P { get => a; set { a = value; } }",
+  "init => ",
+  "static a => a",
+  '$"{a}"',
+  "foreach (var a in xs) ",
+  ") => {",
+  "} ",
 ];
 
 supersetSuite("csharp", RICH_PIECES, corpus("csharp"), 10000);
@@ -77,6 +93,7 @@ describe("C# refinements", () => {
     ]);
     expect(cs("static bool Is(this string s) => s.Length > 0;")).toEqual([
       "s:parameter",
+      "s:parameter",
       "Length:property-access",
     ]);
     expect(cs("public delegate void Handler(object sender, int count);")).toEqual([
@@ -87,7 +104,14 @@ describe("C# refinements", () => {
       cs(
         "class A { public T this[int i] { get => xs[i]; } public static A operator +(A l, A r) => l; }",
       ),
-    ).toEqual(["i:parameter", "A:class-name", "l:parameter", "r:parameter"]);
+    ).toEqual([
+      "i:parameter",
+      "i:parameter",
+      "A:class-name",
+      "l:parameter",
+      "r:parameter",
+      "l:parameter",
+    ]);
     expect(cs("class A { void ICollection.CopyTo (Array array, int index) {} }")).toEqual([
       "CopyTo:function",
       "array:parameter",
@@ -98,6 +122,8 @@ describe("C# refinements", () => {
     expect(cs("xs.ForEach((a, b) => a.Go()); ys.Select(y => y.Name);")).toEqual([
       "a:parameter",
       "b:parameter",
+      "a:parameter",
+      "y:parameter",
       "y:parameter",
       "Name:property-access",
     ]);
@@ -153,6 +179,50 @@ describe("C# refinements", () => {
   });
 });
 
+describe("C# parameter uses", () => {
+  const p = (code: string) => params("csharp", code);
+  it("in methods, expression bodies, lambdas, local functions, interpolations", () => {
+    expect(p("class A {\n  int F(int a, string s)\n  {\n    return a + s.Length;\n  }\n}")).toBe(
+      "class A {\n  int F(int [a], string [s])\n  {\n    return [a] + [s].Length;\n  }\n}",
+    );
+    expect(p('class A { string F(int a) => $"{a}: {a.B}"; int G(int b) => b; }')).toBe(
+      'class A { string F(int [a]) => $"{[a]}: {[a].B}"; int G(int [b]) => [b]; }',
+    );
+    expect(p("xs.Where(x => x > n).Select((a, i) => { return a * i; }, x);")).toBe(
+      "xs.Where([x] => [x] > n).Select(([a], [i]) => { return [a] * [i]; }, x);",
+    );
+    expect(p("void F(int a) { int L(int b) => a + b; Func<int, int> g = static c => c; }")).toBe(
+      "void F(int [a]) { int L(int [b]) => [a] + [b]; Func<int, int> g = static [c] => [c]; }",
+    );
+    expect(p("class C { C(int a) : base(a) { } T this[int i] { get => xs[i]; } }")).toBe(
+      "class C { C(int [a]) : base([a]) { } T this[int [i]] { get => xs[[i]]; } }",
+    );
+  });
+  it("primary constructors: in the whole body (not a record's: its properties)", () => {
+    expect(p("class C(int x, string s) : B(x) { int P => x; void F() { G(s); } }")).toBe(
+      "class C(int [x], string [s]) : B([x]) { int P => [x]; void F() { G([s]); } }",
+    );
+    expect(p("struct S(int y) { int Y => y; }\nrecord R(int X) { int Z => X; }")).toBe(
+      "struct S(int [y]) { int Y => [y]; }\nrecord R(int [X]) { int Z => X; }",
+    );
+  });
+  it("leaves alone: members, labels, named arguments, shadowing locals, after the body", () => {
+    expect(p("class A { void F(int a) { this.a = o.a; G(a: 1); a: goto a; } int b = a; }")).toBe(
+      "class A { void F(int [a]) { this.a = o.a; G(a: 1); a: goto a; } int b = a; }",
+    );
+    // (a lambda's local may hide an outer parameter: C# 8)
+    expect(p("void F(int a) { Action g = () => { var a = 1; H(a); }; H(a); }")).toBe(
+      "void F(int [a]) { Action g = () => { var a = 1; H(a); }; H([a]); }",
+    );
+    expect(p("void F(int a) { G(() => { if (o is T a && a.Ok) H(a); }); }")).toBe(
+      "void F(int [a]) { G(() => { if (o is T a && a.Ok) H(a); }); }",
+    );
+    // (an accessor, not a lambda's parameter)
+    expect(p("int Q { init => q = value; }")).toBe("int Q { init => q = value; }");
+    expect(p("var r = x switch { 1 => a, _ => b };")).toBe("var r = x switch { 1 => a, _ => b };");
+  });
+});
+
 describe("C# rich tokens: linear time", () => {
   richGrowth("csharp", {
     "nested parentheses": "F((a, ",
@@ -161,5 +231,8 @@ describe("C# rich tokens: linear time", () => {
     lambdas: "(a, b) => ",
     casts: "(T) (T) ",
     initializers: "new P { Q = ",
+    "parameter uses": "void F(int a) { a + a; ",
+    "nested lambdas": "F(a => b => a + b, ",
+    "primary constructors": "class C(int a) : B(a) { ",
   });
 });

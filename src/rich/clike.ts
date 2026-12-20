@@ -184,6 +184,12 @@ export interface CLike {
   privateTypes?: boolean;
   /** A parameter's uses in its function's code are `parameter` too (see "Parameter uses"). */
   parameterUses?: boolean;
+  /** `class C(int x) {`: a class's parameters are visible in its whole body (C#'s primary constructors). */
+  classParameters?: boolean;
+  /** Case labels are expressions, binding nothing (Kotlin's `when { a > b -> }`): their names are uses. */
+  expressionCases?: boolean;
+  /** `{ it + 1 }`: a lambda without parameters has `it` (Kotlin). */
+  implicitIt?: boolean;
 }
 
 /** `typeModifiers`' default: keywords in a Kotlin type. */
@@ -274,6 +280,8 @@ interface Frame {
   waiting: boolean;
   /** Params: its names are a function's or a lambda's, bound for the body after it. */
   binds: boolean;
+  /** `val x = x`: a local that hides a parameter from the statement's end ("" none). */
+  hide: string;
 }
 
 // ---- Parameter uses (`parameterUses`)
@@ -332,6 +340,7 @@ function frame(role: Role, close: number, type = Type.None): Frame {
     bound: -1,
     waiting: false,
     binds: role === Role.Params,
+    hide: "",
   };
 }
 
@@ -452,6 +461,9 @@ function complete(d: CLike): CLike {
     functionTypes: d.functionTypes,
     privateTypes: d.privateTypes,
     parameterUses: d.parameterUses,
+    classParameters: d.classParameters,
+    expressionCases: d.expressionCases,
+    implicitIt: d.implicitIt,
   } satisfies Record<keyof CLike, unknown>;
 }
 
@@ -876,13 +888,17 @@ function classify(
     if (lambda && f.bound < 0) f.bound = scope.mark;
     scope.bind(nameOf(u, host), true, 0);
   };
-  /** The frame's waiting or expression-body bindings end. */
+  /** The frame's waiting or expression-body bindings end (a statement's end: a local it declared hides). */
   const release = (f: Frame): void => {
     if (f.bound >= 0) {
       scope.unwind(f.bound);
       f.bound = -1;
     }
     f.waiting = false;
+    if (f.hide !== "") {
+      scope.bind(f.hide, false, 0);
+      f.hide = "";
+    }
   };
   /** Hands the parameters visible now to the code streams inside a token. */
   const handOver = (t: Token): void => {
@@ -1188,6 +1204,10 @@ function classify(
         // Scala's `val Some(x) = …`: an extractor
         if (capital(u)) cls = "class-name";
       } else if (f.role === Role.ClassBody) cls = "property";
+      else if (uses && scope.size > 0 && scope.lookup(u, host)?.param === true) {
+        // `val x = x`: the local hides the parameter after its declaration
+        f.hide = nameOf(u, host);
+      }
       f.decl = 2;
     } else if (
       d.thisParams &&
@@ -1318,7 +1338,8 @@ function classify(
     } else if (d.methodReferences && postfix && isText(next, "::") && capital(u)) {
       // `T::class`, `T::f` (`x::class`, `x::f` take a value's)
       cls = "class-name";
-    } else if (arrowAt(i + 1)) {
+    } else if (arrowAt(i + 1) && !(start && isWord(u, host, "init"))) {
+      // (C#'s `init => …` is an accessor)
       cls = "parameter";
       declare(u, f, true);
     } else if (
@@ -1358,7 +1379,14 @@ function classify(
       // `T name`: a type Prism misses (it finds those with a capital letter)
       cls = "class-name";
     }
-    if (cls === undefined && uses && scope.size > 0 && !dotted) cls = use(i, u, f, next, start);
+    if (uses && scope.size > 0 && !dotted) {
+      if (cls === undefined) cls = use(i, u, f, next, start);
+      else if (cls === "property" && f.role === Role.ClassBody) {
+        // a field of a class inside the function (`new T() { int a; }`): its members' `a`
+        const b = scope.lookup(u, host);
+        if (b !== undefined && b.param) scope.bind(nameOf(u, host), false, 0);
+      }
+    }
     // (a piece of a name Prism split is no name: its class is dropped, its role kept)
     if (cls !== undefined && !glued(u, host)) u.cls = cls;
     if (f.role === Role.Call) f.state = 1;
@@ -1379,13 +1407,19 @@ function classify(
     const b = scope.lookup(u, host);
     if (b === undefined) return undefined;
     // (a case pattern, a parameter list's types, a label `x:`, `break x`)
-    if (f.label || (f.role === Role.Params && f.state === 0)) return undefined;
+    if ((f.label && d.expressionCases !== true) || (f.role === Role.Params && f.state === 0))
+      return undefined;
     if (start && isText(next, ":")) return undefined;
     if (
       isKeyword(prev) &&
       (prev!.text === "break" || prev!.text === "continue" || prev!.text === "goto")
     )
       return undefined;
+    if (postfix && isKeyword(next, "in") && isPunct(prev, "(") && isKeyword(units[i - 2], "for")) {
+      // `for (x in xs)`: hides the parameter (for the rest of its scope, to be sure)
+      b.param = false;
+      return undefined;
+    }
     if (!postfix && localDeclaration(i, f, next)) {
       // `int x = …`, `var x`, `Foo x` (a pattern): hides the parameter
       if (b.param) {
@@ -1408,7 +1442,7 @@ function classify(
       t === ";" ||
       t === "," ||
       t === ")" ||
-      t === ":" ||
+      (t === ":" && f.role !== Role.Block) ||
       t === "in" ||
       t === "&&" ||
       t === "||"
@@ -1536,7 +1570,8 @@ function classify(
     if ((is & CLASS) !== 0 && f.pending !== Role.EnumBody) f.pending = Role.ClassBody;
     if ((is & ENUM) !== 0) f.pending = Role.EnumBody;
     if ((is & HEADER) !== 0 && !(d.dottedKeywords && isText(prev, ".")))
-      f.header = (is & FUNCTION) !== 0 ? 1 : 2;
+      // (a record's: 3, its parameters bind nothing; `record struct` stays one)
+      f.header = (is & FUNCTION) !== 0 ? 1 : f.header === 3 || k === "record" ? 3 : 2;
     if ((is & TYPE_NAME) !== 0) {
       f.typeName = true;
       f.alias = (is & ALIAS) !== 0;
@@ -1594,7 +1629,7 @@ function classify(
       // `fun f(`, `class C(`, `record R(`
       role = Role.Params;
       flag = f.header === 1;
-      binds = f.header === 1;
+      binds = f.header === 1 || (f.header === 2 && d.classParameters === true);
       f.header = 0;
     } else if (
       d.curried &&
@@ -1804,11 +1839,30 @@ function classify(
     f.cond = false;
     f.returns = false;
     const fr = frame(role, close);
+    let body = false;
     if (f.bound >= 0) {
       // a function's body: its parameters' scope (an expression body's `{` ends theirs, early)
       fr.mark = f.bound;
+      body = f.waiting;
       f.bound = -1;
       f.waiting = false;
+    }
+    if (
+      d.implicitIt === true &&
+      uses &&
+      role === Role.Block &&
+      !body &&
+      (prev?.kind === ID ||
+        prev?.type === "function" ||
+        isOp(prev, "=") ||
+        isOp(prev, ">") ||
+        isPunct(prev, "(") ||
+        isText(prev, ",") ||
+        isKeyword(prev, "return") ||
+        (isPunct(prev, ")") && justClosed !== undefined && justClosed.role === Role.Call))
+    ) {
+      // a lambda without parameters: `it`
+      scope.bind("it", true, 0);
     }
     // C#'s switch expressions (`=>`) and Kotlin's `when` start with an arm's pattern; Java's and
     // C#'s switch statements with `case`
@@ -1818,9 +1872,9 @@ function classify(
 
   function other(i: number, u: Unit, f: Frame, justClosed: Frame | undefined): void {
     const t = u.text;
-    if (uses && f.bound >= 0) {
+    if (uses && (f.bound >= 0 || f.hide !== "")) {
       // the end of an expression body; its start (a function's parameters wait no more)
-      if (t === ";" || (t === "," && !f.waiting)) release(f);
+      if (t === ";" || (t === "," && !f.waiting && f.hide === "")) release(f);
       else if (t === "=" || t === "=>" || t === d.arrow) f.waiting = false;
     }
     if (t === ";") {

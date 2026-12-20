@@ -137,10 +137,13 @@ Java, C# and Kotlin (Prism already has Java's and C#'s types; Kotlin's are the r
 | calls Prism misses: `f (x)`, Kotlin's `f<T>()` and `run { }`                        | `function`        | `--code-function` |
 
 Local variables, labels, case patterns and comparisons (`a < b && c > d`) stay plain; Kotlin's
-string templates and C#'s interpolated strings are refined as code. A parameter's use (Java) is a
-name that refers to it in its function's code, lambdas and local or anonymous classes included;
-members (`a.x`), labels (`x:`, `break x`), case patterns and a local class's own declarations of
-the name stay plain, and a lambda's expression body ends with its argument or statement.
+string templates and C#'s interpolated strings are refined as code. A parameter's use (Java, C#)
+is a name that refers to it in its function's code, lambdas, local functions, local or anonymous
+classes and C#'s interpolations included, and a C# class's or struct's primary constructor
+parameter in the whole body (a record's members use its properties: plain). Members (`a.x`),
+labels (`x:`, `break x`), case patterns, C#'s `value` (Prism's keyword) and a declaration that
+hides the name (a local class's field, a C# lambda's local) stay plain; a lambda's expression body
+ends with its argument or statement.
 
 Swift, Dart and Scala (Prism has Swift's and Dart's capitalised types and calls; Scala's types and
 calls are the refiner's):

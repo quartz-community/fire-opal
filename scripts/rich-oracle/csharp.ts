@@ -283,6 +283,7 @@ const language: OracleLanguage = {
     "member access": 0.95,
     "field decl": 0.95,
     "parameter decl": 0.95,
+    "parameter use": 0.99,
     other: 0.99,
   },
 };
