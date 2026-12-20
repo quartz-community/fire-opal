@@ -11,7 +11,7 @@ Obsidian's stylesheet already colours. Languages without a refiner are unchanged
 | `<family>.ts` | one refiner per language family: `js.ts` (JavaScript, TypeScript, JSX, TSX), `python.ts`, `go.ts`, `rust.ts`, `ruby.ts`, `php.ts`, `lua.ts` |
 | `clike.ts`    | one classifier for C-like languages, set by a `CLike` dialect: `java.ts`, `csharp.ts`, `kotlin.ts`, `swift.ts`, `dart.ts`, `scala.ts`       |
 | `c.ts`        | C and C++ (declarators, macros, templates: no `CLike` dialect), a `cpp` switch                                                              |
-| `scope.ts`    | names in scope, for colouring parameters' uses (`js.ts`, `python.ts`, `ruby.ts`): bindings, and a trail a scope's end unwinds               |
+| `scope.ts`    | names in scope, for colouring parameters' uses (`js.ts`, `python.ts`, `ruby.ts`, `c.ts`): bindings, and a trail a scope's end unwinds       |
 | `index.ts`    | the public API (`RefinedToken`, `withoutRefinements`, `refinerFor`)                                                                         |
 
 ## Rules

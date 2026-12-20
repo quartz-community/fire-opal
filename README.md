@@ -223,6 +223,7 @@ types and C++'s base classes):
 | types where only a type can be: `Foo x;`, `Foo *p = …;`, `Foo *a, *b;`, parameters, members, `typedef` | `class-name`      | `--code-function` |
 | casts' and `sizeof`'s types: `(Foo *) p`, `(Foo) x`, `sizeof(Foo *)`                                   | `class-name`      | `--code-function` |
 | parameters: definitions, prototypes, function pointers (`void (*cb)(int)`)                             | `parameter`       | `--code-property` |
+| parameters' uses in the body (C++: member initializers, lambdas, captures, `catch`)                    | `parameter`       | `--code-property` |
 | struct and union fields (bit fields too), enum constants, designators (`{ .x = 1 }`)                   | `property`        | `--code-property` |
 | `.x`, `->x` that isn't called                                                                          | `property-access` | `--code-function` |
 | C++: scopes (`std::`), template arguments, `using X = T`, `-> T`, `new T`                              | `class-name`      | `--code-function` |
@@ -239,6 +240,12 @@ type, a template's parameter) or a standard one (`FILE`, `std::string`, `std::ve
 labels, `case` labels, namespaces' names, macros' arguments and preprocessor lines stay plain;
 Prism's `function` for member initializers `: x(1)` stays. Macros standing for keywords keep the declarations around
 them: a namespace's (`NS_START {`), a calling convention (`T API f(`), `f() NOEXCEPT {`.
+A parameter's use needs the function's body: a prototype's and a function pointer's parameters
+(`void (*cb)(int x)`) have none, nor does a body whose `{` an `#if` arm leaves unpaired. A local
+of the same name hides it to the end of its block (a `for (int x …)` head's, C++'s range-for and
+`auto [a, b]` names to the end of the loop's body); C++'s template value parameters (`int N`) are
+visible in their declaration. Members (`s.x`, `S::x`), labels, `goto`'s target and macros' bodies
+stay plain.
 
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });
