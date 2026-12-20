@@ -2,10 +2,12 @@
 // one line per language, its refiner in a module of its own (README.md here).
 import type { Refiner } from "./engine";
 import { javascript, typescript } from "./js";
+import { python } from "./python";
 
 export const REFINERS: Record<string, Refiner> = {
   javascript,
   jsx: javascript,
   typescript,
   tsx: typescript,
+  python,
 };

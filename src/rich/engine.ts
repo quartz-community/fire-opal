@@ -89,7 +89,7 @@ function unit(
 export interface Lexicon {
   /**
    * ASCII characters: bit 1 where one starts an identifier, bit 2 where one continues it. Beyond
-   * ASCII, every character from U+00A0 that isn't a space does both (Prism's `\xA0-￿`).
+   * ASCII, every character from U+00A0 that isn't a space does both (Prism's `\xA0-\uFFFF`).
    */
   ascii: Uint8Array;
   /** `#name` is one identifier (JavaScript's private names). */
@@ -107,6 +107,8 @@ export const enum TokenKind {
   Unit,
   /** Like a space (a comment): left out, its line breaks kept. */
   Space,
+  /** Like a space, with no line break in it (a line comment): left out. */
+  LineSpace,
   /** Its content is code of its own (`interpolation`): refined as a stream of its own. */
   Code,
   /** It holds code tokens but no code of its own (template strings, JSX tags). */
@@ -207,6 +209,7 @@ function collect(
       if (code && typeof item.content === "string" && hasLineBreak(item.content)) nl = true;
       continue;
     }
+    if (kind === TokenKind.LineSpace) continue;
     if (kind === TokenKind.Code && typeof item.content !== "string") {
       queue.push(item.content);
       if (code) units.push(unit(TOKEN, "", type, item, i, 0, 0, nl));
@@ -308,7 +311,36 @@ export function isWord(u: Unit | undefined, host: TokenStream, word: string): bo
   );
 }
 
-/** Whether a string is one identifier (`[_$\p{L}][$\w\p{L}]*`, roughly: Prism's `\xA0-￿`). */
+/**
+ * Whether an identifier unit touches a token that ends (before it) or starts (after it) with an
+ * identifier character: part of a name a grammar split (Prism's `\w` and `\b` are ASCII-only, so
+ * `éif` is plain `é` and the keyword `if`). Such a piece is no name of its own: leave it.
+ */
+export function glued(u: Unit, host: TokenStream): boolean {
+  if (u.offset === 0 && u.at > 0) {
+    const c = edge(host[u.at - 1]!, true);
+    if (c >= 0 && isIdPart(c)) return true;
+  }
+  if (u.end === (host[u.at] as string).length && u.at + 1 < host.length) {
+    const c = edge(host[u.at + 1]!, false);
+    if (c >= 0 && isIdPart(c)) return true;
+  }
+  return false;
+}
+
+/** The last (or first) character of a token's text; -1 for a string or an empty token. */
+function edge(item: string | Token, last: boolean): number {
+  if (typeof item === "string") return -1;
+  let content = item.content;
+  while (typeof content !== "string") {
+    if (!content.length) return -1;
+    const x = content[last ? content.length - 1 : 0]!;
+    content = typeof x === "string" ? x : x.content;
+  }
+  return content.length ? content.charCodeAt(last ? content.length - 1 : 0) : -1;
+}
+
+/** Whether a string is one identifier (`[_$\p{L}][$\w\p{L}]*`, roughly: Prism's `\xA0-\uFFFF`). */
 export function isIdText(s: string): boolean {
   if (!s || !isIdStart(s.charCodeAt(0))) return false;
   for (let k = 1; k < s.length; k++) if (!isIdPart(s.charCodeAt(k))) return false;

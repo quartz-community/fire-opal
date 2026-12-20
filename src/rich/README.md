@@ -1,0 +1,74 @@
+# Rich tokens: writing a refiner
+
+`tokens: "rich"` runs a language's **refiner** after Obsidian's exact tokens. A refiner only adds
+tokens for names Prism leaves as plain text (types, parameters, properties, calls), in classes
+Obsidian's stylesheet already colours. Languages without a refiner are unchanged in rich mode.
+
+| File          | What                                                                                     |
+| ------------- | ---------------------------------------------------------------------------------------- |
+| `engine.ts`   | units, bracket pairs, writing refinements back, `withoutRefinements`, helpers            |
+| `registry.ts` | Prism id -> refiner, one line per language (a fence's aliases resolve to the Prism id)   |
+| `<family>.ts` | one refiner per language family: `js.ts` (JavaScript, TypeScript, JSX, TSX), `python.ts` |
+| `index.ts`    | the public API (`RefinedToken`, `withoutRefinements`, `refinerFor`)                      |
+
+## Rules
+
+1. **Gap-only.** Never change, split or remove an exact token. Give a class to an identifier in
+   plain text (an `ID` unit), or wrap a token Obsidian leaves uncoloured (`uncoloured(token)`,
+   e.g. TSX's `maybe-class-name`). Removing every `RefinedToken` must give the exact stream back.
+2. **Existing classes only**, each with the colour `category()` gives it:
+   `class-name` (types, base classes), `function` (calls, function names), `property-access`
+   (`obj.attr` reads, the function colour as in Obsidian's JavaScript), `property` (keys,
+   fields), `parameter` (parameters, keyword arguments). Pick what the JavaScript refiner does for
+   the same thing, so a theme colours both languages alike.
+3. **Linear time.** One pass over the units. Lookaheads are O(1) (the next unit, a bracket's
+   partner) or bounded by a constant. No regular expressions, no rescans.
+4. **Conservative.** Where a name's role is ambiguous (a dict colon or an annotation, a slice, a
+   label), leave it plain. Leave strings, comments and string interpolations alone unless the
+   grammar's interpolation is code of its own (`TokenKind.Code`).
+
+## The engine
+
+`refiner(lexicon, classify)` makes a refiner:
+
+- `Lexicon`: `ascii` (`asciiIdentifiers("$")`: which ASCII characters start or continue an
+  identifier; beyond ASCII every non-space from U+00A0 does), `hash` (`#name` is one name), and
+  `kind(type)`: what each token type is to the units (`TokenKind.Unit`, `Space` for comments with
+  line breaks, `LineSpace` for line comments, `Code` for interpolations refined as code of their
+  own, `Holder` for tokens holding code tokens, `Skip` for their delimiters). Write `kind` with
+  plain `===` comparisons (it runs on every token).
+- `classify(units, partner, host)`: give units a class (`unit.cls = "parameter"`). A `Unit` is
+  an `ID` (an identifier in a string of the stream: `at`, `offset`, `end`), a `TOKEN` (an exact
+  token: `text`, `type`, `token`) or an `OTHER` character of plain text (`text`); `nl` is a line
+  break before it. `partner[i]` is the index of the bracket that closes or opens unit `i`
+  (`(`, `[`, `{` punctuation tokens; -1 otherwise and for unpaired ones). `unit.flag` is free for
+  the refiner.
+- Helpers: `isPunct(u, "(")`, `isText(u, ":")` (operator or punctuation), `isKeyword(u, "def")`,
+  `isWord(u, host, "satisfies")`, `identifier(u, host)`, `glued(u, host)` (a piece of a name a
+  grammar split: Prism's `\w` and `\b` are ASCII-only), `uncoloured(token)`, `isIdText(text)`.
+
+The usual shape (see `python.ts`): a stack of frames, one per open bracket, each knowing what it
+holds (parameters, call arguments, a type, …); a frame is pushed at an opening bracket with
+`close = partner[i]` and popped at the unit that closes it. Keep per-unit work small: the
+refiner's budget is a fraction of the exact tokenizing.
+
+## Adding a language
+
+Each language touches only its own files, plus one line in `registry.ts`:
+
+1. `src/rich/<family>.ts`: `export const <name> = refiner(LEXICON, classify)`. Read the effective
+   grammar first (`npx tsx scripts/dump-grammar.ts <id> 3`): only fill what it leaves plain.
+2. `registry.ts`: `<prism id>: <name>,` (and its import). Aliases need nothing.
+3. `test/rich/<id>.test.ts`: `supersetSuite(id, pieces, corpus(id))` (the parity fuzz pieces plus
+   pieces for what the refiner looks at), cases for each refinement and for what it must leave
+   alone (`refined(id, code)`), and `richGrowth(id, { … })` for nesting and unclosed brackets.
+4. `test/rich/fixtures/<id>.txt`: representative code;
+   `UPDATE_RICH_FIXTURES=1 npx vitest run test/rich/fixtures.test.ts` writes `<id>.refined.txt`
+   (review it).
+5. `scripts/rich-oracle/<id>.ts`: the oracle's labels from a tree-sitter grammar (a pinned
+   release wasm, `releaseWasm`), rows for each kind and thresholds (`python.ts` is the model).
+   `npm run oracle:rich -- --language <id>` (`--misses "<row>"` lists misses).
+6. The README's rich-tokens section lists the language.
+
+Measure: `npm run oracle:rich`, and the warm time of a ~200 KB block exact vs rich on the built
+bundle (`npm run build`).

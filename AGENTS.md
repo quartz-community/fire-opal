@@ -123,17 +123,21 @@ Lessons from the first languages:
 
 ## Rich tokens (`tokens: "rich"`)
 
-`src/rich.ts`: an opt-in refiner for JavaScript, TypeScript, JSX and TSX, run after the exact
-tokens (`tokenizerFor(name, { tokens: "rich" })`). It only splits plain text into
-`RefinedToken`s (or wraps a token Obsidian leaves uncoloured), with classes Obsidian already
-colours; it never changes an exact token, and `withoutRefinements` gives the exact stream back
-(`test/rich.test.ts` checks it on the fuzz pieces and corpus). One linear pass over the units
+`src/rich/`: opt-in refiners, run after the exact tokens (`tokenizerFor(name, { tokens: "rich"
+})`): a shared engine (`engine.ts`), one module per language family (`js.ts`: JavaScript,
+TypeScript, JSX, TSX; `python.ts`) and a registry by Prism id (`registry.ts`). A refiner only
+splits plain text into `RefinedToken`s (or wraps a token Obsidian leaves uncoloured), with classes
+Obsidian already colours; it never changes an exact token, and `withoutRefinements` gives the
+exact stream back (`test/rich/<language>.test.ts` checks it on fuzz pieces and the corpus;
+`test/rich/fixtures/` holds a reviewed listing per language). One linear pass over the units
 (tokens and the identifiers between them) with a bracket stack that knows what each bracket holds;
-lookaheads are O(1) or bounded (`ARROW_SCAN`). The parity suites run the default (exact) mode and
-are unaffected. `npm run oracle:rich` scores the rich tokens against the TypeScript compiler's
-semantic classification (and tree-sitter with nvim-treesitter's queries, for comparison) and fails
-under its thresholds; it needs the TypeScript corpus (`npx tsx scripts/fetch-corpus.ts typescript
-tsx`) and downloads nvim-treesitter's queries into `.corpus/` once. It is not part of `npm test`.
+lookaheads are O(1) or bounded. How to add a language: `src/rich/README.md`. The parity suites run
+the default (exact) mode and are unaffected. `npm run oracle:rich` scores the rich tokens per
+language (`scripts/rich-oracle/<language>.ts`): TypeScript against the compiler's semantic
+classification, Python against tree-sitter-python's syntax tree (a pinned release wasm), with
+tree-sitter and nvim-treesitter's queries as a comparison column; it fails under each language's
+thresholds. It needs the corpora (`npx tsx scripts/fetch-corpus.ts typescript tsx python`) and
+downloads the wasm and queries into `.corpus/` once. It is not part of `npm test`.
 
 ## The oracle
 

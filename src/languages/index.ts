@@ -125,8 +125,8 @@ export interface TokenizerOptions {
   /**
    * `"obsidian"` (the default): Obsidian's tokens, exactly. `"rich"`: those, plus tokens for what
    * Obsidian leaves as plain text (types, property keys, parameters, property access, calls) in
-   * the languages that have a refiner (src/rich/registry.ts: JavaScript, TypeScript, JSX, TSX),
-   * with classes Obsidian's themes already colour.
+   * the languages that have a refiner (src/rich/registry.ts: JavaScript, TypeScript, JSX, TSX,
+   * Python), with classes Obsidian's themes already colour.
    */
   tokens?: TokenStyle;
 }
