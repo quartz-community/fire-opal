@@ -262,12 +262,12 @@ literal, class or interface body, type). What they add to the exact tokens' time
 tokenizing is fastest, 7–15 ms for C, Dart, Python, Lua and Scala against 43–64 ms for
 JavaScript and TypeScript):
 
-| Rich tokens add | Languages                                                     |
-| --------------- | ------------------------------------------------------------- |
-| under 10%       | JavaScript 9%, JSX 8%, Java 7%, Kotlin 8%, PHP 2%             |
-| 10–20%          | TypeScript 14%, TSX 10%, C# 10%, Swift 17%, C++ 17%, Rust 17% |
-| 20–30%          | Go 22%, Lua 26%, Ruby 23%                                     |
-| 30–45%          | C 33%, Dart 34%, Python 37%, Scala 41%                        |
+| Rich tokens add | Languages                                            |
+| --------------- | ---------------------------------------------------- |
+| under 10%       | JavaScript 9%, JSX 8%, Java 7%, Kotlin 8%, PHP 2%    |
+| 10–20%          | TypeScript 14%, TSX 10%, C# 10%, Swift 17%, Rust 17% |
+| 20–30%          | Go 22%, Lua 26%, Ruby 20%, C++ 21%                   |
+| 30–45%          | C 41%, Dart 34%, Python 37%, Scala 41%               |
 
 ## Speed
 
