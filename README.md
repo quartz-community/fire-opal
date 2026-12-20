@@ -48,10 +48,10 @@ Each `<code class="language-…">` inside a `<pre>` whose language Obsidian's Pr
 its names, case-insensitive, also `lang-…`) gets Prism's `<span class="token …">` markup; other
 blocks are left as they are, as Obsidian leaves them.
 
-| Option       | Type                     | Default      | Description                                                                                                                                                                                                |
-| ------------ | ------------------------ | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).                                                                         |
-| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, Go, Rust, Ruby, PHP and Lua. |
+| Option       | Type                     | Default      | Description                                                                                                                                                                                                        |
+| ------------ | ------------------------ | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).                                                                                 |
+| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++, Go, Rust, Ruby, PHP and Lua. |
 
 ### Colours
 
@@ -83,7 +83,7 @@ for that language; `tokenize(text, grammar)` runs a grammar alone, and `grammarF
 Obsidian's tokens are the default, and stay exactly Prism's and Obsidian's (the parity tests hold
 them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as plain text, in
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
-tokens: **JavaScript, TypeScript, JSX, TSX**, **Python**, **Java**, **C#**, **Kotlin**, **Swift**, **Dart**, **Scala**, **Go**, **Rust**, **Ruby**, **PHP** and **Lua**; the
+tokens: **JavaScript, TypeScript, JSX, TSX**, **Python**, **Java**, **C#**, **Kotlin**, **Swift**, **Dart**, **Scala**, **C**, **C++**, **Go**, **Rust**, **Ruby**, **PHP** and **Lua**; the
 others are unchanged in rich mode.
 
 JavaScript, TypeScript, JSX and TSX:
@@ -197,6 +197,28 @@ PHP (Prism already colours nearly every name: variables, `->property`, calls, ty
 | the class before `::` (`Foo::bar()`, `Foo::class`; with its `::`)           | `class-name` | `--code-function` |
 | the second and later names after `implements`, types before `...$a` / `&$a` | `class-name` | `--code-function` |
 | named arguments (`f(name: 1)`)                                              | `parameter`  | `--code-property` |
+
+C and C++ (Prism already has calls, declared functions, `struct`/`enum`/`class` names, C's `*_t`
+types and C++'s base classes):
+
+| What                                                                                    | Token             | Colour            |
+| --------------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| types where only a type can be: `Foo x;`, `Foo *p = …;`, parameters, members, `typedef` | `class-name`      | `--code-function` |
+| casts' and `sizeof`'s types: `(Foo *) p`, `(Foo) x`, `sizeof(Foo *)`                    | `class-name`      | `--code-function` |
+| parameters: definitions, prototypes, function pointers (`void (*cb)(int)`)              | `parameter`       | `--code-property` |
+| struct and union fields (bit fields too), enum constants, designators (`{ .x = 1 }`)    | `property`        | `--code-property` |
+| `.x`, `->x` that isn't called                                                           | `property-access` | `--code-function` |
+| C++: scopes (`std::`), template arguments, `using X = T`, `-> T`, `new T`               | `class-name`      | `--code-function` |
+| C++: lambdas', operators', constructors' and templates' (`int N`) parameters            | `parameter`       | `--code-property` |
+| C++: class members (after `public:` too), brace member initializers (`: x_{v}`)         | `property`        | `--code-property` |
+
+What C leaves ambiguous stays plain: `a * b;`, `a & b;` and C++'s `a < b > c;` (a declaration or
+an expression), C++'s `Foo x(a, b)` (a variable's initializer or a function's parameters),
+`(a) - b`, `(a) * b`, `(f)(x)` (a cast or an expression), unnamed parameters (`f(Foo, Bar)`),
+unless the name is a known type: declared in the same code block (`typedef`, `struct`, used as a
+type, a template's parameter) or a standard one (`FILE`, `std::string`, `std::vector`). Locals,
+labels, `case` labels, namespaces' names, macros' arguments and preprocessor lines stay plain;
+Prism's `function` for member initializers `: x(1)` stays.
 
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });
