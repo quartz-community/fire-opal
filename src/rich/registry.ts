@@ -5,6 +5,7 @@ import { javascript, typescript } from "./js";
 import { lua } from "./lua";
 import { php } from "./php";
 import { python } from "./python";
+import { ruby } from "./ruby";
 
 export const REFINERS: Record<string, Refiner> = {
   javascript,
@@ -14,4 +15,5 @@ export const REFINERS: Record<string, Refiner> = {
   lua,
   php,
   python,
+  ruby,
 };

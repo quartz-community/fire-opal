@@ -7,3 +7,5 @@ Rich tokens: `tokens: "rich"` (in `tokenizerFor`, `rehypeOpal` and `highlightEle
 Lua gets rich tokens: parameters (`parameter`), field reads (`property-access`), calls with a string argument (`function`) and table constructors' field names (`property`).
 
 PHP gets rich tokens: the class before `::` and every interface after `implements` (`class-name`), and named arguments (`parameter`).
+
+Ruby gets rich tokens: constants (`class-name`: `Foo::Bar`, base classes, rescued classes), calls with and without parentheses (`function`), methods on a receiver (`property-access`), and method, block and lambda parameters (`parameter`).
