@@ -4,6 +4,7 @@ import type { Refiner } from "./engine";
 import { go } from "./go";
 import { javascript, typescript } from "./js";
 import { python } from "./python";
+import { rust } from "./rust";
 
 export const REFINERS: Record<string, Refiner> = {
   go,
@@ -12,4 +13,5 @@ export const REFINERS: Record<string, Refiner> = {
   typescript,
   tsx: typescript,
   python,
+  rust,
 };
