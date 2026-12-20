@@ -252,7 +252,7 @@ export function oracle(
     thresholds: {
       "field access": 0.95,
       "field decl": 0.95,
-      "parameter decl": 0.95,
+      "parameter decl": 0.98,
       designator: 0.95,
       label: 0.995,
       "variable decl": 0.995,

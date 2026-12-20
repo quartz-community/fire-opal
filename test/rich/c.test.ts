@@ -147,6 +147,21 @@ describe("C refinements", () => {
       "T:class-name",
     ]);
   });
+  it("pointer lists, a macro before a pointer's type", () => {
+    expect(c("GtkWidget *entry, *button;\nvoid f(void) { Node **a, *b; }")).toEqual([
+      "GtkWidget:class-name",
+      "Node:class-name",
+    ]);
+    // (the macro keeps the type colour tree-sitter gives it)
+    expect(c("__give isl_set *isl_set_copy(__keep isl_set *set);")).toEqual([
+      "__give:class-name",
+      "isl_set:class-name",
+      "__keep:class-name",
+      "isl_set:class-name",
+      "set:parameter",
+    ]);
+    expect(c("a * b, c; a * b, *c + 1;")).toEqual([]);
+  });
   it("leaves alone: products, expressions in parentheses, ternaries, labels, cases, locals", () => {
     expect(c("a * b; a & b; x = a * b;")).toEqual([]);
     // (no references in C: `a & b = c` is no declaration)
@@ -173,6 +188,7 @@ describe("C rich tokens: linear time", () => {
     "function pointers": "int (*f)(int (*g)(",
     casts: "(T *) (T) ",
     declarations: "Foo *p = q; T x; ",
+    "pointer lists": "T *a, *",
     designators: "{ .x = { .y = ",
   });
 });

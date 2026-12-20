@@ -75,6 +75,13 @@ const RICH_PIECES = [
   "a < b && c > d",
   "T&& ",
   "...",
+  "NS_START {",
+  "T API f(",
+  ") NOEXCEPT {",
+  "Foo{1}",
+  "return ",
+  "*a, *b;",
+  "function<T()> ",
   "<",
   ">",
   ">>",
@@ -208,6 +215,84 @@ describe("C++ refinements", () => {
       "T:class-name",
     ]);
   });
+  it("macros: namespace openers, calling conventions, keywords after parameters", () => {
+    // `NS_START {` opens declarations, not an initializer list
+    expect(
+      cpp("TOML_NAMESPACE_START\n{\n\tconstexpr bool f(char32_t c) noexcept { return 1; }\n}"),
+    ).toEqual(["c:parameter"]);
+    // `T API f(`: a macro between the type and the name
+    expect(
+      cpp("parse_result TOML_CALLCONV parse(std::istream & doc, std::string && path);"),
+    ).toEqual([
+      "parse_result:class-name",
+      "std:class-name",
+      "istream:class-name",
+      "doc:parameter",
+      "std:class-name",
+      "string:class-name",
+      "path:parameter",
+    ]);
+    expect(cpp("node_view<node> API at(node & root);")).toEqual([
+      "node_view:class-name",
+      "node:class-name",
+      "node:class-name",
+      "root:parameter",
+    ]);
+    // `f(…) NOEXCEPT {`: a body, and what follows it declares again
+    expect(cpp("A::B::B(B &&other) NOEXCEPT\n{\n}\nvoid A::f(uint32_t id) {}")).toEqual([
+      "A:class-name",
+      "B:class-name",
+      "other:parameter",
+      "id:parameter",
+    ]);
+  });
+  it("member definitions: template scopes, pointers, function types, initializers after noexcept", () => {
+    expect(cpp("template <class T>\nMatrix<T>::Matrix(unsigned int row, T* data) {}")).toEqual([
+      "T:class-name",
+      "row:parameter",
+      "T:class-name",
+      "data:parameter",
+    ]);
+    expect(
+      cpp("std::shared_ptr<D> D::Make(Scalar s) {}\nRect* Filter::map(const Rect& in) const {}"),
+    ).toEqual([
+      "std:class-name",
+      "shared_ptr:class-name",
+      "D:class-name",
+      "Scalar:class-name",
+      "s:parameter",
+      "Rect:class-name",
+      "Rect:class-name",
+      "in:parameter",
+    ]);
+    expect(cpp("class L { explicit L(std::function<T()> f) noexcept : f_{ f } {} };")).toEqual([
+      "std:class-name",
+      "function:class-name",
+      "f:parameter",
+      "f_:property",
+    ]);
+    expect(cpp("template <size_t N, enum alg A = alg::std> struct M {};")).toEqual([
+      "size_t:class-name",
+      "N:parameter",
+      "A:parameter",
+      "alg:class-name",
+    ]);
+  });
+  it("brace-initialized values and pointer lists", () => {
+    expect(cpp("throw Error{1}; return { Foo{1}, ns::Bar{x} }; f(T{});")).toEqual([
+      "Error:class-name",
+      "Foo:class-name",
+      "ns:class-name",
+      "Bar:class-name",
+      "T:class-name",
+    ]);
+    expect(cpp("Widget *a, *b;")).toEqual(["Widget:class-name"]);
+    // a lambda's captures, a declaration's name, a macro, a product stay plain
+    expect(
+      cpp("auto f = [n, i{0}]() {}; void g() { Foo x{1}; } y = RGB{1}; z = a * B{1};"),
+    ).toEqual(["Foo:class-name"]);
+    expect(cpp("a * b; a * b, c; if (a < f(x) > b) {}")).toEqual([]);
+  });
   it("leaves alone: comparisons, direct initialization, range-for, locals, namespaces", () => {
     expect(cpp("a < b > c; x = a < b && c > d; if (i < n && j > m) {}")).toEqual([]);
     expect(cpp("a < b > c == d; a & b; x & y == z;")).toEqual([]);
@@ -230,5 +315,7 @@ describe("C++ rich tokens: linear time", () => {
     lambdas: "[&](int a) { ",
     scopes: "a::b::",
     comparisons: "a < b && c > ",
+    "brace values": "f(T{",
+    "namespace macros": "NS_START { ",
   });
 });

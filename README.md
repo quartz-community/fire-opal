@@ -202,17 +202,18 @@ PHP (Prism already colours nearly every name: variables, `->property`, calls, ty
 C and C++ (Prism already has calls, declared functions, `struct`/`enum`/`class` names, C's `*_t`
 types and C++'s base classes):
 
-| What                                                                                    | Token             | Colour            |
-| --------------------------------------------------------------------------------------- | ----------------- | ----------------- |
-| types where only a type can be: `Foo x;`, `Foo *p = …;`, parameters, members, `typedef` | `class-name`      | `--code-function` |
-| casts' and `sizeof`'s types: `(Foo *) p`, `(Foo) x`, `sizeof(Foo *)`                    | `class-name`      | `--code-function` |
-| parameters: definitions, prototypes, function pointers (`void (*cb)(int)`)              | `parameter`       | `--code-property` |
-| struct and union fields (bit fields too), enum constants, designators (`{ .x = 1 }`)    | `property`        | `--code-property` |
-| `.x`, `->x` that isn't called                                                           | `property-access` | `--code-function` |
-| C++: scopes (`std::`), template arguments, `using X = T`, `-> T`, `new T`               | `class-name`      | `--code-function` |
-| C++: declarations with an initializer: `Vec<T> v = x;`, `Vec<T> v{x}`, `Foo &r = x;`    | `class-name`      | `--code-function` |
-| C++: lambdas', operators', constructors' and templates' (`int N`) parameters            | `parameter`       | `--code-property` |
-| C++: class members (after `public:` too), brace member initializers (`: x_{v}`)         | `property`        | `--code-property` |
+| What                                                                                                   | Token             | Colour            |
+| ------------------------------------------------------------------------------------------------------ | ----------------- | ----------------- |
+| types where only a type can be: `Foo x;`, `Foo *p = …;`, `Foo *a, *b;`, parameters, members, `typedef` | `class-name`      | `--code-function` |
+| casts' and `sizeof`'s types: `(Foo *) p`, `(Foo) x`, `sizeof(Foo *)`                                   | `class-name`      | `--code-function` |
+| parameters: definitions, prototypes, function pointers (`void (*cb)(int)`)                             | `parameter`       | `--code-property` |
+| struct and union fields (bit fields too), enum constants, designators (`{ .x = 1 }`)                   | `property`        | `--code-property` |
+| `.x`, `->x` that isn't called                                                                          | `property-access` | `--code-function` |
+| C++: scopes (`std::`), template arguments, `using X = T`, `-> T`, `new T`                              | `class-name`      | `--code-function` |
+| C++: declarations with an initializer: `Vec<T> v = x;`, `Vec<T> v{x}`, `Foo &r = x;`                   | `class-name`      | `--code-function` |
+| C++: values made with braces: `return Foo{1}`, `throw E{…}`, `f(T{})`                                  | `class-name`      | `--code-function` |
+| C++: lambdas', operators', constructors' and templates' (`int N`) parameters                           | `parameter`       | `--code-property` |
+| C++: class members (after `public:` too), brace member initializers (`: x_{v}`)                        | `property`        | `--code-property` |
 
 What C leaves ambiguous stays plain: `a * b;`, `a & b;` and C++'s `a < b > c;` (a declaration or
 an expression; with `= x` after them, only a declaration), C++'s `Foo x(a, b)` (a variable's initializer or a function's parameters),
@@ -220,7 +221,8 @@ an expression; with `= x` after them, only a declaration), C++'s `Foo x(a, b)` (
 unless the name is a known type: declared in the same code block (`typedef`, `struct`, used as a
 type, a template's parameter) or a standard one (`FILE`, `std::string`, `std::vector`). Locals,
 labels, `case` labels, namespaces' names, macros' arguments and preprocessor lines stay plain;
-Prism's `function` for member initializers `: x(1)` stays.
+Prism's `function` for member initializers `: x(1)` stays. Macros standing for keywords keep the declarations around
+them: a namespace's (`NS_START {`), a calling convention (`T API f(`), `f() NOEXCEPT {`.
 
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });

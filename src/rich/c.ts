@@ -12,6 +12,8 @@
 //   std::vector<int> v;  ns::T x               std, ns: class-name (scopes);  vector, T: class-name
 //   template <typename T, int N>  [&](int a) {}  auto f() -> T   N, a: parameter;  T: class-name
 //   Foo(int x) : x_{x} {}                    x: parameter;  x_: property (brace member init)
+//   T *a, *b;  return Foo{1};  throw E{}      T, Foo, E: class-name (pointer lists, brace values)
+//   NS_START { … }  T API f(int a)  f() NOEXCEPT {   macros for keywords: declarations go on
 //
 // Prism already has calls and declared functions (any ASCII `name(`, also `Foo x(1)` and
 // member initializers `x(1)`), `struct`/`enum`/`class` names (C++: `typename T` too), C's
@@ -335,13 +337,17 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         } else return -1;
       } else if (type === "double-colon" || isTypeToken(u)) {
         evidence = true;
+      } else if (isFunction(u) && isPunct(units[k + 1], "(")) {
+        // `function<T()>`, `function<void(int)>`: Prism's `T(` (its parentheses come next)
       } else if (type === "keyword") {
         if (
           d.types.has(t) ||
           d.specifiers.has(t) ||
           t === "typename" ||
           t === "template" ||
-          t === "class"
+          t === "class" ||
+          t === "struct" ||
+          t === "enum"
         )
           evidence = true;
         else return -1;
@@ -438,6 +444,8 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     const u = units[c + 1];
     if (u === undefined) return false;
     if (isPunct(u, "{")) return true;
+    // `f(…) NOEXCEPT {`: a macro for a keyword
+    if (u.kind === ID) return isMacro(name(u)) && isPunct(units[c + 2], "{");
     if (u.kind !== TOKEN) return false;
     if (u.type === "keyword") return AFTER_PARAMS.has(u.text);
     return u.type === "operator" && (u.text === "->" || u.text === ":");
@@ -746,6 +754,21 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     scoped: boolean,
   ): number {
     f.start = false;
+    if (
+      cpp &&
+      isPunct(next, "{") &&
+      // (`[n, i{0}]`: a lambda's capture)
+      !isPunct(units[f.close], "]") &&
+      (scoped ||
+        (operandPlace(prev) &&
+          !(isPointer(prev) && (prev2?.kind === ID || isTypeToken(prev2) || isType(prev2))))) &&
+      !isMacro(name(u))
+    ) {
+      // `return Foo{1}`, `throw E{…}`, `{ A{1}, ns::B{x} }`: a type's value (a variable's name
+      // takes no braces in an expression; `T *x{p}` declares one)
+      set(u, "class-name");
+      return i;
+    }
     if (cpp && isOp(next, "<") && (scoped || known(u))) {
       const c = template(
         i,
@@ -891,6 +914,19 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       // the declared name (a local: plain); `int WINAPI f(`, `API T *f(`: a calling convention,
       // a macro before the type
       f.start = false;
+      if (
+        isPointer(next) &&
+        prev !== undefined &&
+        prev.kind === ID &&
+        prev.cls === "class-name" &&
+        pointerDeclaration(i + 1)
+      ) {
+        // `API T *f(`, `__give T *x = …`: the type is the second name (the macro keeps the type
+        // colour, as tree-sitter's)
+        set(u, "class-name");
+        declared.add(name(u));
+        return i;
+      }
       if (!(
         next !== undefined &&
         (next.kind === ID || isFunction(next) || isPointer(next) || isType(next))
@@ -906,14 +942,30 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       f.label = true; // a statement's label
       return i;
     }
+    if (cpp && isPunct(next, "{") && !scoped && isMacro(name(u))) {
+      // `NS_START {`: a macro opening a namespace (`Foo{1};` makes a value: not a macro's name)
+      f.pending = Role.Block;
+      return i;
+    }
     if (cpp && isOp(next, "<")) {
       // `vector<int> v;` (`a < b > c;` compares); `Vec<D> v = x;`, `Vec<D> v{x}`, `A<B> &r = x`
-      // declare (`(a < b > c) = x` assigns to no lvalue)
+      // declare (`(a < b > c) = x` assigns to no lvalue), and so does `Vec<D> API f(` (two names)
       const end = templateClose(i + 1, false);
       const c = template(
         i,
-        scoped || known(u) || f.spec || (end >= 0 && initialized(end + 1)),
-        (a) => a !== undefined && (a.kind === ID || isFunction(a) || isPointer(a) || isScope(a)),
+        scoped ||
+          known(u) ||
+          f.spec ||
+          (end >= 0 &&
+            (initialized(end + 1) || (conventionBefore(end + 1) && isFunction(units[end + 2])))),
+        (a) =>
+          a !== undefined &&
+          (a.kind === ID ||
+            isFunction(a) ||
+            isPointer(a) ||
+            isScope(a) ||
+            // `vector<T> A::f(`: Prism's `A`
+            (isTypeToken(a) && isScope(units[end + 2]))),
       );
       if (c >= 0) {
         set(u, "class-name");
@@ -940,7 +992,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       return i;
     }
     if (isPointer(next)) {
-      if (known(u) || f.spec || pointerDeclaration(i + 1)) {
+      if (known(u) || f.spec || pointerDeclaration(i + 1) || pointerList(i + 1)) {
         set(u, "class-name");
         declared.add(name(u));
         f.decl = 1;
@@ -957,13 +1009,51 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
   function pointerDeclaration(k: number): boolean {
     let m = k;
     while (m < k + 4 && (isPointer(units[m]) || isKeyword(units[m], "const"))) m++;
-    const target = units[m];
+    let target = units[m];
     if (target === undefined) return false;
     if (cpp && isKeyword(target, "operator")) return true; // `T& operator=(`
+    // `T *A::f(`, `T &a::B::f(`: a member function's definition
+    while (
+      cpp &&
+      m < k + 12 &&
+      (target.kind === ID || isTypeToken(target)) &&
+      isScope(units[m + 1])
+    )
+      target = units[(m += 2)];
+    if (target === undefined) return false;
     if (target.kind === ID) return isOp(units[m + 1], "=") && (cpp || !isOp(units[k], "&"));
     if (!isFunction(target) || !isPunct(units[m + 1], "(")) return false;
     const c = partner[m + 1]!;
     return c >= 0 && (isPunct(units[c + 1], "{") || declarative(m + 1));
+  }
+
+  /**
+   * `T API f(`, `vector<T> CALL f(`: from the name at `k`, a macro (a calling convention, an
+   * export) between a declaration's type and its function's name (`HANDLE h(a & b)` declares a
+   * variable: nothing before its type).
+   */
+  function conventionBefore(k: number): boolean {
+    const m = units[k];
+    if (m === undefined || m.kind !== ID || !isMacro(name(m))) return false;
+    const t = units[k - 1];
+    return t !== undefined && (t.kind === ID || isType(t) || isOp(t, ">") || isPointer(t));
+  }
+
+  /** `T *a, *b;`: from the `*` at `k`, a list of pointers (`a * b, *c;` multiplies for nothing). */
+  function pointerList(k: number): boolean {
+    let m = k;
+    while (m < k + 4 && isOp(units[m], "*")) m++;
+    return (
+      m > k &&
+      units[m]?.kind === ID &&
+      isPunct(units[m + 1], ",") &&
+      isOp(units[m + 2], "*") &&
+      units[m + 3]?.kind === ID &&
+      (isText(units[m + 4], ";") ||
+        isText(units[m + 4], ",") ||
+        isOp(units[m + 4], "=") ||
+        isPunct(units[m + 4], "["))
+    );
   }
 
   /**
@@ -1144,7 +1234,11 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         (isTypeToken(p) && (isType(p2) || isPointer(p2) || p2?.kind === ID))) &&
       !isText(p2, ".") &&
       !isOp(p2, "->") &&
-      (!cpp || f.role === Role.ClassBody || declarative(i) || afterParams(close))
+      (!cpp ||
+        f.role === Role.ClassBody ||
+        declarative(i) ||
+        afterParams(close) ||
+        conventionBefore(i - 2))
     ) {
       // `int f(`, `Foo *f(`, `void A::f(` (C++'s `Foo x(a, b)` may be a variable)
       role = Role.Params;
@@ -1221,6 +1315,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       role = Role.Block;
     else if (prev?.type === "string" && isKeyword(prev2, "extern")) role = Role.Block;
     else if (f.decl === 2 && f.role === Role.ClassBody) role = Role.Init;
+    else if (f.decl === 4 && prev?.kind === ID && isMacro(name(prev))) role = Role.Block; // `f(…) NOEXCEPT {`
     const fr = frame(role, close);
     if (role === Role.ClassBody) fr.name = f.head;
     f.pending = undefined;
@@ -1268,6 +1363,23 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         }
       }
       if (isScope(next)) return i; // a qualifier: the start is kept
+      if (
+        cpp &&
+        isOp(next, "<") &&
+        f.start &&
+        f.decl === 0 &&
+        (f.role === Role.Block || f.role === Role.ClassBody)
+      ) {
+        // `Matrix<T>::Matrix(`, `Foo<T> x;`: Prism's class name, its arguments
+        const c = template(i, true, (a) => isScope(a) || a?.kind === ID || isPointer(a));
+        if (c >= 0) {
+          if (!isScope(units[c + 1])) {
+            f.decl = 1;
+            f.start = false;
+          }
+          return c;
+        }
+      }
       if (f.newType) f.newType = false;
       else if (f.role === Role.Params ? f.decl === 0 : f.decl === 0 && !f.label) {
         if (f.role !== Role.Other && f.role !== Role.Call && f.role !== Role.Init) f.decl = 1;
@@ -1318,10 +1430,10 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
           f.start = true;
           f.decl = 0;
         } else if (
-          justClosed?.role === Role.Params &&
+          (after || justClosed?.role === Role.Params) &&
           (f.role === Role.Block || f.role === Role.ClassBody)
         ) {
-          f.init = true; // a constructor's member initializers
+          f.init = true; // a constructor's member initializers (`A(int x) noexcept : x_{x}`)
         } else if (f.role === Role.ClassBody && f.decl === 2) {
           f.decl = 3; // a bit field's width
         } else if (f.role === Role.ClassBody && isKeyword(prev) && ACCESS.has(prev!.text)) {
