@@ -11,7 +11,7 @@ import { markup, xml } from "./markup";
 import { sql } from "./sql";
 import { typescript } from "./typescript";
 import type { LanguageDefinition } from "./definition";
-import { refiner, type TokenStyle } from "../rich";
+import { refinerFor, type TokenStyle } from "../rich/index";
 import { REGISTRY } from "./registry";
 
 /**
@@ -124,20 +124,25 @@ export function tokenizeWithHooks(text: string, grammar: Grammar, language: stri
 export interface TokenizerOptions {
   /**
    * `"obsidian"` (the default): Obsidian's tokens, exactly. `"rich"`: those, plus tokens for what
-   * Obsidian leaves as plain text in JavaScript, TypeScript, JSX and TSX (types, property keys,
-   * parameters, property access), with classes Obsidian's themes already colour.
+   * Obsidian leaves as plain text (types, property keys, parameters, property access, calls) in
+   * the languages that have a refiner (src/rich/registry.ts: JavaScript, TypeScript, JSX, TSX),
+   * with classes Obsidian's themes already colour.
    */
   tokens?: TokenStyle;
 }
 
-const refineJs = refiner({ types: false });
-const refineTs = refiner({ types: true });
+/** The Prism ids of the languages above (the registry's have theirs in their definition). */
+const BUILT_IN_IDS = new Map<Grammar, string>([
+  [javascript, "javascript"],
+  [jsx, "jsx"],
+  [typescript, "typescript"],
+  [tsx, "tsx"],
+]);
 
-/** The rich mode's refiner for a grammar, if it has one. */
-function refinerFor(grammar: Grammar): ((stream: TokenStream) => TokenStream) | undefined {
-  if (grammar === typescript || grammar === tsx) return refineTs;
-  if (grammar === javascript || grammar === jsx) return refineJs;
-  return undefined;
+/** The Prism id of a fence's language name (for its rich refiner). */
+function prismId(name: string, grammar: Grammar): string | undefined {
+  if (Object.hasOwn(definitions, name)) return definitions[name]!.prism;
+  return BUILT_IN_IDS.get(grammar);
 }
 
 /** How a code fence's language is tokenized, if we have it. */
@@ -147,7 +152,8 @@ export function tokenizerFor(
 ): ((text: string) => TokenStream) | undefined {
   const grammar = grammarFor(name);
   if (!grammar) return undefined;
-  const refine = options.tokens === "rich" ? refinerFor(grammar) : undefined;
+  const id = options.tokens === "rich" ? prismId(name, grammar) : undefined;
+  const refine = id === undefined ? undefined : refinerFor(id);
   if (refine) return (text) => refine(tokenizeWithHooks(text, grammar, name));
   return (text) => tokenizeWithHooks(text, grammar, name);
 }

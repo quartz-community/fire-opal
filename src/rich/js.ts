@@ -1,105 +1,46 @@
-// Rich tokens (`tokens: "rich"`): Obsidian's exact tokens, plus tokens for the identifiers Prism
-// leaves as plain text in JavaScript, TypeScript and their JSX dialects (types, property keys,
-// parameters, property access).
+// Rich tokens for JavaScript, TypeScript and their JSX dialects: types, property keys, parameters,
+// property access and function-valued names, which Prism leaves as plain text.
 //
-// The refiner never changes an exact token. It only splits plain text between tokens, and it may
-// wrap an exact token that Obsidian leaves uncoloured (TSX's `maybe-class-name`) in a token that
-// colours it. Removing every `RefinedToken` (keeping its content) gives the exact stream back.
-// The new tokens use Prism's own classes (`class-name`, `property`, `parameter`,
-// `property-access`, `function`), which Obsidian's stylesheet and `category()` already colour.
-//
-// It is one left-to-right pass over the code's units (exact tokens, and the identifiers and
-// spaces between them) with a stack of open brackets, each knowing what it holds (parameters,
-// an object literal, a class or interface body, a type, …). Every lookahead is O(1) (the next
-// significant unit, a bracket's partner) or bounded (`ARROW_SCAN`), so it is linear.
-import { isIdPart, isIdStart, isLineTerminator, isSpace } from "./core/chars";
-import { Token, type TokenStream } from "./core/token";
-import { category } from "./category";
-
-/** A token the rich mode added: not one of Obsidian's. */
-export class RefinedToken extends Token {}
-
-/** Which tokens a code fence gets: Obsidian's exactly, or those plus Opal's refinements. */
-export type TokenStyle = "obsidian" | "rich";
+// One left-to-right pass over the code's units with a stack of open brackets, each knowing what
+// it holds (parameters, an object literal, a class or interface body, a type, …). Every lookahead
+// is O(1) (the next significant unit, a bracket's partner) or bounded (`ARROW_SCAN`), so it is
+// linear.
+import type { TokenStream } from "../core/token";
+import {
+  asciiIdentifiers,
+  ID,
+  isIdText,
+  isKeyword,
+  isPunct,
+  isText,
+  type Lexicon,
+  refiner,
+  type Refiner,
+  TOKEN,
+  TokenKind,
+  type Unit,
+  uncoloured,
+} from "./engine";
 
 export interface Dialect {
   /** TypeScript's types: annotations, `as`, generics, interfaces, type aliases. */
   types: boolean;
 }
 
-const ID = 0;
-const TOKEN = 1;
-const OTHER = 2;
-
-class Unit {
-  /** The class the refiner gives it. */
-  cls: string | undefined = undefined;
-  /** A name that declares a function (a following `(` holds parameters). */
-  declName = false;
-  constructor(
-    public kind: typeof ID | typeof TOKEN | typeof OTHER,
-    /** A token's text (if its content is a string), a character; "" for an identifier. */
-    public text: string,
-    /** The token's type (TOKEN). */
-    public type: string,
-    public token: Token | undefined,
-    /** Where it is: the index of its item in the stream. */
-    public at: number,
-    /** An identifier: where it starts and ends in its string. */
-    public offset: number,
-    public end: number,
-    /** A line break between this unit and the one before. */
-    public nl: boolean,
-  ) {}
-}
-
-// Units are reused from one code stream to the next (they are only needed while one is refined):
-// the refiner makes tens of thousands of them for a long file, and the garbage they would leave
-// cost as much as making them.
-const pool: Unit[] = [];
-let pooled = 0;
-
-function unit(
-  kind: typeof ID | typeof TOKEN | typeof OTHER,
-  text: string,
-  type: string,
-  token: Token | undefined,
-  at: number,
-  offset: number,
-  end: number,
-  nl: boolean,
-): Unit {
-  const u = pool[pooled];
-  pooled++;
-  if (u === undefined) {
-    const made = new Unit(kind, text, type, token, at, offset, end, nl);
-    pool.push(made);
-    return made;
-  }
-  u.kind = kind;
-  u.text = text;
-  u.type = type;
-  u.token = token;
-  u.at = at;
-  u.offset = offset;
-  u.end = end;
-  u.nl = nl;
-  u.cls = undefined;
-  u.declName = false;
-  return u;
-}
-
-/** `[$\w]` for ASCII. */
-const ASCII_ID_PART = new Uint8Array(128);
-for (let c = 0; c < 128; c++)
-  ASCII_ID_PART[c] =
-    (c >= 0x30 && c <= 0x39) ||
-    (c >= 0x41 && c <= 0x5a) ||
-    (c >= 0x61 && c <= 0x7a) ||
-    c === 0x5f ||
-    c === 0x24
-      ? 1
-      : 0;
+const LEXICON: Lexicon = {
+  ascii: asciiIdentifiers("$"),
+  hash: true,
+  kind: (type) =>
+    type === "comment" || type === "doc-comment" || type === "hashbang"
+      ? TokenKind.Space
+      : type === "interpolation" || type === "script"
+        ? TokenKind.Code
+        : type === "template-string" || type === "tag"
+          ? TokenKind.Holder
+          : type === "interpolation-punctuation" || type === "script-punctuation"
+            ? TokenKind.Skip
+            : TokenKind.Unit,
+};
 
 const MODIFIERS = new Set([
   "public",
@@ -282,132 +223,22 @@ function frame(role: Role, close: number, type = TypeFrom.None): Frame {
   };
 }
 
-/** The text of a token whose content is a string ("" for one with tokens inside). */
-function tokenText(t: Token): string {
-  return typeof t.content === "string" ? t.content : "";
-}
-
-function classes(t: Token): string[] {
-  return t.alias === undefined
-    ? [t.type]
-    : [t.type, ...(Array.isArray(t.alias) ? t.alias : [t.alias])];
-}
-
-/**
- * Splits the plain text of a code stream into units, and queues the code inside its tokens.
- */
-function hasLineBreak(s: string): boolean {
-  for (let k = 0; k < s.length; k++) if (isLineTerminator(s.charCodeAt(k))) return true;
-  return false;
-}
-
-/**
- * Code tokens (`interpolation`, JSX's `script`) are refined as code of their own: queued. Their
- * delimiters aren't part of the code. Template strings and JSX tags hold code tokens but no code
- * of their own; comments are like spaces.
- */
-function collect(stream: TokenStream, units: Unit[], queue: TokenStream[], code: boolean): void {
-  let nl = false;
-  for (let i = 0; i < stream.length; i++) {
-    const item = stream[i]!;
-    if (typeof item === "string") {
-      if (!code) continue;
-      let k = 0;
-      const n = item.length;
-      while (k < n) {
-        const c = item.charCodeAt(k);
-        if (c === 0x20 || c === 0x09) {
-          k++;
-        } else if (c === 0x0a) {
-          nl = true;
-          k++;
-        } else if (isSpace(c)) {
-          if (isLineTerminator(c)) nl = true;
-          k++;
-        } else if (isIdStart(c) || (c === 0x23 && k + 1 < n && isIdStart(item.charCodeAt(k + 1)))) {
-          const start = k;
-          k++;
-          while (k < n) {
-            const d = item.charCodeAt(k);
-            if (d < 0x80 ? ASCII_ID_PART[d] === 1 : isIdPart(d)) k++;
-            else break;
-          }
-          units.push(unit(ID, "", "", undefined, i, start, k, nl));
-          nl = false;
-        } else {
-          units.push(unit(OTHER, item[k]!, "", undefined, -1, 0, 0, nl));
-          nl = false;
-          k++;
-        }
-      }
-      continue;
-    }
-    const type = item.type;
-    if (type === "comment" || type === "doc-comment" || type === "hashbang") {
-      // as a space (with its line breaks)
-      if (code && typeof item.content === "string" && hasLineBreak(item.content)) nl = true;
-      continue;
-    }
-    if ((type === "interpolation" || type === "script") && typeof item.content !== "string") {
-      queue.push(item.content);
-      if (code) units.push(unit(TOKEN, "", type, item, i, 0, 0, nl));
-    } else if ((type === "template-string" || type === "tag") && typeof item.content !== "string") {
-      collect(item.content, [], queue, false);
-      if (code) units.push(unit(TOKEN, "", type, item, i, 0, 0, nl));
-    } else if (code && type !== "interpolation-punctuation" && type !== "script-punctuation") {
-      units.push(unit(TOKEN, tokenText(item), type, item, i, 0, 0, nl));
-    }
-    nl = false;
-  }
-}
-
 /** The refiner for a JavaScript-like language. */
-export function refiner(dialect: Dialect): (stream: TokenStream) => TokenStream {
-  return (stream) => {
-    const queue: TokenStream[] = [stream];
-    for (let s = queue.pop(); s; s = queue.pop()) {
-      const units: Unit[] = [];
-      pooled = 0;
-      collect(s, units, queue, true);
-      if (units.length) {
-        classify(units, dialect, s);
-        apply(s, units);
-      }
-    }
-    return stream;
-  };
+function jsRefiner(dialect: Dialect): Refiner {
+  return refiner(LEXICON, (units, partner, host) => classify(units, partner, dialect, host));
 }
 
-const isPunct = (u: Unit | undefined, text: string) =>
-  u !== undefined && u.kind === TOKEN && u.type === "punctuation" && u.text === text;
-const isText = (u: Unit | undefined, text: string) =>
-  u !== undefined && u.kind !== ID && u.text === text && u.type !== "string";
-const isKeyword = (u: Unit | undefined, text?: string) =>
-  u !== undefined &&
-  u.kind === TOKEN &&
-  u.type === "keyword" &&
-  (text === undefined || u.text === text);
+/** JavaScript and JSX. */
+export const javascript = jsRefiner({ types: false });
+/** TypeScript and TSX. */
+export const typescript = jsRefiner({ types: true });
+
 const isName = (u: Unit | undefined) =>
   u !== undefined &&
   (u.kind === ID || (u.kind === TOKEN && (u.type === "function" || u.type === "generic-function")));
 
-function classify(units: Unit[], dialect: Dialect, host: TokenStream): void {
+function classify(units: Unit[], partner: Int32Array, dialect: Dialect, host: TokenStream): void {
   const n = units.length;
-  // each bracket's partner
-  const partner = new Int32Array(n).fill(-1);
-  const open: number[] = [];
-  for (let i = 0; i < n; i++) {
-    const u = units[i]!;
-    if (u.kind !== TOKEN || u.type !== "punctuation") continue;
-    if (u.text === "(" || u.text === "[" || u.text === "{") open.push(i);
-    else if (u.text === ")" || u.text === "]" || u.text === "}") {
-      const o = open.pop();
-      if (o !== undefined) {
-        partner[o] = i;
-        partner[i] = o;
-      }
-    }
-  }
 
   /** `(` at `i` starts an arrow function's parameters: `) =>` or `): T =>`. */
   const arrowAt = (i: number): boolean => {
@@ -530,12 +361,7 @@ function classify(units: Unit[], dialect: Dialect, host: TokenStream): void {
         } else {
           u.cls = "class-name";
         }
-      } else if (
-        u.kind === TOKEN &&
-        u.token &&
-        category(classes(u.token)) === undefined &&
-        isIdText(u.text)
-      ) {
+      } else if (u.kind === TOKEN && u.token && uncoloured(u.token) && isIdText(u.text)) {
         if (!isKeyword(u) && u.type !== "operator") u.cls = "class-name";
       } else if (t === "<") {
         stack.push(frame(Role.Angle, -1, TypeFrom.Inherit));
@@ -564,7 +390,7 @@ function classify(units: Unit[], dialect: Dialect, host: TokenStream): void {
       (u.kind === TOKEN && (u.type === "function" || u.type === "generic-function"))
     ) {
       const id = u.kind === ID;
-      u.declName =
+      u.flag =
         (isKeyword(prev) && (prev!.text === "function" || MODIFIERS.has(prev!.text))) ||
         isText(prev, "*") ||
         ((f.role === Role.ClassBody || f.role === Role.TypeBody || f.role === Role.Object) &&
@@ -679,8 +505,8 @@ function classify(units: Unit[], dialect: Dialect, host: TokenStream): void {
       let role = Role.Other;
       let arrow = false;
       if (isKeyword(prev, "function") || isKeyword(prev, "catch")) role = Role.Params;
-      else if (isName(prev) && prev!.declName) role = Role.Params;
-      else if (isText(prev, "?") && isName(prev2) && prev2!.declName) role = Role.Params;
+      else if (isName(prev) && prev!.flag) role = Role.Params;
+      else if (isText(prev, "?") && isName(prev2) && prev2!.flag) role = Role.Params;
       else if (arrowAt(i)) {
         role = Role.Params;
         arrow = true;
@@ -826,74 +652,4 @@ function classify(units: Unit[], dialect: Dialect, host: TokenStream): void {
     prev2 = prev;
     prev = u;
   }
-}
-
-function isIdText(s: string): boolean {
-  if (!s || !isIdStart(s.charCodeAt(0))) return false;
-  for (let k = 1; k < s.length; k++) if (!isIdPart(s.charCodeAt(k))) return false;
-  return true;
-}
-
-/**
- * Writes the classes into the stream the units came from (all of them come from that one stream,
- * in order): splits its strings, wraps its uncoloured tokens.
- */
-function apply(host: TokenStream, units: Unit[]): void {
-  let out: TokenStream | undefined;
-  let copied = 0;
-  let k = 0; // in the string being split
-  for (let n = 0; n < units.length; n++) {
-    const u = units[n]!;
-    if (u.cls === undefined) continue;
-    out ??= [];
-    const i = u.at;
-    const item = host[i]!;
-    if (copied <= i) {
-      while (copied < i) out.push(host[copied++]!);
-      copied = i + 1;
-      k = 0;
-    }
-    if (typeof item === "string") {
-      if (u.offset > k) out.push(item.slice(k, u.offset));
-      const name = item.slice(u.offset, u.end);
-      out.push(new RefinedToken(u.cls, name, undefined, name));
-      k = u.end;
-      // the rest of the string, unless another identifier in it follows
-      const next = nextRefined(units, n + 1);
-      if (next === undefined || next.at !== i) {
-        if (k < item.length) out.push(item.slice(k));
-      }
-    } else {
-      out.push(new RefinedToken(u.cls, [item], undefined, " ".repeat(item.length)));
-    }
-  }
-  if (!out) return;
-  while (copied < host.length) out.push(host[copied++]!);
-  host.length = out.length;
-  for (let j = 0; j < out.length; j++) host[j] = out[j]!;
-}
-
-function nextRefined(units: Unit[], from: number): Unit | undefined {
-  for (let n = from; n < units.length; n++) if (units[n]!.cls !== undefined) return units[n];
-  return undefined;
-}
-
-/** The exact stream again: every refinement replaced by its content (for tests). */
-export function withoutRefinements(stream: TokenStream): TokenStream {
-  const out: TokenStream = [];
-  const push = (x: string | Token) => {
-    if (typeof x === "string" && typeof out[out.length - 1] === "string") out[out.length - 1] += x;
-    else out.push(x);
-  };
-  for (const item of stream) {
-    if (item instanceof RefinedToken) {
-      if (typeof item.content === "string") push(item.content);
-      else for (const x of withoutRefinements(item.content)) push(x);
-    } else if (typeof item !== "string" && typeof item.content !== "string") {
-      push(
-        new Token(item.type, withoutRefinements(item.content), item.alias, "x".repeat(item.length)),
-      );
-    } else push(item);
-  }
-  return out;
 }
