@@ -139,7 +139,7 @@ async function main() {
   const wanted = option(args, "--language")?.split(",");
   const available = fs
     .readdirSync(dir)
-    .filter((f) => f.endsWith(".ts") && f !== "lib.ts")
+    .filter((f) => f.endsWith(".ts") && f !== "lib.ts" && f !== "scopes.ts")
     .map((f) => f.slice(0, -3))
     .sort();
   const unknown = wanted?.filter((w) => !available.includes(w)) ?? [];

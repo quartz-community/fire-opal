@@ -7,6 +7,7 @@
 import type { Node } from "web-tree-sitter";
 import { corpus } from "../../test/parity/corpus";
 import { type Label, nvimHighlighter, type OracleLanguage, parser, releaseWasm } from "./lib";
+import { type ScopeRules, up, withParameterUses } from "./scopes";
 
 const TAG = "v0.25.0";
 const SHA256 = "9504573f352b20be7f2f1911754d710622aedc15afff16d5ed8fb5645681aee7";
@@ -98,6 +99,60 @@ function kind(node: Node): [string, Array<string | null>] {
   return ["other", [null, "property"]];
 }
 
+// ---- Go's scopes, for the parameters' uses: a function's parameters and its body's top level
+// are one block (so `x, err := …` there assigns the parameter `x`: `:=` declares only the names
+// its block doesn't have yet); `if`, `for`, `switch`, `select` and each case are blocks of their
+// own (and a function type's or an interface method's parameters, which name nothing). A name declared with `:=`, `var` or
+// `const` is visible after its declaration (`x := x`).
+
+const FUNCTIONS = new Set(["function_declaration", "method_declaration", "func_literal"]);
+const BLOCKS = new Set([
+  "if_statement",
+  "for_statement",
+  "expression_switch_statement",
+  "type_switch_statement",
+  "select_statement",
+  "expression_case",
+  "type_case",
+  "default_case",
+  "communication_case",
+]);
+
+const SCOPES: ScopeRules = {
+  names: new Set(["identifier"]),
+  parameterRows: new Set(["parameter decl"]),
+  uses: { other: "parameter use" },
+  scope(node) {
+    if (FUNCTIONS.has(node.type)) return "function";
+    if (node.type === "block") return FUNCTIONS.has(node.parent?.type ?? "") ? undefined : "block";
+    if (BLOCKS.has(node.type)) return "block";
+    // `f func(x int)`, an interface's `M(x int)`: parameters of no code, names of nothing
+    if (node.type === "parameter_list" && !FUNCTIONS.has(node.parent?.type ?? "")) return "block";
+    return undefined;
+  },
+  declares(path) {
+    const p = up(path)!;
+    // `a, b := …`, `for k, v := range …`, `case v := <-ch:`: names its block doesn't have yet
+    if (p.type === "expression_list" && p.field === "left") {
+      const stmt = up(path, 1)!.node;
+      if (
+        stmt.type === "short_var_declaration" ||
+        ((stmt.type === "range_clause" || stmt.type === "receive_statement") &&
+          stmt.children.some((c) => c?.type === ":="))
+      )
+        return { after: stmt, reuse: "scope" };
+    }
+    // `switch v := x.(type)`: after `x`
+    if (p.type === "expression_list" && p.field === "alias")
+      return { after: up(path, 1)!.node.childForFieldName("value") ?? undefined };
+    if ((p.type === "var_spec" || p.type === "const_spec") && path.at(-1)!.field === "name")
+      return { after: p.node };
+    if (p.type === "function_declaration" && path.at(-1)!.field === "name") return true;
+    if (p.type === "type_parameter_declaration") return true;
+    return undefined;
+  },
+};
+
 let parse: ((code: string) => Label[]) | undefined;
 
 const language: OracleLanguage = {
@@ -126,6 +181,7 @@ const language: OracleLanguage = {
         }
       }
       cursor.delete();
+      withParameterUses(tree, out, SCOPES);
       tree.delete();
       return out;
     };
@@ -145,6 +201,7 @@ const language: OracleLanguage = {
     "selector",
     "field decl",
     "parameter decl",
+    "parameter use",
     "literal key",
     "map key or index",
     "label",
