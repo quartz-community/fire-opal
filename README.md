@@ -93,8 +93,16 @@ JavaScript, TypeScript, JSX and TSX:
 | types: after `:`, in `<…>`, unions, `as`, `satisfies`, `implements` | `class-name`      | `--code-function` |
 | keys of object literals, interfaces, type literals, classes, enums  | `property`        | `--code-property` |
 | parameters: plain, optional, defaulted, rest, destructured, arrow   | `parameter`       | `--code-property` |
+| parameters' uses: in the function, its closures, `${…}` and JSX     | `parameter`       | `--code-property` |
 | `.prop` that isn't called (TypeScript; JavaScript already has it)   | `property-access` | `--code-function` |
 | keys and constants bound to functions (`emit: async (ctx): R => …`) | `function`        | `--code-function` |
+
+A parameter's use is a name that refers to it where it is visible: in its function (and its
+defaults after it), in functions inside it unless one of their own parameters or a `let`,
+`const`, `var`, `function`, `class` or `catch (e)` hides it, and in `typeof x`, `x is T` and
+`asserts x`. Members (`a.x`), object keys and shorthand properties (`{ x }`, a property to
+TypeScript), labels and class bodies stay plain, as does a name a `for (const x …)` loop hid, up
+to the end of the block around the loop.
 
 Python:
 
@@ -105,10 +113,13 @@ Python:
 | calls: `f(x)`, `obj.m(x)`, `Foo(x)`                                            | `function`        | `--code-function` |
 | `.attr` that isn't called                                                      | `property-access` | `--code-function` |
 | parameters (`def`, `lambda`; defaults, `*args`, `**kwargs`), keyword arguments | `parameter`       | `--code-property` |
+| parameters' uses (`self` too) in their function's code and its lambdas         | `parameter`       | `--code-property` |
 | fields of a class body (`name: str = ""`, `count = 0`)                         | `property`        | `--code-property` |
 
 Import statements, strings and f-strings are left alone; a name Prism already colours (a
-builtin such as `int` or `len`, a keyword, a decorator) stays as it is.
+builtin such as `int` or `len`, a keyword, a decorator) stays as it is. A parameter's use in a
+nested `def` or `class` stays plain (any assignment in the nested function, even after the use,
+would make the name its own), as does a comprehension's variable of the same name.
 
 Java, C# and Kotlin (Prism already has Java's and C#'s types; Kotlin's are the refiner's):
 
@@ -240,12 +251,12 @@ literal, class or interface body, type). What they add to the exact tokens' time
 tokenizing is fastest, 7–15 ms for C, Dart, Python, Lua and Scala against 43–64 ms for
 JavaScript and TypeScript):
 
-| Rich tokens add | Languages                                                          |
-| --------------- | ------------------------------------------------------------------ |
-| under 10%       | JavaScript 5%, JSX 5%, TSX 7%, Java 7%, Kotlin 8%, Ruby 9%, PHP 2% |
-| 10–20%          | TypeScript 12%, C# 10%, Swift 17%, C++ 17%, Rust 17%               |
-| 20–30%          | Python 22%, Go 22%, Lua 26%                                        |
-| 30–45%          | C 33%, Dart 34%, Scala 41%                                         |
+| Rich tokens add | Languages                                                     |
+| --------------- | ------------------------------------------------------------- |
+| under 10%       | JavaScript 9%, JSX 8%, Java 7%, Kotlin 8%, Ruby 9%, PHP 2%    |
+| 10–20%          | TypeScript 14%, TSX 10%, C# 10%, Swift 17%, C++ 17%, Rust 17% |
+| 20–30%          | Go 22%, Lua 26%                                               |
+| 30–45%          | C 33%, Dart 34%, Python 37%, Scala 41%                        |
 
 ## Speed
 

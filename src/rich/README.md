@@ -11,6 +11,7 @@ Obsidian's stylesheet already colours. Languages without a refiner are unchanged
 | `<family>.ts` | one refiner per language family: `js.ts` (JavaScript, TypeScript, JSX, TSX), `python.ts`, `go.ts`, `rust.ts`, `ruby.ts`, `php.ts`, `lua.ts` |
 | `clike.ts`    | one classifier for C-like languages, set by a `CLike` dialect: `java.ts`, `csharp.ts`, `kotlin.ts`, `swift.ts`, `dart.ts`, `scala.ts`       |
 | `c.ts`        | C and C++ (declarators, macros, templates: no `CLike` dialect), a `cpp` switch                                                              |
+| `scope.ts`    | names in scope, for colouring parameters' uses (`js.ts`, `python.ts`): bindings, and a trail a scope's end unwinds                          |
 | `index.ts`    | the public API (`RefinedToken`, `withoutRefinements`, `refinerFor`)                                                                         |
 
 ## Rules
@@ -51,6 +52,15 @@ Obsidian's stylesheet already colours. Languages without a refiner are unchanged
   `isWord(u, host, "satisfies")`, `identifier(u, host)`, `glued(u, host)` (a piece of a name a
   grammar split: Prism's `\w` and `\b` are ASCII-only), `uncoloured(token)`, `isIdText(text)`, `nameAll(content, ascii, cls)` (every plain name in a
   token's content, e.g. Prism's `generics`: no units needed).
+
+A parameter's uses (`parameter`, as its declaration) need scopes: a `Scope` (`scope.ts`) binds
+each parameter where its function's code starts, and the declarations that can hide one (only
+those: a name nothing visible has is never looked up), and each scope's end unwinds the trail to
+where it started, so each binding is made and undone once. Where a scope's end is unsure, end a
+parameter's scope early and a hiding declaration's late (`js.ts`: a concise arrow body ends at a
+line break that may end its statement; a `for (const x …)` head's names last to the end of the
+block around the loop): both leave a name plain rather than colour it wrongly. `Scope.lookup`
+doesn't slice an identifier whose length and first character no binding has.
 
 The usual shape (see `python.ts`): a stack of frames, one per open bracket, each knowing what it
 holds (parameters, call arguments, a type, …); a frame is pushed at an opening bracket with
