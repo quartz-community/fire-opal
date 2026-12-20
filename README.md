@@ -123,27 +123,30 @@ would make the name its own), as does a comprehension's variable of the same nam
 
 Java, C# and Kotlin (Prism already has Java's and C#'s types; Kotlin's are the refiner's):
 
-| What                                                                                | Token             | Colour            |
-| ----------------------------------------------------------------------------------- | ----------------- | ----------------- |
-| Kotlin's types: after `:`, in `<…>`, `as`/`is`, receivers, supertypes, class names  | `class-name`      | `--code-function` |
-| types Prism misses: lowercase (`foo bar;`), casts (`(T) x`), `T operator +`         | `class-name`      | `--code-function` |
-| Java's type arguments Prism leaves plain (`Map<foo, OUT>`)                          | `class-name`      | `--code-function` |
-| parameters: methods, constructors, records, lambdas, `catch`, C#'s `out`/`params`   | `parameter`       | `--code-property` |
-| parameters' uses in their method's, constructor's, lambda's or `catch` block's code | `parameter`       | `--code-property` |
-| named arguments: Kotlin's `f(name = v)`, Java's annotations `@A(name = v)`          | `parameter`       | `--code-property` |
-| fields, C#'s properties and events, Kotlin's `val`/`var` in a class body            | `property`        | `--code-property` |
-| enum members, C#'s object initializers (`new T { P = 1 }`) and tuple element names  | `property`        | `--code-property` |
-| `.field`, `?.field` that isn't called                                               | `property-access` | `--code-function` |
-| calls Prism misses: `f (x)`, Kotlin's `f<T>()` and `run { }`                        | `function`        | `--code-function` |
+| What                                                                                  | Token             | Colour            |
+| ------------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| Kotlin's types: after `:`, in `<…>`, `as`/`is`, receivers, supertypes, class names    | `class-name`      | `--code-function` |
+| types Prism misses: lowercase (`foo bar;`), casts (`(T) x`), `T operator +`           | `class-name`      | `--code-function` |
+| Java's type arguments Prism leaves plain (`Map<foo, OUT>`)                            | `class-name`      | `--code-function` |
+| parameters: methods, constructors, records, lambdas, `catch`, C#'s `out`/`params`     | `parameter`       | `--code-property` |
+| parameters' uses in their function's, lambda's or `catch` block's code, Kotlin's `it` | `parameter`       | `--code-property` |
+| named arguments: Kotlin's `f(name = v)`, Java's annotations `@A(name = v)`            | `parameter`       | `--code-property` |
+| fields, C#'s properties and events, Kotlin's `val`/`var` in a class body              | `property`        | `--code-property` |
+| enum members, C#'s object initializers (`new T { P = 1 }`) and tuple element names    | `property`        | `--code-property` |
+| `.field`, `?.field` that isn't called                                                 | `property-access` | `--code-function` |
+| calls Prism misses: `f (x)`, Kotlin's `f<T>()` and `run { }`                          | `function`        | `--code-function` |
 
 Local variables, labels, case patterns and comparisons (`a < b && c > d`) stay plain; Kotlin's
-string templates and C#'s interpolated strings are refined as code. A parameter's use (Java, C#)
-is a name that refers to it in its function's code, lambdas, local functions, local or anonymous
-classes and C#'s interpolations included, and a C# class's or struct's primary constructor
-parameter in the whole body (a record's members use its properties: plain). Members (`a.x`),
-labels (`x:`, `break x`), case patterns, C#'s `value` (Prism's keyword) and a declaration that
-hides the name (a local class's field, a C# lambda's local) stay plain; a lambda's expression body
-ends with its argument or statement.
+string templates and C#'s interpolated strings are refined as code. A parameter's use is a name
+that refers to it in its function's code, lambdas, local functions, local or anonymous classes,
+string templates and interpolations included (Kotlin: `it` in a lambda without parameters, and
+`when` conditions). A C# class's or struct's primary constructor parameter is used in the whole
+body (a record's members use its properties: plain); a Kotlin class's parameter in its header,
+property initializers and `init` blocks (its functions use its properties). Members (`a.x`),
+labels (`x:`, `break x`), Java's and C#'s case patterns, C#'s `value` (Prism's keyword) and a
+declaration that hides the name stay plain: a local class's field, a C# lambda's local, Kotlin's
+`val x = x` (after it) and `for (x in xs)`. An expression body ends with its argument or statement
+(Kotlin: with a line that ends it).
 
 Swift, Dart and Scala (Prism has Swift's and Dart's capitalised types and calls; Scala's types and
 calls are the refiner's):

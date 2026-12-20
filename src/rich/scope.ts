@@ -70,11 +70,15 @@ export class Scope {
     return this.names.get(s.slice(u.offset, u.end));
   }
 
-  /** The visible parameters' names (at most `max`; undefined if there are more names). */
-  parameters(max: number): string[] | undefined {
+  /**
+   * The visible parameters' names (at most `max`; undefined if there are more names); with
+   * `owners`, only those whose owner it accepts.
+   */
+  parameters(max: number, owners?: (owner: number) => boolean): string[] | undefined {
     if (this.names.size > max) return undefined;
     const out: string[] = [];
-    for (const [name, b] of this.names) if (b.param) out.push(name);
+    for (const [name, b] of this.names)
+      if (b.param && (owners === undefined || owners(b.owner))) out.push(name);
     return out;
   }
 }

@@ -170,6 +170,7 @@ const language: OracleLanguage = {
     "member access": 0.95,
     "class property": 0.95,
     "parameter decl": 0.95,
+    "parameter use": 0.99,
     "named argument": 0.95,
     other: 0.99,
   },
