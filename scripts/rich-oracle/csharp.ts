@@ -173,6 +173,9 @@ const FUNCTIONS = new Set([
   "anonymous_method_expression",
   "accessor_declaration",
   "indexer_declaration",
+  // (parameters of no code)
+  "delegate_declaration",
+  "function_pointer_type",
 ]);
 const BLOCKS = new Set([
   "block",

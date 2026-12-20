@@ -6,6 +6,7 @@
 // query needs node types newer than fwcd's last release (`null_literal`).
 import { corpus } from "../../test/parity/corpus";
 import { labelTree, type Label, type OracleLanguage, parser, pinned, type Step } from "./lib";
+import { type ScopeRules, up, withParameterUses } from "./scopes";
 
 const TAG = "0.3.8";
 const SHA256 = "c624e7443b371c28adc5d81674e73067564c12555ebe3ed96a6c8db814b7602d";
@@ -78,6 +79,61 @@ function kind(path: Step[]): [string, Array<string | null>] | undefined {
   return ["other", [null, "property"]];
 }
 
+// ---- Kotlin's scopes, for the parameters' uses: functions, lambdas (`it` when they declare no
+// parameters), accessors and constructors; each statement list, loop, `catch` and `when`. A class's
+// constructor parameters are visible in its initializers (property initializers, `init`), not in
+// its functions (a `class` scope): there a `val`/`var` parameter is the property. A local is
+// visible after its declaration (`val a = a`). Properties aren't tracked: a parameter hides one.
+
+const FUNCTIONS = new Set([
+  "function_declaration",
+  "anonymous_function",
+  "lambda_literal",
+  "getter",
+  "setter",
+  "secondary_constructor",
+]);
+// (a function type's `(x: Int) -> Int`: parameters of no code)
+const BLOCKS = new Set([
+  "statements",
+  "for_statement",
+  "catch_block",
+  "when_expression",
+  "function_type",
+]);
+
+const SCOPES: ScopeRules = {
+  names: new Set(["simple_identifier"]),
+  parameterRows: new Set(["parameter decl"]),
+  uses: { other: "parameter use" },
+  scope(node) {
+    if (FUNCTIONS.has(node.type)) return "function";
+    if (BLOCKS.has(node.type)) return "block";
+    if (node.type === "class_declaration" || node.type === "object_declaration") return "class";
+    return undefined;
+  },
+  implicit: (scope) =>
+    scope.type === "lambda_literal" &&
+    !scope.namedChildren.some((c) => c?.type === "lambda_parameters")
+      ? ["it"]
+      : [],
+  declares(path) {
+    const p = up(path)!;
+    // a setter's `set(v)`, a `catch (e: E)`: (not parameter declarations to the labeller)
+    if (p.type === "parameter_with_optional_type" || p.type === "catch_block") return true;
+    if (p.type !== "variable_declaration") return undefined;
+    let decl = up(path, 1)!;
+    if (decl.type === "multi_variable_declaration") decl = up(path, 2)!;
+    if (decl.type === "property_declaration") {
+      const body = decl.node.parent?.type;
+      return body === "class_body" || body === "enum_class_body" ? undefined : { after: decl.node };
+    }
+    if (decl.type === "when_subject") return { after: decl.node };
+    if (decl.type === "for_statement") return true;
+    return undefined;
+  },
+};
+
 let parse: ((code: string) => Label[]) | undefined;
 
 const language: OracleLanguage = {
@@ -88,7 +144,7 @@ const language: OracleLanguage = {
     const { parser: p } = await parser(await wasm());
     parse = (code) => {
       const tree = p.parse(code)!;
-      const out = labelTree(tree, IDS, kind);
+      const out = withParameterUses(tree, labelTree(tree, IDS, kind), SCOPES);
       tree.delete();
       return out;
     };
@@ -103,6 +159,7 @@ const language: OracleLanguage = {
     "member access",
     "class property",
     "parameter decl",
+    "parameter use",
     "named argument",
     "enum entry",
     "import",

@@ -7,6 +7,7 @@
 // than the grammar's last release (`nil_literal`).
 import { corpus } from "../../test/parity/corpus";
 import { labelTree, type Label, type OracleLanguage, parser, pinned, type Step } from "./lib";
+import { type ScopeRules, up, withParameterUses } from "./scopes";
 
 const TAG = "0.7.3";
 const SHA256 = "0258a7ef17303a8079ffe0748b3583d59656b5c3e8653fca7b6451b3e6689eb2";
@@ -66,6 +67,87 @@ function kind(path: Step[], code: string): [string, Array<string | null>] | unde
   return ["other", [null, "property"]];
 }
 
+// ---- Swift's scopes, for the parameters' uses: functions, initializers, subscripts, closures and
+// accessors (their parameters: a setter and `willSet` have `newValue`, `didSet` has `oldValue`, a
+// closure without parameters `$0`, `$1`, …), and `if`, loops, `switch` cases, `catch` and `do`.
+// Only a parameter's name binds, not its argument label (`to b: Int`). `let x = x` declares after
+// its declaration; `if let x = x` / `guard let x = x` after the value; `guard let` binds in the
+// scope around the `guard`. Type members aren't tracked: a parameter hides one.
+
+const FUNCTIONS = new Set([
+  "function_declaration",
+  "protocol_function_declaration",
+  "init_declaration",
+  "deinit_declaration",
+  "subscript_declaration",
+  "lambda_literal",
+  "computed_getter",
+  "computed_setter",
+  "computed_modify",
+  "willset_clause",
+  "didset_clause",
+]);
+const BLOCKS = new Set([
+  "if_statement",
+  "for_statement",
+  "while_statement",
+  "repeat_while_statement",
+  "switch_entry",
+  "catch_block",
+  "do_statement",
+]);
+const MEMBERS = new Set(["class_body", "protocol_body", "enum_class_body"]);
+const DOLLARS = Array.from({ length: 10 }, (_, i) => "$" + i);
+
+const SCOPES: ScopeRules = {
+  names: new Set(["simple_identifier"]),
+  parameterRows: new Set(["parameter decl", "closure parameter"]),
+  uses: { other: "parameter use" },
+  scope(node) {
+    if (FUNCTIONS.has(node.type)) return "function";
+    if (BLOCKS.has(node.type)) return "block";
+    return undefined;
+  },
+  implicit(scope) {
+    // (`set(v)`, `willSet(v)`: a name of their own)
+    const named = () => scope.namedChildren.some((c) => c?.type === "simple_identifier");
+    if (scope.type === "computed_setter" || scope.type === "willset_clause")
+      return named() ? [] : ["newValue"];
+    if (scope.type === "didset_clause") return named() ? [] : ["oldValue"];
+    if (scope.type === "lambda_literal" && !scope.childForFieldName("type")) return DOLLARS;
+    return [];
+  },
+  notParameter: (path) => path.at(-1)!.field === "external_name",
+  declares(path) {
+    const id = path.at(-1)!;
+    const p = up(path)!;
+    // `set(v)`, `willSet(v)`, `didSet(v)`
+    if (
+      (p.type === "computed_setter" || p.type === "willset_clause" || p.type === "didset_clause") &&
+      id.field === null
+    )
+      return true;
+    if (id.field !== "bound_identifier") return undefined;
+    // `if let x = v`, `guard let x = v`, `while let …`: after `v`
+    if (p.type === "if_statement" || p.type === "guard_statement" || p.type === "while_statement") {
+      const value = id.node.nextNamedSibling;
+      return value && p.node.childrenForFieldName("condition").some((c) => c.id === value.id)
+        ? { after: value }
+        : true;
+    }
+    if (p.type === "pattern") {
+      const decl = up(path, 1)!;
+      if (decl.type === "property_declaration") {
+        if (MEMBERS.has(up(path, 2)?.type ?? "")) return undefined;
+        return { after: decl.node };
+      }
+    }
+    // a loop's, a case's, a `catch`'s pattern
+    return true;
+  },
+  ignore: (path) => path.at(-1)!.field === "external_name",
+};
+
 let parse: ((code: string) => Label[]) | undefined;
 
 const language: OracleLanguage = {
@@ -76,7 +158,11 @@ const language: OracleLanguage = {
     const { parser: p } = await parser(await wasm());
     parse = (code) => {
       const tree = p.parse(code)!;
-      const out = labelTree(tree, IDS, (path) => kind(path, code));
+      const out = withParameterUses(
+        tree,
+        labelTree(tree, IDS, (path) => kind(path, code)),
+        SCOPES,
+      );
       tree.delete();
       return out;
     };
@@ -92,6 +178,7 @@ const language: OracleLanguage = {
     "type member",
     "parameter decl",
     "closure parameter",
+    "parameter use",
     "argument label",
     "enum case",
     "import",
