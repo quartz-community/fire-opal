@@ -48,10 +48,10 @@ Each `<code class="language-…">` inside a `<pre>` whose language Obsidian's Pr
 its names, case-insensitive, also `lang-…`) gets Prism's `<span class="token …">` markup; other
 blocks are left as they are, as Obsidian leaves them.
 
-| Option       | Type                     | Default      | Description                                                                                                                                                     |
-| ------------ | ------------------------ | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).                              |
-| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin and C. |
+| Option       | Type                     | Default      | Description                                                                                                                                                          |
+| ------------ | ------------------------ | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).                                   |
+| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, C and C++. |
 
 ### Colours
 
@@ -83,8 +83,8 @@ for that language; `tokenize(text, grammar)` runs a grammar alone, and `grammarF
 Obsidian's tokens are the default, and stay exactly Prism's and Obsidian's (the parity tests hold
 them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as plain text, in
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
-tokens: **JavaScript, TypeScript, JSX, TSX**, **Python**, **Java**, **C#**, **Kotlin** and
-**C**; the others are unchanged in rich mode.
+tokens: **JavaScript, TypeScript, JSX, TSX**, **Python**, **Java**, **C#**, **Kotlin**, **C** and
+**C++**; the others are unchanged in rich mode.
 
 JavaScript, TypeScript, JSX and TSX:
 
@@ -126,7 +126,8 @@ Java, C# and Kotlin (Prism already has Java's and C#'s types; Kotlin's are the r
 Local variables, labels, case patterns and comparisons (`a < b && c > d`) stay plain; Kotlin's
 string templates and C#'s interpolated strings are refined as code.
 
-C (Prism already has calls, declared functions, `struct`/`enum` names and `*_t` types):
+C and C++ (Prism already has calls, declared functions, `struct`/`enum`/`class` names, C's `*_t`
+types and C++'s base classes):
 
 | What                                                                                    | Token             | Colour            |
 | --------------------------------------------------------------------------------------- | ----------------- | ----------------- |
@@ -135,12 +136,17 @@ C (Prism already has calls, declared functions, `struct`/`enum` names and `*_t` 
 | parameters: definitions, prototypes, function pointers (`void (*cb)(int)`)              | `parameter`       | `--code-property` |
 | struct and union fields (bit fields too), enum constants, designators (`{ .x = 1 }`)    | `property`        | `--code-property` |
 | `.x`, `->x` that isn't called                                                           | `property-access` | `--code-function` |
+| C++: scopes (`std::`), template arguments, `using X = T`, `-> T`, `new T`               | `class-name`      | `--code-function` |
+| C++: lambdas', operators', constructors' and templates' (`int N`) parameters            | `parameter`       | `--code-property` |
+| C++: class members (after `public:` too), brace member initializers (`: x_{v}`)         | `property`        | `--code-property` |
 
-What C leaves ambiguous stays plain: `a * b;` and `a & b;` (a declaration or an expression),
+What C leaves ambiguous stays plain: `a * b;`, `a & b;` and C++'s `a < b > c;` (a declaration or
+an expression), C++'s `Foo x(a, b)` (a variable's initializer or a function's parameters),
 `(a) - b`, `(a) * b`, `(f)(x)` (a cast or an expression), unnamed parameters (`f(Foo, Bar)`),
 unless the name is a known type: declared in the same code block (`typedef`, `struct`, used as a
-type) or a standard one (`FILE`). Locals, labels, `case` labels, macros' arguments and
-preprocessor lines stay plain.
+type, a template's parameter) or a standard one (`FILE`, `std::string`, `std::vector`). Locals,
+labels, `case` labels, namespaces' names, macros' arguments and preprocessor lines stay plain;
+Prism's `function` for member initializers `: x(1)` stays.
 
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });
@@ -153,7 +159,7 @@ Capitalised names outside types (a class used as a value, a namespace) stay as O
 They are found in one linear pass over the tokens with a stack of brackets (parameters, object
 literal, class or interface body, type), so they cost about a tenth of the tokenizing time in
 JavaScript and TypeScript, about a quarter in Python (whose tokenizing is six times faster), and
-10–17% in Java, C# and Kotlin, about a third in C (whose tokenizing is fast). `npm run oracle:rich` scores them against the TypeScript
+10–17% in Java, C# and Kotlin, a quarter to a third in C and C++. `npm run oracle:rich` scores them against the TypeScript
 compiler's classification and, for the others, tree-sitter's syntax trees (dev only). Adding a language: `src/rich/README.md`.
 
 ## Speed
