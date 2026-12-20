@@ -164,23 +164,33 @@ Go:
 | types: in signatures, fields, `var`/`const`/`type`, `[]T`, `map[K]V`, `chan T`, `pkg.T` | `class-name`      | `--code-function` |
 | type parameters and constraints (`[T any]`), type assertions, type switch cases         | `class-name`      | `--code-function` |
 | parameters, results and receivers (grouped `a, b int`, variadic `...T`)                 | `parameter`       | `--code-property` |
+| parameters', results' and receivers' uses in the function's body and its closures       | `parameter`       | `--code-property` |
 | struct fields, and the keys of composite literals (`Point{X: 1}`)                       | `property`        | `--code-property` |
 | `.field` that isn't called                                                              | `property-access` | `--code-function` |
 
 Map keys, array indexes, labels, imports, strings and struct tags are left alone; a package or
-variable before `.` in an expression stays plain.
+variable before `.` in an expression stays plain. A parameter's use follows Go's scopes: `:=`
+in the function body's top level reuses a parameter (`x, err := f()` assigns `err`), in a nested
+block, an `if`/`for`/`switch` header or a `case` it declares a new name that hides it (after its
+statement: in `x := x + 1` the right side is the parameter), as do `var` and `const`. A function
+type's or an interface method's parameters name nothing.
 
 Rust (Prism already colours capitalised names, calls, paths, macros and lifetimes):
 
 | What                                                                                 | Token                    | Colour            |
 | ------------------------------------------------------------------------------------ | ------------------------ | ----------------- |
 | parameters of functions and closures, in patterns (`mut x`, `(a, b)`, `S { x, y }`)  | `parameter`              | `--code-property` |
+| parameters' uses in their function, its closures and macros' arguments (`f!(x)`)     | `parameter`              | `--code-property` |
 | struct, union and variant fields; struct literal and struct pattern fields (`x: 1`)  | `property`               | `--code-property` |
 | `.field` that isn't called                                                           | `property-access`        | `--code-function` |
 | lower-case types (`c_int`): after `:` and `->`, in aliases, casts, turbofish, `impl` | `class-name`             | `--code-function` |
 | the last name of a `crate::`/`super::`/`self::` path: a type, or a call              | `class-name`, `function` | `--code-function` |
 
 `use` declarations, `let` and `match` bindings and shorthand fields (`S { x }`) are left alone.
+A `fn` sees only its own parameters (not an outer `fn`'s); a closure sees those around it. A
+`let` hides a parameter after its statement (`let x = x.trim();`: the right side is the
+parameter), `if let`/`while let` in their blocks, a `match` arm's pattern in its guard and value,
+a `for` pattern in its body. Format strings stay as they are.
 
 Ruby:
 
@@ -199,9 +209,15 @@ Lua (Prism already colours calls with parentheses or a table, `f(x)`, `t:m{…}`
 | What                                                          | Token             | Colour            |
 | ------------------------------------------------------------- | ----------------- | ----------------- |
 | parameters (`function f(a, b)`, `local function`, `obj:m(x)`) | `parameter`       | `--code-property` |
+| parameters' uses (`self` in `function a:m()` too)             | `parameter`       | `--code-property` |
 | `.field` reads                                                | `property-access` | `--code-function` |
 | calls with a string argument (`require "x"`, `obj:m [[s]]`)   | `function`        | `--code-function` |
 | field names in table constructors (`{ key = v }`)             | `property`        | `--code-property` |
+
+A parameter's use is a name that refers to it in its function or in a function inside it, up to
+a `local` of the same name (after its statement: in `local x = x or d` the right side is still
+the parameter), a `for` variable or a `local function`, to the end of their block. A plain
+`x = …` assigns the parameter. Fields, labels and `goto`'s target stay plain.
 
 PHP (Prism already colours nearly every name: variables, `->property`, calls, type hints, `new`):
 

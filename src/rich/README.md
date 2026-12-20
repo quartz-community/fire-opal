@@ -11,7 +11,7 @@ Obsidian's stylesheet already colours. Languages without a refiner are unchanged
 | `<family>.ts` | one refiner per language family: `js.ts` (JavaScript, TypeScript, JSX, TSX), `python.ts`, `go.ts`, `rust.ts`, `ruby.ts`, `php.ts`, `lua.ts` |
 | `clike.ts`    | one classifier for C-like languages, set by a `CLike` dialect: `java.ts`, `csharp.ts`, `kotlin.ts`, `swift.ts`, `dart.ts`, `scala.ts`       |
 | `c.ts`        | C and C++ (declarators, macros, templates: no `CLike` dialect), a `cpp` switch                                                              |
-| `scope.ts`    | names in scope, for colouring parameters' uses (`js.ts`, `python.ts`): bindings, and a trail a scope's end unwinds                          |
+| `scope.ts`    | names in scope, for parameters' uses (`js.ts`, `python.ts`, `lua.ts`, `go.ts`, `rust.ts`): bindings, a trail a scope's end unwinds          |
 | `index.ts`    | the public API (`RefinedToken`, `withoutRefinements`, `refinerFor`)                                                                         |
 
 ## Rules
@@ -59,7 +59,11 @@ those: a name nothing visible has is never looked up), and each scope's end unwi
 where it started, so each binding is made and undone once. Where a scope's end is unsure, end a
 parameter's scope early and a hiding declaration's late (`js.ts`: a concise arrow body ends at a
 line break that may end its statement; a `for (const x …)` head's names last to the end of the
-block around the loop): both leave a name plain rather than colour it wrongly. `Scope.lookup`
+block around the loop; Go's `if x := …` names to the end of its `else`s; Rust's `if let` names
+likewise): both leave a name plain rather than colour it wrongly. A language whose functions see
+no names around them (Rust's `fn`) gives each binding its function as `owner` and takes only the
+current one's; Go's `:=` reuses a name its own block has (`owner`: the block) and declares the
+others. `Scope.lookup`
 doesn't slice an identifier whose length and first character no binding has.
 
 The usual shape (see `python.ts`): a stack of frames, one per open bracket, each knowing what it

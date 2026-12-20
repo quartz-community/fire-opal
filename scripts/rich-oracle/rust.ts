@@ -238,6 +238,8 @@ const language: OracleLanguage = {
     "literal field": 0.95,
     "pattern field": 0.95,
     "parameter decl": 0.95,
+    "parameter use": 0.99,
+    "parameter use in a macro": 0.99,
     other: 0.99,
   },
 };
