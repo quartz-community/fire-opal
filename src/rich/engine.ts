@@ -142,9 +142,14 @@ export function uncoloured(t: Token): boolean {
   return category(classes(t)) === undefined;
 }
 
+/** Whether a text has a line break (`indexOf` scans a long comment many times faster than a loop). */
 function hasLineBreak(s: string): boolean {
-  for (let k = 0; k < s.length; k++) if (isLineTerminator(s.charCodeAt(k))) return true;
-  return false;
+  return (
+    s.indexOf("\n") >= 0 ||
+    s.indexOf("\r") >= 0 ||
+    s.indexOf("\u2028") >= 0 ||
+    s.indexOf("\u2029") >= 0
+  );
 }
 
 /**
@@ -269,6 +274,10 @@ function pair(o: number, c: number): void {
   paired = c;
 }
 
+/** A long stream's units (`SHARED` or more): `pool[0]` to `pool[count - 1]`. */
+const shared: Unit[] = [];
+const SHARED = 8192;
+
 /** A refiner from a language's lexicon and its classifier. */
 export function refiner(lex: Lexicon, classify: Classify): Refiner {
   return (stream) => {
@@ -278,8 +287,15 @@ export function refiner(lex: Lexicon, classify: Classify): Refiner {
       try {
         const count = collect(lex, s, 0, queue, true);
         if (count) {
-          // (one copy of the right size: pushing them one by one grows the array many times)
-          const units = pool.slice(0, count);
+          // a long stream's in one array, reused (a new one of tens of thousands of units is a
+          // large object, slow to make); a short one's in a copy (cutting the long one short to
+          // reuse it would shrink it, and the next long stream would grow it again)
+          let units = shared;
+          if (count < SHARED) units = pool.slice(0, count);
+          else {
+            for (let k = 0; k < count; k++) units[k] = pool[k]!;
+            units.length = count;
+          }
           classify(units, partner.subarray(0, count), s);
           apply(s, units);
         }
@@ -368,11 +384,15 @@ export function isIdText(s: string): boolean {
  * in order): splits its strings, wraps its uncoloured tokens. In place, from the end: the items
  * after the first refinement move up by what the refinements add, those before it stay.
  */
+/** `apply`'s refined units (reused). */
+let refined = new Int32Array(1024);
+
 function apply(host: TokenStream, units: Unit[]): void {
-  // the first and last refined units, and how many items the stream grows by: a string with
-  // refinements becomes its refinements and the non-empty text around them
-  let first = -1;
-  let last = -1;
+  // the refined units (`refined[0]` to `refined[count - 1]`), and how many items the stream grows
+  // by: a string with refinements becomes its refinements and the non-empty text around them
+  if (refined.length < units.length)
+    refined = new Int32Array(Math.max(units.length, refined.length * 2));
+  let count = 0;
   let extra = 0;
   let at = -1;
   let end = 0;
@@ -381,8 +401,7 @@ function apply(host: TokenStream, units: Unit[]): void {
     const u = units[n]!;
     if (u.kind === TOKEN) u.text = ""; // (let go of it: see `pool`)
     if (u.cls === undefined) continue;
-    if (first < 0) first = n;
-    last = n;
+    refined[count++] = n;
     const item = host[u.at]!;
     if (typeof item !== "string") continue;
     if (u.at !== at) {
@@ -396,46 +415,39 @@ function apply(host: TokenStream, units: Unit[]): void {
     extra++;
     end = u.end;
   }
-  if (first < 0) return;
+  if (count === 0) return;
   if (at >= 0 && end < length) extra++;
 
   const old = host.length;
   for (let k = 0; k < extra; k++) host.push("");
   let w = old + extra;
-  // the refined units from the last, `r` the next one (-1: none left)
-  let r = last;
-  const stop = units[first]!.at;
+  // the refined units from the last: `units[refined[c]]` the next one (c -1: none left)
+  let c = count - 1;
+  let r = refined[c]!;
+  const stop = units[refined[0]!]!.at;
   for (let i = old - 1; i >= stop; i--) {
     const item = host[i]!;
-    if (r < 0 || units[r]!.at !== i) {
+    if (c < 0 || units[r]!.at !== i) {
       host[--w] = item;
       continue;
     }
     if (typeof item === "string") {
       let to = item.length;
-      while (r >= 0) {
+      while (c >= 0) {
         const u = units[r]!;
         if (u.at !== i) break;
         if (u.end < to) host[--w] = item.slice(u.end, to);
         const name = item.slice(u.offset, u.end);
         host[--w] = new RefinedToken(u.cls!, name, undefined, name);
         to = u.offset;
-        r = previous(units, r, first);
+        if (--c >= 0) r = refined[c]!;
       }
       if (to > 0) host[--w] = item.slice(0, to);
     } else {
       host[--w] = new RefinedToken(units[r]!.cls!, [item], undefined, " ".repeat(item.length));
-      r = previous(units, r, first);
+      if (--c >= 0) r = refined[c]!;
     }
   }
-}
-
-/** The refined unit before unit `r` (from `first`, the first refined unit), or -1. */
-function previous(units: Unit[], r: number, first: number): number {
-  if (r <= first) return -1;
-  r--;
-  while (units[r]!.cls === undefined) r--;
-  return r;
 }
 
 /** The exact stream again: every refinement replaced by its content (for tests). */

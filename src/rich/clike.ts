@@ -25,7 +25,7 @@ import type { TokenStream } from "../core/token";
 import {
   glued,
   ID,
-  identifier as nameOf,
+  isWord,
   isKeyword,
   isPunct,
   isText,
@@ -271,9 +271,55 @@ function frame(role: Role, close: number, type = Type.None): Frame {
   };
 }
 
+// What a keyword is to `keyword()`: the dialect's sets it is in, as bits (one lookup, not one per set).
+const MODIFIER = 1;
+const CLASS = 2;
+const FUNCTION = 4;
+const DECL = 8;
+const IMPORT = 16;
+const TYPE = 32;
+const CONDITION = 64;
+const ENUM = 128;
+const HEADER = 256;
+const TYPE_NAME = 512;
+const ALIAS = 1024;
+const TYPE_AFTER = 2048;
+const CASE = 4096;
+const HEADING = 8192;
+
+function keywordBits(d: CLike): Map<string, number> {
+  const bits = new Map<string, number>();
+  const add = (set: ReadonlySet<string> | undefined, bit: number) => {
+    if (set) for (const k of set) bits.set(k, (bits.get(k) ?? 0) | bit);
+  };
+  add(d.modifiers, MODIFIER);
+  add(d.classKeywords, CLASS);
+  add(d.functionKeywords, FUNCTION);
+  add(d.declKeywords, DECL);
+  add(d.imports, IMPORT);
+  add(d.typeKeywords, TYPE);
+  add(d.conditionKeywords, CONDITION);
+  add(d.enumKeywords, ENUM);
+  add(d.headerKeywords, HEADER);
+  add(d.typeNameKeywords, TYPE_NAME);
+  add(d.aliasKeywords ?? TYPEALIAS, ALIAS);
+  add(d.typeAfter, TYPE_AFTER);
+  add(d.caseKeywords, CASE);
+  add(d.headingKeywords ?? WHERE, HEADING);
+  return bits;
+}
+
+/** Whether an identifier unit is one of a few words (without slicing its name). */
+function isWordOf(u: Unit, host: TokenStream, words: ReadonlySet<string>): boolean {
+  const length = u.end - u.offset;
+  for (const w of words) if (w.length === length && isWord(u, host, w)) return true;
+  return false;
+}
+
 /** A refiner for a C-like language. */
 export function clike(d: CLike): Refiner {
-  return refiner(d.lexicon, (units, partner, host) => classify(d, units, partner, host));
+  const bits = keywordBits(d);
+  return refiner(d.lexicon, (units, partner, host) => classify(d, bits, units, partner, host));
 }
 
 const isOp = (u: Unit | undefined, text: string): boolean =>
@@ -379,7 +425,13 @@ function callee(u: Unit | undefined): boolean {
   );
 }
 
-function classify(d: CLike, units: Unit[], partner: Int32Array, host: TokenStream): void {
+function classify(
+  d: CLike,
+  bits: Map<string, number>,
+  units: Unit[],
+  partner: Int32Array,
+  host: TokenStream,
+): void {
   const n = units.length;
   const postfix = d.postfix;
   const stack: Frame[] = [frame(Role.Block, -1)];
@@ -554,8 +606,6 @@ function classify(d: CLike, units: Unit[], partner: Int32Array, host: TokenStrea
     (isText(units[k], d.arrow) ||
       (d.splitArrow === true && isOp(units[k], "=") && isOp(units[k + 1], ">")));
   const typeModifiers = d.typeModifiers ?? TYPE_MODIFIERS;
-  const headingKeywords = d.headingKeywords ?? WHERE;
-  const aliasKeywords = d.aliasKeywords ?? TYPEALIAS;
   const annotation = d.annotation ?? "annotation";
 
   /** A brace lambda's parameters (`{ a: T -> }`: the `->` ends the type). */
@@ -775,7 +825,7 @@ function classify(d: CLike, units: Unit[], partner: Int32Array, host: TokenStrea
       d.wordModifiers !== undefined &&
       (next?.kind === ID || isKeyword(next) || next?.type === "class-name") &&
       u.end - u.offset <= 8 &&
-      d.wordModifiers.has(nameOf(u, host))
+      isWordOf(u, host, d.wordModifiers)
     )
       return; // keeps the start
     let cls: string | undefined;
@@ -982,6 +1032,7 @@ function classify(d: CLike, units: Unit[], partner: Int32Array, host: TokenStrea
 
   function keyword(i: number, u: Unit, f: Frame, next: Unit | undefined): void {
     const k = u.text;
+    const is = bits.get(k) ?? 0;
     if (d.patternTypes && f.label && k === d.arrow) {
       // Scala's `case x: T =>`: the pattern ends
       f.label = false;
@@ -994,12 +1045,12 @@ function classify(d: CLike, units: Unit[], partner: Int32Array, host: TokenStrea
       f.start = true;
       return;
     }
-    if (d.modifiers.has(k)) return; // keeps the start
+    if ((is & MODIFIER) !== 0) return; // keeps the start
     if (
       d.classModifier &&
-      d.classKeywords.has(k) &&
+      (is & CLASS) !== 0 &&
       isKeyword(next) &&
-      (d.functionKeywords.has(next!.text) || d.declKeywords.has(next!.text))
+      ((bits.get(next!.text) ?? 0) & (FUNCTION | DECL)) !== 0
     )
       return;
     if (d.enumCases && k === "case" && f.role === Role.ClassBody) {
@@ -1008,45 +1059,45 @@ function classify(d: CLike, units: Unit[], partner: Int32Array, host: TokenStrea
       f.start = true;
       return;
     }
-    if (f.start && d.imports.has(k)) {
+    if (f.start && (is & IMPORT) !== 0) {
       f.skip = true;
       return;
     }
-    if (d.typeKeywords.has(k)) {
+    if ((is & TYPE) !== 0) {
       f.start = false;
       if (f.role === Role.ClassBody && f.decl <= 1) f.decl = 1;
       return;
     }
     f.start = false;
-    if (d.conditionKeywords?.has(k) && f.role !== Role.Params) f.cond = true;
+    if ((is & CONDITION) !== 0 && f.role !== Role.Params) f.cond = true;
     if (
       f.role === Role.Params &&
       f.state === 0 &&
       postfix &&
-      !d.declKeywords.has(k) &&
+      (is & DECL) === 0 &&
       // (Swift's `for name: T`: a keyword as an argument label)
       !(d.argumentLabels && next?.kind === ID)
     )
       f.state = 1;
-    if (d.classKeywords.has(k) && f.pending !== Role.EnumBody) f.pending = Role.ClassBody;
-    if (d.enumKeywords.has(k)) f.pending = Role.EnumBody;
-    if (d.headerKeywords.has(k) && !(d.dottedKeywords && isText(prev, ".")))
-      f.header = d.functionKeywords.has(k) ? 1 : 2;
-    if (d.typeNameKeywords.has(k)) {
+    if ((is & CLASS) !== 0 && f.pending !== Role.EnumBody) f.pending = Role.ClassBody;
+    if ((is & ENUM) !== 0) f.pending = Role.EnumBody;
+    if ((is & HEADER) !== 0 && !(d.dottedKeywords && isText(prev, ".")))
+      f.header = (is & FUNCTION) !== 0 ? 1 : 2;
+    if ((is & TYPE_NAME) !== 0) {
       f.typeName = true;
-      f.alias = aliasKeywords.has(k);
+      f.alias = (is & ALIAS) !== 0;
     }
-    if (postfix && d.declKeywords.has(k) && f.role !== Role.Params) f.decl = 1;
-    if (postfix && d.typeAfter.has(k)) {
+    if (postfix && (is & DECL) !== 0 && f.role !== Role.Params) f.decl = 1;
+    if (postfix && (is & TYPE_AFTER) !== 0) {
       f.type = Type.One;
       f.angle = 0;
     }
     if (
-      d.caseKeywords.has(k) &&
+      (is & CASE) !== 0 &&
       !(d.patternTypes && (isKeyword(next, "class") || isKeyword(next, "object")))
     )
       f.label = true;
-    if (postfix && headingKeywords.has(k)) {
+    if (postfix && (is & HEADING) !== 0) {
       f.type = Type.Heading;
       f.angle = 0;
     }

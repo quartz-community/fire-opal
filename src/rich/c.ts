@@ -176,6 +176,9 @@ const QUALIFIER_WORDS = [
   "__fastcall",
 ];
 
+/** The lengths of `QUALIFIER_WORDS`, as bits (all under 32). */
+const QUALIFIER_LENGTHS = QUALIFIER_WORDS.reduce((bits, w) => bits | (1 << w.length), 0);
+
 const NAMED_CASTS: ReadonlySet<string> = new Set([
   "static_cast",
   "dynamic_cast",
@@ -260,7 +263,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     return true;
   };
   const qualifierWord = (u: Unit): boolean => {
-    if (u.kind !== ID) return false;
+    if (u.kind !== ID || ((QUALIFIER_LENGTHS >>> (u.end - u.offset)) & 1) === 0) return false;
     // (they all start with `_` or `r`)
     const c = (host[u.at] as string).charCodeAt(u.offset);
     if (c !== 0x5f && c !== 0x72) return false;
