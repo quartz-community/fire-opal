@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { corpus } from "../parity/corpus";
 import { PIECES } from "../parity/scala-pieces";
-import { refined, richGrowth, supersetSuite } from "./helpers";
+import { params, refined, richGrowth, supersetSuite } from "./helpers";
 
 /** The parity pieces, and what the refiner looks at: definitions, types, lambdas, patterns. */
 const RICH_PIECES = [
@@ -53,6 +53,14 @@ const RICH_PIECES = [
   ".",
   "\n",
   "\n  ",
+  "a + b",
+  "val a = a",
+  "case a if a > b => ",
+  "a <- xs",
+  "{ a => ",
+  's"$a ${a}"',
+  " else ",
+  "} ",
 ];
 
 supersetSuite("scala", RICH_PIECES, corpus("scala"), 10000);
@@ -97,6 +105,7 @@ describe("Scala refinements", () => {
       "y:parameter",
       "T:class-name",
       "Base:class-name",
+      "x:parameter",
       "I:class-name",
       "z:property",
       "List:class-name",
@@ -119,7 +128,10 @@ describe("Scala refinements", () => {
     expect(sc("val r = xs.map(x => x + 1).foldLeft(0)((acc, v) => acc + v)")).toEqual([
       "map:function",
       "x:parameter",
+      "x:parameter",
       "foldLeft:function",
+      "acc:parameter",
+      "v:parameter",
       "acc:parameter",
       "v:parameter",
     ]);
@@ -147,6 +159,44 @@ describe("Scala refinements", () => {
   });
 });
 
+describe("Scala parameter uses", () => {
+  const p = (code: string) => params("scala", code);
+  it("in methods, one-line and brace bodies, lambdas, guards, interpolations, class bodies", () => {
+    expect(p("def f(x: Int, y: Int = 2)(implicit z: Z): Int = x + y + z\nx")).toBe(
+      "def f([x]: Int, [y]: Int = 2)(implicit [z]: Z): Int = [x] + [y] + [z]\nx",
+    );
+    expect(
+      p('def g(x: Int) = {\n  xs.foreach { w =>\n    f(w)\n    f(x)\n  }\n  s"$x ${x + 1}"\n}'),
+    ).toBe(
+      'def g([x]: Int) = {\n  xs.foreach { [w] =>\n    f([w])\n    f([x])\n  }\n  s"$[x] ${[x] + 1}"\n}',
+    );
+    expect(p("def f(x: Int, f: Int) =\n  if (f > x) 1\n  else\n    x % f")).toBe(
+      "def f([x]: Int, [f]: Int) =\n  if ([f] > [x]) 1\n  else\n    [x] % [f]",
+    );
+    expect(p("def h(n: Int) = v match {\n  case 0 if n > 1 => n\n  case _ => 0\n}")).toBe(
+      "def h([n]: Int) = v match {\n  case 0 if [n] > 1 => [n]\n  case _ => 0\n}",
+    );
+    expect(p("class C(a: Int) extends B(a) {\n  def f = a\n}")).toBe(
+      "class C([a]: Int) extends B([a]) {\n  def f = [a]\n}",
+    );
+  });
+  it("leaves alone: after a lambda's argument, pattern and generator variables, hiding vals", () => {
+    expect(p("def f(p: Int) = g((p, q) => p + q, r)")).toBe(
+      "def f([p]: Int) = g(([p], [q]) => [p] + [q], r)",
+    );
+    expect(p("def f(q: Int) = g((p) => p, p)")).toBe("def f([q]: Int) = g(([p]) => [p], p)");
+    expect(p("def f(x: Int) = v match {\n  case x if x > 0 => x\n}")).toBe(
+      "def f([x]: Int) = v match {\n  case x if x > 0 => x\n}",
+    );
+    expect(p("def f(i: Int) = for (i <- xs) yield i")).toBe(
+      "def f([i]: Int) = for (i <- xs) yield i",
+    );
+    expect(p("def f(a: Int) = {\n  val a = a + 1\n  g(a)\n}")).toBe(
+      "def f([a]: Int) = {\n  val a = [a] + 1\n  g(a)\n}",
+    );
+  });
+});
+
 describe("Scala rich tokens: linear time", () => {
   richGrowth("scala", {
     "nested parentheses": "f((a, ",
@@ -155,5 +205,8 @@ describe("Scala rich tokens: linear time", () => {
     lambdas: "(a, b) => ",
     generics: "f[A[B[",
     patterns: "x match { case Some(",
+    "parameter uses": "def f(a: Int) = {\n  a + a\n",
+    "brace lambdas": "xs.map { a => f { b => a + b ",
+    guards: "def f(a: Int) = x match {\n  case b if a > b => ",
   });
 });

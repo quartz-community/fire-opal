@@ -69,6 +69,15 @@ doesn't slice an identifier whose length and first character no binding has.
 Where keywords end scopes (`ruby.ts`), each `end` closes the last construct that takes one, so
 the refiner must know which do: a modifier (`x if y`) takes none, nor does a `while … do`'s `do`.
 
+`clike.ts` does it once for its dialects (`parameterUses`, see its "Parameter uses"): a
+function's parameters wait in the frame around their `(…)` for the body (the `{` after it, or an
+expression body to the frame's `,`, `;`, end or the line that ends it), and switches add what a
+language has: `classParameters` (C#'s primary constructors), `initializerParameters` (Kotlin's
+class parameters, not in its functions: a binding's `owner` is the class), `implicitIt`,
+`accessorValues` (Swift's `newValue`), `shortArguments` (`$0`), `expressionCases` (Kotlin's
+`when` conditions). A declaration it can't scope (a loop's or a pattern's variable outside a block)
+makes the parameter plain for the rest of its scope (`binding.param = false`).
+
 The usual shape (see `python.ts`): a stack of frames, one per open bracket, each knowing what it
 holds (parameters, call arguments, a type, …); a frame is pushed at an opening bracket with
 `close = partner[i]` and popped at the unit that closes it. Keep per-unit work small: the

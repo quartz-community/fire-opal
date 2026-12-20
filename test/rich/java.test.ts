@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { corpus } from "../parity/corpus";
 import { PIECES } from "../parity/java-pieces";
-import { refined, richGrowth, supersetSuite } from "./helpers";
+import { params, refined, richGrowth, supersetSuite } from "./helpers";
 
 /** The parity pieces, and what the refiner looks at: declarations, parameters, lambdas, casts. */
 const RICH_PIECES = [
@@ -57,6 +57,17 @@ const RICH_PIECES = [
   ".",
   "->",
   "::",
+  "a + b",
+  "x = a;",
+  "this.a = a;",
+  "break a;",
+  "a: ",
+  "int a = ",
+  "o instanceof T a && ",
+  "new T() { int a; void g(int b) { ",
+  "for (int a : xs) ",
+  ") -> {",
+  "} ",
 ];
 
 supersetSuite("java", RICH_PIECES, corpus("java"), 10000);
@@ -77,6 +88,7 @@ describe("Java refinements", () => {
     expect(java("class A { A(int x) {} public <T> T id(T t) { return t; } }")).toEqual([
       "x:parameter",
       "t:parameter",
+      "t:parameter",
     ]);
     // a lowercase type is a type
     expect(java("void f(foo x) {}")).toEqual(["foo:class-name", "x:parameter"]);
@@ -85,6 +97,8 @@ describe("Java refinements", () => {
     expect(java("xs.forEach((a, b) -> a.go()); ys.map(y -> y.z);")).toEqual([
       "a:parameter",
       "b:parameter",
+      "a:parameter",
+      "y:parameter",
       "y:parameter",
       "z:property-access",
     ]);
@@ -152,6 +166,48 @@ describe("Java refinements", () => {
   });
 });
 
+describe("Java parameter uses", () => {
+  const p = (code: string) => params("java", code);
+  it("in methods, constructors, lambdas and catch blocks", () => {
+    expect(p("class A { A(int x, String s) { this.x = x; g(s.length(), x + 1); } }")).toBe(
+      "class A { A(int [x], String [s]) { this.x = [x]; g([s].length(), [x] + 1); } }",
+    );
+    expect(p("void f(int a) throws E, F { return a; }")).toBe(
+      "void f(int [a]) throws E, F { return [a]; }",
+    );
+    expect(p("xs.map((a, b) -> a + b, a); ys.forEach(y -> { use(y); }); y;")).toBe(
+      "xs.map(([a], [b]) -> [a] + [b], a); ys.forEach([y] -> { use([y]); }); y;",
+    );
+    expect(p("try { } catch (IOException e) { log(e); } e;")).toBe(
+      "try { } catch (IOException [e]) { log([e]); } e;",
+    );
+    // (an outer parameter in a lambda and an anonymous class: captured)
+    expect(p("void f(int n) { r = () -> n; new T() { void g() { h(n); } }; }")).toBe(
+      "void f(int [n]) { r = () -> [n]; new T() { void g() { h([n]); } }; }",
+    );
+  });
+  it("leaves alone: after the body, members, labels, declarations, abstract methods", () => {
+    expect(p("class A { void f(int a) { } int b = a; abstract void g(int a); int c = a; }")).toBe(
+      "class A { void f(int [a]) { } int b = a; abstract void g(int [a]); int c = a; }",
+    );
+    expect(p("void f(int a) { this.a = o.a; a: for (;;) { break a; continue a; } }")).toBe(
+      "void f(int [a]) { this.a = o.a; a: for (;;) { break a; continue a; } }",
+    );
+    // (a local class's method may declare a local of the name)
+    expect(p("void f(int a) { new T() { void g() { int a = 1; h(a); } }; h(a); }")).toBe(
+      "void f(int [a]) { new T() { void g() { int a = 1; h(a); } }; h([a]); }",
+    );
+    // (a lambda's expression body ends with its argument, its statement)
+    expect(p("f(x -> x, x); Runnable r = () -> g(); int y = x -> 1; y;")).toBe(
+      "f([x] -> [x], x); Runnable r = () -> g(); int y = [x] -> 1; y;",
+    );
+    expect(p("record P(int x) { int g() { return x; } }")).toBe(
+      "record P(int [x]) { int g() { return x; } }",
+    );
+    expect(p("switch (k) { case a -> f(a); }")).toBe("switch (k) { case a -> f(a); }");
+  });
+});
+
 describe("Java rich tokens: linear time", () => {
   richGrowth("java", {
     "nested parentheses": "f((a, ",
@@ -160,5 +216,8 @@ describe("Java rich tokens: linear time", () => {
     lambdas: "(a, b) -> ",
     casts: "(T) (T) ",
     fields: "int x, ",
+    "parameter uses": "void f(int a) { a + a; ",
+    "nested lambdas": "f(a -> (b) -> a + b, ",
+    "lambda bodies": "x -> { x; ",
   });
 });

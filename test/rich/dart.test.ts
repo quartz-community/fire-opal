@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { corpus } from "../parity/corpus";
 import { PIECES } from "../parity/dart-pieces";
-import { refined, richGrowth, supersetSuite } from "./helpers";
+import { params, refined, richGrowth, supersetSuite } from "./helpers";
 
 /** The parity pieces, and what the refiner looks at: declarations, parameters, arrows, cascades. */
 const RICH_PIECES = [
@@ -70,6 +70,16 @@ const RICH_PIECES = [
   ";",
   ".",
   "\n",
+  "a + b",
+  "var a = a;",
+  "for (final a in xs) ",
+  "var (a, b) = ",
+  "case int a: ",
+  " : a = a, ",
+  "=> a",
+  "'$a ${a}'",
+  "(a) { ",
+  "} ",
 ];
 
 supersetSuite("dart", RICH_PIECES, corpus("dart"), 10000);
@@ -90,6 +100,8 @@ describe("Dart refinements", () => {
       "int:class-name",
       "a:parameter",
       "int:class-name",
+      "b:parameter",
+      "a:parameter",
       "b:parameter",
       "double:class-name",
       "num:class-name",
@@ -128,10 +140,12 @@ describe("Dart refinements", () => {
       "a:parameter",
       "b:parameter",
       "x:parameter",
+      "x:parameter",
       "y:property-access",
       "c:parameter",
       "p:parameter",
       "q:parameter",
+      "p:parameter",
     ]);
     expect(dt("final s = Paint()..color = c..strokeWidth = 2;\nobj?.prop;\nx as int;")).toEqual([
       "color:property-access",
@@ -240,6 +254,49 @@ describe("Dart refinements", () => {
   });
 });
 
+describe("Dart parameter uses", () => {
+  const p = (code: string) => params("dart", code);
+  it("in functions, arrow bodies, closures, interpolations, initializer lists", () => {
+    expect(p("int f(int a, [int b = 1], {required int c}) => a + b + c;\na;")).toBe(
+      "int f(int [a], [int [b] = 1], {required int [c]}) => [a] + [b] + [c];\na;",
+    );
+    expect(
+      p("void g(int a) {\n  xs.forEach((v) { print(v + a); });\n  print('$a ${a.abs()}');\n}"),
+    ).toBe(
+      "void g(int [a]) {\n  xs.forEach(([v]) { print([v] + [a]); });\n  print('$[a] ${[a].abs()}');\n}",
+    );
+    expect(p("class A {\n  A(int y, {int z = 0}) : w = y + z {\n    print(y);\n  }\n}")).toBe(
+      "class A {\n  A(int [y], {int [z] = 0}) : w = [y] + [z] {\n    print([y]);\n  }\n}",
+    );
+    expect(p("T m<T>(T f(E e)) => g(this, f);\nfoo(a: a);")).toBe(
+      "T m<T>(T f(E [e])) => g(this, [f]);\nfoo([a]: a);",
+    );
+    expect(p("int f(int a) => switch (a) { 1 => a, _ => 0 };")).toBe(
+      "int f(int [a]) => switch ([a]) { 1 => [a], _ => 0 };",
+    );
+  });
+  it("leaves alone: field parameters, initialized fields, hiding locals and patterns, members", () => {
+    // (`this.x` is the field in the body)
+    expect(p("class A {\n  A(this.x, int x2) : y = x2 {\n    print(x);\n  }\n}")).toBe(
+      "class A {\n  A(this.[x], int [x2]) : y = [x2] {\n    print(x);\n  }\n}",
+    );
+    expect(p("class A {\n  A(int x) : x = x;\n}")).toBe("class A {\n  A(int [x]) : x = [x];\n}");
+    expect(p("void f(int a) {\n  if (c) {\n    var a = 1;\n    g(a);\n  }\n  g(a);\n}")).toBe(
+      "void f(int [a]) {\n  if (c) {\n    var a = 1;\n    g(a);\n  }\n  g([a]);\n}",
+    );
+    expect(
+      p(
+        "void f(int a, int b) {\n  for (final a in xs) g(a);\n  var (b, c) = r;\n  g(a, b, o.a);\n}",
+      ),
+    ).toBe(
+      "void f(int [a], int [b]) {\n  for (final a in xs) g(a);\n  var (b, c) = r;\n  g(a, b, o.a);\n}",
+    );
+    expect(p("void f(int a) {\n  switch (o) { case int a: g(a); }\n}")).toBe(
+      "void f(int [a]) {\n  switch (o) { case int a: g(a); }\n}",
+    );
+  });
+});
+
 describe("Dart rich tokens: linear time", () => {
   richGrowth("dart", {
     "nested parentheses": "f((a, ",
@@ -250,5 +307,8 @@ describe("Dart rich tokens: linear time", () => {
     comparisons: "a < b && ",
     "function types": "int Function(",
     supertypes: "class A extends _B implements ",
+    "parameter uses": "void f(int a) { a + a; ",
+    "arrow bodies": "f((a) => (b) => a + b, ",
+    "initializer lists": "A(int a) : b = a, ",
   });
 });

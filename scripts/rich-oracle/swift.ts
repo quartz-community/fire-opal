@@ -192,6 +192,7 @@ const language: OracleLanguage = {
     "type member": 0.95,
     "parameter decl": 0.95,
     "closure parameter": 0.95,
+    "parameter use": 0.98,
     "argument label": 0.95,
     "enum case": 0.95,
     other: 0.99,

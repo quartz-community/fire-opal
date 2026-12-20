@@ -11,11 +11,11 @@ enum Kind { circle, square }
   const Point(this.x, [this.y = 0]);
     x:parameter  y:parameter
   Point.polar(double r, double theta) : x = r * math.cos(theta), y = r * math.sin(theta);
-    double:class-name  r:parameter  double:class-name  theta:parameter
+    double:class-name  r:parameter  double:class-name  theta:parameter  r:parameter  theta:parameter  r:parameter  theta:parameter
   double distanceTo(Point other) {
     double:class-name  other:parameter
     final dx = x - other.x, dy = y - other.y;
-    x:property-access  y:property-access
+    other:parameter  x:property-access  other:parameter  y:property-access
   final Point center;
     center:property
   final double radius;
@@ -25,21 +25,25 @@ enum Kind { circle, square }
   late List<String> tags;
     tags:property
   Circle({required this.center, this.radius = 1, String? label}) : label = label;
-    center:parameter  radius:parameter  label:parameter
+    center:parameter  radius:parameter  label:parameter  label:parameter
   double get area => math.pi * radius * radius;
     double:class-name  area:property  pi:property-access
   set scale(double factor) => tags.add('scaled $factor');
-    double:class-name  factor:parameter
+    double:class-name  factor:parameter  factor:parameter
   int compareTo(Circle other) => radius.compareTo(other.radius);
-    int:class-name  other:parameter  radius:property-access
+    int:class-name  other:parameter  other:parameter  radius:property-access
 T? largest<T extends Shape>(List<T> shapes, {bool keep(T shape)?}) {
     largest:function  shapes:parameter  bool:class-name  shape:parameter
+  for (final shape in shapes) {
+    shapes:parameter
+    if (keep != null && !keep(shape)) continue;
+    keep:parameter
     if (best == null || shape.area > best.area) best = shape;
     area:property-access  area:property-access
   final circles = [1.0, 2.0].map((r) => Circle(center: Point.origin, radius: r)).toList();
-    r:parameter  center:parameter  origin:property-access  radius:parameter
+    r:parameter  center:parameter  origin:property-access  radius:parameter  r:parameter
   circles.sort((a, b) => a.compareTo(b));
-    a:parameter  b:parameter
+    a:parameter  b:parameter  a:parameter  b:parameter
     ..color = Colors.blue
     color:property-access  blue:property-access
     ..strokeWidth = 2;
@@ -53,6 +57,6 @@ T? largest<T extends Shape>(List<T> shapes, {bool keep(T shape)?}) {
   circles.forEach((c) {
     c:parameter
     print(c.center?.x);
-    center:property-access  x:property-access
+    c:parameter  center:property-access  x:property-access
   print('$count ${paint.color} ${shape.label}');
     color:property-access  label:property-access
