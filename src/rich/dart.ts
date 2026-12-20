@@ -10,6 +10,7 @@
 //   class _A extends _B with _M implements int   _A, _B, _M, int: class-name (and `on _E`)
 //   int Function(String, int b) f                 int, String: class-name;  b, f: parameter
 //   operator []=(K k, V v), void set(K k), A._(x)  k, v, x: parameter;  get y => 1: y property
+//   int f(int a) => a + g((v) => v * a), '$a'    a, v: parameter (their uses too; not `this.x`'s)
 //
 // Prism already has types with a capital letter (`class-name`), calls and declared functions
 // (`function`), generics, metadata and string interpolations (whose code is refined as code).
@@ -83,4 +84,5 @@ export const dart = clike({
   heritageKeywords: new Set(["extends", "with", "implements", "on"]),
   functionTypes: true,
   privateTypes: true,
+  parameterUses: true,
 });

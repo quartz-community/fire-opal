@@ -1017,10 +1017,17 @@ function classify(
           popped = stack.pop()!;
           if (uses) {
             if (popped.fn) fns--;
-            if (popped.close === i && popped.role === Role.Params && popped.binds) {
+            const around = stack[stack.length - 1]!;
+            if (
+              popped.close === i &&
+              popped.role === Role.Params &&
+              popped.binds &&
+              around.role === Role.Params
+            ) {
+              // Dart's `{required int a}`, `[int b]`, Kotlin's `{ (a, b) ->`: the list's own
+            } else if (popped.close === i && popped.role === Role.Params && popped.binds) {
               // a function's or a lambda's parameters: they wait for its body
               if (popped.bound >= 0) scope.unwind(popped.bound);
-              const around = stack[stack.length - 1]!;
               if (around.bound < 0) around.bound = popped.mark;
               around.waiting = true;
               around.classId = popped.classId;
@@ -1411,8 +1418,7 @@ function classify(
     if (uses && scope.size > 0 && !dotted) {
       if (cls === undefined) {
         if (!declared) cls = use(i, u, f, next, start);
-      }
-      else if (cls === "property" && f.role === Role.ClassBody) {
+      } else if (cls === "property" && f.role === Role.ClassBody) {
         // a field of a class inside the function (`new T() { int a; }`): its members' `a`
         const b = scope.lookup(u, host);
         if (b !== undefined && b.param) scope.bind(nameOf(u, host), false, 0);
@@ -1438,8 +1444,15 @@ function classify(
     const b = scope.lookup(u, host);
     if (b === undefined || !visible(b.owner)) return undefined;
     // (a case pattern, a parameter list's types, a label `x:`, `break x`)
-    if ((f.label && d.expressionCases !== true) || (f.role === Role.Params && f.state === 0))
+    if (f.label && d.expressionCases !== true) {
+      // `case int x`, `case var x`: a pattern's variable hides the parameter (to be sure, for the
+      // rest of its scope)
+      if (!postfix && (typeEnd(i - 1) || prev?.kind === ID)) b.param = false;
       return undefined;
+    }
+    if (f.role === Role.Params && f.state === 0) return undefined;
+    // Dart's `A(x) : x = x {`: an initializer's field
+    if (f.waiting && isOp(next, "=") && (isText(prev, ":") || isText(prev, ","))) return undefined;
     if (start && isText(next, ":")) return undefined;
     if (
       isKeyword(prev) &&
@@ -1452,12 +1465,22 @@ function classify(
       return undefined;
     }
     if (!postfix && localDeclaration(i, f, next)) {
-      // `int x = …`, `var x`, `Foo x` (a pattern): hides the parameter
+      // `int x = …`, `var x`, `Foo x` (a pattern): hides the parameter (in a `for (…)`'s
+      // declarations, for the rest of its scope)
       if (b.param) {
-        if (f.role === Role.Block) scope.bind(nameOf(u, host), false, 0);
+        if (f.role === Role.Block && (f.close < 0 || isPunct(units[f.close], "}")))
+          scope.bind(nameOf(u, host), false, 0);
         else b.param = false;
       }
       return undefined;
+    }
+    if (!postfix && f.role === Role.Other && (isText(next, ",") || i + 1 === f.close)) {
+      // `var (a, b) = r`: a pattern's variables
+      const o = partner[f.close]!;
+      if (o > 0 && isKeyword(units[o - 1]) && d.typeKeywords.has(units[o - 1]!.text)) {
+        b.param = false;
+        return undefined;
+      }
     }
     return b.param ? "parameter" : undefined;
   }
@@ -1693,6 +1716,11 @@ function classify(
       // Dart's `void action(K key)`: a function-typed parameter's parameters
       role = Role.Params;
       binds = false;
+      if (uses && p!.kind === TOKEN) {
+        // (`T f(E e)`: Prism's `function`, a parameter's name)
+        const name = tokenOf(p!, host).content;
+        if (typeof name === "string" && name.length > 0) scope.bind(name, true, f.classId);
+      }
     } else if (
       d.blockLambdas &&
       ((f.role === Role.Call && f.state === 0) || isOp(p, "=") || isKeyword(p, "return")) &&
@@ -1920,7 +1948,13 @@ function classify(
     if (uses && (f.bound >= 0 || f.hide !== "")) {
       // the end of an expression body; its start (a function's parameters wait no more)
       if (t === ";" || (t === "," && !f.waiting && f.hide === "")) release(f);
-      else if (t === "=" || t === "=>" || t === d.arrow) f.waiting = false;
+      else if (
+        t === "=>" ||
+        t === d.arrow ||
+        // (`fun f() = x`; Dart's `=>` is `=` `>`, its `A(x) : y = x {` an initializer list)
+        (t === "=" && (postfix || (d.splitArrow === true && isOp(units[i + 1], ">"))))
+      )
+        f.waiting = false;
     }
     if (t === ";") {
       f.start = true;

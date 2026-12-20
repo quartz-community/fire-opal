@@ -215,6 +215,7 @@ const language: OracleLanguage = {
     cascade: 0.95,
     "field decl": 0.99,
     "parameter decl": 0.99,
+    "parameter use": 0.98,
     "named argument": 0.99,
     "enum constant": 0.95,
     other: 0.99,

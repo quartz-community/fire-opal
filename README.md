@@ -158,6 +158,7 @@ calls are the refiner's):
 | Dart's function types: `int Function(String, int b)` (`String`, `int`; `b` a parameter) | `class-name`      | `--code-function` |
 | parameters, Swift's argument labels (`_ a`, `to b`), closure and lambda parameters      | `parameter`       | `--code-property` |
 | Dart's named, optional and field parameters (`{required int a, this.x}`)                | `parameter`       | `--code-property` |
+| parameters' uses in their function's and closures' code (Dart)                          | `parameter`       | `--code-property` |
 | labelled and named arguments: `f(name: v)` (Swift, Dart), `f(name = v)` (Scala)         | `parameter`       | `--code-property` |
 | members: `let`/`var` in a Swift type, Dart's fields and getters, `val`/`var` in Scala   | `property`        | `--code-property` |
 | enum cases (`case a, b`) and Dart's enum values                                         | `property`        | `--code-property` |
@@ -166,6 +167,10 @@ calls are the refiner's):
 
 Swift's conditions (`if x {`, `for x in xs {`) call no trailing closure; Scala's infix calls
 (`xs map f`) and packages (`java.util`) stay plain, as do imports and case patterns' bindings.
+A Dart parameter's use is a name that refers to it in its function's code: arrow bodies, closures,
+interpolations and constructors' initializer lists included. A field parameter (`this.x`) names
+the field in the body, as an initializer's `x = …` does: plain; so is the name after a local, a
+loop variable or a pattern's variable of the same name hides it.
 
 Go:
 
