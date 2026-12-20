@@ -1,0 +1,40 @@
+@SuppressWarnings(value = "unchecked")
+    value:parameter
+    private final List<T> shapes = new ArrayList<>(DEFAULT_SIZE);
+    shapes:property
+    private int count, limit = 100;
+    count:property  limit:property
+    protected String[] names;
+    names:property
+    double total;
+    total:property
+    public Registry(int limit, final String... names) throws IllegalArgumentException {
+    limit:parameter  names:parameter
+        this.limit = limit;
+    limit:property-access
+        this.names = names;
+    names:property-access
+    public <R> List<R> map(Function<? super T, R> fn, boolean skipEmpty) {
+    fn:parameter  skipEmpty:parameter
+        shapes.forEach(s -> sum += s.area());
+    s:parameter
+        shapes.sort((a, b) -> Double.compare(a.area(), b.area()));
+    a:parameter  b:parameter
+    public String describe(Shape shape) {
+    shape:parameter
+        return switch (shape.kind) {
+    kind:property-access
+            case CIRCLE -> "circle of " + shape.size.radius;
+    size:property-access  radius:property-access
+    record Point(int x, int y) {
+    x:parameter  y:parameter
+    enum Kind { CIRCLE, SQUARE, other }
+    other:property
+        } catch (RuntimeException | Error e) {
+    e:parameter
+            System.err.println(e.getMessage());
+    err:property-access
+    private final Runnable task = new Runnable() {
+    task:property
+        int runs;
+    runs:property
