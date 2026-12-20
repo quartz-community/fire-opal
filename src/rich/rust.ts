@@ -34,6 +34,7 @@ import {
   refiner,
   TOKEN,
   TokenKind,
+  tokenOf,
   type Unit,
   uncoloured,
 } from "./engine";
@@ -167,12 +168,13 @@ function binding(u: Unit | undefined): boolean {
  * Prism's path after `crate`, `self` or `super` that ends with a name (`::ffi::c_int`, uncoloured:
  * `module-declaration` as `namespace`): wrapped whole, its `::` keep their colour.
  */
-function pathName(u: Unit): boolean {
+function pathName(u: Unit, host: TokenStream): boolean {
   if (u.kind !== TOKEN || u.type !== "module-declaration") return false;
-  const content = u.token!.content;
+  const token = tokenOf(u, host);
+  const content = token.content;
   if (typeof content === "string") return false; // `mod name`
   const last = content[content.length - 1];
-  return typeof last === "string" && isIdText(last.trim()) && uncoloured(u.token!);
+  return typeof last === "string" && isIdText(last.trim()) && uncoloured(token);
 }
 
 /** A name right after a digit (`2b`): no name of its own. */
@@ -302,7 +304,7 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
             f.fish = false;
             f.angle = 0;
           }
-        } else if (pathName(u)) u.cls = "class-name";
+        } else if (pathName(u, host)) u.cls = "class-name";
         else if (isPunct(u, "(")) push(isKeyword(prev, "fn") ? Role.FnType : Role.Other, i, true);
         else if (isPunct(u, "[")) push(Role.Other, i, true);
         else if (isPunct(u, "{")) push(Role.Block, i); // `Foo<{ N }>`
@@ -328,7 +330,7 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
     }
 
     // `crate::f(…)`, `super::f(…)`: a call
-    if (pathName(u) && isPunct(next, "(") && !using) {
+    if (pathName(u, host) && isPunct(next, "(") && !using) {
       u.cls = "function";
       prev = u;
       continue;

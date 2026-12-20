@@ -23,6 +23,7 @@ import {
   refiner,
   TOKEN,
   TokenKind,
+  tokenOf,
   type Unit,
 } from "./engine";
 
@@ -68,7 +69,7 @@ function classify(units: Unit[], _partner: Int32Array, host: TokenStream): void 
     else if (u.type === "argument-name") u.cls = "parameter";
     else if (u.type === "scope") {
       // a class's name (not a keyword's), and not a variable's (`$x::`: Prism's scope after `$`)
-      const content = u.token!.content;
+      const content = tokenOf(u, host).content;
       const before = host[u.at - 1];
       if (
         typeof content !== "string" &&

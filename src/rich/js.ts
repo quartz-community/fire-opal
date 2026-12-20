@@ -18,6 +18,7 @@ import {
   type Refiner,
   TOKEN,
   TokenKind,
+  tokenOf,
   type Unit,
   uncoloured,
 } from "./engine";
@@ -361,7 +362,7 @@ function classify(units: Unit[], partner: Int32Array, dialect: Dialect, host: To
         } else {
           u.cls = "class-name";
         }
-      } else if (u.kind === TOKEN && u.token && uncoloured(u.token) && isIdText(u.text)) {
+      } else if (u.kind === TOKEN && uncoloured(tokenOf(u, host)) && isIdText(u.text)) {
         if (!isKeyword(u) && u.type !== "operator") u.cls = "class-name";
       } else if (t === "<") {
         stack.push(frame(Role.Angle, -1, TypeFrom.Inherit));

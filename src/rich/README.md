@@ -41,8 +41,8 @@ Obsidian's stylesheet already colours. Languages without a refiner are unchanged
   plain `===` comparisons (it runs on every token).
 - `classify(units, partner, host)`: give units a class (`unit.cls = "parameter"`). A `Unit` is
   an `ID` (an identifier in a string of the stream: `at`, `offset`, `end`), a `TOKEN` (an exact
-  token: `text`, `type`, `token`) or an `OTHER` character of plain text (`text`); `nl` is a line
-  break before it. `partner[i]` is the index of the bracket that closes or opens unit `i`
+  token: `text`, `type`; `tokenOf(u, host)` is the token) or an `OTHER` character of plain text
+  (`text`); `nl` is a line break before it. `partner[i]` is the index of the bracket that closes or opens unit `i`
   (`(`, `[`, `{` punctuation tokens; -1 otherwise and for unpaired ones). `unit.flag` is free for
   the refiner.
 - Helpers: `isPunct(u, "(")`, `isText(u, ":")` (operator or punctuation), `isKeyword(u, "def")`,
@@ -72,5 +72,8 @@ Each language touches only its own files, plus one line in `registry.ts`:
    `npm run oracle:rich -- --language <id>` (`--misses "<row>"` lists misses).
 6. The README's rich-tokens section lists the language.
 
-Measure: `npm run oracle:rich`, and the warm time of a ~200 KB block exact vs rich on the built
-bundle (`npm run build`).
+Measure: `npm run oracle:rich`, and the rich mode's cost over the exact tokens on a ~200 KB block
+of each language: `npm run build && npx tsx scripts/rich-bench.ts` (`--languages`, `--base` to
+compare with an earlier build). A change to the engine must leave every language's output as it
+was: `RICH_HASH_DIR=<dir> npx vitest run test/rich -t "rich hash"` writes a hash of each
+language's rich tokens (fuzz and corpus) to compare before and after.

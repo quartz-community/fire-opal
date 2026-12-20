@@ -36,9 +36,8 @@ export class Unit {
     public kind: typeof ID | typeof TOKEN | typeof OTHER,
     /** A token's text (if its content is a string), a character; "" for an identifier. */
     public text: string,
-    /** The token's type (TOKEN). */
+    /** The token's type (TOKEN); the token is `tokenOf(unit, host)`. */
     public type: string,
-    public token: Token | undefined,
     /** Where it is: the index of its item in the stream. */
     public at: number,
     /** An identifier: where it starts and ends in its string. */
@@ -51,38 +50,36 @@ export class Unit {
 
 // Units are reused from one code stream to the next (they are only needed while one is refined):
 // the refiner makes tens of thousands of them for a long file, and the garbage they would leave
-// cost as much as making them.
+// cost as much as making them. A stream's units are `pool[0]` to `pool[count - 1]`, in order. A unit
+// keeps no token, and `apply` lets go of the texts of tokens: the pool lives long, and a unit that
+// kept a token would keep the stream's tokens from being collected while they are young (every
+// scavenge copied them, and then moved them to the old generation).
 const pool: Unit[] = [];
-let pooled = 0;
 
 function unit(
+  n: number,
   kind: typeof ID | typeof TOKEN | typeof OTHER,
   text: string,
   type: string,
-  token: Token | undefined,
   at: number,
   offset: number,
   end: number,
   nl: boolean,
-): Unit {
-  const u = pool[pooled];
-  pooled++;
+): void {
+  const u = pool[n];
   if (u === undefined) {
-    const made = new Unit(kind, text, type, token, at, offset, end, nl);
-    pool.push(made);
-    return made;
+    pool.push(new Unit(kind, text, type, at, offset, end, nl));
+    return;
   }
   u.kind = kind;
   u.text = text;
   u.type = type;
-  u.token = token;
   u.at = at;
   u.offset = offset;
   u.end = end;
   u.nl = nl;
   u.cls = undefined;
   u.flag = false;
-  return u;
 }
 
 /** What a language's plain text and tokens are made of, for splitting a stream into units. */
@@ -151,19 +148,22 @@ function hasLineBreak(s: string): boolean {
 }
 
 /**
- * Splits the plain text of a code stream into units, and queues the code inside its tokens. Code
- * tokens (`interpolation`, JSX's `script`) are refined as code of their own: queued. Their
- * delimiters aren't part of the code. Holders (template strings, JSX tags) hold code tokens but no
- * code of their own; comments are like spaces.
+ * Splits the plain text of a code stream into units (`pool` from `count` on: returns the count
+ * after them), and queues the code inside its tokens. Code tokens (`interpolation`, JSX's
+ * `script`) are refined as code of their own: queued. Their delimiters aren't part of the code.
+ * Holders (template strings, JSX tags) hold code tokens but no code of their own (`code` false:
+ * no units, only the queue); comments are like spaces.
  */
 function collect(
   lex: Lexicon,
   stream: TokenStream,
-  units: Unit[],
+  count: number,
   queue: TokenStream[],
   code: boolean,
-): void {
+): number {
   const ascii = lex.ascii;
+  const hash = lex.hash;
+  const kindOf = lex.kind;
   let nl = false;
   for (let i = 0; i < stream.length; i++) {
     const item = stream[i]!;
@@ -178,13 +178,8 @@ function collect(
         } else if (c === 0x0a) {
           nl = true;
           k++;
-        } else if (isSpace(c)) {
-          if (isLineTerminator(c)) nl = true;
-          k++;
-        } else if (
-          (c < 0x80 ? (ascii[c]! & 1) !== 0 : isIdStart(c)) ||
-          (c === 0x23 && lex.hash && k + 1 < n && idStart(ascii, item.charCodeAt(k + 1)))
-        ) {
+        } else if (c < 0x80 ? (ascii[c]! & 1) !== 0 : isIdStart(c)) {
+          // (an identifier: no space starts one)
           const start = k;
           k++;
           while (k < n) {
@@ -192,10 +187,23 @@ function collect(
             if (d < 0x80 ? (ascii[d]! & 2) !== 0 : isIdPart(d)) k++;
             else break;
           }
-          units.push(unit(ID, "", "", undefined, i, start, k, nl));
+          unit(count++, ID, "", "", i, start, k, nl);
+          nl = false;
+        } else if (isSpace(c)) {
+          if (isLineTerminator(c)) nl = true;
+          k++;
+        } else if (c === 0x23 && hash && k + 1 < n && idStart(ascii, item.charCodeAt(k + 1))) {
+          const start = k;
+          k++;
+          while (k < n) {
+            const d = item.charCodeAt(k);
+            if (d < 0x80 ? (ascii[d]! & 2) !== 0 : isIdPart(d)) k++;
+            else break;
+          }
+          unit(count++, ID, "", "", i, start, k, nl);
           nl = false;
         } else {
-          units.push(unit(OTHER, item[k]!, "", undefined, -1, 0, 0, nl));
+          unit(count++, OTHER, item[k]!, "", -1, 0, 0, nl);
           nl = false;
           k++;
         }
@@ -203,31 +211,33 @@ function collect(
       continue;
     }
     const type = item.type;
-    const kind = lex.kind(type);
+    const kind = kindOf(type);
     if (kind === TokenKind.Space) {
       // as a space (with its line breaks)
       if (code && typeof item.content === "string" && hasLineBreak(item.content)) nl = true;
       continue;
     }
     if (kind === TokenKind.LineSpace) continue;
-    if (kind === TokenKind.Code && typeof item.content !== "string") {
-      queue.push(item.content);
-      if (code) units.push(unit(TOKEN, "", type, item, i, 0, 0, nl));
-    } else if (kind === TokenKind.Holder && typeof item.content !== "string") {
-      collect(lex, item.content, [], queue, false);
-      if (code) units.push(unit(TOKEN, "", type, item, i, 0, 0, nl));
+    const content = item.content;
+    if (kind === TokenKind.Code && typeof content !== "string") {
+      queue.push(content);
+      if (code) unit(count++, TOKEN, "", type, i, 0, 0, nl);
+    } else if (kind === TokenKind.Holder && typeof content !== "string") {
+      collect(lex, content, count, queue, false);
+      if (code) unit(count++, TOKEN, "", type, i, 0, 0, nl);
     } else if (code && kind !== TokenKind.Skip) {
-      const text = tokenText(item);
-      if (type === "punctuation") {
+      const text = typeof content === "string" ? content : "";
+      if (type === "punctuation" && text.length === 1) {
         // pair the brackets
-        if (text === "(" || text === "[" || text === "{") open.push(units.length);
-        else if ((text === ")" || text === "]" || text === "}") && open.length)
-          pair(open.pop()!, units.length);
+        const c = text.charCodeAt(0);
+        if (c === 0x28 || c === 0x5b || c === 0x7b) open.push(count);
+        else if ((c === 0x29 || c === 0x5d || c === 0x7d) && open.length) pair(open.pop()!, count);
       }
-      units.push(unit(TOKEN, text, type, item, i, 0, 0, nl));
+      unit(count++, TOKEN, text, type, i, 0, 0, nl);
     }
     nl = false;
   }
+  return count;
 }
 
 function idStart(ascii: Uint8Array, c: number): boolean {
@@ -242,9 +252,10 @@ function idStart(ascii: Uint8Array, c: number): boolean {
 export type Classify = (units: Unit[], partner: Int32Array, host: TokenStream) => void;
 
 // Each bracket's partner (see `Classify`), paired by `collect`. Reused like the units: -1
-// everywhere between two streams (the pairs are reset after each).
+// everywhere between two streams (`partner[0]` to `partner[paired]` are reset after each).
 let partner = new Int32Array(1024).fill(-1);
-const paired: number[] = [];
+/** The last unit paired in this stream (-1: none). */
+let paired = -1;
 const open: number[] = [];
 
 function pair(o: number, c: number): void {
@@ -255,7 +266,7 @@ function pair(o: number, c: number): void {
   }
   partner[o] = c;
   partner[c] = o;
-  paired.push(o, c);
+  paired = c;
 }
 
 /** A refiner from a language's lexicon and its classifier. */
@@ -263,18 +274,18 @@ export function refiner(lex: Lexicon, classify: Classify): Refiner {
   return (stream) => {
     const queue: TokenStream[] = [stream];
     for (let s = queue.pop(); s; s = queue.pop()) {
-      const units: Unit[] = [];
-      pooled = 0;
       open.length = 0;
       try {
-        collect(lex, s, units, queue, true);
-        if (units.length) {
-          classify(units, partner.subarray(0, units.length), s);
+        const count = collect(lex, s, 0, queue, true);
+        if (count) {
+          // (one copy of the right size: pushing them one by one grows the array many times)
+          const units = pool.slice(0, count);
+          classify(units, partner.subarray(0, count), s);
           apply(s, units);
         }
       } finally {
-        for (let k = 0; k < paired.length; k++) partner[paired[k]!] = -1;
-        paired.length = 0;
+        if (paired >= 0) partner.fill(-1, 0, paired + 1);
+        paired = -1;
       }
     }
     return stream;
@@ -295,6 +306,11 @@ export const isKeyword = (u: Unit | undefined, text?: string): boolean =>
   u.kind === TOKEN &&
   u.type === "keyword" &&
   (text === undefined || u.text === text);
+
+/** A token unit's token. */
+export function tokenOf(u: Unit, host: TokenStream): Token {
+  return host[u.at] as Token;
+}
 
 /** An identifier unit's name. */
 export function identifier(u: Unit, host: TokenStream): string {
@@ -353,17 +369,20 @@ export function isIdText(s: string): boolean {
  * after the first refinement move up by what the refinements add, those before it stay.
  */
 function apply(host: TokenStream, units: Unit[]): void {
-  // the refined units, and how many items the stream grows by: a string with refinements becomes
-  // its refinements and the non-empty text around them
-  const refined: number[] = [];
+  // the first and last refined units, and how many items the stream grows by: a string with
+  // refinements becomes its refinements and the non-empty text around them
+  let first = -1;
+  let last = -1;
   let extra = 0;
   let at = -1;
   let end = 0;
   let length = 0;
   for (let n = 0; n < units.length; n++) {
     const u = units[n]!;
+    if (u.kind === TOKEN) u.text = ""; // (let go of it: see `pool`)
     if (u.cls === undefined) continue;
-    refined.push(n);
+    if (first < 0) first = n;
+    last = n;
     const item = host[u.at]!;
     if (typeof item !== "string") continue;
     if (u.at !== at) {
@@ -377,35 +396,46 @@ function apply(host: TokenStream, units: Unit[]): void {
     extra++;
     end = u.end;
   }
-  if (!refined.length) return;
+  if (first < 0) return;
   if (at >= 0 && end < length) extra++;
 
   const old = host.length;
   for (let k = 0; k < extra; k++) host.push("");
   let w = old + extra;
-  let r = refined.length - 1;
-  const first = units[refined[0]!]!.at;
-  for (let i = old - 1; i >= first; i--) {
+  // the refined units from the last, `r` the next one (-1: none left)
+  let r = last;
+  const stop = units[first]!.at;
+  for (let i = old - 1; i >= stop; i--) {
     const item = host[i]!;
-    let u = r >= 0 ? units[refined[r]!]! : undefined;
-    if (u === undefined || u.at !== i) {
+    if (r < 0 || units[r]!.at !== i) {
       host[--w] = item;
-    } else if (typeof item === "string") {
+      continue;
+    }
+    if (typeof item === "string") {
       let to = item.length;
-      while (u !== undefined && u.at === i) {
+      while (r >= 0) {
+        const u = units[r]!;
+        if (u.at !== i) break;
         if (u.end < to) host[--w] = item.slice(u.end, to);
         const name = item.slice(u.offset, u.end);
         host[--w] = new RefinedToken(u.cls!, name, undefined, name);
         to = u.offset;
-        r--;
-        u = r >= 0 ? units[refined[r]!]! : undefined;
+        r = previous(units, r, first);
       }
       if (to > 0) host[--w] = item.slice(0, to);
     } else {
-      host[--w] = new RefinedToken(u.cls!, [item], undefined, " ".repeat(item.length));
-      r--;
+      host[--w] = new RefinedToken(units[r]!.cls!, [item], undefined, " ".repeat(item.length));
+      r = previous(units, r, first);
     }
   }
+}
+
+/** The refined unit before unit `r` (from `first`, the first refined unit), or -1. */
+function previous(units: Unit[], r: number, first: number): number {
+  if (r <= first) return -1;
+  r--;
+  while (units[r]!.cls === undefined) r--;
+  return r;
 }
 
 /** The exact stream again: every refinement replaced by its content (for tests). */

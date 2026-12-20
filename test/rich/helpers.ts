@@ -1,7 +1,9 @@
 // Shared by every language's rich-token tests (test/rich/<language>.test.ts): the refinements a
 // code gets, and the suites every refiner must pass: rich tokens only add to Obsidian's (on random
 // input and real files) and stay linear.
+import { createHash, type Hash } from "node:crypto";
 import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { category } from "../../src/category";
 import { Token, type TokenStream } from "../../src/core/token";
@@ -92,6 +94,7 @@ export function supersetSuite(
   files: readonly string[],
   cases = 5000,
 ): void {
+  if (process.env.RICH_HASH_DIR) return hashSuite(language, pieces, files, cases);
   describe(`${language}: rich tokens only add to Obsidian's`, () => {
     const exact = tokenizerFor(language)!;
     const rich = tokenizerFor(language, { tokens: "rich" })!;
@@ -117,4 +120,48 @@ export function supersetSuite(
 /** Linear time in rich mode: `growth()` (test/growth-helper.ts) with `tokens: "rich"`. */
 export function richGrowth(language: string, cases: Record<string, string>): void {
   growth(language, cases, { tokens: "rich" });
+}
+
+/** Every item of a stream, for a hash: strings, and tokens with their type, aliases, length, refinement. */
+function digest(hash: Hash, stream: TokenStream): void {
+  for (const t of stream) {
+    if (typeof t === "string") {
+      hash.update(`s${t.length}:${t}`);
+      continue;
+    }
+    const alias = t.alias === undefined ? "" : [t.alias].flat().join(" ");
+    hash.update(`t${t instanceof RefinedToken ? "r" : "e"}:${t.type}:${alias}:${t.length}`);
+    if (typeof t.content === "string") hash.update(`c${t.content.length}:${t.content}`);
+    else {
+      hash.update(`[${t.content.length}`);
+      digest(hash, t.content);
+      hash.update("]");
+    }
+  }
+}
+
+/**
+ * With `RICH_HASH_DIR=<dir>`, `supersetSuite` only hashes the rich tokens of its random texts
+ * and files (`<dir>/<language>.txt`): an optimisation of the engine must leave every hash as it
+ * was. `RICH_HASH_DIR=<dir> npx vitest run test/rich -t "rich hash"`.
+ */
+function hashSuite(
+  language: string,
+  pieces: readonly string[],
+  files: readonly string[],
+  cases: number,
+): void {
+  it(`rich hash: ${language}`, () => {
+    const rich = tokenizerFor(language, { tokens: "rich" })!;
+    const hash = createHash("sha256");
+    const random = rng(7);
+    for (let n = 0; n < cases; n++) digest(hash, rich(randomText(random, pieces, 32)));
+    for (const f of files) digest(hash, rich(fs.readFileSync(f, "utf8")));
+    const dir = process.env.RICH_HASH_DIR!;
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, `${language}.txt`),
+      `${hash.digest("hex")} ${cases} texts, ${files.length} files\n`,
+    );
+  }, 600_000);
 }
