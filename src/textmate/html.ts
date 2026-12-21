@@ -109,6 +109,9 @@ foreign(
 foreign("math", "mi|mn|mo|ms|mspace|mtext|maligngroup|malignmark", "inline");
 foreign("math", "mglyph", "object");
 
+/** The deepest SVG / MathML element nesting that gets its own meta scopes. */
+const MAX_DEPTH = 200;
+
 const HTML = 0;
 const SVG = 1;
 const MATH = 2;
@@ -388,9 +391,11 @@ class Scanner {
     const end = close < 0 ? this.n : close;
     // `<!-(?:-(?!>)|(?=-->))` and `--!>` inside are invalid
     const t = this.text;
+    let a = -1;
+    let b = -1;
     while (this.p < end) {
-      let a = t.indexOf("<!-", this.p);
-      let b = t.indexOf("--!>", this.p);
+      if (a < this.p) a = t.indexOf("<!-", this.p);
+      if (b < this.p) b = t.indexOf("--!>", this.p);
       if (a < 0 || a >= end) a = end;
       if (b < 0 || b >= end) b = end;
       const at = Math.min(a, b);
@@ -1026,9 +1031,12 @@ class Scanner {
       elMeta = "meta.element.other.invalid.html";
       tagBase = "meta.tag.other.invalid";
     }
+    // past a (pathological) depth, elements add no more meta scopes: the stacks' length would make
+    // the time quadratic, and no theme tells such depths apart
+    const deep = this.stack.length > MAX_DEPTH;
     const el = {
       kind: ELEMENT,
-      meta: this.child(this.top().meta, elMeta),
+      meta: deep ? this.top().meta : this.child(this.top().meta, elMeta),
       end: name.toLowerCase(),
       family,
       root: false,
