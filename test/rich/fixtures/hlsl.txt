@@ -1,0 +1,39 @@
+cbuffer PerFrame : register(b0) {
+  float4x4 viewProj;
+  float time;
+};
+
+struct VSIn {
+  float3 pos : POSITION;
+  float2 uv : TEXCOORD0;
+};
+
+struct VSOut {
+  float4 pos : SV_Position;
+  float2 uv : TEXCOORD0;
+};
+
+Texture2D<float4> albedo : register(t0);
+SamplerState samp : register(s0);
+RWStructuredBuffer<float4> particles : register(u0);
+
+VSOut VSMain(VSIn v, uint id : SV_VertexID) {
+  VSOut o;
+  o.pos = mul(viewProj, float4(v.pos, 1.0));
+  o.uv = v.uv + float2(id * 0.0, time);
+  return o;
+}
+
+float4 PSMain(VSOut i) : SV_Target {
+  return albedo.Sample(samp, i.uv);
+}
+
+[numthreads(64, 1, 1)]
+void CSMain(uint3 tid : SV_DispatchThreadID) {
+  float4 p = particles[tid.x];
+  [unroll]
+  for (int k = 0; k < 4; k++) {
+    p.xyz += sin(time + k);
+  }
+  particles[tid.x] = p;
+}

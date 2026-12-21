@@ -1,0 +1,49 @@
+#include <Servo.h>
+
+const int ledPin = 13;
+static unsigned long lastBlink = 0;
+volatile byte state = LOW;
+Servo arm;
+
+struct Reading {
+  float temperature;
+  float humidity;
+};
+
+class Motor {
+public:
+  Motor(uint8_t pin) : _pin(pin) {}
+  void run(uint8_t speed) { analogWrite(_pin, speed); }
+private:
+  uint8_t _pin;
+};
+
+Motor left(5);
+
+void blink(int pin, unsigned int times) {
+  for (unsigned int i = 0; i < times; i++) {
+    digitalWrite(pin, HIGH);
+    delay(100);
+    digitalWrite(pin, LOW);
+  }
+}
+
+String describe(const Reading &r) {
+  return String(r.temperature) + " C, " + String(r.humidity) + " %";
+}
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(ledPin, OUTPUT);
+  arm.attach(9);
+}
+
+void loop() {
+  Reading r = { 21.5, 40.0 };
+  Serial.println(describe(r));
+  if (millis() - lastBlink > 1000) {
+    blink(ledPin, 2);
+    lastBlink = millis();
+  }
+  left.run(128);
+}

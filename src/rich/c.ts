@@ -1,5 +1,7 @@
 // Rich tokens for C and C++: what Prism's C and C++ grammars leave as plain text. One classifier
-// for both, set by a dialect (`cpp` for what C++ adds):
+// for both, set by a dialect (`cpp` for what C++ adds), and for the languages Prism builds on them:
+// Objective-C, GLSL, HLSL, OpenCL C, Arduino (see "Dialects" at the end, "Objective-C" in
+// `classify`):
 //
 //   int f(const char *s, Foo **p, int a[])   s, p, a: parameter;  Foo: class-name
 //   { return s[0] + a[1]; }                  s, a: parameter (uses: see "Parameter uses")
@@ -52,7 +54,7 @@ import {
 } from "./engine";
 import { Scope } from "./scope";
 
-/** C or C++. */
+/** C or C++, or a language that extends one (see "Dialects" at the end). */
 interface Dialect {
   cpp: boolean;
   /** Keywords that are (or start) a type: a name after one is declared. */
@@ -61,6 +63,27 @@ interface Dialect {
   specifiers: ReadonlySet<string>;
   /** Type names Prism leaves plain that every program may use (`FILE`, `string`). */
   known: ReadonlySet<string>;
+  /** Keywords whose `(…)` is no code of the declaration (`__attribute__((…))`, GLSL's `layout`). */
+  attributes: ReadonlySet<string>;
+  /**
+   * Words the language's grammar leaves plain that the refiner reads as the keywords they are
+   * (Arduino's `const`, `static`, Objective-C's `_Bool`, `__weak`): never coloured. Empty for C
+   * and C++.
+   */
+  words: ReadonlySet<string>;
+  /** Templates' arguments `<…>` (C++, HLSL's `Texture2D<float4>`). */
+  templates: boolean;
+  /** Objective-C: `@interface`, methods, message sends `[a b:c]`, blocks `^(int x) {…}`. */
+  objc: boolean;
+  /**
+   * HLSL: a semantic or register after a declaration or a parameter list (`: SV_Target`), an
+   * attribute before a declaration (`[numthreads(8, 8, 1)]`).
+   */
+  hlsl: boolean;
+  /** GLSL and HLSL: interface blocks (GLSL's `uniform Block { … } b;`, HLSL's `cbuffer Name {`). */
+  shader: boolean;
+  /** A type keyword before `(` makes a value (GLSL's `vec3(1.0)`, Arduino's `String(n)`). */
+  constructors: boolean;
 }
 
 /** How far the refiner looks for the end of a template's `<…>`. */
@@ -154,6 +177,14 @@ interface Frame {
   bad: boolean;
   /** Params: the name taken for the function's type (`MACRO\n f(x, "a")`: no type if `bad`). */
   typeAt: number;
+  /** HLSL: after a semantic's `:` (plain to the declaration's end or the body). */
+  semantic: boolean;
+  /** Objective-C: after a method's header (its `{` is the body that takes the parameters). */
+  method: boolean;
+  /** Objective-C: a message send's `[…]` (a name after an operand is a selector). */
+  message: boolean;
+  /** Objective-C: after `@property`: the declared names are properties. */
+  property: boolean;
 }
 
 function frame(role: Role, close: number): Frame {
@@ -190,6 +221,10 @@ function frame(role: Role, close: number): Frame {
     lone: undefined,
     bad: false,
     typeAt: -1,
+    semantic: false,
+    method: false,
+    message: false,
+    property: false,
   };
 }
 
@@ -215,11 +250,14 @@ const isOp = (u: Unit | undefined, text: string): boolean =>
   u !== undefined && u.kind === TOKEN && u.type === "operator" && u.text === text;
 const isScope = (u: Unit | undefined): boolean =>
   u !== undefined && u.kind === TOKEN && u.type === "double-colon";
-/** A type Prism has: a `class-name`, OpenCL's host types. */
+/** A type Prism has: a `class-name`, OpenCL's host types, OpenCL C's built-in types. */
 const isTypeToken = (u: Unit | undefined): boolean =>
   u !== undefined &&
   u.kind === TOKEN &&
-  (u.type === "class-name" || u.type === "type-opencl-host" || u.type === "type-opencl-host-cpp");
+  (u.type === "class-name" ||
+    u.type === "type-opencl-host" ||
+    u.type === "type-opencl-host-cpp" ||
+    u.type === "builtin-type");
 /** A function's name Prism has. */
 const isFunction = (u: Unit | undefined): boolean =>
   u !== undefined &&
@@ -296,12 +334,43 @@ function cfamily(d: Dialect): Refiner {
       macro: TokenKind.Space,
     },
   };
-  return refiner(lexicon, (units, partner, host) => classify(d, units, partner, host));
+  // (the lengths of `d.words`, as bits: all under 32)
+  let lengths = 0;
+  for (const w of d.words) lengths |= 1 << w.length;
+  return refiner(lexicon, (units, partner, host) => classify(d, lengths, units, partner, host));
 }
 
-function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStream): void {
+function classify(
+  d: Dialect,
+  lengths: number,
+  units: Unit[],
+  partner: Int32Array,
+  host: TokenStream,
+): void {
   const n = units.length;
   const cpp = d.cpp;
+  const tpl = d.templates;
+  const objc = d.objc;
+  // the words the grammar leaves plain that are keywords (Arduino's `const`): keyword units here,
+  // never coloured; Arduino's built-in names before a declarator are types (`File *f`)
+  let words: Unit[] | undefined;
+  if (lengths !== 0)
+    for (let k = 0; k < n; k++) {
+      const u = units[k]!;
+      if (u.kind === TOKEN && u.type === "builtin") {
+        const a = units[k + 1];
+        if (a !== undefined && (a.kind === ID || (isPointer(a) && units[k + 2]?.kind === ID)))
+          u.type = "class-name";
+        continue;
+      }
+      if (u.kind !== ID || ((lengths >>> (u.end - u.offset)) & 1) === 0) continue;
+      const w = identifier(u, host);
+      if (!d.words.has(w)) continue;
+      u.kind = TOKEN;
+      u.type = "keyword";
+      u.text = w;
+      (words ??= []).push(u);
+    }
   const stack: Frame[] = [frame(Role.Block, -1)];
   stack[0]!.ns = true;
   /** Type names declared in this code (`typedef … T;`, `struct S`, `class C`, `using X =`). */
@@ -532,7 +601,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       const next = units[k + 1];
       if (next !== undefined && next.kind === ID) return !qualifierWord(next);
       if (cpp && isKeyword(next, "auto")) return true; // `Concept auto x`
-      if (!cpp || !isOp(next, "<")) return false;
+      if (!tpl || !isOp(next, "<")) return false;
       const c = templateClose(k + 1, false);
       return c >= 0 && (units[c + 1]?.kind === ID || isPointer(units[c + 1]));
     }
@@ -694,6 +763,9 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     f.afterParams = false;
     f.using = 0;
     f.newType = false;
+    f.semantic = false;
+    f.property = false;
+    f.method = false;
   };
 
   /** Unwinds the parameters bound in `f` that no body took. */
@@ -756,7 +828,9 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         if (popped.close === i && popped.loop >= 0 && scope.mark > popped.loop)
           parent.body = popped.loop;
         if (t === "}") {
-          if (popped.role === Role.ClassBody || popped.role === Role.EnumBody) {
+          if (popped.role === Role.ClassBody && popped.name === "@") {
+            reset(parent); // Objective-C's instance variables
+          } else if (popped.role === Role.ClassBody || popped.role === Role.EnumBody) {
             // `struct {…} s;`: a name may follow
             parent.decl = 1;
             parent.start = false;
@@ -805,7 +879,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     else if (u.kind === TOKEN && u.type === "keyword") to = keyword(i, u, f, next);
     else if (isPunct(u, "(")) to = paren(i, f);
     else if (isPunct(u, "{")) brace(i, f, justClosed);
-    else if (isPunct(u, "[")) to = bracket(i, f);
+    else if (isPunct(u, "[")) to = bracket(i, f, justClosed);
     else to = other(i, u, f, next, justClosed);
     if (to !== i) {
       // a span read at once (template arguments, an attribute)
@@ -817,6 +891,8 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       prev = u;
     }
   }
+
+  if (words !== undefined) for (const u of words) u.cls = undefined;
 
   /** A template's arguments after the name at `i` (when `sure`, or with `evidence`): to skip to. */
   function template(i: number, sure: boolean, after?: (u: Unit | undefined) => boolean): number {
@@ -839,9 +915,22 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       hide(u); // `auto [a, b]`
       return i;
     }
+    if (f.semantic) return i; // HLSL's `: SV_Target`, `: register(b0)`
     const dotted = (isText(prev, ".") && !isText(prev2, ".")) || (isOp(prev, "->") && !f.trailing);
     const scoped = isScope(prev);
     f.afterParams = false;
+    if (
+      f.message &&
+      !dotted &&
+      endsOperand(prev) &&
+      (isText(next, ":") || i + 1 === f.close) &&
+      // (`[a b:(T)x]`: a cast's operand)
+      !(isPunct(prev, ")") && isText(units[partner[i - 1]! - 1], ":"))
+    ) {
+      // Objective-C's `[a sel:b sel2:c]`, `[a sel]`: the selector's parts
+      set(u, "function");
+      return i;
+    }
     if (dotted) {
       // `{ .x = 1 }`: a designator; `s.x`, `p->x`: a member
       if (isPunct(prev, ".") && (isPunct(prev2, "{") || isPunct(prev2, ",")) && isOp(next, "="))
@@ -877,7 +966,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         set(u, "class-name");
         f.head = name(u);
         declared.add(f.head);
-        if (cpp && isOp(next, "<")) return Math.max(i, template(i, true));
+        if (tpl && isOp(next, "<")) return Math.max(i, template(i, true));
         return i;
       }
       if (
@@ -887,7 +976,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         (isKeyword(prev) && (ACCESS.has(prev!.text) || prev!.text === "virtual"))
       ) {
         set(u, "class-name");
-        if (cpp && isOp(next, "<")) return Math.max(i, template(i, true));
+        if (tpl && isOp(next, "<")) return Math.max(i, template(i, true));
         return i;
       }
       // `struct S s`: a declarator follows the type
@@ -899,7 +988,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       set(u, "class-name");
       f.newType = false;
       if (f.using === 1 && isOp(next, "=")) declared.add(name(u));
-      if (cpp && isOp(next, "<")) return Math.max(i, template(i, true));
+      if (tpl && isOp(next, "<")) return Math.max(i, template(i, true));
       return i;
     }
     if (f.label) {
@@ -963,7 +1052,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       set(u, "class-name");
       return i;
     }
-    if (cpp && isOp(next, "<")) {
+    if (tpl && isOp(next, "<")) {
       // (`A<B>::c`: a template's, see `template`)
       const c = template(
         i,
@@ -985,7 +1074,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
   function parameter(i: number, u: Unit, f: Frame, next: Unit | undefined): number {
     if (f.decl === 3) return expression(i, u, f, next, false);
     if (f.decl === 2 || qualifierWord(u)) return i;
-    if (cpp && isOp(next, "<")) {
+    if (tpl && isOp(next, "<")) {
       const c = template(i, true);
       if (c >= 0) {
         set(u, "class-name");
@@ -998,7 +1087,8 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       i + 1 === f.close ||
       isOp(next, "=") ||
       isPunct(next, "[") ||
-      isKeyword(next, "__attribute__");
+      isKeyword(next, "__attribute__") ||
+      (d.hlsl && isText(next, ":"));
     if (f.decl === 1 && next?.kind === ID && !qualifierWord(next) && typed(prev)) {
       const k = i + 2;
       if (
@@ -1105,7 +1195,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       f.label = true; // Qt's `signals:`
       return i;
     }
-    if (f.decl <= 1 && cpp && isOp(next, "<")) {
+    if (f.decl <= 1 && tpl && isOp(next, "<")) {
       const c = template(i, true);
       if (c >= 0) {
         set(u, "class-name");
@@ -1166,7 +1256,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     const start = f.start || (f.spec && f.decl === 0);
     if (f.typedef) {
       f.start = false;
-      if (f.decl <= 1 && cpp && isOp(next, "<")) {
+      if (f.decl <= 1 && tpl && isOp(next, "<")) {
         const c = template(i, true);
         if (c >= 0) {
           set(u, "class-name");
@@ -1189,7 +1279,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       // the declared name (a local: plain); `int WINAPI f(`, `API T *f(`: a calling convention,
       // a macro before the type
       f.start = false;
-      if (cpp && isOp(next, "<")) {
+      if (tpl && isOp(next, "<")) {
         // `T A<B>::f(`: the declarator's qualifier
         const c = template(i, true, isScope);
         if (c >= 0) {
@@ -1220,13 +1310,23 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       ) {
         f.decl = 2;
         f.pending = undefined;
-        hide(u); // a local (`int x = …`): it hides a parameter `x`
+        if (f.property)
+          set(u, "property"); // Objective-C's `@property T *name;`
+        else hide(u); // a local (`int x = …`): it hides a parameter `x`
       }
+      return i;
+    }
+    if (d.shader && f.spec && f.decl === 0 && isPunct(next, "{") && partner[i + 1]! > i) {
+      // GLSL's interface block `uniform Block { … } b;`: its type, its fields
+      set(u, "class-name");
+      declared.add(name(u));
+      f.pending = Role.ClassBody;
+      f.start = false;
       return i;
     }
     if (!start || f.decl !== 0) return expression(i, u, f, next, scoped);
     f.start = false;
-    if (isOp(next, ":") && !scoped) {
+    if ((isOp(next, ":") || (objc && isPunct(next, ":"))) && !scoped) {
       f.label = true; // a statement's label
       return i;
     }
@@ -1235,7 +1335,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       f.pending = Role.Block;
       return i;
     }
-    if (cpp && isOp(next, "<")) {
+    if (tpl && isOp(next, "<")) {
       // `vector<int> v;` (`a < b > c;` compares); `Vec<D> v = x;`, `Vec<D> v{x}`, `A<B> &r = x`
       // declare (`(a < b > c) = x` assigns to no lvalue), and so does `Vec<D> API f(` (two names)
       const end = templateClose(i + 1, false);
@@ -1274,7 +1374,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       ((next.kind === ID && !qualifierWord(next)) ||
         isFunction(next) ||
         // `T A::f(`, `T A<B>::f(`: Prism's `A`
-        (isTypeToken(next) && (isScope(units[i + 2]) || (cpp && isOp(units[i + 2], "<")))) ||
+        (isTypeToken(next) && (isScope(units[i + 2]) || (tpl && isOp(units[i + 2], "<")))) ||
         isKeyword(next, "const") ||
         isKeyword(next, "volatile") ||
         (cpp && isKeyword(next, "operator")))
@@ -1373,7 +1473,8 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
   function keyword(i: number, u: Unit, f: Frame, next: Unit | undefined): number {
     const k = u.text;
     if (!AFTER_PARAMS.has(k)) f.afterParams = false;
-    if (ATTRIBUTES.has(k) && isPunct(next, "(") && partner[i + 1]! > i) {
+    if (objc && k.charCodeAt(0) === 0x40) return at(i, k, f, next);
+    if (d.attributes.has(k) && isPunct(next, "(") && partner[i + 1]! > i) {
       // `__attribute__((…))`, `alignas(…)`: no part of the declaration
       const c = partner[i + 1]!;
       if (k === "static_assert" || k === "_Static_assert") {
@@ -1428,6 +1529,14 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       }
       f.start = false;
       return i;
+    }
+    if (d.shader && (k === "cbuffer" || k === "tbuffer") && next?.kind === ID) {
+      // HLSL's `cbuffer Name : register(b0) {`: its names are globals (plain)
+      set(next, "class-name");
+      declared.add(name(next));
+      f.pending = Role.Block;
+      f.start = false;
+      return i + 1;
     }
     if (k === "namespace") {
       if (isKeyword(prev, "using")) {
@@ -1485,7 +1594,12 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       return i;
     }
     if (d.types.has(k)) {
-      if ((f.role === Role.Block || f.role === Role.ClassBody) && f.decl === 0) f.decl = 1;
+      if (
+        (f.role === Role.Block || f.role === Role.ClassBody) &&
+        f.decl === 0 &&
+        !(d.constructors && isPunct(next, "(")) // (`vec3(1.0)` makes a value)
+      )
+        f.decl = 1;
       f.start = false;
       return i;
     }
@@ -1523,7 +1637,15 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       binds = false;
       sure = true;
       c = true;
-    } else if (isKeyword(p, "catch")) {
+    } else if (isKeyword(p, "catch") || isKeyword(p, "@catch")) {
+      role = Role.Params;
+      sure = true;
+    } else if (
+      objc &&
+      (isOp(p, "^") || (isOp(p2, "^") && (p!.kind === ID || isFunction(p)))) &&
+      isPunct(units[close + 1], "{")
+    ) {
+      // Objective-C's block `^(int x) {…}`, `^BOOL(id obj) {…}`
       role = Role.Params;
       sure = true;
     } else if (cpp && isKeyword(p, "requires") && isPunct(units[close + 1], "{")) {
@@ -1579,7 +1701,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         } else if (f.typedef) {
           set(id, "class-name");
           declared.add(name(id));
-        } else if (f.role === Role.ClassBody) set(id, "property");
+        } else if (f.role === Role.ClassBody || f.property) set(id, "property");
       }
       f.decl = 2;
       if (isPunct(units[close + 1], "(")) f.fnParams = close + 1;
@@ -1686,7 +1808,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     )
       k++;
     return (
-      isPointer(units[k]) &&
+      (isPointer(units[k]) || (objc && isOp(units[k], "^"))) && // (Objective-C's `(^f)`)
       (units[k + 1]?.kind === ID || isTypeToken(units[k + 1])) &&
       k + 2 === close
     );
@@ -1724,12 +1846,272 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     while (m < k + 4 && isOp(units[m], "*")) m++;
     if (!oneSided(k, m) || units[m]?.kind !== ID) return false;
     const after = units[m + 1];
-    return isText(after, ";") || isText(after, ",") || isPunct(after, "[");
+    return (
+      isText(after, ";") ||
+      isText(after, ",") ||
+      isPunct(after, "[") ||
+      (objc && isKeyword(after, "in")) // `for (T *x in xs)`
+    );
   }
 
-  function bracket(i: number, f: Frame): number {
+  // ---- Objective-C
+  //
+  //   @interface Foo<T> : Bar <P, Q>   Foo, T, Bar, P, Q: class-name (a category `(Cat)` stays plain)
+  //   @property (nonatomic) T *name;  T: class-name;  name: property
+  //   - (T *)sel:(U)a with:(V *)b {    sel, with: function;  T, U, V: class-name;  a, b: parameter
+  //   [obj sel:x with:y], [obj sel]    sel, with: function (a message's selector)
+  //   ^(int x) { … }, void (^cb)(int) x: parameter (a block's), cb: as a function pointer's name
+  //
+  // A message send is a `[…]` where an operand starts (`[a b]` after a name indexes): in it, a
+  // name right after an operand is a selector's part when a `:` or the `]` follows (`[a b ? c :
+  // d]`: `c` follows `?`). Prism's Objective-C has no `class-name`: struct names, types are ours.
+
+  /** `@interface`, `@property`, `@class`, `@end`, … at `i`: to skip to. */
+  function at(i: number, k: string, f: Frame, next: Unit | undefined): number {
+    if (
+      k === "@interface" ||
+      k === "@implementation" ||
+      (k === "@protocol" && !isPunct(next, "("))
+    ) {
+      reset(f);
+      const end = header(i);
+      if (isPunct(units[end + 1], "{")) {
+        f.pending = Role.ClassBody; // instance variables (`@`: no declarator after them)
+        f.head = "@";
+        f.start = false;
+      }
+      return end;
+    }
+    if (k === "@class") {
+      // `@class A, B;`
+      let m = i + 1;
+      for (; m < n && (units[m]!.kind === ID || isText(units[m], ",")); m++) {
+        const x = units[m]!;
+        if (x.kind === ID) {
+          set(x, "class-name");
+          declared.add(name(x));
+        }
+      }
+      return m - 1;
+    }
+    if (k === "@property") {
+      // its attributes `(nonatomic, copy)`: plain
+      const m = isPunct(next, "(") && partner[i + 1]! > i ? partner[i + 1]! : i;
+      reset(f);
+      f.property = true;
+      f.spec = true;
+      return m;
+    }
+    if (k === "@end" || k === "@try" || k === "@finally") {
+      reset(f);
+      return i;
+    }
+    // (`@public`, `@private`, `@protected` keep the start)
+    if (!(k === "@public" || k === "@private" || k === "@protected")) f.start = false;
+    return i;
+  }
+
+  /** `@interface Foo<T> : Bar <P>` from `i`: its names; where it ends. */
+  function header(i: number): number {
+    let k = i + 1;
+    const u = units[k];
+    if (u === undefined) return i;
+    if (u.kind === ID) {
+      set(u, "class-name");
+      declared.add(name(u));
+    } else if (!isFunction(u)) return i; // (`Foo (Cat)`: Prism's `Foo (`)
+    for (let part = 0; part < 4; part++) {
+      const a = units[k + 1];
+      const b = units[k + 2];
+      if (isText(a, ":") && b !== undefined && b.kind === ID) {
+        set(b, "class-name"); // the superclass
+        k += 2;
+      } else if (isPunct(a, "(") && partner[k + 1]! > k) {
+        k = partner[k + 1]!; // a category, an extension `()`
+      } else if (isOp(a, "<")) {
+        const c = angles(k + 1);
+        if (c < 0) break;
+        k = c;
+      } else break;
+    }
+    return k;
+  }
+
+  /** `<P, Q>`, `<ObjectType>` from the `<` at `o`: its names are types; the `>`'s index or -1. */
+  function angles(o: number): number {
+    let depth = 0;
+    for (let m = o; m < n && m < o + SCAN; m++) {
+      const u = units[m]!;
+      if (u.kind === ID) continue;
+      if (isOp(u, "<")) depth++;
+      else if (isOp(u, ">")) {
+        if (--depth === 0) {
+          for (let q = o + 1; q < m; q++) if (units[q]!.kind === ID) set(units[q]!, "class-name");
+          return m;
+        }
+      } else if (!(isText(u, ",") || isOp(u, "*") || isKeyword(u))) return -1;
+    }
+    return -1;
+  }
+
+  /**
+   * A method's header `- (T)a:(U)x b:(V)y` from the `-` at `i` to its body's `{` or its `;`: the
+   * selector's parts, the types, the parameters (bound for the body). Where it ends.
+   */
+  function method(i: number, f: Frame): number {
+    let k = i + 1;
+    const c = partner[k]!;
+    if (c < 0) return i;
+    methodType(k, c);
+    const names: string[] = [];
+    let first = true;
+    let parts = true;
+    for (k = c + 1; k < n; k++) {
+      const u = units[k]!;
+      if (u.kind === ID) {
+        if (!isText(units[k + 1], ":")) {
+          if (first) set(u, "function"); // a unary selector
+          // (then: macros, `NS_DESIGNATED_INITIALIZER`)
+          first = false;
+          parts = false;
+          continue;
+        }
+        if (parts) set(u, "function");
+        k++;
+      } else if (!isText(u, ":")) {
+        // `, ...`, a macro's or an attribute's arguments: plain; anything else ends it
+        if (isPunct(u, "(") && partner[k]! > k) k = partner[k]!;
+        else if (!(isText(u, ",") || isText(u, ".") || isFunction(u) || isKeyword(u))) break;
+        continue;
+      }
+      // after a part's `:`: the parameter's `(type)` and name
+      first = false;
+      if (!parts) break;
+      if (isPunct(units[k + 1], "(")) {
+        const e = partner[k + 1]!;
+        if (e < 0) break;
+        methodType(k + 1, e);
+        k = e;
+      }
+      const x = units[k + 1];
+      if (x !== undefined && x.kind === ID && !isText(units[k + 2], ":")) {
+        set(x, "parameter");
+        if (x.cls !== undefined) names.push(name(x));
+        k++;
+      }
+    }
+    unbind(f);
+    if (names.length) {
+      f.bound = scope.mark;
+      for (const p of names) scope.bind(p, true, 0);
+    }
+    f.method = true;
+    f.start = false;
+    f.decl = 4;
+    return k - 1;
+  }
+
+  /**
+   * A method's `(T *)`, `(id<P>)`, `(NSArray<NSString *> *)`, `(void (^)(BOOL done))` from `o` to
+   * `c`: a name before `*`, `<`, `>`, `,`, `)` or `const` is a type (`done`, after its type, isn't).
+   */
+  function methodType(o: number, c: number): void {
+    for (let k = o + 1; k < c; k++) {
+      const u = units[k]!;
+      if (u.kind !== ID) continue;
+      const p = units[k - 1]!;
+      const a = units[k + 1]!;
+      if (direction(u) || (p.kind === ID && !direction(p)) || isPointer(p) || isOp(p, "^"))
+        continue;
+      if (
+        (a.kind === ID &&
+          !direction(a) &&
+          (isText(units[k + 2], ",") || isPunct(units[k + 2], ")"))) ||
+        isPointer(a) ||
+        isOp(a, "<") ||
+        isOp(a, ">") ||
+        isText(a, ",") ||
+        isPunct(a, ")") ||
+        isKeyword(a, "const")
+      )
+        set(u, "class-name");
+    }
+  }
+
+  /** `out`, `inout`, `oneway`, `bycopy`, `byref`: a distributed object's qualifier. */
+  function direction(u: Unit): boolean {
+    return (
+      isWord(u, host, "out") ||
+      isWord(u, host, "inout") ||
+      isWord(u, host, "oneway") ||
+      isWord(u, host, "bycopy") ||
+      isWord(u, host, "byref")
+    );
+  }
+
+  /** Whether the `[` at `i` starts a message send (where an operand starts). */
+  function message(i: number, justClosed: Frame | undefined): boolean {
+    const p = prev;
+    if (p === undefined) return true;
+    if (p.kind !== TOKEN) return false;
+    const t = p.text;
+    if (p.type === "keyword") return t !== "self" && t !== "super";
+    if (p.type === "operator") return !(t === "@" || t === "++" || t === "--");
+    if (p.type !== "punctuation") return false;
+    if (t === ")") {
+      // a cast's `(T *)[a b]`, `(long)[a b]`, a condition's `if (x) [a b];`
+      if (justClosed?.cast) return true;
+      const t2 = units[i - 2];
+      if (
+        isPointer(t2) ||
+        isType(t2) ||
+        (t2 !== undefined &&
+          t2.kind === ID &&
+          known(t2) &&
+          (isPunct(units[i - 3], "(") || isKeyword(units[i - 3])))
+      ) {
+        // `(T *)[…]`: a cast (Prism's `T (` aside), its names types
+        const o = partner[i - 1]!;
+        if (o >= 0 && o > i - 12) {
+          for (let k = o + 1; k < i - 1; k++) {
+            const x = units[k]!;
+            if (x.kind === ID && !isPointer(units[k - 1])) set(x, "class-name");
+          }
+        }
+        return true;
+      }
+      const o = p === units[i - 1] ? partner[i - 1]! : -1;
+      const w = units[o - 1];
+      return (
+        o > 0 &&
+        (isKeyword(w, "if") ||
+          isKeyword(w, "while") ||
+          isKeyword(w, "for") ||
+          isKeyword(w, "switch"))
+      );
+    }
+    return t === "(" || t === "[" || t === "{" || t === "," || t === ";" || t === ":" || t === "}";
+  }
+
+  /** What ends an operand: a name, `)`, `]`, `}`, `self`, a literal, `i++` (`p`: `prev`). */
+  function endsOperand(p: Unit | undefined): boolean {
+    if (p === undefined) return false;
+    if (p.kind === ID) return true;
+    if (p.kind !== TOKEN) return false;
+    const t = p.type;
+    if (t === "punctuation") return p.text === ")" || p.text === "]" || p.text === "}"; // (`[^{…} copy]`)
+    if (t === "operator" && (p.text === "++" || p.text === "--")) {
+      const q = prev2;
+      return q !== undefined && (q.kind === ID || isPunct(q, ")") || isPunct(q, "]")); // `i++`
+    }
+    if (t === "keyword") return p.text === "self" || p.text === "super";
+    return t === "string" || t === "number" || t === "char" || t === "constant" || t === "boolean";
+  }
+
+  function bracket(i: number, f: Frame, justClosed: Frame | undefined): number {
     const close = partner[i]!;
     if (
+      !objc &&
       isPunct(units[i + 1], "[") &&
       close > i &&
       (f.role === Role.Block || f.role === Role.ClassBody || f.role === Role.Params)
@@ -1748,6 +2130,12 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       units[i]!.flag = true; // a lambda's captures
     }
     const fr = frame(Role.Other, close);
+    if (objc && close > i + 2 && message(i, justClosed)) fr.message = true;
+    if (d.hlsl && f.start && f.decl === 0 && (f.role === Role.Block || f.role === Role.ClassBody)) {
+      // HLSL's `[numthreads(8, 8, 1)]`, `[unroll]`: an attribute (the statement starts after it)
+      stack.push(fr);
+      return i;
+    }
     if (
       cpp &&
       f.role === Role.Block &&
@@ -1764,11 +2152,13 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     const close = partner[i]!;
     let role = Role.Init;
     if (f.pending !== undefined) role = f.pending;
-    else if (f.trailing) role = Role.Block;
+    else if (f.trailing || f.semantic || f.method) role = Role.Block;
     else if (f.init && (isPunct(prev, ")") || isPunct(prev, "}"))) role = Role.Block;
     else if ((f.role === Role.Block || f.role === Role.ClassBody) && f.start) role = Role.Block;
     else if (isPunct(prev, ")")) role = justClosed?.cast ? Role.Init : Role.Block;
     else if (isPunct(prev, "]")) role = Role.Block;
+    else if (objc && isOp(prev, "^"))
+      role = Role.Block; // a block `^{…}`
     else if (f.bound >= 0 && prev?.kind === ID && isMacro(name(prev)) && isPunct(prev2, ")"))
       role = Role.Block; // `[](auto v) HWY_ATTR {`: a macro for an attribute
     else if (isKeyword(prev) && (AFTER_PARAMS.has(prev!.text) || prev!.text === "else"))
@@ -1800,6 +2190,8 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     f.pending = undefined;
     f.header = false;
     f.trailing = false;
+    f.semantic = false;
+    f.method = false;
     f.afterParams = false;
     if (role === Role.Block) f.init = false;
     f.start = false;
@@ -1820,6 +2212,26 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       f.start = false;
       return i;
     }
+    if (objc && t === ":" && f.label) {
+      // (Objective-C's `:` is punctuation) the end of a `case` or a label
+      f.label = false;
+      f.start = true;
+      f.decl = 0;
+      return i;
+    }
+    if (objc && u.type === "operator") {
+      // `@autoreleasepool {`, `@synchronized (x) {`, `@optional`: the start is kept
+      if (t === "@" && next?.kind === ID) return i + 1;
+      if (
+        (t === "-" || t === "+") &&
+        f.role === Role.Block &&
+        f.ns &&
+        f.start &&
+        f.decl === 0 &&
+        isPunct(next, "(")
+      )
+        return method(i, f);
+    }
     if (isTypeToken(u)) {
       if (
         isKeyword(prev) &&
@@ -1833,7 +2245,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         declared.add(t);
         if (f.header && f.head === "") f.head = t;
       }
-      if (f.header && cpp && isOp(next, "<")) {
+      if (f.header && tpl && isOp(next, "<")) {
         // `struct hash<T> {`: a specialization's arguments
         const c = templateClose(i + 1, false);
         if (c >= 0) {
@@ -1843,7 +2255,20 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       }
       if (isScope(next)) return i; // a qualifier: the start is kept
       if (
-        cpp &&
+        d.hlsl &&
+        f.role === Role.Params &&
+        (f.decl === 0 || isKeyword(prev)) &&
+        isOp(next, "<")
+      ) {
+        // `InputPatch<T, 3> patch`
+        const c = template(i, true);
+        if (c >= 0) {
+          f.decl = 1;
+          return c;
+        }
+      }
+      if (
+        tpl &&
         isOp(next, "<") &&
         ((f.start && f.decl === 0) || f.decl === 1) &&
         (f.role === Role.Block || f.role === Role.ClassBody)
@@ -1882,6 +2307,8 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     if (f.role === Role.Params) {
       if (t === ",") f.decl = 0;
       else if (t === "=" && u.type === "operator") f.decl = 3;
+      else if (d.hlsl && t === ":")
+        f.decl = 2; // `uint id : SV_VertexID`
       else if (
         f.decl !== 3 &&
         (u.type === "string" ||
@@ -1919,6 +2346,15 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         return i;
       }
       if (t === ":") {
+        if (
+          d.hlsl &&
+          !f.label &&
+          (after || justClosed?.role === Role.Params || f.decl === 2) &&
+          (f.role === Role.Block || f.role === Role.ClassBody)
+        ) {
+          f.semantic = true; // HLSL's `f(…) : SV_Target`, `float4 p : SV_Position;`
+          return i;
+        }
         if (f.label) {
           f.label = false;
           f.start = true;
@@ -1984,45 +2420,64 @@ const C_SPECIFIERS = [
   "_Thread_local",
 ];
 
-export const c = cfamily({
+const NONE: ReadonlySet<string> = new Set();
+/** What a dialect has unless it says otherwise: C's. */
+const C_DIALECT = {
   cpp: false,
+  templates: false,
+  attributes: ATTRIBUTES,
+  words: NONE,
+  objc: false,
+  hlsl: false,
+  shader: false,
+  constructors: false,
+};
+
+export const c = cfamily({
+  ...C_DIALECT,
   types: new Set(C_TYPES),
   specifiers: new Set(C_SPECIFIERS),
   known: new Set(["FILE", "DIR", "bool", "va_list", "jmp_buf"]),
 });
 
+/** C++'s type keywords (with C's) and specifiers. */
+const CPP_TYPES = [
+  ...C_TYPES.filter((k) => k !== "typeof"),
+  "auto",
+  "bool",
+  "char8_t",
+  "char16_t",
+  "char32_t",
+  "wchar_t",
+  "int8_t",
+  "int16_t",
+  "int32_t",
+  "int64_t",
+  "uint8_t",
+  "uint16_t",
+  "uint32_t",
+  "uint64_t",
+  "decltype",
+];
+const CPP_SPECIFIERS = [
+  ...C_SPECIFIERS.filter((k) => k !== "auto"),
+  "constexpr",
+  "consteval",
+  "constinit",
+  "explicit",
+  "friend",
+  "mutable",
+  "thread_local",
+  "virtual",
+  "export",
+];
+
 export const cpp = cfamily({
+  ...C_DIALECT,
   cpp: true,
-  types: new Set([
-    ...C_TYPES.filter((k) => k !== "typeof"),
-    "auto",
-    "bool",
-    "char8_t",
-    "char16_t",
-    "char32_t",
-    "wchar_t",
-    "int8_t",
-    "int16_t",
-    "int32_t",
-    "int64_t",
-    "uint8_t",
-    "uint16_t",
-    "uint32_t",
-    "uint64_t",
-    "decltype",
-  ]),
-  specifiers: new Set([
-    ...C_SPECIFIERS.filter((k) => k !== "auto"),
-    "constexpr",
-    "consteval",
-    "constinit",
-    "explicit",
-    "friend",
-    "mutable",
-    "thread_local",
-    "virtual",
-    "export",
-  ]),
+  templates: true,
+  types: new Set(CPP_TYPES),
+  specifiers: new Set(CPP_SPECIFIERS),
   known: new Set([
     "FILE",
     "string",
@@ -2053,5 +2508,359 @@ export const cpp = cfamily({
     "stringstream",
     "istringstream",
     "ostringstream",
+  ]),
+});
+
+// ---- Dialects: languages Prism extends from C or C++, with their own keywords
+//
+// GLSL and HLSL (Prism's extend C): their type keywords (`vec3`, `float4x4`), qualifiers that keep
+// a declaration's start (`in`, `uniform`, `groupshared`), GLSL's `layout(…)` and interface blocks
+// (`uniform Block { … } b;`: Block a type, its fields properties), HLSL's `cbuffer Name {` (its
+// names are globals: plain) and semantics (`float4 p : SV_Position`, `f(…) : SV_Target {`: plain).
+// OpenCL C: its vector types and address spaces. Arduino (Prism's extends C++ but replaces its
+// keywords): C++ with the keywords Arduino's grammar leaves plain read as keywords. Objective-C
+// (extends C, replacing its keywords): see "Objective-C" in `classify`.
+
+/** Every combination of `prefixes`, `bases` and `suffixes` (GLSL's `[iu]?sampler2D`). */
+function words(prefixes: string[], bases: string[], suffixes: string[] = [""]): string[] {
+  const out: string[] = [];
+  for (const p of prefixes) for (const b of bases) for (const s of suffixes) out.push(p + b + s);
+  return out;
+}
+
+/** GLSL's type keywords (Prism's). */
+const GLSL_TYPES = [
+  "void",
+  "bool",
+  "int",
+  "uint",
+  "float",
+  "double",
+  "half",
+  "fixed",
+  "long",
+  "short",
+  "unsigned",
+  "atomic_uint",
+  ...words(["", "i", "b", "d", "u", "f", "h"], ["vec2", "vec3", "vec4"]),
+  ...words(["", "d"], ["mat2", "mat3", "mat4"], ["", "x2", "x3", "x4"]),
+  ...words(
+    ["", "i", "u"],
+    ["sampler", "image"],
+    [
+      "1D",
+      "2D",
+      "3D",
+      "Cube",
+      "CubeArray",
+      "2DRect",
+      "Buffer",
+      "1DArray",
+      "2DArray",
+      "2DMS",
+      "2DMSArray",
+    ],
+  ),
+  "sampler1DShadow",
+  "sampler2DShadow",
+  "sampler1DArrayShadow",
+  "sampler2DArrayShadow",
+  "sampler2DRectShadow",
+  "sampler3DRect",
+  "samplerCubeShadow",
+  "samplerCubeArrayShadow",
+];
+
+export const glsl = cfamily({
+  ...C_DIALECT,
+  shader: true,
+  constructors: true,
+  attributes: new Set([...ATTRIBUTES, "layout"]),
+  types: new Set(GLSL_TYPES),
+  specifiers: new Set([
+    "const",
+    "static",
+    "extern",
+    "inline",
+    "noinline",
+    "typedef",
+    "volatile",
+    "restrict",
+    "in",
+    "out",
+    "inout",
+    "uniform",
+    "buffer",
+    "shared",
+    "attribute",
+    "varying",
+    "centroid",
+    "flat",
+    "smooth",
+    "noperspective",
+    "invariant",
+    "precise",
+    "patch",
+    "sample",
+    "highp",
+    "mediump",
+    "lowp",
+    "precision",
+    "coherent",
+    "readonly",
+    "writeonly",
+    "subroutine",
+  ]),
+  known: NONE,
+});
+
+export const hlsl = cfamily({
+  ...C_DIALECT,
+  hlsl: true,
+  templates: true,
+  shader: true,
+  constructors: true,
+  types: new Set([
+    "void",
+    "char",
+    "long",
+    "short",
+    "signed",
+    "unsigned",
+    "matrix",
+    "vector",
+    "string",
+    "sampler",
+    "texture",
+    ...words(
+      [
+        "bool",
+        "double",
+        "dword",
+        "float",
+        "half",
+        "int",
+        "uint",
+        "min10float",
+        "min12int",
+        "min16float",
+        "min16int",
+        "min16uint",
+      ],
+      [""],
+      ["", ...words(["1", "2", "3", "4"], [""], ["", "x1", "x2", "x3", "x4"])],
+    ),
+  ]),
+  specifiers: new Set([
+    "const",
+    "static",
+    "extern",
+    "inline",
+    "typedef",
+    "volatile",
+    "uniform",
+    "shared",
+    "groupshared",
+    "precise",
+    "in",
+    "out",
+    "inout",
+    "nointerpolation",
+    "noperspective",
+    "linear",
+    "centroid",
+    "sample",
+    "row_major",
+    "column_major",
+    "snorm",
+    "unorm",
+    "point",
+    "line",
+    "triangle",
+    "lineadj",
+    "triangleadj",
+    "export",
+  ]),
+  known: NONE,
+});
+
+export const opencl = cfamily({
+  ...C_DIALECT,
+  types: new Set([
+    ...C_TYPES,
+    ...words(
+      [
+        "bool",
+        "char",
+        "uchar",
+        "int",
+        "uint",
+        "long",
+        "ulong",
+        "short",
+        "ushort",
+        "half",
+        "quad",
+        "float",
+        "double",
+      ],
+      [""],
+      ["", "2", "3", "4", "8", "16"],
+    ),
+    "complex",
+    "imaginary",
+  ]),
+  specifiers: new Set([
+    ...C_SPECIFIERS,
+    ...words(
+      ["", "__"],
+      ["constant", "global", "kernel", "local", "private", "read_only", "read_write", "write_only"],
+    ),
+    "uniform",
+    "packed",
+    "restrict",
+  ]),
+  known: new Set(["FILE", "bool"]),
+});
+
+/** C++'s keywords Arduino's grammar leaves plain (it replaces C++'s with its own). */
+const ARDUINO_WORDS = [
+  "alignas",
+  "alignof",
+  "asm",
+  "auto",
+  "char",
+  "char16_t",
+  "char32_t",
+  "char8_t",
+  "class",
+  "concept",
+  "const",
+  "const_cast",
+  "consteval",
+  "constexpr",
+  "constinit",
+  "decltype",
+  "delete",
+  "dynamic_cast",
+  "enum",
+  "explicit",
+  "export",
+  "extern",
+  "final",
+  "float",
+  "friend",
+  "inline",
+  "int16_t",
+  "int32_t",
+  "int64_t",
+  "int8_t",
+  "mutable",
+  "namespace",
+  "noexcept",
+  "nullptr",
+  "operator",
+  "override",
+  "private",
+  "protected",
+  "public",
+  "register",
+  "reinterpret_cast",
+  "requires",
+  "short",
+  "signed",
+  "sizeof",
+  "static",
+  "static_assert",
+  "static_cast",
+  "struct",
+  "template",
+  "this",
+  "thread_local",
+  "typedef",
+  "typeid",
+  "typename",
+  "uint16_t",
+  "uint32_t",
+  "uint64_t",
+  "uint8_t",
+  "union",
+  "unsigned",
+  "using",
+  "virtual",
+  "volatile",
+  "wchar_t",
+];
+
+export const arduino = cfamily({
+  ...C_DIALECT,
+  cpp: true,
+  templates: true,
+  words: new Set(ARDUINO_WORDS),
+  constructors: true,
+  types: new Set([...CPP_TYPES, "boolean", "byte", "word", "String", "string"]),
+  specifiers: new Set(CPP_SPECIFIERS),
+  known: new Set(["size_t"]),
+});
+
+/** C's keywords Prism's Objective-C leaves plain, and its ownership and nullability qualifiers. */
+const OBJC_WORDS = [
+  "_Alignas",
+  "_Alignof",
+  "_Atomic",
+  "_Bool",
+  "_Complex",
+  "_Generic",
+  "_Imaginary",
+  "_Noreturn",
+  "_Static_assert",
+  "_Thread_local",
+  "__attribute__",
+];
+const OBJC_QUALIFIERS = [
+  "__weak",
+  "__strong",
+  "__block",
+  "__unsafe_unretained",
+  "__autoreleasing",
+  "__kindof",
+  "__covariant",
+  "__contravariant",
+  "_Nullable",
+  "_Nonnull",
+  "_Null_unspecified",
+  "__nullable",
+  "__nonnull",
+  "nullable",
+  "nonnull",
+  "null_unspecified",
+  "null_resettable",
+  "IBOutlet",
+  "IBInspectable",
+  "__bridge",
+  "__bridge_transfer",
+  "__bridge_retained",
+];
+
+export const objectivec = cfamily({
+  ...C_DIALECT,
+  objc: true,
+  templates: true, // (generics: `NSArray<NSString *> *a`, `id<P> x`)
+  words: new Set([...OBJC_WORDS, ...OBJC_QUALIFIERS]),
+  types: new Set(C_TYPES),
+  specifiers: new Set([...C_SPECIFIERS, ...OBJC_QUALIFIERS]),
+  known: new Set([
+    "FILE",
+    "bool",
+    "va_list",
+    "id",
+    "instancetype",
+    "BOOL",
+    "SEL",
+    "IMP",
+    "Class",
+    "NSInteger",
+    "NSUInteger",
+    "CGFloat",
   ]),
 });

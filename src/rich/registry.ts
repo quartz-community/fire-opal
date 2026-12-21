@@ -1,7 +1,7 @@
 // The languages with rich tokens, by Prism id (`components.json`; a fence's aliases map to it):
 // one line per language, its refiner in a module of its own (README.md here).
 import { bash, shellSession } from "./bash";
-import { c, cpp } from "./c";
+import { arduino, c, cpp, glsl, hlsl, objectivec, opencl } from "./c";
 import { csharp } from "./csharp";
 import { dart } from "./dart";
 import type { Refiner } from "./engine";
@@ -26,6 +26,7 @@ import { sql } from "./sql";
 import { swift } from "./swift";
 
 export const REFINERS: Record<string, Refiner> = {
+  arduino,
   bash,
   "shell-session": shellSession,
   c,
@@ -33,8 +34,10 @@ export const REFINERS: Record<string, Refiner> = {
   csharp,
   dart,
   fsharp,
+  glsl,
   go,
   hcl,
+  hlsl,
   java,
   javascript,
   jsx: javascript,
@@ -44,7 +47,9 @@ export const REFINERS: Record<string, Refiner> = {
   julia,
   lua,
   nix,
+  objectivec,
   ocaml,
+  opencl,
   php,
   powershell,
   python,

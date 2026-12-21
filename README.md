@@ -84,8 +84,8 @@ Obsidian's tokens are the default, and stay exactly Prism's and Obsidian's (the 
 them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as plain text, in
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
 tokens: JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++,
-Go, Rust, Ruby, PHP, Lua, Nix, HCL, SQL, Bash (and shell sessions), PowerShell, R, Julia, OCaml and
-F#; the others are unchanged in rich mode.
+Objective-C, GLSL, HLSL, OpenCL C, Arduino, Go, Rust, Ruby, PHP, Lua, Nix, HCL, SQL, Bash (and shell
+sessions), PowerShell, R, Julia, OCaml and F#; the others are unchanged in rich mode.
 
 JavaScript, TypeScript, JSX and TSX:
 
@@ -458,6 +458,25 @@ or an arrow's expression) or in a closure inside it (where `x = …` assigns it 
 variable of the same name: a loop's or a `let`'s (after their line), a comprehension's, `catch e`
 or `local x`. Symbols (`:name`), modules (`Base.`), `import`/`using` lines and other variables stay
 plain, as do names Prism split (`2x`, `approxπ`, `$x`).
+
+Objective-C, GLSL, HLSL, OpenCL C and Arduino take C's refinements (Arduino C++'s; its grammar
+leaves C++'s keywords such as `const`, `static`, `class` plain, and they stay plain), and:
+
+| What                                                                                                                    | Token                          | Colour                               |
+| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ------------------------------------ |
+| Objective-C: `@interface Foo<T> : Bar <P>`, `@class A;`, a method's and a cast's types                                  | `class-name`                   | `--code-function`                    |
+| Objective-C: a method's selector parts (`- (void)run:(int)n with:(id)x`), a message's (`[a run:1 with:x]`, `[a count]`) | `function`                     | `--code-function`                    |
+| Objective-C: methods' and blocks' parameters (`^(int x) {…}`) and their uses                                            | `parameter`                    | `--code-property`                    |
+| Objective-C: `@property` names, instance variables                                                                      | `property`                     | `--code-property`                    |
+| GLSL: interface blocks (`uniform Camera { mat4 view; } cam;`: `Camera`, `view`)                                         | `class-name`, `property`       | `--code-function`, `--code-property` |
+| GLSL and HLSL: parameters with qualifiers (`in vec3 p`, `out float d`), swizzles (`v.xyz`)                              | `parameter`, `property-access` | `--code-property`, `--code-function` |
+| HLSL: `cbuffer` names, template arguments (`StructuredBuffer<Particle>`, `InputPatch<T, 3> ip`)                         | `class-name`                   | `--code-function`                    |
+
+A message's receiver (`[NSArray array]`), a category's name, `@synthesize`'s names and property
+attributes (`nonatomic`) stay plain; in `[a f:b ? c : d]` only `f` is a selector. Type
+constructors (`vec3(1.0)`, `float4(p, 1)`, Arduino's `String(n)`) make values, not declarations.
+HLSL's semantics and registers (`: SV_Target`, `: register(b0)`) and a `cbuffer`'s globals stay
+plain.
 
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });

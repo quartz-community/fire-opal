@@ -1,0 +1,58 @@
+typedef void (^Completion)(NSError *error);
+    Completion:class-name  NSError:class-name  error:parameter
+@protocol Greeter <NSObject>
+    Greeter:class-name  NSObject:class-name
+- (NSString *)greet:(NSString *)name;
+    NSString:class-name  greet:function  NSString:class-name  name:parameter
+@interface Person : NSObject <Greeter, NSCopying> {
+    Person:class-name  NSObject:class-name  Greeter:class-name  NSCopying:class-name
+  NSUInteger _age;
+    NSUInteger:class-name  _age:property
+@property (nonatomic, copy) NSString *name;
+    NSString:class-name  name:property
+@property (nonatomic, readonly) NSArray<Person *> *friends;
+    NSArray:class-name  Person:class-name  friends:property
++ (instancetype)personWithName:(NSString *)name age:(NSUInteger)age;
+    instancetype:class-name  personWithName:function  NSString:class-name  name:parameter  age:function  NSUInteger:class-name  age:parameter
+- (void)loadWithCompletion:(Completion)done;
+    loadWithCompletion:function  Completion:class-name  done:parameter
+@implementation Person
+    Person:class-name
++ (instancetype)personWithName:(NSString *)name age:(NSUInteger)age {
+    instancetype:class-name  personWithName:function  NSString:class-name  name:parameter  age:function  NSUInteger:class-name  age:parameter
+  Person *p = [[self alloc] init];
+    Person:class-name  alloc:function  init:function
+  p.name = name;
+    name:property-access  name:parameter
+  p->_age = age;
+    _age:property-access  age:parameter
+- (NSString *)greet:(NSString *)name {
+    NSString:class-name  greet:function  NSString:class-name  name:parameter
+  return [NSString stringWithFormat:@"Hello, %@, I am %@", name, self.name];
+    stringWithFormat:function  name:parameter  name:property-access
+- (void)loadWithCompletion:(Completion)done {
+    loadWithCompletion:function  Completion:class-name  done:parameter
+  [self.friends enumerateObjectsUsingBlock:^(Person *f, NSUInteger i, BOOL *stop) {
+    friends:property-access  enumerateObjectsUsingBlock:function  Person:class-name  f:parameter  NSUInteger:class-name  i:parameter  BOOL:class-name  stop:parameter
+    if (f->_age > 99) *stop = YES;
+    f:parameter  _age:property-access  stop:parameter
+- (id)copyWithZone:(NSZone *)zone {
+    id:class-name  copyWithZone:function  NSZone:class-name  zone:parameter
+  return [Person personWithName:[self.name copy] age:_age];
+    personWithName:function  name:property-access  copy:function  age:function
+int main(int argc, const char *argv[]) {
+    argc:parameter  argv:parameter
+    Person *p = [Person personWithName:@"Ada" age:36];
+    Person:class-name  personWithName:function  age:function
+    for (NSString *arg in [[NSProcessInfo processInfo] arguments]) {
+    NSString:class-name  processInfo:function  arguments:function
+      NSLog(@"%@ %@", arg, [p greet:arg]);
+    greet:function
+      [p loadWithCompletion:^(NSError *error) { NSLog(@"%@", error); }];
+    loadWithCompletion:function  NSError:class-name  error:parameter  error:parameter
+    } @catch (NSException *e) {
+    NSException:class-name  e:parameter
+      NSLog(@"%@", [e reason]);
+    e:parameter  reason:function
+  return argc > 1 ? 0 : 1;
+    argc:parameter
