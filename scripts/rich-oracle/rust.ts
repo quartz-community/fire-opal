@@ -2,7 +2,8 @@
 // tree says it is (a parameter, a field, a field access, a type, …), and the colour it should have
 // is the one Opal gives that kind in JavaScript and TypeScript: types, calls and functions the
 // function colour (`class-name`, `function`, `property-access`), parameters and fields the
-// property colour, field accesses either. Names in macro invocations are token trees to
+// property colour, field accesses either, a path's last name not called (`String::from`) the
+// function colour. Names in macro invocations are token trees to
 // tree-sitter (no roles): any colour counts. nvim-treesitter's highlight query over the same tree
 // is scored too, for comparison with an editor.
 import type { Node } from "web-tree-sitter";
@@ -105,6 +106,26 @@ function kind(node: Node): [string, Array<string | null>] {
   )
     return ["call", F];
   if (p.type === "macro_invocation") return ["macro", ["property", "function"]];
+  if (p.type === "scoped_identifier" && same(p.childForFieldName("name"), node)) {
+    // `crate::m!(…)`: a macro
+    if (g?.type === "macro_invocation" && same(g.childForFieldName("macro"), p))
+      return ["macro", ["property", "function"]];
+    // `Type::method`, `str::parse`, `mem::drop` in an expression, not called: a function (or a
+    // lower-case constant) by reference, as JavaScript's `obj.attr` (not a path's module, a
+    // pattern's constant, a visibility's module)
+    if (
+      /^[\p{Ll}_]/u.test(node.text) &&
+      g &&
+      !(
+        (g.type === "scoped_identifier" || g.type === "scoped_type_identifier") &&
+        same(g.childForFieldName("path"), p)
+      ) &&
+      !g.type.endsWith("_pattern") &&
+      g.type !== "visibility_modifier" &&
+      g.type !== "generic_function"
+    )
+      return ["path member", F];
+  }
   if (p.type === "shorthand_field_initializer") return ["shorthand field", [null, "property"]];
   return ["other", [null, "property"]];
 }
@@ -219,6 +240,7 @@ const language: OracleLanguage = {
     "call",
     "macro",
     "field access",
+    "path member",
     "field decl",
     "literal field",
     "pattern field",
@@ -234,6 +256,7 @@ const language: OracleLanguage = {
   thresholds: {
     "type use": 0.95,
     "field access": 0.95,
+    "path member": 0.95,
     "field decl": 0.95,
     "literal field": 0.95,
     "pattern field": 0.95,
