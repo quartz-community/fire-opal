@@ -48,10 +48,10 @@ Each `<code class="language-…">` inside a `<pre>` whose language Obsidian's Pr
 its names, case-insensitive, also `lang-…`) gets Prism's `<span class="token …">` markup; other
 blocks are left as they are, as Obsidian leaves them.
 
-| Option       | Type                     | Default      | Description                                                                                                                                                                                                        |
-| ------------ | ------------------------ | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).                                                                                 |
-| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++, Go, Rust, Ruby, PHP and Lua. |
+| Option       | Type                     | Default      | Description                                                                                                                                                                                                                   |
+| ------------ | ------------------------ | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).                                                                                            |
+| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++, Go, Rust, Ruby, PHP, Lua, OCaml and F#. |
 
 ### Colours
 
@@ -84,7 +84,7 @@ Obsidian's tokens are the default, and stay exactly Prism's and Obsidian's (the 
 them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as plain text, in
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
 tokens: JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++,
-Go, Rust, Ruby, PHP and Lua; the others are unchanged in rich mode.
+Go, Rust, Ruby, PHP, Lua, OCaml and F#; the others are unchanged in rich mode.
 
 JavaScript, TypeScript, JSX and TSX:
 
@@ -242,6 +242,30 @@ A parameter's use is a name that refers to it in its function or in a function i
 a `local` of the same name (after its statement: in `local x = x or d` the right side is still
 the parameter), a `for` variable or a `local function`, to the end of their block. A plain
 `x = …` assigns the parameter. Fields, labels and `goto`'s target stay plain.
+
+OCaml and F# (Prism colours OCaml's keywords, labels and type variables only; F#'s types after
+`name:`, `type`/`of`/`new`, and `name(` calls):
+
+| What                                                                                       | Token             | Colour            |
+| ------------------------------------------------------------------------------------------ | ----------------- | ----------------- |
+| OCaml's modules, constructors and exceptions (`List`, `Some`, `Not_found`)                 | `class-name`      | `--code-function` |
+| types: annotations (`(x : int)`, `: t list`), `type t = …`, `val`, `of`, F#'s `<…>`        | `class-name`      | `--code-function` |
+| F#'s modules and namespaces (`module A.B`, `open System.IO`), union cases (`\| Circle of`) | `class-name`      | `--code-function` |
+| functions: `let f x =`, `let f = fun …`, `and g y =`, methods, OCaml's `val f : a -> b`    | `function`        | `--code-function` |
+| applications: the first name of a row on a line (`f x y`, `List.map f`), `o#m`             | `function`        | `--code-function` |
+| parameters: `let`, `fun`, methods, classes, `~x`, `?(x = 1)`, `(a, b)`, F#'s `this`        | `parameter`       | `--code-property` |
+| parameters' uses in their function's code and the functions there                          | `parameter`       | `--code-property` |
+| record fields (`{ x : int }`, `{ x = 1 }`, `{ r with x = 1 }`), F#'s properties            | `property`        | `--code-property` |
+| `.field` reads (`r.x`, `xs.Length`)                                                        | `property-access` | `--code-function` |
+
+An application's function needs its first argument on its line (`f x`; `g` in `f g x` is an
+argument, and a name alone, `x |> g`, stays plain). Names a pattern binds (`let x =`,
+`| Some x ->`), punned fields (`{ x }`), values qualified by a module (`List.length`) and
+attributes stay plain. An OCaml parameter's use follows `let … in`, `match`/`function` cases,
+`fun`, `for` and the end of its function (the next item, `and`, a bracket, `end`); `let open M`
+and `M.(…)` don't hide it. An F# parameter is visible in its function's lines (the offside rule:
+the lines indented past its header, in its bracket); a `let` or a pattern that binds its name
+makes it plain for the rest of its function.
 
 PHP (Prism already colours nearly every name: variables, `->property`, calls, type hints, `new`):
 
