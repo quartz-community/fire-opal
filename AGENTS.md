@@ -1,9 +1,17 @@
 # AGENTS.md
 
-`@quartz-community/opal` (Opal) tokenizes code exactly as Obsidian does, without regular
-expressions. Obsidian's reading view highlights with Prism 1.30.0 (its own `prism.min.js`, no
-plugins); this package reproduces Prism's tokens, token for token, so Obsidian themes' `.token`
-rules apply unchanged.
+`fire-opal` (Fire Opal) has two modes. The **TextMate mode** (the main entry, `src/textmate/`)
+runs TextMate grammars as vscode-textmate (Shiki's engine) runs them: Shiki's grammars, Opal's own
+(`src/textmate/grammars-src/`) and vendored ones (`src/textmate/grammars-vendor/`), compiled to
+JavaScript (`scripts/textmate/gen-grammar.ts`, `gen-local.ts`; the engine's notes are at the top of
+`src/textmate/engine.ts`), loaded by `loadLanguages`. Exactness against Shiki:
+`scripts/textmate/check-grammars.ts` (Shiki's grammars), `check-local.ts` (the others, against
+vscode-textmate on the same grammar). Cold and warm speed: `scripts/textmate/cold.ts --main`.
+
+The **Prism mode** (`fire-opal/prism`, the rest of this file) tokenizes code exactly as Obsidian
+does, without regular expressions. Obsidian's reading view highlights with Prism 1.30.0 (its own
+`prism.min.js`, no plugins); this mode reproduces Prism's tokens, token for token, so Obsidian
+themes' `.token` rules apply unchanged.
 
 Speed against Prism is tracked over time with `npm run perf` / `npm run perf:compare`
 (`docs/performance.md`): run both around any change to `src/core/` or a shared matcher.

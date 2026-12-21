@@ -1,5 +1,5 @@
 ---
-"@quartz-community/opal": minor
+"fire-opal": minor
 ---
 
 Rich tokens for R and Julia, whose Prism grammars colour no names at all.

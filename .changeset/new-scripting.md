@@ -1,5 +1,5 @@
 ---
-"@quartz-community/opal": minor
+"fire-opal": minor
 ---
 
 Rich tokens for GDScript, MATLAB, Tcl, Perl, Elixir and Erlang.

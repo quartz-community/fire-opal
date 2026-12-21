@@ -2,9 +2,9 @@
   "ada": {
     "license": "MIT",
     "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
-    "repository": "https://github.com/quartz-community/opal",
+    "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/ada.tmLanguage.json",
-    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
     "basedOn": [
       "Ada 2022 Reference Manual: http://www.ada-auth.org/standards/22rm/html/RM-TOC.html",
       "Opal's Prism-based Ada grammar: src/languages/ada.ts"
@@ -13,17 +13,17 @@
   "ahk2": {
     "license": "MIT",
     "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
-    "repository": "https://github.com/quartz-community/opal",
+    "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/ahk2.tmLanguage.json",
-    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
     "basedOn": ["https://www.autohotkey.com/docs/v2/"]
   },
   "nginx": {
     "license": "MIT",
     "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
-    "repository": "https://github.com/quartz-community/opal",
+    "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/nginx.tmLanguage.json",
-    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
     "basedOn": [
       "nginx documentation: http://nginx.org/en/docs/ (directive index http://nginx.org/en/docs/dirindex.html, variable index http://nginx.org/en/docs/varindex.html, http://nginx.org/en/docs/syntax.html)",
       "Opal's Prism-based nginx grammar: src/languages/nginx.ts"
@@ -32,9 +32,9 @@
   "racket": {
     "license": "MIT",
     "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
-    "repository": "https://github.com/quartz-community/opal",
+    "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/racket.tmLanguage.json",
-    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
     "basedOn": ["https://docs.racket-lang.org/reference/ and https://docs.racket-lang.org/guide/"]
   }
 }

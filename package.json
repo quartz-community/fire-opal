@@ -1,12 +1,14 @@
 {
-  "name": "@quartz-community/opal",
+  "name": "fire-opal",
   "version": "1.2.0",
-  "description": "Regex-free syntax highlighter with Obsidian's tokens: 291 languages token-for-token with Prism 1.30, a rehype plugin and Obsidian's code colours.",
+  "description": "Fast TextMate-grammar syntax highlighter: Shiki's scopes and themes in plain JavaScript, grammars loaded on demand; and a Prism mode with Prism's tokens (Obsidian's), with a rehype plugin.",
   "author": "Quartz Community",
-  "homepage": "https://github.com/quartz-community/opal",
-  "bugs": "https://github.com/quartz-community/opal/issues",
+  "homepage": "https://github.com/quartz-community/fire-opal",
+  "bugs": "https://github.com/quartz-community/fire-opal/issues",
   "keywords": [
     "syntax-highlighting",
+    "textmate",
+    "shiki",
     "highlighter",
     "prism",
     "obsidian",
@@ -77,6 +79,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/quartz-community/opal"
+    "url": "https://github.com/quartz-community/fire-opal"
   }
 }

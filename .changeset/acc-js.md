@@ -1,5 +1,5 @@
 ---
-"@quartz-community/opal": minor
+"fire-opal": minor
 ---
 
 Rich tokens for JavaScript, TypeScript, JSX and TSX are more accurate (against the TypeScript compiler's classification, now also for JavaScript and JSX):

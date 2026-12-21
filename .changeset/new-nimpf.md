@@ -1,5 +1,5 @@
 ---
-"@quartz-community/opal": minor
+"fire-opal": minor
 ---
 
 Rich tokens for Nim, Pascal (and Object Pascal) and Fortran.

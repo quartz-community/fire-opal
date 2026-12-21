@@ -1,5 +1,5 @@
 ---
-"@quartz-community/opal": minor
+"fire-opal": minor
 ---
 
 Rich tokens for Objective-C, GLSL, HLSL and Arduino, through C's and C++'s refiner. Objective-C: classes, categories and protocols (`@interface Foo<T> : Bar <P>`: types), methods' selector parts and parameters (`- (void)run:(int)n with:(id)x`), message sends' selector parts (`[a run:1 with:x]`, `[[A alloc] init]`), `@property` names and instance variables, blocks' parameters (`^(int x) {…}`) and parameters' uses; struct names (Prism's Objective-C has no `class-name`). GLSL and HLSL: their type keywords and qualifiers (`in vec3 p`, `uniform`, `groupshared`), so parameters, fields and their uses are found; swizzles (`v.xyz`); GLSL's interface blocks (`uniform Camera { mat4 view; } cam;`) and `layout(…)`; HLSL's `cbuffer` names, semantics and registers (`: SV_Target`, `: register(b0)`: plain), attributes (`[numthreads(8, 8, 1)]`) and template arguments (`StructuredBuffer<T>`). Type constructors (`vec3(1.0)`) make values. Arduino: C++ with the C++ keywords Arduino's grammar leaves plain (`const`, `static`, `class`) read as keywords, never coloured; Arduino's built-in classes before a declarator (`File *f`) are types. C's and C++'s rich tokens are unchanged.
