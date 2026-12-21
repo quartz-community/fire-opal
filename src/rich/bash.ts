@@ -23,8 +23,9 @@
 //
 // One pass over the units (after one over their spacing); every lookahead is the next unit or a
 // bracket's partner: linear.
-import { isSpace } from "../core/chars";
 import type { Token, TokenStream } from "../core/token";
+import { spacing } from "./spacing";
+
 import {
   ID,
   identifier,
@@ -35,6 +36,9 @@ import {
   TokenKind,
   type Unit,
 } from "./engine";
+
+/** The units' spacing (`spacing`), for the helpers. */
+let gaps: Uint8Array = new Uint8Array(0);
 
 /**
  * A word's characters: `[A-Za-z0-9_]`, and `-`, `.`, `/` (`apt-get`, `./configure`,
@@ -97,64 +101,6 @@ function textOf(u: Unit, host: TokenStream): string {
   return "";
 }
 
-/** Whether units are spaced: `gaps[i]` is 1 where a space (or comment) is before unit `i`. */
-let gaps = new Uint8Array(1024);
-
-/**
- * Fills `gaps` for the units: a cursor (an item of the stream and an offset in it) follows the
- * units, so finding a character's unit (`OTHER`, which has no place) only skips the spaces before
- * it. Each item and each space is passed once.
- */
-function spacing(units: Unit[], host: TokenStream): void {
-  const n = units.length;
-  if (gaps.length < n) gaps = new Uint8Array(Math.max(n, gaps.length * 2));
-  let ca = 0;
-  let co = 0;
-  for (let i = 0; i < n; i++) {
-    const u = units[i]!;
-    let gap = false;
-    if (u.kind === OTHER) {
-      // the next character that isn't a space: this one
-      for (;;) {
-        const item = host[ca];
-        if (item === undefined) break;
-        if (typeof item !== "string") {
-          gap = true; // (a comment)
-          ca++;
-          co = 0;
-          continue;
-        }
-        while (co < item.length && isBlank(item.charCodeAt(co))) {
-          co++;
-          gap = true;
-        }
-        if (co < item.length) break;
-        ca++;
-        co = 0;
-      }
-      co++;
-    } else {
-      const ta = u.at;
-      const to = u.kind === ID ? u.offset : 0;
-      while (ca < ta) {
-        const item = host[ca]!;
-        if (typeof item !== "string" || co < item.length) gap = true;
-        ca++;
-        co = 0;
-      }
-      if (to > co) gap = true;
-      if (u.kind === ID) co = u.end;
-      else {
-        ca = ta + 1;
-        co = 0;
-      }
-    }
-    gaps[i] = gap || u.nl ? 1 : 0;
-  }
-}
-
-const isBlank = (c: number): boolean => c === 0x20 || c === 0x09 || c === 0x0a || isSpace(c);
-
 /** Operators that end a command and start the next one. */
 const SEPARATORS = new Set(["|", "||", "&&", "&", "|&"]);
 
@@ -198,7 +144,7 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
   const second = units[1];
   if (first.kind === OTHER && first.text === "$" && second?.kind === OTHER && second.text === "{")
     return;
-  spacing(units, host);
+  gaps = spacing(units, host);
 
   /** At a command's start. */
   let expect = true;
