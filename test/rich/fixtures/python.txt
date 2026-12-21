@@ -48,3 +48,15 @@ def walk[T](items: Iterable[T], key=lambda item, default=None: item.name) -> Ite
             handler = handlers[action](command)
     callbacks[0](total)
     return Point(1, 2).norm
+
+
+def memoize(fn, size=128):
+    cache = {}
+
+    def wrapper(*args):
+        if args not in cache:
+            cache[args] = fn(*args)
+        size = len(cache)
+        return cache[args], size
+
+    return wrapper
