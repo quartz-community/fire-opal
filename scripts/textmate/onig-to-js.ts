@@ -5,8 +5,8 @@
 //
 // Each regex comes in two readings, merged into one source: for a line of ASCII text (classes as the
 // ASCII characters they match, no `u` flag: the fast common case) and for any other line (the `u`
-// flag, Unicode's properties). Where they differ the source has ` ascii  unicode
-// `; the engine picks one side when it compiles the regex. `\G` and `\A` stay as they are (the
+// flag, Unicode's properties). Where they differ the source has `\uE000 ascii \uE001 unicode
+// \uE002`; the engine picks one side when it compiles the regex. `\G` and `\A` are U+E003 and U+E004 (the
 // engine compiles a variant where each can match and one where it can't). An end or while regex's
 // back references to its begin's captures are U+E100 + group (in a class: U+E180 + group; + 0x40
 // when case-insensitive): the engine puts the captured text there.
@@ -82,7 +82,7 @@ const POSIX_U: Record<string, string> = {
 };
 /** Non-ASCII characters to try a set on (whether it can match beyond ASCII). */
 const SAMPLES = [
-  ..."éÉ中²٣  ́‿Ⅷ\u0085«—×﻿ßΩж　 KſİµⅠก­​‍�￿",
+  ..."éÉ中²٣  ́‿Ⅷ\u0085«—×﻿ßΩж　 KſİµⅠก­​‍�\uffff",
   "\u{1f600}",
   "\u{10400}",
 ];
@@ -161,12 +161,19 @@ const JS_SETS: Array<[string, (k: number) => boolean]> = [
   ["\\s", (k) => k === 32 || (k >= 9 && k <= 13)],
 ];
 /** The ASCII reading of a set: its ASCII characters as a class (or an escape). */
-function asciiSource(bits: Uint8Array): string {
+function asciiSource(bits: Uint8Array, portable: boolean): string {
   let n = 0;
   for (let k = 0; k < 128; k++) n += bits[k]!;
   if (n === 0) return "[]";
-  if (n === 128) return "[\\s\\S]";
   if (n === 1) return esc(bits.indexOf(1), false);
+  // (portable: the same in the Unicode reading, so only escapes that stay ASCII there)
+  if (portable) {
+    // (`\w` and `\d` are ASCII's in either reading without the `i` flag; a set that has `k` or `s`
+    // with it isn't portable)
+    for (const [name, f] of JS_SETS.slice(0, 2)) if (bits.every((b, k) => !!b === f(k))) return name;
+    return "[" + ranges(bits, 1) + "]";
+  }
+  if (n === 128) return "[\\s\\S]";
   for (const [name, f] of JS_SETS) {
     let same = true;
     let comp = true;
@@ -199,7 +206,8 @@ function caseVariants(lo: number, hi: number): string {
   };
   add(65, 90, 32);
   add(97, 122, -32);
-  for (let c = Math.max(lo, 128); c <= Math.min(hi, 0x24f); c++) {
+  // (other characters: those of a range up to 0x3000 long, each one's simple case mappings)
+  for (let c = Math.max(lo, 128); c <= hi && c - lo <= 0x3000; c++) {
     const ch = String.fromCodePoint(c);
     for (const v of [ch.toLowerCase(), ch.toUpperCase()])
       if (v !== ch && [...v].length === 1) s += esc(v.codePointAt(0)!, true);
@@ -317,13 +325,26 @@ function makeSet(n: ONode, ctx: Ctx, globalCi: boolean): SetIR {
   const c = classU(n, ctx, ctx.ci && !globalCi);
   // the ASCII reading: the characters the Unicode reading (case-insensitive as Oniguruma) matches
   const base = classU(n, ctx, false);
-  const { bits, other } = evalSet(base.expr, ctx.ci);
+  const { bits } = evalSet(base.expr, ctx.ci);
+  // whether the Unicode reading can match beyond ASCII (from its source: properties, negations,
+  // escapes of other characters; `k` and `s` with the `i` flag, as the Kelvin sign and long s)
+  const ks = globalCi && ctx.ci && (bits[75] || bits[107] || bits[83] || bits[115]);
+  const other = /\\[pPsSWDu]|\[\^|\(\?!|[^\0-\x7f]/.test(c.expr) || !!ks;
   const word = c.word || (!other && bits.every((b, k) => !b || isWordCode(k)) && bits.some((b) => b));
   const nonWord = c.nonWord || (!other && bits.every((b, k) => !b || !isWordCode(k)));
-  let a = asciiSource(bits);
-  // (with the `i` flag on, a letter stands for both its cases)
-  if (globalCi && n.type === "Character" && n.value < 128) a = esc(n.value, false);
-  return { t: "set", bits, other, a, u: c.expr, word, nonWord };
+  let a: string;
+  let u: string;
+  if (!other) {
+    // only ASCII characters: the same source for both readings
+    a = u = asciiSource(bits, true);
+    if (globalCi && n.type === "Character" && n.value < 128) a = u = esc(n.value, false);
+  } else {
+    a = asciiSource(bits, false);
+    // (with the `i` flag on, a letter stands for both its cases)
+    if (globalCi && n.type === "Character" && n.value < 128) a = esc(n.value, false);
+    u = c.expr;
+  }
+  return { t: "set", bits, other, a, u, word, nonWord };
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -386,6 +407,15 @@ class Builder {
     readonly endRefs: boolean,
     readonly beginMap: Map<number, number> | undefined,
   ) {}
+  /** A set outside any case-insensitive part that the `i` flag would change (letters, properties). */
+  cased = false;
+
+  set(n: ONode, ctx: Ctx): SetIR {
+    const s = makeSet(n, ctx, this.globalCi);
+    if (!ctx.ci && (s.other || s.bits.some((b, k) => b && /[A-Za-z]/.test(String.fromCharCode(k)))))
+      this.cased = true;
+    return s;
+  }
 
   alts(alts: ONode[], ctx: Ctx): IR {
     alts = isolateFlags(alts);
@@ -400,14 +430,16 @@ class Builder {
   node(n: ONode, ctx: Ctx): IR {
     switch (n.type) {
       case "Character":
-        if (this.endRefs && n.value >= 0xf0000 && n.value < 0xf0100)
+        if (this.endRefs && n.value >= 0xf0000 && n.value < 0xf0100) {
+          if (!ctx.ci) this.cased = true;
           return { t: "ph", n: n.value - 0xf0000, ci: ctx.ci };
-        return makeSet(n, ctx, this.globalCi);
+        }
+        return this.set(n, ctx);
       case "CharacterClass":
-        return makeSet(n, ctx, this.globalCi);
+        return this.set(n, ctx);
       case "CharacterSet":
         if (n.kind === "newline" && !n.negate) return { t: "newline" };
-        return makeSet(n, ctx, this.globalCi);
+        return this.set(n, ctx);
       case "Assertion": {
         const k = {
           line_start: "^",
@@ -457,6 +489,8 @@ class Builder {
         return { t: "rep", body, min, max, lazy, poss };
       }
       case "Backreference": {
+        // (a backreference compares case-insensitively under the `i` flag)
+        if (!ctx.ci) this.cased = true;
         if (typeof n.ref === "number") return { t: "bref", onig: [n.ref] };
         const nums = this.groups.byName.get(n.ref);
         if (!nums) throw new Error("backreference to " + n.ref);
@@ -513,11 +547,35 @@ function number(ir: IR, map: Map<number, number>, next = { n: 0 }): void {
 // ------------------------------------------------------------------------------------------------
 // IR → JS source (both readings)
 
-const MARK_A = "";
-const MARK_U = "";
-const MARK_END = "";
-const both = (a: string, u: string) => (a === u ? a : MARK_A + a + MARK_U + u + MARK_END);
+const MARK_A = "\uE000";
+const MARK_U = "\uE001";
+const MARK_END = "\uE002";
 const W_U = "[" + WORD_U + "]";
+/**
+ * Pairs of readings common enough for a character of their own (U+E005 on, in this order): the
+ * engine has the same list (READINGS in src/textmate/engine.ts).
+ */
+export const READINGS: ReadonlyArray<readonly [string, string]> = [
+  ["\\b", `(?:(?<=${W_U})(?!${W_U})|(?<!${W_U})(?=${W_U}))`],
+  ["\\B", `(?:(?<=${W_U})(?=${W_U})|(?<!${W_U})(?!${W_U}))`],
+  ["\\b", `(?<!${W_U})`],
+  ["\\b", `(?<=${W_U})`],
+  ["\\b", `(?!${W_U})`],
+  ["\\b", `(?=${W_U})`],
+  ["\\B", `(?!(?<!${W_U}))`],
+  ["\\B", `(?!(?<=${W_U}))`],
+  ["\\B", `(?!(?!${W_U}))`],
+  ["\\B", `(?!(?=${W_U}))`],
+  ["\\w", W_U],
+  ["\\W", "[^" + WORD_U + "]"],
+  ["\\s", SPACE_U],
+  ["\\S", "\\P{White_Space}"],
+  ["\\d", "\\p{Nd}"],
+  ["\\D", "\\P{Nd}"],
+];
+const readingIds = new Map(READINGS.map(([a, u], k) => [a + "\0" + u, String.fromCharCode(0xe005 + k)]));
+const both = (a: string, u: string) =>
+  a === u ? a : (readingIds.get(a + "\0" + u) ?? MARK_A + a + MARK_U + u + MARK_END);
 
 function isZeroWidth(ir: IR): boolean {
   return ir.t === "assert" || ir.t === "look" || (ir.t === "seq" && ir.items.every(isZeroWidth));
@@ -545,7 +603,7 @@ function emit(ir: IR, map: Map<number, number>): string {
     case "group":
       return "(?:" + emit(ir.body, map) + ")";
     case "atomic":
-      return "(?=(" + emit(ir.body, map) + "))\\" + ir.js;
+      return "(?:(?=(" + emit(ir.body, map) + "))\\" + ir.js + ")";
     case "look":
       return "(?" + (ir.behind ? "<" : "") + (ir.neg ? "!" : "=") + emit(ir.body, map) + ")";
     case "absent":
@@ -560,11 +618,12 @@ function emit(ir: IR, map: Map<number, number>): string {
           // before a line break or at the end (not before `\r`, as JS's `$` with `m`)
           return "(?![^\\n])";
         case "G":
-          return "\\G";
+          return "\uE003";
         case "A":
-          return "\\A";
+          return "\uE004";
         case "z":
-          return "(?![\\s\\S])";
+          // vscode-textmate reads `\z` as `$(?!\n)(?<!\n)`: the end, not right after the line break
+          return "(?![\\s\\S])(?<!\\n)";
         case "Z":
           return "(?=\\n?(?![\\s\\S]))";
         default:
@@ -921,16 +980,22 @@ export function translate(src: string, keep: Set<number>, endOf?: Map<number, nu
   })(ast);
   for (const g of [...k2]) if (!groups.byNum.has(g)) k2.delete(g);
   // a regex case-insensitive throughout: the `i` flag (`(?i)` first, no `(?-i)` anywhere)
-  const lead = ast.body[0].body[0];
-  const globalCi =
-    lead?.type === "Directive" && lead.flags?.enable?.ignoreCase && !/\(\?[a-z]*-[a-z]*i/.test(src);
-  const b = new Builder(groups, k2, !!globalCi, !!endOf, endOf);
-  let ir = b.alts(ast.body, { ci: false, dot: false, behind: false, call: 0, calls: [] });
+  // case-insensitive where it matters (every set with letters is in a case-insensitive part, as in
+  // `(?i)…` or `(?i:…)` around it all): the `i` flag, no case variants spelled out
+  const ctx0: Ctx = { ci: false, dot: false, behind: false, call: 0, calls: [] };
+  let b = new Builder(groups, k2, false, !!endOf, endOf);
+  let ir = b.alts(ast.body, ctx0);
+  const anyCi = /\(\?[a-z]*i/.test(src);
+  const globalCi = anyCi && !b.cased;
+  if (globalCi) {
+    b = new Builder(groups, k2, true, !!endOf, endOf);
+    ir = b.alts(ast.body, ctx0);
+  }
   ir = possessiveToAtomic(ir);
   const map = new Map<number, number>();
   number(ir, map);
   const js = emit(ir, map);
-  const flags = (globalCi ? "i" : "") + (js.includes("\\G") ? "G" : "") + (js.includes("\\A") ? "A" : "") + (/[-]/.test(js) ? "B" : "");
+  const flags = (globalCi ? "i" : "") + (js.includes("\uE003") ? "G" : "") + (js.includes("\uE004") ? "A" : "") + (/[\uE100-\uE1FF]/.test(js) ? "B" : "");
   // both readings must compile
   const test = [readAs(js, false), readAs(js, true)];
   new RegExp(test[0]!, "dy" + (globalCi ? "i" : ""));
@@ -957,8 +1022,9 @@ export function translate(src: string, keep: Set<number>, endOf?: Map<number, nu
 /** A translated source in one reading, `\G`/`\A` as matching, stand-ins as nothing (for checks). */
 export function readAs(src: string, unicode: boolean): string {
   return src
-    .replace(/([^]*)([^]*)/g, (_, a, u) => (unicode ? u : a))
-    .replace(/\\G/g, "(?:)")
-    .replace(/\\A/g, "(?<![\\s\\S])")
-    .replace(/[-]/g, "");
+    .replace(/\uE000([^\uE001]*)\uE001([^\uE002]*)\uE002/g, (_, a, u) => (unicode ? u : a))
+    .replace(/[\uE005-\uE014]/g, (c) => READINGS[c.charCodeAt(0) - 0xe005]![unicode ? 1 : 0])
+    .replace(/\uE003/g, "(?:)")
+    .replace(/\uE004/g, "(?<![\\s\\S])")
+    .replace(/[\uE100-\uE1FF]/g, "");
 }

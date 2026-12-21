@@ -96,14 +96,36 @@ class Re {
 
 /** Regexes by flags and source: grammars repeat theirs. */
 const compiled = new Map<string, RegExp>();
-const READING = /([^]*)([^]*)/g;
+const READING = /\uE000([^\uE001]*)\uE001([^\uE002]*)\uE002/g;
+const W = "[\\p{L}\\p{M}\\p{N}\\p{Pc}]";
+/** Common pairs of readings, U+E005 on (as scripts/textmate/onig-to-js.ts writes them). */
+const READINGS: ReadonlyArray<readonly [string, string]> = [
+  ["\\b", `(?:(?<=${W})(?!${W})|(?<!${W})(?=${W}))`],
+  ["\\B", `(?:(?<=${W})(?=${W})|(?<!${W})(?!${W}))`],
+  ["\\b", `(?<!${W})`],
+  ["\\b", `(?<=${W})`],
+  ["\\b", `(?!${W})`],
+  ["\\b", `(?=${W})`],
+  ["\\B", `(?!(?<!${W}))`],
+  ["\\B", `(?!(?<=${W}))`],
+  ["\\B", `(?!(?!${W}))`],
+  ["\\B", `(?!(?=${W}))`],
+  ["\\w", W],
+  ["\\W", "[^\\p{L}\\p{M}\\p{N}\\p{Pc}]"],
+  ["\\s", "\\p{White_Space}"],
+  ["\\S", "\\P{White_Space}"],
+  ["\\d", "\\p{Nd}"],
+  ["\\D", "\\P{Nd}"],
+];
 function compile(re: Re, variant: number): RegExp {
   const unicode = variant >= 4;
-  let src = re.src.includes("")
+  let src = re.src.includes("\uE000")
     ? re.src.replace(READING, unicode ? "$2" : "$1")
     : re.src;
-  if (re.g) src = src.replace(/\\G/g, variant & 2 ? "(?:)" : "(?!)");
-  if (re.a) src = src.replace(/\\A/g, variant & 1 ? "(?<![\\s\\S])" : "(?!)");
+  src = src.replace(/[\uE005-\uE014]/g, (c) => READINGS[c.charCodeAt(0) - 0xe005]![unicode ? 1 : 0]!);
+  // (where they can't match, vscode-textmate has U+FFFF in their place)
+  if (re.g) src = src.replace(/\uE003/g, variant & 2 ? "(?:)" : "\\uffff");
+  if (re.a) src = src.replace(/\uE004/g, variant & 1 ? "(?<![\\s\\S])" : "\\uffff");
   const flags = "y" + (re.d ? "d" : "") + (re.ci ? "i" : "") + (unicode ? "u" : "");
   const key = flags + "/" + src;
   let r = compiled.get(key);
@@ -300,7 +322,7 @@ export class Linked {
       r.refs = row[6];
       r.content = row[7] ?? "";
       r.endLast = row[8] === 1;
-      r.endRefs = /[-]/.test(r.end.src);
+      r.endRefs = /[\uE100-\uE1FF]/.test(r.end.src);
       if (r.content.includes("$")) r.head.d = true;
     }
     return r;
@@ -383,7 +405,7 @@ export class Linked {
   resolveEnd(rule: Rule, m: RegExpExecArray): Re {
     const end = rule.end!;
     let first = "";
-    const src = end.src.replace(/[-]/g, (p, at: number) => {
+    const src = end.src.replace(/[\uE100-\uE1FF]/g, (p, at: number) => {
       const c = p.charCodeAt(0) - 0xe100;
       const ci = c >= 0x40;
       const text = m[ci ? c - 0x40 : c] ?? "";
@@ -521,7 +543,7 @@ function fitsKey(re: Re, key: number): boolean {
 // scope stacks
 
 /** Past this many characters a scope stack stops growing (deep nesting stays linear). */
-const MAX_SCOPES = 4000;
+const MAX_SCOPES = 32_000;
 
 /** A scope stack (the root's included), built once per distinct stack. */
 class Scopes {
@@ -583,6 +605,8 @@ interface Scan {
   unicode: boolean;
   /** For each ASCII character, its next index from where it was last looked up (-1: none). */
   next: Int32Array;
+  /** Where that lookup was from, and the scan it was in. */
+  from: Int32Array;
   stamp: Int32Array;
   /** A long line's window: its text and where it starts and ends in the line. */
   win: string;
@@ -673,6 +697,7 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
         line: "",
         unicode: false,
         next: new Int32Array(128),
+        from: new Int32Array(128),
         stamp: new Int32Array(128),
         win: "",
         winStart: 0,
@@ -936,8 +961,10 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
       for (let k = 0; k < re.req.length; k++) {
         const c = re.req.charCodeAt(k);
         let at = scan.next[c]!;
-        if (scan.stamp[c] !== scan.id || (at >= 0 && at < q)) {
+        // (looked up again when the last lookup was from further on and found none, or found it before q)
+        if (scan.stamp[c] !== scan.id || (at >= 0 ? at < q : scan.from[c]! > q)) {
           scan.stamp[c] = scan.id;
+          scan.from[c] = q;
           scan.next[c] = at = line.indexOf(re.req[k]!, q);
         }
         if (at < 0) return null;
@@ -962,10 +989,10 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
       ) {
         scan.winStart = Math.max(0, q - WINDOW_BACK);
         scan.winEnd = Math.min(line.length, q + WINDOW_AHEAD);
-        // (a character no grammar matches stands for the text cut off on either side)
-        const pre = scan.winStart > 0 ? "￿" : "";
+        // (a noncharacter stands for the text cut off on either side)
+        const pre = scan.winStart > 0 ? "\ufdd0" : "";
         scan.win =
-          pre + line.slice(scan.winStart, scan.winEnd) + (scan.winEnd < line.length ? "￿" : "");
+          pre + line.slice(scan.winStart, scan.winEnd) + (scan.winEnd < line.length ? "\ufdd0" : "");
         scan.winShift = scan.winStart - pre.length;
       }
       text = scan.win;

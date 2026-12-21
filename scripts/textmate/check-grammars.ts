@@ -1,10 +1,11 @@
 // Dev-only: the generated grammars (src/textmate/grammars/, run by src/textmate/engine.ts) against
 // Shiki (Oniguruma) itself, grammar by grammar: the full scope stack of every non-space character on
 // (a) the Opal corpus where it has the language (test/parity/corpus.ts; its ids are Prism's) and
-// (b) fuzz input made of the grammar's own literals and random code-ish text; speed (warm, both on
+// (b) tm-grammars' sample of the grammar (--samples) and (c) fuzz input made of the grammar's own literals and random code-ish text; speed (warm, both on
 // the same texts) and, with --cold, a first highlight in a fresh process (import, regex
 // compilation, one highlight) for both.
 //   tsx scripts/textmate/check-grammars.ts [name …] [--cold] [--regex] [--diffs n] [--json file]
+//     [--samples dir] [--dump dir]
 //   --regex: also every translated regex against Oniguruma at every position of the texts' lines.
 //   BUDGET=chars of corpus per language (default 40000), FUZZ=fuzz texts (default 24).
 import { execFileSync } from "node:child_process";
@@ -24,7 +25,14 @@ const flag = (f: string) => args.includes(f);
 const opt = (f: string) => (args.includes(f) ? args[args.indexOf(f) + 1] : undefined);
 const DIFFS = Number(opt("--diffs") ?? 0);
 const jsonOut = opt("--json");
-const names = args.filter((a, i) => !a.startsWith("--") && !["--diffs", "--json"].includes(args[i - 1]!));
+/**
+ * tm-grammars' samples (one per grammar: the samples/ directory of
+ * github.com/shikijs/textmate-grammars-themes), where they are on this machine.
+ */
+const samplesDir = opt("--samples") ?? process.env.SAMPLES_DIR;
+/** A directory to write the texts that differ to. */
+const dumpDir = opt("--dump");
+const names = args.filter((a, i) => !a.startsWith("--") && !["--diffs", "--json", "--dump", "--samples"].includes(args[i - 1]!));
 const BUDGET = Number(process.env.BUDGET ?? 40_000);
 const FUZZ = Number(process.env.FUZZ ?? 24);
 const root = path.join(import.meta.dirname, "../..");
@@ -182,6 +190,15 @@ function corpusTexts(name: string): string[] {
   return [];
 }
 
+function sampleTexts(name: string): string[] {
+  if (!samplesDir) return [];
+  for (const id of [name, ...(manifest[name]?.aliases ?? [])]) {
+    const f = path.join(samplesDir, id + ".sample");
+    if (fs.existsSync(f)) return [fs.readFileSync(f, "utf8").replace(/\r\n?/g, "\n")];
+  }
+  return [];
+}
+
 /** Literal pieces of a grammar's regexes (keywords, punctuation, delimiters). */
 function literals(raw: any): string[] {
   const out = new Set<string>();
@@ -264,7 +281,12 @@ interface Score {
   total: number;
   diffs: string[];
 }
+let dumped = 0;
 function compare(code: string, mine: string[], want: string[], s: Score): void {
+  if (dumpDir && mine.some((x, k) => x !== want[k] && code[k]!.trim())) {
+    fs.mkdirSync(dumpDir, { recursive: true });
+    fs.writeFileSync(path.join(dumpDir, `${current}-${dumped++}.txt`), code);
+  }
   for (let k = 0; k < code.length; k++) {
     const c = code.charCodeAt(k);
     if (c === 32 || c === 9 || c === 10 || c === 13) continue;
@@ -333,7 +355,7 @@ async function regexCheck(raw: any[], texts: string[]): Promise<{ checked: numbe
     // sticky (at the position, `\G` matching there) and searching (`\G` not matching), per reading
     const res = [false, true].map((u) => ({
       at: new RegExp(readAs(t.src, u), "y" + ci + (u ? "u" : "")),
-      from: new RegExp(readAs(t.src.replace(/\\G/g, "(?!)"), u), "g" + ci + (u ? "u" : "")),
+      from: new RegExp(readAs(t.src.replace(/\uE003/g, "(?!)"), u), "g" + ci + (u ? "u" : "")),
     }));
     checked++;
     outer: for (const line of lines) {
@@ -358,7 +380,10 @@ async function regexCheck(raw: any[], texts: string[]): Promise<{ checked: numbe
         const a = m ? `${m.captureIndices[0].start}-${m.captureIndices[0].end}` : "none";
         const b = mine ? `${mine.index}-${mine.index + mine[0].length}` : "none";
         if (a !== b) {
-          bad.push(`${JSON.stringify(src).slice(0, 200)} on ${JSON.stringify(line.slice(0, 80))} @${pos}: onig ${a}, ours ${b}`);
+          const near = m ? m.captureIndices[0].start : mine ? mine.index : pos;
+          bad.push(
+            `${JSON.stringify(src).slice(0, 200)} on ${JSON.stringify(line.slice(Math.max(0, near - 30), near + 30))} @${pos}: onig ${a}, ours ${b}`,
+          );
           break outer;
         }
       }
@@ -422,6 +447,7 @@ interface Row {
   regexes: number;
   corpus?: number;
   corpusChars: number;
+  sample?: number;
   fuzz: number;
   ours?: number;
   shiki?: number;
@@ -434,7 +460,9 @@ interface Row {
   error?: string;
 }
 const rows: Row[] = [];
+let current = "";
 for (const name of list) {
+  current = name;
   const row: Row = {
     name,
     rules: manifest[name]?.rules ?? 0,
@@ -455,10 +483,14 @@ for (const name of list) {
     for (const t of texts) compare(t, ours(reg, scope, t), theirs(hl, name, t), sc);
     if (texts.length) row.corpus = sc.same / Math.max(1, sc.total);
     row.corpusChars = texts.reduce((a, t) => a + t.length, 0);
+    const samples = sampleTexts(name);
+    const ss: Score = { same: 0, total: 0, diffs: [] };
+    for (const t of samples) compare(t, ours(reg, scope, t), theirs(hl, name, t), ss);
+    if (samples.length) row.sample = ss.same / Math.max(1, ss.total);
     const sf: Score = { same: 0, total: 0, diffs: [] };
     for (const t of fuzz) compare(t, ours(reg, scope, t), theirs(hl, name, t), sf);
     row.fuzz = sf.same / Math.max(1, sf.total);
-    const bench = texts.length ? texts : fuzz;
+    const bench = texts.length ? texts : samples.length ? samples : fuzz;
     row.ours = time(() => bench.forEach((t) => ours(reg, scope, t)));
     row.shiki = time(() => bench.forEach((t) => hl.codeToTokensBase(t, { lang: name, theme: "github-dark", tokenizeTimeLimit: 0 })));
     if (flag("--regex")) {
@@ -478,11 +510,11 @@ for (const name of list) {
     hl.dispose();
     const pct = (x?: number) => (x === undefined ? "–" : (100 * x).toFixed(2) + "%");
     console.log(
-      `${name}: corpus ${pct(row.corpus)} (${row.corpusChars} chars), fuzz ${pct(row.fuzz)}, ${row.ours!.toFixed(1)} ms vs shiki ${row.shiki!.toFixed(1)} ms` +
+      `${name}: corpus ${pct(row.corpus)} (${row.corpusChars} chars), sample ${pct(row.sample)}, fuzz ${pct(row.fuzz)}, ${row.ours!.toFixed(1)} ms vs shiki ${row.shiki!.toFixed(1)} ms` +
         (row.coldOurs !== undefined ? `, cold ${row.coldOurs.toFixed(1)}+${row.coldImport!.toFixed(1)} ms vs ${row.coldShiki!.toFixed(1)} ms (${row.coldRegexes} regexes)` : "") +
         (row.regexChecked !== undefined ? `, regexes ${row.regexChecked - row.regexBad!}/${row.regexChecked} same` : ""),
     );
-    for (const d of [...sc.diffs, ...sf.diffs]) console.log(d);
+    for (const d of [...sc.diffs, ...ss.diffs, ...sf.diffs]) console.log(d);
   } catch (e) {
     row.error = (e as Error).message;
     console.log(`${name}: ERROR ${(e as Error).stack?.split("\n").slice(0, 3).join(" | ")}`);

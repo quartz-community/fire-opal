@@ -1,0 +1,2602 @@
+{
+ "from": "tm-grammars 1.33.0",
+ "grammars": {
+  "abap": {
+   "source": "https://github.com/pvl/abap.tmbundle/blob/92e17e62a9449d2a6f87bfb30b4f920986c24018/Syntaxes/ABAP.tmLanguage",
+   "repository": "https://github.com/pvl/abap.tmbundle",
+   "license": null,
+   "copyright": []
+  },
+  "abnf": {
+   "source": "https://github.com/Alhadis/language-grammars/blob/73454f52293dabf35f0bdd707390155534a5124b/grammars/abnf.cson",
+   "repository": "https://github.com/Alhadis/language-grammars",
+   "license": "ISC",
+   "licenseUrl": "https://raw.githubusercontent.com/Alhadis/language-grammars/master/LICENSE.md",
+   "copyright": [
+    "Copyright (c) 2018-2022, John Gardner",
+    "copyright notice and this permission notice appear in all copies."
+   ]
+  },
+  "actionscript-3": {
+   "source": "https://github.com/BowlerHatLLC/vscode-as3mxml/blob/11ccf88dc1ec08a55c262a96676d507b354f19b5/distribution/src/assembly/syntaxes/AS3.tmLanguage",
+   "repository": "https://github.com/BowlerHatLLC/vscode-as3mxml",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/BowlerHatLLC/vscode-as3mxml/main/LICENSE",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works",
+    "Copyright (C) 2012 Calvin Wylie <calvin.wylie@gmail.com>",
+    "COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER"
+   ]
+  },
+  "ada": {
+   "source": "https://github.com/AdaCore/ada_language_server/blob/e984d2233630f0a3ea422e86bfa97b36f80fe038/integration/vscode/ada/advanced/ada.tmLanguage.json",
+   "repository": "https://github.com/AdaCore/ada_language_server",
+   "license": "GPL-3.0",
+   "licenseUrl": "https://raw.githubusercontent.com/AdaCore/ada_language_server/master/LICENSE",
+   "copyright": [
+    "Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.org/>",
+    "copyright on the Program, and are irrevocable provided the stated",
+    "copyright holder, and you cure the violation prior to 30 days after",
+    "Copyright (C) {year}  {name of author}"
+   ]
+  },
+  "agda": {
+   "source": "https://github.com/fredrik-bakke/agda-syntax-vscode/blob/d1271f07e723a3c61405cca7cf7af82318e6f563/package.json",
+   "repository": "https://github.com/fredrik-bakke/agda-syntax-vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/fredrik-bakke/agda-syntax-vscode/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2024 Fredrik Bakke"
+   ]
+  },
+  "ahk": {
+   "source": "https://github.com/mark-wiemer/ahkpp/blob/63c1fd4d675e9ea98f60083786afe94505bdd57b/language/ahk.tmLanguage.yaml",
+   "repository": "https://github.com/mark-wiemer/ahkpp",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/mark-wiemer/ahkpp/main/license.md",
+   "copyright": [
+    "Copyright 2020-2026 [Mark Wiemer](https://markwiemer.com)."
+   ]
+  },
+  "ahk2": {
+   "source": "https://github.com/thqby/vscode-autohotkey2-lsp/blob/9dcfd5dfd3eb8a35edbb0e086fb319659d7fd719/syntaxes/ahk2.tmLanguage.json",
+   "repository": "https://github.com/thqby/vscode-autohotkey2-lsp",
+   "license": "GNU",
+   "licenseUrl": "https://raw.githubusercontent.com/thqby/vscode-autohotkey2-lsp/main/LICENSE",
+   "copyright": [
+    "Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>"
+   ]
+  },
+  "al": {
+   "source": "https://github.com/microsoft/AL/blob/9aec85d2c7cc27dd7623e2989bd75f76ac353b06/grammar/alsyntax.tmlanguage",
+   "repository": "https://github.com/microsoft/AL",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/AL/master/LICENSE.TXT",
+   "copyright": [
+    "Copyright (c) Microsoft"
+   ]
+  },
+  "angular-expression": {
+   "source": "https://github.com/angular/vscode-ng-language-service/blob/39057fc2dbb37125778fb2c5c517c661f9399996/syntaxes/expression.json",
+   "repository": "https://github.com/angular/vscode-ng-language-service",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/angular/vscode-ng-language-service/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2014-2016 Google, Inc. http://angular.io"
+   ]
+  },
+  "angular-host-object-literal": {
+   "source": "https://github.com/angular/vscode-ng-language-service/blob/3986db58b6f7d7b96560ecf9e19e97e956968f00/syntaxes/host-object-literal.json",
+   "repository": "https://github.com/angular/vscode-ng-language-service",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/angular/vscode-ng-language-service/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2014-2016 Google, Inc. http://angular.io"
+   ]
+  },
+  "angular-html": {
+   "source": "https://github.com/onivim/vscode-exthost/blob/cfc2a2212de9ea10943af58ebd1817a5ad196463/extensions/html/syntaxes/html-derivative.tmLanguage.json",
+   "repository": "https://github.com/onivim/vscode-exthost",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/onivim/vscode-exthost/master/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "angular-inline-style": {
+   "source": "https://github.com/angular/vscode-ng-language-service/blob/f0422f5f571f79a904510944452f06fb36beff22/syntaxes/inline-styles.json",
+   "repository": "https://github.com/angular/vscode-ng-language-service",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/angular/vscode-ng-language-service/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2014-2016 Google, Inc. http://angular.io"
+   ]
+  },
+  "angular-inline-template": {
+   "source": "https://github.com/angular/vscode-ng-language-service/blob/a18c61752e65ddcbeb31217f47f29fa38fe26c42/syntaxes/inline-template.json",
+   "repository": "https://github.com/angular/vscode-ng-language-service",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/angular/vscode-ng-language-service/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2014-2016 Google, Inc. http://angular.io"
+   ]
+  },
+  "angular-let-declaration": {
+   "source": "https://github.com/angular/vscode-ng-language-service/blob/0aa2aa572dedcad4c5fc3c6825227396f4e99f21/syntaxes/let-declaration.json",
+   "repository": "https://github.com/angular/vscode-ng-language-service",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/angular/vscode-ng-language-service/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2014-2016 Google, Inc. http://angular.io"
+   ]
+  },
+  "angular-template": {
+   "source": "https://github.com/angular/vscode-ng-language-service/blob/28739e438742bee69faceda5fd15445682451397/syntaxes/template.json",
+   "repository": "https://github.com/angular/vscode-ng-language-service",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/angular/vscode-ng-language-service/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2014-2016 Google, Inc. http://angular.io"
+   ]
+  },
+  "angular-template-blocks": {
+   "source": "https://github.com/angular/vscode-ng-language-service/blob/8c84410f61ed87e261a83458af10af18cbf669a9/syntaxes/template-blocks.json",
+   "repository": "https://github.com/angular/vscode-ng-language-service",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/angular/vscode-ng-language-service/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2014-2016 Google, Inc. http://angular.io"
+   ]
+  },
+  "angular-template-tag": {
+   "source": "https://github.com/angular/vscode-ng-language-service/blob/28739e438742bee69faceda5fd15445682451397/syntaxes/template-tag.json",
+   "repository": "https://github.com/angular/vscode-ng-language-service",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/angular/vscode-ng-language-service/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2014-2016 Google, Inc. http://angular.io"
+   ]
+  },
+  "angular-ts": {
+   "source": "https://github.com/microsoft/vscode/blob/210541906e5a96ab39f9c753f921b1bd35f4138b/extensions/typescript-basics/syntaxes/TypeScript.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "apache": {
+   "source": "https://github.com/colinta/ApacheConf.tmLanguage/blob/1fdb47b6fe2cea20cfedbc522bff3ff1ed656c07/ApacheConf.tmLanguage",
+   "repository": "https://github.com/colinta/ApacheConf.tmLanguage",
+   "license": "NOASSERTION",
+   "licenseUrl": "https://raw.githubusercontent.com/colinta/ApacheConf.tmLanguage/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2012, Colin T.A. Gray"
+   ]
+  },
+  "apex": {
+   "source": "https://github.com/forcedotcom/apex-tmLanguage/blob/611becc66c4553876ac6fd0287f57135581e2e59/grammars/apex.tmLanguage",
+   "repository": "https://github.com/forcedotcom/apex-tmLanguage",
+   "license": "NOASSERTION",
+   "licenseUrl": "https://raw.githubusercontent.com/forcedotcom/apex-tmLanguage/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2018, Salesforce.com, Inc."
+   ]
+  },
+  "apl": {
+   "source": "https://github.com/Alhadis/language-apl/blob/92ccbfb4445be7165bf96642cfe50a835a85992c/grammars/apl.cson",
+   "repository": "https://github.com/Alhadis/language-apl",
+   "license": "ISC",
+   "licenseUrl": "https://raw.githubusercontent.com/Alhadis/language-apl/master/LICENSE.md",
+   "copyright": [
+    "Copyright (c) 2016-2026, John Gardner",
+    "copyright notice and this permission notice appear in all copies."
+   ]
+  },
+  "applescript": {
+   "source": "https://github.com/textmate/applescript.tmbundle/blob/4947cad7494eba084c21cfe04689b4efce96700f/Syntaxes/AppleScript.tmLanguage",
+   "repository": "https://github.com/textmate/applescript.tmbundle",
+   "license": null,
+   "copyright": []
+  },
+  "ara": {
+   "source": "https://github.com/ara-lang/highlighting/blob/ed1dbedcf03d0b67207e41fe2e11218cc925dc0d/syntaxes/ara.json",
+   "repository": "https://github.com/ara-lang/highlighting",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/ara-lang/highlighting/main/LICENSE-APACHE",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works"
+   ]
+  },
+  "asciidoc": {
+   "source": "https://github.com/asciidoctor/asciidoctor-vscode/blob/09c406fcd67a300cfc1f49267c70cc97db978986/syntaxes/asciidoc.tmLanguage.json",
+   "repository": "https://github.com/asciidoctor/asciidoctor-vscode",
+   "license": "NOASSERTION",
+   "licenseUrl": "https://raw.githubusercontent.com/asciidoctor/asciidoctor-vscode/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2016 - present, João Pinto and the Asciidoctor Project",
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "asm": {
+   "source": "https://github.com/13xforever/x86_64-assembly-vscode/blob/86040b53aeefcbcfffec5ed7bfca279382605c4b/syntaxes/language-x86_64-assembly.tmLanguage",
+   "repository": "https://github.com/13xforever/x86_64-assembly-vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/13xforever/x86_64-assembly-vscode/master/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2012-2015 Ilya Veselov (13xforever)"
+   ]
+  },
+  "astro": {
+   "source": "https://github.com/withastro/astro/blob/e8ac84d6e1b3462c211ffaa52423ee91c192f53f/packages/language-tools/vscode/syntaxes/astro.tmLanguage.src.yaml",
+   "repository": "https://github.com/withastro/astro",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/withastro/astro/main/packages/language-tools/vscode/LICENSE",
+   "copyright": [
+    "Copyright (c) 2023 The Astro Technology Company"
+   ]
+  },
+  "awk": {
+   "source": "https://github.com/luggage66/vscode-awk/blob/eff8c0f160ae16592c8d9963fd77046137fd2612/syntaxes/awk.tmLanguage",
+   "repository": "https://github.com/luggage66/vscode-awk",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/luggage66/vscode-awk/master/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2012-2014 John Nilsson"
+   ]
+  },
+  "ballerina": {
+   "source": "https://github.com/ballerina-platform/ballerina-grammar/blob/4bf70d328ae9e5a93219e44c031ab3776c76727a/syntaxes/ballerina.tmLanguage",
+   "repository": "https://github.com/ballerina-platform/ballerina-grammar",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/ballerina-platform/ballerina-grammar/master/LICENSE",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works"
+   ]
+  },
+  "baml": {
+   "source": "https://github.com/BoundaryML/textMate-baml/blob/76b89e519a525be32e26a683af112f76358ea5c8/grammars/baml.tmLanguage.json",
+   "repository": "https://github.com/BoundaryML/textMate-baml",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/BoundaryML/textMate-baml/main/LICENSE",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works"
+   ]
+  },
+  "bat": {
+   "source": "https://github.com/microsoft/vscode/blob/df15c8e832a341633acd2e9bb26e1b275d09cfe0/extensions/bat/syntaxes/batchfile.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "beancount": {
+   "source": "https://github.com/Lencerf/vscode-beancount/blob/1d211aa432c7c2b965347b43a5013c680625d918/syntaxes/beancount.tmLanguage",
+   "repository": "https://github.com/Lencerf/vscode-beancount",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/Lencerf/vscode-beancount/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2023 Lencerf"
+   ]
+  },
+  "berry": {
+   "source": "https://github.com/berry-lang/berry/blob/74611286b8d2d2c2ee16ea187029f2a9c4257f5f/tools/plugins/vscode/skiars.berry-1.2.0/syntaxes/berry.json",
+   "repository": "https://github.com/berry-lang/berry",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/berry-lang/berry/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2018-2020 Guan Wenliang"
+   ]
+  },
+  "bibtex": {
+   "source": "https://github.com/microsoft/vscode/blob/9a2c94d213696a4453b6d9988b003d98e7646e75/extensions/latex/syntaxes/Bibtex.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "bicep": {
+   "source": "https://github.com/Azure/bicep/blob/6252abb94141fc6e774a53652404be30f1cb9000/src/textmate/bicep.tmlanguage",
+   "repository": "https://github.com/Azure/bicep",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/Azure/bicep/main/LICENSE",
+   "copyright": [
+    "Copyright (c) Microsoft Corporation."
+   ]
+  },
+  "bird2": {
+   "source": "https://github.com/bird-chinese-community/BIRD-tm-language-grammar/blob/42fec06af41a569aa4c7d055ed9751603354b5e4/grammars/bird2.tmLanguage.json",
+   "repository": "https://github.com/bird-chinese-community/BIRD-tm-language-grammar",
+   "license": "MPL-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/bird-chinese-community/BIRD-tm-language-grammar/main/LICENSE",
+   "copyright": [
+    "(c) under Patent Claims infringed by Covered Software in the absence of"
+   ]
+  },
+  "blade": {
+   "source": "https://github.com/laravel/vs-code-extension/blob/80726f64975dc935d6b925d8230cdc1ea075802a/syntaxes/blade.tmLanguage.json",
+   "repository": "https://github.com/laravel/vs-code-extension",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/laravel/vs-code-extension/main/LICENSE.md",
+   "copyright": [
+    "Copyright (c) Taylor Otwell"
+   ]
+  },
+  "bsl": {
+   "source": "https://github.com/1c-syntax/vsc-language-1c-bsl/blob/c93f87c76d8a536a494039e9dc78a684b14b4e4c/syntaxes/1c.tmLanguage.json",
+   "repository": "https://github.com/1c-syntax/vsc-language-1c-bsl",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/1c-syntax/vsc-language-1c-bsl/refs/heads/master/LICENSE.md",
+   "copyright": []
+  },
+  "c": {
+   "source": "https://github.com/microsoft/vscode/blob/bd1abe08c38bb5deccf65610f8f3c03d2338d20d/extensions/cpp/syntaxes/c.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "c3": {
+   "source": "https://github.com/c3lang/vscode-c3/blob/c84656cb57c9caa36fa4d8d400cab18307d06088/syntaxes/c3.tmLanguage.json",
+   "repository": "https://github.com/c3lang/vscode-c3",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/c3lang/vscode-c3/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2024 C3 Language"
+   ]
+  },
+  "cadence": {
+   "source": "https://github.com/onflow/vscode-cadence/blob/bc7e5d3bb613e01789584283d7911cfd6b616dc4/extension/language/syntaxes/cadence.tmGrammar.json",
+   "repository": "https://github.com/onflow/vscode-cadence",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/onflow/vscode-cadence/master/LICENSE",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works"
+   ]
+  },
+  "cairo": {
+   "source": "https://github.com/starkware-libs/cairo-lang/blob/4ea4fe8e167845a3402ae2ea0a8b6004aad18dd5/src/starkware/cairo/lang/ide/vscode-cairo/syntaxes/cairo.tmLanguage.json",
+   "repository": "https://github.com/starkware-libs/cairo-lang",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/starkware-libs/cairo-lang/master/LICENSE.txt",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works",
+    "Copyright 2024 StarkWare Industries Ltd."
+   ]
+  },
+  "chapel": {
+   "source": "https://github.com/chapel-lang/chapel-vscode/blob/c933a6c379df844d564644ee6c6df4e6055ceb33/syntaxes/chapel.tmLanguage.json",
+   "repository": "https://github.com/chapel-lang/chapel-vscode",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/chapel-lang/chapel-vscode/main/LICENSE",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works"
+   ]
+  },
+  "clarity": {
+   "source": "https://github.com/hirosystems/clarity.tmbundle/blob/623ab02ac06f3fc27172503f64726bf0b107e5ee/Syntaxes/clarity.JSON-tmLanguage",
+   "repository": "https://github.com/hirosystems/clarity.tmbundle",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/stx-labs/clarity.tmbundle/main/LICENSE",
+   "copyright": []
+  },
+  "clojure": {
+   "source": "https://github.com/microsoft/vscode/blob/a1a4c0a63b1ad59e84f54b874744fe35dea9abe1/extensions/clojure/syntaxes/clojure.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "cmake": {
+   "source": "https://github.com/twxs/vs.language.cmake/blob/19b1b8fe2d68d72cf294d0c3c22f0a3fc54f8f6f/syntaxes/CMake.tmLanguage",
+   "repository": "https://github.com/twxs/vs.language.cmake",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/twxs/vs.language.cmake/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2015 Nicolas MARTIN"
+   ]
+  },
+  "cobol": {
+   "source": "https://github.com/spgennard/vscode_cobol/blob/7020540cc77e04fb2edc8503f906d51fa840bbe5/syntaxes/COBOL.tmLanguage.json",
+   "repository": "https://github.com/spgennard/vscode_cobol",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/spgennard/vscode_cobol/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2015-2020 Stephen Gennard",
+    "Copyright (c) 2021-2025 Stephen Paul Gennard"
+   ]
+  },
+  "codeowners": {
+   "source": "https://github.com/jasonnutter/vscode-codeowners/blob/219dee0ab25c1bfad0b9de84180117e71221a653/syntaxes/codeowners.tmLanguage.json",
+   "repository": "https://github.com/jasonnutter/vscode-codeowners",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/jasonnutter/vscode-codeowners/master/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2016 Jason Nutter"
+   ]
+  },
+  "codeql": {
+   "source": "https://github.com/github/vscode-codeql/blob/a6266bbcc88702619ceb580253a65e8f83333c1b/syntaxes/ql.tmLanguage.json",
+   "repository": "https://github.com/github/vscode-codeql",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/github/vscode-codeql/main/LICENSE.md",
+   "copyright": [
+    "Copyright (c) 2019 GitHub, Inc."
+   ]
+  },
+  "coffee": {
+   "source": "https://github.com/microsoft/vscode/blob/ff58f5083f57b50e6a100ab60454dfb72fe21e80/extensions/coffeescript/syntaxes/coffeescript.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "common-lisp": {
+   "source": "https://github.com/qingpeng9802/vscode-common-lisp/blob/79d04dc9ca80d98e65c4f28b3d67a24a7829b18f/syntaxes/commonlisp.tmLanguage.json",
+   "repository": "https://github.com/qingpeng9802/vscode-common-lisp",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/qingpeng9802/vscode-common-lisp/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2020 Qingpeng Li"
+   ]
+  },
+  "coq": {
+   "source": "https://github.com/rocq-prover/vsrocq/blob/ba5025861983936e41bce13bc74966ade0700799/client/syntax/rocq.tmLanguage.json",
+   "repository": "https://github.com/rocq-prover/vsrocq",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/rocq-prover/vsrocq/main/LICENSE",
+   "copyright": [
+    "Copyright (c) INRIA and contributors"
+   ]
+  },
+  "cpp": {
+   "source": "https://github.com/microsoft/vscode/blob/7d8f6e4cf1742ed5c7353c4b86cbd17af4917436/extensions/cpp/syntaxes/cpp.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "cpp-macro": {
+   "source": "https://github.com/microsoft/vscode/blob/7d8f6e4cf1742ed5c7353c4b86cbd17af4917436/extensions/cpp/syntaxes/cpp.embedded.macro.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "crystal": {
+   "source": "https://github.com/crystal-lang-tools/vscode-crystal-lang/blob/c920b0931ec5f05b78447dbff31b172c64f1d734/syntaxes/crystal.json",
+   "repository": "https://github.com/crystal-lang-tools/vscode-crystal-lang",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/crystal-lang-tools/vscode-crystal-lang/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2018 Faustino Aguilar"
+   ]
+  },
+  "csharp": {
+   "source": "https://github.com/microsoft/vscode/blob/7d8f6e4cf1742ed5c7353c4b86cbd17af4917436/extensions/csharp/syntaxes/csharp.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "css": {
+   "source": "https://github.com/microsoft/vscode/blob/af600487b1e94374d9f48f57cbf2cad24656b07f/extensions/css/syntaxes/css.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "csv": {
+   "source": "https://github.com/mechatroner/vscode_rainbow_csv/blob/3bdafafa12940a75166089b64bdd80b1d3b071db/syntaxes/csv.tmLanguage.json",
+   "repository": "https://github.com/mechatroner/vscode_rainbow_csv",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/mechatroner/vscode_rainbow_csv/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2017 Dmitry Ignatovich"
+   ]
+  },
+  "cue": {
+   "source": "https://github.com/cue-lang/vscode-cue/blob/63389986b37e0e16e1069a00dfa6da01ed9eccf5/extension/syntaxes/cue.tmLanguage.json",
+   "repository": "https://github.com/cue-lang/vscode-cue",
+   "license": "NOASSERTION",
+   "licenseUrl": "https://raw.githubusercontent.com/cue-lang/vscode-cue/master/LICENSE",
+   "copyright": []
+  },
+  "cypher": {
+   "source": "https://github.com/adam-cowley/neo4j-vscode/blob/ad90d275ac76c740018e78f78722343f730270e0/cypher/cypher.tmLanguage",
+   "repository": "https://github.com/adam-cowley/neo4j-vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/adam-cowley/neo4j-vscode/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 222 Adam Cowley"
+   ]
+  },
+  "d": {
+   "source": "https://github.com/Pure-D/code-d/blob/71992a1a52a3025f3333e4025eee0f255a8cda03/syntaxes/d.json",
+   "repository": "https://github.com/Pure-D/code-d",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/Pure-D/code-d/master/LICENSE.md",
+   "copyright": [
+    "Copyright (c) 2015 Jan Jurzitza"
+   ]
+  },
+  "d2": {
+   "source": "https://github.com/d2lang/d2-vscode/blob/58897b746f06e5f10b8f74bca4f1dc5aaa5d12d7/syntaxes/d2.tmLanguage.json",
+   "repository": "https://github.com/d2lang/d2-vscode",
+   "license": "BSD-3-Clause",
+   "licenseUrl": "https://raw.githubusercontent.com/d2lang/d2-vscode/master/LICENSE.txt",
+   "copyright": [
+    "Copyright 2022 Terrastruct, Inc.",
+    "COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,"
+   ]
+  },
+  "dart": {
+   "source": "https://github.com/microsoft/vscode/blob/7d8f6e4cf1742ed5c7353c4b86cbd17af4917436/extensions/dart/syntaxes/dart.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "dax": {
+   "source": "https://github.com/huyza/dax-language/blob/7fd39aa84552617daa258189b2550dcdbd14149a/syntaxes/dax.grammer.json",
+   "repository": "https://github.com/huyza/dax-language",
+   "license": null,
+   "copyright": []
+  },
+  "desktop": {
+   "source": "https://github.com/nico-castell/desktop-file-support/blob/63720f5f05313de22b68ecbd0ca3d3ed8ba57e7e/syntaxes/desktop.tmLanguage.json",
+   "repository": "https://github.com/nico-castell/desktop-file-support",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/nico-castell/desktop-file-support/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2021 Nicolás Castellán"
+   ]
+  },
+  "diff": {
+   "source": "https://github.com/microsoft/vscode/blob/adee2cd7662b957ffa2689084f5777fa1d664453/extensions/diff/syntaxes/diff.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "docker": {
+   "source": "https://github.com/microsoft/vscode/blob/8270a86019db7551da42b71d15c6080a414d8c81/extensions/docker/syntaxes/docker.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "dotenv": {
+   "source": "https://github.com/dotenv-org/dotenv-vscode/blob/3b4caf3398b3958b5fef8ef723c332eb1f30dfbb/syntaxes/dotenv.tmLanguage.json",
+   "repository": "https://github.com/dotenv-org/dotenv-vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/dotenvx/dotenv-vscode/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2022 Scott Motte"
+   ]
+  },
+  "dream-maker": {
+   "source": "https://github.com/gbasood/vscode-atomic-dreams/blob/22d2bf0325f65697ea542856280f66e9e098f4a2/syntaxes/dm.tmLanguage.json",
+   "repository": "https://github.com/gbasood/vscode-atomic-dreams",
+   "license": null,
+   "copyright": []
+  },
+  "edge": {
+   "source": "https://github.com/edge-js/edge-vscode/blob/04352c41981ca664598674556afa63bd393a10f3/syntaxes/edge.tmLanguage.json",
+   "repository": "https://github.com/edge-js/edge-vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/edge-js/edge-vscode/main/LICENSE.md",
+   "copyright": [
+    "Copyright 2022 Harminder Virk, contributors"
+   ]
+  },
+  "elixir": {
+   "source": "https://github.com/expert-lsp/vscode-expert/blob/fdf97f9ca21d4f7d7e7d06af9b1404b2919089c9/syntaxes/elixir.json",
+   "repository": "https://github.com/expert-lsp/vscode-expert",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/expert-lsp/vscode-expert/main/LICENSE.txt",
+   "copyright": [
+    "copyright owner that is granting the License.",
+    "(c) You must retain, in the Source form of any Derivative Works that You"
+   ]
+  },
+  "elixir-heex": {
+   "source": "https://github.com/phoenixframework/vscode-phoenix/blob/f95bb7647fa0946c5323eded92ba94692b7fddc1/syntaxes/elixir-heex.json",
+   "repository": "https://github.com/phoenixframework/vscode-phoenix",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/phoenixframework/vscode-phoenix/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2021 Marlus Saraiva"
+   ]
+  },
+  "elm": {
+   "source": "https://github.com/elm-tooling/elm-language-client-vscode/blob/c70351314682c2e0fae8a402ebb301da79821c37/syntaxes/elm-syntax.json",
+   "repository": "https://github.com/elm-tooling/elm-language-client-vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/elm-tooling/elm-language-client-vscode/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2019 Kolja Lampe"
+   ]
+  },
+  "emacs-lisp": {
+   "source": "https://github.com/Alhadis/language-emacs-lisp/blob/672b894da554dcddf5cec07360f72b2b5644ccdb/grammars/emacs-lisp.cson",
+   "repository": "https://github.com/Alhadis/language-emacs-lisp",
+   "license": "ISC",
+   "licenseUrl": "https://raw.githubusercontent.com/Alhadis/language-emacs-lisp/master/LICENSE.md",
+   "copyright": [
+    "Copyright (c) 2016-2026, John Gardner",
+    "copyright notice and this permission notice appear in all copies."
+   ]
+  },
+  "env-spec": {
+   "source": "https://github.com/dmno-dev/varlock/blob/d7e93f4b650f840cb762e76deda8049e87ef58fa/packages/vscode-plugin/syntaxes/env-spec.tmLanguage.json",
+   "repository": "https://github.com/dmno-dev/varlock",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/dmno-dev/varlock/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2026 DMNO Inc."
+   ]
+  },
+  "erb": {
+   "source": "https://github.com/textmate/ruby.tmbundle/blob/ecf0f1df23984bcff9b51552e35d9696cb0d9539/Syntaxes/HTML%20(Ruby%20-%20ERB).tmLanguage",
+   "repository": "https://github.com/textmate/ruby.tmbundle",
+   "license": null,
+   "copyright": []
+  },
+  "erlang": {
+   "source": "https://github.com/erlang-ls/grammar/blob/8df6adfdd56a378615a5c15c44f8d574461486f4/Erlang.plist",
+   "repository": "https://github.com/erlang-ls/grammar",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/erlang-ls/grammar/main/LICENSE",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works"
+   ]
+  },
+  "es-tag-css": {
+   "source": "https://github.com/0x00000001A/es6-string-html/blob/b8f51210b53ce64e789949d4be33b7ecb42cf177/syntaxes/es6-inline-css.json",
+   "repository": "https://github.com/0x00000001A/es6-string-html",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/0x00000001A/es6-string-html/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2018 Tobimori (Victor Novikov)"
+   ]
+  },
+  "es-tag-glsl": {
+   "source": "https://github.com/0x00000001A/es6-string-html/blob/b8f51210b53ce64e789949d4be33b7ecb42cf177/syntaxes/es6-inline-glsl.json",
+   "repository": "https://github.com/0x00000001A/es6-string-html",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/0x00000001A/es6-string-html/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2018 Tobimori (Victor Novikov)"
+   ]
+  },
+  "es-tag-graphql": {
+   "source": "https://github.com/graphql/graphiql/blob/eb899578a6b05858436305ad39292755ec66076c/packages/vscode-graphql-syntax/grammars/graphql.js.json",
+   "repository": "https://github.com/graphql/graphiql",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/graphql/graphiql/main/LICENSE",
+   "copyright": [
+    "Copyright (c) GraphQL Contributors"
+   ]
+  },
+  "es-tag-html": {
+   "source": "https://github.com/0x00000001A/es6-string-html/blob/b8f51210b53ce64e789949d4be33b7ecb42cf177/syntaxes/es6-inline-html.json",
+   "repository": "https://github.com/0x00000001A/es6-string-html",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/0x00000001A/es6-string-html/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2018 Tobimori (Victor Novikov)"
+   ]
+  },
+  "es-tag-sql": {
+   "source": "https://github.com/frigus02/vscode-sql-tagged-template-literals/blob/80e8ddcb034a3bc66382789d2ca251d0266a9f56/extension-syntax-only/syntaxes/grammar.json",
+   "repository": "https://github.com/frigus02/vscode-sql-tagged-template-literals",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/frigus02/vscode-sql-tagged-template-literals/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2019 Jan Kühle"
+   ]
+  },
+  "es-tag-xml": {
+   "source": "https://github.com/0x00000001A/es6-string-html/blob/b8f51210b53ce64e789949d4be33b7ecb42cf177/syntaxes/es6-inline-xml.json",
+   "repository": "https://github.com/0x00000001A/es6-string-html",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/0x00000001A/es6-string-html/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2018 Tobimori (Victor Novikov)"
+   ]
+  },
+  "fennel": {
+   "source": "https://github.com/kongeor/vsc-fennel/blob/664148923d7bd72531120d0cba712c6dba6f698d/syntaxes/fennel.tmLanguage.json",
+   "repository": "https://github.com/kongeor/vsc-fennel",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/kongeor/vsc-fennel/master/LICENSE",
+   "copyright": [
+    "Copyright © 2021 Kostas Georgiadis and contributors"
+   ]
+  },
+  "fish": {
+   "source": "https://github.com/bmalehorn/vscode-fish/blob/8288b88c46ebe1ef2876fd4275450fc80c5a176a/syntaxes/fish.tmLanguage.json",
+   "repository": "https://github.com/bmalehorn/vscode-fish",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/bmalehorn/vscode-fish/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2019 Brian Malehorn",
+    "Copyright (c) 2018 Aaron Sky",
+    "Copyright (c) 2017 Sebastian Wiesner"
+   ]
+  },
+  "fluent": {
+   "source": "https://github.com/macabeus/vscode-fluent/blob/8544ea296a7769a359f43ddff4dc4b6c61f5cf59/syntaxes/fluent.tmLanguage.json",
+   "repository": "https://github.com/macabeus/vscode-fluent",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/macabeus/vscode-fluent/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2021 macabeus"
+   ]
+  },
+  "fortran-fixed-form": {
+   "source": "https://github.com/fortran-lang/vscode-fortran-support/blob/002eaa90668fd7d63cd073e8ca21b1388357ed62/syntaxes/fortran_fixed-form.tmLanguage.json",
+   "repository": "https://github.com/fortran-lang/vscode-fortran-support",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/fortran-lang/vscode-fortran-support/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2017-2022 The Fortran Programming Language"
+   ]
+  },
+  "fortran-free-form": {
+   "source": "https://github.com/fortran-lang/vscode-fortran-support/blob/f5fbf935d709e165922b307885a6106e32624018/syntaxes/fortran_free-form.tmLanguage.json",
+   "repository": "https://github.com/fortran-lang/vscode-fortran-support",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/fortran-lang/vscode-fortran-support/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2017-2022 The Fortran Programming Language"
+   ]
+  },
+  "fsharp": {
+   "source": "https://github.com/microsoft/vscode/blob/e6cffb21362b6d7addb977ff7db14f0681228780/extensions/fsharp/syntaxes/fsharp.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "gdresource": {
+   "source": "https://github.com/godotengine/godot-vscode-plugin/blob/e7e2d0439dea0fb3a568378554c81e0a17348a84/syntaxes/GDResource.tmLanguage.json",
+   "repository": "https://github.com/godotengine/godot-vscode-plugin",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/godotengine/godot-vscode-plugin/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2016-2022 The Godot Engine community"
+   ]
+  },
+  "gdscript": {
+   "source": "https://github.com/godotengine/godot-vscode-plugin/blob/3f2860fd76c591a6010f0d35220490933e41d01d/syntaxes/GDScript.tmLanguage.json",
+   "repository": "https://github.com/godotengine/godot-vscode-plugin",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/godotengine/godot-vscode-plugin/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2016-2022 The Godot Engine community"
+   ]
+  },
+  "gdshader": {
+   "source": "https://github.com/godotengine/godot-vscode-plugin/blob/e7e2d0439dea0fb3a568378554c81e0a17348a84/syntaxes/GDShader.tmLanguage.json",
+   "repository": "https://github.com/godotengine/godot-vscode-plugin",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/godotengine/godot-vscode-plugin/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2016-2022 The Godot Engine community"
+   ]
+  },
+  "genie": {
+   "source": "https://github.com/vala-lang/vala-vscode/blob/8f825e95648326df2572d0522632251cdff4a43b/syntaxes/genie.YAML-tmLanguage",
+   "repository": "https://github.com/vala-lang/vala-vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/vala-lang/vala-vscode/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2019 Jeremy Philippe"
+   ]
+  },
+  "gherkin": {
+   "source": "https://github.com/alexkrechik/VSCucumberAutoComplete/blob/ecd2b1243e1419c358420fc238e33f417a091a8b/syntaxes/feature.tmLanguage.json",
+   "repository": "https://github.com/alexkrechik/VSCucumberAutoComplete",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/alexkrechik/VSCucumberAutoComplete/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2018 Alexander Krechik"
+   ]
+  },
+  "git-commit": {
+   "source": "https://github.com/microsoft/vscode/blob/f8c3f89468fea14103d8790d59ea8594d6e644eb/extensions/git-base/syntaxes/git-commit.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "git-rebase": {
+   "source": "https://github.com/microsoft/vscode/blob/e95c74c4c7af876e79ec58df262464467c06df28/extensions/git-base/syntaxes/git-rebase.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "gleam": {
+   "source": "https://github.com/gleam-lang/vscode-gleam/blob/aa487ed82aeaec8dbac62e796689daf55abf1aa9/syntaxes/gleam.tmLanguage.json",
+   "repository": "https://github.com/gleam-lang/vscode-gleam",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/gleam-lang/vscode-gleam/main/LICENSE.txt",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works",
+    "Copyright 2016 - present Louis Pilfold"
+   ]
+  },
+  "glimmer-js": {
+   "source": "https://github.com/lifeart/vsc-ember-syntax/blob/ccc64bca7e79a8c74e982de0da3c47bd1b01544b/syntaxes/source.gjs.json",
+   "repository": "https://github.com/lifeart/vsc-ember-syntax",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/lifeart/vsc-ember-syntax/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2025 Alex Kanunnikov"
+   ]
+  },
+  "glimmer-ts": {
+   "source": "https://github.com/lifeart/vsc-ember-syntax/blob/ccc64bca7e79a8c74e982de0da3c47bd1b01544b/syntaxes/source.gts.json",
+   "repository": "https://github.com/lifeart/vsc-ember-syntax",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/lifeart/vsc-ember-syntax/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2025 Alex Kanunnikov"
+   ]
+  },
+  "glsl": {
+   "source": "https://github.com/polym0rph/GLSL.tmbundle/blob/6998d3bbd204e26746a5ca580cda4c650b9057b1/Syntaxes/GLSL.tmLanguage",
+   "repository": "https://github.com/polym0rph/GLSL.tmbundle",
+   "license": null,
+   "copyright": []
+  },
+  "gn": {
+   "source": "https://github.com/google/gn-language-server/blob/a77b96900dd5ad6395294e34c2c5833cc89d5af0/vscode-gn/syntaxes/gn.tmLanguage.json",
+   "repository": "https://github.com/google/gn-language-server",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/google/gn-language-server/main/LICENSE",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works"
+   ]
+  },
+  "gnuplot": {
+   "source": "https://github.com/MarioSchwalbe/vscode-gnuplot/blob/c62c1a61c9b6b4658b43d76c397dc2ad43523b6a/syntaxes/gnuplot.tmLanguage",
+   "repository": "https://github.com/MarioSchwalbe/vscode-gnuplot",
+   "license": "GPL-3.0",
+   "licenseUrl": "https://raw.githubusercontent.com/MarioSchwalbe/vscode-gnuplot/master/LICENSE",
+   "copyright": [
+    "Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.org/>",
+    "copyright on the Program, and are irrevocable provided the stated",
+    "copyright holder, and you cure the violation prior to 30 days after",
+    "Copyright (C) {year}  {name of author}"
+   ]
+  },
+  "go": {
+   "source": "https://github.com/microsoft/vscode/blob/7d8f6e4cf1742ed5c7353c4b86cbd17af4917436/extensions/go/syntaxes/go.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "graphql": {
+   "source": "https://github.com/prisma-labs/vscode-graphql/blob/4569aef2364b42b6acd8188e4a6ca9b0ba3c6a1d/grammars/graphql.json",
+   "repository": "https://github.com/prisma-labs/vscode-graphql",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/graphql/vscode-graphql/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2018 Prisma Data Services <support@prisma.io>"
+   ]
+  },
+  "groovy": {
+   "source": "https://github.com/microsoft/vscode/blob/8fdf170a0850c1cc027382f31650aaf300d3ae2a/extensions/groovy/syntaxes/groovy.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "hack": {
+   "source": "https://github.com/slackhq/vscode-hack/blob/f92d6a49ce03a4ed16d342e6bd9e8be65af0b623/syntaxes/hack.json",
+   "repository": "https://github.com/slackhq/vscode-hack",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/slackhq/vscode-hack/master/LICENSE.md",
+   "copyright": [
+    "Copyright (c) 2016-present Pranay Agarwal",
+    "Copyright (c) 2016-present Slack Technologies, Inc."
+   ]
+  },
+  "haml": {
+   "source": "https://github.com/karuna/haml-vscode/blob/aa45415aefd691af0a501ea4f98e434490623e0d/syntaxes/haml.json",
+   "repository": "https://github.com/karuna/haml-vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/karuna/haml-vscode/master/LICENSE.md",
+   "copyright": []
+  },
+  "handlebars": {
+   "source": "https://github.com/microsoft/vscode/blob/af600487b1e94374d9f48f57cbf2cad24656b07f/extensions/handlebars/syntaxes/Handlebars.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "haskell": {
+   "source": "https://github.com/octref/language-haskell/blob/ae87982aac2bf5cf6334c067e49c5ec8fc08b871/syntaxes/haskell.json",
+   "repository": "https://github.com/octref/language-haskell",
+   "license": "BSD-3-Clause",
+   "licenseUrl": "https://raw.githubusercontent.com/octref/language-haskell/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2017 Justus Adam",
+    "copyright notice, this list of conditions and the following"
+   ]
+  },
+  "haxe": {
+   "source": "https://github.com/vshaxe/haxe-TmLanguage/blob/7f2e6feda8aa74ae5edebb04607f63f762bfc365/haxe.YAML-tmLanguage",
+   "repository": "https://github.com/vshaxe/haxe-TmLanguage",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/vshaxe/haxe-TmLanguage/master/LICENSE.md",
+   "copyright": [
+    "Copyright (c) 2017 vshaxe contributors"
+   ]
+  },
+  "hcl": {
+   "source": "https://github.com/hashicorp/syntax/blob/2ec7cd10c9d6134e836bf85eb0f5aa010512bff4/syntaxes/hcl.tmGrammar.json",
+   "repository": "https://github.com/hashicorp/syntax",
+   "license": "MPL-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/hashicorp/syntax/main/LICENSE",
+   "copyright": [
+    "Copyright IBM Corp. 2026"
+   ]
+  },
+  "heex": {
+   "source": "https://github.com/phoenixframework/vscode-phoenix/blob/0596ae61db425a2669259322d7966c9b2ed45772/syntaxes/heex.json",
+   "repository": "https://github.com/phoenixframework/vscode-phoenix",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/phoenixframework/vscode-phoenix/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2021 Marlus Saraiva"
+   ]
+  },
+  "hjson": {
+   "source": "https://github.com/hjson/textmate-hjson/blob/196075169c9a9f9ab04c8e7423b67ea72c976237/Syntaxes/Hjson.tmLanguage",
+   "repository": "https://github.com/hjson/textmate-hjson",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/hjson/textmate-hjson/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2014 Christian Zangl"
+   ]
+  },
+  "hlsl": {
+   "source": "https://github.com/microsoft/vscode/blob/efa12b2f49ec6ee84ed1e7bbd948808efec452f6/extensions/hlsl/syntaxes/hlsl.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "html": {
+   "source": "https://github.com/microsoft/vscode/blob/45324363153075dab0482312ae24d8c068d81e4f/extensions/html/syntaxes/html.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "html-derivative": {
+   "source": "https://github.com/microsoft/vscode/blob/4064f172528461afc6944383d07521f6a30da89c/extensions/html/syntaxes/html-derivative.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "http": {
+   "source": "https://github.com/Huachao/vscode-restclient/blob/6649589e4d3f97d9c0d68a4f7ffe03fa2919c4df/syntaxes/http.tmLanguage.json",
+   "repository": "https://github.com/Huachao/vscode-restclient",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/Huachao/vscode-restclient/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2016 - present Huachao Mao"
+   ]
+  },
+  "hurl": {
+   "source": "https://github.com/nikeee/language-hurl/blob/dec5d90bea8a13d21fd8365d5a0d2d35453653c1/grammars/hurl.tmlanguage.json",
+   "repository": "https://github.com/nikeee/language-hurl",
+   "license": null,
+   "copyright": []
+  },
+  "hxml": {
+   "source": "https://github.com/vshaxe/haxe-TmLanguage/blob/365040ca52f480c5a9d7bfe87aaaead06fc08fed/hxml.YAML-tmLanguage",
+   "repository": "https://github.com/vshaxe/haxe-TmLanguage",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/vshaxe/haxe-TmLanguage/master/LICENSE.md",
+   "copyright": [
+    "Copyright (c) 2017 vshaxe contributors"
+   ]
+  },
+  "hy": {
+   "source": "https://github.com/hylang/vscode-hy/blob/8f99630793b7483cf4cac10a655da6fed08a4f9f/syntaxes/hy.tmLanguage.json",
+   "repository": "https://github.com/hylang/vscode-hy",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/hylang/vscode-hy/master/LICENSE.md",
+   "copyright": [
+    "Copyright (c) 2022 Caleb Figgers"
+   ]
+  },
+  "imba": {
+   "source": "https://github.com/imba/imba/blob/183643518e567f0e125046b47b6d81f1aa7bdbb1/packages/vscode-imba/syntaxes/imba.tmLanguage.json",
+   "repository": "https://github.com/imba/imba",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/imba/imba/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2015-present Sindre Aarsaether"
+   ]
+  },
+  "ini": {
+   "source": "https://github.com/microsoft/vscode/blob/8fdf170a0850c1cc027382f31650aaf300d3ae2a/extensions/ini/syntaxes/ini.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "janet": {
+   "source": "https://github.com/janet-lang/vscode-janet/blob/6fb796cb21703b3aef315342945c476af20dc236/syntaxes/janet.tmLanguage",
+   "repository": "https://github.com/janet-lang/vscode-janet",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/janet-lang/vscode-janet/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2020 Calvin Rose and contributors"
+   ]
+  },
+  "java": {
+   "source": "https://github.com/microsoft/vscode/blob/7d8f6e4cf1742ed5c7353c4b86cbd17af4917436/extensions/java/syntaxes/java.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "javascript": {
+   "source": "https://github.com/microsoft/vscode/blob/210541906e5a96ab39f9c753f921b1bd35f4138b/extensions/javascript/syntaxes/JavaScript.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "jinja": {
+   "source": "https://github.com/samuelcolvin/jinjahtml-vscode/blob/84c3842533516c653129244d035ce566a1352a89/syntaxes/jinja.tmLanguage.json",
+   "repository": "https://github.com/samuelcolvin/jinjahtml-vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/samuelcolvin/jinjahtml-vscode/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2018 - 2022 Samuel Colvin and other Contributors"
+   ]
+  },
+  "jinja-html": {
+   "source": "https://github.com/samuelcolvin/jinjahtml-vscode/blob/84c3842533516c653129244d035ce566a1352a89/syntaxes/jinja-html.tmLanguage.json",
+   "repository": "https://github.com/samuelcolvin/jinjahtml-vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/samuelcolvin/jinjahtml-vscode/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2018 - 2022 Samuel Colvin and other Contributors"
+   ]
+  },
+  "jison": {
+   "source": "https://github.com/cdibbs/language-jison/blob/9d4cb4b044832320a51fabb6e533fc299425f552/grammars/jison.cson",
+   "repository": "https://github.com/cdibbs/language-jison",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/cdibbs/language-jison/master/LICENSE.md",
+   "copyright": [
+    "Copyright © 2014–2017 Chris Dibbern"
+   ]
+  },
+  "jq": {
+   "source": "https://github.com/wader/vscode-jq/blob/467413cdb54dbbf89c1820fbcceb628b0a3f420a/syntaxes/jq.tmLanguage.json",
+   "repository": "https://github.com/wader/vscode-jq",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/wader/vscode-jq/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2021 Mattias Wadman"
+   ]
+  },
+  "json": {
+   "source": "https://github.com/microsoft/vscode/blob/d6af4893ed9a3545163a4cb748fa5548bd1e51a5/extensions/json/syntaxes/JSON.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "json5": {
+   "source": "https://github.com/mrmlnc/vscode-json5/blob/e884b89929103ff009322c393080ff45a4544e88/syntaxes/json5.json",
+   "repository": "https://github.com/mrmlnc/vscode-json5",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/mrmlnc/vscode-json5/master/LICENSE",
+   "copyright": [
+    "Copyright (c) Denis Malinochkin"
+   ]
+  },
+  "jsonc": {
+   "source": "https://github.com/microsoft/vscode/blob/0adddd82816db666c52038e8277312dc55da2756/extensions/json/syntaxes/JSONC.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "jsonl": {
+   "source": "https://github.com/microsoft/vscode/blob/0adddd82816db666c52038e8277312dc55da2756/extensions/json/syntaxes/JSONL.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "jsonnet": {
+   "source": "https://github.com/heptio/vscode-jsonnet/blob/39088f9cde9f483c8e0efeb67a3fd561cd873aad/syntaxes/jsonnet.tmLanguage.json",
+   "repository": "https://github.com/heptio/vscode-jsonnet",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/heptio/vscode-jsonnet/master/LICENSE",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works"
+   ]
+  },
+  "jssm": {
+   "source": "https://github.com/StoneCypher/sublime-jssm/blob/2be02a59d284229bbbfb3dc6c2bdcec9b2c263ef/jssm.tmLanguage",
+   "repository": "https://github.com/StoneCypher/sublime-jssm",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/StoneCypher/sublime-jssm/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2017 John Haugeland"
+   ]
+  },
+  "jsx": {
+   "source": "https://github.com/microsoft/vscode/blob/210541906e5a96ab39f9c753f921b1bd35f4138b/extensions/javascript/syntaxes/JavaScriptReact.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "julia": {
+   "source": "https://github.com/microsoft/vscode/blob/af600487b1e94374d9f48f57cbf2cad24656b07f/extensions/julia/syntaxes/julia.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "just": {
+   "source": "https://github.com/nefrob/vscode-just/blob/2253973135a5cdc34e44df876fecd30aff605150/syntaxes/just.tmLanguage.json",
+   "repository": "https://github.com/nefrob/vscode-just",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/nefrob/vscode-just/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2024 Robert Neff"
+   ]
+  },
+  "kdl": {
+   "source": "https://github.com/kdl-org/vscode-kdl/blob/b986286d526d3dba7f5121956a52ce300c3418f0/syntaxes/kdl.tmLanguage.json",
+   "repository": "https://github.com/kdl-org/vscode-kdl",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/kdl-org/vscode-kdl/main/LICENSE",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works"
+   ]
+  },
+  "kotlin": {
+   "source": "https://github.com/fwcd/vscode-kotlin/blob/626e20d5c51a4379c4c0ee293aa89e58b5232aec/syntaxes/kotlin.tmLanguage.json",
+   "repository": "https://github.com/fwcd/vscode-kotlin",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/fwcd/vscode-kotlin/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2016 George Fraser",
+    "Copyright (c) 2018 fwcd"
+   ]
+  },
+  "kusto": {
+   "source": "https://github.com/rosshamish/kuskus/blob/2a5d25aa9e1680b90e77b2477d710d11af8fcd88/kusto-syntax-highlighting/syntaxes/kusto.tmLanguage.json",
+   "repository": "https://github.com/rosshamish/kuskus",
+   "license": null,
+   "copyright": []
+  },
+  "latex": {
+   "source": "https://github.com/microsoft/vscode/blob/7d8f6e4cf1742ed5c7353c4b86cbd17af4917436/extensions/latex/syntaxes/LaTeX.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "lean": {
+   "source": "https://github.com/leanprover/vscode-lean4/blob/2ca585c47d447682452bd72f528feffd03ef4971/vscode-lean4/syntaxes/lean4.json",
+   "repository": "https://github.com/leanprover/vscode-lean4",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/leanprover/vscode-lean4/master/LICENSE",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works"
+   ]
+  },
+  "less": {
+   "source": "https://github.com/microsoft/vscode/blob/03dc55030b3b2b5c4779d4ac1e2e46cd1f5a6b7c/extensions/less/syntaxes/less.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "liquid": {
+   "source": "https://github.com/Shopify/liquid-tm-grammar/blob/099adcf0d4beacd078a22432eaeab08d6f1e6da5/grammars/liquid.tmLanguage.json",
+   "repository": "https://github.com/Shopify/liquid-tm-grammar",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/Shopify/liquid-tm-grammar/main/LICENSE.md",
+   "copyright": [
+    "Copyright 2022-present, Shopify Inc."
+   ]
+  },
+  "llvm": {
+   "source": "https://github.com/llvm/llvm-project/blob/932a5ca59564c9e5fe15e21b13d25e67b1ababb6/llvm/utils/vscode/llvm/syntaxes/ll.tmLanguage.yaml",
+   "repository": "https://github.com/llvm/llvm-project",
+   "license": "NOASSERTION",
+   "licenseUrl": "https://raw.githubusercontent.com/llvm/llvm-project/main/LICENSE.TXT",
+   "copyright": []
+  },
+  "log": {
+   "source": "https://github.com/emilast/vscode-logfile-highlighter/blob/d3de1dfef09b6a071d82a8c36c9fc24f9b08a5e0/syntaxes/log.tmLanguage",
+   "repository": "https://github.com/emilast/vscode-logfile-highlighter",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/emilast/vscode-logfile-highlighter/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2015 emilast"
+   ]
+  },
+  "logo": {
+   "source": "https://github.com/textmate/logo.tmbundle/blob/3205e987ed2a2aa11accdd55a7d094832441f89c/Syntaxes/Logo.tmLanguage",
+   "repository": "https://github.com/textmate/logo.tmbundle",
+   "license": null,
+   "copyright": []
+  },
+  "lua": {
+   "source": "https://github.com/microsoft/vscode/blob/c8fdd1650c06321d687ddfd1eff06aae4b616256/extensions/lua/syntaxes/lua.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "luau": {
+   "source": "https://github.com/JohnnyMorganz/Luau.tmLanguage/blob/526755d5c55faf38b0ed35f4ab8eb4d0f750fb06/Luau.tmLanguage",
+   "repository": "https://github.com/JohnnyMorganz/Luau.tmLanguage",
+   "license": "NOASSERTION",
+   "licenseUrl": "https://raw.githubusercontent.com/JohnnyMorganz/Luau.tmLanguage/main/LICENSE.md",
+   "copyright": [
+    "Copyright (c) JohnnyMorganz"
+   ]
+  },
+  "macaulay2": {
+   "source": "https://github.com/Macaulay2/language-macaulay2/blob/a8e2de9159e14994590d8149d3eff40b5dd01c4d/grammars/macaulay2.tmLanguage.json",
+   "repository": "https://github.com/Macaulay2/language-macaulay2",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/Macaulay2/language-macaulay2/master/LICENSE.md",
+   "copyright": [
+    "Copyright (c) 2017 marks1024",
+    "Copyright (c) 2019 Corey Harris",
+    "Copyright (c) 2020 Mahrud Sayrafi",
+    "Copyright (c) 2025-2026 The Macaulay2 Authors"
+   ]
+  },
+  "macaulay2-simpledoc": {
+   "source": "https://github.com/Macaulay2/language-macaulay2/blob/a8e2de9159e14994590d8149d3eff40b5dd01c4d/grammars/simpledoc.tmLanguage.json",
+   "repository": "https://github.com/Macaulay2/language-macaulay2",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/Macaulay2/language-macaulay2/master/LICENSE.md",
+   "copyright": [
+    "Copyright (c) 2017 marks1024",
+    "Copyright (c) 2019 Corey Harris",
+    "Copyright (c) 2020 Mahrud Sayrafi",
+    "Copyright (c) 2025-2026 The Macaulay2 Authors"
+   ]
+  },
+  "make": {
+   "source": "https://github.com/microsoft/vscode/blob/91db8ea85fee30ebb3c7a5e7939aa2a8d79811c5/extensions/make/syntaxes/make.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "markdown": {
+   "source": "https://github.com/microsoft/vscode/blob/6d8ab9737d58fc5eaf07e2ae6553b38183a5de47/extensions/markdown-basics/syntaxes/markdown.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "markdown-nix": {
+   "source": "https://github.com/nix-community/vscode-nix-ide/blob/e2aff510787a01beb97c6227adbb96e38a60fac4/dist/injection.json",
+   "repository": "https://github.com/nix-community/vscode-nix-ide",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/nix-community/vscode-nix-ide/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2020 noor"
+   ]
+  },
+  "markdown-vue": {
+   "source": "https://github.com/vuejs/language-tools/blob/784dd56026e07f1dadb9ef2498418eccbb3dee29/extensions/vscode/syntaxes/markdown-vue.json",
+   "repository": "https://github.com/vuejs/language-tools",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/vuejs/language-tools/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2021-present Johnson Chu"
+   ]
+  },
+  "marko": {
+   "source": "https://github.com/marko-js/language-server/blob/4f2c7a0becf07cabc8eb5353936a0df6a0ad8fcb/packages/vscode/syntaxes/marko.tmLanguage.json",
+   "repository": "https://github.com/marko-js/language-server",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/marko-js/language-server/main/LICENSE",
+   "copyright": [
+    "Copyright 2022 eBay Inc.",
+    "COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER"
+   ]
+  },
+  "matlab": {
+   "source": "https://github.com/mathworks/MATLAB-Language-grammar/blob/69dbf20c1eb19efd629c0438a2a493e60617e8de/Matlab.tmbundle/Syntaxes/MATLAB.tmLanguage",
+   "repository": "https://github.com/mathworks/MATLAB-Language-grammar",
+   "license": null,
+   "copyright": []
+  },
+  "mdc": {
+   "source": "https://github.com/nuxt-content/vscode-mdc/blob/97c4924c847eea22e50188a5127d893262a66019/syntaxes/mdc.standalone.tmLanguage.json",
+   "repository": "https://github.com/nuxt-content/vscode-mdc",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/comarkdown/vscode-comark/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2016-2022 Comark team and contributors"
+   ]
+  },
+  "mdx": {
+   "source": "https://github.com/wooorm/markdown-tm-language/blob/c78b1e5df644d24fa76716bbe26f4b48a6fc1610/source.mdx.tmLanguage",
+   "repository": "https://github.com/wooorm/markdown-tm-language",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/wooorm/markdown-tm-language/main/license",
+   "copyright": [
+    "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
+   ]
+  },
+  "mermaid": {
+   "source": "https://github.com/bpruitt-goddard/vscode-mermaid-syntax-highlight/blob/8b62f487cb7a89afcd152febfbf47f5d4787657f/syntaxes/mermaid.tmLanguage.yaml",
+   "repository": "https://github.com/bpruitt-goddard/vscode-mermaid-syntax-highlight",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/bpruitt-goddard/vscode-mermaid-syntax-highlight/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2018 Brian Pruitt-Goddard"
+   ]
+  },
+  "mipsasm": {
+   "source": "https://github.com/textmate/mips.tmbundle/blob/eb7601016a109bf912a48a1c21988f3c4a59fb3a/Syntaxes/MIPS.tmLanguage",
+   "repository": "https://github.com/textmate/mips.tmbundle",
+   "license": null,
+   "copyright": []
+  },
+  "mojo": {
+   "source": "https://github.com/modular/vscode-mojo/blob/7661e4e6157718ab1ecc700441138738f4fcbc9b/syntaxes/mojo.syntax.json",
+   "repository": "https://github.com/modular/vscode-mojo",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/modular/vscode-mojo/main/LICENSE",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works"
+   ]
+  },
+  "moonbit": {
+   "source": "https://github.com/moonbitlang/moonbit-tmLanguage/blob/a118f076e4bc624d4d914c431c78664e21fe0d2c/grammars/moonbit.tmLanguage.json",
+   "repository": "https://github.com/moonbitlang/moonbit-tmLanguage",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/moonbitlang/moonbit-tmLanguage/main/LICENSE",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works"
+   ]
+  },
+  "move": {
+   "source": "https://github.com/damirka/move-syntax/blob/01aeb9284635195a4861cfa7d46759320bb6609c/syntaxes/move.tmLanguage.json",
+   "repository": "https://github.com/damirka/move-syntax",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/damirka/move-syntax/main/LICENSE",
+   "copyright": [
+    "Copyright 2021 Damir Shamanaev"
+   ]
+  },
+  "narrat": {
+   "source": "https://github.com/liana-p/narrat-syntax-highlighting-vscode/blob/00d4b410338fc50ca0ce77a1f7e873c1fb66d376/syntaxes/narrat.tmLanguage.yaml",
+   "repository": "https://github.com/liana-p/narrat-syntax-highlighting-vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/liana-p/narrat-syntax-highlighting-vscode/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2020 Liana Pigeot"
+   ]
+  },
+  "nextflow": {
+   "source": "https://github.com/nextflow-io/vscode-language-nextflow/blob/928fc02dd8d082d489a5cec0c019268894719339/syntaxes/nextflow.tmLanguage.json",
+   "repository": "https://github.com/nextflow-io/vscode-language-nextflow",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/nextflow-io/vscode-language-nextflow/main/LICENSE.md",
+   "copyright": [
+    "Copyright (c) 2018 Paolo Di Tommaso"
+   ]
+  },
+  "nextflow-groovy": {
+   "source": "https://github.com/nextflow-io/vscode-language-nextflow/blob/928fc02dd8d082d489a5cec0c019268894719339/syntaxes/groovy.tmLanguage.json",
+   "repository": "https://github.com/nextflow-io/vscode-language-nextflow",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/nextflow-io/vscode-language-nextflow/main/LICENSE.md",
+   "copyright": [
+    "Copyright (c) 2018 Paolo Di Tommaso"
+   ]
+  },
+  "nginx": {
+   "source": "https://github.com/hangxingliu/vscode-nginx-conf-hint/blob/49159c02fd09dce264ded7802c9499a0f09646f5/src/syntax/nginx.tmLanguage",
+   "repository": "https://github.com/hangxingliu/vscode-nginx-conf-hint",
+   "license": "GPL-3.0",
+   "licenseUrl": "https://raw.githubusercontent.com/hangxingliu/vscode-nginx-conf-hint/main/LICENSE",
+   "copyright": [
+    "Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.org/>",
+    "copyright on the Program, and are irrevocable provided the stated",
+    "copyright holder, and you cure the violation prior to 30 days after",
+    "Copyright (C) {year}  {name of author}"
+   ]
+  },
+  "nim": {
+   "source": "https://github.com/pragmagic/vscode-nim/blob/0272a0544ddf147fde98f8a8f2b624b7dcb19eb3/syntaxes/nim.json",
+   "repository": "https://github.com/pragmagic/vscode-nim",
+   "license": "NOASSERTION",
+   "licenseUrl": "https://raw.githubusercontent.com/pragmagic/vscode-nim/master/LICENSE",
+   "copyright": [
+    "Copyright (c) Xored Software Inc."
+   ]
+  },
+  "nix": {
+   "source": "https://github.com/nix-community/vscode-nix-ide/blob/effbf3494a43250a537834805b305793994b9ca8/dist/nix.tmLanguage.json",
+   "repository": "https://github.com/nix-community/vscode-nix-ide",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/nix-community/vscode-nix-ide/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2020 noor"
+   ]
+  },
+  "nsis": {
+   "source": "https://github.com/idleberg/nsis-org/blob/2213671bf9c8cb5466602a84e34cb69ceab5d460/packages/textmate/data/nsis.json",
+   "repository": "https://github.com/idleberg/nsis-org",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/idleberg/nsis-org/main/packages/textmate/LICENSE-MIT",
+   "copyright": []
+  },
+  "nushell": {
+   "source": "https://github.com/nushell/vscode-nushell-lang/blob/48228f6470840cf205c2291bc6d97ada699d6fe5/syntaxes/nushell.tmLanguage.json",
+   "repository": "https://github.com/nushell/vscode-nushell-lang",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/nushell/vscode-nushell-lang/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2019 - 2023 The Nushell Project Developers"
+   ]
+  },
+  "objective-c": {
+   "source": "https://github.com/microsoft/vscode/blob/bd1abe08c38bb5deccf65610f8f3c03d2338d20d/extensions/objective-c/syntaxes/objective-c.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "objective-cpp": {
+   "source": "https://github.com/microsoft/vscode/blob/bd1abe08c38bb5deccf65610f8f3c03d2338d20d/extensions/objective-c/syntaxes/objective-c++.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "ocaml": {
+   "source": "https://github.com/reasonml-editor/vscode-reasonml/blob/14af625ec50ed9968b957b4d6336c5338d81af45/syntaxes/ocaml.json",
+   "repository": "https://github.com/reasonml-editor/vscode-reasonml",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/reasonml-editor/vscode-reasonml/master/LICENSE",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works"
+   ]
+  },
+  "odin": {
+   "source": "https://github.com/DanielGavin/ols/blob/d26a19b38c581e28f67609cbb2d5ac933a9373d1/editors/vscode/syntaxes/odin.tmLanguage.json",
+   "repository": "https://github.com/DanielGavin/ols",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/DanielGavin/ols/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2021 Daniel Gavin"
+   ]
+  },
+  "openscad": {
+   "source": "https://github.com/tbuser/openscad.tmbundle/blob/5962175ed355c2d58dc1991801c229809363e999/Syntaxes/OpenSCAD.tmLanguage",
+   "repository": "https://github.com/tbuser/openscad.tmbundle",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/tbuser/openscad.tmbundle/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2017 Tony Buser"
+   ]
+  },
+  "org": {
+   "source": "https://github.com/vscode-org-mode/vscode-org-mode/blob/98f123a97eca8d0cc1d9e3f313dc2a8be8f25d46/syntaxes/org.tmLanguage.json",
+   "repository": "https://github.com/vscode-org-mode/vscode-org-mode",
+   "license": "GPL-3.0",
+   "licenseUrl": "https://raw.githubusercontent.com/vscode-org-mode/vscode-org-mode/develop/LICENSE.txt",
+   "copyright": [
+    "Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.org/>",
+    "copyright on the Program, and are irrevocable provided the stated",
+    "copyright holder, and you cure the violation prior to 30 days after",
+    "Copyright (C) {year}  {name of author}"
+   ]
+  },
+  "pascal": {
+   "source": "https://github.com/alefragnani/vscode-language-pascal/blob/f2d6345bd9fe83932f4d04fcacf98ce7d74b8034/syntaxes/pascal.tmLanguage",
+   "repository": "https://github.com/alefragnani/vscode-language-pascal",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/alefragnani/vscode-language-pascal/master/LICENSE.md",
+   "copyright": [
+    "Copyright (c) 2015 Alessandro Fragnani"
+   ]
+  },
+  "perl": {
+   "source": "https://github.com/microsoft/vscode/blob/e637ff1bf7f481134849625e982ec80df9b35bc8/extensions/perl/syntaxes/perl.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "php": {
+   "source": "https://github.com/microsoft/vscode/blob/7d8f6e4cf1742ed5c7353c4b86cbd17af4917436/extensions/php/syntaxes/php.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "pkl": {
+   "source": "https://github.com/apple/pkl.tmbundle/blob/0336700287b5057b4f356fcd4d050d2cbf4d279a/Syntaxes/pkl.tmLanguage",
+   "repository": "https://github.com/apple/pkl.tmbundle",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/apple/pkl.tmbundle/main/LICENSE.txt",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works"
+   ]
+  },
+  "plsql": {
+   "source": "https://github.com/zabel-xyz/plsql-language/blob/256a6b8f04f2bdc5e60ce921646a5068957078d7/syntaxes/plsql.tmLanguage",
+   "repository": "https://github.com/zabel-xyz/plsql-language",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/zabel-xyz/plsql-language/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2018 zabel-xyz"
+   ]
+  },
+  "po": {
+   "source": "https://github.com/textmate/gettext.tmbundle/blob/08bb69558d82ada8d4f36b8869f871ce69014749/Syntaxes/Gettext.tmLanguage",
+   "repository": "https://github.com/textmate/gettext.tmbundle",
+   "license": null,
+   "copyright": []
+  },
+  "polar": {
+   "source": "https://github.com/osohq/polar-grammar/blob/1a87b3a7f2b47aea681a0f627b2297f77171d1c3/syntaxes/polar.tmLanguage.json",
+   "repository": "https://github.com/osohq/polar-grammar",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/osohq/polar-grammar/main/LICENSE",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works"
+   ]
+  },
+  "postcss": {
+   "source": "https://github.com/vuejs/vetur/blob/8ccae3ba50b65837d4cd4acc71a3b84cd3bee27c/syntaxes/vue-postcss.json",
+   "repository": "https://github.com/vuejs/vetur",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/vuejs/vetur/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2017 Pine Wu"
+   ]
+  },
+  "powerquery": {
+   "source": "https://github.com/microsoft/powerquery-language/blob/eed9810b5f78dfb63319bdbce80bca50419dfa50/PowerQuery.tmLanguage.json",
+   "repository": "https://github.com/microsoft/powerquery-language",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/powerquery-language/master/LICENSE",
+   "copyright": [
+    "Copyright (c) Microsoft Corporation. All rights reserved."
+   ]
+  },
+  "powershell": {
+   "source": "https://github.com/microsoft/vscode/blob/af600487b1e94374d9f48f57cbf2cad24656b07f/extensions/powershell/syntaxes/powershell.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "prisma": {
+   "source": "https://github.com/prisma/language-tools/blob/4de311a3031b83ad295402c7ae4a14995fac06ce/packages/vscode/syntaxes/prisma.tmLanguage.json",
+   "repository": "https://github.com/prisma/language-tools",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/prisma/language-tools/main/LICENSE",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works"
+   ]
+  },
+  "prolog": {
+   "source": "https://github.com/arthwang/vsc-prolog/blob/5e15f731d5ef8e0f3974589b84ddefe6a2bf78c7/syntaxes/prolog.swi.tmLanguage.json",
+   "repository": "https://github.com/arthwang/vsc-prolog",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/arthwang/vsc-prolog/master/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2017 Arthur Wang"
+   ]
+  },
+  "proto": {
+   "source": "https://github.com/zxh0/vscode-proto3/blob/274be763ecae7055505354b44f4892a2669e1da8/syntaxes/proto3.tmLanguage.json",
+   "repository": "https://github.com/zxh0/vscode-proto3",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/zxh0/vscode-proto3/master/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2016"
+   ]
+  },
+  "pug": {
+   "source": "https://github.com/microsoft/vscode/blob/6ac83c7c7dda9f27ca1fe9d98675253e010b75d1/extensions/pug/syntaxes/pug.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "puppet": {
+   "source": "https://github.com/octref/puppet-vscode/blob/42e02ef6c02aefb0dcf03f8367fdc106d7213a6c/syntaxes/puppet.tmLanguage",
+   "repository": "https://github.com/octref/puppet-vscode",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/octref/puppet-vscode/main/LICENSE",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works"
+   ]
+  },
+  "purescript": {
+   "source": "https://github.com/nwolverson/vscode-language-purescript/blob/b7641936190d6d8eb346660284dab3a5d1cc636f/syntaxes/purescript.json",
+   "repository": "https://github.com/nwolverson/vscode-language-purescript",
+   "license": "NOASSERTION",
+   "licenseUrl": "https://raw.githubusercontent.com/nwolverson/vscode-language-purescript/master/LICENSE.md",
+   "copyright": [
+    "Copyright (c) 2015 Nicholas Wolverson",
+    "Copyright (c) 2014 Darin Morrison",
+    "Copyright (c) 2015 Atom-Haskell"
+   ]
+  },
+  "python": {
+   "source": "https://github.com/microsoft/vscode/blob/cf4c9e469d521fa5f33353737e8157eb0789ad02/extensions/python/syntaxes/MagicPython.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "qml": {
+   "source": "https://github.com/seanwu1105/vscode-qt-for-python/blob/51408001e908800c00ce9f68f66e511545ea29fe/syntaxes/qml.tmLanguage.json",
+   "repository": "https://github.com/seanwu1105/vscode-qt-for-python",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/seanwu1105/vscode-qt-for-python/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2022 Shuang Wu",
+    "COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER"
+   ]
+  },
+  "qmldir": {
+   "source": "https://github.com/seanwu1105/vscode-qt-for-python/blob/b301e7b18493ba59c4f52e49c3f73b6cd23d4c4b/syntaxes/qmldir.tmLanguage.json",
+   "repository": "https://github.com/seanwu1105/vscode-qt-for-python",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/seanwu1105/vscode-qt-for-python/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2022 Shuang Wu",
+    "COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER"
+   ]
+  },
+  "qss": {
+   "source": "https://github.com/seanwu1105/vscode-qt-for-python/blob/f0a56a97d10f58ab7b4b6e2ab6ce34ca4c9d521d/syntaxes/qss.tmLanguage.json",
+   "repository": "https://github.com/seanwu1105/vscode-qt-for-python",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/seanwu1105/vscode-qt-for-python/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2022 Shuang Wu",
+    "COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER"
+   ]
+  },
+  "r": {
+   "source": "https://github.com/posit-dev/positron/blob/c4d6bab60dd914427a2d47a4b64e75e025d94059/extensions/positron-r/syntaxes/r.tmGrammar.gen.json",
+   "repository": "https://github.com/posit-dev/positron",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/posit-dev/positron/refs/heads/main/extensions/positron-r/syntaxes/LICENSE.md",
+   "copyright": [
+    "Copyright (c) 2025 Posit Software, PBC"
+   ]
+  },
+  "racket": {
+   "source": "https://github.com/Eugleo/magic-racket/blob/1b850db7f6e7c3ba8a1b47fe2781800a21f669a8/syntaxes/racket.tmLanguage.json",
+   "repository": "https://github.com/Eugleo/magic-racket",
+   "license": "GPL-3.0",
+   "licenseUrl": "https://raw.githubusercontent.com/Eugleo/magic-racket/master/LICENSE",
+   "copyright": [
+    "Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>",
+    "copyright on the Program, and are irrevocable provided the stated",
+    "copyright holder, and you cure the violation prior to 30 days after"
+   ]
+  },
+  "raku": {
+   "source": "https://github.com/microsoft/vscode/blob/8fdf170a0850c1cc027382f31650aaf300d3ae2a/extensions/perl/syntaxes/perl6.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "razor": {
+   "source": "https://github.com/dotnet/razor/blob/743f32a68c61809b22fd84e8748c3686ef1bb8b8/src/Razor/src/Microsoft.VisualStudio.RazorExtension/EmbeddedGrammars/aspnetcorerazor.tmLanguage.json",
+   "repository": "https://github.com/dotnet/razor",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/dotnet/razor/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) .NET Foundation and Contributors"
+   ]
+  },
+  "rbs": {
+   "source": "https://github.com/soutaro/vscode-rbs-syntax/blob/d945dc76ec7eee172c51eb8bea1f206aa2e52925/syntaxes/rbs.tmLanguage.json",
+   "repository": "https://github.com/soutaro/vscode-rbs-syntax",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/soutaro/vscode-rbs-syntax/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2019 Seiei Miyagi and Soutaro Matsumoto"
+   ]
+  },
+  "reg": {
+   "source": "https://github.com/mihai-vlc/reg-vscode/blob/896096fc6756329d82c71a913663a1c0ac678f74/syntaxes/reg.tmLanguage",
+   "repository": "https://github.com/mihai-vlc/reg-vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/mihai-vlc/reg-vscode/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2020 Mihai Ionut Vilcu"
+   ]
+  },
+  "regexp": {
+   "source": "https://github.com/MagicStack/MagicPython/blob/c9b3409deb69acec31bbf7913830e93a046b30cc/grammars/MagicRegExp.tmLanguage",
+   "repository": "https://github.com/MagicStack/MagicPython",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/MagicStack/MagicPython/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2015-present MagicStack Inc.  http://magic.io"
+   ]
+  },
+  "rel": {
+   "source": "https://github.com/relationalai-oss/rel_vscode/blob/63dda4dee48c67b037357f47b562185484555ea9/syntaxes/rel.tmLanguage.json",
+   "repository": "https://github.com/relationalai-oss/rel_vscode",
+   "license": null,
+   "copyright": []
+  },
+  "rescript": {
+   "source": "https://github.com/rescript-lang/rescript-vscode/blob/1bf87b386e6331ca85459df3bc03b8e4c3fc50ab/grammars/rescript.tmLanguage.json",
+   "repository": "https://github.com/rescript-lang/rescript-vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/rescript-lang/rescript-vscode/master/LICENSE.txt",
+   "copyright": []
+  },
+  "rhai": {
+   "source": "https://github.com/rhaiscript/vscode-rhai/blob/8dc915b5a098a042736e8e75ba2e9977d0a8018c/syntax/rhai.tmLanguage.json",
+   "repository": "https://github.com/rhaiscript/vscode-rhai",
+   "license": "MPL-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/rhaiscript/vscode-rhai/master/LICENSE",
+   "copyright": []
+  },
+  "riscv": {
+   "source": "https://github.com/zhuanhao-wu/vscode-riscv-support/blob/2736b60e45ff2ef738d784055e136cf38d6290cd/syntaxes/riscv.tmLanguage",
+   "repository": "https://github.com/zhuanhao-wu/vscode-riscv-support",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/zhuanhao-wu/vscode-riscv-support/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2021 Zhuanhao Wu",
+    "Copyright (c) 2020 Darkhan Kubigenov"
+   ]
+  },
+  "ron": {
+   "source": "https://github.com/a5huynh/vscode-ron/blob/5bd1140cb36212b610e17364dcaed4620764859f/syntaxes/ron.tmGrammar.json",
+   "repository": "https://github.com/a5huynh/vscode-ron",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/a5huynh/vscode-ron/master/LICENSE.md",
+   "copyright": [
+    "Copyright 2019 Andrew Huynh"
+   ]
+  },
+  "rosmsg": {
+   "source": "https://github.com/jtbandes/ros-tmlanguage/blob/d8ae27bc0d04498c01cb8dc77bfe2884474d9aba/ROS%20Interface.tmLanguage.yaml",
+   "repository": "https://github.com/jtbandes/ros-tmlanguage",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/jtbandes/ros-tmlanguage/main/LICENSE.md",
+   "copyright": [
+    "Copyright © Jacob Bandes-Storch"
+   ]
+  },
+  "routeros": {
+   "source": "https://github.com/cperezabo/vscode-language-routeros/blob/a04cc709c1bdb212bd72354a89a31204c439d18f/syntaxes/routeros.tmLanguage.json",
+   "repository": "https://github.com/cperezabo/vscode-language-routeros",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/cperezabo/vscode-language-routeros/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2017-2026 Cristián Pérez"
+   ]
+  },
+  "rst": {
+   "source": "https://github.com/microsoft/vscode/blob/48e93f756b764991ede33ad09781a863aca6907a/extensions/restructuredtext/syntaxes/rst.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "ruby": {
+   "source": "https://github.com/microsoft/vscode/blob/af600487b1e94374d9f48f57cbf2cad24656b07f/extensions/ruby/syntaxes/ruby.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "rust": {
+   "source": "https://github.com/microsoft/vscode/blob/7d8f6e4cf1742ed5c7353c4b86cbd17af4917436/extensions/rust/syntaxes/rust.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "sas": {
+   "source": "https://github.com/rpardee/sas/blob/49f6e733c6c0b918a2a825ca2f63dba704f3e8c0/syntaxes/sas.tmLanguage",
+   "repository": "https://github.com/rpardee/sas",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/rpardee/sas/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2014 Roy Pardee"
+   ]
+  },
+  "sass": {
+   "source": "https://github.com/TheRealSyler/vscode-sass-indented/blob/f0e50cfaca4b64a1d49f8d938f188d6fd0bcfb6f/syntaxes/sass.tmLanguage.json",
+   "repository": "https://github.com/TheRealSyler/vscode-sass-indented",
+   "license": "NOASSERTION",
+   "licenseUrl": "https://raw.githubusercontent.com/TheRealSyler/vscode-sass-indented/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2016-2019 Robin Bentley, 2019-present Leonard Grosoli",
+    "Copyright (c) 2011-2019 GitHub Inc."
+   ]
+  },
+  "scala": {
+   "source": "https://github.com/scala/vscode-scala-syntax/blob/672fa16c64e12b2cc8b98da011411463968de727/syntaxes/Scala.tmLanguage.json",
+   "repository": "https://github.com/scala/vscode-scala-syntax",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/scala/vscode-scala-syntax/main/LICENSE.md",
+   "copyright": [
+    "Copyright (c) 2018 Nicolas Stucki"
+   ]
+  },
+  "scheme": {
+   "source": "https://github.com/sjhuangx/vscode-scheme/blob/4e21683666e1e2edfa21d040ecd427f628e7b5ff/syntaxes/scheme.tmLanguage",
+   "repository": "https://github.com/sjhuangx/vscode-scheme",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/tinyjiahao/vscode-scheme/master/LICENSE.md",
+   "copyright": [
+    "Copyright (c) 2016 Allen Huang"
+   ]
+  },
+  "scss": {
+   "source": "https://github.com/microsoft/vscode/blob/cf8d61ebd2f022f4ce8280171f0360d1fe0a206d/extensions/scss/syntaxes/scss.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "sdbl": {
+   "source": "https://github.com/1c-syntax/vsc-language-1c-bsl/blob/c60d42089e5139942ff5b1db3a0a3ca8dd094ce6/syntaxes/1c-query.tmLanguage.json",
+   "repository": "https://github.com/1c-syntax/vsc-language-1c-bsl",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/1c-syntax/vsc-language-1c-bsl/refs/heads/master/LICENSE.md",
+   "copyright": []
+  },
+  "shaderlab": {
+   "source": "https://github.com/microsoft/vscode/blob/8fdf170a0850c1cc027382f31650aaf300d3ae2a/extensions/shaderlab/syntaxes/shaderlab.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "shellscript": {
+   "source": "https://github.com/microsoft/vscode/blob/9473445f7d3dcb5c579f42ece8b6c18c43c63ed3/extensions/shellscript/syntaxes/shell-unix-bash.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "shellsession": {
+   "source": "https://github.com/hronro/sublime-linguist-syntax/blob/9c84f1d69dbe89bc23292f129cf2d408a9c7afe1/syntaxes/ShellSession.tmLanguage",
+   "repository": "https://github.com/hronro/sublime-linguist-syntax",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/hronro/sublime-linguist-syntax/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2022 Fengying Zhao(hronro)"
+   ]
+  },
+  "slim": {
+   "source": "https://github.com/borama/vscode-ruby-slim/blob/20f7db574cb613a4bedee81ebf1194a9d311932a/syntaxes/slim.tmLanguage.json",
+   "repository": "https://github.com/borama/vscode-ruby-slim",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/borama/vscode-ruby-slim/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2023 Matouš Borák"
+   ]
+  },
+  "slim-interpolated-ruby": {
+   "source": "https://github.com/borama/vscode-ruby-slim/blob/d50472c4b73d953074b9f74bb27e48d0e99947a2/syntaxes/interpolated-ruby.json",
+   "repository": "https://github.com/borama/vscode-ruby-slim",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/borama/vscode-ruby-slim/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2023 Matouš Borák"
+   ]
+  },
+  "smalltalk": {
+   "source": "https://github.com/leocamello/vscode-smalltalk/blob/241ae15a15643a7728ddf6c5c1771e340e731041/syntaxes/gnu-smalltalk.YAML-tmLanguage",
+   "repository": "https://github.com/leocamello/vscode-smalltalk",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/leocamello/vscode-smalltalk/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2019 Leonardo Nascimento"
+   ]
+  },
+  "smithy": {
+   "source": "https://github.com/smithy-lang/smithy-vscode/blob/8519847dab09ae702f7e019376cbe53e74a05cab/syntaxes/smithy.tmLanguage.json",
+   "repository": "https://github.com/smithy-lang/smithy-vscode",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/smithy-lang/smithy-vscode/main/LICENSE",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works"
+   ]
+  },
+  "solidity": {
+   "source": "https://github.com/juanfranblanco/vscode-solidity/blob/54ae302551a095e3f34371bb15f654f574e10fac/syntaxes/solidity.json",
+   "repository": "https://github.com/juanfranblanco/vscode-solidity",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/juanfranblanco/vscode-solidity/master/License.txt",
+   "copyright": [
+    "Copyright (c) 2015-2025 Juan Blanco"
+   ]
+  },
+  "soy": {
+   "source": "https://github.com/mthadley/language-closure-templates/blob/7caf3a1fad0245c4196d3766ba0f481762fbc92e/grammars/closure-templates.json",
+   "repository": "https://github.com/mthadley/language-closure-templates",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/mthadley/language-closure-templates/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2017 Michael T. Hadley"
+   ]
+  },
+  "sparql": {
+   "source": "https://github.com/stardog-union/stardog-vsc/blob/a1963c610cde0eab23c44fc01ab36652565524de/stardog-rdf-grammars/syntaxes/sparql.tmLanguage.json",
+   "repository": "https://github.com/stardog-union/stardog-vsc",
+   "license": null,
+   "copyright": []
+  },
+  "splunk": {
+   "source": "https://github.com/arcsector/vscode-splunk-search-syntax/blob/b1f68ff035950e6a98e0db4af1a338cb1c3c1858/syntaxes/splunk_search.tmLanguage",
+   "repository": "https://github.com/arcsector/vscode-splunk-search-syntax",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/arcsector/vscode-splunk-search-syntax/master/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) [year] [fullname]"
+   ]
+  },
+  "sql": {
+   "source": "https://github.com/microsoft/vscode/blob/af600487b1e94374d9f48f57cbf2cad24656b07f/extensions/sql/syntaxes/sql.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "ssh-config": {
+   "source": "https://github.com/Alhadis/language-etc/blob/9671ebe6e45b9fd95dbe8469b1892dc0aebc8fa6/grammars/ssh-config.cson",
+   "repository": "https://github.com/Alhadis/language-etc",
+   "license": "ISC",
+   "licenseUrl": "https://raw.githubusercontent.com/Alhadis/language-etc/master/LICENSE.md",
+   "copyright": [
+    "Copyright (c) 2018-2026, John Gardner",
+    "copyright notice and this permission notice appear in all copies."
+   ]
+  },
+  "stata": {
+   "source": "https://github.com/kylebarron/language-stata/blob/dd98de502bc1bf2a205f3f023afb98c7aa5b42ee/grammars/stata.json",
+   "repository": "https://github.com/kylebarron/language-stata",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/kylebarron/language-stata/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2017 Kyle Barron"
+   ]
+  },
+  "stylus": {
+   "source": "https://github.com/d4rkr00t/language-stylus/blob/198a851f385aee857332f3ce5dd981ff67720ead/syntaxes/stylus.json",
+   "repository": "https://github.com/d4rkr00t/language-stylus",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/d4rkr00t/language-stylus/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2016-present Stanislav Sysoev and Lei Chen"
+   ]
+  },
+  "surrealql": {
+   "source": "https://github.com/surrealdb/surrealql-grammar/blob/6b4a5e9ecff4de90026e50e5e7950cc9c60402a2/syntaxes/surrealql.tmLanguage.json",
+   "repository": "https://github.com/surrealdb/surrealql-grammar",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/surrealdb/surrealql-vsx/main/LICENSE",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works",
+    "Copyright © 2023 SurrealDB Ltd."
+   ]
+  },
+  "svelte": {
+   "source": "https://github.com/sveltejs/language-tools/blob/679d401cea29996264f7a5d4af3f8418a09f6a02/packages/svelte-vscode/syntaxes/svelte.tmLanguage.src.yaml",
+   "repository": "https://github.com/sveltejs/language-tools",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/sveltejs/language-tools/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2020-Present [these people](https://github.com/sveltejs/language-tools/graphs/contributors)"
+   ]
+  },
+  "swift": {
+   "source": "https://github.com/jtbandes/swift-tmlanguage/blob/2be007b6bc88e54a0edfd3c313ff31276edc923d/Swift.tmLanguage.yaml",
+   "repository": "https://github.com/jtbandes/swift-tmlanguage",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/jtbandes/swift-tmlanguage/main/LICENSE.md",
+   "copyright": [
+    "Copyright 2023 Jacob Bandes-Storch"
+   ]
+  },
+  "system-verilog": {
+   "source": "https://github.com/mshr-h/vscode-verilog-hdl-support/blob/e6a5a2b76055dd7acbdc7420060e0314cb86e8dd/syntaxes/systemverilog.tmLanguage.json",
+   "repository": "https://github.com/mshr-h/vscode-verilog-hdl-support",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/mshr-h/vscode-verilog-hdl-support/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2016-2022 Masahiro H"
+   ]
+  },
+  "systemd": {
+   "source": "https://github.com/hangxingliu/vscode-systemd/blob/62ace1156b5afa0ec9932e3a55cfc00c0123c457/src/syntax/systemd.tmLanguage",
+   "repository": "https://github.com/hangxingliu/vscode-systemd",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/hangxingliu/vscode-systemd/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2021 Liu Yue"
+   ]
+  },
+  "talonscript": {
+   "source": "https://github.com/mrob95/vscode-TalonScript/blob/91f3a6faaf926c02582f36ee155f2c4a02b9cc48/syntaxes/talon.tmLanguage.json",
+   "repository": "https://github.com/mrob95/vscode-TalonScript",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/mirober/vscode-TalonScript/master/LICENSE",
+   "copyright": [
+    "Copyright © 2020 Mike Roberts"
+   ]
+  },
+  "tasl": {
+   "source": "https://github.com/underlay/vscode-tasl/blob/dde4b7c0b762c2e667584095362dd49ebfacece7/syntaxes/tasl.tmLanguage.json",
+   "repository": "https://github.com/underlay/vscode-tasl",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/underlay/vscode-tasl/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2021 underlay"
+   ]
+  },
+  "tcl": {
+   "source": "https://github.com/sleutho/tcl/blob/f18820ad14678bc033f0a35524820c90fe50f18b/syntaxes/tcl.tmLanguage",
+   "repository": "https://github.com/sleutho/tcl",
+   "license": null,
+   "copyright": []
+  },
+  "templ": {
+   "source": "https://github.com/templ-go/templ-vscode/blob/d0af70c97ed384e93892c46b93d622ffaba5d93c/syntaxes/templ.tmLanguage.json",
+   "repository": "https://github.com/templ-go/templ-vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/templ-go/templ-vscode/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2023 Adrian Hesketh"
+   ]
+  },
+  "terraform": {
+   "source": "https://github.com/hashicorp/syntax/blob/cc2b4d4fe389f14b8a13937f4e0d7b2811b57588/syntaxes/terraform.tmGrammar.json",
+   "repository": "https://github.com/hashicorp/syntax",
+   "license": "MPL-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/hashicorp/syntax/main/LICENSE",
+   "copyright": [
+    "Copyright IBM Corp. 2026"
+   ]
+  },
+  "tex": {
+   "source": "https://github.com/microsoft/vscode/blob/7d8f6e4cf1742ed5c7353c4b86cbd17af4917436/extensions/latex/syntaxes/TeX.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "toml": {
+   "source": "https://github.com/textmate/toml.tmbundle/blob/e82b64c1e86396220786846201e9aa3f0a2d9ca2/Syntaxes/TOML.tmLanguage",
+   "repository": "https://github.com/textmate/toml.tmbundle",
+   "license": null,
+   "copyright": []
+  },
+  "ts-tags": {
+   "license": null,
+   "copyright": []
+  },
+  "tsrx": {
+   "source": "https://github.com/tsrx-org/tsrx/blob/d43aac0e58a555426606c3f7caff38f94b3ed9f8/grammars/textmate/tsrx.tmLanguage.json",
+   "repository": "https://github.com/tsrx-org/tsrx",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/tsrx-org/tsrx/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2025 Dominic Gannaway"
+   ]
+  },
+  "tsv": {
+   "source": "https://github.com/mechatroner/vscode_rainbow_csv/blob/00d4c947f1bbe6a4a73599bd97fb31bdfbe262f3/syntaxes/tsv.tmLanguage.json",
+   "repository": "https://github.com/mechatroner/vscode_rainbow_csv",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/mechatroner/vscode_rainbow_csv/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2017 Dmitry Ignatovich"
+   ]
+  },
+  "tsx": {
+   "source": "https://github.com/microsoft/vscode/blob/210541906e5a96ab39f9c753f921b1bd35f4138b/extensions/typescript-basics/syntaxes/TypeScriptReact.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "turtle": {
+   "source": "https://github.com/stardog-union/stardog-vsc/blob/3f1364b08bdbf4b4d77f123682db7d2b708b2f6e/stardog-rdf-grammars/syntaxes/turtle.tmLanguage.json",
+   "repository": "https://github.com/stardog-union/stardog-vsc",
+   "license": null,
+   "copyright": []
+  },
+  "twig": {
+   "source": "https://github.com/mblode/vscode-twig-language-2/blob/4bf96bc7aa6e5eefb6681384b090002b892d330e/src/syntaxes/twig.tmLanguage",
+   "repository": "https://github.com/mblode/vscode-twig-language-2",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/mblode/vscode-twig-language-2/master/LICENSE.md",
+   "copyright": [
+    "Copyright (c) 2019 mblode"
+   ]
+  },
+  "typescript": {
+   "source": "https://github.com/microsoft/vscode/blob/210541906e5a96ab39f9c753f921b1bd35f4138b/extensions/typescript-basics/syntaxes/TypeScript.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "typespec": {
+   "source": "https://github.com/microsoft/typespec/blob/8e16f8cfffd431f2a04647f8f98bbc98e8f6fcd0/grammars/typespec.json",
+   "repository": "https://github.com/microsoft/typespec",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/typespec/main/LICENSE",
+   "copyright": [
+    "Copyright (c) Microsoft Corporation. All rights reserved."
+   ]
+  },
+  "typst": {
+   "source": "https://github.com/Myriad-Dreamin/tinymist/blob/6675f020fad3fd9405a172041dbc7b03ee7797e2/editors/vscode/package.json",
+   "repository": "https://github.com/Myriad-Dreamin/tinymist",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/Myriad-Dreamin/tinymist/main/LICENSE",
+   "copyright": [
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works",
+    "Copyright 2023-2025 Myriad Dreamin, Nathan Varner"
+   ]
+  },
+  "v": {
+   "source": "https://github.com/vlang/vscode-vlang/blob/6d7096c031e8668223940285397aeb9be51570b8/syntaxes/v.tmLanguage.json",
+   "repository": "https://github.com/vlang/vscode-vlang",
+   "license": "GPL-2.0",
+   "licenseUrl": "https://raw.githubusercontent.com/vlang/vscode-vlang/master/LICENSE",
+   "copyright": [
+    "Copyright (C) 1989, 1991 Free Software Foundation, Inc.,",
+    "copyright notice and disclaimer of warranty; keep intact all the"
+   ]
+  },
+  "vala": {
+   "source": "https://github.com/vala-lang/vala-vscode/blob/8f825e95648326df2572d0522632251cdff4a43b/syntaxes/vala.YAML-tmLanguage",
+   "repository": "https://github.com/vala-lang/vala-vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/vala-lang/vala-vscode/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2019 Jeremy Philippe"
+   ]
+  },
+  "vb": {
+   "source": "https://github.com/microsoft/vscode/blob/35d97bc7e439fce0f50f42074041ab2d8571b20a/extensions/vb/syntaxes/asp-vb-net.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "verilog": {
+   "source": "https://github.com/mshr-h/vscode-verilog-hdl-support/blob/67065883604b1b68a97ca33db22b1eb0c05553de/syntaxes/verilog.tmLanguage.json",
+   "repository": "https://github.com/mshr-h/vscode-verilog-hdl-support",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/mshr-h/vscode-verilog-hdl-support/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2016-2022 Masahiro H"
+   ]
+  },
+  "verse": {
+   "source": "https://github.com/simnJS/verse-grammar/blob/3abf18ec6e8d9fcbbb15be8183cb5b2cb6a621b8/grammars/verse.tmLanguage.json",
+   "repository": "https://github.com/simnJS/verse-grammar",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/simnJS/verse-grammar/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2025 GAY Simon"
+   ]
+  },
+  "veryl": {
+   "source": "https://github.com/veryl-lang/veryl/blob/46323d1a6e241b00e030f858fb9537db113baca4/support/vscode/syntaxes/veryl.tmLanguage.json",
+   "repository": "https://github.com/veryl-lang/veryl",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/veryl-lang/veryl/master/support/vscode/LICENSE",
+   "copyright": [
+    "Copyright (c) 2022 Naoya Hatta <dalance@gmail.com>"
+   ]
+  },
+  "vhdl": {
+   "source": "https://github.com/jonasjj/awesome-vhdl/blob/b787559a47d64c7baf2a9ac0f4cac8e2e721cddc/syntaxes/vhdl.tmLanguage",
+   "repository": "https://github.com/jonasjj/awesome-vhdl",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/jonasjj/awesome-vhdl/master/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2016"
+   ]
+  },
+  "viml": {
+   "source": "https://github.com/dunstontc/viml/blob/8762570fc7d6f1009a3c93efd2a337330d88b88e/syntaxes/viml.tmLanguage.json",
+   "repository": "https://github.com/dunstontc/viml",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/dunstontc/viml/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2018 Clay Dunston <dunstontc@gmail.com>"
+   ]
+  },
+  "vue": {
+   "source": "https://github.com/vuejs/language-tools/blob/f01ca3d5dad2e0fa69a0179f0d55774fcb7cc4ac/extensions/vscode/syntaxes/vue.tmLanguage.json",
+   "repository": "https://github.com/vuejs/language-tools",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/vuejs/language-tools/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2021-present Johnson Chu"
+   ]
+  },
+  "vue-directives": {
+   "source": "https://github.com/vuejs/language-tools/blob/537381dbb704061de828e2f824974c36a9b14c08/extensions/vscode/syntaxes/vue.directives.tmLanguage.json",
+   "repository": "https://github.com/vuejs/language-tools",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/vuejs/language-tools/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2021-present Johnson Chu"
+   ]
+  },
+  "vue-html": {
+   "source": "https://github.com/vuejs/vetur/blob/53ee52746b1f26f44391c3764bc7bd06d4ddaa46/syntaxes/vue-html.tmLanguage.json",
+   "repository": "https://github.com/vuejs/vetur",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/vuejs/vetur/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2017 Pine Wu"
+   ]
+  },
+  "vue-interpolations": {
+   "source": "https://github.com/vuejs/language-tools/blob/537381dbb704061de828e2f824974c36a9b14c08/extensions/vscode/syntaxes/vue.interpolations.tmLanguage.json",
+   "repository": "https://github.com/vuejs/language-tools",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/vuejs/language-tools/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2021-present Johnson Chu"
+   ]
+  },
+  "vue-pug-raw-text": {
+   "source": "https://github.com/vuejs/language-tools/blob/edbec721958300568263b87f8a19def21937c4e9/extensions/vscode/syntaxes/vue-pug-raw-text.json",
+   "repository": "https://github.com/vuejs/language-tools",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/vuejs/language-tools/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2021-present Johnson Chu"
+   ]
+  },
+  "vue-sfc-style-variable-injection": {
+   "source": "https://github.com/vuejs/language-tools/blob/e85556a2e4bf0d6c981bdbd95c8a0b1e85e7ae8a/extensions/vscode/syntaxes/vue-sfc-style-variable-injection.json",
+   "repository": "https://github.com/vuejs/language-tools",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/vuejs/language-tools/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2021-present Johnson Chu"
+   ]
+  },
+  "vue-v-pre-html": {
+   "source": "https://github.com/vuejs/language-tools/blob/537381dbb704061de828e2f824974c36a9b14c08/extensions/vscode/syntaxes/vue.v-pre.html.tmLanguage.json",
+   "repository": "https://github.com/vuejs/language-tools",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/vuejs/language-tools/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2021-present Johnson Chu"
+   ]
+  },
+  "vue-v-pre-pug": {
+   "source": "https://github.com/vuejs/language-tools/blob/537381dbb704061de828e2f824974c36a9b14c08/extensions/vscode/syntaxes/vue.v-pre.pug.tmLanguage.json",
+   "repository": "https://github.com/vuejs/language-tools",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/vuejs/language-tools/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2021-present Johnson Chu"
+   ]
+  },
+  "vue-vine": {
+   "source": "https://github.com/vue-vine/assets/blob/2921493f703bfcf64aed5644f275e7e65f2e0a48/grammars/vue-vine.tmLanguage.json",
+   "repository": "https://github.com/vue-vine/assets",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/vue-vine/assets/main/LICENSE",
+   "copyright": [
+    "Copyright (c) 2020-PRESENT ShenQingchuan"
+   ]
+  },
+  "vyper": {
+   "source": "https://github.com/tintinweb/vscode-vyper/blob/3df08ea46fc7df1a5e7f35365e615624849d1c1b/syntaxes/vyper.tmLanguage.json",
+   "repository": "https://github.com/tintinweb/vscode-vyper",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/tintinweb/vscode-vyper/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2022 tintinweb"
+   ]
+  },
+  "wasm": {
+   "source": "https://github.com/wasmerio/vscode-wasm/blob/9d0ace1ff113f4a3e95797675039cd94ec257078/syntaxes/wat.json",
+   "repository": "https://github.com/wasmerio/vscode-wasm",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/wasmerio/vscode-wasm/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2017-2019 (c) Dmitriy Tsvettsikh",
+    "Copyright (c) 2019-Present WebAssembly Foundation"
+   ]
+  },
+  "wenyan": {
+   "source": "https://github.com/wenyan-lang/highlight/blob/5100e8a803978b4f5b009adac035d1f27f591760/wenyan.tmLanguage.json",
+   "repository": "https://github.com/wenyan-lang/highlight",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/wenyan-lang/highlight/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2020 Anthony Fu"
+   ]
+  },
+  "wgsl": {
+   "source": "https://github.com/PolyMeilex/vscode-wgsl/blob/04222c48533ca541d6dc97043ea096471517e079/syntaxes/wgsl.tmLanguage.json",
+   "repository": "https://github.com/PolyMeilex/vscode-wgsl",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/PolyMeilex/vscode-wgsl/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2021 Bartłomiej Maryńczak"
+   ]
+  },
+  "wikitext": {
+   "source": "https://github.com/Frederisk/Wikitext-VSCode-Extension/blob/115eea5e7ce9e849555bf9534c5abeff7122bd80/syntaxes/wikitext.tmLanguage.yaml",
+   "repository": "https://github.com/Frederisk/Wikitext-VSCode-Extension",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/Frederisk/Wikitext-VSCode-Extension/master/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2020-2022 Rowe Wilson Frederisk Holme"
+   ]
+  },
+  "wit": {
+   "source": "https://github.com/wasmerio/vscode-wasm/blob/5a67ac3f5ade246b44308768b034204612f3a0c9/syntaxes/wit.json",
+   "repository": "https://github.com/wasmerio/vscode-wasm",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/wasmerio/vscode-wasm/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2017-2019 (c) Dmitriy Tsvettsikh",
+    "Copyright (c) 2019-Present WebAssembly Foundation"
+   ]
+  },
+  "wolfram": {
+   "source": "https://github.com/WolframResearch/vscode-wolfram/blob/8b55fb1724d971a303120b3f5b981d654c308c59/syntaxes/wolfram.tmLanguage.json",
+   "repository": "https://github.com/WolframResearch/vscode-wolfram",
+   "license": "NOASSERTION",
+   "licenseUrl": "https://raw.githubusercontent.com/WolframResearch/vscode-wolfram/master/LICENSE",
+   "copyright": [
+    "Copyright 2021 Wolfram Research Inc.",
+    "COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER",
+    "copyright notice that is included in or attached to the work",
+    "copyright license to reproduce, prepare Derivative Works of,",
+    "(c) You must retain, in the Source form of any Derivative Works"
+   ]
+  },
+  "xml": {
+   "source": "https://github.com/microsoft/vscode/blob/10a1d2a50a2882f5ae85bdb51eb04d3064fb9de9/extensions/xml/syntaxes/xml.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "xsl": {
+   "source": "https://github.com/microsoft/vscode/blob/8fdf170a0850c1cc027382f31650aaf300d3ae2a/extensions/xml/syntaxes/xsl.tmLanguage.json",
+   "repository": "https://github.com/microsoft/vscode",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
+   "copyright": [
+    "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "yaml": {
+   "source": "https://github.com/textmate/yaml.tmbundle/blob/e54ceae3b719506dba7e481a77cea4a8b576ae46/Syntaxes/YAML.tmLanguage",
+   "repository": "https://github.com/textmate/yaml.tmbundle",
+   "license": null,
+   "copyright": []
+  },
+  "zenscript": {
+   "source": "https://github.com/CraftTweaker/ZenScript-tmLanguage/blob/5a7bcb775a6fb37470e56f904e70d8b8b9e6b047/zenscript.tmLanguage.json",
+   "repository": "https://github.com/CraftTweaker/ZenScript-tmLanguage",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/CraftTweaker/ZenScript-tmLanguage/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2019 CraftTweaker"
+   ]
+  },
+  "zig": {
+   "source": "https://github.com/ziglang/vscode-zig/blob/9c7bb7631f3af99331475b633aaf5b70345c6713/syntaxes/zig.tmLanguage.json",
+   "repository": "https://github.com/ziglang/vscode-zig",
+   "license": "MIT",
+   "licenseUrl": "https://raw.githubusercontent.com/ziglang/vscode-zig/master/LICENSE",
+   "copyright": [
+    "Copyright (c) 2017 Marc Tiehuis"
+   ]
+  }
+ }
+}
