@@ -303,6 +303,8 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
   let closed: Frame | undefined;
   /** `templateClose`: the arguments can only be types (a keyword, `::`, `*>`, a nested `<`). */
   let evidence = false;
+  /** `templateClose`: a `,` between the arguments (`a < b, c > d;` is no expression anyone writes). */
+  let comma = false;
   scope.clear();
 
   const set = (u: Unit, cls: string): void => {
@@ -349,6 +351,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
   const templateClose = (i: number, header: boolean, loose = false): number => {
     let depth = 0;
     evidence = false;
+    comma = false;
     for (let k = i; k < n && k < i + SCAN; k++) {
       const u = units[k]!;
       if (u.kind === ID) continue;
@@ -393,7 +396,10 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         ))
           return -1;
       } else if (type === "punctuation") {
-        if (t === ",") continue;
+        if (t === ",") {
+          if (depth === 1) comma = true;
+          continue;
+        }
         if (t === "." && isText(units[k + 1], ".") && isText(units[k + 2], ".")) {
           evidence = true;
           k += 2;
@@ -563,7 +569,8 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
    * parentheses are a cast.
    */
   const cast = (i: number, close: number): boolean => {
-    if (close - i > 12 || close <= i + 1 || !operandPlace(prev)) return false;
+    if (close - i > 12 || close <= i + 1 || !(operandPlace(prev) || isText(prev, ";")))
+      return false;
     let names = 0;
     let pointer = false;
     let keyword = false;
@@ -800,10 +807,11 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
   /** A template's arguments after the name at `i` (when `sure`, or with `evidence`): to skip to. */
   function template(i: number, sure: boolean, after?: (u: Unit | undefined) => boolean): number {
     const c = templateClose(i + 1, false, sure);
-    // (`a < b > ::c` compares nothing anyone writes: `A<B>::c` is a template's)
+    // (`a < b > ::c`, `a < b > {` compare nothing anyone writes: `A<B>::c`, `A<B>{}` are a
+    // template's)
     if (
       c < 0 ||
-      !(sure || evidence || isScope(units[c + 1])) ||
+      !(sure || evidence || isScope(units[c + 1]) || isPunct(units[c + 1], "{")) ||
       (after !== undefined && !after(units[c + 1]))
     )
       return -1;
@@ -890,9 +898,12 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       case Role.ClassBody:
         return member(i, u, f, next);
       case Role.EnumBody:
-        if (f.start) set(u, "property");
-        f.start = false;
-        return i;
+        if (f.start) {
+          set(u, "property");
+          f.start = false;
+          return i;
+        }
+        return expression(i, u, f, next, scoped); // a value: `A = is_const<T>::value`
       case Role.Block:
         return statement(i, u, f, next, scoped);
       default:
@@ -927,7 +938,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       cpp &&
       isPunct(next, "{") &&
       // (`[n, i{0}]`: a lambda's capture)
-      !isPunct(units[f.close], "]") &&
+      !(isPunct(units[f.close], "]") && units[partner[f.close] ?? -1]?.flag === true) &&
       (scoped ||
         (operandPlace(prev) &&
           !(isPointer(prev) && (prev2?.kind === ID || isTypeToken(prev2) || isType(prev2))))) &&
@@ -944,7 +955,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         i,
         known(u),
         (a) =>
-          (scoped || known(u) || isScope(a)) &&
+          (scoped || known(u) || isScope(a) || isPunct(a, "{")) &&
           (isPunct(a, "(") || isPunct(a, "{") || isScope(a) || a?.kind === ID),
       );
       if (c >= 0) {
@@ -1212,6 +1223,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       // `vector<int> v;` (`a < b > c;` compares); `Vec<D> v = x;`, `Vec<D> v{x}`, `A<B> &r = x`
       // declare (`(a < b > c) = x` assigns to no lvalue), and so does `Vec<D> API f(` (two names)
       const end = templateClose(i + 1, false);
+      const listed = comma;
       const c = template(
         i,
         scoped ||
@@ -1221,7 +1233,9 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
             (initialized(end + 1) ||
               (conventionBefore(end + 1) && isFunction(units[end + 2])) ||
               // `auto_ptr<T> f(int n)`, `Vec<T> f(a) {`: a function's declaration
-              declaredFunction(end + 1))),
+              declaredFunction(end + 1) ||
+              // `SmallVector<T, 2> v;` (`a < b, 2 > v` compares for nothing)
+              (listed && units[end + 1]?.kind === ID))),
         (a) =>
           a !== undefined &&
           (a.kind === ID ||

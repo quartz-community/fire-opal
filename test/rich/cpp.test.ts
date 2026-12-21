@@ -117,6 +117,9 @@ const RICH_PIECES = [
   "void CALLBACK f(",
   "auto_ptr<T> f(int n) ",
   "bitset<N * 8> ",
+  "SmallVector<T, 2> v;",
+  "view<T>{ ",
+  "enum { A = B<T>::value };",
 ];
 
 supersetSuite("cpp", RICH_PIECES, corpus("cpp"), 10000);
@@ -448,6 +451,23 @@ describe("C++ refinements", () => {
     expect(p("void g(int a, int b) { x = a < b > f(a); }")).toBe(
       "void g(int [a], int [b]) { x = [a] < [b] > f([a]); }",
     );
+  });
+  it("templates no expression could be: argument lists, braces after, enum values; casts", () => {
+    expect(
+      cpp("void f() {\n  SmallVector<Item, 2> items;\n  return view<node>{ get() };\n}"),
+    ).toEqual(["SmallVector:class-name", "Item:class-name", "view:class-name", "node:class-name"]);
+    expect(cpp("enum { value = is_const<T>::value };\nx = t[s + uint_least32_t{ 1 }];")).toEqual([
+      "value:property",
+      "is_const:class-name",
+      "T:class-name",
+      "uint_least32_t:class-name",
+    ]);
+    expect(cpp("for (int y = 0; (std::size_t)y < n; y++) {}")).toEqual([
+      "std:class-name",
+      "size_t:class-name",
+    ]);
+    // (`a < b > c;` compares; a lambda's `[n, i{0}]` captures)
+    expect(cpp("a < b > c; auto g = [n, i{0}]() { return i; };")).toEqual([]);
   });
   it("macros around declarators: attributes, calling conventions", () => {
     expect(
