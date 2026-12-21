@@ -76,6 +76,18 @@ const RICH_PIECES = [
   "\n#endif\n",
   "}",
   "{",
+  // macros around declarations, unnamed parameters, pointers people write as declarations
+  "int a UNUSED",
+  "char *RESTRICT p",
+  "const Foo",
+  "WRAPPER(int, f)(",
+  "void (__stdcall *cb)(int)",
+  "GtkWidget *w;",
+  "Foo* p;",
+  "a *b;",
+  "FOO(x)\n",
+  "int x GUARDED_BY(m);",
+  'static_assert(sizeof(s.x) == 4, "");',
 ];
 
 supersetSuite("c", RICH_PIECES, corpus("c"), 10000);
@@ -225,6 +237,58 @@ describe("C refinements", () => {
       "#define F(a) ((a) + 1)\nint f(int [a]) { return F([a]); }",
     );
   });
+  it("macros after a declarator: attributes, qualifiers, calling conventions", () => {
+    expect(
+      c("int f(int argc UNUSED, Foo x G_GNUC_UNUSED, char *RESTRICT p) { return argc; }"),
+    ).toEqual(["argc:parameter", "Foo:class-name", "x:parameter", "p:parameter", "argc:parameter"]);
+    expect(c("void g(void (__stdcall *cb)(void *), void (WINAPI *f)(int x)) { cb(0); }")).toEqual([
+      "cb:parameter",
+      "f:parameter",
+      "x:parameter",
+    ]);
+    expect(
+      c("struct S { int a GUARDED_BY(mu); };\nvoid h(int a) { int b GUARDED_BY(mu) = a; }"),
+    ).toEqual(["a:property", "a:parameter", "a:parameter"]);
+    // (a prototype through a macro, `(FILE *f)` is no function pointer)
+    expect(c("int k P_((int a));\nint m(FILE *f) {}")).toEqual([
+      "a:parameter",
+      "FILE:class-name",
+      "f:parameter",
+    ]);
+  });
+  it("unnamed parameters after a specifier, functions a macro names", () => {
+    expect(c("void f(const Foo, char *const argv[], const char *volatile s);")).toEqual([
+      "Foo:class-name",
+      "argv:parameter",
+      "s:parameter",
+    ]);
+    expect(c("WRAPPER(int, open)(const char *path, int flags) { return flags; }")).toEqual([
+      "path:parameter",
+      "flags:parameter",
+      "flags:parameter",
+    ]);
+    // (no body: a call; no declarations: a call)
+    expect(c("void g(void) { F(a)(b); F(a)(int b); F(a)(b) { } }")).toEqual([]);
+  });
+  it("pointer declarations as people write them: `T *p;`, `T* p;` (`a * b;`, `a*b;` multiply)", () => {
+    expect(c("void f(void) {\n  GtkWidget *w;\n  Foo* p, *q;\n  Node *a[3];\n}")).toEqual([
+      "GtkWidget:class-name",
+      "Foo:class-name",
+      "Node:class-name",
+    ]);
+    expect(c("void f(void) { a * b; a*b; x = a *b; }")).toEqual([]);
+  });
+  it("a macro alone on its line ends a statement; `static_assert`'s members", () => {
+    expect(c("void f(void) {\n  DEBUG_ONLY(check(a);)\n  Entry *e = find();\n}")).toEqual([
+      "Entry:class-name",
+    ]);
+    // (a function's call continues: `g(x)\n y` is no statement start)
+    expect(c("void f(void) {\n  x = g(a)\n    + y;\n}")).toEqual([]);
+    expect(c('static_assert(sizeof(old.regs) == sizeof(ctx->regs), "");')).toEqual([
+      "regs:property-access",
+      "regs:property-access",
+    ]);
+  });
   it("leaves alone: preprocessor lines, macros' arguments", () => {
     expect(c("#define MAX(a, b) ((a) > (b) ? (a) : (b))\n#include <stdio.h>")).toEqual([]);
     expect(c("int m = MAX(x, y); FOO(int, z); va_arg(ap, int);")).toEqual([]);
@@ -247,5 +311,8 @@ describe("C rich tokens: linear time", () => {
     "hiding locals": "int f(int a) { { int a = a; ",
     "for heads": "int f(int a) { for (int a = 0; ; ) ",
     prototypes: "int f(int a); a ",
+    "macro-named functions": "F(a)(int b) { b ",
+    "pointer declarations": "T *a; ",
+    "macro statements": "F(x)\n",
   });
 });
