@@ -6,6 +6,7 @@ import { csharp } from "./csharp";
 import { dart } from "./dart";
 import type { Refiner } from "./engine";
 import { go } from "./go";
+import { gradle, groovy } from "./groovy";
 import { java } from "./java";
 import { javascript, typescript } from "./js";
 import { kotlin } from "./kotlin";
@@ -25,6 +26,8 @@ export const REFINERS: Record<string, Refiner> = {
   csharp,
   dart,
   go,
+  gradle,
+  groovy,
   java,
   javascript,
   jsx: javascript,

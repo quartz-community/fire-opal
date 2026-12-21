@@ -1,0 +1,38 @@
+    id 'java-library'
+    id:function
+    id 'org.jetbrains.kotlin.jvm' version '2.0.0' apply false
+    id:function  version:function
+apply from: "$rootDir/gradle/common.gradle"
+    from:parameter
+    maven { url "https://repo.example.com/releases" }
+    maven:function  url:function
+    implementation project(path: ':core')
+    path:parameter
+    api fileTree(dir: 'libs', include: ['*.jar'])
+    api:function  dir:parameter  include:parameter
+    testImplementation "junit:junit:4.13.2"
+    testImplementation:function
+android {
+    android:function
+    compileSdkVersion 34
+    compileSdkVersion:function
+    defaultConfig {
+    defaultConfig:function
+        minSdkVersion flutter.minSdkVersion
+    minSdkVersion:function  minSdkVersion:property-access
+        versionCode flutterVersionCode.toInteger()
+    versionCode:function
+task copyDocs(type: Copy, dependsOn: javadoc) {
+    task:function  type:parameter  dependsOn:parameter
+    from javadoc.destinationDir
+    from:function  destinationDir:property-access
+    into "$buildDir/docs"
+    into:function
+static File download(String url, int retries) {
+    File:class-name  String:class-name  url:parameter  int:class-name  retries:parameter
+    final String name = url.tokenize('/').last()
+    String:class-name  url:parameter
+    File target = new File(name)
+    File:class-name
+    retries.times { attempt -> println "try ${attempt}: $url" }
+    retries:parameter  times:function  attempt:parameter  println:function  attempt:parameter  url:parameter

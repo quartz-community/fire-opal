@@ -238,6 +238,18 @@ export interface CLike {
    * before a `:` are `property` (Solidity).
    */
   structArguments?: boolean;
+  /**
+   * `println x`, `apply plugin: 'java'`, `obj.method arg`: a call without parentheses at a
+   * statement's start (Groovy): a lowercase name and an argument on its line (`T x` with a capital
+   * letter declares); the keywords given are command names too (Gradle's `apply`). Its `name:`
+   * arguments are `parameter` (with `labelArguments`).
+   */
+  commandCalls?: ReadonlySet<string>;
+  /**
+   * Words Prism leaves plain that are keywords (Gradle's `return`, `for`, `new`; 12 letters at
+   * most): never a name; `class`, `interface`, `trait`, `enum` start a type's declaration.
+   */
+  reservedWords?: ReadonlySet<string>;
 }
 
 /** `typeModifiers`' default: keywords in a Kotlin type. */
@@ -336,6 +348,8 @@ interface Frame {
   fn: boolean;
   /** `initializerParameters`: the class whose parameters it binds (its header) or waits with (0 none). */
   classId: number;
+  /** In a command call's arguments (`commandCalls`): `name:` is a named argument. */
+  command: boolean;
 }
 
 // ---- Parameter uses (`parameterUses`)
@@ -398,6 +412,7 @@ function frame(role: Role, close: number, type = Type.None): Frame {
     inits: null,
     fn: false,
     classId: 0,
+    command: false,
   };
 }
 
@@ -532,6 +547,8 @@ function complete(d: CLike): CLike {
     postModifiers: d.postModifiers,
     wordHeaders: d.wordHeaders,
     wordParams: d.wordParams,
+    commandCalls: d.commandCalls,
+    reservedWords: d.reservedWords,
     typeCalls: d.typeCalls,
     structArguments: d.structArguments,
   } satisfies Record<keyof CLike, unknown>;
@@ -583,7 +600,13 @@ export function angleClose(units: Unit[], i: number, params: boolean): number {
  * With another arrow (Swift's `in`), also a capture list, a return type and `_`:
  * `{ [weak self] (a: T, _) -> R in`.
  */
-function braceLambdaAt(units: Unit[], partner: Int32Array, i: number, arrow?: string): boolean {
+function braceLambdaAt(
+  units: Unit[],
+  partner: Int32Array,
+  i: number,
+  arrow?: string,
+  types?: ReadonlySet<string>,
+): boolean {
   const close = partner[i]!;
   let depth = 0;
   for (let k = i + 1; k < units.length && k < i + SCAN && k !== close; k++) {
@@ -612,6 +635,19 @@ function braceLambdaAt(units: Unit[], partner: Int32Array, i: number, arrow?: st
       continue;
     }
     if (t === "->") return depth === 0 && k > i + 1;
+    // (Groovy's typed `{ int a, String[] b ->`)
+    if (
+      types !== undefined &&
+      ((u.type === "keyword" && (types.has(t) || t === "null")) ||
+        t === "[" ||
+        t === "]" ||
+        // (default values: `{ a, b = 0 ->`, `{ i, j = i + 1 ->`)
+        (u.type === "operator" && t !== "->") ||
+        u.type === "number" ||
+        u.type === "string" ||
+        u.type === "boolean")
+    )
+      continue;
     if (t === "(" || t === "<") depth++;
     else if (t === ")" || t === ">") depth--;
     else if (!(t === "," || t === ":" || t === "." || t === "?")) return false;
@@ -833,6 +869,8 @@ function classify(
   const declares = (i: number): boolean => {
     const next = units[i + 1];
     if (next === undefined) return true;
+    // (Groovy's `String name` at a line's end)
+    if (next.nl && d.lineStatements && !postfix) return true;
     if (next.kind === ID) return false;
     const t = next.text;
     return (
@@ -950,6 +988,87 @@ function classify(
     if (isText(next, "."))
       return units[i + 2]?.kind === ID && !isText(units[i - 1], ".") && declaredAfter(i + 3);
     return declaredAfter(i + 1);
+  };
+
+  /** `T[] x`, `T[][] x` at `i` (`commandCalls`: Prism leaves Groovy's types plain): an array type before a name. */
+  const arrayBeforeName = (i: number): boolean => {
+    if (d.commandCalls === undefined) return false;
+    const k = arrayEnd(i + 1);
+    return k > i + 1 && units[k]?.kind === ID;
+  };
+  /** The unit after `[]`s from `k` (at most 4). */
+  const arrayEnd = (k: number): number => {
+    for (let m = 0; m < 4 && isPunct(units[k], "[") && partner[k] === k + 1; m++) k += 2;
+    return k;
+  };
+  /**
+   * `List<Map<K, V>> x`, `Point[] f(`, `String f(` at `i` (`commandCalls`): a capitalised type,
+   * its type arguments (Prism's operators; `>>` closes two) and `[]`s, before a declared name or a
+   * method's: the index of the type arguments' last unit (`i` without them); -1 otherwise.
+   */
+  const groovyType = (i: number): number => {
+    const u = units[i]!;
+    if (
+      d.commandCalls === undefined ||
+      !(capital(u) || (u.end - u.offset <= 7 && isWordOf(u, host, d.typeKeywords)))
+    )
+      return -1;
+    let end = i;
+    if (isOp(units[i + 1], "<")) {
+      let depth = 0;
+      end = -1;
+      for (let k = i + 1; k < n && k < i + SCAN; k++) {
+        const u = units[k]!;
+        if (u.kind === ID) continue;
+        const t = u.text;
+        if (t === "<" && u.type === "operator") depth++;
+        else if (u.type === "operator" && closers(t) > 0) {
+          depth -= closers(t);
+          if (depth <= 0) {
+            if (depth === 0) end = k;
+            break;
+          }
+        } else if (!(
+          t === "," ||
+          t === "." ||
+          t === "?" ||
+          isKeyword(u, "extends") ||
+          isKeyword(u, "super")
+        ))
+          break;
+      }
+      if (end < 0) return -1;
+    }
+    const k = arrayEnd(end + 1);
+    const a = units[k];
+    if (a === undefined || a.nl) return -1;
+    if (a.kind === ID) return end > i || k > end + 1 ? end : -1;
+    return a.type === "function" && isPunct(units[k + 1], "(") ? end : -1;
+  };
+
+  /** A unit that starts a command call's argument (`commandCalls`): a name, a literal, `new`, ` [`. */
+  const commandArgument = (k: number): boolean => {
+    const u = units[k]!;
+    if (u.kind === ID) return true;
+    if (u.kind !== TOKEN) return false;
+    const t = u.type;
+    if (t === "keyword")
+      return (
+        u.text === "new" ||
+        u.text === "this" ||
+        u.text === "null" ||
+        u.text === "super" ||
+        d.commandCalls!.has(u.text)
+      );
+    if (t === "punctuation") return u.text === "[" && spaced(u);
+    return (
+      t === "string" ||
+      t === "interpolation-string" ||
+      t === "number" ||
+      t === "boolean" ||
+      t === "class-name" ||
+      (t === "function" && isPunct(units[k + 1], "("))
+    );
   };
 
   /** `_A`: a private type's name (`privateTypes`). */
@@ -1145,7 +1264,11 @@ function classify(
       f.entries = false;
       f.cond = false;
       f.returns = false;
+      f.command = false;
       if (f.role === Role.Switch) f.label = true;
+      // (Groovy's enum constants end with their line: members follow)
+      if (f.role === Role.EnumBody && d.commandCalls !== undefined && !isPunct(prev, "{"))
+        f.role = Role.ClassBody;
       if (caseGuard === f) caseGuard = undefined;
       // (`if (c) a\n else b`: the expression goes on)
       if (uses && !isKeyword(u, "else")) release(f);
@@ -1417,7 +1540,26 @@ function classify(
       u.flag = f.start;
       return;
     }
+    if (
+      d.reservedWords !== undefined &&
+      u.end - u.offset <= 12 &&
+      isWordOf(u, host, d.reservedWords)
+    ) {
+      // Gradle's `return x`, `for (…)`, `class A {`: a keyword Prism leaves plain
+      if (isWord(u, host, "class") || isWord(u, host, "interface") || isWord(u, host, "trait")) {
+        f.pending = Role.ClassBody;
+        f.typeName = true;
+      } else if (isWord(u, host, "enum")) {
+        f.pending = Role.EnumBody;
+        f.typeName = true;
+      }
+      f.start = false;
+      u.flag = false;
+      return;
+    }
     let cls: string | undefined;
+    /** Groovy's `List<T> x`, `String f(` (`commandCalls`). */
+    const gt = groovyType(i);
     const dotted =
       (isText(prev, ".") && !isText(prev2, ".")) ||
       isText(prev, "?.") ||
@@ -1569,7 +1711,12 @@ function classify(
         isText(next, ",") ||
         isOp(next, "=") ||
         i + 1 === f.close ||
-        (isPunct(next, "[") && isPunct(units[i + 2], "]") && !typeBeforeName(i)) ||
+        (isPunct(next, "[") &&
+          isPunct(units[i + 2], "]") &&
+          !typeBeforeName(i) &&
+          !arrayBeforeName(i)) ||
+        // (Groovy's `{ a, b -> }`)
+        (d.braceLambdas && isText(next, "->") && braced(f)) ||
         // (Dart's old default `{bool b: false}`)
         (d.optionalParams === true && isText(next, ":") && braced(f))
       ) {
@@ -1586,6 +1733,8 @@ function classify(
         (d.returnTypes && typeBefore(i)) ||
         genericHead(i) ||
         typeBeforeName(i) ||
+        arrayBeforeName(i) ||
+        gt >= 0 ||
         // Dart's `A(int this.x, T super.y)`
         (d.thisParams === true &&
           (isKeyword(next, "this") || isKeyword(next, "super")) &&
@@ -1611,8 +1760,12 @@ function classify(
       infixAt = i;
     } else if (
       d.labelArguments &&
-      f.role === Role.Call &&
-      f.state === 0 &&
+      ((f.role === Role.Call && f.state === 0) ||
+        // Groovy's `apply plugin: 'java'`, `f a, key: v`
+        (f.command &&
+          (isText(prev, ",") ||
+            prev?.cls === "function" ||
+            (isKeyword(prev) && d.commandCalls!.has(prev!.text))))) &&
       !dotted &&
       isText(next, ":")
     ) {
@@ -1635,6 +1788,38 @@ function classify(
       (isPunct(next, "{") || isText(next, ";") || next?.kind === ID || isKeyword(next))
     ) {
       // `) public onlyOwner {`: a modifier's invocation
+      cls = "function";
+    } else if (
+      d.commandCalls !== undefined &&
+      !call &&
+      f.role === Role.Block &&
+      (start || (dotted && prev2 !== undefined && prev2.kind === ID && prev2.flag)) &&
+      next !== undefined &&
+      !next.nl &&
+      commandArgument(i + 1) &&
+      !(gt >= 0 && !dotted) &&
+      // (Gradle's `int x`: Prism's Groovy keywords are plain)
+      !(u.end - u.offset <= 7 && isWordOf(u, host, d.typeKeywords)) &&
+      !(next.kind === ID && ((capital(u) && !dotted) || isOp(units[i + 2], "=")))
+    ) {
+      // Groovy's `println x`, `obj.method arg`: a command call
+      cls = "function";
+      f.command = true;
+    } else if (
+      f.command &&
+      !dotted &&
+      !u.nl &&
+      prev !== undefined &&
+      prev.kind === TOKEN &&
+      (prev.type === "string" ||
+        prev.type === "interpolation-string" ||
+        prev.type === "number" ||
+        prev.type === "boolean") &&
+      next !== undefined &&
+      !next.nl &&
+      commandArgument(i + 1)
+    ) {
+      // Groovy's command chain `id "a" version "1"`: `version` is called on `id`'s result
       cls = "function";
     } else if (call) {
       cls = "function";
@@ -1662,7 +1847,20 @@ function classify(
     ) {
       // Dart's `f<T>(`: Prism's `generics`, then the arguments
       cls = "function";
-    } else if (!postfix && f.role === Role.ClassBody && f.decl === 1 && !dotted && declares(i)) {
+    } else if (
+      !postfix &&
+      f.role === Role.ClassBody &&
+      (f.decl === 1 ||
+        // Groovy's `private static final x = 1`: modifiers, no type
+        (d.commandCalls !== undefined &&
+          f.decl === 0 &&
+          gt < 0 &&
+          !isPunct(next, "[") &&
+          isKeyword(prev) &&
+          d.modifiers.has(prev!.text))) &&
+      !dotted &&
+      declares(i)
+    ) {
       cls = "property";
       f.decl = 2;
       f.fields = true;
@@ -1733,7 +1931,9 @@ function classify(
         nullableName(i) ||
         (d.returnTypes && typeBefore(i)) ||
         genericHead(i) ||
-        typeBeforeName(i)) &&
+        typeBeforeName(i) ||
+        arrayBeforeName(i) ||
+        gt >= 0) &&
         (((f.role === Role.Block || (d.returnTypes && f.role === Role.Switch && !f.label)) &&
           (start ||
             // Dart's `final int x`
@@ -1759,6 +1959,7 @@ function classify(
         if (b !== undefined && b.param) scope.bind(nameOf(u, host), false, 0);
       }
     }
+    if (cls === "class-name" && gt > i) typeUntil = Math.max(typeUntil, gt);
     // (a piece of a name Prism split is no name: its class is dropped, its role kept)
     if (cls !== undefined && !glued(u, host)) u.cls = cls;
     if (f.role === Role.Call) f.state = 1;
@@ -2050,6 +2251,16 @@ function classify(
     // (Scala's `=>` keyword: a lambda's expression body starts)
     if (uses && k === d.arrow && f.bound >= 0) f.waiting = false;
     const is = bits.get(k) ?? 0;
+    // Gradle's `apply plugin: 'java'`: a keyword as a command call's name
+    if (
+      d.commandCalls !== undefined &&
+      f.start &&
+      f.role === Role.Block &&
+      d.commandCalls.has(k) &&
+      next !== undefined &&
+      !next.nl
+    )
+      f.command = true;
     if (f.label && d.caseGuards !== undefined && caseGuard !== f && d.caseGuards.has(k)) {
       // `case x if …`, `case let x where …`: the guard, an expression
       caseGuard = f;
@@ -2363,6 +2574,8 @@ function classify(
         // (C#'s extension method `F(this (T a, T b) t)`: a tuple type, no call of `this`)
         !(d.tuples && f.role === Role.Params && f.state === 0 && isKeyword(p, "this"))) ||
       (p?.kind === TOKEN && p.type === "annotation") ||
+      // Gradle's `project(path: ':a')`: a keyword as a function's name
+      (d.commandCalls !== undefined && isKeyword(p) && d.commandCalls.has(p!.text)) ||
       // Dart's `http.get(u, headers: h)`
       (d.accessors !== undefined && isKeyword(p) && d.accessors.has(p!.text))
     ) {
@@ -2500,7 +2713,16 @@ function classify(
       role = Role.Init;
     } else if (isKeyword(before) && d.switchKeywords.has(before!.text)) {
       role = Role.Switch;
-    } else if (d.braceLambdas && braceLambdaAt(units, partner, i, d.lambdaArrow)) {
+    } else if (
+      d.braceLambdas &&
+      braceLambdaAt(
+        units,
+        partner,
+        i,
+        d.lambdaArrow,
+        postfix || d.commandCalls === undefined ? undefined : d.typeKeywords,
+      )
+    ) {
       role = Role.Params;
     }
     const cond = f.cond;
@@ -2626,6 +2848,7 @@ function classify(
     }
     if (t === ";") {
       f.start = true;
+      f.command = false;
       f.decl = 0;
       f.fields = false;
       f.pending = undefined;
