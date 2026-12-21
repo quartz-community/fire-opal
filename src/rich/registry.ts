@@ -5,6 +5,7 @@ import { c, cpp } from "./c";
 import { csharp } from "./csharp";
 import { dart } from "./dart";
 import type { Refiner } from "./engine";
+import { fsharp } from "./fsharp";
 import { go } from "./go";
 import { hcl } from "./hcl";
 import { java } from "./java";
@@ -13,6 +14,7 @@ import { julia } from "./julia";
 import { kotlin } from "./kotlin";
 import { lua } from "./lua";
 import { nix } from "./nix";
+import { ocaml } from "./ml";
 import { php } from "./php";
 import { powershell } from "./powershell";
 import { python } from "./python";
@@ -30,6 +32,7 @@ export const REFINERS: Record<string, Refiner> = {
   cpp,
   csharp,
   dart,
+  fsharp,
   go,
   hcl,
   java,
@@ -41,6 +44,7 @@ export const REFINERS: Record<string, Refiner> = {
   julia,
   lua,
   nix,
+  ocaml,
   php,
   powershell,
   python,

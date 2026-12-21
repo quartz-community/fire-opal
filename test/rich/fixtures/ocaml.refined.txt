@@ -1,0 +1,78 @@
+type 'a tree =
+    tree:class-name
+  | Leaf
+    Leaf:class-name
+  | Node of 'a tree * 'a * 'a tree
+    Node:class-name  tree:class-name  tree:class-name
+type point = { x : float; mutable y : float; label : string option }
+    point:class-name  x:property  float:class-name  y:property  float:class-name  label:property  string:class-name  option:class-name
+exception Empty of string
+    Empty:class-name  string:class-name
+module type ORDERED = sig
+    ORDERED:class-name
+  type t
+    t:class-name
+  val compare : t -> t -> int
+    compare:function  t:class-name  t:class-name  int:class-name
+module Make (O : ORDERED) = struct
+    Make:class-name  O:class-name  ORDERED:class-name
+  let rec insert v = function
+    insert:function  v:parameter
+    | Leaf -> Node (Leaf, v, Leaf)
+    Leaf:class-name  Node:class-name  Leaf:class-name  v:parameter  Leaf:class-name
+    | Node (l, w, r) as node ->
+    Node:class-name
+        let c = O.compare v w in
+    O:class-name  compare:function  v:parameter
+        if c < 0 then Node (insert v l, w, r)
+    Node:class-name  insert:function  v:parameter
+        else if c > 0 then Node (l, w, insert v r)
+    Node:class-name  insert:function  v:parameter
+  let rec fold f acc t =
+    fold:function  f:parameter  acc:parameter  t:parameter
+    match t with
+    t:parameter
+    | Leaf -> acc
+    Leaf:class-name  acc:parameter
+    | Node (l, v, r) -> fold f (f (fold f acc l) v) r
+    Node:class-name  fold:function  f:parameter  f:function  fold:function  f:parameter  acc:parameter
+let distance (p : point) (q : point) : float =
+    distance:function  p:parameter  point:class-name  q:parameter  point:class-name  float:class-name
+  let dx = p.x -. q.x and dy = p.y -. q.y in
+    p:parameter  x:property-access  q:parameter  x:property-access  p:parameter  y:property-access  q:parameter  y:property-access
+  sqrt ((dx *. dx) +. (dy *. dy))
+    sqrt:function
+let move ?(by = 1.0) ~dir p =
+    move:function  by:parameter  p:parameter
+  match dir with
+    dir:parameter
+  | `Left -> { p with x = p.x -. by }
+    p:parameter  x:property  p:parameter  x:property-access  by:parameter
+  | `Up -> p.y <- p.y +. by; p
+    p:parameter  y:property-access  p:parameter  y:property-access  by:parameter  p:parameter
+let describe { x; y; label } =
+    describe:function
+  let name = Option.value label ~default:"?" in
+    Option:class-name
+  Printf.sprintf "%s (%g, %g)" name x y
+    Printf:class-name  sprintf:function
+  let points = List.map (fun i -> { x = float i; y = 0.; label = None }) [ 1; 2; 3 ] in
+    List:class-name  map:function  i:parameter  x:property  float:function  i:parameter  y:property  label:property  None:class-name
+  List.iter (fun p -> print_endline (describe p)) points;
+    List:class-name  iter:function  p:parameter  print_endline:function  describe:function  p:parameter
+  let total = List.fold_left (fun acc p -> acc +. p.x) 0. points in
+    List:class-name  fold_left:function  acc:parameter  p:parameter  acc:parameter  p:parameter  x:property-access
+  Printf.printf "%f\n" total
+    Printf:class-name  printf:function
+class counter start = object (self)
+    counter:class-name  start:parameter
+  val mutable n = start
+    start:parameter
+  method incr by = n <- n + by; self#get
+    incr:function  by:parameter  by:parameter  get:function
+  method get = n
+    get:function
+let c = new counter 10
+    counter:class-name
+let () = ignore (c#incr 2)
+    ignore:function  incr:function
