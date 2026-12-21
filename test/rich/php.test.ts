@@ -25,6 +25,15 @@ const RICH_PIECES = [
   "<?php ",
   " ?>",
   "é",
+  // traits: `use` in a class's body
+  "class A {",
+  "trait T {",
+  " use ",
+  "use Tt, ",
+  "use (",
+  "}",
+  ";",
+  "Foo::class",
 ];
 
 supersetSuite("php", RICH_PIECES, corpus("php"), 10000);
@@ -59,12 +68,32 @@ describe("PHP refinements", () => {
       "Node:class-name",
     ]);
   });
+  it("traits a class, a trait or an enum uses (Prism's `package`, wrapped)", () => {
+    expect(
+      php(
+        "<?php class A extends B {\n  use Logs, \\Ns\\Caches;\n  use Ns\\Sorts { sort as protected; }\n}",
+      ),
+    ).toEqual(["Logs:class-name", "Ns:class-name", "Caches:class-name", "Ns\\Sorts:class-name"]);
+    expect(php("<?php trait T { use U; }\n$o = new class { use V; };")).toEqual([
+      "U:class-name",
+      "V:class-name",
+    ]);
+  });
   it("PHP in markup", () => {
     expect(php("<p><?= Html::escape($t) ?></p>")).toEqual(["Html:::class-name"]);
   });
   it("leaves alone: self/parent/static, variables, namespaces, use, strings, comments", () => {
     expect(php("<?php self::X; parent::__construct(); static::$y; $obj::create();")).toEqual([]);
     expect(php("<?php namespace App\\Models;\nuse Foo\\Bar;")).toEqual([]);
+    // (a namespace's `use` in braces, a closure's `use`, a `::class` before a block)
+    expect(
+      php(
+        "<?php namespace App { use Foo; }\nclass A { function f() { $g = function () use ($x) { }; } }",
+      ),
+    ).toEqual([]);
+    expect(php("<?php $c = Foo::class; if ($c) { use_it(); }\nnamespace N { use M; }")).toEqual([
+      "Foo:::class-name",
+    ]);
     expect(php("<?php $s = 'Foo::bar(a: 1)'; // Foo::bar\n$t = [a, b];")).toEqual([]);
     expect(php("<?php $x = $a & $b; f($c, ...$rest);")).toEqual([]);
   });
@@ -75,5 +104,7 @@ describe("PHP rich tokens: linear time", () => {
     scopes: "<?php Foo::bar(name: 1); ",
     "implements lists": "<?php class A implements B, ",
     "markup blocks": "<p><?= Foo::x ?></p>",
+    traits: "<?php class A { use T, ",
+    "class bodies": "<?php class A { function f() { ",
   });
 });
