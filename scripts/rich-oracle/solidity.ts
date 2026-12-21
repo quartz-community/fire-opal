@@ -109,8 +109,9 @@ const SCOPES: ScopeRules = {
     const id = path.at(-1)!;
     const p = up(path)!;
     if (p.type === "variable_declaration" && id.field === "name") {
-      const statement = path.findLast((s) => s.type === "variable_declaration_statement");
-      return statement ? { after: statement.node } : true;
+      for (let a = path.length - 2; a >= 0; a--)
+        if (path[a]!.type === "variable_declaration_statement") return { after: path[a]!.node };
+      return true;
     }
     return undefined;
   },
