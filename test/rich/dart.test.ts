@@ -10,6 +10,9 @@ const RICH_PIECES = [
   ...PIECES,
   "class A extends B with M implements I {",
   "enum E { a, b }",
+  "Future<(int, {bool b})> f(",
+  "<(int a, String)>[",
+  "Map<K, (A, B)>> m",
   "extension type X(int v) ",
   "f(a, extension, b)",
   "for (final extension in ",
@@ -171,6 +174,23 @@ describe("Dart refinements", () => {
       "bool:class-name",
     ]);
   });
+  it("type arguments with record types (Prism's operators): types, field names plain", () => {
+    expect(
+      dt(
+        "class A {\n  Map<String, (int, {bool b})> m = {};\n  Future<Result<(H, List<Uri>), F>>\n  run(\n    Hook hook,\n  ) async => f(hook);\n}\nfinal t = <(int ms, int tick)>[];",
+      ),
+    ).toEqual([
+      "int:class-name",
+      "bool:class-name",
+      "m:property",
+      "hook:parameter",
+      "hook:parameter",
+      "int:class-name",
+      "int:class-name",
+    ]);
+    // (no comparison: `a < (b)` has a space; `<(b)>` with no name or literal after it)
+    expect(dt("if (a < (b) && c > (d)) {}\nx = f<(int)>;")).toEqual([]);
+  });
   it("supertypes, private types, function types", () => {
     expect(dt("class _A extends _Base<int> with _M implements double, _I {}")).toEqual([
       "_A:class-name",
@@ -323,5 +343,6 @@ describe("Dart rich tokens: linear time", () => {
     "parameter uses": "void f(int a) { a + a; ",
     "arrow bodies": "f((a) => (b) => a + b, ",
     "initializer lists": "A(int a) : b = a, ",
+    "record types": "Future<(int, ",
   });
 });

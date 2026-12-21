@@ -201,6 +201,12 @@ export interface CLike {
    */
   initializerParameters?: boolean;
   /**
+   * `Future<(int, {bool b})> f(`, `<(int, String)>[]`: type arguments with record types, which
+   * Prism leaves as operators and punctuation; their names are types, a record's field names
+   * plain (Dart).
+   */
+  recordTypes?: boolean;
+  /**
    * Words that start a case label's guard (`case x if a > b =>`, Swift's `case let x where x > n:`,
    * Java's and C#'s `case Foo f when f.x > n`): an expression, whose names are uses.
    */
@@ -493,6 +499,7 @@ function complete(d: CLike): CLike {
     initializerParameters: d.initializerParameters,
     accessorValues: d.accessorValues,
     shortArguments: d.shortArguments,
+    recordTypes: d.recordTypes,
     caseGuards: d.caseGuards,
     expressionPatterns: d.expressionPatterns,
   } satisfies Record<keyof CLike, unknown>;
@@ -681,6 +688,8 @@ function classify(
     const t = u.type;
     if (t === "class-name" || t === "generics" || t === "return-type") return true;
     if (t === "keyword") return d.typeKeywords.has(u.text);
+    // `Future<(int, int)>` (`recordTypes`: the closing operator is flagged)
+    if (t === "operator" && u.flag) return true;
     // `T?` (`nullable`)
     if (d.nullable && t === "operator" && u.text === "?")
       return depth < 4 && typeEnd(k - 1, depth + 1);
@@ -1117,6 +1126,16 @@ function classify(
         if (
           !(f.type === Type.Inherit && isText(next, ":") && !f.square) &&
           !(d.packagePaths && isText(next, ".") && !capital(u)) &&
+          // (`(int a, {bool b})`: a record's field names)
+          !(
+            d.recordTypes === true &&
+            (isText(next, ",") || isPunct(next, ")") || isPunct(next, "}")) &&
+            prev !== undefined &&
+            (prev.kind === ID ||
+              prev.type === "class-name" ||
+              isText(prev, "?") ||
+              closers(prev.text) > 0)
+          ) &&
           !glued(u, host)
         )
           u.cls = "class-name";
@@ -1619,6 +1638,68 @@ function classify(
   }
 
   /**
+   * The operator closing type arguments with a record type at the `<` at `i` (`recordTypes`),
+   * after a type's name (`Future<(int, int)>`) or where an operand starts (`<(int, int)>[]`), and
+   * before a declared name or a literal; -1 otherwise. Within `SCAN`: names, types, `,`, `?`, `.`,
+   * brackets, nested `<…>` (`>>` closes two).
+   */
+  function recordAngle(i: number): number {
+    const p = units[i - 1];
+    const before = host[units[i]!.at - 1];
+    const glue =
+      typeof before !== "string" ||
+      (before.length > 0 && !isSpaceCode(before.charCodeAt(before.length - 1)));
+    const literal =
+      isPunct(units[i + 1], "(") &&
+      (p === undefined ||
+        isOp(p, "=") ||
+        isPunct(p, "(") ||
+        isPunct(p, "[") ||
+        isText(p, ",") ||
+        isText(p, ":") ||
+        isKeyword(p, "return"));
+    if (!literal && !(glue && p !== undefined && (p.type === "class-name" || p.kind === ID)))
+      return -1;
+    let angle = 0;
+    let depth = 0;
+    let record = false;
+    for (let k = i; k < n && k < i + SCAN; k++) {
+      const u = units[k]!;
+      if (u.kind === ID) continue;
+      const t = u.text;
+      if (u.kind === TOKEN && (u.type === "class-name" || u.type === "generics")) continue;
+      if (t === "<") angle++;
+      else if (closers(t) > 0 && u.type === "operator") {
+        if (depth !== 0) return -1;
+        angle -= closers(t);
+        if (angle < 0) return -1;
+        if (angle === 0) {
+          if (!record) return -1;
+          const a = units[k + 1];
+          return a !== undefined &&
+            (literal
+              ? isPunct(a, "[") || isPunct(a, "{") || isPunct(a, "(")
+              : a.kind === ID || a.type === "function" || isText(a, "?"))
+            ? k
+            : -1;
+        }
+      } else if (t === "(" || t === "{") {
+        if (t === "(") record = true;
+        depth++;
+      } else if (t === ")" || t === "}") {
+        if (--depth < 0) return -1;
+      } else if (!(
+        t === "," ||
+        t === "?" ||
+        t === "." ||
+        (u.kind === TOKEN && u.type === "keyword" && (t === "void" || t === "dynamic"))
+      ))
+        return -1;
+    }
+    return -1;
+  }
+
+  /**
    * Prism's type arguments `<…>` (`typeArguments`): their plain names are `class-name`, unless
    * they are a comparison's: after an operand and a space (`a < b, c > d`), or with `&&` in them
    * (Dart's grammar takes `i < n && j > m` for type arguments).
@@ -2113,6 +2194,17 @@ function classify(
 
   function other(i: number, u: Unit, f: Frame, justClosed: Frame | undefined): void {
     const t = u.text;
+    if (d.recordTypes === true && t === "<" && u.type === "operator" && i > typeUntil) {
+      const c = recordAngle(i);
+      if (c > 0) {
+        // `Future<(int, int)> f(`, `Map<K, (A, B)> m;`, `<(int, String)>[]`: types up to `c`
+        typeUntil = c;
+        units[c]!.flag = true;
+        if (f.role === Role.ClassBody && f.decl <= 1) f.decl = 1;
+        f.start = false;
+        return;
+      }
+    }
     if (uses && (f.bound >= 0 || f.hide !== null)) {
       // the end of an expression body; its start (a function's parameters wait no more)
       if (t === ";" || (t === "," && !f.waiting && f.hide === null)) release(f);

@@ -82,6 +82,7 @@ export const dart = clike({
   accessors: new Set(["get", "set"]),
   typeArguments: "generics",
   heritageKeywords: new Set(["extends", "with", "implements", "on"]),
+  recordTypes: true,
   functionTypes: true,
   privateTypes: true,
   parameterUses: true,
