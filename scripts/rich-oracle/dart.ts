@@ -57,7 +57,7 @@ function kind(path: Step[], code: string): [string, Array<string | null>] | unde
   )
     return ["type decl", F];
   if (p.type === "constructor_signature" || p.type === "factory_constructor_signature")
-    return ["constructor", F];
+    return ["constructor decl", F];
   if (p.type === "function_signature") return ["function decl", F];
   if (p.type === "getter_signature" || p.type === "setter_signature")
     return ["getter or setter", ["function", "property"]];
@@ -202,7 +202,7 @@ const language: OracleLanguage = {
     "type decl",
     "type use",
     "type argument",
-    "constructor",
+    "constructor decl",
     "function decl",
     "getter or setter",
     "call",
