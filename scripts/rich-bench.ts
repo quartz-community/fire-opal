@@ -67,6 +67,9 @@ export const RICH_LANGUAGES = [
   "vala",
   "d",
   "crystal",
+  "zig",
+  "odin",
+  "v",
 ];
 
 /** The files a language's block is made of: JSX and TSX also take JavaScript's and TypeScript's. */

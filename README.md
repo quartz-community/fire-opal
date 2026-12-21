@@ -85,8 +85,8 @@ them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as 
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
 tokens: JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++,
 Objective-C, GLSL, HLSL, Arduino, Go, Rust, Ruby, PHP, Lua, Apex, Solidity, Groovy, Gradle,
-Vala, D, Crystal, Nix, HCL, SQL, Bash (and shell sessions), PowerShell, R, Julia, OCaml and F#; the
-others are unchanged in rich mode.
+Vala, D, Crystal, Nix, HCL, SQL, Bash (and shell sessions), PowerShell, R, Julia, OCaml, F#, Zig,
+Odin and V; the others are unchanged in rich mode.
 
 JavaScript, TypeScript, JSX and TSX:
 
@@ -499,6 +499,26 @@ call when it is lowercase, a type before a declared name when capitalised (`Stri
 Groovy keywords Prism leaves plain (`return`, `for`, `int`) are never calls. Crystal takes Ruby's
 refiner (Ruby's rows apply) with its types after `:` (`def f(a : Int32) : Bool`), its procs
 (`->(n : Int32) { n }`, not proc types `A -> B` or method pointers `->obj.m`) and its macros.
+
+Zig, Odin and V (Prism already has Zig's types where it writes them, `x: T`, `) T {`; V's builtin
+types and declared names; Odin's calls and `name :: proc` only):
+
+| What                                                                                             | Token             | Colour            |
+| ------------------------------------------------------------------------------------------------ | ----------------- | ----------------- |
+| types: Odin's and V's in declarations, signatures, `[]T`, `map[K]V`, `^T`/`&T`, `T{…}`, casts    | `class-name`      | `--code-function` |
+| `x.y`, `.red` (an enum literal), Zig's `error.Oops`, that aren't called                          | `property-access` | `--code-function` |
+| parameters (Odin's named results, V's receivers, Zig's captures `\|x\|`), Odin's named arguments | `parameter`       | `--code-property` |
+| parameters' uses in their function's body                                                        | `parameter`       | `--code-property` |
+| struct and union fields, enum values, initializers' keys (`.{ .x = 1 }`, `T{x = 1}`, `T{x: 1}`)  | `property`        | `--code-property` |
+
+Zig and V forbid shadowing, so a parameter's name is its use wherever it is visible: in Zig its
+function's body and the containers nested there (a generic's `T`), a capture's in the block or
+expression after it; in V its function's body, and a closure's own and captured (`fn [x] () {}`)
+names. Odin's procedures see no names around them; there a declaration (`x := x`, `x: T`) hides a
+parameter after its statement, an `if`/`for`/`switch` header's names last to the end of its
+`else`s. The object before `.` (a variable or a package: `std.mem`, `fmt.println`), constants
+(`N :: 5`: a value or a type), V's `match` arms (types or values) and map literals' keys, the ORM's
+`sql db {…}`, labels, attributes (`@(private)`, `@[json: 'x']`) and imports stay plain.
 
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });
