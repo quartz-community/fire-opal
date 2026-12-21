@@ -18,7 +18,10 @@ const GAPS = Number(process.env.GAPS ?? 25);
 const CORPUS: Record<string, string> = { html: "markup" };
 /** Shiki languages a language's code embeds (Markdown's fences: those Opal has scopes for). */
 const EMBEDS: Record<string, string[]> = {
-  markdown: ["javascript", "python", "go", "json", "css", "yaml", "html"],
+  markdown: [
+    ...["javascript", "typescript", "tsx", "jsx", "python", "go", "java", "csharp", "kotlin"],
+    ...["json", "css", "yaml", "html", "c", "cpp", "rust", "swift", "php", "ruby", "bash", "sql"],
+  ],
 };
 const hl = await shiki.createHighlighter({
   themes: THEMES,

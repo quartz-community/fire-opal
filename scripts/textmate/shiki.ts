@@ -1,36 +1,19 @@
-// Dev-only: loads Shiki (and its TextMate theme matcher) from the dev-mode workspace's pnpm store,
-// or from SHIKI_DIR. Never imported by src/.
-import fs from "node:fs";
+// Dev-only: loads Shiki (and its TextMate theme matcher). Never imported by src/.
+import { createRequire } from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-function findStore(): string {
-  let dir = import.meta.dirname;
-  for (let i = 0; i < 8; i++) {
-    const store = path.join(dir, "node_modules/.pnpm");
-    if (fs.existsSync(store) && fs.readdirSync(store).some((d) => d.startsWith("shiki@")))
-      return store;
-    dir = path.dirname(dir);
-  }
-  throw new Error("no Shiki: set SHIKI_DIR to a shiki package directory");
-}
+const require = createRequire(import.meta.url);
 
-const store = process.env.SHIKI_DIR ? undefined : findStore();
-const pick = (prefix: string, sub: string) => {
-  const d = fs
-    .readdirSync(store!)
-    .filter((x) => x.startsWith(prefix))
-    .sort()
-    .pop()!;
-  return path.join(store!, d, "node_modules", sub);
-};
-const shikiDir = process.env.SHIKI_DIR ?? pick("shiki@", "shiki");
-const tmDir = store ? pick("@shikijs+vscode-textmate@", "@shikijs/vscode-textmate") : undefined;
+// Shiki is a pinned devDependency (package.json); SHIKI_DIR points at another shiki package to
+// compare against (e.g. a newer release before updating the pin).
+const shikiDir = process.env.SHIKI_DIR ?? path.dirname(require.resolve("shiki/package.json"));
+const tmEntry = createRequire(path.join(shikiDir, "package.json")).resolve(
+  "@shikijs/vscode-textmate",
+);
 
 export const shiki = await import(pathToFileURL(path.join(shikiDir, "dist/index.mjs")).href);
-export const textmate = tmDir
-  ? await import(pathToFileURL(path.join(tmDir, "dist/index.js")).href)
-  : undefined;
+export const textmate = await import(pathToFileURL(tmEntry).href);
 
 export const THEMES = (
   process.env.THEMES ?? "github-dark,one-dark-pro,dracula,catppuccin-mocha,vitesse-dark,nord"
