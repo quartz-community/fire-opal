@@ -102,7 +102,9 @@ function kind(node: Node): [string, Array<string | null>] {
     return ["class field", P];
   // a parameter's use: the property colour (as its declaration); any other name (a variable): no
   // colour, or the property colour
-  if (resolvesToParameter(node)) return ["parameter use", P];
+  const use = resolvesToParameter(node);
+  if (use === 1) return ["parameter use", P];
+  if (use === 2) return ["parameter use in a nested function", P];
   return ["other", [null, "property"]];
 }
 
@@ -251,19 +253,24 @@ function infoOf(s: Node): ScopeInfo {
   return info;
 }
 
-/** Whether a name (not a declaration) refers to a function's or lambda's parameter. */
-function resolvesToParameter(node: Node): boolean {
+/**
+ * Whether a name (not a declaration) refers to a function's or lambda's parameter: 0 no, 1 yes,
+ * 2 yes, from a `def` or `class` body nested in that function (a closure's use).
+ */
+function resolvesToParameter(node: Node): 0 | 1 | 2 {
   const name = node.text;
   let fromFunction = false;
+  let nested = false;
   for (let s = scopeOf(node); s; s = scopeOf(s)) {
     if (s.type === "class_definition" && fromFunction) continue;
     const info = infoOf(s);
-    if (info.declared.has(name)) return false;
-    if (info.params.has(name)) return true;
-    if (info.bound.has(name)) return false;
+    if (info.declared.has(name)) return 0;
+    if (info.params.has(name)) return nested ? 2 : 1;
+    if (info.bound.has(name)) return 0;
     if (s.type !== "class_definition") fromFunction = true;
+    if (s.type === "function_definition" || s.type === "class_definition") nested = true;
   }
-  return false;
+  return 0;
 }
 
 let parse: ((code: string) => Label[]) | undefined;
@@ -317,6 +324,7 @@ const language: OracleLanguage = {
     "parameter decl",
     "keyword argument",
     "parameter use",
+    "parameter use in a nested function",
     "import",
     "in f-string",
     "class pattern",
