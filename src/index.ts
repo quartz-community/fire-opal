@@ -1,6 +1,5 @@
 // Fire Opal: TextMate grammars (Shiki's scopes, exactly) run in JavaScript, coloured by VS Code /
-// Shiki themes; grammars load on demand (`loadLanguages`). The Prism mode (Obsidian's tokens) is
-// `fire-opal/prism`.
+// Shiki themes; grammars load on demand (`loadLanguages`). The default export is the rehype plugin.
 export {
   compileTheme,
   FontStyle,
@@ -17,3 +16,4 @@ export {
   themedHast,
   type ThemeRule,
 } from "./textmate/index";
+export { default, rehypeFireOpal, type RehypeFireOpalOptions } from "./rehype";
