@@ -64,10 +64,11 @@
   "scope": "source.ada",
   "display": "Ada",
   "bundled": true,
-  "rules": 324,
-  "regexes": 201,
-  "bytes": 66559,
-  "gzip": 7947
+  "own": true,
+  "rules": 115,
+  "regexes": 67,
+  "bytes": 47717,
+  "gzip": 4308
  },
  "asciidoc": {
   "scope": "text.asciidoc",
@@ -3190,10 +3191,11 @@
    "source.lua"
   ],
   "bundled": true,
-  "rules": 106,
-  "regexes": 102,
-  "bytes": 49703,
-  "gzip": 6370
+  "own": true,
+  "rules": 44,
+  "regexes": 35,
+  "bytes": 18080,
+  "gzip": 3241
  },
  "nim": {
   "scope": "source.nim",
