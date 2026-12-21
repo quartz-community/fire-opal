@@ -4,12 +4,13 @@
 import type { Element, ElementContent } from "hast";
 import { grammarFor, tokenizerFor } from "../languages";
 import { Emitter, type ScopedToken, type Scoper } from "./emit";
+import { bash } from "./bash";
 import { javascript } from "./javascript";
 import { go } from "./go";
 import { php } from "./php";
 import { python } from "./python";
 import { ruby } from "./ruby";
-import { segments } from "./segments";
+import { segments, TOKEN } from "./segments";
 import { Theme, type Style, type TextmateTheme } from "./theme";
 
 export { type ScopedToken } from "./emit";
@@ -21,7 +22,15 @@ const SCOPERS: Record<string, { root: string; scoper: Scoper }> = {
   go: { root: "source.go", scoper: go },
   php: { root: "source.php", scoper: php },
   ruby: { root: "source.ruby", scoper: ruby },
+  bash: { root: "source.shell", scoper: bash },
 };
+
+/**
+ * Scopers that read the code's text alone: their grammars (PHP, Ruby, shell) are line lexers whose
+ * reading Opal's tokens don't add to (PHP's grammar even reads HTML around `<?php` as PHP), so these
+ * skip the rich tokenizer.
+ */
+const FROM_TEXT: ReadonlySet<string> = new Set(["php", "ruby", "bash"]);
 
 /** Fence names (aliases included) to the scoper's language. */
 const NAMES: Record<string, string> = {
@@ -33,6 +42,11 @@ const NAMES: Record<string, string> = {
   php: "php",
   ruby: "ruby",
   rb: "ruby",
+  bash: "bash",
+  sh: "bash",
+  shell: "bash",
+  zsh: "bash",
+  shellscript: "bash",
 };
 
 /** Languages with TextMate scopes, by any fence name. */
@@ -47,8 +61,14 @@ export function hasScopes(name: string): boolean {
 export function scopeTokenizerFor(name: string): ((text: string) => ScopedToken[]) | undefined {
   const id = Object.hasOwn(NAMES, name.toLowerCase()) ? NAMES[name.toLowerCase()]! : undefined;
   if (id === undefined || !grammarFor(id)) return undefined;
-  const rich = tokenizerFor(id, { tokens: "rich" })!;
   const { root, scoper } = SCOPERS[id]!;
+  if (FROM_TEXT.has(id))
+    return (text) => {
+      const out = new Emitter(root);
+      scoper([{ kind: TOKEN, text, type: "", cls: "", outer: "" }], out);
+      return out.tokens;
+    };
+  const rich = tokenizerFor(id, { tokens: "rich" })!;
   return (text) => {
     const out = new Emitter(root);
     scoper(segments(rich(text)), out);

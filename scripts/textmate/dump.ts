@@ -58,12 +58,13 @@ for (const file of files) {
     const mineAt: string[] = new Array(code.length).fill("");
     let pos = 0;
     for (const t of scopeTokenizerFor(lang)!(code)) {
-      mineAt.fill(t.scopes.split(" ").slice(1).join(" "), pos, pos + t.content.length);
+      mineAt.fill(t.scopes, pos, pos + t.content.length);
       pos += t.content.length;
     }
     const bad: string[] = new Array(code.length).fill("");
     if (what === "diff")
-      for (let k = 0; k < code.length; k++) bad[k] = shikiAt[k] !== mineAt[k] ? "scopes" : "";
+      for (let k = 0; k < code.length; k++)
+        bad[k] = shikiAt[k] !== mineAt[k]!.split(" ").slice(1).join(" ") ? "scopes" : "";
     else
       for (const name of themes) {
         const th = compiled.get(name)!;
@@ -77,10 +78,7 @@ for (const file of files) {
               tk.offset + tk.content.length,
             );
         for (let k = 0; k < code.length; k++)
-          if (
-            !/\s/.test(code[k]!) &&
-            th.resolve("source." + lang + " " + mineAt[k]!).color !== want[k]
-          )
+          if (!/\s/.test(code[k]!) && th.resolve(mineAt[k]!).color !== want[k])
             bad[k] += name + " ";
       }
     let k = 0;
@@ -95,11 +93,12 @@ for (const file of files) {
         j++;
       if (bad[k] && code.slice(k, j).trim() && shown < LIMIT) {
         const line = code.slice(0, k).split("\n").length;
-        const text = `${shikiAt[k]}  <-  ${mineAt[k]}`;
+        const mine = mineAt[k]!.split(" ").slice(1).join(" ");
+        const text = `${shikiAt[k]}  <-  ${mine}`;
         if (!filter || filter.test(text)) {
           shown++;
           console.log(
-            `${file ? file.split("/").slice(-2).join("/") + ":" : ""}${line}: ${JSON.stringify(code.slice(k, j))} [${bad[k]!.trim()}]\n   shiki: ${shikiAt[k]}\n   mine:  ${mineAt[k]}\n   line:  ${JSON.stringify(code.split("\n")[line - 1]!.slice(0, 160))}`,
+            `${file ? file.split("/").slice(-2).join("/") + ":" : ""}${line}: ${JSON.stringify(code.slice(k, j))} [${bad[k]!.trim()}]\n   shiki: ${shikiAt[k]}\n   mine:  ${mine}\n   line:  ${JSON.stringify(code.split("\n")[line - 1]!.slice(0, 160))}`,
           );
         }
       }
