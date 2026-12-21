@@ -1,0 +1,44 @@
+enum Color { red, Green }
+    Color:class-name  red:property  Green:property
+alias Sides = uint;
+    Sides:class-name
+struct Point {
+    Point:class-name
+    int x, y;
+    x:property  y:property
+    Point add(Point o) const pure nothrow @safe {
+    Point:class-name  Point:class-name  o:parameter
+        return Point(x + o.x, y + o.y);
+    o:parameter  x:property-access  o:parameter  y:property-access
+class Shape : Base, Drawable {
+    Base:class-name  Drawable:class-name
+    private double area_;
+    area_:property
+    this(double a) { area_ = a; }
+    a:parameter  a:parameter
+    override string name() const { return typeid(this).name; }
+    name:property-access
+struct Stack(T) {
+    T:class-name
+    T[] items;
+    T:class-name  items:property
+    void push(T item) { items ~= item; }
+    T:class-name  item:parameter  item:parameter
+T max(T)(T a, T b) if (isNumeric!T) {
+    T:class-name  T:class-name  T:class-name  a:parameter  T:class-name  b:parameter  isNumeric:function
+    return a > b ? a : b;
+    a:parameter  b:parameter  a:parameter  b:parameter
+void main(string[] args) {
+    args:parameter
+    foreach (i, arg; args) writeln(i, arg.length);
+    args:parameter  length:property-access
+    auto sq = (int x) => x * x;
+    x:parameter  x:parameter  x:parameter
+    int[] xs = [1, 2, 3].map!(a => a * 2).array;
+    map:function  a:parameter  a:parameter  array:property-access
+    s.name.writeln;
+    name:property-access  writeln:property-access
+    auto n = cast(Sides) xs.length;
+    Sides:class-name  length:property-access
+    to!string(n).writeln;
+    to:function  writeln:property-access

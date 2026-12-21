@@ -1,6 +1,6 @@
-// Rich tokens for C-like languages (Java, C#, Kotlin, Swift, Dart, Scala; later C and C++): one
-// classifier, driven by a `CLike` dialect of keyword sets and switches, for what their Prism
-// grammars leave as plain text:
+// Rich tokens for C-like languages (Java, C#, Kotlin, Swift, Dart, Scala, Apex, Solidity, Groovy,
+// Gradle, Vala, D; C and C++ have c.ts): one classifier, driven by a `CLike` dialect of keyword
+// sets and switches, for what their Prism grammars leave as plain text:
 //
 //   obj.field, obj?.field            field: property-access (as JavaScript's `.x`)
 //   f (x), obj.m(x)                  f, m: function (where Prism misses one: a space, beyond ASCII)
@@ -140,7 +140,7 @@ export interface CLike {
   cascades?: boolean;
   /** `int? x`: a nullable type before a declared name (Dart). */
   nullable?: boolean;
-  /** Words Prism leaves plain that are modifiers (Dart's `required`, `late`; 8 letters at most). */
+  /** Words Prism leaves plain that are modifiers (Dart's `required`, `late`; 9 letters at most). */
   wordModifiers?: ReadonlySet<string>;
   /** `int f(`, `int get x`: a name before a function's name (Prism's `function`) or `get` is a type (Dart). */
   returnTypes?: boolean;
@@ -217,6 +217,53 @@ export interface CLike {
    * label binds with `let` or `var`: then they are its variables, hiding parameters (Swift).
    */
   expressionPatterns?: boolean;
+  /** `List<Id>`, `Map<Id, T>.class`: a type keyword's `<…>` holds types (Apex's, Prism's operators). */
+  keywordGenerics?: boolean;
+  /** The token type of built-in types' names (Solidity's `builtin`: `uint256`, `address`): a name after one is declared. */
+  typeTokens?: string;
+  /**
+   * Solidity's declarations: modifiers between a type and its name (`T public x`, `S memory s`),
+   * array types (`T[] memory a`, `T[2][] b`) and qualified types (`L.T memory c`) before a name;
+   * names between a function's parameters and its body are its modifiers' (`) public onlyOwner {`).
+   */
+  postModifiers?: boolean;
+  /** Words Prism leaves plain that start a declaration with parameters (Solidity's `error E(uint a)`). */
+  wordHeaders?: ReadonlySet<string>;
+  /** Words Prism leaves plain whose `(…)`, or their name's, hold parameters (Solidity's `catch (bytes r)`, `catch Error(string r)`). */
+  wordParams?: ReadonlySet<string>;
+  /** Keywords whose `(…)` is a type (Solidity's `mapping(address => T)`): its names are types. */
+  typeCalls?: ReadonlySet<string>;
+  /**
+   * `S({a: 1})`, `x.call{value: v}(…)`, `new C{salt: s}()`: braces of named values, whose names
+   * before a `:` are `property` (Solidity).
+   */
+  structArguments?: boolean;
+  /**
+   * `println x`, `apply plugin: 'java'`, `obj.method arg`: a call without parentheses at a
+   * statement's start (Groovy): a lowercase name and an argument on its line (`T x` with a capital
+   * letter declares); the keywords given are command names too (Gradle's `apply`). Its `name:`
+   * arguments are `parameter` (with `labelArguments`).
+   */
+  commandCalls?: ReadonlySet<string>;
+  /**
+   * Words Prism leaves plain that are keywords (Gradle's `return`, `for`, `new`; 12 letters at
+   * most): never a name; `class`, `interface`, `trait`, `enum` start a type's declaration.
+   */
+  reservedWords?: ReadonlySet<string>;
+  /**
+   * `List<T> x`, `Map<K, V>[] f(`: a capitalised type whose type arguments are Prism's operators,
+   * before a declared name or a method's (Vala; Groovy's `commandCalls` have it too).
+   */
+  operatorGenerics?: boolean;
+  /** `class A : B, C {`: a type's supertypes after `:` (Vala). */
+  colonHeritage?: boolean;
+  /**
+   * `T f(T)(T a)`, `struct S(T) {`: a template's parameters before a function's or after a type's
+   * name are types; `this(int a)` in a class body is a constructor's (D).
+   */
+  templateParams?: boolean;
+  /** `to!string(x)`, `map!(f)`: a name before `!` is a template's instance, `function` (D). */
+  bangTemplates?: boolean;
 }
 
 /** `typeModifiers`' default: keywords in a Kotlin type. */
@@ -315,6 +362,8 @@ interface Frame {
   fn: boolean;
   /** `initializerParameters`: the class whose parameters it binds (its header) or waits with (0 none). */
   classId: number;
+  /** In a command call's arguments (`commandCalls`): `name:` is a named argument. */
+  command: boolean;
 }
 
 // ---- Parameter uses (`parameterUses`)
@@ -377,6 +426,7 @@ function frame(role: Role, close: number, type = Type.None): Frame {
     inits: null,
     fn: false,
     classId: 0,
+    command: false,
   };
 }
 
@@ -506,6 +556,19 @@ function complete(d: CLike): CLike {
     recordTypes: d.recordTypes,
     caseGuards: d.caseGuards,
     expressionPatterns: d.expressionPatterns,
+    keywordGenerics: d.keywordGenerics,
+    typeTokens: d.typeTokens,
+    postModifiers: d.postModifiers,
+    wordHeaders: d.wordHeaders,
+    wordParams: d.wordParams,
+    commandCalls: d.commandCalls,
+    reservedWords: d.reservedWords,
+    operatorGenerics: d.operatorGenerics,
+    colonHeritage: d.colonHeritage,
+    templateParams: d.templateParams,
+    bangTemplates: d.bangTemplates,
+    typeCalls: d.typeCalls,
+    structArguments: d.structArguments,
   } satisfies Record<keyof CLike, unknown>;
 }
 
@@ -524,7 +587,12 @@ const isOp = (u: Unit | undefined, text: string): boolean =>
  * (names, `.`, `,`, `?`, `*`, nested `<…>`, `in`/`out`; with `params`, also `:` bounds and
  * `reified`), within `SCAN` units; -1 otherwise (`a < b && c > d` is a comparison).
  */
-export function angleClose(units: Unit[], i: number, params: boolean): number {
+export function angleClose(
+  units: Unit[],
+  i: number,
+  params: boolean,
+  types?: ReadonlySet<string>,
+): number {
   let depth = 0;
   const n = units.length;
   for (let k = i; k < n && k < i + SCAN; k++) {
@@ -541,7 +609,12 @@ export function angleClose(units: Unit[], i: number, params: boolean): number {
       t === "*" ||
       (params && t === ":") ||
       (u.kind === TOKEN &&
-        ((u.type === "keyword" && (t === "in" || t === "out" || (params && t === "reified"))) ||
+        ((u.type === "keyword" &&
+          (t === "in" ||
+            t === "out" ||
+            (params && t === "reified") ||
+            // (Vala's `f<string> (`)
+            (types !== undefined && types.has(t)))) ||
           u.type === "class-name" ||
           u.type === "annotation"))
     ))
@@ -555,7 +628,13 @@ export function angleClose(units: Unit[], i: number, params: boolean): number {
  * With another arrow (Swift's `in`), also a capture list, a return type and `_`:
  * `{ [weak self] (a: T, _) -> R in`.
  */
-function braceLambdaAt(units: Unit[], partner: Int32Array, i: number, arrow?: string): boolean {
+function braceLambdaAt(
+  units: Unit[],
+  partner: Int32Array,
+  i: number,
+  arrow?: string,
+  types?: ReadonlySet<string>,
+): boolean {
   const close = partner[i]!;
   let depth = 0;
   for (let k = i + 1; k < units.length && k < i + SCAN && k !== close; k++) {
@@ -584,6 +663,19 @@ function braceLambdaAt(units: Unit[], partner: Int32Array, i: number, arrow?: st
       continue;
     }
     if (t === "->") return depth === 0 && k > i + 1;
+    // (Groovy's typed `{ int a, String[] b ->`)
+    if (
+      types !== undefined &&
+      ((u.type === "keyword" && (types.has(t) || t === "null")) ||
+        t === "[" ||
+        t === "]" ||
+        // (default values: `{ a, b = 0 ->`, `{ i, j = i + 1 ->`)
+        (u.type === "operator" && t !== "->") ||
+        u.type === "number" ||
+        u.type === "string" ||
+        u.type === "boolean")
+    )
+      continue;
     if (t === "(" || t === "<") depth++;
     else if (t === ")" || t === ">") depth--;
     else if (!(t === "," || t === ":" || t === "." || t === "?")) return false;
@@ -684,6 +776,8 @@ function classify(
   let typeUntil = -1;
   /** The last infix method's name (`infix`: `1 to n`): the name after it is an operand. */
   let infixAt = -1;
+  /** The `)` of the last template's parameters (`templateParams`): a function's `(` follows. */
+  let templateEnd = -1;
 
   /** A unit that ends a type, so that a name after it is declared (`int`, `T`, `T[]`, `T...`). */
   const typeEnd = (k: number, depth = 0): boolean => {
@@ -693,9 +787,21 @@ function classify(
     if (u.kind !== TOKEN) return false;
     const t = u.type;
     if (t === "class-name" || t === "generics" || t === "return-type") return true;
-    if (t === "keyword") return d.typeKeywords.has(u.text);
+    if (t === "keyword")
+      return (
+        d.typeKeywords.has(u.text) ||
+        // `S memory s` (`postModifiers`)
+        (d.postModifiers === true &&
+          d.modifiers.has(u.text) &&
+          depth < 4 &&
+          typeEnd(k - 1, depth + 1))
+      );
+    if (t === d.typeTokens) return true;
     // `Future<(int, int)>` (`recordTypes`: the closing operator is flagged)
     if (t === "operator" && u.flag) return true;
+    // D's `T*`
+    if (d.templateParams === true && t === "operator" && u.text === "*")
+      return depth < 4 && typeEnd(k - 1, depth + 1);
     // `T?` (`nullable`)
     if (d.nullable && t === "operator" && u.text === "?")
       return depth < 4 && typeEnd(k - 1, depth + 1);
@@ -706,12 +812,18 @@ function classify(
         return (
           o >= 0 &&
           depth < 4 &&
-          (o === k - 1 || isPunct(units[k - 1], ",")) &&
+          // (Solidity's `T[2]`)
+          (o === k - 1 || isPunct(units[k - 1], ",") || d.postModifiers === true) &&
           typeEnd(o - 1, depth + 1)
         );
       }
       // `T...`
       if (u.text === ".") return isText(units[k - 1], ".") && isText(units[k - 2], ".");
+      // `mapping(K => V)` (`typeCalls`)
+      if (u.text === ")" && d.typeCalls !== undefined) {
+        const o = partner[k]!;
+        if (o > 0 && typeCall(units[o - 1])) return true;
+      }
       // `Function(int)` (`functionTypes`)
       if (u.text === ")" && d.functionTypes === true) {
         const o = partner[k]!;
@@ -760,6 +872,13 @@ function classify(
       (w.text === "if" || w.text === "while" || w.text === "for")
     );
   };
+  /** A keyword, or a word Prism leaves plain, whose `(…)` is a type (`typeCalls`: `mapping(`, `type(`). */
+  const typeCall = (u: Unit | undefined): boolean =>
+    u !== undefined &&
+    d.typeCalls !== undefined &&
+    (u.kind === TOKEN
+      ? (u.type === "keyword" || u.type === "function") && d.typeCalls.has(u.text)
+      : u.kind === ID && u.end - u.offset <= 9 && isWordOf(u, host, d.typeCalls));
   /** Whether a unit at a line's start continues the line before (`.x`, `?: y`, `&& z`). */
   const continues = (u: Unit): boolean => {
     if (u.kind === ID) return false;
@@ -783,6 +902,8 @@ function classify(
   const declares = (i: number): boolean => {
     const next = units[i + 1];
     if (next === undefined) return true;
+    // (Groovy's `String name` at a line's end)
+    if (next.nl && d.lineStatements && !postfix) return true;
     if (next.kind === ID) return false;
     const t = next.text;
     return (
@@ -797,7 +918,10 @@ function classify(
 
   /** A keyword between a function's parameters and its body (`bodyKeywords`: Dart's `async`). */
   const bodyKeyword = (k: number): boolean =>
-    d.bodyKeywords !== undefined && isKeyword(units[k]) && d.bodyKeywords.has(units[k]!.text);
+    d.bodyKeywords !== undefined &&
+    ((isKeyword(units[k]) && d.bodyKeywords.has(units[k]!.text)) ||
+      // (D's `) @safe {`, `) in {`)
+      (d.templateParams === true && (units[k]?.type === d.annotation || isOp(units[k], "in"))));
 
   /** `int? x` (`nullable`): a type, `?` and a declared name (`=`, `;`, `,` or a bracket after it). */
   const nullableName = (i: number): boolean => {
@@ -854,6 +978,148 @@ function classify(
       t === "symbol" ||
       t === "triple-quoted-string" ||
       t === "string-interpolation"
+    );
+  };
+
+  /**
+   * `public x`, `memory s`, `public immutable x` at `k` (`postModifiers`): modifiers, then a name
+   * (within 4 units).
+   */
+  const postModifier = (k: number): boolean => {
+    if (d.postModifiers !== true) return false;
+    for (let m = k; m < n && m < k + 4; m++) {
+      const u = units[m]!;
+      if (u.kind === TOKEN && u.type === "keyword" && d.modifiers.has(u.text)) continue;
+      if (
+        u.kind === ID &&
+        d.wordModifiers !== undefined &&
+        u.end - u.offset <= 9 &&
+        isWordOf(u, host, d.wordModifiers)
+      )
+        continue;
+      return m > k && u.kind === ID;
+    }
+    return false;
+  };
+
+  /**
+   * A declared name from `k`, after a type (`postModifiers`): `x`, `public x`, `[] memory x`,
+   * `[2][] x` (array brackets nested at most 4 deep).
+   */
+  const declaredAfter = (k: number, depth = 0): boolean => {
+    const u = units[k];
+    if (u === undefined) return false;
+    if (u.kind === ID) return true;
+    if (isPunct(u, "[")) {
+      const c = partner[k]!;
+      return c > k && depth < 4 && declaredAfter(c + 1, depth + 1);
+    }
+    return postModifier(k);
+  };
+  /** `T public x`, `T[] memory a`, `L.T memory c` at `i` (`postModifiers`): a type before a declared name. */
+  const typeBeforeName = (i: number): boolean => {
+    if (d.postModifiers !== true) return false;
+    const next = units[i + 1];
+    if (next === undefined || next.kind === ID) return false;
+    if (isText(next, "."))
+      return units[i + 2]?.kind === ID && !isText(units[i - 1], ".") && declaredAfter(i + 3);
+    return declaredAfter(i + 1);
+  };
+
+  /** `T[] x`, `T[][] x` at `i` (`commandCalls`: Prism leaves Groovy's types plain): an array type before a name. */
+  const arrayBeforeName = (i: number): boolean => {
+    if (d.commandCalls === undefined && d.operatorGenerics !== true) return false;
+    const k = arrayEnd(i + 1);
+    return k > i + 1 && units[k]?.kind === ID;
+  };
+  /** The unit after `[]`s from `k` (at most 4). */
+  const arrayEnd = (k: number): number => {
+    for (let m = 0; m < 4 && isPunct(units[k], "[") && partner[k] === k + 1; m++) k += 2;
+    return k;
+  };
+  /**
+   * `List<Map<K, V>> x`, `Point[] f(`, `String f(` at `i` (`commandCalls`): a capitalised type,
+   * its type arguments (Prism's operators; `>>` closes two) and `[]`s, before a declared name or a
+   * method's: the index of the type arguments' last unit (`i` without them); -1 otherwise.
+   */
+  const groovyType = (i: number): number => {
+    const u = units[i]!;
+    if (
+      (d.commandCalls === undefined && d.operatorGenerics !== true) ||
+      !(
+        capital(u) ||
+        // (Gradle's `int`, `void`: words in Prism's Gradle)
+        (d.reservedWords !== undefined &&
+          u.end - u.offset <= 7 &&
+          isWordOf(u, host, d.typeKeywords))
+      )
+    )
+      return -1;
+    // (`GLib.List<T>`: a qualified type's capitalised parts)
+    let head = i;
+    for (let m = 0; m < 4 && isText(units[head + 1], ".") && units[head + 2]?.kind === ID; m++) {
+      if (!capital(units[head + 2]!)) return -1;
+      head += 2;
+    }
+    let end = head;
+    if (isOp(units[head + 1], "<")) {
+      let depth = 0;
+      end = -1;
+      for (let k = head + 1; k < n && k < head + SCAN; k++) {
+        const u = units[k]!;
+        if (u.kind === ID) continue;
+        const t = u.text;
+        if (t === "<" && u.type === "operator") depth++;
+        else if (u.type === "operator" && closers(t) > 0) {
+          depth -= closers(t);
+          if (depth <= 0) {
+            if (depth === 0) end = k;
+            break;
+          }
+        } else if (!(
+          t === "," ||
+          t === "." ||
+          t === "?" ||
+          u.type === "class-name" ||
+          // (Vala's `List<weak T>`, `Map<string, int>`; Groovy's `<T extends A>`)
+          u.type === "keyword"
+        ))
+          break;
+      }
+      if (end < 0) return -1;
+    }
+    // (Vala's `T? x`, `T* p`, `T*[] a`)
+    let q = end + 1;
+    for (let m = 0; m < 2 && (isOp(units[q], "?") || isOp(units[q], "*")); m++) q++;
+    const k = arrayEnd(q);
+    const a = units[k];
+    if (a === undefined || a.nl) return -1;
+    if (a.kind === ID) return end > i || k > end + 1 ? Math.max(end, k - 1) : -1;
+    return a.type === "function" && isPunct(units[k + 1], "(") ? end : -1;
+  };
+
+  /** A unit that starts a command call's argument (`commandCalls`): a name, a literal, `new`, ` [`. */
+  const commandArgument = (k: number): boolean => {
+    const u = units[k]!;
+    if (u.kind === ID) return true;
+    if (u.kind !== TOKEN) return false;
+    const t = u.type;
+    if (t === "keyword")
+      return (
+        u.text === "new" ||
+        u.text === "this" ||
+        u.text === "null" ||
+        u.text === "super" ||
+        d.commandCalls!.has(u.text)
+      );
+    if (t === "punctuation") return u.text === "[" && spaced(u);
+    return (
+      t === "string" ||
+      t === "interpolation-string" ||
+      t === "number" ||
+      t === "boolean" ||
+      t === "class-name" ||
+      (t === "function" && isPunct(units[k + 1], "("))
     );
   };
 
@@ -1050,7 +1316,11 @@ function classify(
       f.entries = false;
       f.cond = false;
       f.returns = false;
+      f.command = false;
       if (f.role === Role.Switch) f.label = true;
+      // (Groovy's enum constants end with their line: members follow)
+      if (f.role === Role.EnumBody && d.commandCalls !== undefined && !isPunct(prev, "{"))
+        f.role = Role.ClassBody;
       if (caseGuard === f) caseGuard = undefined;
       // (`if (c) a\n else b`: the expression goes on)
       if (uses && !isKeyword(u, "else")) release(f);
@@ -1069,7 +1339,10 @@ function classify(
             t === "{" ||
             t === "=>" ||
             (t === "->" && f.role === Role.Params && braced(f)))) ||
-        (k !== "" && !typeModifiers.has(k))
+        (k !== "" &&
+          !typeModifiers.has(k) &&
+          // (Apex's `implements A, System.Comparable`: a keyword qualifies a supertype)
+          !(f.type === Type.Heading && d.heritageKeywords !== undefined && isText(next, ".")))
       ) {
         f.type = Type.None;
         f.angle = 0;
@@ -1157,6 +1430,10 @@ function classify(
         // (`(x: Int) -> R`: a function type's parameter name)
         if (
           !(f.type === Type.Inherit && isText(next, ":") && !f.square) &&
+          // (`mapping(address owner => uint)`: a key's name, `typeCalls`)
+          !(f.flag && f.type === Type.Inherit && typeEnd(i - 1)) &&
+          // (Solidity's `using L for T global;`)
+          !(d.postModifiers === true && f.type === Type.Heading && typeEnd(i - 1)) &&
           !(d.packagePaths && isText(next, ".") && !capital(u)) &&
           // (`(int a, {bool b})`: a record's field names)
           !(
@@ -1196,6 +1473,7 @@ function classify(
       } else if (isPunct(u, "(") || isPunct(u, "[")) {
         const fr = frame(Role.Other, partner[i]!, Type.Inherit);
         fr.square = d.squareGenerics === true && t === "[";
+        fr.flag = typeCall(prev);
         stack.push(fr);
       } else if (isPunct(u, "{")) {
         stack.push(frame(Role.Block, partner[i]!));
@@ -1216,7 +1494,15 @@ function classify(
     else if (isPunct(u, "{")) brace(i, f, justClosed);
     else if (isPunct(u, "[")) {
       const close = partner[i]!;
-      if (units[i + 1]?.type === "attribute" && close >= 0) {
+      if (
+        close >= 0 &&
+        (units[i + 1]?.type === "attribute" ||
+          // Vala's `[CCode (cname = "x")]` before a member (Prism's `class-name`)
+          (d.colonHeritage === true &&
+            f.start &&
+            units[i + 1]?.type === "class-name" &&
+            (f.role === Role.ClassBody || f.role === Role.Block)))
+      ) {
         // a C# attribute `[A(…)]`, Prism's: the member or parameter starts after it
         prev2 = prev;
         prev = units[close]!;
@@ -1274,8 +1560,12 @@ function classify(
   function identifier(i: number, u: Unit, f: Frame, next: Unit | undefined): void {
     if (
       d.wordModifiers !== undefined &&
-      (next?.kind === ID || isKeyword(next) || next?.type === "class-name") &&
-      u.end - u.offset <= 8 &&
+      // (Solidity's are reserved words: `override {`)
+      (next?.kind === ID ||
+        isKeyword(next) ||
+        next?.type === "class-name" ||
+        d.postModifiers === true) &&
+      u.end - u.offset <= 9 &&
       isWordOf(u, host, d.wordModifiers)
     )
       return; // keeps the start
@@ -1292,7 +1582,44 @@ function classify(
       f.start = false;
       return;
     }
+    if (
+      (d.wordParams !== undefined || d.wordHeaders !== undefined || d.typeCalls !== undefined) &&
+      u.end - u.offset <= 9 &&
+      ((d.wordParams !== undefined && isWordOf(u, host, d.wordParams) && isPunct(next, "(")) ||
+        (d.wordParams !== undefined &&
+          isWordOf(u, host, d.wordParams) &&
+          isName(next) &&
+          isPunct(units[i + 2], "(")) ||
+        (d.wordHeaders !== undefined &&
+          f.start &&
+          isWordOf(u, host, d.wordHeaders) &&
+          isName(next)) ||
+        (isPunct(next, "(") && typeCall(u)))
+    ) {
+      // (Solidity's `catch (`, `catch Error(`, `error E(`: keywords Prism leaves plain; the start is kept)
+      u.flag = f.start;
+      return;
+    }
+    if (
+      d.reservedWords !== undefined &&
+      u.end - u.offset <= 12 &&
+      isWordOf(u, host, d.reservedWords)
+    ) {
+      // Gradle's `return x`, `for (…)`, `class A {`: a keyword Prism leaves plain
+      if (isWord(u, host, "class") || isWord(u, host, "interface") || isWord(u, host, "trait")) {
+        f.pending = Role.ClassBody;
+        f.typeName = true;
+      } else if (isWord(u, host, "enum")) {
+        f.pending = Role.EnumBody;
+        f.typeName = true;
+      }
+      f.start = false;
+      u.flag = false;
+      return;
+    }
     let cls: string | undefined;
+    /** Groovy's `List<T> x`, `String f(` (`commandCalls`). */
+    const gt = groovyType(i);
     const dotted =
       (isText(prev, ".") && !isText(prev2, ".")) ||
       isText(prev, "?.") ||
@@ -1303,6 +1630,8 @@ function classify(
         !isText(units[i - 3], "."));
     const call =
       (isPunct(next, "(") && !(d.lineStatements && next!.nl)) ||
+      // D's `to!string(x)`, `map!(f)`
+      (d.bangTemplates === true && isOp(next, "!") && !spaced(next!)) ||
       (d.trailingLambdas &&
         !f.cond &&
         isPunct(next, "{") &&
@@ -1324,6 +1653,10 @@ function classify(
       isWord(u, host, "type")
     ) {
       // Dart's `extension type X(int v)`: the name follows
+    } else if (f.typeName && isOp(next, "=") && !f.alias && d.templateParams === true) {
+      // D's `enum x = 1`: a constant
+      f.typeName = false;
+      f.pending = undefined;
     } else if (f.typeName) {
       // `class X`, `class X<T>`
       cls = "class-name";
@@ -1402,6 +1735,14 @@ function classify(
         declare(u, f, false);
         (f.inits ??= []).push(nameOf(u, host));
       }
+    } else if (
+      d.postModifiers === true &&
+      f.role === Role.Params &&
+      f.state === 0 &&
+      (dotted ? !isText(prev2, ")") : !typeEnd(i - 1))
+    ) {
+      // Solidity's `(IERC20 t)`, `returns (T[] memory, L.T)`: a name with no type before it is a type
+      cls = "class-name";
     } else if (f.role === Role.Params && f.state === 0 && !dotted) {
       if (postfix) {
         if (
@@ -1436,7 +1777,12 @@ function classify(
         isText(next, ",") ||
         isOp(next, "=") ||
         i + 1 === f.close ||
-        (isPunct(next, "[") && isPunct(units[i + 2], "]")) ||
+        (isPunct(next, "[") &&
+          isPunct(units[i + 2], "]") &&
+          !typeBeforeName(i) &&
+          !arrayBeforeName(i)) ||
+        // (Groovy's `{ a, b -> }`)
+        (d.braceLambdas && isText(next, "->") && braced(f)) ||
         // (Dart's old default `{bool b: false}`)
         (d.optionalParams === true && isText(next, ":") && braced(f))
       ) {
@@ -1452,6 +1798,9 @@ function classify(
         nullableName(i) ||
         (d.returnTypes && typeBefore(i)) ||
         genericHead(i) ||
+        typeBeforeName(i) ||
+        arrayBeforeName(i) ||
+        gt >= 0 ||
         // Dart's `A(int this.x, T super.y)`
         (d.thisParams === true &&
           (isKeyword(next, "this") || isKeyword(next, "super")) &&
@@ -1477,8 +1826,12 @@ function classify(
       infixAt = i;
     } else if (
       d.labelArguments &&
-      f.role === Role.Call &&
-      f.state === 0 &&
+      ((f.role === Role.Call && f.state === 0) ||
+        // Groovy's `apply plugin: 'java'`, `f a, key: v`
+        (f.command &&
+          (isText(prev, ",") ||
+            prev?.cls === "function" ||
+            (isKeyword(prev) && d.commandCalls!.has(prev!.text))))) &&
       !dotted &&
       isText(next, ":")
     ) {
@@ -1493,6 +1846,51 @@ function classify(
     ) {
       // Dart's `get x =>`, `get x {`: a getter (`set x(`: a setter's call colour)
       cls = "property";
+    } else if (
+      d.postModifiers === true &&
+      f.waiting &&
+      !dotted &&
+      !call &&
+      (isPunct(next, "{") || isText(next, ";") || next?.kind === ID || isKeyword(next))
+    ) {
+      // `) public onlyOwner {`: a modifier's invocation
+      cls = "function";
+    } else if (
+      d.commandCalls !== undefined &&
+      !call &&
+      f.role === Role.Block &&
+      (start || (dotted && prev2 !== undefined && prev2.kind === ID && prev2.flag)) &&
+      next !== undefined &&
+      !next.nl &&
+      commandArgument(i + 1) &&
+      !(gt >= 0 && !dotted) &&
+      // (Gradle's `int x`: Prism's Groovy keywords are plain)
+      !(
+        d.reservedWords !== undefined &&
+        u.end - u.offset <= 7 &&
+        isWordOf(u, host, d.typeKeywords)
+      ) &&
+      !(next.kind === ID && ((capital(u) && !dotted) || isOp(units[i + 2], "=")))
+    ) {
+      // Groovy's `println x`, `obj.method arg`: a command call
+      cls = "function";
+      f.command = true;
+    } else if (
+      f.command &&
+      !dotted &&
+      !u.nl &&
+      prev !== undefined &&
+      prev.kind === TOKEN &&
+      (prev.type === "string" ||
+        prev.type === "interpolation-string" ||
+        prev.type === "number" ||
+        prev.type === "boolean") &&
+      next !== undefined &&
+      !next.nl &&
+      commandArgument(i + 1)
+    ) {
+      // Groovy's command chain `id "a" version "1"`: `version` is called on `id`'s result
+      cls = "function";
     } else if (call) {
       cls = "function";
     } else if (d.functionTypes && !dotted && functionType(i + 1)) {
@@ -1519,7 +1917,20 @@ function classify(
     ) {
       // Dart's `f<T>(`: Prism's `generics`, then the arguments
       cls = "function";
-    } else if (!postfix && f.role === Role.ClassBody && f.decl === 1 && !dotted && declares(i)) {
+    } else if (
+      !postfix &&
+      f.role === Role.ClassBody &&
+      (f.decl === 1 ||
+        // Groovy's `private static final x = 1`: modifiers, no type
+        (d.commandCalls !== undefined &&
+          f.decl === 0 &&
+          gt < 0 &&
+          !isPunct(next, "[") &&
+          isKeyword(prev) &&
+          d.modifiers.has(prev!.text))) &&
+      !dotted &&
+      declares(i)
+    ) {
       cls = "property";
       f.decl = 2;
       f.fields = true;
@@ -1559,12 +1970,20 @@ function classify(
       declare(u, f, true, i);
     } else if (
       f.role === Role.Call &&
-      f.state === 0 &&
       isOp(next, "=") &&
-      (d.namedArguments || annotationArguments(f))
+      ((f.state === 0 && (d.namedArguments || annotationArguments(f))) ||
+        // Apex's `@A(a=1 b='x')`: no commas
+        // (Prism's `class-name` may hold the value before it: `required=false label=`)
+        (prev !== undefined &&
+          (operandEnd(prev) || prev.type === "class-name") &&
+          annotationArguments(f)))
     ) {
       cls = "parameter";
-    } else if (f.role === Role.Init && start && isOp(next, "=")) {
+    } else if (
+      f.role === Role.Init &&
+      start &&
+      (isOp(next, "=") || (d.structArguments === true && isText(next, ":")))
+    ) {
       cls = "property";
     } else if (f.role === Role.EnumBody && start) {
       cls = "property";
@@ -1581,12 +2000,19 @@ function classify(
       (((next?.kind === ID ||
         nullableName(i) ||
         (d.returnTypes && typeBefore(i)) ||
-        genericHead(i)) &&
+        genericHead(i) ||
+        typeBeforeName(i) ||
+        arrayBeforeName(i) ||
+        gt >= 0) &&
         (((f.role === Role.Block || (d.returnTypes && f.role === Role.Switch && !f.label)) &&
           (start ||
             // Dart's `final int x`
             (d.returnTypes === true && isKeyword(prev) && d.typeKeywords.has(prev!.text)))) ||
-          (f.role === Role.ClassBody && f.decl <= 1))) ||
+          (f.role === Role.ClassBody && f.decl <= 1) ||
+          // Solidity's `(T memory a, U b) = …`
+          (d.postModifiers === true &&
+            f.role === Role.Other &&
+            (isPunct(prev, "(") || isText(prev, ","))))) ||
         (f.role === Role.ClassBody &&
           f.decl <= 1 &&
           (isKeyword(next, "operator") || isKeyword(next, "this") || keywordName(i + 1))))
@@ -1603,6 +2029,7 @@ function classify(
         if (b !== undefined && b.param) scope.bind(nameOf(u, host), false, 0);
       }
     }
+    if (cls === "class-name" && gt > i) typeUntil = Math.max(typeUntil, gt);
     // (a piece of a name Prism split is no name: its class is dropped, its role kept)
     if (cls !== undefined && !glued(u, host)) u.cls = cls;
     if (f.role === Role.Call) f.state = 1;
@@ -1826,7 +2253,12 @@ function classify(
 
   /** `f<T>(`, `f<T> {`: a generic call (its type arguments up to `typeUntil`). */
   function genericCall(i: number): boolean {
-    const c = angleClose(units, i + 1, false);
+    const c = angleClose(
+      units,
+      i + 1,
+      false,
+      d.operatorGenerics === true ? d.typeKeywords : undefined,
+    );
     const after = c >= 0 ? units[c + 1] : undefined;
     if (
       after === undefined ||
@@ -1894,6 +2326,16 @@ function classify(
     // (Scala's `=>` keyword: a lambda's expression body starts)
     if (uses && k === d.arrow && f.bound >= 0) f.waiting = false;
     const is = bits.get(k) ?? 0;
+    // Gradle's `apply plugin: 'java'`: a keyword as a command call's name
+    if (
+      d.commandCalls !== undefined &&
+      f.start &&
+      f.role === Role.Block &&
+      d.commandCalls.has(k) &&
+      next !== undefined &&
+      !next.nl
+    )
+      f.command = true;
     if (f.label && d.caseGuards !== undefined && caseGuard !== f && d.caseGuards.has(k)) {
       // `case x if …`, `case let x where …`: the guard, an expression
       caseGuard = f;
@@ -1950,6 +2392,9 @@ function classify(
       return;
     }
     if ((is & TYPE) !== 0) {
+      if (d.keywordGenerics === true && isOp(next, "<"))
+        // `List<Id> x`, `(Map<Id, T>) y`: its type arguments
+        typeUntil = Math.max(typeUntil, angleClose(units, i + 1, false));
       f.start = false;
       if (f.role === Role.ClassBody && f.decl <= 1) f.decl = 1;
       return;
@@ -1958,7 +2403,12 @@ function classify(
       (is & HERITAGE) !== 0 &&
       !isText(prev, ".") &&
       !isText(prev, "?.") &&
-      (next?.kind === ID || next?.type === "class-name")
+      (next?.kind === ID ||
+        next?.type === "class-name" ||
+        // (Solidity's `is ERC20("T", "T"), Ownable`)
+        (next?.type === "function" && isPunct(units[i + 2], "(")) ||
+        // (Apex's `implements System.Comparable`)
+        (isKeyword(next) && isText(units[i + 2], ".")))
     ) {
       // `extends _Base`, `implements int, _I`, `on _E catch`: supertypes up to the `{`
       f.start = false;
@@ -2037,6 +2487,28 @@ function classify(
     let classId = 0;
     if (close < 0) {
       role = Role.Other;
+    } else if (d.templateParams === true && i === templateEnd + 1) {
+      // D's `T f(T)(T a)`: the function's parameters after its template's
+      role = Role.Params;
+      flag = true;
+    } else if (
+      d.templateParams === true &&
+      (f.role === Role.Block || f.role === Role.ClassBody) &&
+      isName(p) &&
+      ((isPunct(units[close + 1], "(") && typeEnd(at - 1)) ||
+        (f.pending !== undefined && (p!.type === "function" || p!.cls === "class-name")))
+    ) {
+      // D's `T f(T)(…)`, `struct S(T) {`: a template's parameters
+      type = Type.Inherit;
+      if (isPunct(units[close + 1], "(")) templateEnd = close;
+    } else if (d.templateParams === true && isKeyword(p, "this") && f.role === Role.ClassBody) {
+      // D's `this(int a) {`: a constructor
+      role = Role.Params;
+      flag = true;
+    } else if (typeCall(p)) {
+      // `mapping(address => T)`: a type
+      type = Type.Inherit;
+      flag = true;
     } else if (d.functionTypes && functionType(i - 1)) {
       // `Function(int a, String)`: a function type's parameters
       role = Role.Params;
@@ -2048,6 +2520,30 @@ function classify(
       role = Role.Block;
     } else if (isKeyword(p) && d.paramKeywords.has(p!.text)) {
       role = Role.Params;
+    } else if (
+      d.wordParams !== undefined &&
+      ((p?.kind === ID && p.end - p.offset <= 9 && isWordOf(p, host, d.wordParams)) ||
+        (isName(p) &&
+          p2?.kind === ID &&
+          p2.end - p2.offset <= 9 &&
+          isWordOf(p2, host, d.wordParams)))
+    ) {
+      // Solidity's `catch (bytes memory reason)`, `catch Error(string memory reason)`
+      role = Role.Params;
+    } else if (d.postModifiers === true && f.waiting && callee(p)) {
+      // Solidity's `) public onlyOwner(a) {`: a modifier's invocation
+      role = Role.Call;
+    } else if (
+      d.wordHeaders !== undefined &&
+      isName(p) &&
+      p2?.kind === ID &&
+      p2.flag &&
+      p2.end - p2.offset <= 9 &&
+      isWordOf(p2, host, d.wordHeaders)
+    ) {
+      // Solidity's `error E(uint a);`: parameters of no code
+      role = Role.Params;
+      binds = false;
     } else if (f.header !== 0 && (postfix || isName(p))) {
       // `fun f(`, `class C(`, `record R(`
       role = Role.Params;
@@ -2171,6 +2667,8 @@ function classify(
         // (C#'s extension method `F(this (T a, T b) t)`: a tuple type, no call of `this`)
         !(d.tuples && f.role === Role.Params && f.state === 0 && isKeyword(p, "this"))) ||
       (p?.kind === TOKEN && p.type === "annotation") ||
+      // Gradle's `project(path: ':a')`: a keyword as a function's name
+      (d.commandCalls !== undefined && isKeyword(p) && d.commandCalls.has(p!.text)) ||
       // Dart's `http.get(u, headers: h)`
       (d.accessors !== undefined && isKeyword(p) && d.accessors.has(p!.text))
     ) {
@@ -2196,7 +2694,9 @@ function classify(
     // (Scala's `case Some(Foo(x))`: the pattern goes on; not in its guard)
     if (d.patternTypes && caseGuard !== f) fr.label = f.label;
     stack.push(fr);
-    if (f.role === Role.ClassBody && f.decl < 3 && !types) f.decl = 4;
+    // (a field's `mapping(…)` type: no method's)
+    if (f.role === Role.ClassBody && f.decl < 3 && !types && !(flag && type === Type.Inherit))
+      f.decl = 4;
     if (role === Role.Call) f.state = 1;
     f.start = false;
   }
@@ -2285,6 +2785,14 @@ function classify(
     } else if (f.pending !== undefined) {
       role = f.pending;
     } else if (
+      d.structArguments === true &&
+      (isPunct(prev, "(") ||
+        ((prev?.kind === ID || prev?.type === "function") && isText(prev2, ".")) ||
+        (prev?.type === "class-name" && isKeyword(prev2, "new")))
+    ) {
+      // `S({a: 1})`, `x.call{value: v}(…)`, `new C{salt: s}()`
+      role = Role.Init;
+    } else if (
       justClosed !== undefined &&
       justClosed.role === Role.Call &&
       justClosed.flag &&
@@ -2298,7 +2806,16 @@ function classify(
       role = Role.Init;
     } else if (isKeyword(before) && d.switchKeywords.has(before!.text)) {
       role = Role.Switch;
-    } else if (d.braceLambdas && braceLambdaAt(units, partner, i, d.lambdaArrow)) {
+    } else if (
+      d.braceLambdas &&
+      braceLambdaAt(
+        units,
+        partner,
+        i,
+        d.lambdaArrow,
+        postfix || d.commandCalls === undefined ? undefined : d.typeKeywords,
+      )
+    ) {
       role = Role.Params;
     }
     const cond = f.cond;
@@ -2424,6 +2941,7 @@ function classify(
     }
     if (t === ";") {
       f.start = true;
+      f.command = false;
       f.decl = 0;
       f.fields = false;
       f.pending = undefined;
@@ -2518,6 +3036,13 @@ function classify(
       f.start = true;
       f.bound = -1;
       f.waiting = false;
+      return;
+    }
+    if (d.colonHeritage === true && t === ":" && f.pending === Role.ClassBody) {
+      // Vala's `class A : B, C {`
+      f.type = Type.Heading;
+      f.angle = 0;
+      f.typeName = false;
       return;
     }
     if (postfix && t === ":") {

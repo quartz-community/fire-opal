@@ -1,0 +1,42 @@
+  @[JSON::Serializable::Options(emit_nulls: true)]
+    Serializable:class-name  Options:function
+  struct Point
+    Point:class-name
+    include JSON::Serializable
+    Serializable:class-name
+    property x : Int32
+    property:function  Int32:class-name
+    getter label : String = "p"
+    getter:function
+    def initialize(@x : Int32, y : Int32 = 0, *rest, **opts)
+    Int32:class-name  y:parameter  Int32:class-name  rest:parameter  opts:parameter
+      @y = y
+    y:parameter
+    def dist(other : Point) : Float64
+    other:parameter  Point:class-name  Float64:class-name
+      Math.sqrt((x - other.x) ** 2 + (@y - other.y) ** 2)
+    Math:class-name  sqrt:function  other:parameter  x:property-access  other:parameter  y:property-access
+    def empty? : Bool
+    Bool:class-name
+      x.zero?
+    zero:property-access
+  enum Color
+    Color:class-name
+    Red
+    Red:class-name
+    Green
+    Green:class-name
+points = [1, 2, 3].map { |v| Geometry::Point.new(v) }
+    map:property-access  v:parameter  Geometry:class-name  new:function  v:parameter
+labels = points.map &.label
+    map:property-access  label:property-access
+square = ->(n : Int32) { n * n }
+    n:parameter  Int32:class-name  n:parameter  n:parameter
+puts square.call(4), points.size
+    puts:function  call:function  size:property-access
+points.each_with_index do |pt, i|
+    each_with_index:property-access  pt:parameter  i:parameter
+  names << "#{i}: #{pt.label}"
+    i:parameter  pt:parameter  label:property-access
+  def {{name.id}}; {{name}}; end
+    id:property-access

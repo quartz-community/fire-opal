@@ -1,0 +1,50 @@
+public with sharing class AccountService implements IAccountService, System.Comparable {
+    Comparable:class-name
+    private static final Integer MAX_SIZE = 200;
+    MAX_SIZE:property
+    private Map<Id, Account> cache, extra = new Map<Id, Account>();
+    cache:property  extra:property
+    public String name { get; set; }
+    name:property
+    private static Exception lastError;
+    lastError:property
+    public enum Status { ACTIVE, inactive }
+    ACTIVE:property  inactive:property
+    public AccountService(String name) {
+    name:parameter
+        this.name = name;
+    name:property-access  name:parameter
+    @AuraEnabled(cacheable=true)
+    cacheable:parameter
+    public static List<Account> findByName(String term, Integer max) {
+    term:parameter  max:parameter
+        String pattern = '%' + term + '%';
+    term:parameter
+            acc.Description = acc.Owner?.Name;
+    Description:property-access  Owner:property-access  Name:property-access
+            log (acc.Id);
+    Id:property-access
+        Map<Id, Account> byId = (Map<Id, Account>) toMap(found, Map<Id, Account>.class);
+    Id:class-name  Account:class-name
+    @InvocableMethod(label='Close cases' description='Closes the given cases')
+    label:parameter  description:parameter
+    public static void close(List<Case> cases) {
+    cases:parameter
+            update cases;
+    cases:parameter
+        } catch (DmlException e) {
+    e:parameter
+            lastError = e;
+    e:parameter
+            System.debug(e.getMessage());
+    e:parameter
+        switch on cases.size() {
+    cases:parameter
+            when else { notify(cases); }
+    cases:parameter
+    public Integer compareTo(Object other) {
+    other:parameter
+        return name.compareTo(((AccountService) other).name);
+    other:parameter  name:property-access
+        a.Name = a.Name.trim();
+    Name:property-access  Name:property-access

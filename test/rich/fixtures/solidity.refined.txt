@@ -1,0 +1,56 @@
+contract Vault is ERC20("Vault", "VLT"), Ownable {
+    Ownable:class-name
+    using SafeERC20 for IERC20;
+    IERC20:class-name
+        uint256 amount;
+    amount:property
+        IERC20 token;
+    IERC20:class-name  token:property
+        Info[] history;
+    Info:class-name  history:property
+    enum State { Open, closed }
+    Open:property  closed:property
+    IERC20 public immutable asset;
+    IERC20:class-name  asset:property
+    mapping(address owner => mapping(uint256 => Position)) private _positions;
+    Position:class-name  _positions:property
+    uint256[3] internal fees;
+    fees:property
+    event Deposit(address indexed from, uint256 value);
+    value:parameter
+    error Insufficient(uint256 wanted, uint256 have);
+    wanted:parameter  have:parameter
+    modifier onlyOpen(State s) {
+    State:class-name  s:parameter
+        require(s == State.Open, "closed");
+    s:parameter  Open:property-access
+    constructor(IERC20 asset_) Ownable(msg.sender) {
+    IERC20:class-name  asset_:parameter  sender:property-access
+        asset = asset_;
+    asset_:parameter
+    function deposit(uint256 amount, Position[] calldata extra)
+    amount:parameter  Position:class-name  extra:parameter
+        nonReentrant
+    nonReentrant:function
+        returns (uint256 shares, bool ok)
+    shares:parameter  ok:parameter
+        Position memory p = Position({amount: amount, token: asset, history: new Info[](0)});
+    Position:class-name  amount:property  amount:parameter  token:property  history:property
+        (bool sent, ) = payable(msg.sender).call{value: amount}("");
+    sender:property-access  call:property-access  value:property  amount:parameter
+        try asset.transferFrom(msg.sender, address(this), amount) returns (bool r) {
+    sender:property-access  amount:parameter  r:parameter
+            ok = r;
+    ok:parameter  r:parameter
+        } catch Error(string memory reason) {
+    reason:parameter
+            revert Insufficient(amount, bytes(reason).length);
+    amount:parameter  reason:parameter  length:property-access
+        shares = amount * 2;
+    shares:parameter  amount:parameter
+        emit Deposit(msg.sender, shares);
+    sender:property-access  shares:parameter
+    function supportsInterface(bytes4 id) public view override(ERC165, IVault) returns (bool) {
+    id:parameter  ERC165:class-name  IVault:class-name
+        return id == type(IVault).interfaceId;
+    id:parameter  IVault:class-name  interfaceId:property-access

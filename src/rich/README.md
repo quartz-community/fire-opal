@@ -15,6 +15,9 @@ Obsidian's stylesheet already colours. Languages without a refiner are unchanged
 | `scope.ts`    | names in scope, for parameters' uses (every refiner but PHP's: its variables are Prism tokens): bindings, a trail a scope's end unwinds     |
 | `index.ts`    | the public API (`RefinedToken`, `withoutRefinements`, `refinerFor`)                                                                         |
 
+More `CLike` dialects: `apex.ts`, `solidity.ts`, `groovy.ts` (Groovy, Gradle), `vala.ts`, `d.ts`;
+`ruby.ts` refines Crystal too (its own lexicon, Ruby's classifier).
+
 ## Rules
 
 1. **Gap-only.** Never change, split or remove an exact token. Give a class to an identifier in

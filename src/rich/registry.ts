@@ -1,5 +1,10 @@
 // The languages with rich tokens, by Prism id (`components.json`; a fence's aliases map to it):
 // one line per language, its refiner in a module of its own (README.md here).
+import { vala } from "./vala";
+import { solidity } from "./solidity";
+import { gradle, groovy } from "./groovy";
+import { d } from "./d";
+import { apex } from "./apex";
 import { bash, shellSession } from "./bash";
 import { arduino, c, cpp, glsl, hlsl, objectivec, opencl } from "./c";
 import { csharp } from "./csharp";
@@ -19,7 +24,7 @@ import { php } from "./php";
 import { powershell } from "./powershell";
 import { python } from "./python";
 import { r } from "./r";
-import { ruby } from "./ruby";
+import { crystal, ruby } from "./ruby";
 import { rust } from "./rust";
 import { scala } from "./scala";
 import { sql } from "./sql";
@@ -59,4 +64,11 @@ export const REFINERS: Record<string, Refiner> = {
   scala,
   sql,
   swift,
+  apex,
+  crystal,
+  d,
+  gradle,
+  groovy,
+  solidity,
+  vala,
 };

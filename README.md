@@ -84,8 +84,9 @@ Obsidian's tokens are the default, and stay exactly Prism's and Obsidian's (the 
 them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as plain text, in
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
 tokens: JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++,
-Objective-C, GLSL, HLSL, OpenCL C, Arduino, Go, Rust, Ruby, PHP, Lua, Nix, HCL, SQL, Bash (and shell
-sessions), PowerShell, R, Julia, OCaml and F#; the others are unchanged in rich mode.
+Objective-C, GLSL, HLSL, OpenCL C, Arduino, Go, Rust, Ruby, PHP, Lua, Apex, Solidity, Groovy, Gradle,
+Vala, D, Crystal, Nix, HCL, SQL, Bash (and shell sessions), PowerShell, R, Julia, OCaml and F#; the
+others are unchanged in rich mode.
 
 JavaScript, TypeScript, JSX and TSX:
 
@@ -477,6 +478,27 @@ attributes (`nonatomic`) stay plain; in `[a f:b ? c : d]` only `f` is a selector
 constructors (`vec3(1.0)`, `float4(p, 1)`, Arduino's `String(n)`) make values, not declarations.
 HLSL's semantics and registers (`: SV_Target`, `: register(b0)`) and a `cbuffer`'s globals stay
 plain.
+
+Apex, Solidity, Groovy, Gradle, Vala and D are dialects of the C-like refiner (Java's, C#'s and
+Kotlin's rows above apply), with what each language adds:
+
+| What                                                                                        | Token        | Colour            |
+| ------------------------------------------------------------------------------------------- | ------------ | ----------------- |
+| types Prism leaves plain: supertypes after the first, `List<T>` (Apex, Groovy, Vala), `T[]` | `class-name` | `--code-function` |
+| Solidity's `mapping(K => V)`, `T public x`, `S memory s`, `L.T[] calldata a`, `is A, B`     | `class-name` | `--code-function` |
+| D's templates (`T f(T)(T a)`, `struct S(T)`), aggregates, `alias`, `class C : B, I`         | `class-name` | `--code-function` |
+| parameters and their uses (Solidity's named returns, events, errors, `catch Error(…)`)      | `parameter`  | `--code-property` |
+| Groovy's closures (`{ a, b = 0 -> }`, `it`), named arguments (`f(k: v)`, `apply from: x`)   | `parameter`  | `--code-property` |
+| fields, Solidity's state variables and struct literals (`S({a: 1})`, `x.call{value: v}`)    | `property`   | `--code-property` |
+| Groovy's and Gradle's command calls (`println x`, `id 'a' version '1'`), D's `map!(f)`      | `function`   | `--code-function` |
+| Solidity's modifiers' invocations (`) public onlyOwner {`)                                  | `function`   | `--code-function` |
+
+Apex's SOQL queries (Prism's `sql`) are left alone; Apex's built-in types are case-insensitive
+keywords. A Groovy name at a statement's start followed by an argument on its line is a command
+call when it is lowercase, a type before a declared name when capitalised (`String s`); Gradle's
+Groovy keywords Prism leaves plain (`return`, `for`, `int`) are never calls. Crystal takes Ruby's
+refiner (Ruby's rows apply) with its types after `:` (`def f(a : Int32) : Bool`), its procs
+(`->(n : Int32) { n }`, not proc types `A -> B` or method pointers `->obj.m`) and its macros.
 
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });
