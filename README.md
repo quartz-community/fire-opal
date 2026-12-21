@@ -254,32 +254,39 @@ PHP (Prism already colours nearly every name: variables, `->property`, calls, ty
 C and C++ (Prism already has calls, declared functions, `struct`/`enum`/`class` names, C's `*_t`
 types and C++'s base classes):
 
-| What                                                                                                   | Token             | Colour            |
-| ------------------------------------------------------------------------------------------------------ | ----------------- | ----------------- |
-| types where only a type can be: `Foo x;`, `Foo *p = …;`, `Foo *a, *b;`, parameters, members, `typedef` | `class-name`      | `--code-function` |
-| casts' and `sizeof`'s types: `(Foo *) p`, `(Foo) x`, `sizeof(Foo *)`                                   | `class-name`      | `--code-function` |
-| parameters: definitions, prototypes, function pointers (`void (*cb)(int)`)                             | `parameter`       | `--code-property` |
-| parameters' uses in the body (C++: member initializers, lambdas, captures, `catch`)                    | `parameter`       | `--code-property` |
-| struct and union fields (bit fields too), enum constants, designators (`{ .x = 1 }`)                   | `property`        | `--code-property` |
-| `.x`, `->x` that isn't called                                                                          | `property-access` | `--code-function` |
-| C++: scopes (`std::`), template arguments, `using X = T`, `-> T`, `new T`                              | `class-name`      | `--code-function` |
-| C++: declarations with an initializer: `Vec<T> v = x;`, `Vec<T> v{x}`, `Foo &r = x;`                   | `class-name`      | `--code-function` |
-| C++: values made with braces: `return Foo{1}`, `throw E{…}`, `f(T{})`                                  | `class-name`      | `--code-function` |
-| C++: lambdas', operators', constructors' and templates' (`int N`) parameters                           | `parameter`       | `--code-property` |
-| C++: class members (after `public:` too), brace member initializers (`: x_{v}`)                        | `property`        | `--code-property` |
+| What                                                                                                              | Token             | Colour            |
+| ----------------------------------------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| types where only a type can be: `Foo x;`, `Foo *p = …;`, `Foo *p;`, `Foo *a, *b;`, parameters, members, `typedef` | `class-name`      | `--code-function` |
+| unnamed parameters' types: prototypes (`void f(Foo, Bar);`), function pointers, `f(const Foo)`                    | `class-name`      | `--code-function` |
+| casts' and `sizeof`'s types: `(Foo *) p`, `(Foo) x`, `sizeof(Foo *)`                                              | `class-name`      | `--code-function` |
+| parameters: definitions, prototypes, function pointers (`void (*cb)(int)`)                                        | `parameter`       | `--code-property` |
+| parameters' uses in the body (C++: member initializers, lambdas, captures, `catch`)                               | `parameter`       | `--code-property` |
+| struct and union fields (bit fields too), enum constants, designators (`{ .x = 1 }`)                              | `property`        | `--code-property` |
+| `.x`, `->x` that isn't called                                                                                     | `property-access` | `--code-function` |
+| C++: scopes (`std::`), template arguments, `using X = T`, `-> T`, `new T`, `A<T>::x`, `A<T>{…}`                   | `class-name`      | `--code-function` |
+| C++: declarations with an initializer: `Vec<T> v = x;`, `Vec<T> v{x}`, `Foo &r = x;`                              | `class-name`      | `--code-function` |
+| C++: values made with braces: `return Foo{1}`, `throw E{…}`, `f(T{})`                                             | `class-name`      | `--code-function` |
+| C++: lambdas', operators', constructors' and templates' (`int N`) parameters                                      | `parameter`       | `--code-property` |
+| C++: class members (after `public:` too), brace member initializers (`: x_{v}`)                                   | `property`        | `--code-property` |
 
-What C leaves ambiguous stays plain: `a * b;`, `a & b;` and C++'s `a < b > c;` (a declaration or
-an expression; with `= x` after them, only a declaration), C++'s `Foo x(a, b)` (a variable's initializer or a function's parameters),
-`(a) - b`, `(a) * b`, `(f)(x)` (a cast or an expression), unnamed parameters (`f(Foo, Bar)`),
+What C leaves ambiguous stays plain: `a * b;`, `a*b;`, `a & b;` and C++'s `a < b > c;` (a
+declaration or an expression; with `= x` after them, only a declaration; `Foo *p;` and `Foo* p;`,
+where the `*` touches one name only, are written as declarations; `Vec<T, 2> v;` lists arguments no
+comparison has), C++'s `Foo x(a, b)` (a variable's initializer or a function's parameters),
+`(a) - b`, `(a) * b`, `(f)(x)` (a cast or an expression), a K&R definition's names (`int f(a, b)`),
 unless the name is a known type: declared in the same code block (`typedef`, `struct`, used as a
 type, a template's parameter) or a standard one (`FILE`, `std::string`, `std::vector`). Locals,
 labels, `case` labels, namespaces' names, macros' arguments and preprocessor lines stay plain;
 Prism's `function` for member initializers `: x(1)` stays. Macros standing for keywords keep the declarations around
-them: a namespace's (`NS_START {`), a calling convention (`T API f(`), `f() NOEXCEPT {`.
+them: a namespace's (`NS_START {`), a calling convention (`T API f(`, `void (WINAPI *f)(`), `f() NOEXCEPT {`,
+an attribute or a qualifier (`int a UNUSED`, `T x GUARDED_BY(m);`, `T *RESTRICT p`: plain, the name
+declared), a function's name (`WRAPPER(int, open)(const char *path) {`), a statement alone on its
+line (`FOO(x)`).
 A parameter's use needs the function's body: a prototype's and a function pointer's parameters
 (`void (*cb)(int x)`) have none, nor does a body whose `{` an `#if` arm leaves unpaired. A local
 of the same name hides it to the end of its block (a `for (int x …)` head's, C++'s range-for and
-`auto [a, b]` names to the end of the loop's body); C++'s template value parameters (`int N`) are
+`auto [a, b]` names to the end of the loop's body, and the names a C++ condition declares, `if (auto
+x = f(); x)`, `while (T *p = …)`, to the end of its body); C++'s template value parameters (`int N`) are
 visible in their declaration. Members (`s.x`, `S::x`), labels, `goto`'s target and macros' bodies
 stay plain.
 

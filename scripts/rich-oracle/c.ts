@@ -335,11 +335,15 @@ export function oracle(
       "other",
     ],
     thresholds: {
-      "field access": 0.95,
-      "field decl": 0.95,
-      "parameter decl": 0.98,
-      // (its misses: parameters the refiner doesn't declare, `T A<B>::f(`, macro-made functions)
-      "parameter use": 0.985,
+      // (most misses: tree-sitter's, macros it takes for types: `API int f(`, `TEST(A, B)`;
+      // `a<b> c;`, `a *b;` stay ambiguous)
+      "type use": 0.88,
+      "field access": 0.99,
+      "field decl": 0.97,
+      "parameter decl": 0.99,
+      // (its misses: parameters the refiner doesn't declare, Prism's `generic-function` across
+      // `a < b; … operator>(`)
+      "parameter use": 0.995,
       designator: 0.95,
       label: 0.995,
       "variable decl": 0.995,
