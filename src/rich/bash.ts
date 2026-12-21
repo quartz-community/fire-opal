@@ -215,6 +215,8 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
   /** A here-document Prism didn't see: its delimiter (the rest is plain up to it). */
   let heredoc: string | undefined;
   let prev: Unit | undefined;
+  /** A `$(` Prism didn't make a `variable` (its `)` is no bracket's partner). */
+  let opened = false;
 
   for (let i = 0; i < n; i++) {
     const u = units[i]!;
@@ -348,10 +350,15 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
           } else expect = false;
         } else if (t === "$(") {
           expect = true; // (one Prism didn't make a `variable`)
+          opened = true;
         } else if (t === ")") {
           if (pattern) {
             pattern = false;
             expect = true;
+          } else if (partner[i]! < 0 && !opened) {
+            // a `)` that closes nothing: Prism ended a `"$(…"…")"` early, and pairs the quotes
+            // after it wrongly (strings' text looks like code)
+            return;
           } else expect = false;
         } else if (t === "{") {
           // a group (in a command's place), or a brace expansion
