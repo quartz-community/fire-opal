@@ -5,9 +5,10 @@ JavaScript. It gives code the scopes Shiki gives it, character for character, an
 any VS Code / Shiki theme, without Oniguruma or WebAssembly. Grammars load on demand, and a first
 highlight costs a fraction of Shiki's. A rehype plugin writes the markup `@shikijs/rehype` writes.
 
-- **Shiki's scopes, exactly.** About 290 languages: Shiki's grammars, compiled to JavaScript
-  regexes and run as vscode-textmate runs them. Each is checked against Shiki on real code and fuzz
-  input (`scripts/textmate/check-grammars.ts`).
+- **Shiki's scopes, exactly.** 390 languages (167 more names): Shiki's grammars (245), Fire Opal's
+  own (48) and vendored permissive ones (97), compiled to JavaScript regexes and run as
+  vscode-textmate runs them. Each is checked against Shiki on the same grammar, on real code and
+  fuzz input (`scripts/textmate/check-grammars.ts`, `scripts/textmate/check-local.ts`).
 - **Loads what it uses.** `await loadLanguages([...])` imports a language's grammar (and the
   languages it embeds); highlighting is synchronous after that. Importing the package loads no
   grammar.
