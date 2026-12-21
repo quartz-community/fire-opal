@@ -30,6 +30,7 @@ const TYPE_DECLS = new Set([
   "object_definition",
   "trait_definition",
   "enum_definition",
+  "package_object",
   "type_definition",
 ]);
 const CALLS = new Set(["call_expression", "generic_function"]);
@@ -41,7 +42,10 @@ function kind(path: Step[]): [string, Array<string | null>] | undefined {
   const g = path[k - 2];
   for (let a = k - 1; a >= 0; a--) {
     const t = path[a]!.type;
-    if (t === "import_declaration" || t === "package_clause" || t === "export_declaration")
+    if (t === "import_declaration" || t === "export_declaration")
+      return ["import", [null, "function"]];
+    // (`package a.b { … }`: its name; its body is code)
+    if (t === "package_clause" && path[a + 1]!.field !== "body")
       return ["import", [null, "function"]];
   }
   if (id.field === "name" && TYPE_DECLS.has(p.type)) return ["type decl", F];
@@ -196,13 +200,13 @@ const language: OracleLanguage = {
   thresholds: {
     "type decl": 0.95,
     "type use": 0.95,
-    "function decl": 0.95,
-    call: 0.95,
-    "member access": 0.95,
+    "function decl": 0.99,
+    call: 0.99,
+    "member access": 0.98,
     member: 0.95,
-    "parameter decl": 0.95,
-    "lambda parameter": 0.95,
-    "parameter use": 0.98,
+    "parameter decl": 0.99,
+    "lambda parameter": 0.99,
+    "parameter use": 0.99,
     "named argument": 0.95,
     other: 0.99,
   },

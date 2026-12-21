@@ -27,6 +27,7 @@ import {
   ID,
   identifier as nameOf,
   isWord,
+  isIdText,
   isKeyword,
   isPunct,
   isText,
@@ -200,6 +201,22 @@ export interface CLike {
    * header, its properties' initializers and `init` blocks, not in its functions and lambdas (Kotlin).
    */
   initializerParameters?: boolean;
+  /**
+   * `Future<(int, {bool b})> f(`, `<(int, String)>[]`: type arguments with record types, which
+   * Prism leaves as operators and punctuation; their names are types, a record's field names
+   * plain (Dart).
+   */
+  recordTypes?: boolean;
+  /**
+   * Words that start a case label's guard (`case x if a > b =>`, Swift's `case let x where x > n:`,
+   * Java's and C#'s `case Foo f when f.x > n`): an expression, whose names are uses.
+   */
+  caseGuards?: ReadonlySet<string>;
+  /**
+   * A case pattern's names are expressions (`case n:`, `case ..<n:`, `case .a(n)`) unless the
+   * label binds with `let` or `var`: then they are its variables, hiding parameters (Swift).
+   */
+  expressionPatterns?: boolean;
 }
 
 /** `typeModifiers`' default: keywords in a Kotlin type. */
@@ -292,6 +309,8 @@ interface Frame {
   binds: boolean;
   /** `val x = x`, `if let a = a, b = b`: locals that hide parameters from the statement's end. */
   hide: string[] | null;
+  /** Dart's initialising formals (`A(this.x) : y = x`): parameters in the initializer list only. */
+  inits: string[] | null;
   /** A function's body or a lambda (`initializerParameters`: a class's parameters aren't seen in it). */
   fn: boolean;
   /** `initializerParameters`: the class whose parameters it binds (its header) or waits with (0 none). */
@@ -355,6 +374,7 @@ function frame(role: Role, close: number, type = Type.None): Frame {
     waiting: false,
     binds: role === Role.Params,
     hide: null,
+    inits: null,
     fn: false,
     classId: 0,
   };
@@ -483,6 +503,9 @@ function complete(d: CLike): CLike {
     initializerParameters: d.initializerParameters,
     accessorValues: d.accessorValues,
     shortArguments: d.shortArguments,
+    recordTypes: d.recordTypes,
+    caseGuards: d.caseGuards,
+    expressionPatterns: d.expressionPatterns,
   } satisfies Record<keyof CLike, unknown>;
 }
 
@@ -646,6 +669,10 @@ function classify(
   let guard: Frame | undefined;
   /** The frame whose case pattern has reached its guard (Scala's `case x if a > 0 =>`): an expression. */
   let caseGuard: Frame | undefined;
+  /** The frame of the last case label, its depth in the stack, and whether it binds (`case let`). */
+  let labelFrame: Frame | undefined;
+  let labelDepth = 0;
+  let labelBinds = false;
   /** `initializerParameters`: each class's body (once open) and `fns` where it is, by its id. */
   const classBodies: Array<Frame | undefined> = [undefined];
   const classFns: number[] = [0];
@@ -655,6 +682,8 @@ function classify(
   let closed: Frame | undefined;
   /** A generic call's type arguments (`f<T>(`) and type parameters (`fun <T>`) end here. */
   let typeUntil = -1;
+  /** The last infix method's name (`infix`: `1 to n`): the name after it is an operand. */
+  let infixAt = -1;
 
   /** A unit that ends a type, so that a name after it is declared (`int`, `T`, `T[]`, `T...`). */
   const typeEnd = (k: number, depth = 0): boolean => {
@@ -665,6 +694,8 @@ function classify(
     const t = u.type;
     if (t === "class-name" || t === "generics" || t === "return-type") return true;
     if (t === "keyword") return d.typeKeywords.has(u.text);
+    // `Future<(int, int)>` (`recordTypes`: the closing operator is flagged)
+    if (t === "operator" && u.flag) return true;
     // `T?` (`nullable`)
     if (d.nullable && t === "operator" && u.text === "?")
       return depth < 4 && typeEnd(k - 1, depth + 1);
@@ -716,6 +747,17 @@ function classify(
       t === "--" ||
       t === ">" ||
       t === ";"
+    );
+  };
+  /** The `)` at `k` closes an `if`'s, a `while`'s or a `for`'s condition. */
+  const condition = (k: number): boolean => {
+    const o = partner[k]!;
+    if (o <= 0) return false;
+    const w = units[o - 1]!;
+    return (
+      w.kind === TOKEN &&
+      w.type === "keyword" &&
+      (w.text === "if" || w.text === "while" || w.text === "for")
     );
   };
   /** Whether a unit at a line's start continues the line before (`.x`, `?: y`, `&& z`). */
@@ -798,8 +840,10 @@ function classify(
     const t = u.type;
     if (t === "punctuation") {
       if (u.text === "]") return true;
-      // (`if (c) f(x)`: a condition's parenthesis ends no operand)
-      return u.text === ")" && partner[k]! > 0 && !isKeyword(units[partner[k]! - 1]);
+      // (`if (c) f(x)`: a condition's parenthesis ends no operand; `x <- (a) until b` does)
+      if (u.text !== ")" || partner[k]! <= 0) return false;
+      const o = units[partner[k]! - 1]!;
+      return !isKeyword(o) || o.text === "<-" || o.text === "=>" || o.text === "=";
     }
     return (
       t === "number" ||
@@ -936,11 +980,18 @@ function classify(
     }
     f.waiting = false;
     f.classId = 0;
+    f.inits = null;
     if (f.hide !== null) {
       for (const name of f.hide) scope.bind(name, false, 0);
       f.hide = null;
     }
     if (guard === f) guard = undefined;
+  };
+  /** A constructor's body starts: its initialising formals are its fields there (`this.x`). */
+  const initsEnd = (f: Frame): void => {
+    if (f.inits === null) return;
+    for (const name of f.inits) scope.bind(name, false, 0);
+    f.inits = null;
   };
   /** Hands the parameters visible now to the code streams inside a token. */
   const handOver = (t: Token): void => {
@@ -977,6 +1028,8 @@ function classify(
       (f.skip ||
         (!open(prev) &&
           !continues(u) &&
+          // (`if (c)\n  x`: the condition's statement goes on)
+          !(prev === units[i - 1] && isPunct(prev, ")") && condition(i - 1)) &&
           // (Scala's `class A(x: T)\n  extends B with C {`: the header goes on)
           !(
             d.headingKeywords !== undefined &&
@@ -998,6 +1051,7 @@ function classify(
       f.cond = false;
       f.returns = false;
       if (f.role === Role.Switch) f.label = true;
+      if (caseGuard === f) caseGuard = undefined;
       // (`if (c) a\n else b`: the expression goes on)
       if (uses && !isKeyword(u, "else")) release(f);
     }
@@ -1048,12 +1102,14 @@ function classify(
             ) {
               // Dart's `{required int a}`, `[int b]`, Kotlin's `{ (a, b) ->`: the list's own;
               // Scala's `{ (a, b) =>`: the block's
+              if (popped.inits !== null) (around.inits ??= []).push(...popped.inits);
             } else if (popped.close === i && popped.role === Role.Params && popped.binds) {
               // a function's or a lambda's parameters: they wait for its body
               if (popped.bound >= 0) scope.unwind(popped.bound);
               if (around.bound < 0) around.bound = popped.mark;
               around.waiting = true;
               around.classId = popped.classId;
+              around.inits = popped.inits;
             } else scope.unwind(popped.mark);
           }
         } while (popped.close !== i && stack.length > 1);
@@ -1073,6 +1129,8 @@ function classify(
       continue;
     }
 
+    // (Scala's `package a.b {`: a package's code; `import a.{B, C}` stays an import)
+    if (f.skip && d.importGroups === true && isPunct(u, "{") && spaced(u)) f.skip = false;
     if (f.skip) {
       if (t === ";") f.skip = false;
       else if (
@@ -1100,6 +1158,16 @@ function classify(
         if (
           !(f.type === Type.Inherit && isText(next, ":") && !f.square) &&
           !(d.packagePaths && isText(next, ".") && !capital(u)) &&
+          // (`(int a, {bool b})`: a record's field names)
+          !(
+            d.recordTypes === true &&
+            (isText(next, ",") || isPunct(next, ")") || isPunct(next, "}")) &&
+            prev !== undefined &&
+            (prev.kind === ID ||
+              prev.type === "class-name" ||
+              isText(prev, "?") ||
+              closers(prev.text) > 0)
+          ) &&
           !glued(u, host)
         )
           u.cls = "class-name";
@@ -1174,12 +1242,16 @@ function classify(
       const optional = d.optionalParams === true && f.role === Role.Params && f.state === 0;
       // Swift's subscripts take labelled arguments: `a[row: 1]`
       const subscript =
-        d.labelArguments === true && !optional && (callee(prev) || isKeyword(prev, "self"));
+        d.labelArguments === true &&
+        !optional &&
+        (callee(prev) ||
+          isKeyword(prev, "self") ||
+          (prev !== undefined && prev.type === d.shortArguments));
       const fr = frame(
         indexer || optional ? Role.Params : subscript ? Role.Call : Role.Other,
         close,
       );
-      if (d.patternTypes) fr.label = f.label;
+      if (d.patternTypes && caseGuard !== f) fr.label = f.label;
       stack.push(fr);
       if (indexer) f.decl = 4;
       if (!(f.state === 0 && f.role === Role.Params)) f.start = false;
@@ -1207,6 +1279,19 @@ function classify(
       isWordOf(u, host, d.wordModifiers)
     )
       return; // keeps the start
+    if (
+      f.label &&
+      d.caseGuards !== undefined &&
+      caseGuard !== f &&
+      (prev?.kind === ID || isPunct(prev, ")")) &&
+      u.end - u.offset <= 5 &&
+      isWordOf(u, host, d.caseGuards)
+    ) {
+      // Java's `case Foo f when f.x > n ->`: the guard, an expression
+      caseGuard = f;
+      f.start = false;
+      return;
+    }
     let cls: string | undefined;
     const dotted =
       (isText(prev, ".") && !isText(prev2, ".")) ||
@@ -1233,11 +1318,27 @@ function classify(
     u.flag = start;
     /** A name this declares (no use). */
     let declared = false;
-    if (f.typeName) {
+    if (
+      f.typeName &&
+      (next?.kind === ID || next?.type === "class-name" || isKeyword(next, "const")) &&
+      isWord(u, host, "type")
+    ) {
+      // Dart's `extension type X(int v)`: the name follows
+    } else if (f.typeName) {
       // `class X`, `class X<T>`
       cls = "class-name";
       f.typeName = false;
       if (isOp(next, "<")) typeUntil = Math.max(typeUntil, angleClose(units, i + 1, true));
+    } else if (
+      d.thisParams &&
+      f.role === Role.ClassBody &&
+      (start || isKeyword(prev, "const")) &&
+      isText(next, ".") &&
+      isName(units[i + 2]) &&
+      isPunct(units[i + 3], "(")
+    ) {
+      // Dart's named constructor `_Impl._(`, `PCG32.seeded(`: its class's name
+      cls = "class-name";
     } else if (d.enumCases && f.entries && start) {
       // `case a, b(T)`: enum cases
       cls = "property";
@@ -1260,6 +1361,16 @@ function classify(
       // `val T.x`, `fun T.f()`, `fun List<T>.f()`: the receiver's type
       cls = "class-name";
       if (isOp(next, "<")) typeUntil = Math.max(typeUntil, angleClose(units, i + 1, false));
+    } else if (
+      postfix &&
+      f.decl === 1 &&
+      d.declLists &&
+      isText(prev, ",") &&
+      (isText(next, ".") || isText(next, "?.") || isPunct(next, "("))
+    ) {
+      // Swift's `if let a, b.c(a)`: an expression after the declaration's `,`
+      f.decl = 3;
+      if (call) cls = "function";
     } else if (postfix && f.decl === 1) {
       // `val x`: a field in a class body, a local elsewhere
       if (d.patternTypes && isPunct(next, "(")) {
@@ -1284,9 +1395,13 @@ function classify(
       dotted &&
       (isKeyword(prev2, "this") || isKeyword(prev2, "super"))
     ) {
-      // `A(this.x)`: a parameter that initialises a field
+      // `A(this.x)`: a parameter that initialises a field (visible in the initializer list)
       cls = "parameter";
       f.state = 1;
+      if (uses && !glued(u, host) && isKeyword(prev2, "this")) {
+        declare(u, f, false);
+        (f.inits ??= []).push(nameOf(u, host));
+      }
     } else if (f.role === Role.Params && f.state === 0 && !dotted) {
       if (postfix) {
         if (
@@ -1300,7 +1415,12 @@ function classify(
           cls = "parameter";
           f.state = 1;
           declare(u, f, false);
-        } else if (d.argumentLabels && (next?.kind === ID || next?.type === "omit")) {
+        } else if (
+          d.argumentLabels &&
+          (next?.kind === ID ||
+            next?.type === "omit" ||
+            (next?.type === "class-name" && isText(units[i + 2], ":")))
+        ) {
           // `label name: T`: the argument label
           cls = "parameter";
         }
@@ -1316,7 +1436,9 @@ function classify(
         isText(next, ",") ||
         isOp(next, "=") ||
         i + 1 === f.close ||
-        (isPunct(next, "[") && isPunct(units[i + 2], "]"))
+        (isPunct(next, "[") && isPunct(units[i + 2], "]")) ||
+        // (Dart's old default `{bool b: false}`)
+        (d.optionalParams === true && isText(next, ":") && braced(f))
       ) {
         cls = "parameter";
         f.state = 1;
@@ -1329,18 +1451,30 @@ function classify(
         next?.kind === ID ||
         nullableName(i) ||
         (d.returnTypes && typeBefore(i)) ||
-        genericHead(i)
+        genericHead(i) ||
+        // Dart's `A(int this.x, T super.y)`
+        (d.thisParams === true &&
+          (isKeyword(next, "this") || isKeyword(next, "super")) &&
+          isText(units[i + 2], "."))
       ) {
         cls = "class-name";
       }
-    } else if (f.label) {
+    } else if (f.label && caseGuard !== f) {
       // a case label: its pattern's names stay plain
       if (dotted) cls = call ? "function" : "property-access";
       else if (d.privateTypes && isText(next, ".") && privateType(u)) cls = "class-name";
       // (Scala's `case Some(x)`: an extractor's type)
       else if (d.patternTypes && isPunct(next, "(") && capital(u)) cls = "class-name";
-    } else if (d.infix && !dotted && !u.nl && prev === units[i - 1] && operand(i - 1)) {
-      // `xs map (f)`: an infix method's name stays plain
+    } else if (
+      d.infix &&
+      !dotted &&
+      !u.nl &&
+      prev === units[i - 1] &&
+      infixAt !== i - 1 &&
+      operand(i - 1)
+    ) {
+      // `xs map (f)`: an infix method's name stays plain (the name after it is an operand)
+      infixAt = i;
     } else if (
       d.labelArguments &&
       f.role === Role.Call &&
@@ -1406,6 +1540,19 @@ function classify(
     } else if (d.methodReferences && postfix && isText(next, "::") && capital(u)) {
       // `T::class`, `T::f` (`x::class`, `x::f` take a value's)
       cls = "class-name";
+    } else if (
+      d.patternTypes &&
+      start &&
+      f.role === Role.Block &&
+      f.close >= 0 &&
+      partner[f.close] === i - 1 &&
+      isText(next, ":") &&
+      typedLambda(i + 2) > 0
+    ) {
+      // Scala's `{ x: (A, B) => …`: a lambda's typed parameter (its type up to the arrow)
+      cls = "parameter";
+      declare(u, f, true, i);
+      typeUntil = Math.max(typeUntil, typedLambda(i + 2) - 1);
     } else if (arrowAt(i + 1) && !(start && isWord(u, host, "init"))) {
       // (C#'s `init => …` is an accessor)
       cls = "parameter";
@@ -1442,7 +1589,7 @@ function classify(
           (f.role === Role.ClassBody && f.decl <= 1))) ||
         (f.role === Role.ClassBody &&
           f.decl <= 1 &&
-          (isKeyword(next, "operator") || isKeyword(next, "this"))))
+          (isKeyword(next, "operator") || isKeyword(next, "this") || keywordName(i + 1))))
     ) {
       // `T name`: a type Prism misses (it finds those with a capital letter)
       cls = "class-name";
@@ -1496,7 +1643,20 @@ function classify(
         b.param = false;
       return undefined;
     }
-    if (f.label && d.expressionCases !== true && caseGuard !== f) {
+    if (d.expressionPatterns === true) {
+      if (
+        labelBinds &&
+        labelFrame !== undefined &&
+        labelFrame.label &&
+        caseGuard !== labelFrame &&
+        stack[labelDepth - 1] === labelFrame
+      ) {
+        // `case let .a(x)`, `case .a(let x), .b(x)`: the label's variables (to be sure, for the
+        // rest of the parameter's scope); without `let`, `case n:` and `case .a(n)` are uses
+        b.param = false;
+        return undefined;
+      }
+    } else if (f.label && d.expressionCases !== true && caseGuard !== f) {
       // `case int x`, `case var x`: a pattern's variable hides the parameter (to be sure, for the
       // rest of its scope)
       if (
@@ -1570,6 +1730,68 @@ function classify(
   }
 
   /**
+   * The operator closing type arguments with a record type at the `<` at `i` (`recordTypes`),
+   * after a type's name (`Future<(int, int)>`) or where an operand starts (`<(int, int)>[]`), and
+   * before a declared name or a literal; -1 otherwise. Within `SCAN`: names, types, `,`, `?`, `.`,
+   * brackets, nested `<…>` (`>>` closes two).
+   */
+  function recordAngle(i: number): number {
+    const p = units[i - 1];
+    const before = host[units[i]!.at - 1];
+    const glue =
+      typeof before !== "string" ||
+      (before.length > 0 && !isSpaceCode(before.charCodeAt(before.length - 1)));
+    const literal =
+      isPunct(units[i + 1], "(") &&
+      (p === undefined ||
+        isOp(p, "=") ||
+        isPunct(p, "(") ||
+        isPunct(p, "[") ||
+        isText(p, ",") ||
+        isText(p, ":") ||
+        isKeyword(p, "return"));
+    if (!literal && !(glue && p !== undefined && (p.type === "class-name" || p.kind === ID)))
+      return -1;
+    let angle = 0;
+    let depth = 0;
+    let record = false;
+    for (let k = i; k < n && k < i + SCAN; k++) {
+      const u = units[k]!;
+      if (u.kind === ID) continue;
+      const t = u.text;
+      if (u.kind === TOKEN && (u.type === "class-name" || u.type === "generics")) continue;
+      if (t === "<") angle++;
+      else if (closers(t) > 0 && u.type === "operator") {
+        if (depth !== 0) return -1;
+        angle -= closers(t);
+        if (angle < 0) return -1;
+        if (angle === 0) {
+          if (!record) return -1;
+          const a = units[k + 1];
+          return a !== undefined &&
+            (literal
+              ? isPunct(a, "[") || isPunct(a, "{") || isPunct(a, "(")
+              : a.kind === ID || a.type === "function" || isText(a, "?"))
+            ? k
+            : -1;
+        }
+      } else if (t === "(" || t === "{") {
+        if (t === "(") record = true;
+        depth++;
+      } else if (t === ")" || t === "}") {
+        if (--depth < 0) return -1;
+      } else if (!(
+        t === "," ||
+        t === "?" ||
+        t === "." ||
+        (u.kind === TOKEN && u.type === "keyword" && (t === "void" || t === "dynamic"))
+      ))
+        return -1;
+    }
+    return -1;
+  }
+
+  /**
    * Prism's type arguments `<…>` (`typeArguments`): their plain names are `class-name`, unless
    * they are a comparison's: after an operand and a space (`a < b, c > d`), or with `&&` in them
    * (Dart's grammar takes `i < n && j > m` for type arguments).
@@ -1616,12 +1838,69 @@ function classify(
     return true;
   }
 
+  /**
+   * The arrow after a typed lambda parameter's type from `k` (Scala's `{ x: (A, B) =>`): names,
+   * types, `.`, `,`, `?`, brackets (a function type's `=>` in them), within `SCAN`; -1 otherwise
+   * (`{ x: Int }` ascribes a type).
+   */
+  function typedLambda(k: number): number {
+    let depth = 0;
+    for (let m = k; m < n && m < k + SCAN; m++) {
+      const u = units[m]!;
+      if (u.kind === ID) continue;
+      const t = u.text;
+      if (t === d.arrow && u.type === "keyword") {
+        if (depth === 0) return m > k ? m : -1;
+      } else if (t === "(" || t === "[") depth++;
+      else if (t === ")" || t === "]") {
+        if (--depth < 0) return -1;
+      } else if (!(
+        t === "." ||
+        t === "," ||
+        t === "?" ||
+        u.type === "class-name" ||
+        u.type === "builtin"
+      ))
+        return -1;
+    }
+    return -1;
+  }
+
+  /** `remove(`: a keyword (not a modifier or a type) and a `(`, a method's name in a class body. */
+  function keywordName(k: number): boolean {
+    const u = units[k];
+    if (u === undefined || !isKeyword(u) || !isPunct(units[k + 1], "(")) return false;
+    const t = u.text;
+    return (
+      ((bits.get(t) ?? 0) & (MODIFIER | TYPE)) === 0 &&
+      t !== "this" &&
+      t !== "base" &&
+      t !== "super" &&
+      t !== "operator" &&
+      t !== "new"
+    );
+  }
+
+  /** A unit after a type's keyword that makes the keyword a name (`extension,`, `extension in`). */
+  function named(next: Unit): boolean {
+    if (next.kind === ID) return false;
+    const t = next.text;
+    if (next.type === "keyword") return t === "in" || t === "is" || t === "as";
+    return t === "," || t === ")" || t === ";" || t === "]" || t === "=" || t === ".";
+  }
+
   function keyword(i: number, u: Unit, f: Frame, next: Unit | undefined): void {
     const k = u.text;
     // (Scala's `=>` keyword: a lambda's expression body starts)
     if (uses && k === d.arrow && f.bound >= 0) f.waiting = false;
     const is = bits.get(k) ?? 0;
-    if (d.patternTypes && f.label && k === "if") caseGuard = f;
+    if (f.label && d.caseGuards !== undefined && caseGuard !== f && d.caseGuards.has(k)) {
+      // `case x if …`, `case let x where …`: the guard, an expression
+      caseGuard = f;
+      f.start = false;
+      return;
+    }
+    if (f.label && (k === "let" || k === "var")) labelBinds = true;
     if (d.patternTypes && f.label && k === d.arrow) {
       // Scala's `case x: T =>`: the pattern ends
       if (caseGuard === f) caseGuard = undefined;
@@ -1640,6 +1919,12 @@ function classify(
     }
     // `Foo.class`, `T::class`: a class literal, no declaration
     if (k === "class" && (isText(prev, ".") || isText(prev, "::"))) return;
+    if ((is & (CLASS | TYPE_NAME | ENUM)) !== 0 && next !== undefined && named(next)) {
+      // Dart's `f(a, extension, b)`, `for (final extension in xs)`; C#'s `where T : class, new()`:
+      // a contextual keyword as a name or a constraint, no declaration
+      f.start = false;
+      return;
+    }
     if (postfix && f.role === Role.Params && f.state === 0 && isText(next, ":")) {
       // Kotlin's `data: T`, `override: T`: a keyword as a parameter's name (its type follows)
       f.state = 1;
@@ -1660,7 +1945,8 @@ function classify(
       return;
     }
     if (f.start && (is & IMPORT) !== 0) {
-      f.skip = true;
+      // (Scala's `package object X {`: an object)
+      if (!(d.packagePaths === true && next !== undefined && packageObject(next))) f.skip = true;
       return;
     }
     if ((is & TYPE) !== 0) {
@@ -1711,8 +1997,13 @@ function classify(
     if (
       (is & CASE) !== 0 &&
       !(d.patternTypes && (isKeyword(next, "class") || isKeyword(next, "object")))
-    )
+    ) {
       f.label = true;
+      labelFrame = f;
+      labelDepth = stack.length;
+      labelBinds = false;
+      if (caseGuard === f) caseGuard = undefined;
+    }
     if (postfix && (is & HEADING) !== 0) {
       f.type = Type.Heading;
       f.angle = 0;
@@ -1729,7 +2020,11 @@ function classify(
     let type = Type.None;
     let flag = false;
     // (Dart's `f<T>(`: the name before Prism's `generics`)
-    const generic = d.returnTypes === true && prev?.type === "generics" && isName(prev2);
+    const generic =
+      prev?.type === "generics" &&
+      isName(prev2) &&
+      // (Java's `new Iterator<T>() {`: an anonymous class's)
+      (d.returnTypes === true || isKeyword(units[i - 3], "new"));
     const p = generic ? prev2 : prev;
     const p2 = generic ? units[i - 3] : prev2;
     /** Where `p` is. */
@@ -1803,6 +2098,16 @@ function classify(
       role = Role.Params;
     } else if (
       d.thisParams &&
+      p2?.kind === ID &&
+      isName(p) &&
+      isKeyword(units[at - 2], "extension") &&
+      isWord(p2, host, "type")
+    ) {
+      // Dart's `extension type X(int v)`: its representation, a field
+      role = Role.Params;
+      binds = false;
+    } else if (
+      d.thisParams &&
       f.role === Role.ClassBody &&
       isText(p2, ".") &&
       isName(units[at - 2]) &&
@@ -1810,8 +2115,14 @@ function classify(
     ) {
       // Dart's named constructors `A._(`, `A.named(`
       role = Role.Params;
-    } else if (!postfix && f.role === Role.ClassBody && f.decl === 1 && isName(p)) {
-      // `void f(`, `T I.f (`, `C(`: a method's or a constructor's (a type or a name, then `(`)
+    } else if (
+      !postfix &&
+      f.role === Role.ClassBody &&
+      f.decl === 1 &&
+      (isName(p) || (keywordName(at) && typeEnd(at - 1)))
+    ) {
+      // `void f(`, `T I.f (`, `C(`: a method's or a constructor's (a type or a name, then `(`);
+      // C#'s `T remove(`: a contextual keyword as a method's name
       role = Role.Params;
     } else if (
       d.accessors !== undefined &&
@@ -1845,8 +2156,10 @@ function classify(
         isKeyword(units[close + 1], "throws") ||
         (d.splitArrow === true && arrowAt(close + 1)) ||
         bodyKeyword(close + 1) ||
-        // (Dart's `external void f(int a);`)
-        (d.returnTypes === true && isText(units[close + 1], ";") && typeEnd(at - 1)))
+        // (Dart's `external void f(int a);`; C#'s `static extern bool F(int a);`)
+        (isText(units[close + 1], ";") &&
+          typeEnd(at - 1) &&
+          (d.returnTypes === true || isKeyword(units[at - 2], "extern"))))
     ) {
       // `void f(`, `public C(`
       role = Role.Params;
@@ -1854,7 +2167,9 @@ function classify(
       // `operator +(`, `operator []=(`
       role = Role.Params;
     } else if (
-      callee(p) ||
+      (callee(p) &&
+        // (C#'s extension method `F(this (T a, T b) t)`: a tuple type, no call of `this`)
+        !(d.tuples && f.role === Role.Params && f.state === 0 && isKeyword(p, "this"))) ||
       (p?.kind === TOKEN && p.type === "annotation") ||
       // Dart's `http.get(u, headers: h)`
       (d.accessors !== undefined && isKeyword(p) && d.accessors.has(p!.text))
@@ -1863,11 +2178,12 @@ function classify(
       flag = isKeyword(p2, "new") || p?.type === "constructor-invocation";
     } else if (
       d.tuples &&
-      (f.role === Role.Block || f.role === Role.ClassBody) &&
-      f.start &&
+      (((f.role === Role.Block || f.role === Role.ClassBody) && f.start) ||
+        (f.role === Role.Params && f.state === 0 && (p === undefined || !isName(p)))) &&
       isName(units[close + 1])
     ) {
-      // `(int a, string b) t`, `(int a, int b) F()`: a tuple type
+      // `(int a, string b) t`, `(int a, int b) F()`, `F((int a, T v) t, this (T a, T b) u)`: a
+      // tuple type
       flag = true;
     } else if (d.casts) {
       cast(i, close);
@@ -1877,8 +2193,8 @@ function classify(
     fr.types = types;
     fr.binds = role === Role.Params && binds && !types;
     fr.classId = classId;
-    // (Scala's `case Some(Foo(x))`: the pattern goes on)
-    if (d.patternTypes) fr.label = f.label;
+    // (Scala's `case Some(Foo(x))`: the pattern goes on; not in its guard)
+    if (d.patternTypes && caseGuard !== f) fr.label = f.label;
     stack.push(fr);
     if (f.role === Role.ClassBody && f.decl < 3 && !types) f.decl = 4;
     if (role === Role.Call) f.state = 1;
@@ -1891,7 +2207,7 @@ function classify(
    * Java's grammars decide (`(a) + b`, `(a) - b` are no casts).
    */
   function cast(i: number, close: number): void {
-    if (close - i > 8) return;
+    if (close - i > 16) return;
     // an operand's place: after an operator, `(`, `,`, `return` (not `if (x) y`)
     const p = prev;
     if (
@@ -1907,17 +2223,29 @@ function classify(
       )
     )
       return;
+    /** `(A<B, int>) x` (C#: Prism's operators): type arguments' depth. */
+    let angle = 0;
     for (let k = i + 1; k < close; k++) {
       const u = units[k]!;
-      if (
-        u.kind === ID
-          ? k > i + 1 && !isText(units[k - 1], ".")
-          : !(isText(u, ".") && k > i + 1 && k < close - 1 && units[k + 1]!.kind === ID) &&
-            !(isPunct(u, "[") && isPunct(units[k + 1], "]")) &&
-            !(isPunct(u, "]") && isPunct(units[k - 1], "["))
+      const b = units[k - 1]!;
+      if (u.kind === ID) {
+        if (!(k === i + 1 || isText(b, ".") || (angle > 0 && (isOp(b, "<") || isText(b, ",")))))
+          return;
+      } else if (isOp(u, "<") && b.kind === ID) angle++;
+      else if (angle > 0 && u.type === "operator" && closers(u.text) > 0) angle -= closers(u.text);
+      else if (
+        !(isText(u, ".") && k > i + 1 && k < close - 1 && units[k + 1]!.kind === ID) &&
+        !(isPunct(u, "[") && isPunct(units[k + 1], "]")) &&
+        !(isPunct(u, "]") && isPunct(b, "[")) &&
+        !(
+          angle > 0 &&
+          (isText(u, ",") || isText(u, "?") || (isKeyword(u) && d.typeKeywords.has(u.text)))
+        )
       )
         return;
+      if (angle < 0) return;
     }
+    if (angle !== 0) return;
     if (units[i + 1]!.kind !== ID && !isText(units[i + 1], ".")) return;
     const after = units[close + 1];
     if (after === undefined) return;
@@ -1986,6 +2314,7 @@ function classify(
       fr.mark = f.bound;
       f.bound = -1;
       f.waiting = false;
+      initsEnd(f);
       if (f.classId !== 0) {
         if (role === Role.ClassBody) classBodies[f.classId] = fr;
       } else fr.fn = true;
@@ -2027,8 +2356,59 @@ function classify(
     stack.push(fr);
   }
 
+  /** Whether plain space comes right before a token (`package a {`, not `import a.{`). */
+  function spaced(u: Unit): boolean {
+    const before = host[u.at - 1];
+    return (
+      typeof before === "string" &&
+      before.length > 0 &&
+      isSpaceCode(before.charCodeAt(before.length - 1))
+    );
+  }
+
+  /** Prism's `namespace` token `object` after Scala's `package`. */
+  function packageObject(u: Unit): boolean {
+    if (u.kind !== TOKEN || u.type !== "namespace") return false;
+    const c = tokenOf(u, host).content;
+    return typeof c === "string" ? c === "object" : c.length === 1 && c[0] === "object";
+  }
+
   function other(i: number, u: Unit, f: Frame, justClosed: Frame | undefined): void {
     const t = u.text;
+    if (
+      uses &&
+      d.packagePaths === true &&
+      u.type === "namespace" &&
+      scope.size > 0 &&
+      prev?.kind === ID &&
+      isWord(prev, host, "to")
+    ) {
+      // Scala's `1 to n`: Prism's Java namespace after `to`, a name: a parameter's use
+      const t = tokenOf(u, host);
+      const c = typeof t.content === "string" ? t.content : t.content[0];
+      if (typeof c === "string" && (t.content.length === 1 || typeof t.content === "string")) {
+        const b = isIdText(c) ? scope.get(c) : undefined;
+        if (b !== undefined && b.param && visible(b.owner) && uncoloured(t)) u.cls = "parameter";
+      }
+    }
+    if (d.packagePaths === true && isKeyword(prev, "package") && packageObject(u)) {
+      // `package object X {`: an object's name and body
+      f.pending = Role.ClassBody;
+      f.typeName = true;
+      f.start = false;
+      return;
+    }
+    if (d.recordTypes === true && t === "<" && u.type === "operator" && i > typeUntil) {
+      const c = recordAngle(i);
+      if (c > 0) {
+        // `Future<(int, int)> f(`, `Map<K, (A, B)> m;`, `<(int, String)>[]`: types up to `c`
+        typeUntil = c;
+        units[c]!.flag = true;
+        if (f.role === Role.ClassBody && f.decl <= 1) f.decl = 1;
+        f.start = false;
+        return;
+      }
+    }
     if (uses && (f.bound >= 0 || f.hide !== null)) {
       // the end of an expression body; its start (a function's parameters wait no more)
       if (t === ";" || (t === "," && !f.waiting && f.hide === null)) release(f);
@@ -2037,8 +2417,10 @@ function classify(
         t === d.arrow ||
         // (`fun f() = x`; Dart's `=>` is `=` `>`, its `A(x) : y = x {` an initializer list)
         (t === "=" && (postfix || (d.splitArrow === true && isOp(units[i + 1], ">"))))
-      )
+      ) {
         f.waiting = false;
+        initsEnd(f);
+      }
     }
     if (t === ";") {
       f.start = true;
@@ -2048,6 +2430,7 @@ function classify(
       f.header = 0;
       f.typeName = false;
       f.label = false;
+      if (caseGuard === f) caseGuard = undefined;
       f.entries = false;
       f.cond = false;
       f.returns = false;
@@ -2066,6 +2449,7 @@ function classify(
       if (f.label && d.splitArrow && isOp(units[i + 1], ">")) {
         // Dart's `case x =>`, `x => …` in a switch expression: the pattern ends
         f.label = false;
+        if (caseGuard === f) caseGuard = undefined;
         return;
       }
       f.returns = false;
@@ -2091,6 +2475,7 @@ function classify(
     }
     if (f.label && (t === ":" || t === "->" || t === "=>")) {
       f.label = false;
+      if (caseGuard === f) caseGuard = undefined;
       return;
     }
     if (
@@ -2102,6 +2487,17 @@ function classify(
       f.returns = false;
       f.type = Type.Return;
       f.angle = 0;
+      return;
+    }
+    if (
+      d.optionalParams === true &&
+      t === ":" &&
+      f.role === Role.Params &&
+      f.state === 1 &&
+      prev?.cls === "parameter"
+    ) {
+      // Dart's `{bool b: false}`: the default value
+      f.state = 2;
       return;
     }
     if (d.labelArguments && t === ":" && f.role === Role.Call && prev?.cls === "parameter") {

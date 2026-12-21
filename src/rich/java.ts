@@ -77,4 +77,5 @@ export const java = clike({
   casts: true,
   typeArguments: "generics",
   parameterUses: true,
+  caseGuards: new Set(["when"]),
 });

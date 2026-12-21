@@ -8,6 +8,7 @@ import { params, refined, richGrowth, supersetSuite } from "./helpers";
 /** The parity pieces, and what the refiner looks at: declarations, types, lambdas, generics. */
 const RICH_PIECES = [
   ...PIECES,
+  "if (a > 1)\n  a\nelse ",
   "data: ",
   "::class",
   "class A",
@@ -196,6 +197,10 @@ describe("Kotlin parameter uses", () => {
       "fun g([x]: P) = if ([x].ok) [x].apply { use([x]) } else [x]\nx",
     );
     expect(p("fun g(a: Int) = a +\n  a\na")).toBe("fun g([a]: Int) = [a] +\n  [a]\na");
+    // (`if (c)` at a line's end: its statement goes on)
+    expect(p("fun g(a: Int, b: Int) =\n  if (a > 1)\n    a\n  else {\n    b\n  }\nb")).toBe(
+      "fun g([a]: Int, [b]: Int) =\n  if ([a] > 1)\n    [a]\n  else {\n    [b]\n  }\nb",
+    );
     expect(p("xs.map { v -> v * k }.filter { (k, w) -> k > w }.forEach { use(it) }")).toBe(
       "xs.map { [v] -> [v] * k }.filter { ([k], [w]) -> [k] > [w] }.forEach { use([it]) }",
     );

@@ -129,7 +129,7 @@ Java, C# and Kotlin (Prism already has Java's and C#'s types; Kotlin's are the r
 | What                                                                                  | Token             | Colour            |
 | ------------------------------------------------------------------------------------- | ----------------- | ----------------- |
 | Kotlin's types: after `:`, in `<…>`, `as`/`is`, receivers, supertypes, class names    | `class-name`      | `--code-function` |
-| types Prism misses: lowercase (`foo bar;`), casts (`(T) x`), `T operator +`           | `class-name`      | `--code-function` |
+| types Prism misses: lowercase (`foo bar;`), casts (`(F<T>) x`), `T operator +`        | `class-name`      | `--code-function` |
 | Java's type arguments Prism leaves plain (`Map<foo, OUT>`)                            | `class-name`      | `--code-function` |
 | parameters: methods, constructors, records, lambdas, `catch`, C#'s `out`/`params`     | `parameter`       | `--code-property` |
 | parameters' uses in their function's, lambda's or `catch` block's code, Kotlin's `it` | `parameter`       | `--code-property` |
@@ -146,10 +146,11 @@ string templates and interpolations included (Kotlin: `it` in a lambda without p
 `when` conditions). A C# class's or struct's primary constructor parameter is used in the whole
 body (a record's members use its properties: plain); a Kotlin class's parameter in its header,
 property initializers and `init` blocks (its functions use its properties). Members (`a.x`),
-labels (`x:`, `break x`), Java's and C#'s case patterns, C#'s `value` (Prism's keyword) and a
-declaration that hides the name stay plain: a local class's field, a C# lambda's local, Kotlin's
-`val x = x` (after it) and `for (x in xs)`. An expression body ends with its argument or statement
-(Kotlin: with a line that ends it).
+labels (`x:`, `break x`), Java's and C#'s case patterns (their `when` guards are expressions),
+C#'s `value` (Prism's keyword) and a declaration that hides the name stay plain: a local class's
+field, a C# lambda's local, Kotlin's `val x = x` (after it) and `for (x in xs)`. An expression
+body ends with its argument or statement (Kotlin: with a line that ends it; `if (c)` at a line's
+end goes on).
 
 Swift, Dart and Scala (Prism has Swift's and Dart's capitalised types and calls; Scala's types and
 calls are the refiner's):
@@ -158,6 +159,7 @@ calls are the refiner's):
 | --------------------------------------------------------------------------------------- | ----------------- | ----------------- |
 | Scala's types: after `:`, in `[…]`, `new T`, `extends`/`with`, `type X =`, patterns     | `class-name`      | `--code-function` |
 | Dart's lowercase and private types (`int x`, `x as int`, `List<int>`, `extends _Base`)  | `class-name`      | `--code-function` |
+| Dart's record types in type arguments (`Future<(int, {bool b})>`, `<(int, T)>[]`)       | `class-name`      | `--code-function` |
 | Dart's function types: `int Function(String, int b)` (`String`, `int`; `b` a parameter) | `class-name`      | `--code-function` |
 | parameters, Swift's argument labels (`_ a`, `to b`), closure and lambda parameters      | `parameter`       | `--code-property` |
 | Dart's named, optional and field parameters (`{required int a, this.x}`)                | `parameter`       | `--code-property` |
@@ -169,13 +171,15 @@ calls are the refiner's):
 | calls Prism misses: trailing closures (`xs.map { }`), `f<T>()`, all of Scala's calls    | `function`        | `--code-function` |
 
 Swift's conditions (`if x {`, `for x in xs {`) call no trailing closure; Scala's infix calls
-(`xs map f`) and packages (`java.util`) stay plain, as do imports and case patterns' bindings.
+(`xs map f`; the name after one is an operand) and packages (`java.util`) stay plain, as do
+imports and case patterns' bindings (a `package object` and a `package a { … }` hold code).
 A Dart, Swift or Scala parameter's use is a name that refers to it in its function's code: arrow
-bodies, closures, lambdas, interpolations, Dart's constructors' initializer lists and Scala's case
-guards included, Swift's `$0`, `newValue` and `oldValue`, and a Scala class's parameters in its
+bodies, closures, lambdas, interpolations, Dart's constructors' initializer lists, case guards
+(Swift's `where`, Scala's `if`) and Swift's case patterns without `let` (`case n:`, `case .a(n)`)
+included, Swift's `$0`, `newValue` and `oldValue`, and a Scala class's parameters in its
 whole body; a Swift parameter's argument label (`from` in `from start: Int`) is no name in its
 code. Scala's `= …` bodies end with the line that ends them (an indentation-only body's later lines
-stay plain). A field parameter (`this.x`) names
+stay plain). A field parameter (`this.x`) is a parameter in the initializer list and names
 the field in the body, as an initializer's `x = …` does: plain; so is the name after a local, a
 loop variable or a pattern's variable of the same name hides it (Swift: `if let x = x` in its
 block, `guard let x = x` after it; Scala: `case x =>`, `x <- xs`).

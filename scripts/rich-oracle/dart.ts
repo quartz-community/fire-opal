@@ -57,7 +57,7 @@ function kind(path: Step[], code: string): [string, Array<string | null>] | unde
   )
     return ["type decl", F];
   if (p.type === "constructor_signature" || p.type === "factory_constructor_signature")
-    return ["constructor", F];
+    return ["constructor decl", F];
   if (p.type === "function_signature") return ["function decl", F];
   if (p.type === "getter_signature" || p.type === "setter_signature")
     return ["getter or setter", ["function", "property"]];
@@ -91,7 +91,9 @@ function kind(path: Step[], code: string): [string, Array<string | null>] | unde
 // ---- Dart's scopes, for the parameters' uses: a function's or a method's signature and its body
 // are siblings in tree-sitter-dart's tree (`function_signature`, `function_body`), so the scope
 // opens at the signature and lasts through the body (and a constructor's initializer list);
-// function expressions, blocks, loops, `catch`, switch cases and `if (… case …)` are scopes too. A
+// function expressions, blocks, loops, `catch`, switch cases and `if (… case …)` are scopes too.
+// An initialising formal (`A(this.x) : y = x`) is a parameter in the initializer list only: in the
+// constructor's body `x` is the field. A
 // function-typed parameter's own parameters (`void cb(int x)`, `int Function(int y)`) bind
 // nothing. A local is visible after its declaration (`var a = a`). Fields aren't tracked: a
 // parameter hides one.
@@ -131,11 +133,21 @@ const SCOPES: ScopeRules = {
       return last ? ["function", last] : "function";
     }
     if (node.type === "function_expression") return "function";
+    if (node.type === "initializers") return "block";
     if (BLOCKS.has(node.type)) return "block";
     // `void f(int cb(int x))`: parameters of no code
     if (node.type === "formal_parameter_list" && node.parent?.type === "formal_parameter")
       return "block";
     return undefined;
+  },
+  // `A(this.x)`: bound in the initializer list only (`implicit`)
+  notParameter: (path) => up(path)?.type === "constructor_param",
+  implicit(scope) {
+    if (scope.type !== "initializers") return [];
+    const params = scope.previousNamedSibling?.childForFieldName("parameters");
+    return (params?.descendantsOfType("constructor_param") ?? []).flatMap(
+      (c) => c?.namedChildren.find((x) => x?.type === "identifier")?.text ?? [],
+    );
   },
   declares(path) {
     const id = path.at(-1)!;
@@ -190,7 +202,7 @@ const language: OracleLanguage = {
     "type decl",
     "type use",
     "type argument",
-    "constructor",
+    "constructor decl",
     "function decl",
     "getter or setter",
     "call",
@@ -208,14 +220,14 @@ const language: OracleLanguage = {
   // mostly Prism's)
   thresholds: {
     "type use": 0.99,
-    "type argument": 0.95,
+    "type argument": 0.99,
     "getter or setter": 0.99,
     call: 0.95,
     "member access": 0.95,
     cascade: 0.95,
     "field decl": 0.99,
     "parameter decl": 0.99,
-    "parameter use": 0.98,
+    "parameter use": 0.99,
     "named argument": 0.99,
     "enum constant": 0.95,
     other: 0.99,

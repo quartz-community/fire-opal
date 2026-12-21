@@ -10,6 +10,14 @@ const RICH_PIECES = [
   ...PIECES,
   "class A extends B with M implements I {",
   "enum E { a, b }",
+  "_N._(int this.a, ",
+  "f({bool m: false, ",
+  "Future<(int, {bool b})> f(",
+  "<(int a, String)>[",
+  "Map<K, (A, B)>> m",
+  "extension type X(int v) ",
+  "f(a, extension, b)",
+  "for (final extension in ",
   "final int x;",
   "String? name;",
   "static const y = 1;",
@@ -168,6 +176,23 @@ describe("Dart refinements", () => {
       "bool:class-name",
     ]);
   });
+  it("type arguments with record types (Prism's operators): types, field names plain", () => {
+    expect(
+      dt(
+        "class A {\n  Map<String, (int, {bool b})> m = {};\n  Future<Result<(H, List<Uri>), F>>\n  run(\n    Hook hook,\n  ) async => f(hook);\n}\nfinal t = <(int ms, int tick)>[];",
+      ),
+    ).toEqual([
+      "int:class-name",
+      "bool:class-name",
+      "m:property",
+      "hook:parameter",
+      "hook:parameter",
+      "int:class-name",
+      "int:class-name",
+    ]);
+    // (no comparison: `a < (b)` has a space; `<(b)>` with no name or literal after it)
+    expect(dt("if (a < (b) && c > (d)) {}\nx = f<(int)>;")).toEqual([]);
+  });
   it("supertypes, private types, function types", () => {
     expect(dt("class _A extends _Base<int> with _M implements double, _I {}")).toEqual([
       "_A:class-name",
@@ -251,6 +276,39 @@ describe("Dart refinements", () => {
     expect(dt("f(a < b, c > d);\nif (i < n && j > m) {}")).toEqual([]);
     expect(dt("final l = [...xs];\nfinal m = {a: 1};")).toEqual([]);
     expect(dt("switch (x) {\n  case a:\n    break;\n}")).toEqual([]);
+    // (`extension` as a name: no declaration follows)
+    expect(dt("f(a, extension, b) {\n  for (final extension in extensions) { int x; }\n}")).toEqual(
+      ["a:parameter", "b:parameter", "int:class-name"],
+    );
+  });
+  it("private and lowercase named constructors, typed field parameters, old defaults", () => {
+    expect(
+      dt(
+        "class _N {\n  _N._(int this.a, _T this.b);\n  const _N.c({T super.k});\n  PCG.seeded() {}\n}",
+      ),
+    ).toEqual([
+      "_N:class-name",
+      "_N:class-name",
+      "int:class-name",
+      "a:parameter",
+      "_T:class-name",
+      "b:parameter",
+      "_N:class-name",
+      "k:parameter",
+      "PCG:class-name",
+    ]);
+    expect(dt("String f({bool m: false, List<String> xs: const []}) => xs;")).toEqual([
+      "bool:class-name",
+      "m:parameter",
+      "xs:parameter",
+      "xs:parameter",
+    ]);
+  });
+  it("extension types: the representation, `type` plain", () => {
+    expect(dt("extension type Meters(int v) {}\nextension type const M._(T v) {}")).toEqual([
+      "int:class-name",
+      "v:parameter",
+    ]);
   });
 });
 
@@ -276,9 +334,12 @@ describe("Dart parameter uses", () => {
     );
   });
   it("leaves alone: field parameters, initialized fields, hiding locals and patterns, members", () => {
-    // (`this.x` is the field in the body)
-    expect(p("class A {\n  A(this.x, int x2) : y = x2 {\n    print(x);\n  }\n}")).toBe(
-      "class A {\n  A(this.[x], int [x2]) : y = [x2] {\n    print(x);\n  }\n}",
+    // (`this.x` is a parameter in the initializer list, the field in the body)
+    expect(p("class A {\n  A(this.x, {this.z}) : y = x + z {\n    print(x);\n  }\n}")).toBe(
+      "class A {\n  A(this.[x], {this.[z]}) : y = [x] + [z] {\n    print(x);\n  }\n}",
+    );
+    expect(p("class A {\n  A(this.x) : y = x;\n  f() => x;\n}")).toBe(
+      "class A {\n  A(this.[x]) : y = [x];\n  f() => x;\n}",
     );
     expect(p("class A {\n  A(int x) : x = x;\n}")).toBe("class A {\n  A(int [x]) : x = [x];\n}");
     expect(p("void f(int a) {\n  if (c) {\n    var a = 1;\n    g(a);\n  }\n  g(a);\n}")).toBe(
@@ -310,5 +371,6 @@ describe("Dart rich tokens: linear time", () => {
     "parameter uses": "void f(int a) { a + a; ",
     "arrow bodies": "f((a) => (b) => a + b, ",
     "initializer lists": "A(int a) : b = a, ",
+    "record types": "Future<(int, ",
   });
 });

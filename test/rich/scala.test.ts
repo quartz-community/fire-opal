@@ -8,6 +8,15 @@ import { params, refined, richGrowth, supersetSuite } from "./helpers";
 /** The parity pieces, and what the refiner looks at: definitions, types, lambdas, patterns. */
 const RICH_PIECES = [
   ...PIECES,
+  "if (a > 1)\n  a\nelse ",
+  "1 to n",
+  "{ el: (Char, Int) => ",
+  "{ x: Int }",
+  "package object P {",
+  "package a.b {",
+  "import a.{B => C, D}\n",
+  "1 until n max ",
+  "case (i, j) if j == (",
   "case class P[T](x: Int, y: T = null)",
   "object O extends A with B {",
   "trait T[+A] {",
@@ -156,6 +165,17 @@ describe("Scala refinements", () => {
     expect(sc("val c = a < b && c > d\nval e = xs map f\nval m = a max (b)")).toEqual([]);
     expect(sc("import scala.collection.mutable\nfor (i <- 0 until n) {}")).toEqual([]);
     expect(sc("val s: mutable.Set[T] = ???")).toEqual(["Set:class-name", "T:class-name"]);
+    expect(sc("import math.{floor => f, abs}\nval y = 1")).toEqual([]);
+  });
+  it("package objects and package blocks hold code", () => {
+    expect(sc("package object P {\n  val i = 1\n  def f(d: Int) = d\n}")).toEqual([
+      "P:class-name",
+      "i:property",
+      "f:function",
+      "d:parameter",
+      "d:parameter",
+    ]);
+    expect(sc("package a.b {\n  class C(x: Int)\n}")).toEqual(["C:class-name", "x:parameter"]);
   });
 });
 
@@ -175,6 +195,31 @@ describe("Scala parameter uses", () => {
     );
     expect(p("def h(n: Int) = v match {\n  case 0 if n > 1 => n\n  case _ => 0\n}")).toBe(
       "def h([n]: Int) = v match {\n  case 0 if [n] > 1 => [n]\n  case _ => 0\n}",
+    );
+    // (brackets in a guard are its expression's, not the pattern's)
+    expect(p("def f(n: Int) = v match {\n  case (i, j) if j == (n * 2) => n\n}")).toBe(
+      "def f([n]: Int) = v match {\n  case (i, j) if j == ([n] * 2) => [n]\n}",
+    );
+    // (an infix method's name is plain, the name after it an operand)
+    expect(p("def f(n: Int, a: Int) = (1 until n) ++ (2 until a max n) ++ (0 until g(a))")).toBe(
+      "def f([n]: Int, [a]: Int) = (1 until [n]) ++ (2 until [a] max [n]) ++ (0 until g([a]))",
+    );
+    // (Prism's namespace after `to`, from Java's module directives: one name, wrapped)
+    expect(p("def f(n: Int, ys: Seq[Int]) = (1 to n) ++ (0 to ys.size)")).toBe(
+      "def f([n]: Int, [ys]: Seq[Int]) = (1 to [n]) ++ (0 to ys.size)",
+    );
+    // (a brace lambda's typed parameter; `{ x: Int }` ascribes a type)
+    expect(p("def f(x: Int) = xs.map { el: (Char, Int) => el._1 + x } ++ { x: Int }")).toBe(
+      "def f([x]: Int) = xs.map { [el]: (Char, Int) => [el]._1 + [x] } ++ { x: Int }",
+    );
+    expect(p("def f(a: Int) =\n  if (a > 1)\n    a\n  else\n    0\na")).toBe(
+      "def f([a]: Int) =\n  if ([a] > 1)\n    [a]\n  else\n    0\na",
+    );
+    expect(p("def f(n: Int) = for (j <- (n + 1) until (n * 2)) yield j")).toBe(
+      "def f([n]: Int) = for (j <- ([n] + 1) until ([n] * 2)) yield j",
+    );
+    expect(p("def f(s: String) = v match {\n  case (c, i) if c != s(i) => s\n}")).toBe(
+      "def f([s]: String) = v match {\n  case (c, i) if c != s(i) => [s]\n}",
     );
     expect(p("class C(a: Int) extends B(a) {\n  def f = a\n}")).toBe(
       "class C([a]: Int) extends B([a]) {\n  def f = [a]\n}",

@@ -10,6 +10,8 @@
 //   obj.field, obj.m(x), f[T](x), x.asInstanceOf[T]       field: property-access;  m, f: function
 //   x match { case Some(v: Int) => …; case e: E => … }     Some, Int, E: class-name (patterns' types)
 //   type T = Map[K, V];  enum E { case A, B }              T, Map, K, V: class-name;  A, B: property
+//   def f(n: Int) = (1 to n) map { e: (A, B) => e }       n, e: parameter (`to n`: Prism's namespace)
+//   package object P { val i = 1 }                         P: class-name;  i: property
 //
 // Locals, case patterns' bindings, infix calls (`a max b`) and imports stay plain.
 import { asciiIdentifiers, TokenKind } from "./engine";
@@ -81,5 +83,6 @@ export const scala = clike({
   infix: true,
   patternTypes: true,
   parameterUses: true,
+  caseGuards: new Set(["if"]),
   classParameters: true,
 });

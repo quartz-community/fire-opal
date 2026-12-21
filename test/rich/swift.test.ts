@@ -41,6 +41,8 @@ const RICH_PIECES = [
   "guard let y = z else {",
   "for x in xs {",
   "switch e { case .a: break\ndefault: () }",
+  "case let .b(v) where v > n:",
+  "case n, ..<g:",
   " as? T",
   " is T",
   "foo<Int>(",
@@ -160,6 +162,10 @@ describe("Swift refinements", () => {
     expect(
       sw("if let a, message.contains(a) {}\nguard let f = g(), !phrase.isEmpty else {}"),
     ).toEqual(["isEmpty:property-access"]);
+    // (a capitalised internal name: Prism's; a short argument's subscript takes labels)
+    expect(
+      sw("func f(\n  openURLContexts URLContexts: Set<U>) {}\nxs.map { $0[keyPath: p] }"),
+    ).toEqual(["openURLContexts:parameter", "map:function", "$0:parameter", "keyPath:parameter"]);
   });
 });
 
@@ -178,6 +184,10 @@ describe("Swift parameter uses", () => {
       p("var p: Int {\n  get { q }\n  set { q = newValue }\n  didSet { log(oldValue) }\n}"),
     ).toBe("var p: Int {\n  get { q }\n  set { q = [newValue] }\n  didSet { log([oldValue]) }\n}");
     expect(p("init(a: Int) { self.a = a }")).toBe("init([a]: Int) { self.a = [a] }");
+    // (after an `if let`'s `,`, an expression)
+    expect(p("func f(m: String) {\n  if let a, m.contains(a), g(m) {}\n}")).toBe(
+      "func f([m]: String) {\n  if let a, [m].contains(a), g([m]) {}\n}",
+    );
   });
   it("leaves alone: `if let`'s and `guard let`'s locals, loop and pattern variables", () => {
     expect(p("func f(x: Int?) {\n  if let x = x { use(x) }\n  use(x)\n}")).toBe(
@@ -191,6 +201,19 @@ describe("Swift parameter uses", () => {
     ).toBe("func f([a]: Int, [b]: E) {\n  let a = [a] + 1\n  use(a)\n  for b in bs { use(b) }\n}");
     expect(p("func f(y: Int) {\n  switch v { case .some(let y): use(y) }\n}")).toBe(
       "func f([y]: Int) {\n  switch v { case .some(let y): use(y) }\n}",
+    );
+    // (`case let` binds every name of its pattern)
+    expect(p("func f(v: Int) {\n  switch e { case let .b(v): use(v) }\n  use(v)\n}")).toBe(
+      "func f([v]: Int) {\n  switch e { case let .b(v): use(v) }\n  use(v)\n}",
+    );
+  });
+  it("case patterns without `let` are expressions; guards are", () => {
+    expect(
+      p(
+        "func f(n: Int, g: Int) {\n  switch e {\n  case n, ..<g: 1\n  case .a(n): 2\n  case let x where x > n: 3\n  case .b where xs[n] == g: 4\n  }\n}",
+      ),
+    ).toBe(
+      "func f([n]: Int, [g]: Int) {\n  switch e {\n  case [n], ..<[g]: 1\n  case .a([n]): 2\n  case let x where x > [n]: 3\n  case .b where xs[[n]] == [g]: 4\n  }\n}",
     );
   });
 });

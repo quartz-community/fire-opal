@@ -8,6 +8,12 @@ import { params, refined, richGrowth, supersetSuite } from "./helpers";
 /** The parity pieces, and what the refiner looks at: members, parameters, lambdas, tuples. */
 const RICH_PIECES = [
   ...PIECES,
+  "((Func<int, T>) ",
+  "(x<y>) - ",
+  "F(this (T a, T b) r, ",
+  "static extern bool F(int a);",
+  "T remove(T a) ",
+  "case int x when x > n:",
   "bool I.P { get; } ",
   "class A {",
   "struct S {",
@@ -157,6 +163,17 @@ describe("C# refinements", () => {
       "Name:property-access",
     ]);
     expect(cs("var o = (T) Enum.Parse(t, v);")).toEqual(["T:class-name"]);
+    // (generic casts: Prism's operators; `(x<y>) - z`, `(a < b ? 1 : 0)` are no casts)
+    expect(cs("var o = ((Node<T>) x).P + ((Func<int, T>)(g => g))(1);")).toEqual([
+      "Node:class-name",
+      "T:class-name",
+      "P:property-access",
+      "Func:class-name",
+      "T:class-name",
+      "g:parameter",
+      "g:parameter",
+    ]);
+    expect(cs("var o = (x<y>) - z + (a < b ? 1 : 0);")).toEqual([]);
     expect(cs('var s = $"{p.Name} is {p.Age}";')).toEqual([
       "Name:property-access",
       "Age:property-access",
@@ -169,6 +186,31 @@ describe("C# refinements", () => {
     expect(cs("if (done) return;\nwhile (ok) Step();")).toEqual([]);
     expect(cs("foreach (var item in list) {} var q = from p in people select p;")).toEqual([]);
     expect(cs('using System.Linq;\nstring s = "a.b(c)"; // x.y')).toEqual([]);
+  });
+  it("tuple types as parameters (and an extension's receiver), extern functions, keywords as names", () => {
+    expect(cs("static bool F(this (T[] a, T v) r, (int x, int y) p, int b) => r.a;")).toEqual([
+      "a:property",
+      "v:property",
+      "r:parameter",
+      "x:property",
+      "y:property",
+      "p:parameter",
+      "b:parameter",
+      "r:parameter",
+      "a:property-access",
+    ]);
+    expect(
+      cs('[DllImport("x")]\npublic static extern bool Open(string name, out IntPtr h);'),
+    ).toEqual(["name:parameter", "h:parameter"]);
+    expect(cs("class A { private T remove(T[] items, int at) { return at; } }")).toEqual([
+      "T:class-name",
+      "items:parameter",
+      "at:parameter",
+      "at:parameter",
+    ]);
+  });
+  it("a constraint's `class` opens no class body", () => {
+    expect(cs("class A { void F<T>() where T : class, new() { int x = 1; } }")).toEqual([]);
   });
   it("explicit interface members", () => {
     expect(
@@ -220,6 +262,13 @@ describe("C# parameter uses", () => {
     // (an accessor, not a lambda's parameter)
     expect(p("int Q { init => q = value; }")).toBe("int Q { init => q = value; }");
     expect(p("var r = x switch { 1 => a, _ => b };")).toBe("var r = x switch { 1 => a, _ => b };");
+    // (a guard is an expression; its pattern's variable hides the parameter)
+    expect(p("void F(int n, int x) { switch (o) { case int x when x > n: break; } G(x); }")).toBe(
+      "void F(int [n], int [x]) { switch (o) { case int x when x > [n]: break; } G(x); }",
+    );
+    expect(p("int F(int n) => o switch { int i when i > n => n, _ => 0 };")).toBe(
+      "int F(int [n]) => o switch { int i when i > [n] => [n], _ => 0 };",
+    );
   });
 });
 
@@ -230,6 +279,7 @@ describe("C# rich tokens: linear time", () => {
     "class bodies": "class A { int x, y = 1; int P { get; set; } void F(int a) { a.B(); } ",
     lambdas: "(a, b) => ",
     casts: "(T) (T) ",
+    "generic casts": "((F<A, B>) ",
     initializers: "new P { Q = ",
     "parameter uses": "void F(int a) { a + a; ",
     "nested lambdas": "F(a => b => a + b, ",

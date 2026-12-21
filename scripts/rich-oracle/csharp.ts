@@ -282,7 +282,7 @@ const language: OracleLanguage = {
   thresholds: {
     "member access": 0.95,
     "field decl": 0.95,
-    "parameter decl": 0.95,
+    "parameter decl": 0.99,
     "parameter use": 0.99,
     other: 0.99,
   },

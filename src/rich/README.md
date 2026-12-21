@@ -75,7 +75,8 @@ expression body to the frame's `,`, `;`, end or the line that ends it), and swit
 language has: `classParameters` (C#'s primary constructors), `initializerParameters` (Kotlin's
 class parameters, not in its functions: a binding's `owner` is the class), `implicitIt`,
 `accessorValues` (Swift's `newValue`), `shortArguments` (`$0`), `expressionCases` (Kotlin's
-`when` conditions). A declaration it can't scope (a loop's or a pattern's variable outside a block)
+`when` conditions), `caseGuards` (`where`, `when`, `if` after a case pattern),
+`expressionPatterns` (Swift's `case n:`; with `let`, the pattern's names are bindings). A declaration it can't scope (a loop's or a pattern's variable outside a block)
 makes the parameter plain for the rest of its scope (`binding.param = false`).
 
 The usual shape (see `python.ts`): a stack of frames, one per open bracket, each knowing what it
