@@ -89,6 +89,9 @@ const VARIABLES = new Set([
   "catch_clause",
 ]);
 
+/** A macro's name, by convention. */
+const MACRO = /^[A-Z][A-Z0-9_]+$/;
+
 /** The row of an identifier from its path in tree-sitter-c's (or -cpp's) syntax tree. */
 export function kind(path: Step[]): [string, Array<string | null>] | undefined {
   const k = path.length - 1;
@@ -110,6 +113,8 @@ export function kind(path: Step[]): [string, Array<string | null>] | undefined {
       if (type === "class_specifier" || type === "struct_specifier" || type === "union_specifier")
         return undefined;
     }
+    // `bool a HB_UNUSED`: tree-sitter-cpp makes `a HB_UNUSED` a qualified name with a missing `::`
+    if (t === "qualified_identifier" && path[a]!.node.hasError) return undefined;
     if (
       t === "attribute_declaration" ||
       t === "attribute_specifier" ||
@@ -154,6 +159,14 @@ export function kind(path: Step[]): [string, Array<string | null>] | undefined {
     e--;
   if (path[e - 1]!.type === "call_expression" && path[e]!.field === "function") return ["call", F];
   if (p.type === "enumerator" && id.field === "name") return ["enum constant", P];
+  // `int a UNUSED`, `T *p HB_UNUSED`: tree-sitter takes the macro after the name (an attribute)
+  // for the declared name, and the name for an error (unlabelled): no row
+  if (
+    id.field === "declarator" &&
+    id.node.previousSibling?.type === "ERROR" &&
+    MACRO.test(id.node.text)
+  )
+    return undefined;
   // a declared name: up through its declarators to what declares it
   let a = k;
   let fn = false;
