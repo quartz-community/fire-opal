@@ -1,0 +1,24 @@
+deploy_site() (
+    deploy_site:function
+  rsync --archive --delete-after ./ "$REMOTE:/srv/www/"
+    --delete-after:parameter
+    command -v "$tool" >/dev/null || { log "missing $tool"; exit 1; }
+    log:function
+      -h|--help) usage; return 0 ;;
+    usage:function
+      *) log "unknown option: $1"; return 1 ;;
+    log:function
+  check_tools
+    check_tools:function
+  NODE_OPTIONS=--max-old-space-size=4096 npx quartz build --concurrency 4
+    npx:function
+  log "built $version in `date +%s` seconds"
+    log:function
+    deploy_site
+    deploy_site:function
+  jq --raw-output '.name' package.json | tee name.txt
+    jq:function  --raw-output:parameter
+  diff <(sort-keys a.json) <(sort-keys b.json) || true
+    sort-keys:function  sort-keys:function
+main "$@"
+    main:function
