@@ -25,7 +25,12 @@ const language: OracleLanguage = {
     return { "tree-sitter": (code) => js(code, "javascript") };
   },
   rows: typescript.rows,
-  thresholds: {},
+  thresholds: {
+    "parameter decl": 0.95,
+    "parameter use": 0.99,
+    // (uses before the declaration, hoisted, stay plain)
+    "function ref": 0.5,
+  },
 };
 
 export default language;
