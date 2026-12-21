@@ -115,6 +115,8 @@ const RICH_PIECES = [
   "int a UNUSED",
   "int x GUARDED_BY(m);",
   "void CALLBACK f(",
+  "auto_ptr<T> f(int n) ",
+  "bitset<N * 8> ",
 ];
 
 supersetSuite("cpp", RICH_PIECES, corpus("cpp"), 10000);
@@ -429,6 +431,24 @@ describe("C++ refinements", () => {
       "window:parameter",
     ]);
   });
+  it("templates before a function's name, values in a type's arguments", () => {
+    const p = (code: string) => params("cpp", code);
+    expect(p("auto_ptr< Table > make( int n ) { return n; }")).toBe(
+      "auto_ptr< Table > make( int [n] ) { return [n]; }",
+    );
+    expect(cpp("std::bitset<N * 8> f(const std::array<T, N / 2>& a);")).toEqual([
+      "std:class-name",
+      "bitset:class-name",
+      "std:class-name",
+      "array:class-name",
+      "T:class-name",
+      "a:parameter",
+    ]);
+    // (an expression: `a < b > f(a)` compares)
+    expect(p("void g(int a, int b) { x = a < b > f(a); }")).toBe(
+      "void g(int [a], int [b]) { x = [a] < [b] > f([a]); }",
+    );
+  });
   it("macros around declarators: attributes, calling conventions", () => {
     expect(
       cpp("class C {\n  int a GUARDED_BY(mu);\n  static void CALLBACK OnEvent(int code) {}\n};"),
@@ -476,5 +496,6 @@ describe("C++ rich tokens: linear time", () => {
     conditions: "void f(int a) { if (auto a = g(); a) ",
     "chained comparisons": "a < b < ",
     "unnamed parameters": "void f(A, ",
+    "template values": "std::bitset<N * ",
   });
 });

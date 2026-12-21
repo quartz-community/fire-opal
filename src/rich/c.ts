@@ -346,7 +346,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
    * `SCAN` units; -1 otherwise. Sets `evidence` when they can only be types. `header`: template
    * parameters (with `=` defaults).
    */
-  const templateClose = (i: number, header: boolean): number => {
+  const templateClose = (i: number, header: boolean, loose = false): number => {
     let depth = 0;
     evidence = false;
     for (let k = i; k < n && k < i + SCAN; k++) {
@@ -370,6 +370,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         } else if (t === "*" || t === "&" || t === "&&") {
           // `Foo*>`, `T&&,`: a type's (`a < b * c > d` multiplies)
           const after = units[k + 1];
+          if (loose && t === "*" && after !== undefined && !isPointer(after)) continue; // `N * 8`
           if (
             after === undefined ||
             !(
@@ -385,7 +386,12 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
           )
             return -1;
           evidence = true;
-        } else if (!(header && t === "=")) return -1;
+        } else if (!(
+          (header && t === "=") ||
+          // `bitset<N / 8>` in a type's place
+          (loose && (t === "+" || t === "-" || t === "/" || t === "%"))
+        ))
+          return -1;
       } else if (type === "punctuation") {
         if (t === ",") continue;
         if (t === "." && isText(units[k + 1], ".") && isText(units[k + 2], ".")) {
@@ -422,10 +428,24 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
   const typeArguments = (i: number, c: number): void => {
     for (let k = i + 1; k < c; k++) {
       const u = units[k]!;
-      if (u.kind === ID && !qualifierWord(u)) {
+      if (u.kind === ID && !qualifierWord(u) && !arithmetic(units[k - 1]) && !product(k + 1)) {
         set(u, "class-name");
       }
     }
+  };
+  /** `+`, `-`, `/`, `%`, `*`: a value's operator (`bitset<N * 8>`: `N` is a value). */
+  const arithmetic = (u: Unit | undefined): boolean =>
+    u !== undefined &&
+    u.kind === TOKEN &&
+    u.type === "operator" &&
+    (u.text === "+" || u.text === "-" || u.text === "/" || u.text === "%" || u.text === "*");
+  /** A `*` at `k` that multiplies (a value follows: `N * 8`, `N * M`), or another arithmetic. */
+  const product = (k: number): boolean => {
+    const u = units[k];
+    if (!arithmetic(u)) return false;
+    if (u!.text !== "*") return true;
+    const a = units[k + 1];
+    return a !== undefined && (a.kind === ID || (a.kind === TOKEN && a.type === "number"));
   };
 
   /**
@@ -779,7 +799,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
 
   /** A template's arguments after the name at `i` (when `sure`, or with `evidence`): to skip to. */
   function template(i: number, sure: boolean, after?: (u: Unit | undefined) => boolean): number {
-    const c = templateClose(i + 1, false);
+    const c = templateClose(i + 1, false, sure);
     // (`a < b > ::c` compares nothing anyone writes: `A<B>::c` is a template's)
     if (
       c < 0 ||
@@ -1001,6 +1021,13 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     );
   }
 
+  /** `f(int n)`, `f(a) {` at `k`: a function's name and declared parameters, or a body. */
+  function declaredFunction(k: number): boolean {
+    if (!isFunction(units[k]) || !isPunct(units[k + 1], "(")) return false;
+    const c = partner[k + 1]!;
+    return c >= 0 && (afterParams(c) || declarative(k + 1));
+  }
+
   /** `GUARDED_BY(m)` at `k`, after a declarator: a macro for an attribute (`P_((int a))` declares). */
   function attributeMacro(k: number): boolean {
     const m = units[k];
@@ -1191,7 +1218,10 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
           known(u) ||
           f.spec ||
           (end >= 0 &&
-            (initialized(end + 1) || (conventionBefore(end + 1) && isFunction(units[end + 2])))),
+            (initialized(end + 1) ||
+              (conventionBefore(end + 1) && isFunction(units[end + 2])) ||
+              // `auto_ptr<T> f(int n)`, `Vec<T> f(a) {`: a function's declaration
+              declaredFunction(end + 1))),
         (a) =>
           a !== undefined &&
           (a.kind === ID ||
