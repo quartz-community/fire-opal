@@ -1,32 +1,31 @@
 // The rich mode: Opal's tokens labelled with the TextMate scopes Shiki's grammars give the code,
-// coloured by a TextMate theme (a VS Code / Shiki theme's JSON). Languages are Shiki's grammars,
-// compiled to JavaScript (src/textmate/grammars/, run by src/textmate/engine.ts), and for Java,
-// Kotlin, JSON, CSS, YAML and Rust hand-written scanners that give the same scopes faster. A
-// language embedded in another (a Markdown fence, HTML's `<script>`) is always run by its grammar,
-// hand-written scanner or not.
+// coloured by a TextMate theme (a VS Code / Shiki theme's JSON). Languages are TextMate grammars
+// (Shiki's, Opal's own and vendored ones), compiled to JavaScript (src/textmate/grammars/, run by
+// src/textmate/engine.ts), and for Java, Kotlin, JSON, CSS, YAML and Rust hand-written scanners
+// that give the same scopes faster. A language embedded in another (a Markdown fence, HTML's
+// `<script>`) is always run by its grammar, hand-written scanner or not.
+//
+// Grammars load on demand: `await loadLanguages([...])` imports each language's module (a chunk of
+// its own), and those of the languages it embeds; tokenizing is synchronous after that.
 import type { Element, ElementContent } from "hast";
 import { Emitter, type ScopedToken } from "./emit";
-import { Registry, tokenize } from "./engine";
-import { ALIASES, BUNDLED, GRAMMARS, LANGS } from "./grammars/index";
-import { java } from "./java";
-import { scanCss } from "./css";
-import { scanJson } from "./json";
-import { kotlinScopes } from "./kotlin";
-import { scanRust } from "./rust";
-import { scanYaml } from "./yaml";
+import { type GrammarData, Registry, tokenize } from "./engine";
+import { ALIASES, BUNDLED, LANGS, LOADERS } from "./grammars/index";
 import { Theme, type Style, type TextmateTheme } from "./theme";
 
 export { type ScopedToken } from "./emit";
 export { Theme, type Style, type TextmateTheme, type ThemeRule, FontStyle } from "./theme";
 
+type Scanner = (code: string, out: Emitter) => void;
+
 /** The hand-written scanners: the code's text in, its scopes out (exactly the grammar's). */
-const HAND: Record<string, (code: string, out: Emitter) => void> = {
-  java,
-  kotlin: kotlinScopes,
-  json: scanJson,
-  css: scanCss,
-  yaml: scanYaml,
-  rust: scanRust,
+const HAND: Record<string, () => Promise<Scanner>> = {
+  java: () => import("./java").then((m) => m.java),
+  kotlin: () => import("./kotlin").then((m) => m.kotlinScopes),
+  json: () => import("./json").then((m) => m.scanJson),
+  css: () => import("./css").then((m) => m.scanCss),
+  yaml: () => import("./yaml").then((m) => m.scanYaml),
+  rust: () => import("./rust").then((m) => m.scanRust),
 };
 
 /** Names Opal knows languages by besides Shiki's (Prism's, Opal's earlier ones). */
@@ -49,37 +48,94 @@ function idOf(name: string): string | undefined {
   return undefined;
 }
 
-/** Languages with TextMate scopes, by any name. */
+/** Languages with TextMate scopes, by any name (loaded or not). */
 export function hasScopes(name: string): boolean {
   return idOf(name) !== undefined;
 }
 
-// one registry for every language: as in a Shiki highlighter, a grammar's includes of other
-// languages (Markdown's fences) resolve against the languages there
+// one registry for every language loaded: as in a Shiki highlighter, a grammar's includes of other
+// languages (Markdown's fences) resolve against the languages loaded
 const registry = new Registry();
-const added = new Set<string>();
-/** A grammar and those it embeds (theirs first), into the registry. */
-function add(id: string): void {
-  if (added.has(id)) return;
-  added.add(id);
-  for (const e of LANGS[id]?.[1] ?? []) add(e);
-  registry.add(GRAMMARS[id]!);
+/** Languages whose grammars (and those they embed) are in the registry. */
+const loaded = new Set<string>();
+const scanners = new Map<string, Scanner>();
+const loading = new Map<string, Promise<void>>();
+
+/** A language's grammar and those it embeds, theirs first. */
+function closure(id: string, out: string[] = []): string[] {
+  if (out.includes(id)) return out;
+  out.push(id);
+  for (const e of LANGS[id]?.[1] ?? []) closure(e, out);
+  return out;
 }
-for (const id of BUNDLED) add(id);
+
+async function load(id: string): Promise<void> {
+  const ids = closure(id).reverse();
+  const [grammars, scanner] = await Promise.all([
+    Promise.all(ids.map((i) => LOADERS[i]!().then((m): GrammarData => m.default))),
+    Object.hasOwn(HAND, id) ? HAND[id]!() : undefined,
+  ]);
+  for (const g of grammars) registry.add(g);
+  for (const i of ids) loaded.add(i);
+  if (scanner) scanners.set(id, scanner);
+}
+
+/**
+ * Loads languages for the rich mode (any of their names; names Opal doesn't know are left out),
+ * with the languages they embed (as Shiki does: HTML's JavaScript and CSS, PHP's HTML, …). A
+ * language a loaded one can embed but doesn't need (Markdown's fences) is highlighted inside it
+ * once it is loaded too. Resolves to the languages' ids.
+ */
+export async function loadLanguages(names: Iterable<string>): Promise<string[]> {
+  const ids: string[] = [];
+  for (const name of names) {
+    const id = idOf(name);
+    if (id !== undefined && !ids.includes(id)) ids.push(id);
+  }
+  await Promise.all(
+    ids.map((id) => {
+      if (loaded.has(id) && (!Object.hasOwn(HAND, id) || scanners.has(id))) return;
+      let p = loading.get(id);
+      if (!p) {
+        loading.set(id, (p = load(id)));
+        p.catch(() => loading.delete(id));
+      }
+      return p;
+    }),
+  );
+  return ids;
+}
+
+/** Whether a language is loaded (any of its names). */
+export function isLoaded(name: string): boolean {
+  const id = idOf(name);
+  return id !== undefined && loaded.has(id) && (!Object.hasOwn(HAND, id) || scanners.has(id));
+}
+
+/** The language's id, if it is known; an error if it isn't loaded. */
+function loadedId(name: string): string | undefined {
+  const id = idOf(name);
+  if (id !== undefined && !isLoaded(id))
+    throw new Error(
+      `Opal: the language "${name}" isn't loaded: await loadLanguages(["${name}"]) first`,
+    );
+  return id;
+}
 
 /**
  * A tokenizer that gives TextMate scopes: the code's pieces, each with the scope stack Shiki's
- * grammar gives it. Undefined for languages without scopes.
+ * grammar gives it. Undefined for languages Opal doesn't have; an error for those not loaded
+ * (`loadLanguages`).
  */
 export function scopeTokenizerFor(name: string): ((text: string) => ScopedToken[]) | undefined {
-  const id = idOf(name);
+  const id = loadedId(name);
   if (id === undefined) return undefined;
   const root = LANGS[id]![0];
-  const hand = Object.hasOwn(HAND, id) ? HAND[id] : undefined;
-  if (hand)
+  const scan = scanners.get(id);
+  if (scan)
     return (text) => {
       const out = new Emitter(root);
-      hand(text, out);
+      scan(text, out);
       return out.tokens;
     };
   return (text) => {
@@ -104,7 +160,10 @@ export function compileTheme(theme: TextmateTheme | Theme): Theme {
   return t;
 }
 
-/** `code`'s tokens with a theme's colours, neighbours of the same style merged. */
+/**
+ * `code`'s tokens with a theme's colours, neighbours of the same style merged. Undefined for
+ * languages Opal doesn't have; an error for those not loaded (`loadLanguages`).
+ */
 export function highlightWithTheme(
   code: string,
   name: string,

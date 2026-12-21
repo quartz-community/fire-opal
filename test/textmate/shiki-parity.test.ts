@@ -43,6 +43,6 @@ const SNIPPETS: Array<[lang: string, code: string, embeds?: string[]]> = [
 describe("scopes are Shiki's", () => {
   for (const [lang, code, embeds] of SNIPPETS)
     it(lang, async () => {
-      expect(opalScopes(lang, code)).toEqual(await shikiScopes(lang, code, embeds));
+      expect(await opalScopes(lang, code, embeds)).toEqual(await shikiScopes(lang, code, embeds));
     });
 });

@@ -3,12 +3,37 @@
 // by scripts/textmate/parity.ts (it needs Shiki, which this package doesn't depend on).
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { highlightWithTheme, scopeTokenizerFor, Theme } from "../../src/index";
+import { highlightWithTheme, loadLanguages, scopeTokenizerFor, Theme } from "../../src/index";
 import { corpus } from "../parity/corpus";
 import { randomText, rng } from "../parity/fuzz";
 import { PIECES as GO } from "../parity/go-pieces";
 import { PIECES as JS } from "../parity/javascript-pieces";
 import { PIECES as PY } from "../parity/python-pieces";
+
+await loadLanguages([
+  "javascript",
+  "typescript",
+  "tsx",
+  "jsx",
+  "python",
+  "go",
+  "java",
+  "kotlin",
+  "csharp",
+  "json",
+  "css",
+  "yaml",
+  "html",
+  "markdown",
+  "c",
+  "cpp",
+  "rust",
+  "swift",
+  "php",
+  "ruby",
+  "bash",
+  "sql",
+]);
 
 const LANGUAGES: Array<[string, readonly string[]]> = [
   ["javascript", JS],

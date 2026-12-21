@@ -6,7 +6,7 @@ import { oracle, prismTokens } from "../test/parity/oracle";
 import { rng } from "../test/parity/fuzz";
 
 const [language = "javascript", thresholdArg = "8", combosArg = "800"] = process.argv.slice(2);
-const { tokenizerFor } = await import("../dist/index.js");
+const { tokenizerFor } = await import("../dist/prism.js");
 const run = tokenizerFor(language)!;
 const Prism = oracle();
 if (!Prism.languages[language]) throw new Error(`Prism has no language "${language}"`);

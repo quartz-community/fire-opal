@@ -21,6 +21,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./prism": {
+      "types": "./dist/prism.d.ts",
+      "import": "./dist/prism.js"
+    },
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
   },

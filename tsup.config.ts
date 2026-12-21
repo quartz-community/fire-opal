@@ -3,13 +3,14 @@ import { defineConfig } from "tsup";
 import { lazyRegistryPlugin } from "./scripts/lazy-registry";
 
 export default defineConfig({
-  entry: { index: "src/index.ts" },
+  entry: { index: "src/index.ts", prism: "src/prism.ts" },
   format: ["esm"],
   dts: true,
   sourcemap: true,
   clean: true,
   target: "es2022",
-  splitting: false,
+  // each grammar module is a chunk of its own, loaded by loadLanguages (a dynamic import)
+  splitting: true,
   outDir: "dist",
   platform: "neutral",
   // each language module loads on first use (see scripts/lazy-registry.ts)

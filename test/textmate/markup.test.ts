@@ -4,7 +4,7 @@
 // Shiki itself is measured by scripts/textmate/parity.ts.
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { scopeTokenizerFor } from "../../src/index";
+import { loadLanguages, scopeTokenizerFor } from "../../src/index";
 import { corpus } from "../parity/corpus";
 import { randomText, rng } from "../parity/fuzz";
 import { PIECES as CSS } from "../parity/css-pieces";
@@ -12,6 +12,31 @@ import { PIECES as JSON_ } from "../parity/json-pieces";
 import { PIECES as MARKDOWN } from "../parity/markdown-pieces";
 import { PIECES as MARKUP } from "../parity/markup-pieces";
 import { PIECES as YAML } from "../parity/yaml-pieces";
+
+await loadLanguages([
+  "javascript",
+  "typescript",
+  "tsx",
+  "jsx",
+  "python",
+  "go",
+  "java",
+  "kotlin",
+  "csharp",
+  "json",
+  "css",
+  "yaml",
+  "html",
+  "markdown",
+  "c",
+  "cpp",
+  "rust",
+  "swift",
+  "php",
+  "ruby",
+  "bash",
+  "sql",
+]);
 
 const LANGUAGES: Array<[string, readonly string[]]> = [
   ["json", JSON_],

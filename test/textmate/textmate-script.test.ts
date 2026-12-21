@@ -3,13 +3,38 @@
 // that open constructs without closing them. Colour parity with Shiki: scripts/textmate/parity.ts.
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { hasScopes, scopeTokenizerFor } from "../../src/index";
+import { hasScopes, loadLanguages, scopeTokenizerFor } from "../../src/index";
 import { corpus } from "../parity/corpus";
 import { randomText, rng } from "../parity/fuzz";
 import { PIECES as BASH } from "../parity/bash-pieces";
 import { PIECES as PHP } from "../parity/php-pieces";
 import { PIECES as RUBY } from "../parity/ruby-pieces";
 import { PIECES as SQL } from "../parity/sql-pieces";
+
+await loadLanguages([
+  "javascript",
+  "typescript",
+  "tsx",
+  "jsx",
+  "python",
+  "go",
+  "java",
+  "kotlin",
+  "csharp",
+  "json",
+  "css",
+  "yaml",
+  "html",
+  "markdown",
+  "c",
+  "cpp",
+  "rust",
+  "swift",
+  "php",
+  "ruby",
+  "bash",
+  "sql",
+]);
 
 const LANGUAGES: Array<[string, readonly string[]]> = [
   ["php", PHP],

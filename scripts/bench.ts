@@ -18,11 +18,11 @@ if (engine === "prism") {
   run = (text) => Prism.tokenize(text, grammar);
 } else if (engine === "dist") {
   // the built package (npm run build): what Quartz runs
-  const { tokenizerFor } = await import("../dist/index.js");
+  const { tokenizerFor } = await import("../dist/prism.js");
   run = tokenizerFor(language!)!;
 } else if (engine === "engine") {
   // the built package's pattern engine alone (no single-pass stage)
-  const { tokenize, grammarFor } = await import("../dist/index.js");
+  const { tokenize, grammarFor } = await import("../dist/prism.js");
   const grammar = grammarFor(language!)!;
   run = (text) => tokenize(text, grammar);
 } else {

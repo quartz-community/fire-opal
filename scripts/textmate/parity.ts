@@ -5,7 +5,7 @@ import fs from "node:fs";
 import { performance } from "node:perf_hooks";
 import { corpus } from "../../test/parity/corpus";
 import { loadTheme, shiki, THEMES } from "./shiki";
-import { tokenizerFor } from "../../src/index";
+import { tokenizerFor } from "../../src/prism";
 import { scopeTokenizerFor, Theme } from "../../src/textmate/index";
 import { category } from "../../src/category";
 

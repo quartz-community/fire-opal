@@ -2,7 +2,32 @@
 // Go's): the scopes Shiki gives some constructs that depend on the grammars' details, Oniguruma's
 // semantics where JS's differ (Unicode `\w`, `^` after the last line break), and linear time.
 import { describe, expect, it } from "vitest";
-import { scopeTokenizerFor } from "../../src/index";
+import { loadLanguages, scopeTokenizerFor } from "../../src/index";
+
+await loadLanguages([
+  "javascript",
+  "typescript",
+  "tsx",
+  "jsx",
+  "python",
+  "go",
+  "java",
+  "kotlin",
+  "csharp",
+  "json",
+  "css",
+  "yaml",
+  "html",
+  "markdown",
+  "c",
+  "cpp",
+  "rust",
+  "swift",
+  "php",
+  "ruby",
+  "bash",
+  "sql",
+]);
 
 /** The code's text with the scopes (root left out) of each piece, as `[piece, scopes]` pairs, and
  * each character's scopes: `[piece, scopes]` is in it when all of the piece's characters have them. */

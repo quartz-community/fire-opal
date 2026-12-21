@@ -131,7 +131,7 @@ async function run() {
   const only = flag("languages")?.split(",").filter(Boolean);
   const save = flag("no-save") === undefined;
 
-  const { tokenizerFor } = (await import("../dist/index.js")) as {
+  const { tokenizerFor } = (await import("../dist/prism.js")) as {
     tokenizerFor: (name: string) => ((text: string) => unknown) | undefined;
   };
   const components = JSON.parse(
@@ -285,7 +285,7 @@ async function measure() {
   const prismFirst = flag("prism-first") !== undefined;
   const passes = Number(flag("passes") ?? 15);
   const maxChars = Number(flag("max-chars") ?? 400_000);
-  const { tokenizerFor } = (await import("../dist/index.js")) as {
+  const { tokenizerFor } = (await import("../dist/prism.js")) as {
     tokenizerFor: (name: string) => ((text: string) => unknown) | undefined;
   };
   // the same files every run: the list is deterministic; up to maxChars of them, in order
@@ -453,7 +453,7 @@ async function siteMeasure() {
   const start = performance.now();
   let highlight: (b: Block) => unknown;
   if (side === "ours") {
-    const { tokenizerFor } = (await import("../dist/index.js")) as {
+    const { tokenizerFor } = (await import("../dist/prism.js")) as {
       tokenizerFor: (name: string) => ((text: string) => unknown) | undefined;
     };
     highlight = (b) => tokenizerFor(b.language)!(b.text);

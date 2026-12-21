@@ -15,7 +15,7 @@ const chars = texts.reduce((n, t) => n + t.length, 0);
 if (!oracle().languages[language]) throw new Error(`Prism has no language "${language}"`);
 // with Prism's hooks, as Obsidian runs it (markup-templating's languages tokenize in them)
 const prism = (text: string) => prismTokens(text, language);
-const { tokenizerFor } = (await import("../dist/index.js")) as {
+const { tokenizerFor } = (await import("../dist/prism.js")) as {
   tokenizerFor: (name: string) => ((text: string) => unknown) | undefined;
 };
 const ours = tokenizerFor(language);

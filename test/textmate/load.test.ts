@@ -1,0 +1,43 @@
+// loadLanguages: grammars load on demand (any of a language's names), with the languages they
+// embed; tokenizing an unloaded language is an error, an unknown one undefined.
+import { describe, expect, it } from "vitest";
+import {
+  hasScopes,
+  highlightWithTheme,
+  isLoaded,
+  loadLanguages,
+  scopeTokenizerFor,
+} from "../../src/index";
+
+describe("loadLanguages", () => {
+  it("unknown languages: undefined, never an error", async () => {
+    expect(hasScopes("no-such-language")).toBe(false);
+    expect(scopeTokenizerFor("no-such-language")).toBeUndefined();
+    expect(await loadLanguages(["no-such-language"])).toEqual([]);
+  });
+  it("a language not loaded: an error that says so", () => {
+    expect(hasScopes("Python")).toBe(true);
+    expect(isLoaded("python")).toBe(false);
+    expect(() => scopeTokenizerFor("py")).toThrow(/loadLanguages/);
+    expect(() => highlightWithTheme("x", "py", { settings: [] })).toThrow(/loadLanguages/);
+  });
+  it("loads by any name, once, with the languages it embeds", async () => {
+    const [a, b] = await Promise.all([loadLanguages(["py", "HTML"]), loadLanguages(["python"])]);
+    expect(a).toEqual(["python", "html"]);
+    expect(b).toEqual(["python"]);
+    expect(isLoaded("python")).toBe(true);
+    // HTML embeds JavaScript and CSS; CSS's hand-written scanner, though, loads only with CSS
+    expect(isLoaded("javascript")).toBe(true);
+    expect(isLoaded("css")).toBe(false);
+    const code = "<p>a</p>\n<script>let x = 1;</script>\n<style>a { color: red }</style>\n";
+    const tokens = scopeTokenizerFor("html")!(code);
+    expect(tokens.map((t) => t.content).join("")).toBe(code);
+    expect(tokens.some((t) => t.scopes.includes("source.css"))).toBe(true);
+    expect(tokens.some((t) => t.scopes.includes("source.js"))).toBe(true);
+  });
+  it("hand-written scanners load with their grammar", async () => {
+    await loadLanguages(["kt", "yml"]);
+    expect(isLoaded("kotlin")).toBe(true);
+    expect(scopeTokenizerFor("yaml")!("a: 1\n")[0]!.scopes).toMatch(/^source\.yaml /);
+  });
+});

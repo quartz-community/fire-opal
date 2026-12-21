@@ -2,12 +2,37 @@
 // in linear time, and the scopes Shiki's grammars give the usual constructs.
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { scopeTokenizerFor } from "../../src/index";
+import { loadLanguages, scopeTokenizerFor } from "../../src/index";
 import { corpus } from "../parity/corpus";
 import { randomText, rng } from "../parity/fuzz";
 import { PIECES as CSHARP } from "../parity/csharp-pieces";
 import { PIECES as JAVA } from "../parity/java-pieces";
 import { PIECES as KOTLIN } from "../parity/kotlin-pieces";
+
+await loadLanguages([
+  "javascript",
+  "typescript",
+  "tsx",
+  "jsx",
+  "python",
+  "go",
+  "java",
+  "kotlin",
+  "csharp",
+  "json",
+  "css",
+  "yaml",
+  "html",
+  "markdown",
+  "c",
+  "cpp",
+  "rust",
+  "swift",
+  "php",
+  "ruby",
+  "bash",
+  "sql",
+]);
 
 const LANGUAGES: Array<[string, readonly string[]]> = [
   ["java", JAVA],

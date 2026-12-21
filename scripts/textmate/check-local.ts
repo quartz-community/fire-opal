@@ -9,7 +9,7 @@ import { corpus } from "../../test/parity/corpus";
 import { rng } from "../../test/parity/fuzz";
 import { Emitter } from "../../src/textmate/emit";
 import { Registry, tokenize } from "../../src/textmate/engine";
-import { GRAMMARS, LANGS } from "../../src/textmate/grammars/index";
+import { LANGS, LOADERS } from "../../src/textmate/grammars/index";
 import { localGrammars } from "./gen-local";
 import { shiki } from "./shiki";
 
@@ -37,13 +37,13 @@ for (const id of ids.length ? ids : [...local.keys()]) {
     langs: [...deps, { ...l.grammar, name: id }],
   });
   const reg = new Registry();
-  const add = (i: string, seen = new Set<string>()) => {
+  const add = async (i: string, seen = new Set<string>()) => {
     if (seen.has(i)) return;
     seen.add(i);
-    for (const e of LANGS[i][1]) add(e, seen);
-    reg.add(GRAMMARS[i]);
+    for (const e of LANGS[i]![1]) await add(e, seen);
+    reg.add((await LOADERS[i]!()).default);
   };
-  add(id);
+  await add(id);
   const scope = LANGS[id][0];
   const files = [...(extra[id] ?? []), ...corpus(id === "ahk2" ? "autohotkey" : id).slice(0, 25)];
   const texts = files

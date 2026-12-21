@@ -16,7 +16,7 @@
 //        [--files a.py,b.py] [--misses "type use"] [--limit 40] [--where]
 import fs from "node:fs";
 import path from "node:path";
-import { tokenizerFor } from "../src/index";
+import { tokenizerFor } from "../src/prism";
 import { colours, type Engine, type OracleLanguage } from "./rich-oracle/lib";
 
 const dir = path.join(import.meta.dirname, "rich-oracle");

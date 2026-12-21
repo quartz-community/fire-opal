@@ -10,7 +10,7 @@ import { build } from "tsup";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { canonical } from "./parity/fuzz";
 import { corpus } from "./parity/corpus";
-import * as source from "../src/index";
+import * as source from "../src/prism";
 import { REGISTRY } from "../src/languages/registry";
 import { lazyRegistryPlugin } from "../scripts/lazy-registry";
 
@@ -23,8 +23,9 @@ beforeAll(async () => {
   dir = fs.mkdtempSync(path.join(os.tmpdir(), "opal-bundle-"));
   await build({
     config: false,
-    entry: { index: path.join(root, "src/index.ts") },
+    entry: { prism: path.join(root, "src/prism.ts") },
     format: ["esm"],
+    splitting: true,
     target: "es2022",
     platform: "neutral",
     outDir: dir,
@@ -32,7 +33,7 @@ beforeAll(async () => {
     silent: true,
     esbuildPlugins: [lazyRegistryPlugin()],
   });
-  bundle = (await import(path.join(dir, "index.js"))) as Api;
+  bundle = (await import(path.join(dir, "prism.js"))) as Api;
 }, 120_000);
 
 afterAll(() => {

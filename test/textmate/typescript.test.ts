@@ -3,11 +3,36 @@
 // time they take grows linearly. Colour parity with Shiki: scripts/textmate/parity.ts.
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { scopeTokenizerFor } from "../../src/index";
+import { loadLanguages, scopeTokenizerFor } from "../../src/index";
 import { corpus } from "../parity/corpus";
 import { randomText, rng } from "../parity/fuzz";
 import { PIECES as JSX, TSX_PIECES } from "../parity/jsx-pieces";
 import { PIECES as TS } from "../parity/typescript-pieces";
+
+await loadLanguages([
+  "javascript",
+  "typescript",
+  "tsx",
+  "jsx",
+  "python",
+  "go",
+  "java",
+  "kotlin",
+  "csharp",
+  "json",
+  "css",
+  "yaml",
+  "html",
+  "markdown",
+  "c",
+  "cpp",
+  "rust",
+  "swift",
+  "php",
+  "ruby",
+  "bash",
+  "sql",
+]);
 
 const LANGUAGES: Array<[string, readonly string[]]> = [
   ["typescript", TS],

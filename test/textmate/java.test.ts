@@ -1,9 +1,34 @@
 // The textmate mode for Java: the scopes Shiki's Java grammar gives the usual constructs, and
 // linear time on inputs that make its lookaheads scan the line or nest its contexts deeply.
 import { describe, expect, it } from "vitest";
-import { scopeTokenizerFor } from "../../src/index";
+import { loadLanguages, scopeTokenizerFor } from "../../src/index";
 import { Emitter } from "../../src/textmate/emit";
 import { java } from "../../src/textmate/java";
+
+await loadLanguages([
+  "javascript",
+  "typescript",
+  "tsx",
+  "jsx",
+  "python",
+  "go",
+  "java",
+  "kotlin",
+  "csharp",
+  "json",
+  "css",
+  "yaml",
+  "html",
+  "markdown",
+  "c",
+  "cpp",
+  "rust",
+  "swift",
+  "php",
+  "ruby",
+  "bash",
+  "sql",
+]);
 
 const scopes = (code: string) =>
   scopeTokenizerFor("java")!(code).map((t) => [t.content, t.scopes.split(" ").slice(1).join(" ")]);

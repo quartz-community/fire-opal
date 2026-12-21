@@ -3,7 +3,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { category, type TokenStream } from "../../src/index";
+import { category, type TokenStream } from "../../src/prism";
 
 export const root = path.join(import.meta.dirname, "../..");
 

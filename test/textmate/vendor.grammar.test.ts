@@ -7,7 +7,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { Emitter } from "../../src/textmate/emit";
 import { Registry, tokenize } from "../../src/textmate/engine";
-import { GRAMMARS, LANGS } from "../../src/textmate/grammars/index";
+import type { GrammarData } from "../../src/textmate/engine";
+import { LANGS, LOADERS } from "../../src/textmate/grammars/index";
 
 const FIX = path.join(import.meta.dirname, "fixtures/vendor");
 const SAMPLES: Record<string, string> = {
@@ -19,6 +20,15 @@ const SAMPLES: Record<string, string> = {
   org: "sample.org",
 };
 
+// the grammars' modules (and those they embed)
+const modules = new Map<string, GrammarData>();
+async function need(id: string): Promise<void> {
+  if (modules.has(id)) return;
+  modules.set(id, (await LOADERS[id]!()).default);
+  for (const e of LANGS[id]![1]) await need(e);
+}
+for (const id of Object.keys(SAMPLES)) await need(id);
+
 function runner(id: string) {
   const reg = new Registry();
   const seen = new Set<string>();
@@ -26,7 +36,7 @@ function runner(id: string) {
     if (seen.has(i)) return;
     seen.add(i);
     for (const e of LANGS[i]![1]) add(e);
-    reg.add(GRAMMARS[i]!);
+    reg.add(modules.get(i)!);
   };
   add(id);
   const scope = LANGS[id]![0];
