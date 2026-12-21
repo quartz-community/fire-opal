@@ -218,7 +218,7 @@ function caseVariants(lo: number, hi: number): string {
   add(65, 90, 32);
   add(97, 122, -32);
   // (other characters: those of a range up to 0x3000 long, each one's simple case mappings)
-  for (let c = Math.max(lo, 128); c <= hi && c - lo <= 0x3000; c++) {
+  for (let c = Math.max(lo, 128); c <= hi && c - lo <= 0x3000 && !asciiVariants; c++) {
     const ch = String.fromCodePoint(c);
     for (const v of [ch.toLowerCase(), ch.toUpperCase()])
       if (v !== ch && [...v].length === 1) s += esc(v.codePointAt(0)!, true);
@@ -347,12 +347,90 @@ function classU(n: ONode, ctx: Ctx, wantCi: boolean): UClass {
 }
 
 /** A set node (a character, class or escape) in both readings. */
-function makeSet(n: ONode, ctx: Ctx, globalCi: boolean): SetIR {
-  // the Unicode reading: case variants spelled out where only part of the regex is case-insensitive
-  const c = classU(n, ctx, ctx.ci && !globalCi);
+/** Thrown where a regex case-insensitive throughout can't do without the `i` flag. */
+class KeepCiFlag extends Error {}
+
+/** Code points case folding relates (their case mappings and they), and ASCII. */
+let folding: string[] | undefined;
+function foldingChars(): string[] {
+  if (folding) return folding;
+  const set = new Set<number>();
+  for (let c = 0; c < 128; c++) set.add(c);
+  for (let c = 128; c <= 0x10ffff; c++) {
+    if (c >= 0xd800 && c <= 0xdfff) continue;
+    const ch = String.fromCodePoint(c);
+    const lo = ch.toLowerCase();
+    const up = ch.toUpperCase();
+    if (lo === ch && up === ch) continue;
+    set.add(c);
+    for (const v of [lo, up]) if ([...v].length === 1) set.add(v.codePointAt(0)!);
+  }
+  // (and those simple case folding maps that the case mappings don't show)
+  for (const c of [
+    0x1e9e, 0xdf, 0x130, 0x131, 0x3c2, 0x3c3, 0x3a3, 0x345, 0x3b9, 0x1fbe, 0x212a, 0x212b, 0x17f,
+  ])
+    set.add(c);
+  return (folding = [...set].map((c) => String.fromCodePoint(c)));
+}
+const sameAsCi = new Map<string, boolean>();
+/** Whether `x` (no `i` flag) matches what `base` matches with it (the `u` flag both). */
+function matchesAsCi(x: string, base: string): boolean {
+  const key = x + "\0" + base;
+  let same = sameAsCi.get(key);
+  if (same === undefined) {
+    const a = new RegExp("^(?:" + x + ")$", "u");
+    const b = new RegExp("^(?:" + base + ")$", "iu");
+    same = foldingChars().every((ch) => a.test(ch) === b.test(ch));
+    sameAsCi.set(key, same);
+  }
+  return same;
+}
+
+/**
+ * A set's Unicode reading with its case variants spelled out (for a regex case-insensitive
+ * throughout, without the `i` flag): the Kelvin sign and long s with `k` and `s`; checked against
+ * the `i` flag's reading (else KeepCiFlag).
+ */
+function spelledOut(n: ONode, ctx: Ctx, bits: Uint8Array): UClass {
+  // (ASCII letters' other cases where that is enough, as it is for most classes)
+  asciiVariants = true;
+  try {
+    return spelledOutWith(n, ctx, bits);
+  } catch (e) {
+    if (!(e instanceof KeepCiFlag)) throw e;
+  } finally {
+    asciiVariants = false;
+  }
+  const c = spelledOutWith(n, ctx, bits);
+  if (c.expr.length > classU(n, ctx, false).expr.length + 200) throw new KeepCiFlag();
+  return c;
+}
+/** caseVariants: only ASCII letters'. */
+let asciiVariants = false;
+function spelledOutWith(n: ONode, ctx: Ctx, bits: Uint8Array): UClass {
+  const c = classU(n, ctx, true);
+  let expr = c.expr;
+  // (a class that has `k` has the Kelvin sign too; a negated one that hasn't, neither)
+  const k = !!(bits[75] || bits[107]);
+  const s = !!(bits[83] || bits[115]);
+  const neg = expr.startsWith("[^");
+  const extra = (k !== neg ? "\\u212a" : "") + (s !== neg ? "\\u017f" : "");
+  if (extra) {
+    if (neg) expr = "[^" + extra + expr.slice(2);
+    else if (expr.startsWith("[") && expr.endsWith("]")) expr = expr.slice(0, -1) + extra + "]";
+    else throw new KeepCiFlag();
+  }
+  if (!matchesAsCi(expr, classU(n, ctx, false).expr)) throw new KeepCiFlag();
+  return { ...c, inner: undefined, expr };
+}
+
+function makeSet(n: ONode, ctx: Ctx, globalCi: boolean, spellOut = false): SetIR {
   // the ASCII reading: the characters the Unicode reading (case-insensitive as Oniguruma) matches
   const base = classU(n, ctx, false);
   const bits = evalSet(base.expr, ctx.ci);
+  // the Unicode reading: case variants spelled out where only part of the regex is case-insensitive
+  // (or where the whole regex is, without the `i` flag)
+  const c = spellOut && ctx.ci ? spelledOut(n, ctx, bits) : classU(n, ctx, ctx.ci && !globalCi);
   // whether the Unicode reading can match beyond ASCII (from its source: properties, negations,
   // escapes of other characters; `k` and `s` with the `i` flag, as the Kelvin sign and long s)
   const ks = globalCi && ctx.ci && (bits[75] || bits[107] || bits[83] || bits[115]);
@@ -437,9 +515,11 @@ class Builder {
   ) {}
   /** A set outside any case-insensitive part that the `i` flag would change (letters, properties). */
   cased = false;
+  /** Case variants spelled out in place of the `i` flag (see spelledOut). */
+  spellOut = false;
 
   set(n: ONode, ctx: Ctx): SetIR {
-    const s = makeSet(n, ctx, this.globalCi);
+    const s = makeSet(n, ctx, this.globalCi, this.spellOut);
     if (!ctx.ci && (s.other || s.bits.some((b, k) => b && /[A-Za-z]/.test(String.fromCharCode(k)))))
       this.cased = true;
     return s;
@@ -460,6 +540,8 @@ class Builder {
       case "Character":
         if (this.endRefs && n.value >= 0xf0000 && n.value < 0xf0100) {
           if (!ctx.ci) this.cased = true;
+          // (the begin's text, compared case-insensitively: by the `i` flag)
+          else if (this.spellOut) throw new KeepCiFlag();
           return { t: "ph", n: n.value - 0xf0000, ci: ctx.ci };
         }
         return this.set(n, ctx);
@@ -526,6 +608,7 @@ class Builder {
       case "Backreference": {
         // (a backreference compares case-insensitively under the `i` flag)
         if (!ctx.ci) this.cased = true;
+        else if (this.spellOut) throw new KeepCiFlag();
         if (typeof n.ref === "number") return { t: "bref", onig: [n.ref] };
         const nums = this.groups.byName.get(n.ref);
         if (!nums) throw new Error("backreference to " + n.ref);
@@ -734,23 +817,26 @@ function boundary(items: IR[], k: number, kind: "b" | "B"): string {
 }
 /** The set that must come first in a sequence (if one character set does). */
 function firstOf(items: IR[]): SetIR | undefined {
-  for (const x of items) {
-    if (x.t === "set") return x;
-    if (x.t === "rep" && x.min > 0 && x.body.t === "set") return x.body;
-    if ((x.t === "cap" || x.t === "group") && x.body.t === "seq") return firstOf(x.body.items);
-    if (x.t === "cap" || x.t === "group") return x.body.t === "set" ? x.body : undefined;
-    return undefined;
-  }
+  for (const x of items) return edgeOf(x, firstOf);
   return undefined;
 }
 function lastOf(items: IR[]): SetIR | undefined {
-  for (let k = items.length - 1; k >= 0; k--) {
-    const x = items[k]!;
-    if (x.t === "set") return x;
-    if (x.t === "rep" && x.min > 0 && x.body.t === "set") return x.body;
-    if ((x.t === "cap" || x.t === "group") && x.body.t === "seq") return lastOf(x.body.items);
-    if (x.t === "cap" || x.t === "group") return x.body.t === "set" ? x.body : undefined;
-    return undefined;
+  for (let k = items.length - 1; k >= 0; k--) return edgeOf(items[k]!, lastOf);
+  return undefined;
+}
+/** The set at an edge of a part (alternatives: one that is a word character in each, or not in each). */
+function edgeOf(x: IR, of: (items: IR[]) => SetIR | undefined): SetIR | undefined {
+  if (x.t === "set") return x;
+  if (x.t === "rep" && x.min > 0) return edgeOf(x.body, of);
+  if (x.t === "seq") return of(x.items);
+  if (x.t === "cap" || x.t === "group") return edgeOf(x.body, of);
+  if (x.t === "alt") {
+    const sets = x.alts.map((a) => edgeOf(a, of));
+    if (sets.some((s) => !s)) return undefined;
+    const word = sets.every((s) => s!.word);
+    const nonWord = sets.every((s) => s!.nonWord);
+    if (!word && !nonWord) return undefined;
+    return { t: "set", bits: new Uint8Array(128), other: false, a: "", u: "", word, nonWord };
   }
   return undefined;
 }
@@ -1011,6 +1097,54 @@ function secondOf(ir: IR): Bits | undefined {
   return n > 60 ? undefined : b;
 }
 
+/** The most characters a part matches (Infinity: no bound). */
+function maxLength(ir: IR): number {
+  switch (ir.t) {
+    case "set":
+    case "newline":
+      return 1;
+    case "seq":
+      return ir.items.reduce((a, x) => a + maxLength(x), 0);
+    case "alt":
+      return Math.max(0, ...ir.alts.map(maxLength));
+    case "cap":
+    case "group":
+    case "atomic":
+      return maxLength(ir.body);
+    case "rep": {
+      const m = maxLength(ir.body);
+      return m === 0 ? 0 : ir.max === Infinity ? Infinity : m * ir.max;
+    }
+    case "look":
+    case "assert":
+      return 0;
+  }
+  return Infinity;
+}
+/**
+ * How many characters before where it is a part can look at: its lookbehinds' (and `\b`'s, `^`'s:
+ * one). (Where the line is ASCII from there on, the regex's ASCII reading is the Unicode one's.)
+ */
+function reach(ir: IR): number {
+  switch (ir.t) {
+    case "assert":
+      return ir.k === "G" ? 0 : 1;
+    case "look":
+      return ir.behind ? maxLength(ir.body) + reach(ir.body) : reach(ir.body);
+    case "seq":
+      return Math.max(0, ...ir.items.map(reach));
+    case "alt":
+      return Math.max(0, ...ir.alts.map(reach));
+    case "cap":
+    case "group":
+    case "atomic":
+    case "rep":
+    case "absent":
+      return reach(ir.body);
+  }
+  return 0;
+}
+
 /** A regex that is only literal text (no case folding): that text. */
 function literal(ir: IR): string | undefined {
   const items = ir.t === "seq" ? ir.items : [ir];
@@ -1090,7 +1224,8 @@ const hex128 = (bits: Uint8Array) => {
 const WORD_BITS = Uint8Array.from({ length: 128 }, (_, k) => (isWordCode(k) ? 1 : 0));
 
 /** Whether a set's Unicode reading matches other characters only by the Kelvin sign and long s (`i`). */
-const onlyKs = (s: SetIR) => !/\\[pPsSWDu]|\[\^|\(\?!|[^\0-\x7f]/.test(s.u);
+const onlyKs = (s: SetIR) =>
+  !/\\[pPsSWDu]|\[\^|\(\?!|[^\0-\x7f]/.test(s.u.replace(/\\u212a|\\u017f/g, ""));
 
 /** The strings a part of the regex matches (case-insensitive: lower case), if few and plain. */
 function wordsOf(ir: IR, ci: boolean, budget: { left: number }): string[] | undefined {
@@ -1314,7 +1449,10 @@ function keywordsOf(
 export interface JsRegex {
   /** The source (both readings, see above). */
   src: string;
-  /** `i`: case-insensitive throughout; `G`/`A`: has `\G`/`\A`; `B`: back references to the begin. */
+  /**
+   * `i`: case-insensitive throughout; `G`/`A`: has `\G`/`\A`; `B`: back references to the begin;
+   * `<n`: looks at most n characters before where it starts (`<*`: any number; none: 0).
+   */
   flags: string;
   /** Oniguruma group → JS group. */
   groups: Map<number, number>;
@@ -1379,24 +1517,38 @@ export function translate(src: string, keep: Set<number>, endOf?: Map<number, nu
   let ir = b.alts(ast.body, ctx0);
   const anyCi = /\(\?[a-z]*i/.test(src);
   const globalCi = anyCi && !b.cased;
+  // case-insensitive throughout: its letters' cases spelled out, without the `i` flag (V8 compiles
+  // a case-insensitive regex several times slower: twice in the ASCII reading, four times with
+  // Unicode's classes), where that reads the same; else the `i` flag
+  let iFlag = false;
   if (globalCi) {
-    b = new Builder(groups, k2, true, !!endOf, endOf);
-    ir = b.alts(ast.body, ctx0);
+    try {
+      b = new Builder(groups, k2, false, !!endOf, endOf);
+      b.spellOut = true;
+      ir = b.alts(ast.body, { ...ctx0, ci: true });
+    } catch (e) {
+      if (!(e instanceof KeepCiFlag)) throw e;
+      b = new Builder(groups, k2, true, !!endOf, endOf);
+      ir = b.alts(ast.body, ctx0);
+      iFlag = true;
+    }
   }
   ir = possessiveToAtomic(ir);
   const map = new Map<number, number>();
   const counter = { n: 0 };
   number(ir, map, counter);
   const js = emit(ir, map);
-  const flags =
-    (globalCi ? "i" : "") +
+  const flags0 =
+    (iFlag ? "i" : "") +
     (js.includes("\uE003") ? "G" : "") +
     (js.includes("\uE004") ? "A" : "") +
     (/[\uE100-\uE1FF]/.test(js) ? "B" : "");
+  const lb = reach(ir);
+  const flags = flags0 + (lb === 0 ? "" : lb === Infinity ? "<*" : "<" + lb);
   // both readings must compile
   const test = [readAs(js, false), readAs(js, true)];
-  new RegExp(test[0]!, "dy" + (globalCi ? "i" : ""));
-  new RegExp(test[1]!, "dyu" + (globalCi ? "i" : ""));
+  new RegExp(test[0]!, "dy" + (iFlag ? "i" : ""));
+  new RegExp(test[1]!, "dyu" + (iFlag ? "i" : ""));
   const f = first(ir, false);
   const fs = first(ir, true);
   const ws = first(ir, true, true);
@@ -1416,7 +1568,7 @@ export function translate(src: string, keep: Set<number>, endOf?: Map<number, nu
     req,
     lit: globalCi ? undefined : literal(ir),
     second: encodeBits(secondOf(ir)),
-    kw: flags.replace("i", "") ? undefined : keywordsOf(ir, globalCi, counter.n, map),
+    kw: flags0.replace("i", "") ? undefined : keywordsOf(ir, globalCi, counter.n, map),
     test,
   };
 }

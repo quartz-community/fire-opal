@@ -77,6 +77,8 @@ interface Kw {
   /** Each word's alternative (the first it is in): as it is, and case-insensitive (lower case). */
   words: Map<string, number> | undefined;
   folded: Map<string, number> | undefined;
+  /** The words' lengths (bit n: some word has n characters; bit 31: 31 or more). */
+  lengths: number;
   /** The alternatives that are regexes of their own: alternative, regex. */
   irr: Array<[number, Re]>;
 }
@@ -171,6 +173,10 @@ class Re {
   readonly kw: Kw | undefined;
   /** Captures needed (the `d` flag). */
   d = false;
+  /** How many characters before where it starts it can look at (Infinity: any number). */
+  readonly lb: number;
+  /** Its readings are the same source, and mean the same but for astral characters (no `i` flag). */
+  readonly inv: boolean;
   /** Compiled variants: by Unicode (4), `\G` allowed (2), `\A` allowed (1). */
   readonly v: Array<RegExp | undefined> = new Array(8);
   constructor(
@@ -188,6 +194,9 @@ class Re {
     this.g = flags.includes("G");
     this.a = flags.includes("A");
     this.ci = flags.includes("i");
+    const lb = flags.indexOf("<");
+    this.lb = lb < 0 ? 0 : flags[lb + 1] === "*" ? Infinity : parseInt(flags.slice(lb + 1), 10);
+    this.inv = !this.ci && !/[\uE000\uE005-\uE014]|\\[pP]\{|\\u\{/.test(src);
     this.first = decodeBits(first);
     this.firstAtStart = decodeBits(firstAtStart);
     this.ws = decodeBits(ws);
@@ -206,7 +215,11 @@ class Re {
         run: after[spec.run]!,
         words: undefined,
         folded: undefined,
-        irr: spec.irr.map(([k, src, first]) => [k, new Re(src, ci ? "i" : "", first, first)]),
+        lengths: 0,
+        irr: spec.irr.map(([k, src, first]) => [
+          k,
+          new Re(src, (ci ? "i" : "") + "<*", first, first),
+        ]),
       };
     }
   }
@@ -537,7 +550,13 @@ export class Linked {
     const key = rule.grammar.scope + "\0" + rule.id + "\0" + src;
     let re = this.ends.get(key);
     if (!re) {
-      re = new Re(src, (end.g ? "G" : "") + (end.a ? "A" : "") + (end.ci ? "i" : ""));
+      re = new Re(
+        src,
+        (end.g ? "G" : "") +
+          (end.a ? "A" : "") +
+          (end.ci ? "i" : "") +
+          (end.lb === Infinity ? "<*" : "<" + end.lb),
+      );
       re.d = end.d;
       if (first) {
         // it starts with that text
@@ -728,6 +747,9 @@ interface Scan {
   id: number;
   line: string;
   unicode: boolean;
+  /** Where its last character other than ASCII is, and its last surrogate (-1: none). */
+  lastNonAscii: number;
+  lastSurrogate: number;
   /** For each ASCII character, its next index from where it was last looked up (-1: none). */
   next: Int32Array;
   /** Where that lookup was from, and the scan it was in. */
@@ -821,6 +843,8 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
         id: 0,
         line: "",
         unicode: false,
+        lastNonAscii: -1,
+        lastSurrogate: -1,
         next: new Int32Array(128),
         from: new Int32Array(128),
         stamp: new Int32Array(128),
@@ -833,6 +857,18 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
     s.id = ++scans;
     s.line = line;
     s.unicode = unicode;
+    s.lastNonAscii = -1;
+    s.lastSurrogate = -1;
+    if (unicode)
+      for (let k = line.length - 1; k >= 0; k--) {
+        const c = line.charCodeAt(k);
+        if (c < 128) continue;
+        if (s.lastNonAscii < 0) s.lastNonAscii = k;
+        if (c >= 0xd800 && c <= 0xdfff) {
+          s.lastSurrogate = k;
+          break;
+        }
+      }
     s.win = "";
     try {
       return scanLine(line, s, isFirstLine, linePos, stack, checkWhile);
@@ -1111,7 +1147,12 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
       return m;
     }
     if (re.kw !== undefined) return kwMatch(re.kw, scan, q);
-    const r = re.get((scan.unicode ? 4 : 0) | (re.g && g ? 2 : 0) | (re.a && a ? 1 : 0));
+    // the Unicode reading where the text the regex can look at (from `lb` characters before q to
+    // the end) isn't ASCII, or (if its readings mean the same there) has astral characters
+    let unicode = false;
+    if (scan.lastNonAscii >= 0 && scan.lastNonAscii >= q - re.lb)
+      unicode = !re.inv || (scan.lastSurrogate >= 0 && scan.lastSurrogate >= q - re.lb);
+    const r = re.get((unicode ? 4 : 0) | (re.g && g ? 2 : 0) | (re.a && a ? 1 : 0));
     let text = line;
     let shift = 0;
     if (line.length > LONG_LINE) {
@@ -1196,6 +1237,7 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
             break;
           }
         }
+        if (ok && kw.words !== undefined && !((kw.lengths >>> Math.min(e - p, 31)) & 1)) ok = false;
         if (ok) {
           if (kw.words === undefined) {
             kw.words = new Map();
@@ -1204,7 +1246,10 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
             for (let k = 0; k < spec.alts.length; k++) {
               if (!spec.alts[k]) continue;
               const map = spec.ci || fold.has(k) ? kw.folded : kw.words;
-              for (const w of spec.alts[k]!.split(",")) if (!map.has(w)) map.set(w, k);
+              for (const w of spec.alts[k]!.split(",")) {
+                if (!map.has(w)) map.set(w, k);
+                kw.lengths |= 1 << Math.min(w.length, 31);
+              }
             }
           }
           const word = line.slice(p, e);

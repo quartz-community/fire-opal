@@ -8,8 +8,8 @@
   "bundled": true,
   "rules": 22,
   "regexes": 22,
-  "bytes": 29900,
-  "gzip": 3054
+  "bytes": 29928,
+  "gzip": 3067
  },
  "bsl": {
   "scope": "source.bsl",
@@ -26,8 +26,8 @@
   "bundled": true,
   "rules": 85,
   "regexes": 83,
-  "bytes": 277767,
-  "gzip": 14519
+  "bytes": 278135,
+  "gzip": 14709
  },
  "abap": {
   "scope": "source.abap",
@@ -35,8 +35,8 @@
   "bundled": true,
   "rules": 52,
   "regexes": 50,
-  "bytes": 24716,
-  "gzip": 6899
+  "bytes": 67208,
+  "gzip": 9219
  },
  "abnf": {
   "scope": "source.abnf",
@@ -44,8 +44,8 @@
   "bundled": true,
   "rules": 35,
   "regexes": 32,
-  "bytes": 9160,
-  "gzip": 1912
+  "bytes": 9170,
+  "gzip": 1918
  },
  "actionscript-3": {
   "scope": "source.actionscript.3",
@@ -57,8 +57,8 @@
   "bundled": true,
   "rules": 56,
   "regexes": 59,
-  "bytes": 20309,
-  "gzip": 3562
+  "bytes": 20373,
+  "gzip": 3577
  },
  "ada": {
   "scope": "source.ada",
@@ -66,8 +66,8 @@
   "bundled": true,
   "rules": 324,
   "regexes": 201,
-  "bytes": 66559,
-  "gzip": 7947
+  "bytes": 71445,
+  "gzip": 8501
  },
  "asciidoc": {
   "scope": "text.asciidoc",
@@ -203,8 +203,8 @@
   "bundled": true,
   "rules": 878,
   "regexes": 320,
-  "bytes": 154444,
-  "gzip": 14773
+  "bytes": 155068,
+  "gzip": 14925
  },
  "agda": {
   "scope": "source.agda",
@@ -212,8 +212,8 @@
   "bundled": true,
   "rules": 196,
   "regexes": 141,
-  "bytes": 209928,
-  "gzip": 10609
+  "bytes": 210178,
+  "gzip": 10688
  },
  "ahk": {
   "scope": "source.ahk",
@@ -224,8 +224,8 @@
   "bundled": true,
   "rules": 133,
   "regexes": 125,
-  "bytes": 74811,
-  "gzip": 11958
+  "bytes": 108858,
+  "gzip": 13072
  },
  "ahk2": {
   "scope": "source.ahk2",
@@ -233,8 +233,8 @@
   "bundled": true,
   "rules": 253,
   "regexes": 194,
-  "bytes": 75401,
-  "gzip": 14032
+  "bytes": 86568,
+  "gzip": 14855
  },
  "al": {
   "scope": "source.al",
@@ -242,16 +242,16 @@
   "bundled": true,
   "rules": 23,
   "regexes": 25,
-  "bytes": 11403,
-  "gzip": 2752
+  "bytes": 11422,
+  "gzip": 2754
  },
  "angular-expression": {
   "scope": "expression.ng",
   "bundled": false,
   "rules": 102,
   "regexes": 92,
-  "bytes": 35375,
-  "gzip": 4425
+  "bytes": 35469,
+  "gzip": 4449
  },
  "typescript": {
   "scope": "source.ts",
@@ -264,8 +264,8 @@
   "bundled": true,
   "rules": 420,
   "regexes": 364,
-  "bytes": 284616,
-  "gzip": 21100
+  "bytes": 285058,
+  "gzip": 21240
  },
  "angular-host-object-literal": {
   "scope": "host-object-literal.ng",
@@ -297,8 +297,8 @@
   "bundled": true,
   "rules": 434,
   "regexes": 377,
-  "bytes": 273976,
-  "gzip": 21663
+  "bytes": 274432,
+  "gzip": 21798
  },
  "css": {
   "scope": "source.css",
@@ -306,8 +306,8 @@
   "bundled": true,
   "rules": 185,
   "regexes": 158,
-  "bytes": 82740,
-  "gzip": 16358
+  "bytes": 102951,
+  "gzip": 18162
  },
  "html": {
   "scope": "text.html.basic",
@@ -323,8 +323,8 @@
   "bundled": true,
   "rules": 168,
   "regexes": 117,
-  "bytes": 70746,
-  "gzip": 14049
+  "bytes": 86914,
+  "gzip": 15082
  },
  "angular-let-declaration": {
   "scope": "template.let.ng",
@@ -342,8 +342,8 @@
   "bundled": false,
   "rules": 3,
   "regexes": 4,
-  "bytes": 1539,
-  "gzip": 656
+  "bytes": 1541,
+  "gzip": 658
  },
  "angular-template": {
   "scope": "template.ng",
@@ -383,8 +383,8 @@
   "bundled": false,
   "rules": 9,
   "regexes": 11,
-  "bytes": 3002,
-  "gzip": 938
+  "bytes": 3012,
+  "gzip": 941
  },
  "angular-template-tag": {
   "scope": "template.tag.ng",
@@ -422,8 +422,8 @@
   "bundled": true,
   "rules": 4,
   "regexes": 3,
-  "bytes": 1470,
-  "gzip": 651
+  "bytes": 1472,
+  "gzip": 659
  },
  "scss": {
   "scope": "source.css.scss",
@@ -438,8 +438,8 @@
   "bundled": true,
   "rules": 145,
   "regexes": 105,
-  "bytes": 36654,
-  "gzip": 5539
+  "bytes": 36775,
+  "gzip": 5572
  },
  "angular-inline-style": {
   "scope": "inline-styles.ng",
@@ -493,8 +493,8 @@
   "bundled": true,
   "rules": 420,
   "regexes": 364,
-  "bytes": 284263,
-  "gzip": 20953
+  "bytes": 284705,
+  "gzip": 21095
  },
  "apache": {
   "scope": "source.apacheconf",
@@ -502,8 +502,8 @@
   "bundled": true,
   "rules": 61,
   "regexes": 60,
-  "bytes": 38026,
-  "gzip": 5557
+  "bytes": 38141,
+  "gzip": 5584
  },
  "apex": {
   "scope": "source.apex",
@@ -511,8 +511,8 @@
   "bundled": true,
   "rules": 251,
   "regexes": 197,
-  "bytes": 90728,
-  "gzip": 9454
+  "bytes": 90932,
+  "gzip": 9478
  },
  "java": {
   "scope": "source.java",
@@ -520,8 +520,8 @@
   "bundled": true,
   "rules": 177,
   "regexes": 142,
-  "bytes": 46065,
-  "gzip": 6563
+  "bytes": 46171,
+  "gzip": 6593
  },
  "xml": {
   "scope": "text.xml",
@@ -535,8 +535,8 @@
   "bundled": true,
   "rules": 23,
   "regexes": 31,
-  "bytes": 9766,
-  "gzip": 1755
+  "bytes": 9768,
+  "gzip": 1756
  },
  "json": {
   "scope": "source.json",
@@ -544,8 +544,8 @@
   "bundled": true,
   "rules": 20,
   "regexes": 19,
-  "bytes": 5369,
-  "gzip": 1260
+  "bytes": 5373,
+  "gzip": 1263
  },
  "apl": {
   "scope": "source.apl",
@@ -567,8 +567,8 @@
   "bundled": true,
   "rules": 288,
   "regexes": 220,
-  "bytes": 68645,
-  "gzip": 7962
+  "bytes": 69453,
+  "gzip": 8122
  },
  "applescript": {
   "scope": "source.applescript",
@@ -576,8 +576,8 @@
   "bundled": true,
   "rules": 167,
   "regexes": 151,
-  "bytes": 73233,
-  "gzip": 10714
+  "bytes": 80389,
+  "gzip": 11520
  },
  "ara": {
   "scope": "source.ara",
@@ -585,8 +585,8 @@
   "bundled": true,
   "rules": 54,
   "regexes": 54,
-  "bytes": 15692,
-  "gzip": 2987
+  "bytes": 16152,
+  "gzip": 3062
  },
  "asm": {
   "scope": "source.asm.x86_64",
@@ -594,8 +594,8 @@
   "bundled": true,
   "rules": 372,
   "regexes": 316,
-  "bytes": 109330,
-  "gzip": 15135
+  "bytes": 131858,
+  "gzip": 16671
  },
  "postcss": {
   "scope": "source.css.postcss",
@@ -603,8 +603,8 @@
   "bundled": true,
   "rules": 38,
   "regexes": 47,
-  "bytes": 28697,
-  "gzip": 11247
+  "bytes": 28737,
+  "gzip": 11286
  },
  "tsx": {
   "scope": "source.tsx",
@@ -612,8 +612,8 @@
   "bundled": true,
   "rules": 434,
   "regexes": 377,
-  "bytes": 275001,
-  "gzip": 21774
+  "bytes": 275457,
+  "gzip": 21909
  },
  "astro": {
   "scope": "source.astro",
@@ -647,8 +647,8 @@
   "bundled": true,
   "rules": 108,
   "regexes": 78,
-  "bytes": 36116,
-  "gzip": 9069
+  "bytes": 36162,
+  "gzip": 9087
  },
  "awk": {
   "scope": "source.awk",
@@ -659,8 +659,8 @@
   "bundled": true,
   "rules": 45,
   "regexes": 36,
-  "bytes": 12609,
-  "gzip": 2146
+  "bytes": 12641,
+  "gzip": 2155
  },
  "ballerina": {
   "scope": "source.ballerina",
@@ -668,8 +668,8 @@
   "bundled": true,
   "rules": 316,
   "regexes": 221,
-  "bytes": 85786,
-  "gzip": 10716
+  "bytes": 85974,
+  "gzip": 10892
  },
  "baml": {
   "scope": "source.baml",
@@ -677,8 +677,8 @@
   "bundled": true,
   "rules": 282,
   "regexes": 249,
-  "bytes": 87713,
-  "gzip": 9808
+  "bytes": 88025,
+  "gzip": 9842
  },
  "shellscript": {
   "scope": "source.shell",
@@ -692,8 +692,8 @@
   "bundled": true,
   "rules": 164,
   "regexes": 134,
-  "bytes": 46767,
-  "gzip": 7167
+  "bytes": 46903,
+  "gzip": 7216
  },
  "bat": {
   "scope": "source.batchfile",
@@ -705,8 +705,8 @@
   "bundled": true,
   "rules": 78,
   "regexes": 58,
-  "bytes": 25299,
-  "gzip": 4809
+  "bytes": 25717,
+  "gzip": 4862
  },
  "berry": {
   "scope": "source.berry",
@@ -717,8 +717,8 @@
   "bundled": true,
   "rules": 31,
   "regexes": 21,
-  "bytes": 5334,
-  "gzip": 1353
+  "bytes": 5344,
+  "gzip": 1360
  },
  "beancount": {
   "scope": "text.beancount",
@@ -726,8 +726,8 @@
   "bundled": true,
   "rules": 56,
   "regexes": 60,
-  "bytes": 21953,
-  "gzip": 3539
+  "bytes": 21985,
+  "gzip": 3552
  },
  "bibtex": {
   "scope": "text.bibtex",
@@ -744,8 +744,8 @@
   "bundled": true,
   "rules": 26,
   "regexes": 32,
-  "bytes": 9053,
-  "gzip": 1653
+  "bytes": 9081,
+  "gzip": 1674
  },
  "bird2": {
   "scope": "source.bird2",
@@ -756,8 +756,8 @@
   "bundled": true,
   "rules": 172,
   "regexes": 144,
-  "bytes": 105385,
-  "gzip": 14233
+  "bytes": 105619,
+  "gzip": 14239
  },
  "html-derivative": {
   "scope": "text.html.derivative",
@@ -771,8 +771,8 @@
   "bundled": true,
   "rules": 4,
   "regexes": 3,
-  "bytes": 1357,
-  "gzip": 610
+  "bytes": 1359,
+  "gzip": 618
  },
  "sql": {
   "scope": "source.sql",
@@ -780,8 +780,8 @@
   "bundled": true,
   "rules": 68,
   "regexes": 70,
-  "bytes": 40599,
-  "gzip": 9804
+  "bytes": 61017,
+  "gzip": 11127
  },
  "blade": {
   "scope": "text.html.php.blade",
@@ -807,8 +807,8 @@
   "bundled": true,
   "rules": 390,
   "regexes": 340,
-  "bytes": 188657,
-  "gzip": 37317
+  "bytes": 264779,
+  "gzip": 42176
  },
  "c": {
   "scope": "source.c",
@@ -822,8 +822,8 @@
   "bundled": true,
   "rules": 315,
   "regexes": 168,
-  "bytes": 80845,
-  "gzip": 12563
+  "bytes": 81059,
+  "gzip": 12631
  },
  "c3": {
   "scope": "source.c3",
@@ -831,8 +831,8 @@
   "bundled": true,
   "rules": 193,
   "regexes": 134,
-  "bytes": 40164,
-  "gzip": 6188
+  "bytes": 40310,
+  "gzip": 6212
  },
  "cadence": {
   "scope": "source.cadence",
@@ -843,8 +843,8 @@
   "bundled": true,
   "rules": 146,
   "regexes": 128,
-  "bytes": 40602,
-  "gzip": 5634
+  "bytes": 40732,
+  "gzip": 5673
  },
  "python": {
   "scope": "source.python",
@@ -855,8 +855,8 @@
   "bundled": true,
   "rules": 302,
   "regexes": 216,
-  "bytes": 77341,
-  "gzip": 10650
+  "bytes": 77555,
+  "gzip": 10707
  },
  "cairo": {
   "scope": "source.cairo0",
@@ -870,8 +870,8 @@
   "bundled": true,
   "rules": 18,
   "regexes": 19,
-  "bytes": 6252,
-  "gzip": 1413
+  "bytes": 6278,
+  "gzip": 1424
  },
  "chapel": {
   "scope": "source.chapel",
@@ -888,8 +888,8 @@
   "bundled": true,
   "rules": 57,
   "regexes": 45,
-  "bytes": 15153,
-  "gzip": 2793
+  "bytes": 15197,
+  "gzip": 2804
  },
  "clarity": {
   "scope": "source.clar",
@@ -897,8 +897,8 @@
   "bundled": true,
   "rules": 51,
   "regexes": 42,
-  "bytes": 20390,
-  "gzip": 3192
+  "bytes": 20412,
+  "gzip": 3207
  },
  "clojure": {
   "scope": "source.clojure",
@@ -909,8 +909,8 @@
   "bundled": true,
   "rules": 38,
   "regexes": 38,
-  "bytes": 11668,
-  "gzip": 2062
+  "bytes": 11694,
+  "gzip": 2079
  },
  "soy": {
   "scope": "text.html.soy",
@@ -927,8 +927,8 @@
   "bundled": true,
   "rules": 46,
   "regexes": 45,
-  "bytes": 12605,
-  "gzip": 2226
+  "bytes": 12607,
+  "gzip": 2228
  },
  "cmake": {
   "scope": "source.cmake",
@@ -936,8 +936,8 @@
   "bundled": true,
   "rules": 26,
   "regexes": 23,
-  "bytes": 20738,
-  "gzip": 4980
+  "bytes": 39803,
+  "gzip": 5564
  },
  "cobol": {
   "scope": "source.cobol",
@@ -954,8 +954,8 @@
   "bundled": true,
   "rules": 143,
   "regexes": 137,
-  "bytes": 101614,
-  "gzip": 18792
+  "bytes": 106616,
+  "gzip": 19085
  },
  "codeowners": {
   "scope": "text.codeowners",
@@ -963,8 +963,8 @@
   "bundled": true,
   "rules": 5,
   "regexes": 4,
-  "bytes": 1362,
-  "gzip": 517
+  "bytes": 1368,
+  "gzip": 519
  },
  "codeql": {
   "scope": "source.ql",
@@ -975,8 +975,8 @@
   "bundled": true,
   "rules": 184,
   "regexes": 141,
-  "bytes": 33740,
-  "gzip": 4974
+  "bytes": 33952,
+  "gzip": 4994
  },
  "coffee": {
   "scope": "source.coffee",
@@ -994,8 +994,8 @@
   "bundled": true,
   "rules": 140,
   "regexes": 119,
-  "bytes": 47670,
-  "gzip": 8786
+  "bytes": 47772,
+  "gzip": 8837
  },
  "common-lisp": {
   "scope": "source.commonlisp",
@@ -1006,8 +1006,8 @@
   "bundled": true,
   "rules": 71,
   "regexes": 58,
-  "bytes": 34096,
-  "gzip": 7099
+  "bytes": 85820,
+  "gzip": 9760
  },
  "shellsession": {
   "scope": "text.shell-session",
@@ -1024,8 +1024,8 @@
   "bundled": true,
   "rules": 4,
   "regexes": 2,
-  "bytes": 1464,
-  "gzip": 604
+  "bytes": 1468,
+  "gzip": 607
  },
  "coq": {
   "scope": "source.rocq",
@@ -1033,8 +1033,8 @@
   "bundled": true,
   "rules": 31,
   "regexes": 28,
-  "bytes": 16859,
-  "gzip": 3193
+  "bytes": 16905,
+  "gzip": 3199
  },
  "regexp": {
   "scope": "source.regexp.python",
@@ -1045,8 +1045,8 @@
   "bundled": true,
   "rules": 35,
   "regexes": 30,
-  "bytes": 9485,
-  "gzip": 1669
+  "bytes": 9487,
+  "gzip": 1672
  },
  "glsl": {
   "scope": "source.glsl",
@@ -1060,8 +1060,8 @@
   "bundled": true,
   "rules": 8,
   "regexes": 7,
-  "bytes": 7286,
-  "gzip": 1866
+  "bytes": 7300,
+  "gzip": 1867
  },
  "cpp-macro": {
   "scope": "source.cpp.embedded.macro",
@@ -1081,8 +1081,8 @@
   "bundled": false,
   "rules": 859,
   "regexes": 205,
-  "bytes": 306085,
-  "gzip": 23382
+  "bytes": 306393,
+  "gzip": 23456
  },
  "cpp": {
   "scope": "source.cpp",
@@ -1107,8 +1107,8 @@
   "bundled": true,
   "rules": 1514,
   "regexes": 264,
-  "bytes": 467448,
-  "gzip": 34268
+  "bytes": 467814,
+  "gzip": 34362
  },
  "cypher": {
   "scope": "source.cypher",
@@ -1119,8 +1119,8 @@
   "bundled": true,
   "rules": 47,
   "regexes": 39,
-  "bytes": 14046,
-  "gzip": 2773
+  "bytes": 16608,
+  "gzip": 3049
  },
  "crystal": {
   "scope": "source.crystal",
@@ -1146,8 +1146,8 @@
   "bundled": true,
   "rules": 135,
   "regexes": 138,
-  "bytes": 48023,
-  "gzip": 6441
+  "bytes": 48136,
+  "gzip": 6480
  },
  "csharp": {
   "scope": "source.cs",
@@ -1159,8 +1159,8 @@
   "bundled": true,
   "rules": 509,
   "regexes": 359,
-  "bytes": 188220,
-  "gzip": 16063
+  "bytes": 188640,
+  "gzip": 16130
  },
  "csv": {
   "scope": "text.csv",
@@ -1168,8 +1168,8 @@
   "bundled": true,
   "rules": 2,
   "regexes": 1,
-  "bytes": 1434,
-  "gzip": 488
+  "bytes": 1436,
+  "gzip": 490
  },
  "cue": {
   "scope": "source.cue",
@@ -1177,8 +1177,8 @@
   "bundled": true,
   "rules": 189,
   "regexes": 132,
-  "bytes": 46853,
-  "gzip": 4810
+  "bytes": 46945,
+  "gzip": 4844
  },
  "d": {
   "scope": "source.d",
@@ -1186,8 +1186,8 @@
   "bundled": true,
   "rules": 446,
   "regexes": 270,
-  "bytes": 79479,
-  "gzip": 12005
+  "bytes": 79889,
+  "gzip": 12036
  },
  "go": {
   "scope": "source.go",
@@ -1195,8 +1195,8 @@
   "bundled": true,
   "rules": 422,
   "regexes": 126,
-  "bytes": 64797,
-  "gzip": 7857
+  "bytes": 64967,
+  "gzip": 7878
  },
  "d2": {
   "scope": "source.d2",
@@ -1218,8 +1218,8 @@
   "bundled": true,
   "rules": 54,
   "regexes": 55,
-  "bytes": 14120,
-  "gzip": 2450
+  "bytes": 14122,
+  "gzip": 2455
  },
  "dart": {
   "scope": "source.dart",
@@ -1227,8 +1227,8 @@
   "bundled": true,
   "rules": 91,
   "regexes": 80,
-  "bytes": 22512,
-  "gzip": 3495
+  "bytes": 22590,
+  "gzip": 3523
  },
  "dax": {
   "scope": "source.dax",
@@ -1236,8 +1236,8 @@
   "bundled": true,
   "rules": 24,
   "regexes": 21,
-  "bytes": 8570,
-  "gzip": 2830
+  "bytes": 8578,
+  "gzip": 2838
  },
  "desktop": {
   "scope": "source.desktop",
@@ -1245,8 +1245,8 @@
   "bundled": true,
   "rules": 21,
   "regexes": 16,
-  "bytes": 4667,
-  "gzip": 1238
+  "bytes": 4693,
+  "gzip": 1250
  },
  "diff": {
   "scope": "source.diff",
@@ -1254,8 +1254,8 @@
   "bundled": true,
   "rules": 16,
   "regexes": 16,
-  "bytes": 5492,
-  "gzip": 1147
+  "bytes": 5522,
+  "gzip": 1155
  },
  "docker": {
   "scope": "source.dockerfile",
@@ -1266,8 +1266,8 @@
   "bundled": true,
   "rules": 8,
   "regexes": 7,
-  "bytes": 2922,
-  "gzip": 911
+  "bytes": 2930,
+  "gzip": 913
  },
  "dotenv": {
   "scope": "source.dotenv",
@@ -1275,8 +1275,8 @@
   "bundled": true,
   "rules": 17,
   "regexes": 10,
-  "bytes": 2913,
-  "gzip": 943
+  "bytes": 2921,
+  "gzip": 950
  },
  "dream-maker": {
   "scope": "source.dm",
@@ -1284,8 +1284,8 @@
   "bundled": true,
   "rules": 54,
   "regexes": 55,
-  "bytes": 19227,
-  "gzip": 3187
+  "bytes": 19303,
+  "gzip": 3190
  },
  "edge": {
   "scope": "text.html.edge",
@@ -1303,8 +1303,8 @@
   "bundled": true,
   "rules": 8,
   "regexes": 10,
-  "bytes": 3394,
-  "gzip": 822
+  "bytes": 3398,
+  "gzip": 827
  },
  "emacs-lisp": {
   "scope": "source.emacs.lisp",
@@ -1315,8 +1315,8 @@
   "bundled": true,
   "rules": 165,
   "regexes": 145,
-  "bytes": 822443,
-  "gzip": 204029
+  "bytes": 822657,
+  "gzip": 204065
  },
  "elixir": {
   "scope": "source.elixir",
@@ -1331,8 +1331,8 @@
   "bundled": true,
   "rules": 174,
   "regexes": 209,
-  "bytes": 64458,
-  "gzip": 6543
+  "bytes": 64542,
+  "gzip": 6575
  },
  "heex": {
   "scope": "source.heex",
@@ -1361,8 +1361,8 @@
   "bundled": true,
   "rules": 52,
   "regexes": 44,
-  "bytes": 14839,
-  "gzip": 2258
+  "bytes": 14901,
+  "gzip": 2275
  },
  "elixir-heex": {
   "scope": "source.elixir.heex",
@@ -1378,8 +1378,8 @@
   "bundled": false,
   "rules": 6,
   "regexes": 10,
-  "bytes": 2842,
-  "gzip": 663
+  "bytes": 2846,
+  "gzip": 666
  },
  "elm": {
   "scope": "source.elm",
@@ -1393,8 +1393,8 @@
   "bundled": true,
   "rules": 83,
   "regexes": 66,
-  "bytes": 17782,
-  "gzip": 3006
+  "bytes": 17828,
+  "gzip": 3020
  },
  "env-spec": {
   "scope": "source.env-spec",
@@ -1405,8 +1405,8 @@
   "bundled": true,
   "rules": 109,
   "regexes": 64,
-  "bytes": 18591,
-  "gzip": 2528
+  "bytes": 18643,
+  "gzip": 2534
  },
  "haml": {
   "scope": "text.haml",
@@ -1435,8 +1435,8 @@
   "bundled": true,
   "rules": 56,
   "regexes": 64,
-  "bytes": 16017,
-  "gzip": 2693
+  "bytes": 16087,
+  "gzip": 2707
  },
  "jsx": {
   "scope": "source.js.jsx",
@@ -1444,8 +1444,8 @@
   "bundled": true,
   "rules": 434,
   "regexes": 377,
-  "bytes": 276946,
-  "gzip": 21773
+  "bytes": 277402,
+  "gzip": 21907
  },
  "graphql": {
   "scope": "source.graphql",
@@ -1468,8 +1468,8 @@
   "bundled": true,
   "rules": 67,
   "regexes": 63,
-  "bytes": 18580,
-  "gzip": 2907
+  "bytes": 18616,
+  "gzip": 2892
  },
  "lua": {
   "scope": "source.lua",
@@ -1483,8 +1483,8 @@
   "bundled": true,
   "rules": 112,
   "regexes": 116,
-  "bytes": 31550,
-  "gzip": 5251
+  "bytes": 31684,
+  "gzip": 5297
  },
  "yaml": {
   "scope": "source.yaml",
@@ -1495,8 +1495,8 @@
   "bundled": true,
   "rules": 58,
   "regexes": 47,
-  "bytes": 15973,
-  "gzip": 2869
+  "bytes": 16009,
+  "gzip": 2885
  },
  "ruby": {
   "scope": "source.ruby",
@@ -1537,8 +1537,8 @@
   "bundled": true,
   "rules": 218,
   "regexes": 234,
-  "bytes": 76693,
-  "gzip": 9013
+  "bytes": 76943,
+  "gzip": 9063
  },
  "erb": {
   "scope": "text.html.erb",
@@ -1554,8 +1554,8 @@
   "bundled": true,
   "rules": 11,
   "regexes": 9,
-  "bytes": 3010,
-  "gzip": 774
+  "bytes": 3016,
+  "gzip": 778
  },
  "markdown": {
   "scope": "text.html.markdown",
@@ -1688,8 +1688,8 @@
   "bundled": true,
   "rules": 188,
   "regexes": 123,
-  "bytes": 69983,
-  "gzip": 6655
+  "bytes": 70649,
+  "gzip": 6693
  },
  "erlang": {
   "scope": "source.erlang",
@@ -1706,8 +1706,8 @@
   "bundled": true,
   "rules": 160,
   "regexes": 157,
-  "bytes": 71512,
-  "gzip": 6914
+  "bytes": 71604,
+  "gzip": 6941
  },
  "es-tag-css": {
   "scope": "inline.es6-css",
@@ -1730,8 +1730,8 @@
   "bundled": false,
   "rules": 8,
   "regexes": 9,
-  "bytes": 3113,
-  "gzip": 869
+  "bytes": 3367,
+  "gzip": 907
  },
  "es-tag-glsl": {
   "scope": "inline.es6-glsl",
@@ -1754,8 +1754,8 @@
   "bundled": false,
   "rules": 8,
   "regexes": 9,
-  "bytes": 2992,
-  "gzip": 856
+  "bytes": 3168,
+  "gzip": 894
  },
  "es-tag-graphql": {
   "scope": "inline.graphql",
@@ -1780,8 +1780,8 @@
   "bundled": false,
   "rules": 6,
   "regexes": 5,
-  "bytes": 4217,
-  "gzip": 1002
+  "bytes": 4221,
+  "gzip": 1005
  },
  "es-tag-html": {
   "scope": "inline.es6-html",
@@ -1804,8 +1804,8 @@
   "bundled": false,
   "rules": 9,
   "regexes": 11,
-  "bytes": 3572,
-  "gzip": 912
+  "bytes": 3895,
+  "gzip": 954
  },
  "es-tag-sql": {
   "scope": "inline.tagged-template-sql",
@@ -1825,8 +1825,8 @@
   "bundled": false,
   "rules": 10,
   "regexes": 12,
-  "bytes": 14300,
-  "gzip": 1482
+  "bytes": 14413,
+  "gzip": 1497
  },
  "es-tag-xml": {
   "scope": "inline.es6-xml",
@@ -1843,8 +1843,8 @@
   "bundled": false,
   "rules": 7,
   "regexes": 7,
-  "bytes": 2328,
-  "gzip": 736
+  "bytes": 2614,
+  "gzip": 782
  },
  "fortran-free-form": {
   "scope": "source.fortran.free",
@@ -1859,8 +1859,8 @@
   "bundled": true,
   "rules": 380,
   "regexes": 335,
-  "bytes": 116626,
-  "gzip": 13901
+  "bytes": 135856,
+  "gzip": 15122
  },
  "fortran-fixed-form": {
   "scope": "source.fortran.fixed",
@@ -1879,8 +1879,8 @@
   "bundled": true,
   "rules": 9,
   "regexes": 9,
-  "bytes": 2465,
-  "gzip": 818
+  "bytes": 2497,
+  "gzip": 836
  },
  "fennel": {
   "scope": "source.fnl",
@@ -1888,8 +1888,8 @@
   "bundled": true,
   "rules": 35,
   "regexes": 31,
-  "bytes": 10376,
-  "gzip": 2396
+  "bytes": 10388,
+  "gzip": 2397
  },
  "fish": {
   "scope": "source.fish",
@@ -1897,8 +1897,8 @@
   "bundled": true,
   "rules": 46,
   "regexes": 34,
-  "bytes": 15338,
-  "gzip": 2445
+  "bytes": 15368,
+  "gzip": 2453
  },
  "fluent": {
   "scope": "source.ftl",
@@ -1909,8 +1909,8 @@
   "bundled": true,
   "rules": 16,
   "regexes": 23,
-  "bytes": 5731,
-  "gzip": 1245
+  "bytes": 5747,
+  "gzip": 1249
  },
  "fsharp": {
   "scope": "source.fsharp",
@@ -1928,8 +1928,8 @@
   "bundled": true,
   "rules": 143,
   "regexes": 119,
-  "bytes": 42096,
-  "gzip": 5794
+  "bytes": 42188,
+  "gzip": 5835
  },
  "jssm": {
   "scope": "source.jssm",
@@ -1940,8 +1940,8 @@
   "bundled": true,
   "rules": 28,
   "regexes": 30,
-  "bytes": 7187,
-  "gzip": 1272
+  "bytes": 7189,
+  "gzip": 1275
  },
  "gdscript": {
   "scope": "source.gdscript",
@@ -1952,8 +1952,8 @@
   "bundled": true,
   "rules": 97,
   "regexes": 94,
-  "bytes": 30279,
-  "gzip": 4945
+  "bytes": 30348,
+  "gzip": 4972
  },
  "gdshader": {
   "scope": "source.gdshader",
@@ -1961,8 +1961,8 @@
   "bundled": true,
   "rules": 44,
   "regexes": 39,
-  "bytes": 12520,
-  "gzip": 2365
+  "bytes": 12568,
+  "gzip": 2376
  },
  "gdresource": {
   "scope": "source.gdresource",
@@ -1982,8 +1982,8 @@
   "bundled": true,
   "rules": 34,
   "regexes": 32,
-  "bytes": 9500,
-  "gzip": 2011
+  "bytes": 9536,
+  "gzip": 2037
  },
  "genie": {
   "scope": "source.genie",
@@ -1994,8 +1994,8 @@
   "bundled": true,
   "rules": 32,
   "regexes": 20,
-  "bytes": 6057,
-  "gzip": 1743
+  "bytes": 6071,
+  "gzip": 1749
  },
  "gherkin": {
   "scope": "text.gherkin.feature",
@@ -2003,8 +2003,8 @@
   "bundled": true,
   "rules": 14,
   "regexes": 16,
-  "bytes": 44250,
-  "gzip": 6492
+  "bytes": 44266,
+  "gzip": 6505
  },
  "git-commit": {
   "scope": "text.git-commit",
@@ -2018,8 +2018,8 @@
   "bundled": true,
   "rules": 9,
   "regexes": 9,
-  "bytes": 2505,
-  "gzip": 732
+  "bytes": 2523,
+  "gzip": 737
  },
  "git-rebase": {
   "scope": "text.git-rebase",
@@ -2033,8 +2033,8 @@
   "bundled": true,
   "rules": 6,
   "regexes": 4,
-  "bytes": 1898,
-  "gzip": 640
+  "bytes": 1906,
+  "gzip": 641
  },
  "glimmer-js": {
   "scope": "source.gjs",
@@ -2057,8 +2057,8 @@
   "bundled": true,
   "rules": 104,
   "regexes": 90,
-  "bytes": 27103,
-  "gzip": 4193
+  "bytes": 27746,
+  "gzip": 4306
  },
  "gleam": {
   "scope": "source.gleam",
@@ -2066,8 +2066,8 @@
   "bundled": true,
   "rules": 30,
   "regexes": 26,
-  "bytes": 6492,
-  "gzip": 1428
+  "bytes": 6510,
+  "gzip": 1429
  },
  "glimmer-ts": {
   "scope": "source.gts",
@@ -2090,8 +2090,8 @@
   "bundled": true,
   "rules": 104,
   "regexes": 90,
-  "bytes": 27103,
-  "gzip": 4190
+  "bytes": 27746,
+  "gzip": 4304
  },
  "gn": {
   "scope": "source.gn",
@@ -2099,8 +2099,8 @@
   "bundled": true,
   "rules": 20,
   "regexes": 19,
-  "bytes": 8694,
-  "gzip": 2122
+  "bytes": 8716,
+  "gzip": 2128
  },
  "gnuplot": {
   "scope": "source.gnuplot",
@@ -2108,8 +2108,8 @@
   "bundled": true,
   "rules": 96,
   "regexes": 82,
-  "bytes": 28950,
-  "gzip": 4863
+  "bytes": 29070,
+  "gzip": 4877
  },
  "groovy": {
   "scope": "source.groovy",
@@ -2120,8 +2120,8 @@
   "bundled": true,
   "rules": 155,
   "regexes": 130,
-  "bytes": 35385,
-  "gzip": 5690
+  "bytes": 35495,
+  "gzip": 5703
  },
  "hack": {
   "scope": "source.hack",
@@ -2137,8 +2137,8 @@
   "bundled": true,
   "rules": 311,
   "regexes": 304,
-  "bytes": 153101,
-  "gzip": 33495
+  "bytes": 228083,
+  "gzip": 38721
  },
  "handlebars": {
   "scope": "text.html.handlebars",
@@ -2161,8 +2161,8 @@
   "bundled": true,
   "rules": 60,
   "regexes": 66,
-  "bytes": 19864,
-  "gzip": 3190
+  "bytes": 21945,
+  "gzip": 3470
  },
  "haskell": {
   "scope": "source.haskell",
@@ -2173,8 +2173,8 @@
   "bundled": true,
   "rules": 174,
   "regexes": 157,
-  "bytes": 67822,
-  "gzip": 8946
+  "bytes": 68188,
+  "gzip": 9033
  },
  "haxe": {
   "scope": "source.hx",
@@ -2182,8 +2182,8 @@
   "bundled": true,
   "rules": 196,
   "regexes": 176,
-  "bytes": 54276,
-  "gzip": 8067
+  "bytes": 54426,
+  "gzip": 8108
  },
  "hcl": {
   "scope": "source.hcl",
@@ -2191,8 +2191,8 @@
   "bundled": true,
   "rules": 76,
   "regexes": 67,
-  "bytes": 18677,
-  "gzip": 2913
+  "bytes": 18723,
+  "gzip": 2934
  },
  "hjson": {
   "scope": "source.hjson",
@@ -2200,8 +2200,8 @@
   "bundled": true,
   "rules": 68,
   "regexes": 55,
-  "bytes": 17134,
-  "gzip": 2244
+  "bytes": 17182,
+  "gzip": 2257
  },
  "hlsl": {
   "scope": "source.hlsl",
@@ -2209,8 +2209,8 @@
   "bundled": true,
   "rules": 51,
   "regexes": 52,
-  "bytes": 26271,
-  "gzip": 4429
+  "bytes": 26365,
+  "gzip": 4432
  },
  "http": {
   "scope": "source.http",
@@ -2230,8 +2230,8 @@
   "bundled": true,
   "rules": 25,
   "regexes": 20,
-  "bytes": 8348,
-  "gzip": 1462
+  "bytes": 8944,
+  "gzip": 1583
  },
  "hurl": {
   "scope": "source.hurl",
@@ -2250,8 +2250,8 @@
   "bundled": true,
   "rules": 26,
   "regexes": 21,
-  "bytes": 6371,
-  "gzip": 1510
+  "bytes": 6403,
+  "gzip": 1516
  },
  "hxml": {
   "scope": "source.hxml",
@@ -2265,8 +2265,8 @@
   "bundled": true,
   "rules": 7,
   "regexes": 7,
-  "bytes": 3062,
-  "gzip": 1119
+  "bytes": 3074,
+  "gzip": 1124
  },
  "hy": {
   "scope": "source.hy",
@@ -2274,8 +2274,8 @@
   "bundled": true,
   "rules": 18,
   "regexes": 12,
-  "bytes": 7233,
-  "gzip": 1889
+  "bytes": 7253,
+  "gzip": 1898
  },
  "imba": {
   "scope": "source.imba",
@@ -2283,8 +2283,8 @@
   "bundled": true,
   "rules": 255,
   "regexes": 230,
-  "bytes": 84146,
-  "gzip": 13130
+  "bytes": 89261,
+  "gzip": 13805
  },
  "ini": {
   "scope": "source.ini",
@@ -2295,8 +2295,8 @@
   "bundled": true,
   "rules": 10,
   "regexes": 11,
-  "bytes": 2714,
-  "gzip": 815
+  "bytes": 2722,
+  "gzip": 824
  },
  "pug": {
   "scope": "text.pug",
@@ -2328,8 +2328,8 @@
   "bundled": true,
   "rules": 83,
   "regexes": 91,
-  "bytes": 23833,
-  "gzip": 3673
+  "bytes": 23923,
+  "gzip": 3700
  },
  "janet": {
   "scope": "source.janet",
@@ -2337,8 +2337,8 @@
   "bundled": true,
   "rules": 17,
   "regexes": 20,
-  "bytes": 14306,
-  "gzip": 3661
+  "bytes": 14322,
+  "gzip": 3664
  },
  "jinja-html": {
   "scope": "text.html.jinja",
@@ -2364,8 +2364,8 @@
   "bundled": true,
   "rules": 30,
   "regexes": 35,
-  "bytes": 10774,
-  "gzip": 1966
+  "bytes": 10788,
+  "gzip": 1969
  },
  "jison": {
   "scope": "source.jison",
@@ -2380,8 +2380,8 @@
   "bundled": true,
   "rules": 77,
   "regexes": 68,
-  "bytes": 18786,
-  "gzip": 3010
+  "bytes": 18840,
+  "gzip": 3015
  },
  "r": {
   "scope": "source.r",
@@ -2389,8 +2389,8 @@
   "bundled": true,
   "rules": 68,
   "regexes": 65,
-  "bytes": 14549,
-  "gzip": 2714
+  "bytes": 14571,
+  "gzip": 2718
  },
  "julia": {
   "scope": "source.julia",
@@ -2415,8 +2415,8 @@
   "bundled": true,
   "rules": 99,
   "regexes": 97,
-  "bytes": 57664,
-  "gzip": 6216
+  "bytes": 57742,
+  "gzip": 6244
  },
  "jq": {
   "scope": "source.jq",
@@ -2424,8 +2424,8 @@
   "bundled": true,
   "rules": 33,
   "regexes": 29,
-  "bytes": 6870,
-  "gzip": 1521
+  "bytes": 6878,
+  "gzip": 1527
  },
  "json5": {
   "scope": "source.json5",
@@ -2433,8 +2433,8 @@
   "bundled": true,
   "rules": 26,
   "regexes": 23,
-  "bytes": 6181,
-  "gzip": 1363
+  "bytes": 6185,
+  "gzip": 1368
  },
  "jsonc": {
   "scope": "source.json.comments",
@@ -2442,8 +2442,8 @@
   "bundled": true,
   "rules": 20,
   "regexes": 19,
-  "bytes": 5646,
-  "gzip": 1263
+  "bytes": 5650,
+  "gzip": 1267
  },
  "jsonl": {
   "scope": "source.json.lines",
@@ -2451,8 +2451,8 @@
   "bundled": true,
   "rules": 20,
   "regexes": 19,
-  "bytes": 5547,
-  "gzip": 1257
+  "bytes": 5551,
+  "gzip": 1261
  },
  "jsonnet": {
   "scope": "source.jsonnet",
@@ -2460,8 +2460,8 @@
   "bundled": true,
   "rules": 40,
   "regexes": 33,
-  "bytes": 9061,
-  "gzip": 1739
+  "bytes": 9097,
+  "gzip": 1745
  },
  "perl": {
   "scope": "source.perl",
@@ -2484,8 +2484,8 @@
   "bundled": true,
   "rules": 197,
   "regexes": 155,
-  "bytes": 60289,
-  "gzip": 7058
+  "bytes": 60417,
+  "gzip": 7104
  },
  "just": {
   "scope": "source.just",
@@ -2512,8 +2512,8 @@
   "bundled": true,
   "rules": 77,
   "regexes": 50,
-  "bytes": 18220,
-  "gzip": 3302
+  "bytes": 18278,
+  "gzip": 3314
  },
  "kdl": {
   "scope": "source.kdl",
@@ -2521,8 +2521,8 @@
   "bundled": true,
   "rules": 26,
   "regexes": 30,
-  "bytes": 7396,
-  "gzip": 1465
+  "bytes": 7422,
+  "gzip": 1470
  },
  "kotlin": {
   "scope": "source.kotlin",
@@ -2534,8 +2534,8 @@
   "bundled": true,
   "rules": 67,
   "regexes": 58,
-  "bytes": 19083,
-  "gzip": 3115
+  "bytes": 19149,
+  "gzip": 3135
  },
  "kusto": {
   "scope": "source.kusto",
@@ -2546,8 +2546,8 @@
   "bundled": true,
   "rules": 83,
   "regexes": 60,
-  "bytes": 33060,
-  "gzip": 5844
+  "bytes": 33160,
+  "gzip": 5852
  },
  "tex": {
   "scope": "text.tex",
@@ -2561,8 +2561,8 @@
   "bundled": true,
   "rules": 36,
   "regexes": 41,
-  "bytes": 16868,
-  "gzip": 4220
+  "bytes": 16898,
+  "gzip": 4240
  },
  "latex": {
   "scope": "text.tex.latex",
@@ -2615,8 +2615,8 @@
   "bundled": true,
   "rules": 326,
   "regexes": 222,
-  "bytes": 87760,
-  "gzip": 9641
+  "bytes": 87952,
+  "gzip": 9666
  },
  "lean": {
   "scope": "source.lean4",
@@ -2630,8 +2630,8 @@
   "bundled": true,
   "rules": 33,
   "regexes": 31,
-  "bytes": 11331,
-  "gzip": 2771
+  "bytes": 11361,
+  "gzip": 2783
  },
  "less": {
   "scope": "source.css.less",
@@ -2639,8 +2639,8 @@
   "bundled": true,
   "rules": 409,
   "regexes": 278,
-  "bytes": 144032,
-  "gzip": 29279
+  "bytes": 144446,
+  "gzip": 29368
  },
  "liquid": {
   "scope": "text.html.liquid",
@@ -2660,8 +2660,8 @@
   "bundled": true,
   "rules": 83,
   "regexes": 77,
-  "bytes": 26229,
-  "gzip": 3949
+  "bytes": 26388,
+  "gzip": 3990
  },
  "ts-tags": {
   "scope": "source.ts.tags",
@@ -2693,8 +2693,8 @@
   "bundled": true,
   "rules": 26,
   "regexes": 25,
-  "bytes": 10955,
-  "gzip": 2870
+  "bytes": 10991,
+  "gzip": 2885
  },
  "log": {
   "scope": "text.log",
@@ -2702,8 +2702,8 @@
   "bundled": true,
   "rules": 31,
   "regexes": 31,
-  "bytes": 9225,
-  "gzip": 1857
+  "bytes": 9536,
+  "gzip": 1901
  },
  "logo": {
   "scope": "source.logo",
@@ -2711,8 +2711,8 @@
   "bundled": true,
   "rules": 8,
   "regexes": 9,
-  "bytes": 4464,
-  "gzip": 1853
+  "bytes": 4470,
+  "gzip": 1860
  },
  "luau": {
   "scope": "source.luau",
@@ -2720,8 +2720,8 @@
   "bundled": true,
   "rules": 114,
   "regexes": 100,
-  "bytes": 28781,
-  "gzip": 5143
+  "bytes": 28887,
+  "gzip": 5189
  },
  "macaulay2-simpledoc": {
   "scope": "text.macaulay2.simpledoc",
@@ -2731,8 +2731,8 @@
   "bundled": false,
   "rules": 28,
   "regexes": 22,
-  "bytes": 6400,
-  "gzip": 1497
+  "bytes": 6432,
+  "gzip": 1499
  },
  "macaulay2": {
   "scope": "source.m2",
@@ -2749,8 +2749,8 @@
   "bundled": true,
   "rules": 31,
   "regexes": 26,
-  "bytes": 39689,
-  "gzip": 11530
+  "bytes": 39713,
+  "gzip": 11533
  },
  "make": {
   "scope": "source.makefile",
@@ -2761,8 +2761,8 @@
   "bundled": true,
   "rules": 65,
   "regexes": 51,
-  "bytes": 13399,
-  "gzip": 2545
+  "bytes": 13461,
+  "gzip": 2549
  },
  "markdown-nix": {
   "scope": "markdown.nix.codeblock",
@@ -2775,8 +2775,8 @@
   "bundled": false,
   "rules": 3,
   "regexes": 4,
-  "bytes": 1436,
-  "gzip": 605
+  "bytes": 1444,
+  "gzip": 607
  },
  "markdown-vue": {
   "scope": "markdown.vue.codeblock",
@@ -2789,8 +2789,8 @@
   "bundled": false,
   "rules": 3,
   "regexes": 2,
-  "bytes": 1245,
-  "gzip": 580
+  "bytes": 1249,
+  "gzip": 582
  },
  "marko": {
   "scope": "text.marko",
@@ -2810,8 +2810,8 @@
   "bundled": true,
   "rules": 133,
   "regexes": 119,
-  "bytes": 39148,
-  "gzip": 5332
+  "bytes": 39269,
+  "gzip": 5360
  },
  "matlab": {
   "scope": "source.matlab",
@@ -2819,8 +2819,8 @@
   "bundled": true,
   "rules": 119,
   "regexes": 87,
-  "bytes": 26350,
-  "gzip": 4427
+  "bytes": 26438,
+  "gzip": 4447
  },
  "moonbit": {
   "scope": "source.moonbit",
@@ -2835,8 +2835,8 @@
   "bundled": true,
   "rules": 68,
   "regexes": 59,
-  "bytes": 16205,
-  "gzip": 3025
+  "bytes": 16261,
+  "gzip": 3036
  },
  "mdc": {
   "scope": "text.markdown.mdc.standalone",
@@ -2854,8 +2854,8 @@
   "bundled": true,
   "rules": 54,
   "regexes": 36,
-  "bytes": 26860,
-  "gzip": 7603
+  "bytes": 26908,
+  "gzip": 7604
  },
  "mdx": {
   "scope": "source.mdx",
@@ -2964,8 +2964,8 @@
   "bundled": true,
   "rules": 571,
   "regexes": 197,
-  "bytes": 155360,
-  "gzip": 27561
+  "bytes": 155743,
+  "gzip": 27617
  },
  "wikitext": {
   "scope": "source.wikitext",
@@ -3080,8 +3080,8 @@
   "bundled": true,
   "rules": 212,
   "regexes": 106,
-  "bytes": 67256,
-  "gzip": 5795
+  "bytes": 74491,
+  "gzip": 6238
  },
  "mermaid": {
   "scope": "markdown.mermaid.codeblock",
@@ -3092,8 +3092,8 @@
   "bundled": true,
   "rules": 241,
   "regexes": 175,
-  "bytes": 88200,
-  "gzip": 8067
+  "bytes": 98057,
+  "gzip": 8719
  },
  "routeros": {
   "scope": "source.routeros",
@@ -3105,8 +3105,8 @@
   "bundled": true,
   "rules": 47,
   "regexes": 38,
-  "bytes": 19734,
-  "gzip": 4078
+  "bytes": 19775,
+  "gzip": 4090
  },
  "mipsasm": {
   "scope": "source.mips",
@@ -3117,8 +3117,8 @@
   "bundled": true,
   "rules": 16,
   "regexes": 17,
-  "bytes": 7177,
-  "gzip": 1905
+  "bytes": 7201,
+  "gzip": 1913
  },
  "mojo": {
   "scope": "source.mojo",
@@ -3126,8 +3126,8 @@
   "bundled": true,
   "rules": 302,
   "regexes": 213,
-  "bytes": 78255,
-  "gzip": 10809
+  "bytes": 78477,
+  "gzip": 10860
  },
  "move": {
   "scope": "source.move",
@@ -3135,8 +3135,8 @@
   "bundled": true,
   "rules": 127,
   "regexes": 111,
-  "bytes": 31997,
-  "gzip": 4494
+  "bytes": 32139,
+  "gzip": 4515
  },
  "narrat": {
   "scope": "source.narrat",
@@ -3147,8 +3147,8 @@
   "bundled": true,
   "rules": 40,
   "regexes": 34,
-  "bytes": 10966,
-  "gzip": 2135
+  "bytes": 11016,
+  "gzip": 2132
  },
  "nextflow-groovy": {
   "scope": "source.nextflow-groovy",
@@ -3159,8 +3159,8 @@
   "bundled": true,
   "rules": 94,
   "regexes": 81,
-  "bytes": 20278,
-  "gzip": 3525
+  "bytes": 20334,
+  "gzip": 3546
  },
  "nextflow": {
   "scope": "source.nextflow",
@@ -3177,8 +3177,8 @@
   "bundled": true,
   "rules": 33,
   "regexes": 34,
-  "bytes": 8805,
-  "gzip": 1754
+  "bytes": 8829,
+  "gzip": 1758
  },
  "nginx": {
   "scope": "source.nginx",
@@ -3192,8 +3192,8 @@
   "bundled": true,
   "rules": 106,
   "regexes": 102,
-  "bytes": 49703,
-  "gzip": 6370
+  "bytes": 49875,
+  "gzip": 6381
  },
  "nim": {
   "scope": "source.nim",
@@ -3220,8 +3220,8 @@
   "bundled": true,
   "rules": 130,
   "regexes": 114,
-  "bytes": 36426,
-  "gzip": 5242
+  "bytes": 36532,
+  "gzip": 5248
  },
  "nix": {
   "scope": "source.nix",
@@ -3232,8 +3232,8 @@
   "bundled": true,
   "rules": 98,
   "regexes": 78,
-  "bytes": 18147,
-  "gzip": 3069
+  "bytes": 18205,
+  "gzip": 3092
  },
  "nsis": {
   "scope": "source.nsis",
@@ -3241,8 +3241,8 @@
   "bundled": true,
   "rules": 54,
   "regexes": 38,
-  "bytes": 31182,
-  "gzip": 5929
+  "bytes": 35231,
+  "gzip": 6118
  },
  "nushell": {
   "scope": "source.nushell",
@@ -3253,8 +3253,8 @@
   "bundled": true,
   "rules": 114,
   "regexes": 96,
-  "bytes": 43981,
-  "gzip": 8699
+  "bytes": 44075,
+  "gzip": 8719
  },
  "objective-c": {
   "scope": "source.objc",
@@ -3265,8 +3265,8 @@
   "bundled": true,
   "rules": 304,
   "regexes": 215,
-  "bytes": 128912,
-  "gzip": 27130
+  "bytes": 129217,
+  "gzip": 27185
  },
  "objective-cpp": {
   "scope": "source.objcpp",
@@ -3274,8 +3274,8 @@
   "bundled": true,
   "rules": 344,
   "regexes": 253,
-  "bytes": 144385,
-  "gzip": 28961
+  "bytes": 144736,
+  "gzip": 29000
  },
  "ocaml": {
   "scope": "source.ocaml",
@@ -3283,8 +3283,8 @@
   "bundled": true,
   "rules": 232,
   "regexes": 178,
-  "bytes": 67183,
-  "gzip": 6721
+  "bytes": 67448,
+  "gzip": 6819
  },
  "odin": {
   "scope": "source.odin",
@@ -3292,8 +3292,8 @@
   "bundled": true,
   "rules": 107,
   "regexes": 98,
-  "bytes": 30403,
-  "gzip": 4569
+  "bytes": 30499,
+  "gzip": 4581
  },
  "openscad": {
   "scope": "source.scad",
@@ -3304,8 +3304,8 @@
   "bundled": true,
   "rules": 23,
   "regexes": 22,
-  "bytes": 6550,
-  "gzip": 1630
+  "bytes": 6566,
+  "gzip": 1638
  },
  "php": {
   "scope": "source.php",
@@ -3329,8 +3329,8 @@
   "bundled": true,
   "rules": 430,
   "regexes": 342,
-  "bytes": 227264,
-  "gzip": 43015
+  "bytes": 309536,
+  "gzip": 48307
  },
  "vb": {
   "scope": "source.asp.vb.net",
@@ -3338,8 +3338,8 @@
   "bundled": true,
   "rules": 31,
   "regexes": 34,
-  "bytes": 14669,
-  "gzip": 3342
+  "bytes": 16331,
+  "gzip": 3504
  },
  "raku": {
   "scope": "source.perl.6",
@@ -3350,8 +3350,8 @@
   "bundled": true,
   "rules": 43,
   "regexes": 52,
-  "bytes": 24289,
-  "gzip": 4419
+  "bytes": 24331,
+  "gzip": 4433
  },
  "rust": {
   "scope": "source.rust",
@@ -3362,8 +3362,8 @@
   "bundled": true,
   "rules": 103,
   "regexes": 96,
-  "bytes": 30890,
-  "gzip": 4586
+  "bytes": 30992,
+  "gzip": 4612
  },
  "scala": {
   "scope": "source.scala",
@@ -3371,8 +3371,8 @@
   "bundled": true,
   "rules": 156,
   "regexes": 113,
-  "bytes": 47715,
-  "gzip": 5796
+  "bytes": 47839,
+  "gzip": 5816
  },
  "zig": {
   "scope": "source.zig",
@@ -3380,8 +3380,8 @@
   "bundled": true,
   "rules": 64,
   "regexes": 51,
-  "bytes": 16710,
-  "gzip": 2725
+  "bytes": 16772,
+  "gzip": 2745
  },
  "xsl": {
   "scope": "text.xml.xsl",
@@ -3507,8 +3507,8 @@
   "bundled": true,
   "rules": 144,
   "regexes": 77,
-  "bytes": 40229,
-  "gzip": 3650
+  "bytes": 47742,
+  "gzip": 4220
  },
  "pascal": {
   "scope": "source.pascal",
@@ -3516,8 +3516,8 @@
   "bundled": true,
   "rules": 20,
   "regexes": 23,
-  "bytes": 10648,
-  "gzip": 2623
+  "bytes": 10741,
+  "gzip": 2633
  },
  "pkl": {
   "scope": "source.pkl",
@@ -3525,8 +3525,8 @@
   "bundled": true,
   "rules": 105,
   "regexes": 97,
-  "bytes": 32545,
-  "gzip": 3653
+  "bytes": 32631,
+  "gzip": 3661
  },
  "plsql": {
   "scope": "source.plsql.oracle",
@@ -3534,8 +3534,8 @@
   "bundled": true,
   "rules": 43,
   "regexes": 43,
-  "bytes": 24564,
-  "gzip": 4826
+  "bytes": 31556,
+  "gzip": 5587
  },
  "po": {
   "scope": "source.po",
@@ -3547,8 +3547,8 @@
   "bundled": true,
   "rules": 25,
   "regexes": 23,
-  "bytes": 6436,
-  "gzip": 1393
+  "bytes": 6460,
+  "gzip": 1399
  },
  "polar": {
   "scope": "source.polar",
@@ -3556,8 +3556,8 @@
   "bundled": true,
   "rules": 42,
   "regexes": 31,
-  "bytes": 8697,
-  "gzip": 1745
+  "bytes": 8719,
+  "gzip": 1752
  },
  "powerquery": {
   "scope": "source.powerquery",
@@ -3565,8 +3565,8 @@
   "bundled": true,
   "rules": 29,
   "regexes": 29,
-  "bytes": 9418,
-  "gzip": 2001
+  "bytes": 9440,
+  "gzip": 2008
  },
  "powershell": {
   "scope": "source.powershell",
@@ -3579,8 +3579,8 @@
   "bundled": true,
   "rules": 86,
   "regexes": 88,
-  "bytes": 39763,
-  "gzip": 6669
+  "bytes": 43204,
+  "gzip": 6784
  },
  "prisma": {
   "scope": "source.prisma",
@@ -3596,8 +3596,8 @@
   "bundled": true,
   "rules": 59,
   "regexes": 50,
-  "bytes": 16665,
-  "gzip": 2769
+  "bytes": 16713,
+  "gzip": 2784
  },
  "prolog": {
   "scope": "source.prolog",
@@ -3605,8 +3605,8 @@
   "bundled": true,
   "rules": 29,
   "regexes": 26,
-  "bytes": 17165,
-  "gzip": 4717
+  "bytes": 17187,
+  "gzip": 4727
  },
  "proto": {
   "scope": "source.proto",
@@ -3617,8 +3617,8 @@
   "bundled": true,
   "rules": 27,
   "regexes": 32,
-  "bytes": 11189,
-  "gzip": 1953
+  "bytes": 11197,
+  "gzip": 1960
  },
  "puppet": {
   "scope": "source.puppet",
@@ -3626,8 +3626,8 @@
   "bundled": true,
   "rules": 58,
   "regexes": 56,
-  "bytes": 17311,
-  "gzip": 2974
+  "bytes": 17361,
+  "gzip": 2987
  },
  "purescript": {
   "scope": "source.purescript",
@@ -3635,8 +3635,8 @@
   "bundled": true,
   "rules": 130,
   "regexes": 79,
-  "bytes": 33926,
-  "gzip": 4129
+  "bytes": 33996,
+  "gzip": 4150
  },
  "qml": {
   "scope": "source.qml",
@@ -3650,8 +3650,8 @@
   "bundled": true,
   "rules": 50,
   "regexes": 38,
-  "bytes": 11818,
-  "gzip": 1914
+  "bytes": 11870,
+  "gzip": 1921
  },
  "qmldir": {
   "scope": "source.qmldir",
@@ -3659,8 +3659,8 @@
   "bundled": true,
   "rules": 14,
   "regexes": 7,
-  "bytes": 2145,
-  "gzip": 759
+  "bytes": 2157,
+  "gzip": 756
  },
  "qss": {
   "scope": "source.qss",
@@ -3668,8 +3668,8 @@
   "bundled": true,
   "rules": 41,
   "regexes": 31,
-  "bytes": 31003,
-  "gzip": 12108
+  "bytes": 31041,
+  "gzip": 12118
  },
  "racket": {
   "scope": "source.racket",
@@ -3677,8 +3677,8 @@
   "bundled": true,
   "rules": 146,
   "regexes": 68,
-  "bytes": 98553,
-  "gzip": 15994
+  "bytes": 98629,
+  "gzip": 16023
  },
  "razor": {
   "scope": "text.aspnetcorerazor",
@@ -3694,8 +3694,8 @@
   "bundled": true,
   "rules": 156,
   "regexes": 87,
-  "bytes": 32768,
-  "gzip": 4265
+  "bytes": 33542,
+  "gzip": 4405
  },
  "rbs": {
   "scope": "source.rbs",
@@ -3706,8 +3706,8 @@
   "bundled": true,
   "rules": 34,
   "regexes": 33,
-  "bytes": 8603,
-  "gzip": 1406
+  "bytes": 8661,
+  "gzip": 1414
  },
  "reg": {
   "scope": "source.reg",
@@ -3715,8 +3715,8 @@
   "bundled": true,
   "rules": 10,
   "regexes": 9,
-  "bytes": 3842,
-  "gzip": 1021
+  "bytes": 3850,
+  "gzip": 1024
  },
  "rel": {
   "scope": "source.rel",
@@ -3724,8 +3724,8 @@
   "bundled": true,
   "rules": 23,
   "regexes": 17,
-  "bytes": 6590,
-  "gzip": 1638
+  "bytes": 6606,
+  "gzip": 1651
  },
  "rescript": {
   "scope": "source.rescript",
@@ -3742,8 +3742,8 @@
   "bundled": true,
   "rules": 77,
   "regexes": 56,
-  "bytes": 14678,
-  "gzip": 2743
+  "bytes": 14706,
+  "gzip": 2758
  },
  "rhai": {
   "scope": "source.rhai",
@@ -3751,8 +3751,8 @@
   "bundled": true,
   "rules": 98,
   "regexes": 72,
-  "bytes": 23367,
-  "gzip": 3766
+  "bytes": 23457,
+  "gzip": 3800
  },
  "riscv": {
   "scope": "source.riscv",
@@ -3760,8 +3760,8 @@
   "bundled": true,
   "rules": 36,
   "regexes": 36,
-  "bytes": 17898,
-  "gzip": 3699
+  "bytes": 17946,
+  "gzip": 3715
  },
  "ron": {
   "scope": "source.ron",
@@ -3769,8 +3769,8 @@
   "bundled": true,
   "rules": 32,
   "regexes": 33,
-  "bytes": 9477,
-  "gzip": 1825
+  "bytes": 9501,
+  "gzip": 1834
  },
  "rosmsg": {
   "scope": "source.rosmsg",
@@ -3778,8 +3778,8 @@
   "bundled": true,
   "rules": 47,
   "regexes": 32,
-  "bytes": 8044,
-  "gzip": 1689
+  "bytes": 8079,
+  "gzip": 1699
  },
  "rst": {
   "scope": "source.rst",
@@ -3809,8 +3809,8 @@
   "bundled": true,
   "rules": 66,
   "regexes": 64,
-  "bytes": 19478,
-  "gzip": 2773
+  "bytes": 19580,
+  "gzip": 2786
  },
  "sas": {
   "scope": "source.sas",
@@ -3824,8 +3824,8 @@
   "bundled": true,
   "rules": 34,
   "regexes": 32,
-  "bytes": 18378,
-  "gzip": 5073
+  "bytes": 18986,
+  "gzip": 5180
  },
  "sass": {
   "scope": "source.sass",
@@ -3833,8 +3833,8 @@
   "bundled": true,
   "rules": 57,
   "regexes": 67,
-  "bytes": 15828,
-  "gzip": 3553
+  "bytes": 15888,
+  "gzip": 3584
  },
  "scheme": {
   "scope": "source.scheme",
@@ -3842,8 +3842,8 @@
   "bundled": true,
   "rules": 32,
   "regexes": 34,
-  "bytes": 12676,
-  "gzip": 2730
+  "bytes": 12712,
+  "gzip": 2742
  },
  "shaderlab": {
   "scope": "source.shaderlab",
@@ -3860,8 +3860,8 @@
   "bundled": true,
   "rules": 37,
   "regexes": 38,
-  "bytes": 18288,
-  "gzip": 3349
+  "bytes": 18343,
+  "gzip": 3339
  },
  "slim-interpolated-ruby": {
   "scope": "injection.interpolated-ruby",
@@ -3877,8 +3877,8 @@
   "bundled": false,
   "rules": 2,
   "regexes": 2,
-  "bytes": 1113,
-  "gzip": 491
+  "bytes": 1115,
+  "gzip": 495
  },
  "slim": {
   "scope": "text.slim",
@@ -3910,8 +3910,8 @@
   "bundled": true,
   "rules": 54,
   "regexes": 65,
-  "bytes": 18028,
-  "gzip": 2821
+  "bytes": 18100,
+  "gzip": 2836
  },
  "smalltalk": {
   "scope": "source.smalltalk.gnu",
@@ -3919,8 +3919,8 @@
   "bundled": true,
   "rules": 78,
   "regexes": 64,
-  "bytes": 22195,
-  "gzip": 3648
+  "bytes": 22227,
+  "gzip": 3658
  },
  "smithy": {
   "scope": "source.smithy",
@@ -3928,8 +3928,8 @@
   "bundled": true,
   "rules": 83,
   "regexes": 55,
-  "bytes": 18628,
-  "gzip": 2866
+  "bytes": 18674,
+  "gzip": 2879
  },
  "solidity": {
   "scope": "source.solidity",
@@ -3937,8 +3937,8 @@
   "bundled": true,
   "rules": 137,
   "regexes": 107,
-  "bytes": 32448,
-  "gzip": 4761
+  "bytes": 33266,
+  "gzip": 4892
  },
  "turtle": {
   "scope": "source.turtle",
@@ -3949,8 +3949,8 @@
   "bundled": true,
   "rules": 20,
   "regexes": 15,
-  "bytes": 4837,
-  "gzip": 1286
+  "bytes": 4842,
+  "gzip": 1290
  },
  "sparql": {
   "scope": "source.sparql",
@@ -3964,8 +3964,8 @@
   "bundled": true,
   "rules": 5,
   "regexes": 4,
-  "bytes": 3118,
-  "gzip": 1135
+  "bytes": 3317,
+  "gzip": 1201
  },
  "splunk": {
   "scope": "source.splunk_search",
@@ -3976,8 +3976,8 @@
   "bundled": true,
   "rules": 17,
   "regexes": 17,
-  "bytes": 7408,
-  "gzip": 2362
+  "bytes": 7430,
+  "gzip": 2367
  },
  "ssh-config": {
   "scope": "source.ssh-config",
@@ -3991,8 +3991,8 @@
   "bundled": true,
   "rules": 151,
   "regexes": 120,
-  "bytes": 49940,
-  "gzip": 6947
+  "bytes": 65697,
+  "gzip": 7723
  },
  "stata": {
   "scope": "source.stata",
@@ -4006,8 +4006,8 @@
   "bundled": true,
   "rules": 283,
   "regexes": 192,
-  "bytes": 88787,
-  "gzip": 16136
+  "bytes": 88963,
+  "gzip": 16157
  },
  "stylus": {
   "scope": "source.stylus",
@@ -4018,8 +4018,8 @@
   "bundled": true,
   "rules": 111,
   "regexes": 107,
-  "bytes": 64048,
-  "gzip": 19587
+  "bytes": 64959,
+  "gzip": 19797
  },
  "surrealql": {
   "scope": "source.surrealql",
@@ -4036,8 +4036,8 @@
   "bundled": true,
   "rules": 131,
   "regexes": 118,
-  "bytes": 37600,
-  "gzip": 6388
+  "bytes": 39853,
+  "gzip": 6607
  },
  "system-verilog": {
   "scope": "source.systemverilog",
@@ -4049,8 +4049,8 @@
   "bundled": true,
   "rules": 128,
   "regexes": 102,
-  "bytes": 36277,
-  "gzip": 6677
+  "bytes": 36426,
+  "gzip": 6750
  },
  "svelte": {
   "scope": "source.svelte",
@@ -4086,8 +4086,8 @@
   "bundled": true,
   "rules": 156,
   "regexes": 117,
-  "bytes": 29654,
-  "gzip": 4706
+  "bytes": 29719,
+  "gzip": 4748
  },
  "swift": {
   "scope": "source.swift",
@@ -4095,8 +4095,8 @@
   "bundled": true,
   "rules": 398,
   "regexes": 340,
-  "bytes": 144674,
-  "gzip": 20312
+  "bytes": 145069,
+  "gzip": 20398
  },
  "systemd": {
   "scope": "source.systemd",
@@ -4104,8 +4104,8 @@
   "bundled": true,
   "rules": 44,
   "regexes": 32,
-  "bytes": 13162,
-  "gzip": 3553
+  "bytes": 13212,
+  "gzip": 3558
  },
  "talonscript": {
   "scope": "source.talon",
@@ -4116,8 +4116,8 @@
   "bundled": true,
   "rules": 55,
   "regexes": 46,
-  "bytes": 10697,
-  "gzip": 2106
+  "bytes": 10721,
+  "gzip": 2126
  },
  "tasl": {
   "scope": "source.tasl",
@@ -4125,8 +4125,8 @@
   "bundled": true,
   "rules": 27,
   "regexes": 23,
-  "bytes": 5427,
-  "gzip": 1203
+  "bytes": 5443,
+  "gzip": 1210
  },
  "tcl": {
   "scope": "source.tcl",
@@ -4134,8 +4134,8 @@
   "bundled": true,
   "rules": 26,
   "regexes": 33,
-  "bytes": 8082,
-  "gzip": 2022
+  "bytes": 8104,
+  "gzip": 2035
  },
  "templ": {
   "scope": "source.templ",
@@ -4153,8 +4153,8 @@
   "bundled": true,
   "rules": 78,
   "regexes": 76,
-  "bytes": 31523,
-  "gzip": 6627
+  "bytes": 31613,
+  "gzip": 6643
  },
  "terraform": {
   "scope": "source.hcl.terraform",
@@ -4166,8 +4166,8 @@
   "bundled": true,
   "rules": 80,
   "regexes": 68,
-  "bytes": 20211,
-  "gzip": 3609
+  "bytes": 20261,
+  "gzip": 3629
  },
  "toml": {
   "scope": "source.toml",
@@ -4175,8 +4175,8 @@
   "bundled": true,
   "rules": 49,
   "regexes": 44,
-  "bytes": 11439,
-  "gzip": 1997
+  "bytes": 11447,
+  "gzip": 2008
  },
  "typespec": {
   "scope": "source.tsp",
@@ -4187,8 +4187,8 @@
   "bundled": true,
   "rules": 78,
   "regexes": 77,
-  "bytes": 29693,
-  "gzip": 3579
+  "bytes": 29795,
+  "gzip": 3599
  },
  "tsrx": {
   "scope": "source.tsrx",
@@ -4204,8 +4204,8 @@
   "bundled": true,
   "rules": 496,
   "regexes": 433,
-  "bytes": 301223,
-  "gzip": 24522
+  "bytes": 301737,
+  "gzip": 24681
  },
  "tsv": {
   "scope": "text.tsv",
@@ -4238,8 +4238,8 @@
   "bundled": true,
   "rules": 90,
   "regexes": 97,
-  "bytes": 34519,
-  "gzip": 5280
+  "bytes": 36616,
+  "gzip": 5610
  },
  "verilog": {
   "scope": "source.verilog",
@@ -4247,8 +4247,8 @@
   "bundled": true,
   "rules": 38,
   "regexes": 34,
-  "bytes": 11228,
-  "gzip": 2797
+  "bytes": 11268,
+  "gzip": 2808
  },
  "typst": {
   "scope": "source.typst",
@@ -4379,8 +4379,8 @@
   "bundled": true,
   "rules": 812,
   "regexes": 449,
-  "bytes": 181708,
-  "gzip": 13594
+  "bytes": 182472,
+  "gzip": 13645
  },
  "v": {
   "scope": "source.v",
@@ -4388,8 +4388,8 @@
   "bundled": true,
   "rules": 122,
   "regexes": 79,
-  "bytes": 26474,
-  "gzip": 4541
+  "bytes": 26528,
+  "gzip": 4562
  },
  "vala": {
   "scope": "source.vala",
@@ -4400,8 +4400,8 @@
   "bundled": true,
   "rules": 32,
   "regexes": 20,
-  "bytes": 6020,
-  "gzip": 1713
+  "bytes": 6034,
+  "gzip": 1725
  },
  "verse": {
   "scope": "source.verse",
@@ -4409,8 +4409,8 @@
   "bundled": true,
   "rules": 120,
   "regexes": 110,
-  "bytes": 104458,
-  "gzip": 8598
+  "bytes": 104609,
+  "gzip": 8644
  },
  "veryl": {
   "scope": "source.veryl",
@@ -4418,8 +4418,8 @@
   "bundled": true,
   "rules": 31,
   "regexes": 28,
-  "bytes": 8989,
-  "gzip": 1969
+  "bytes": 9021,
+  "gzip": 1979
  },
  "vhdl": {
   "scope": "source.vhdl",
@@ -4427,8 +4427,8 @@
   "bundled": true,
   "rules": 104,
   "regexes": 82,
-  "bytes": 40248,
-  "gzip": 5339
+  "bytes": 40955,
+  "gzip": 5414
  },
  "viml": {
   "scope": "source.viml",
@@ -4440,8 +4440,8 @@
   "bundled": true,
   "rules": 83,
   "regexes": 72,
-  "bytes": 41357,
-  "gzip": 9429
+  "bytes": 41863,
+  "gzip": 9607
  },
  "vue-directives": {
   "scope": "vue.directives",
@@ -4473,8 +4473,8 @@
   "bundled": true,
   "rules": 34,
   "regexes": 36,
-  "bytes": 11840,
-  "gzip": 2241
+  "bytes": 13703,
+  "gzip": 2517
  },
  "vue-interpolations": {
   "scope": "vue.interpolations",
@@ -4508,8 +4508,8 @@
   "bundled": false,
   "rules": 2,
   "regexes": 2,
-  "bytes": 1081,
-  "gzip": 539
+  "bytes": 1085,
+  "gzip": 541
  },
  "vue-sfc-style-variable-injection": {
   "scope": "vue.sfc.style.variable.injection",
@@ -4525,8 +4525,8 @@
   "bundled": false,
   "rules": 3,
   "regexes": 4,
-  "bytes": 1405,
-  "gzip": 575
+  "bytes": 1407,
+  "gzip": 579
  },
  "vue-v-pre-html": {
   "scope": "vue.v-pre.html",
@@ -4585,8 +4585,8 @@
   "bundled": true,
   "rules": 457,
   "regexes": 396,
-  "bytes": 291703,
-  "gzip": 22604
+  "bytes": 294002,
+  "gzip": 23010
  },
  "vue": {
   "scope": "text.html.vue",
@@ -4647,8 +4647,8 @@
   "bundled": true,
   "rules": 563,
   "regexes": 202,
-  "bytes": 155809,
-  "gzip": 16451
+  "bytes": 156081,
+  "gzip": 16485
  },
  "vyper": {
   "scope": "source.vyper",
@@ -4659,8 +4659,8 @@
   "bundled": true,
   "rules": 324,
   "regexes": 236,
-  "bytes": 89706,
-  "gzip": 12451
+  "bytes": 89960,
+  "gzip": 12522
  },
  "wasm": {
   "scope": "source.wat",
@@ -4668,8 +4668,8 @@
   "bundled": true,
   "rules": 105,
   "regexes": 78,
-  "bytes": 26226,
-  "gzip": 3931
+  "bytes": 26369,
+  "gzip": 3948
  },
  "wenyan": {
   "scope": "source.wenyan",
@@ -4680,8 +4680,8 @@
   "bundled": true,
   "rules": 22,
   "regexes": 18,
-  "bytes": 8484,
-  "gzip": 1408
+  "bytes": 8486,
+  "gzip": 1410
  },
  "wgsl": {
   "scope": "source.wgsl",
@@ -4689,8 +4689,8 @@
   "bundled": true,
   "rules": 51,
   "regexes": 44,
-  "bytes": 12815,
-  "gzip": 2439
+  "bytes": 12863,
+  "gzip": 2452
  },
  "wit": {
   "scope": "source.wit",
@@ -4698,8 +4698,8 @@
   "bundled": true,
   "rules": 94,
   "regexes": 67,
-  "bytes": 26411,
-  "gzip": 3730
+  "bytes": 26491,
+  "gzip": 3754
  },
  "wolfram": {
   "scope": "source.wolfram",
@@ -4710,8 +4710,8 @@
   "bundled": true,
   "rules": 519,
   "regexes": 501,
-  "bytes": 363432,
-  "gzip": 85781
+  "bytes": 363446,
+  "gzip": 85803
  },
  "zenscript": {
   "scope": "source.zenscript",
@@ -4719,7 +4719,7 @@
   "bundled": true,
   "rules": 28,
   "regexes": 21,
-  "bytes": 8343,
-  "gzip": 1923
+  "bytes": 8369,
+  "gzip": 1931
  }
 }
