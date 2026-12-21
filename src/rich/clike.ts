@@ -140,7 +140,7 @@ export interface CLike {
   cascades?: boolean;
   /** `int? x`: a nullable type before a declared name (Dart). */
   nullable?: boolean;
-  /** Words Prism leaves plain that are modifiers (Dart's `required`, `late`; 8 letters at most). */
+  /** Words Prism leaves plain that are modifiers (Dart's `required`, `late`; 9 letters at most). */
   wordModifiers?: ReadonlySet<string>;
   /** `int f(`, `int get x`: a name before a function's name (Prism's `function`) or `get` is a type (Dart). */
   returnTypes?: boolean;
@@ -219,6 +219,25 @@ export interface CLike {
   expressionPatterns?: boolean;
   /** `List<Id>`, `Map<Id, T>.class`: a type keyword's `<…>` holds types (Apex's, Prism's operators). */
   keywordGenerics?: boolean;
+  /** The token type of built-in types' names (Solidity's `builtin`: `uint256`, `address`): a name after one is declared. */
+  typeTokens?: string;
+  /**
+   * Solidity's declarations: modifiers between a type and its name (`T public x`, `S memory s`),
+   * array types (`T[] memory a`, `T[2][] b`) and qualified types (`L.T memory c`) before a name;
+   * names between a function's parameters and its body are its modifiers' (`) public onlyOwner {`).
+   */
+  postModifiers?: boolean;
+  /** Words Prism leaves plain that start a declaration with parameters (Solidity's `error E(uint a)`). */
+  wordHeaders?: ReadonlySet<string>;
+  /** Words Prism leaves plain whose `(…)`, or their name's, hold parameters (Solidity's `catch (bytes r)`, `catch Error(string r)`). */
+  wordParams?: ReadonlySet<string>;
+  /** Keywords whose `(…)` is a type (Solidity's `mapping(address => T)`): its names are types. */
+  typeCalls?: ReadonlySet<string>;
+  /**
+   * `S({a: 1})`, `x.call{value: v}(…)`, `new C{salt: s}()`: braces of named values, whose names
+   * before a `:` are `property` (Solidity).
+   */
+  structArguments?: boolean;
 }
 
 /** `typeModifiers`' default: keywords in a Kotlin type. */
@@ -509,6 +528,12 @@ function complete(d: CLike): CLike {
     caseGuards: d.caseGuards,
     expressionPatterns: d.expressionPatterns,
     keywordGenerics: d.keywordGenerics,
+    typeTokens: d.typeTokens,
+    postModifiers: d.postModifiers,
+    wordHeaders: d.wordHeaders,
+    wordParams: d.wordParams,
+    typeCalls: d.typeCalls,
+    structArguments: d.structArguments,
   } satisfies Record<keyof CLike, unknown>;
 }
 
@@ -696,7 +721,16 @@ function classify(
     if (u.kind !== TOKEN) return false;
     const t = u.type;
     if (t === "class-name" || t === "generics" || t === "return-type") return true;
-    if (t === "keyword") return d.typeKeywords.has(u.text);
+    if (t === "keyword")
+      return (
+        d.typeKeywords.has(u.text) ||
+        // `S memory s` (`postModifiers`)
+        (d.postModifiers === true &&
+          d.modifiers.has(u.text) &&
+          depth < 4 &&
+          typeEnd(k - 1, depth + 1))
+      );
+    if (t === d.typeTokens) return true;
     // `Future<(int, int)>` (`recordTypes`: the closing operator is flagged)
     if (t === "operator" && u.flag) return true;
     // `T?` (`nullable`)
@@ -709,12 +743,18 @@ function classify(
         return (
           o >= 0 &&
           depth < 4 &&
-          (o === k - 1 || isPunct(units[k - 1], ",")) &&
+          // (Solidity's `T[2]`)
+          (o === k - 1 || isPunct(units[k - 1], ",") || d.postModifiers === true) &&
           typeEnd(o - 1, depth + 1)
         );
       }
       // `T...`
       if (u.text === ".") return isText(units[k - 1], ".") && isText(units[k - 2], ".");
+      // `mapping(K => V)` (`typeCalls`)
+      if (u.text === ")" && d.typeCalls !== undefined) {
+        const o = partner[k]!;
+        if (o > 0 && typeCall(units[o - 1])) return true;
+      }
       // `Function(int)` (`functionTypes`)
       if (u.text === ")" && d.functionTypes === true) {
         const o = partner[k]!;
@@ -763,6 +803,13 @@ function classify(
       (w.text === "if" || w.text === "while" || w.text === "for")
     );
   };
+  /** A keyword, or a word Prism leaves plain, whose `(…)` is a type (`typeCalls`: `mapping(`, `type(`). */
+  const typeCall = (u: Unit | undefined): boolean =>
+    u !== undefined &&
+    d.typeCalls !== undefined &&
+    (u.kind === TOKEN
+      ? (u.type === "keyword" || u.type === "function") && d.typeCalls.has(u.text)
+      : u.kind === ID && u.end - u.offset <= 9 && isWordOf(u, host, d.typeCalls));
   /** Whether a unit at a line's start continues the line before (`.x`, `?: y`, `&& z`). */
   const continues = (u: Unit): boolean => {
     if (u.kind === ID) return false;
@@ -858,6 +905,51 @@ function classify(
       t === "triple-quoted-string" ||
       t === "string-interpolation"
     );
+  };
+
+  /**
+   * `public x`, `memory s`, `public immutable x` at `k` (`postModifiers`): modifiers, then a name
+   * (within 4 units).
+   */
+  const postModifier = (k: number): boolean => {
+    if (d.postModifiers !== true) return false;
+    for (let m = k; m < n && m < k + 4; m++) {
+      const u = units[m]!;
+      if (u.kind === TOKEN && u.type === "keyword" && d.modifiers.has(u.text)) continue;
+      if (
+        u.kind === ID &&
+        d.wordModifiers !== undefined &&
+        u.end - u.offset <= 9 &&
+        isWordOf(u, host, d.wordModifiers)
+      )
+        continue;
+      return m > k && u.kind === ID;
+    }
+    return false;
+  };
+
+  /**
+   * A declared name from `k`, after a type (`postModifiers`): `x`, `public x`, `[] memory x`,
+   * `[2][] x` (array brackets nested at most 4 deep).
+   */
+  const declaredAfter = (k: number, depth = 0): boolean => {
+    const u = units[k];
+    if (u === undefined) return false;
+    if (u.kind === ID) return true;
+    if (isPunct(u, "[")) {
+      const c = partner[k]!;
+      return c > k && depth < 4 && declaredAfter(c + 1, depth + 1);
+    }
+    return postModifier(k);
+  };
+  /** `T public x`, `T[] memory a`, `L.T memory c` at `i` (`postModifiers`): a type before a declared name. */
+  const typeBeforeName = (i: number): boolean => {
+    if (d.postModifiers !== true) return false;
+    const next = units[i + 1];
+    if (next === undefined || next.kind === ID) return false;
+    if (isText(next, "."))
+      return units[i + 2]?.kind === ID && !isText(units[i - 1], ".") && declaredAfter(i + 3);
+    return declaredAfter(i + 1);
   };
 
   /** `_A`: a private type's name (`privateTypes`). */
@@ -1163,6 +1255,10 @@ function classify(
         // (`(x: Int) -> R`: a function type's parameter name)
         if (
           !(f.type === Type.Inherit && isText(next, ":") && !f.square) &&
+          // (`mapping(address owner => uint)`: a key's name, `typeCalls`)
+          !(f.flag && f.type === Type.Inherit && typeEnd(i - 1)) &&
+          // (Solidity's `using L for T global;`)
+          !(d.postModifiers === true && f.type === Type.Heading && typeEnd(i - 1)) &&
           !(d.packagePaths && isText(next, ".") && !capital(u)) &&
           // (`(int a, {bool b})`: a record's field names)
           !(
@@ -1202,6 +1298,7 @@ function classify(
       } else if (isPunct(u, "(") || isPunct(u, "[")) {
         const fr = frame(Role.Other, partner[i]!, Type.Inherit);
         fr.square = d.squareGenerics === true && t === "[";
+        fr.flag = typeCall(prev);
         stack.push(fr);
       } else if (isPunct(u, "{")) {
         stack.push(frame(Role.Block, partner[i]!));
@@ -1280,8 +1377,12 @@ function classify(
   function identifier(i: number, u: Unit, f: Frame, next: Unit | undefined): void {
     if (
       d.wordModifiers !== undefined &&
-      (next?.kind === ID || isKeyword(next) || next?.type === "class-name") &&
-      u.end - u.offset <= 8 &&
+      // (Solidity's are reserved words: `override {`)
+      (next?.kind === ID ||
+        isKeyword(next) ||
+        next?.type === "class-name" ||
+        d.postModifiers === true) &&
+      u.end - u.offset <= 9 &&
       isWordOf(u, host, d.wordModifiers)
     )
       return; // keeps the start
@@ -1296,6 +1397,24 @@ function classify(
       // Java's `case Foo f when f.x > n ->`: the guard, an expression
       caseGuard = f;
       f.start = false;
+      return;
+    }
+    if (
+      (d.wordParams !== undefined || d.wordHeaders !== undefined || d.typeCalls !== undefined) &&
+      u.end - u.offset <= 9 &&
+      ((d.wordParams !== undefined && isWordOf(u, host, d.wordParams) && isPunct(next, "(")) ||
+        (d.wordParams !== undefined &&
+          isWordOf(u, host, d.wordParams) &&
+          isName(next) &&
+          isPunct(units[i + 2], "(")) ||
+        (d.wordHeaders !== undefined &&
+          f.start &&
+          isWordOf(u, host, d.wordHeaders) &&
+          isName(next)) ||
+        (isPunct(next, "(") && typeCall(u)))
+    ) {
+      // (Solidity's `catch (`, `catch Error(`, `error E(`: keywords Prism leaves plain; the start is kept)
+      u.flag = f.start;
       return;
     }
     let cls: string | undefined;
@@ -1408,6 +1527,14 @@ function classify(
         declare(u, f, false);
         (f.inits ??= []).push(nameOf(u, host));
       }
+    } else if (
+      d.postModifiers === true &&
+      f.role === Role.Params &&
+      f.state === 0 &&
+      (dotted ? !isText(prev2, ")") : !typeEnd(i - 1))
+    ) {
+      // Solidity's `(IERC20 t)`, `returns (T[] memory, L.T)`: a name with no type before it is a type
+      cls = "class-name";
     } else if (f.role === Role.Params && f.state === 0 && !dotted) {
       if (postfix) {
         if (
@@ -1442,7 +1569,7 @@ function classify(
         isText(next, ",") ||
         isOp(next, "=") ||
         i + 1 === f.close ||
-        (isPunct(next, "[") && isPunct(units[i + 2], "]")) ||
+        (isPunct(next, "[") && isPunct(units[i + 2], "]") && !typeBeforeName(i)) ||
         // (Dart's old default `{bool b: false}`)
         (d.optionalParams === true && isText(next, ":") && braced(f))
       ) {
@@ -1458,6 +1585,7 @@ function classify(
         nullableName(i) ||
         (d.returnTypes && typeBefore(i)) ||
         genericHead(i) ||
+        typeBeforeName(i) ||
         // Dart's `A(int this.x, T super.y)`
         (d.thisParams === true &&
           (isKeyword(next, "this") || isKeyword(next, "super")) &&
@@ -1499,6 +1627,15 @@ function classify(
     ) {
       // Dart's `get x =>`, `get x {`: a getter (`set x(`: a setter's call colour)
       cls = "property";
+    } else if (
+      d.postModifiers === true &&
+      f.waiting &&
+      !dotted &&
+      !call &&
+      (isPunct(next, "{") || isText(next, ";") || next?.kind === ID || isKeyword(next))
+    ) {
+      // `) public onlyOwner {`: a modifier's invocation
+      cls = "function";
     } else if (call) {
       cls = "function";
     } else if (d.functionTypes && !dotted && functionType(i + 1)) {
@@ -1574,7 +1711,11 @@ function classify(
           annotationArguments(f)))
     ) {
       cls = "parameter";
-    } else if (f.role === Role.Init && start && isOp(next, "=")) {
+    } else if (
+      f.role === Role.Init &&
+      start &&
+      (isOp(next, "=") || (d.structArguments === true && isText(next, ":")))
+    ) {
       cls = "property";
     } else if (f.role === Role.EnumBody && start) {
       cls = "property";
@@ -1591,12 +1732,17 @@ function classify(
       (((next?.kind === ID ||
         nullableName(i) ||
         (d.returnTypes && typeBefore(i)) ||
-        genericHead(i)) &&
+        genericHead(i) ||
+        typeBeforeName(i)) &&
         (((f.role === Role.Block || (d.returnTypes && f.role === Role.Switch && !f.label)) &&
           (start ||
             // Dart's `final int x`
             (d.returnTypes === true && isKeyword(prev) && d.typeKeywords.has(prev!.text)))) ||
-          (f.role === Role.ClassBody && f.decl <= 1))) ||
+          (f.role === Role.ClassBody && f.decl <= 1) ||
+          // Solidity's `(T memory a, U b) = …`
+          (d.postModifiers === true &&
+            f.role === Role.Other &&
+            (isPunct(prev, "(") || isText(prev, ","))))) ||
         (f.role === Role.ClassBody &&
           f.decl <= 1 &&
           (isKeyword(next, "operator") || isKeyword(next, "this") || keywordName(i + 1))))
@@ -1973,6 +2119,8 @@ function classify(
       !isText(prev, "?.") &&
       (next?.kind === ID ||
         next?.type === "class-name" ||
+        // (Solidity's `is ERC20("T", "T"), Ownable`)
+        (next?.type === "function" && isPunct(units[i + 2], "(")) ||
         // (Apex's `implements System.Comparable`)
         (isKeyword(next) && isText(units[i + 2], ".")))
     ) {
@@ -2053,6 +2201,10 @@ function classify(
     let classId = 0;
     if (close < 0) {
       role = Role.Other;
+    } else if (typeCall(p)) {
+      // `mapping(address => T)`: a type
+      type = Type.Inherit;
+      flag = true;
     } else if (d.functionTypes && functionType(i - 1)) {
       // `Function(int a, String)`: a function type's parameters
       role = Role.Params;
@@ -2064,6 +2216,30 @@ function classify(
       role = Role.Block;
     } else if (isKeyword(p) && d.paramKeywords.has(p!.text)) {
       role = Role.Params;
+    } else if (
+      d.wordParams !== undefined &&
+      ((p?.kind === ID && p.end - p.offset <= 9 && isWordOf(p, host, d.wordParams)) ||
+        (isName(p) &&
+          p2?.kind === ID &&
+          p2.end - p2.offset <= 9 &&
+          isWordOf(p2, host, d.wordParams)))
+    ) {
+      // Solidity's `catch (bytes memory reason)`, `catch Error(string memory reason)`
+      role = Role.Params;
+    } else if (d.postModifiers === true && f.waiting && callee(p)) {
+      // Solidity's `) public onlyOwner(a) {`: a modifier's invocation
+      role = Role.Call;
+    } else if (
+      d.wordHeaders !== undefined &&
+      isName(p) &&
+      p2?.kind === ID &&
+      p2.flag &&
+      p2.end - p2.offset <= 9 &&
+      isWordOf(p2, host, d.wordHeaders)
+    ) {
+      // Solidity's `error E(uint a);`: parameters of no code
+      role = Role.Params;
+      binds = false;
     } else if (f.header !== 0 && (postfix || isName(p))) {
       // `fun f(`, `class C(`, `record R(`
       role = Role.Params;
@@ -2212,7 +2388,9 @@ function classify(
     // (Scala's `case Some(Foo(x))`: the pattern goes on; not in its guard)
     if (d.patternTypes && caseGuard !== f) fr.label = f.label;
     stack.push(fr);
-    if (f.role === Role.ClassBody && f.decl < 3 && !types) f.decl = 4;
+    // (a field's `mapping(…)` type: no method's)
+    if (f.role === Role.ClassBody && f.decl < 3 && !types && !(flag && type === Type.Inherit))
+      f.decl = 4;
     if (role === Role.Call) f.state = 1;
     f.start = false;
   }
@@ -2300,6 +2478,14 @@ function classify(
       role = Role.Params;
     } else if (f.pending !== undefined) {
       role = f.pending;
+    } else if (
+      d.structArguments === true &&
+      (isPunct(prev, "(") ||
+        ((prev?.kind === ID || prev?.type === "function") && isText(prev2, ".")) ||
+        (prev?.type === "class-name" && isKeyword(prev2, "new")))
+    ) {
+      // `S({a: 1})`, `x.call{value: v}(…)`, `new C{salt: s}()`
+      role = Role.Init;
     } else if (
       justClosed !== undefined &&
       justClosed.role === Role.Call &&
