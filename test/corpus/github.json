@@ -47424,5 +47424,159 @@
         "R/test-that.R"
       ]
     }
+  ],
+  "typescript": [
+    {
+      "repo": "colinhacks/zod",
+      "sha": "a68a1aee7b3b4c189bac19680dd6f0a1ac9e9e9f",
+      "paths": [
+        "packages/zod/src/v4/classic/compat.ts",
+        "packages/zod/src/v4/classic/deep-partial.ts",
+        "packages/zod/src/v4/classic/errors.ts",
+        "packages/zod/src/v4/classic/parse.ts",
+        "packages/zod/src/v4/core/core.ts",
+        "packages/zod/src/v4/core/errors.ts",
+        "packages/zod/src/v4/core/parse.ts",
+        "packages/zod/src/v4/core/registries.ts",
+        "packages/zod/src/v4/core/standard-schema.ts",
+        "packages/zod/src/v4/core/json-schema.ts",
+        "packages/zod/src/v4/core/memoizer.ts"
+      ]
+    },
+    {
+      "repo": "nestjs/nest",
+      "sha": "4e115d6fcd8bf742a38488be06172f7efd478c3f",
+      "paths": [
+        "packages/common/decorators/core/controller.decorator.ts",
+        "packages/common/decorators/http/request-mapping.decorator.ts",
+        "packages/common/exceptions/http.exception.ts",
+        "packages/core/injector/container.ts",
+        "packages/core/injector/instance-loader.ts",
+        "packages/core/injector/instance-wrapper.ts",
+        "packages/core/injector/module-ref.ts",
+        "packages/core/injector/module.ts",
+        "packages/core/router/legacy-route-converter.ts"
+      ]
+    },
+    {
+      "repo": "pmndrs/zustand",
+      "sha": "e76346b36c1e29e4de747996748fda3b22cda6d9",
+      "paths": [
+        "src/middleware/devtools.ts",
+        "src/middleware/immer.ts",
+        "src/middleware/persist.ts",
+        "src/middleware/redux.ts",
+        "src/middleware/subscribeWithSelector.ts",
+        "src/react.ts",
+        "src/traditional.ts",
+        "src/vanilla.ts",
+        "src/vanilla/shallow.ts"
+      ]
+    }
+  ],
+  "tsx": [
+    {
+      "repo": "shadcn-ui/ui",
+      "sha": "b37b8de86abf8da35698ac8a0249118959330ed6",
+      "paths": [
+        "apps/v4/registry/new-york-v4/ui/alert-dialog.tsx",
+        "apps/v4/registry/new-york-v4/ui/avatar.tsx",
+        "apps/v4/registry/new-york-v4/ui/calendar.tsx",
+        "apps/v4/registry/new-york-v4/ui/carousel.tsx",
+        "apps/v4/registry/new-york-v4/ui/chart.tsx",
+        "apps/v4/registry/new-york-v4/ui/combobox.tsx",
+        "apps/v4/registry/new-york-v4/ui/command.tsx",
+        "apps/v4/registry/new-york-v4/ui/context-menu.tsx",
+        "apps/v4/registry/new-york-v4/ui/dialog.tsx",
+        "apps/v4/registry/new-york-v4/ui/drawer.tsx",
+        "apps/v4/registry/new-york-v4/ui/dropdown-menu.tsx",
+        "apps/v4/registry/new-york-v4/ui/field.tsx",
+        "apps/v4/registry/new-york-v4/ui/form.tsx",
+        "apps/v4/registry/new-york-v4/ui/input-group.tsx",
+        "apps/v4/registry/new-york-v4/ui/item.tsx",
+        "apps/v4/registry/new-york-v4/ui/menubar.tsx",
+        "apps/v4/registry/new-york-v4/ui/navigation-menu.tsx",
+        "apps/v4/registry/new-york-v4/ui/pagination.tsx",
+        "apps/v4/registry/new-york-v4/ui/select.tsx",
+        "apps/v4/registry/new-york-v4/ui/sheet.tsx",
+        "apps/v4/registry/new-york-v4/ui/sidebar.tsx",
+        "apps/v4/registry/new-york-v4/ui/tabs.tsx"
+      ]
+    },
+    {
+      "repo": "excalidraw/excalidraw",
+      "sha": "9743fa54f920249a594305c9306e8204b6dbeaf7",
+      "paths": [
+        "packages/excalidraw/components/ContextMenu.tsx",
+        "packages/excalidraw/components/CursorHint.tsx",
+        "packages/excalidraw/components/DefaultSidebar.tsx",
+        "packages/excalidraw/components/Dialog.tsx",
+        "packages/excalidraw/components/ElementLinkDialog.tsx",
+        "packages/excalidraw/components/EyeDropper.tsx",
+        "packages/excalidraw/components/FileDropOverlay.tsx",
+        "packages/excalidraw/components/FilledButton.tsx",
+        "packages/excalidraw/components/HelpDialog.tsx",
+        "packages/excalidraw/components/HintViewer.tsx",
+        "packages/excalidraw/components/IconButton.tsx",
+        "packages/excalidraw/components/IconPicker.tsx",
+        "packages/excalidraw/components/ImageExportDialog.tsx",
+        "packages/excalidraw/components/JSONExportDialog.tsx",
+        "packages/excalidraw/components/LibraryMenu.tsx",
+        "packages/excalidraw/components/LibraryMenuHeaderContent.tsx",
+        "packages/excalidraw/components/LibraryMenuItems.tsx",
+        "packages/excalidraw/components/LibraryUnit.tsx",
+        "packages/excalidraw/components/MobileMenu.tsx",
+        "packages/excalidraw/components/MobileToolbar.tsx"
+      ]
+    }
+  ],
+  "jsx": [
+    {
+      "repo": "facebook/react",
+      "sha": "b8346a23d1f3d2d9343c87efcae3bd9421cd3047",
+      "paths": [
+        "fixtures/art/VectorWidget.js",
+        "fixtures/concurrent/time-slicing/src/Charts.js",
+        "fixtures/concurrent/time-slicing/src/Clock.js",
+        "fixtures/concurrent/time-slicing/src/index.js",
+        "fixtures/dom/src/components/Header.js",
+        "fixtures/dom/src/components/TestCase.js",
+        "fixtures/dom/src/components/fixtures/error-handling/index.js",
+        "fixtures/dom/src/components/fixtures/form-actions/index.js",
+        "fixtures/dom/src/components/fixtures/fragment-refs/EventDispatchCase.js",
+        "fixtures/dom/src/components/fixtures/fragment-refs/ScrollIntoViewCase.js",
+        "fixtures/dom/src/components/fixtures/home.js",
+        "fixtures/dom/src/components/fixtures/number-inputs/index.js",
+        "fixtures/dom/src/components/fixtures/selects/index.js",
+        "fixtures/dom/src/components/fixtures/suspense/index.js",
+        "fixtures/dom/src/components/fixtures/text-inputs/index.js",
+        "fixtures/fiber-debugger/src/App.js",
+        "fixtures/fiber-debugger/src/Fibers.js",
+        "fixtures/fizz/src/BigComponent.js"
+      ]
+    },
+    {
+      "repo": "mui/material-ui",
+      "sha": "6d0b8d0f2f8817fb6f02bb69c76dd8ade017357c",
+      "paths": [
+        "docs/data/material/getting-started/templates/blog/components/AppAppBar.js",
+        "docs/data/material/getting-started/templates/blog/components/Footer.js",
+        "docs/data/material/getting-started/templates/blog/components/Latest.js",
+        "docs/data/material/getting-started/templates/checkout/components/AddressForm.js",
+        "docs/data/material/getting-started/templates/checkout/components/PaymentForm.js",
+        "docs/data/material/getting-started/templates/checkout/components/Review.js",
+        "docs/data/material/getting-started/templates/dashboard/components/ChartUserByCountry.js",
+        "docs/data/material/getting-started/templates/dashboard/components/CustomizedTreeView.js",
+        "docs/data/material/getting-started/templates/dashboard/components/MainGrid.js",
+        "docs/data/material/getting-started/templates/dashboard/components/SelectContent.js",
+        "docs/data/material/getting-started/templates/dashboard/components/SessionsChart.js",
+        "docs/data/material/getting-started/templates/dashboard/components/StatCard.js",
+        "docs/data/material/getting-started/templates/marketing-page/components/FAQ.js",
+        "docs/data/material/getting-started/templates/marketing-page/components/Features.js",
+        "docs/data/material/getting-started/templates/marketing-page/components/Hero.js",
+        "docs/data/material/getting-started/templates/marketing-page/components/Pricing.js",
+        "docs/data/material/getting-started/templates/marketing-page/components/Testimonials.js"
+      ]
+    }
   ]
 }
