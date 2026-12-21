@@ -1,0 +1,18 @@
+    proc add {name {count 1} args} {
+    name:parameter  count:parameter  args:parameter
+        log_event added $name; notify_watchers $name
+    log_event:function  notify_watchers:function
+            puts [format "%-10s %3d" $name $count]
+    format:function
+            if {$count > 10 && round(sqrt($count)) > 3} {
+    round:function  sqrt:function
+                highlight $name
+    highlight:function
+                dim $name
+    dim:function
+proc log_event {kind what} {
+    kind:parameter  what:parameter
+catch { risky_call } err
+    risky_call:function
+    process_next
+    process_next:function

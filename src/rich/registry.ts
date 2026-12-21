@@ -32,6 +32,7 @@ import { rust } from "./rust";
 import { scala } from "./scala";
 import { sql } from "./sql";
 import { swift } from "./swift";
+import { tcl } from "./tcl";
 
 export const REFINERS: Record<string, Refiner> = {
   arduino,
@@ -76,4 +77,5 @@ export const REFINERS: Record<string, Refiner> = {
   gdscript,
   perl,
   matlab,
+  tcl,
 };
