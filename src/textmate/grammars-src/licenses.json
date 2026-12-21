@@ -158,5 +158,61 @@
       "Latte documentation: https://latte.nette.org/en/syntax, https://latte.nette.org/en/tags, https://latte.nette.org/en/filters",
       "Opal's Prism-based grammar: src/languages/latte.ts"
     ]
+  },
+  "arff": {
+    "source": "src/textmate/grammars-src/arff.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "ARFF documentation: https://waikato.github.io/weka-wiki/formats_and_processing/arff_stable/, https://waikato.github.io/weka-wiki/formats_and_processing/arff_developer/",
+      "Opal's Prism-based grammar: src/languages/arff.ts"
+    ]
+  },
+  "asmatmel": {
+    "source": "src/textmate/grammars-src/asmatmel.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "Microchip AVR Assembler user guide: https://ww1.microchip.com/downloads/en/DeviceDoc/40001917A.pdf",
+      "AVR Instruction Set Manual: https://ww1.microchip.com/downloads/en/DeviceDoc/AVR-InstructionSet-Manual-DS40002198.pdf",
+      "Opal's Prism-based grammar: src/languages/asmatmel.ts"
+    ]
+  },
+  "chaiscript": {
+    "source": "src/textmate/grammars-src/chaiscript.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "ChaiScript documentation: https://chaiscript.com/, https://github.com/ChaiScript/ChaiScript/blob/develop/cheatsheet.md, https://codedocs.xyz/ChaiScript/ChaiScript/LangStandardLibraryRef.html",
+      "Opal's Prism-based grammar: src/languages/chaiscript.ts"
+    ]
+  },
+  "jexl": {
+    "source": "src/textmate/grammars-src/jexl.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "Jexl documentation: https://github.com/TomFrost/Jexl#readme",
+      "Opal's Prism-based grammar: src/languages/jexl.ts"
+    ]
+  },
+  "keepalived": {
+    "source": "src/textmate/grammars-src/keepalived.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "keepalived.conf(5): https://keepalived.org/manpage.html, https://www.keepalived.org/doc/configuration_synopsis.html",
+      "Opal's Prism-based grammar: src/languages/keepalived.ts (its keyword and constant lists)"
+    ]
   }
 }

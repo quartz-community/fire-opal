@@ -1,0 +1,33 @@
+// Shapes, written for Opal's tests
+class Rectangle {
+  attr height
+  attr width
+  def Rectangle(h, w) { this.height = h; this.width = w }
+  def area() { this.height * this.width }
+}
+
+def Rectangle::describe() {
+  return "Rectangle ${this.width}x${this.height} (area ${this.area()})"
+}
+
+def scale(Rectangle r, double factor) : factor > 0 {
+  return Rectangle(r.height * factor, r.width * factor)
+}
+
+var shapes = [Rectangle(2, 3), Rectangle(4.5f, 1.0e2)]
+auto total = 0
+global count := 0
+for (var i = 0; i < shapes.size(); ++i) {
+  total += shapes[i].area()
+}
+for (s : shapes) { print(s.describe()) }
+var doubled = map(shapes, fun(s) { scale(s, 2.0) })
+var big = filter([1..10], fun[total](x) { x * x > total })
+if (total != Infinity && !(total == NaN)) {
+  puts("total: " + to_string(total) + '\n')
+} else {
+  throw("bad total")
+}
+try { eval("1 / 0") } catch (e) { print(e.what()) } finally { count = 1 }
+var add = `+`
+/* the end */

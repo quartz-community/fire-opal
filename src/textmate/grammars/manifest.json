@@ -4872,5 +4872,55 @@
   "regexes": 34,
   "bytes": 12103,
   "gzip": 2228
+ },
+ "arff": {
+  "scope": "source.arff",
+  "display": "ARFF",
+  "bundled": true,
+  "own": true,
+  "rules": 24,
+  "regexes": 20,
+  "bytes": 6258,
+  "gzip": 1414
+ },
+ "asmatmel": {
+  "scope": "source.asm.avr",
+  "display": "AVR Assembly (Atmel)",
+  "bundled": true,
+  "own": true,
+  "rules": 35,
+  "regexes": 26,
+  "bytes": 10661,
+  "gzip": 2636
+ },
+ "chaiscript": {
+  "scope": "source.chaiscript",
+  "display": "ChaiScript",
+  "bundled": true,
+  "own": true,
+  "rules": 41,
+  "regexes": 35,
+  "bytes": 12455,
+  "gzip": 2537
+ },
+ "jexl": {
+  "scope": "source.jexl",
+  "display": "Jexl",
+  "bundled": true,
+  "own": true,
+  "rules": 24,
+  "regexes": 19,
+  "bytes": 6454,
+  "gzip": 1334
+ },
+ "keepalived": {
+  "scope": "source.keepalived",
+  "display": "Keepalived",
+  "bundled": true,
+  "own": true,
+  "rules": 18,
+  "regexes": 17,
+  "bytes": 11635,
+  "gzip": 3341
  }
 }

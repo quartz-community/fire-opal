@@ -1,0 +1,364 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "chaiscript",
+  "displayName": "ChaiScript",
+  "scopeName": "source.chaiscript",
+  "comment": "Opal's own ChaiScript grammar (MIT, Opal contributors): comments, strings with ${…} interpolation and escapes, character literals, numbers (with suffixes, hex, binary), keywords, def functions and Class::methods with parameters (typed or not) and guards, class declarations with attr members, var/auto/global declarations, fun lambdas, this, booleans, Infinity and NaN, built-in functions and types of the standard library, operators (:=, .., backtick operator names), calls and members. Written from ChaiScript's documentation (https://chaiscript.com/, https://github.com/ChaiScript/ChaiScript/blob/develop/cheatsheet.md, https://codedocs.xyz/ChaiScript/ChaiScript/LangStandardLibraryRef.html) and Opal's Prism-based grammar (src/languages/chaiscript.ts).",
+  "patterns": [
+    {
+      "include": "#statements"
+    }
+  ],
+  "repository": {
+    "statements": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#class"
+        },
+        {
+          "include": "#def"
+        },
+        {
+          "include": "#attr"
+        },
+        {
+          "include": "#declaration"
+        },
+        {
+          "include": "#lambda"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "comment": {
+      "patterns": [
+        {
+          "match": "(//).*$",
+          "name": "comment.line.double-slash.chaiscript",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.chaiscript"
+            }
+          }
+        },
+        {
+          "begin": "/\\*",
+          "end": "\\*/",
+          "captures": {
+            "0": {
+              "name": "punctuation.definition.comment.chaiscript"
+            }
+          },
+          "name": "comment.block.chaiscript"
+        },
+        {
+          "match": "\\A(#!).*$",
+          "name": "comment.line.shebang.chaiscript",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.chaiscript"
+            }
+          }
+        }
+      ]
+    },
+    "class": {
+      "match": "\\b(class)\\s+([A-Za-z_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.class.chaiscript"
+        },
+        "2": {
+          "name": "entity.name.type.class.chaiscript"
+        }
+      }
+    },
+    "def": {
+      "begin": "\\b(def)\\s+(?:([A-Za-z_]\\w*)(::))?([A-Za-z_]\\w*|`[^`\\r\\n]+`)\\s*(\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.function.chaiscript"
+        },
+        "2": {
+          "name": "entity.name.type.class.chaiscript"
+        },
+        "3": {
+          "name": "punctuation.separator.namespace.chaiscript"
+        },
+        "4": {
+          "name": "entity.name.function.chaiscript"
+        },
+        "5": {
+          "name": "punctuation.definition.parameters.begin.chaiscript"
+        }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.parameters.end.chaiscript"
+        }
+      },
+      "name": "meta.function.chaiscript",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#parameter"
+        }
+      ]
+    },
+    "parameter": {
+      "patterns": [
+        {
+          "match": "\\b([A-Za-z_]\\w*)\\s+([A-Za-z_]\\w*)\\b",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.chaiscript"
+            },
+            "2": {
+              "name": "variable.parameter.chaiscript"
+            }
+          }
+        },
+        {
+          "match": "\\b[A-Za-z_]\\w*\\b",
+          "name": "variable.parameter.chaiscript"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.parameter.chaiscript"
+        }
+      ]
+    },
+    "attr": {
+      "match": "\\b(attr)\\s+(?:([A-Za-z_]\\w*)(::))?([A-Za-z_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.attr.chaiscript"
+        },
+        "2": {
+          "name": "entity.name.type.class.chaiscript"
+        },
+        "3": {
+          "name": "punctuation.separator.namespace.chaiscript"
+        },
+        "4": {
+          "name": "variable.other.member.chaiscript"
+        }
+      }
+    },
+    "declaration": {
+      "match": "\\b(var|auto|global)\\b(?:\\s+(&)?([A-Za-z_]\\w*))?",
+      "captures": {
+        "1": {
+          "name": "storage.type.chaiscript"
+        },
+        "2": {
+          "name": "storage.modifier.reference.chaiscript"
+        },
+        "3": {
+          "name": "variable.other.chaiscript"
+        }
+      }
+    },
+    "lambda": {
+      "begin": "\\b(fun)\\s*(?:(\\[)([^\\]\\r\\n]*)(\\]))?\\s*(\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.function.lambda.chaiscript"
+        },
+        "2": {
+          "name": "punctuation.definition.capture.begin.chaiscript"
+        },
+        "3": {
+          "patterns": [
+            {
+              "match": "\\w+",
+              "name": "variable.other.capture.chaiscript"
+            }
+          ]
+        },
+        "4": {
+          "name": "punctuation.definition.capture.end.chaiscript"
+        },
+        "5": {
+          "name": "punctuation.definition.parameters.begin.chaiscript"
+        }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.parameters.end.chaiscript"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#parameter"
+        }
+      ]
+    },
+    "expression": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "match": "(')((?:\\\\.|[^'\\\\\\r\\n])*)(')",
+          "name": "string.quoted.single.chaiscript",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.chaiscript"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "match": "\\\\.",
+                  "name": "constant.character.escape.chaiscript"
+                }
+              ]
+            },
+            "3": {
+              "name": "punctuation.definition.string.end.chaiscript"
+            }
+          }
+        },
+        {
+          "match": "\\b(?:continue|default|finally|return|switch|break|catch|throw|while|case|else|for|try|if)\\b",
+          "name": "keyword.control.chaiscript"
+        },
+        {
+          "match": "\\b(?:class|def|attr|var|auto|global|fun)\\b",
+          "name": "storage.type.chaiscript"
+        },
+        {
+          "match": "\\bthis\\b",
+          "name": "variable.language.this.chaiscript"
+        },
+        {
+          "match": "\\b(?:true|false)\\b",
+          "name": "constant.language.boolean.chaiscript"
+        },
+        {
+          "match": "\\b(?:Infinity|NaN)\\b",
+          "name": "constant.language.chaiscript"
+        },
+        {
+          "match": "(?i)\\b(?:0x[\\da-f]+|0b[01]+|(?:\\d+\\.?\\d*|\\.\\d+)(?:e[-+]?\\d+)?)(?:[fu]|ul?l?|l{1,2}u?)?\\b",
+          "name": "constant.numeric.chaiscript"
+        },
+        {
+          "match": "(\\.)\\s*([A-Za-z_]\\w*)(?=\\s*\\()",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.chaiscript"
+            },
+            "2": {
+              "name": "entity.name.function.member.chaiscript"
+            }
+          }
+        },
+        {
+          "match": "(\\.)\\s*([A-Za-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.chaiscript"
+            },
+            "2": {
+              "name": "variable.other.member.chaiscript"
+            }
+          }
+        },
+        {
+          "match": "\\b(?:get_contained_functions|get_param_types|Dynamic_Object|generate_range|call_exists|dump_object|dump_system|drop_while|push_front|take_while|trim_start|type_match|eval_file|get_arity|get_guard|has_guard|insert_at|pop_front|push_back|to_double|to_string|type_name|Function|erase_at|for_each|pop_back|to_float|trim_end|zip_with|collate|is_type|product|reverse|to_char|to_long|Object|Vector|concat|double|filter|reduce|size_t|string|substr|to_int|clear|clone|empty|float|foldl|front|print|range|throw|Pair|back|bind|bool|call|char|drop|eval|even|find|join|long|puts|size|take|trim|type|Map|int|map|max|min|odd|sum|use|zip)\\b(?=\\s*\\()",
+          "name": "support.function.chaiscript"
+        },
+        {
+          "match": "\\b[A-Za-z_]\\w*(?=\\s*\\()",
+          "name": "entity.name.function.call.chaiscript"
+        },
+        {
+          "match": "`[^`\\r\\n]{1,4}`",
+          "name": "entity.name.function.operator.chaiscript"
+        },
+        {
+          "match": "\\.\\.|:=|>>=?|<<=?|\\|\\||&&|::|--|\\+\\+|[=!<>+\\-*/%|&^]=?|[?~:]",
+          "name": "keyword.operator.chaiscript"
+        },
+        {
+          "match": "[{}]",
+          "name": "punctuation.section.block.chaiscript"
+        },
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.chaiscript"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.section.brackets.chaiscript"
+        },
+        {
+          "match": "[;,]",
+          "name": "punctuation.separator.chaiscript"
+        },
+        {
+          "match": "\\b[A-Za-z_]\\w*\\b",
+          "name": "variable.other.chaiscript"
+        }
+      ]
+    },
+    "string": {
+      "begin": "\"",
+      "end": "\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.chaiscript"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.chaiscript"
+        }
+      },
+      "name": "string.quoted.double.chaiscript",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.chaiscript"
+        },
+        {
+          "begin": "\\$\\{",
+          "end": "\\}",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.interpolation.begin.chaiscript"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.interpolation.end.chaiscript"
+            }
+          },
+          "name": "meta.interpolation.chaiscript",
+          "contentName": "source.chaiscript.embedded",
+          "patterns": [
+            {
+              "include": "#expression"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

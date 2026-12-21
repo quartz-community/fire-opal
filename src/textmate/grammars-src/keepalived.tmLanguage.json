@@ -1,0 +1,188 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "keepalived",
+  "displayName": "Keepalived",
+  "scopeName": "source.keepalived",
+  "comment": "Opal's own grammar for keepalived.conf (MIT, Opal contributors): # and ! comments, blocks, the keywords of keepalived.conf(5) (each line's first word), named blocks (vrrp_instance NAME, vrrp_script NAME, …), @ and @^ conditional configuration, $VARIABLE definitions and ${VARIABLE} uses, include, values: IPv4 and IPv6 addresses with prefixes, paths, e-mail addresses, the constants (MASTER, BACKUP, NAT, DR, TCP, schedulers, …), booleans, numbers, strings. Written from the keepalived.conf(5) manual page (https://keepalived.org/manpage.html, https://www.keepalived.org/doc/configuration_synopsis.html) and Opal's Prism-based grammar (src/languages/keepalived.ts, whose keyword and constant lists this uses).",
+  "patterns": [
+    {
+      "include": "#statements"
+    }
+  ],
+  "repository": {
+    "statements": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#block"
+        },
+        {
+          "include": "#close"
+        },
+        {
+          "include": "#definition"
+        },
+        {
+          "include": "#statement"
+        }
+      ]
+    },
+    "comment": {
+      "match": "(?<![^\\s{}])([#!]).*$",
+      "name": "comment.line.keepalived",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.keepalived"
+        }
+      }
+    },
+    "block": {
+      "begin": "\\{",
+      "end": "\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.block.begin.keepalived"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.block.end.keepalived"
+        }
+      },
+      "name": "meta.block.keepalived",
+      "patterns": [
+        {
+          "include": "#statements"
+        }
+      ]
+    },
+    "close": {
+      "match": "\\}",
+      "name": "punctuation.section.block.end.keepalived"
+    },
+    "definition": {
+      "begin": "^[ \\t]*(?:(@\\^?[\\w-]+)[ \\t]+)?(\\$)([A-Za-z_]\\w*)[ \\t]*(=)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.conditional.keepalived"
+        },
+        "2": {
+          "name": "punctuation.definition.variable.keepalived"
+        },
+        "3": {
+          "name": "variable.other.definition.keepalived"
+        },
+        "4": {
+          "name": "keyword.operator.assignment.keepalived"
+        }
+      },
+      "end": "$",
+      "name": "meta.definition.keepalived",
+      "patterns": [
+        {
+          "include": "#values"
+        }
+      ]
+    },
+    "statement": {
+      "begin": "^[ \\t]*(?=[^\\s{}#!])(?:(@\\^?[\\w-]+)[ \\t]+)?(?:(include)\\b|\\b(vrrp_netlink_monitor_rcv_bufs_force|lvs_netlink_monitor_rcv_bufs_force|vrrp_garp_master_refresh_repeat|vrrp_netlink_cmd_rcv_bufs_force|lvs_netlink_cmd_rcv_bufs_force|process_monitor_rcv_bufs_force|vrrp_netlink_monitor_rcv_bufs|lvs_netlink_monitor_rcv_bufs|vrrp_higher_prio_send_advert|vrrp_notify_priority_changes|vrrp_garp_lower_prio_repeat|garp_master_refresh_repeat|notify_master_rx_lower_pri|sync_group_tracking_weight|virtual_ipaddress_excluded|vrrp_garp_lower_prio_delay|vrrp_lower_prio_no_advert|vrrp_netlink_cmd_rcv_bufs|checker_log_all_failures|lvs_netlink_cmd_rcv_bufs|process_monitor_rcv_bufs|vrrp_garp_master_refresh|vrrp_skip_check_adv_addr|higher_prio_send_advert|min_auto_priority_delay|notification_email_from|notify_priority_changes|persistence_granularity|shutdown_script_timeout|sorry_server_lvs_method|vrrp_garp_master_repeat|vrrp_notify_fifo_script|vrrp_rx_bufs_multiplier|enable_script_security|garp_lower_prio_repeat|lvs_notify_fifo_script|startup_script_timeout|vrrp_check_unicast_src|vrrp_garp_master_delay|checker_rlimit_rttime|garp_lower_prio_delay|namespace_with_ipsets|checker_cpu_affinity|linkbeat_use_polling|lower_prio_no_advert|old_unicast_checksum|smtp_connect_timeout|sorry_server_inhibit|virtual_server_group|checker_rt_priority|enable_snmp_checker|garp_master_refresh|linkbeat_interfaces|persistence_timeout|promote_secondaries|skip_check_adv_addr|vrrp_rx_bufs_policy|delay_before_retry|dont_track_primary|dynamic_interfaces|garp_master_repeat|inhibit_on_failure|kernel_rx_buf_size|net_namespace_ipvs|notification_email|notify_fifo_script|persistence_engine|smtp_alert_checker|vrrp_garp_interval|vrrp_rlimit_rttime|vrrp_startup_delay|vrrp_track_process|bfd_rlimit_rttime|check_unicast_src|dbus_service_name|default_interface|enable_snmp_rfcv2|enable_snmp_rfcv3|garp_master_delay|ipvs_process_name|log_unknown_vrids|max_auto_priority|nftables_counters|nftables_priority|no_checker_emails|virtual_ipaddress|virtual_router_id|vrrp_cpu_affinity|vrrp_gna_interval|vrrp_mcast_group4|vrrp_mcast_group6|vrrp_process_name|bfd_cpu_affinity|bfd_process_name|checker_priority|enable_snmp_vrrp|log_all_failures|lvs_flush_onstop|nftables_ifindex|regex_max_offset|regex_min_offset|reload_time_file|rs_init_notifies|static_ipaddress|vrrp_notify_fifo|vrrp_rt_priority|bfd_rt_priority|checker_no_swap|child_wait_time|connect_timeout|enable_snmp_rfc|global_tracking|lvs_notify_fifo|lvs_sync_daemon|no_email_faults|proxy_arp_pvlan|shutdown_script|smtp_alert_vrrp|terminate_delay|track_interface|vrrp_sync_group|authentication|notify_deleted|regex_no_match|smtp_helo_name|startup_script|unicast_src_ip|virtual_routes|virtual_server|vmac_xmit_base|fast_recovery|garp_interval|http_protocol|net_namespace|notify_backup|notify_master|preempt_delay|process_names|regex_options|reload_repeat|require_reply|static_routes|track_process|virtual_rules|vrrp_instance|vrrp_iptables|vrrp_min_garp|vrrp_priority|bfd_instance|bfd_priority|connect_port|enable_traps|full_command|gna_interval|mcast_src_ip|misc_dynamic|misc_timeout|notify_fault|process_name|sorry_server|static_rules|track_script|track_src_ip|unicast_peer|vrrp_no_swap|vrrp_version|bfd_no_swap|certificate|enable_dbus|global_defs|mh-fallback|native_ipv6|neighbor_ip|notify_down|notify_fifo|notify_stop|param_match|quorum_down|random_seed|real_server|regex_stack|script_user|sh-fallback|smtp_server|snmp_socket|status_code|strict_mode|track_group|unicast_ttl|use_pid_dir|virtualhost|vrrp_ipsets|vrrp_script|vrrp_strict|FILE_CHECK|MISC_CHECK|PING_CHECK|SMTP_CHECK|advert_int|connect_ip|delay_loop|enable_sni|fork_delay|garp_group|ha_suspend|hysteresis|interfaces|lthreshold|lvs_method|multiplier|quorum_max|smtp_alert|track_file|use_ipvlan|uthreshold|BFD_CHECK|DNS_CHECK|TCP_CHECK|UDP_CHECK|auth_pass|auth_type|bind_port|helo_name|init_fail|init_file|interface|ip_family|lvs_flush|lvs_sched|misc_path|no_accept|nopreempt|notify_up|proxy_arp|quorum_up|router_id|source_ip|track_bfd|HTTP_GET|hoplimit|instance|interval|max_hops|nftables|password|priority|protocol|use_vmac|SCRIPTS|SSL_GET|bind_if|checker|dynamic|idle_tx|include|mh-port|passive|preempt|process|sh-port|timeout|version|accept|bindto|digest|flag-1|flag-2|flag-3|fwmark|hashed|min_rx|min_tx|notify|quorum|script|warmup|weight|alpha|debug|delay|group|omega|regex|retry|start|state|umask|NAME|fall|file|name|path|rise|step|type|user|val1|val2|val3|vrrp|SSL|end|key|ops|ttl|url|ca)\\b(?![.-])(?:(?<=vrrp_instance|vrrp_sync_group|vrrp_script|vrrp_track_file|vrrp_track_process|virtual_server_group|bfd_instance|track_process)[ \\t]+([^\\s{#!]+))?)?",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.conditional.keepalived"
+        },
+        "2": {
+          "name": "keyword.control.import.keepalived"
+        },
+        "3": {
+          "name": "keyword.other.directive.keepalived"
+        },
+        "4": {
+          "name": "entity.name.section.keepalived"
+        }
+      },
+      "end": "$|(?=[{}])",
+      "name": "meta.statement.keepalived",
+      "patterns": [
+        {
+          "include": "#values"
+        }
+      ]
+    },
+    "values": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "match": "(\")((?:\\\\.|[^\"\\\\])*)(\")",
+          "name": "string.quoted.double.keepalived",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.keepalived"
+            },
+            "3": {
+              "name": "punctuation.definition.string.end.keepalived"
+            }
+          }
+        },
+        {
+          "match": "(')((?:\\\\.|[^'\\\\])*)(')",
+          "name": "string.quoted.single.keepalived",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.keepalived"
+            },
+            "3": {
+              "name": "punctuation.definition.string.end.keepalived"
+            }
+          }
+        },
+        {
+          "match": "(?<![\\w.:-])(?:(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(?:\\.(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)){3}|(?i:(?=[\\da-f]*:[\\da-f]*:)[\\da-f:]{2,39}))(?:/\\d{1,3})?(?![\\w.:-])",
+          "name": "constant.numeric.ip-address.keepalived"
+        },
+        {
+          "match": "(?<![\\w.-])[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+",
+          "name": "string.unquoted.email.keepalived"
+        },
+        {
+          "match": "(?<![^\\s=])(?:/[^\\s{}#!]*|[A-Za-z]:\\\\[^\\s{}]*)",
+          "name": "string.unquoted.path.keepalived"
+        },
+        {
+          "match": "(\\$)(\\{)?\\w+(\\})?",
+          "name": "variable.other.keepalived",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.keepalived"
+            },
+            "2": {
+              "name": "punctuation.definition.variable.begin.keepalived"
+            },
+            "3": {
+              "name": "punctuation.definition.variable.end.keepalived"
+            }
+          }
+        },
+        {
+          "match": "\\b(?:BACKUP|MASTER|CNAME|lblcr|AAAA|PASS|SCTP|lblc|NAT|SOA|TCP|TUN|TXT|UDP|ovf|sed|wlc|wrr|AH|DR|MX|NS|dh|fo|lc|mh|nq|rr|sh|A)\\b",
+          "name": "constant.language.keepalived"
+        },
+        {
+          "match": "\\b(?:true|false|yes|no|on|off)\\b",
+          "name": "constant.language.boolean.keepalived"
+        },
+        {
+          "match": "(?<![\\w.-])-?\\d+(?:\\.\\d+)*(?![\\w.])",
+          "name": "constant.numeric.keepalived"
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.keepalived"
+        }
+      ]
+    }
+  }
+}

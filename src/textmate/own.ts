@@ -5,7 +5,10 @@
 // (a template language over HTML) lists them: they're registered with it.
 import { Emitter, type ScopedToken } from "./emit";
 import { Registry, tokenize, type GrammarData } from "./engine";
+import arff from "./grammars/arff";
+import asmatmel from "./grammars/asmatmel";
 import aspnet from "./grammars/aspnet";
+import chaiscript from "./grammars/chaiscript";
 import csharp from "./grammars/csharp";
 import css from "./grammars/css";
 import csp from "./grammars/csp";
@@ -17,7 +20,9 @@ import java from "./grammars/java";
 import javadoc from "./grammars/javadoc";
 import javascript from "./grammars/javascript";
 import javastacktrace from "./grammars/javastacktrace";
+import jexl from "./grammars/jexl";
 import jsstacktrace from "./grammars/jsstacktrace";
+import keepalived from "./grammars/keepalived";
 import latte from "./grammars/latte";
 import phpdoc from "./grammars/phpdoc";
 import t4vb from "./grammars/t4-vb";
@@ -47,6 +52,11 @@ for (const [names, entry] of [
   [["aspnet"], own(aspnet, html, css, javascript, csharp)],
   [["t4-vb"], own(t4vb, vb)],
   [["latte"], own(latte, html, css, javascript)],
+  [["arff"], own(arff)],
+  [["asmatmel"], own(asmatmel)],
+  [["chaiscript"], own(chaiscript)],
+  [["jexl"], own(jexl)],
+  [["keepalived"], own(keepalived)],
 ] as const)
   for (const name of names) OWN[name] = entry;
 
