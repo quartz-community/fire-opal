@@ -294,16 +294,18 @@ In JavaScript and TypeScript, capitalised names outside types (a class used as a
 namespace) stay as Obsidian has them.
 They are found in one linear pass over the tokens with a stack of brackets (parameters, object
 literal, class or interface body, type). What they add to the exact tokens' time, warm, on a
-~200 KB block of each language (`npx tsx scripts/rich-bench.ts`; the most where the exact
-tokenizing is fastest, 7–15 ms for C, Dart, Python, Lua and Scala against 43–64 ms for
-JavaScript and TypeScript):
+~200 KB block of each language (`npx tsx scripts/rich-bench.ts`, parameters' uses included; the
+most where the exact tokenizing is fastest, 7–13 ms for C, Python, Lua, Dart, Go, Ruby and Swift
+against 49–64 ms for JavaScript and TypeScript, so a few milliseconds per 200 KB either way):
 
-| Rich tokens add | Languages                                            |
-| --------------- | ---------------------------------------------------- |
-| under 10%       | JavaScript 9%, JSX 8%, Java 7%, Kotlin 8%, PHP 2%    |
-| 10–20%          | TypeScript 14%, TSX 10%, C# 10%, Swift 17%, Rust 17% |
-| 20–30%          | Go 22%, Lua 26%, Ruby 20%, C++ 21%                   |
-| 30–45%          | C 41%, Dart 34%, Python 37%, Scala 41%               |
+| Rich tokens add | Languages                                                                  |
+| --------------- | -------------------------------------------------------------------------- |
+| under 10%       | TypeScript 7%, TSX 8%, PHP 2%                                              |
+| 10–20%          | JavaScript 13%, JSX 10%, Java 10%, C# 14%, Kotlin 11%, Scala 15%, Rust 18% |
+| 20–30%          | Ruby 24%, C++ 25%, Go 30%, Swift 30%                                       |
+| 30–45%          | Lua 34%, Python 38%, Dart 39%, C 42%                                       |
+
+All 18 languages in one process, as in a site build (`--mixed`): 20%.
 
 ## Speed
 
