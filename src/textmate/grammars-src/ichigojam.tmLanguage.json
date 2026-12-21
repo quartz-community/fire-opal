@@ -1,0 +1,153 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "ichigojam",
+  "displayName": "IchigoJam BASIC",
+  "scopeName": "source.ichigojam",
+  "comment": "Opal's own grammar for IchigoJam BASIC (MIT, Opal contributors): line numbers, ' and REM comments, strings, numbers (decimal, #hex, `binary), control keywords (IF/THEN/ELSE, FOR/TO/STEP/NEXT, GOTO/GOSUB/RETURN, END, …), commands (PRINT, LED, WAIT, CLS, LOCATE, …), functions (ABS, BTN, INKEY, PEEK, RND, …), @labels, operators (AND, OR, NOT and symbols), punctuation. Case-insensitive. Written from the IchigoJam command reference (https://ichigojam.net/IchigoJam-en.html) and Opal's Prism-based grammar (src/languages/ichigojam.ts).",
+  "patterns": [
+    {
+      "include": "#line-number"
+    },
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#keyword"
+    },
+    {
+      "include": "#function"
+    },
+    {
+      "include": "#label"
+    },
+    {
+      "include": "#operator"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "line-number": {
+      "match": "^[ \\t]*(\\d+)(?=[ \\t]|$)",
+      "captures": {
+        "1": {
+          "name": "constant.numeric.line-number.ichigojam"
+        }
+      }
+    },
+    "comment": {
+      "patterns": [
+        {
+          "match": "(?<!\\w)(')[^\\r\\n]*",
+          "name": "comment.line.quote.ichigojam",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.ichigojam"
+            }
+          }
+        },
+        {
+          "match": "(?i)(?<![A-Za-z])(REM)[^\\r\\n]*",
+          "name": "comment.line.rem.ichigojam",
+          "captures": {
+            "1": {
+              "name": "keyword.other.rem.ichigojam"
+            }
+          }
+        }
+      ]
+    },
+    "string": {
+      "match": "(\")(?:\"\"|[^\"\\r\\n])*(\")",
+      "name": "string.quoted.double.ichigojam",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.string.begin.ichigojam"
+        },
+        "2": {
+          "name": "punctuation.definition.string.end.ichigojam"
+        }
+      }
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "(?i)(?<!\\w)#[0-9a-f]+",
+          "name": "constant.numeric.hex.ichigojam"
+        },
+        {
+          "match": "(?<!\\w)`[01]+",
+          "name": "constant.numeric.binary.ichigojam"
+        },
+        {
+          "match": "(?i)(?:\\b\\d+(?:\\.\\d*)?|(?<!\\w)\\.\\d+)(?:e[-+]?\\d+)?",
+          "name": "constant.numeric.ichigojam"
+        }
+      ]
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(?:return|gosub|cont|else|goto|next|step|stop|then|end|for|gsb|rtn|run|if|to)(?:\\$|\\b)",
+          "name": "keyword.control.ichigojam"
+        },
+        {
+          "match": "(?i)\\b(?:locate|scroll|clear|files|input|print|renum|reset|right|sleep|tempo|video|beep|case|copy|file|list|load|lrun|play|poke|save|srnd|uart|wait|bps|clk|clo|clp|cls|clt|clv|kbd|led|let|new|out|pwm|sub)(?:\\$|\\b)",
+          "name": "keyword.other.command.ichigojam"
+        }
+      ]
+    },
+    "function": {
+      "match": "(?i)\\b(?:inkey|sound|vpeek|free|help|i2cr|i2cw|line|peek|tick|abs|ana|asc|bin|btn|chr|dec|end|hex|len|rnd|scr|str|usr|ver|zer|in)(?:\\$|\\b)",
+      "name": "support.function.ichigojam"
+    },
+    "label": {
+      "match": "(?<!\\w)(@)\\w+",
+      "name": "entity.name.label.ichigojam",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.label.ichigojam"
+        }
+      }
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(?:and|or|not)\\b",
+          "name": "keyword.operator.logical.ichigojam"
+        },
+        {
+          "match": "<[=>]?|>=?|\\|\\||&&|[-+*/=|&^~!%]",
+          "name": "keyword.operator.ichigojam"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "[,;]",
+          "name": "punctuation.separator.ichigojam"
+        },
+        {
+          "match": ":",
+          "name": "punctuation.separator.statement.ichigojam"
+        },
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.ichigojam"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.section.brackets.ichigojam"
+        }
+      ]
+    }
+  }
+}

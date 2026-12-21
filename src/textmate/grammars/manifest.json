@@ -4671,5 +4671,401 @@
   "regexes": 79,
   "bytes": 25494,
   "gzip": 4527
+ },
+ "arff": {
+  "scope": "source.arff",
+  "display": "ARFF",
+  "bundled": true,
+  "source": "opal",
+  "rules": 24,
+  "regexes": 20,
+  "bytes": 6440,
+  "gzip": 1516
+ },
+ "asmatmel": {
+  "scope": "source.asm.avr",
+  "display": "AVR Assembly (Atmel)",
+  "bundled": true,
+  "source": "opal",
+  "rules": 35,
+  "regexes": 26,
+  "bytes": 12143,
+  "gzip": 2848
+ },
+ "aspnet": {
+  "scope": "text.html.aspnet",
+  "display": "ASP.NET",
+  "embedded": [
+   "csharp",
+   "html"
+  ],
+  "includes": [
+   "source.cs",
+   "text.html.basic"
+  ],
+  "bundled": true,
+  "source": "opal",
+  "rules": 33,
+  "regexes": 28,
+  "bytes": 10921,
+  "gzip": 2338
+ },
+ "birb": {
+  "scope": "source.birb",
+  "display": "Birb",
+  "bundled": true,
+  "source": "opal",
+  "rules": 43,
+  "regexes": 35,
+  "bytes": 10522,
+  "gzip": 1978
+ },
+ "chaiscript": {
+  "scope": "source.chaiscript",
+  "display": "ChaiScript",
+  "bundled": true,
+  "source": "opal",
+  "rules": 41,
+  "regexes": 35,
+  "bytes": 12779,
+  "gzip": 2620
+ },
+ "concurnas": {
+  "scope": "source.concurnas",
+  "display": "Concurnas",
+  "aliases": [
+   "conc"
+  ],
+  "bundled": true,
+  "source": "opal",
+  "rules": 56,
+  "regexes": 46,
+  "bytes": 15994,
+  "gzip": 2875
+ },
+ "csp": {
+  "scope": "source.csp",
+  "display": "Content-Security-Policy",
+  "bundled": true,
+  "source": "opal",
+  "rules": 17,
+  "regexes": 14,
+  "bytes": 11092,
+  "gzip": 2096
+ },
+ "false": {
+  "scope": "source.false",
+  "display": "FALSE",
+  "bundled": true,
+  "source": "opal",
+  "rules": 18,
+  "regexes": 17,
+  "bytes": 3708,
+  "gzip": 976
+ },
+ "git": {
+  "scope": "text.git",
+  "display": "Git",
+  "bundled": true,
+  "source": "opal",
+  "rules": 38,
+  "regexes": 29,
+  "bytes": 10056,
+  "gzip": 2234
+ },
+ "hpkp": {
+  "scope": "source.hpkp",
+  "display": "HTTP Public-Key-Pins",
+  "bundled": true,
+  "source": "opal",
+  "rules": 12,
+  "regexes": 6,
+  "bytes": 2905,
+  "gzip": 1122
+ },
+ "hsts": {
+  "scope": "source.hsts",
+  "display": "HTTP Strict-Transport-Security",
+  "bundled": true,
+  "source": "opal",
+  "rules": 8,
+  "regexes": 4,
+  "bytes": 2241,
+  "gzip": 973
+ },
+ "ichigojam": {
+  "scope": "source.ichigojam",
+  "display": "IchigoJam BASIC",
+  "bundled": true,
+  "source": "opal",
+  "rules": 23,
+  "regexes": 17,
+  "bytes": 7382,
+  "gzip": 1812
+ },
+ "javadoc": {
+  "scope": "text.html.javadoc",
+  "display": "JavaDoc",
+  "embedded": [
+   "java"
+  ],
+  "includes": [
+   "source.java"
+  ],
+  "bundled": true,
+  "source": "opal",
+  "rules": 45,
+  "regexes": 33,
+  "bytes": 12149,
+  "gzip": 2131
+ },
+ "javastacktrace": {
+  "scope": "text.javastacktrace",
+  "display": "Java stack trace",
+  "bundled": true,
+  "source": "opal",
+  "rules": 24,
+  "regexes": 18,
+  "bytes": 6436,
+  "gzip": 1422
+ },
+ "jexl": {
+  "scope": "source.jexl",
+  "display": "Jexl",
+  "bundled": true,
+  "source": "opal",
+  "rules": 24,
+  "regexes": 19,
+  "bytes": 6554,
+  "gzip": 1352
+ },
+ "jsstacktrace": {
+  "scope": "text.jsstacktrace",
+  "display": "JavaScript stack trace",
+  "bundled": true,
+  "source": "opal",
+  "rules": 19,
+  "regexes": 17,
+  "bytes": 6555,
+  "gzip": 1717
+ },
+ "keepalived": {
+  "scope": "source.keepalived",
+  "display": "Keepalived",
+  "bundled": true,
+  "source": "opal",
+  "rules": 18,
+  "regexes": 17,
+  "bytes": 11814,
+  "gzip": 3422
+ },
+ "keyman": {
+  "scope": "source.keyman",
+  "display": "Keyman",
+  "bundled": true,
+  "source": "opal",
+  "rules": 23,
+  "regexes": 18,
+  "bytes": 9055,
+  "gzip": 2087
+ },
+ "kumir": {
+  "scope": "source.kumir",
+  "display": "KuMir",
+  "aliases": [
+   "kum"
+  ],
+  "bundled": true,
+  "source": "opal",
+  "rules": 31,
+  "regexes": 24,
+  "bytes": 46091,
+  "gzip": 2451
+ },
+ "latte": {
+  "scope": "text.html.latte",
+  "display": "Latte",
+  "embedded": [
+   "html"
+  ],
+  "includes": [
+   "text.html.basic"
+  ],
+  "bundled": true,
+  "source": "opal",
+  "rules": 37,
+  "regexes": 34,
+  "bytes": 12270,
+  "gzip": 2275
+ },
+ "mel": {
+  "scope": "source.mel",
+  "display": "MEL",
+  "bundled": true,
+  "source": "opal",
+  "rules": 40,
+  "regexes": 34,
+  "bytes": 9817,
+  "gzip": 2088
+ },
+ "naniscript": {
+  "scope": "source.naniscript",
+  "display": "Naninovel Script",
+  "aliases": [
+   "nani"
+  ],
+  "bundled": true,
+  "source": "opal",
+  "rules": 31,
+  "regexes": 27,
+  "bytes": 8392,
+  "gzip": 1762
+ },
+ "parigp": {
+  "scope": "source.parigp",
+  "display": "PARI/GP",
+  "bundled": true,
+  "source": "opal",
+  "rules": 42,
+  "regexes": 37,
+  "bytes": 11794,
+  "gzip": 2919
+ },
+ "parser": {
+  "scope": "text.html.parser",
+  "display": "Parser3",
+  "embedded": [
+   "html"
+  ],
+  "includes": [
+   "text.html.basic"
+  ],
+  "bundled": true,
+  "source": "opal",
+  "rules": 43,
+  "regexes": 26,
+  "bytes": 10697,
+  "gzip": 2401
+ },
+ "pcaxis": {
+  "scope": "source.pcaxis",
+  "display": "PC-Axis",
+  "aliases": [
+   "px"
+  ],
+  "bundled": true,
+  "source": "opal",
+  "rules": 17,
+  "regexes": 13,
+  "bytes": 4779,
+  "gzip": 1236
+ },
+ "phpdoc": {
+  "scope": "text.html.phpdoc",
+  "display": "PHPDoc",
+  "bundled": true,
+  "source": "opal",
+  "rules": 44,
+  "regexes": 34,
+  "bytes": 13699,
+  "gzip": 2641
+ },
+ "pure": {
+  "scope": "source.pure",
+  "display": "Pure",
+  "embedded": [
+   "c",
+   "cpp",
+   "fortran-free-form"
+  ],
+  "includes": [
+   "source.c",
+   "source.cpp",
+   "source.fortran.free"
+  ],
+  "bundled": true,
+  "source": "opal",
+  "rules": 36,
+  "regexes": 32,
+  "bytes": 15454,
+  "gzip": 3434
+ },
+ "rip": {
+  "scope": "source.rip",
+  "display": "Rip",
+  "bundled": true,
+  "source": "opal",
+  "rules": 33,
+  "regexes": 27,
+  "bytes": 8786,
+  "gzip": 1724
+ },
+ "roboconf": {
+  "scope": "source.roboconf",
+  "display": "Roboconf",
+  "bundled": true,
+  "source": "opal",
+  "rules": 17,
+  "regexes": 14,
+  "bytes": 4276,
+  "gzip": 1158
+ },
+ "t4-vb": {
+  "scope": "text.t4.vb",
+  "display": "T4 (VB)",
+  "embedded": [
+   "vb"
+  ],
+  "includes": [
+   "source.asp.vb.net"
+  ],
+  "bundled": true,
+  "source": "opal",
+  "rules": 13,
+  "regexes": 11,
+  "bytes": 3624,
+  "gzip": 930
+ },
+ "uorazor": {
+  "scope": "source.uorazor",
+  "display": "UO Razor Script",
+  "bundled": true,
+  "source": "opal",
+  "rules": 25,
+  "regexes": 20,
+  "bytes": 8856,
+  "gzip": 2232
+ },
+ "uri": {
+  "scope": "text.uri",
+  "display": "URI",
+  "aliases": [
+   "url"
+  ],
+  "bundled": true,
+  "source": "opal",
+  "rules": 25,
+  "regexes": 12,
+  "bytes": 5246,
+  "gzip": 1311
+ },
+ "xeora": {
+  "scope": "text.html.xeora",
+  "display": "Xeora",
+  "aliases": [
+   "xeoracube"
+  ],
+  "embedded": [
+   "html"
+  ],
+  "includes": [
+   "text.html.basic"
+  ],
+  "bundled": true,
+  "source": "opal",
+  "rules": 24,
+  "regexes": 12,
+  "bytes": 7772,
+  "gzip": 1310
  }
 }

@@ -1,0 +1,15 @@
+TypeError: Cannot read properties of undefined (reading 'map')
+    at renderList (/home/me/app/src/list.js:12:23)
+    at Object.render [as default] (file:///home/me/app/src/view.mjs:40:5)
+    at async Promise.all (index 0)
+    at new Store (/home/me/app/src/store.js:7:11)
+    at http://localhost:3000/static/js/main.chunk.js:1:2345
+    at C:\Users\me\app\index.js:3:1
+    at eval (eval at compile (/home/me/app/src/tpl.js:9:10), <anonymous>:1:1)
+    at Module._compile (node:internal/modules/cjs/loader:1554:14)
+    at Layer.handle (/home/me/app/node_modules/express/lib/router/layer.js:95:5)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'left-pad'
+    at packageResolve (node:internal/modules/esm/resolve:854:9)
+Uncaught RangeError: Maximum call stack size exceeded
+    at recurse (<anonymous>:1:20)

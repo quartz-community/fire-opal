@@ -1,0 +1,526 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "javadoc",
+  "displayName": "JavaDoc",
+  "scopeName": "text.html.javadoc",
+  "comment": "Opal's own JavaDoc grammar (MIT, Opal contributors): a doc comment (with or without its /** */ and leading stars), block tags (@param with the parameter or <type parameter>, @throws/@exception with the class, @see with its reference), inline tags ({@link}/{@linkplain}/{@value} references: package, class, #member, parameter types; {@code}, {@literal} and {@snippet} with Java inside; others), <code> sections with Java inside, HTML tags and entities. Written from the JavaDoc documentation comment specification (https://docs.oracle.com/en/java/javase/21/docs/specs/javadoc/doc-comment-spec.html) and Opal's Prism-based grammar (src/languages/java.ts, `javadoc`). Embeds source.java.",
+  "embeddedLangs": ["java"],
+  "patterns": [
+    {
+      "include": "#doc-comment"
+    },
+    {
+      "include": "#content"
+    }
+  ],
+  "repository": {
+    "doc-comment": {
+      "begin": "/\\*\\*(?!/)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.begin.javadoc"
+        }
+      },
+      "end": "\\*/",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.end.javadoc"
+        }
+      },
+      "name": "comment.block.documentation.javadoc",
+      "patterns": [
+        {
+          "include": "#content"
+        }
+      ]
+    },
+    "star": {
+      "match": "^[ \\t]*(\\*)(?!/)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.javadoc"
+        }
+      }
+    },
+    "html-tag": {
+      "begin": "(</?)([A-Za-z][\\w:-]*)(?=[\\s/>])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.javadoc"
+        },
+        "2": {
+          "name": "entity.name.tag.javadoc"
+        }
+      },
+      "end": "/?>",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.end.javadoc"
+        }
+      },
+      "name": "meta.tag.javadoc",
+      "patterns": [
+        {
+          "include": "#star"
+        },
+        {
+          "match": "[A-Za-z_:][\\w:.-]*",
+          "name": "entity.other.attribute-name.javadoc"
+        },
+        {
+          "match": "=",
+          "name": "punctuation.separator.key-value.javadoc"
+        },
+        {
+          "match": "\"[^\"]*\"",
+          "name": "string.quoted.double.javadoc"
+        },
+        {
+          "match": "'[^']*'",
+          "name": "string.quoted.single.javadoc"
+        }
+      ]
+    },
+    "entity": {
+      "match": "(&)(?:[A-Za-z][A-Za-z0-9]*|#\\d+|#[xX][0-9A-Fa-f]+)(;)",
+      "name": "constant.character.entity.javadoc",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.entity.javadoc"
+        },
+        "2": {
+          "name": "punctuation.definition.entity.javadoc"
+        }
+      }
+    },
+    "unknown-tag": {
+      "match": "(?<![\\w@])(@)[A-Za-z][\\w-]*",
+      "name": "keyword.other.tag.unknown.javadoc",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.keyword.javadoc"
+        }
+      }
+    },
+    "content": {
+      "patterns": [
+        {
+          "include": "#star"
+        },
+        {
+          "include": "#code-block"
+        },
+        {
+          "include": "#inline-code"
+        },
+        {
+          "include": "#inline-link"
+        },
+        {
+          "include": "#inline-tag"
+        },
+        {
+          "include": "#param"
+        },
+        {
+          "include": "#throws"
+        },
+        {
+          "include": "#see"
+        },
+        {
+          "include": "#block-tag"
+        },
+        {
+          "include": "#unknown-tag"
+        },
+        {
+          "include": "#html-tag"
+        },
+        {
+          "include": "#entity"
+        }
+      ]
+    },
+    "param": {
+      "match": "(?<![\\w@])(@)(param)\\b(?:[ \\t]+(?:(<)([\\w$]+)(>)|([\\w$]+)))?",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.keyword.javadoc"
+        },
+        "2": {
+          "name": "keyword.other.tag.javadoc"
+        },
+        "3": {
+          "name": "punctuation.definition.type-parameter.begin.javadoc"
+        },
+        "4": {
+          "name": "entity.name.type.type-parameter.javadoc"
+        },
+        "5": {
+          "name": "punctuation.definition.type-parameter.end.javadoc"
+        },
+        "6": {
+          "name": "variable.parameter.javadoc"
+        }
+      }
+    },
+    "throws": {
+      "match": "(?<![\\w@])(@)(throws|exception)\\b(?:[ \\t]+((?:[\\w$]+\\.)*)([\\w$]+))?",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.keyword.javadoc"
+        },
+        "2": {
+          "name": "keyword.other.tag.javadoc"
+        },
+        "3": {
+          "patterns": [
+            {
+              "match": "\\.",
+              "name": "punctuation.separator.period.javadoc"
+            },
+            {
+              "match": "[\\w$]+",
+              "name": "entity.name.namespace.javadoc"
+            }
+          ]
+        },
+        "4": {
+          "name": "entity.name.type.class.javadoc"
+        }
+      }
+    },
+    "see": {
+      "begin": "(?<![\\w@])(@)(see)\\b[ \\t]*(?=[\\w$#])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.keyword.javadoc"
+        },
+        "2": {
+          "name": "keyword.other.tag.javadoc"
+        }
+      },
+      "end": "(?<=[\\w$)\\]])(?=\\s|$)",
+      "name": "meta.reference.javadoc",
+      "patterns": [
+        {
+          "include": "#reference-member"
+        },
+        {
+          "begin": "\\(",
+          "end": "\\)",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.parens.begin.javadoc"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.parens.end.javadoc"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#star"
+            },
+            {
+              "match": "([\\w$]+(?:\\.[\\w$]+)*)((?:\\[\\])*)(?:[ \\t]+([\\w$]+))?",
+              "captures": {
+                "1": {
+                  "patterns": [
+                    {
+                      "match": "\\.",
+                      "name": "punctuation.separator.period.javadoc"
+                    },
+                    {
+                      "match": "[\\w$]+",
+                      "name": "entity.name.type.javadoc"
+                    }
+                  ]
+                },
+                "2": {
+                  "name": "punctuation.definition.array.javadoc"
+                },
+                "3": {
+                  "name": "variable.parameter.javadoc"
+                }
+              }
+            },
+            {
+              "match": ",",
+              "name": "punctuation.separator.comma.javadoc"
+            },
+            {
+              "match": "\\.\\.\\.",
+              "name": "punctuation.separator.varargs.javadoc"
+            }
+          ]
+        }
+      ]
+    },
+    "reference-member": {
+      "match": "(?=[\\w$]|#[\\w$])((?:[a-z_][\\w$]*\\.)*)((?:[\\w$]+\\.)*[\\w$]+)?(?:(#)([\\w$]+)(?=\\()|(#)([\\w$]+))?",
+      "captures": {
+        "1": {
+          "patterns": [
+            {
+              "match": "\\.",
+              "name": "punctuation.separator.period.javadoc"
+            },
+            {
+              "match": "[\\w$]+",
+              "name": "entity.name.namespace.javadoc"
+            }
+          ]
+        },
+        "2": {
+          "patterns": [
+            {
+              "match": "\\.",
+              "name": "punctuation.separator.period.javadoc"
+            },
+            {
+              "match": "[\\w$]+",
+              "name": "entity.name.type.class.javadoc"
+            }
+          ]
+        },
+        "3": {
+          "name": "punctuation.separator.hash.javadoc"
+        },
+        "4": {
+          "name": "entity.name.function.member.javadoc"
+        },
+        "5": {
+          "name": "punctuation.separator.hash.javadoc"
+        },
+        "6": {
+          "name": "variable.other.field.javadoc"
+        }
+      }
+    },
+    "block-tag": {
+      "match": "(?<![\\w@])(@)(serialField|deprecated|serialData|exception|provides|version|author|hidden|return|serial|throws|param|since|spec|uses|see)\\b",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.keyword.javadoc"
+        },
+        "2": {
+          "name": "keyword.other.tag.javadoc"
+        }
+      }
+    },
+    "inline-link": {
+      "begin": "(\\{)(@)(link|linkplain|value)\\b[ \\t]*",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.inline-tag.begin.javadoc"
+        },
+        "2": {
+          "name": "punctuation.definition.keyword.javadoc"
+        },
+        "3": {
+          "name": "keyword.other.tag.inline.javadoc"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.inline-tag.end.javadoc"
+        }
+      },
+      "name": "meta.inline-tag.javadoc",
+      "patterns": [
+        {
+          "include": "#star"
+        },
+        {
+          "begin": "\\G",
+          "end": "(?<=[\\w$)\\]])(?=[\\s}])|(?=\\})",
+          "name": "meta.reference.javadoc",
+          "patterns": [
+            {
+              "include": "#star"
+            },
+            {
+              "include": "#reference-member"
+            },
+            {
+              "begin": "\\(",
+              "end": "\\)",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.section.parens.begin.javadoc"
+                }
+              },
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.section.parens.end.javadoc"
+                }
+              },
+              "patterns": [
+                {
+                  "include": "#star"
+                },
+                {
+                  "match": "([\\w$]+(?:\\.[\\w$]+)*)((?:\\[\\])*)(?:[ \\t]+([\\w$]+))?",
+                  "captures": {
+                    "1": {
+                      "patterns": [
+                        {
+                          "match": "\\.",
+                          "name": "punctuation.separator.period.javadoc"
+                        },
+                        {
+                          "match": "[\\w$]+",
+                          "name": "entity.name.type.javadoc"
+                        }
+                      ]
+                    },
+                    "2": {
+                      "name": "punctuation.definition.array.javadoc"
+                    },
+                    "3": {
+                      "name": "variable.parameter.javadoc"
+                    }
+                  }
+                },
+                {
+                  "match": ",",
+                  "name": "punctuation.separator.comma.javadoc"
+                },
+                {
+                  "match": "\\.\\.\\.",
+                  "name": "punctuation.separator.varargs.javadoc"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "inline-code": {
+      "begin": "(\\{)(@)(code|literal|snippet)\\b(?:[ \\t]*(:))?",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.inline-tag.begin.javadoc"
+        },
+        "2": {
+          "name": "punctuation.definition.keyword.javadoc"
+        },
+        "3": {
+          "name": "keyword.other.tag.inline.javadoc"
+        },
+        "4": {
+          "name": "punctuation.separator.colon.javadoc"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.inline-tag.end.javadoc"
+        }
+      },
+      "name": "meta.inline-tag.code.javadoc",
+      "contentName": "meta.embedded.inline.java",
+      "patterns": [
+        {
+          "include": "#star"
+        },
+        {
+          "include": "#braces"
+        },
+        {
+          "include": "source.java"
+        }
+      ]
+    },
+    "braces": {
+      "begin": "\\{",
+      "end": "\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.block.begin.java"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.block.end.java"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#star"
+        },
+        {
+          "include": "#braces"
+        },
+        {
+          "include": "source.java"
+        }
+      ]
+    },
+    "code-block": {
+      "begin": "(<)(code)(>)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.javadoc"
+        },
+        "2": {
+          "name": "entity.name.tag.javadoc"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.javadoc"
+        }
+      },
+      "end": "(</)(code)(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.javadoc"
+        },
+        "2": {
+          "name": "entity.name.tag.javadoc"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.javadoc"
+        }
+      },
+      "contentName": "meta.embedded.block.java",
+      "patterns": [
+        {
+          "include": "#star"
+        },
+        {
+          "include": "#entity"
+        },
+        {
+          "include": "#html-tag"
+        },
+        {
+          "include": "#braces"
+        },
+        {
+          "include": "source.java"
+        }
+      ]
+    },
+    "inline-tag": {
+      "match": "(\\{)(@)([A-Za-z]\\w*)\\b([^{}]*)(\\})",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.inline-tag.begin.javadoc"
+        },
+        "2": {
+          "name": "punctuation.definition.keyword.javadoc"
+        },
+        "3": {
+          "name": "keyword.other.tag.inline.javadoc"
+        },
+        "5": {
+          "name": "punctuation.definition.inline-tag.end.javadoc"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "mel",
+  "displayName": "MEL",
+  "scopeName": "source.mel",
+  "comment": "Opal's own grammar for MEL, the Maya Embedded Language (MIT, Opal contributors): // and /* */ comments, strings with escapes, `command` substitutions holding MEL, $variables, numbers, -flags of commands, types and keywords, global proc declarations with their return type, name and parameters, commands at the start of a statement and calls, << >> vectors, operators. Written from Autodesk's MEL documentation (https://help.autodesk.com/view/MAYAUL/2025/ENU/?guid=GUID-60178D26-F5B9-4B88-9C20-8C68F9ABBE87 and the MEL command reference https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/Commands/index.html) and Opal's Prism-based grammar (src/languages/mel.ts).",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#backtick"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#proc"
+    },
+    {
+      "include": "#variable"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#flag"
+    },
+    {
+      "include": "#keyword"
+    },
+    {
+      "include": "#command"
+    },
+    {
+      "include": "#call"
+    },
+    {
+      "include": "#vector"
+    },
+    {
+      "include": "#operator"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        {
+          "match": "(//).*$",
+          "name": "comment.line.double-slash.mel",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.mel"
+            }
+          }
+        },
+        {
+          "begin": "/\\*",
+          "end": "\\*/",
+          "captures": {
+            "0": {
+              "name": "punctuation.definition.comment.mel"
+            }
+          },
+          "name": "comment.block.mel"
+        }
+      ]
+    },
+    "string": {
+      "begin": "\"",
+      "end": "\"|(?=$)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.mel"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.mel"
+        }
+      },
+      "name": "string.quoted.double.mel",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.mel"
+        }
+      ]
+    },
+    "backtick": {
+      "begin": "`",
+      "end": "`",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.begin.mel"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.mel"
+        }
+      },
+      "name": "meta.embedded.command.mel",
+      "patterns": [
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    "variable": {
+      "match": "(\\$)[A-Za-z_]\\w*",
+      "name": "variable.other.mel",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.variable.mel"
+        }
+      }
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "\\b0[xX][\\da-fA-F]+\\b",
+          "name": "constant.numeric.hex.mel"
+        },
+        {
+          "match": "(?:\\b\\d+(?:\\.\\d*)?|(?<!\\w)\\.\\d+)(?:[eE][-+]?\\d+)?\\b",
+          "name": "constant.numeric.mel"
+        }
+      ]
+    },
+    "flag": {
+      "match": "(?<![\\w$\\])])(-)[A-Za-z_]\\w*",
+      "name": "variable.parameter.flag.mel",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.flag.mel"
+        }
+      }
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "match": "\\b(?:matrix|string|vector|float|int)\\b",
+          "name": "storage.type.mel"
+        },
+        {
+          "match": "\\bglobal\\b",
+          "name": "storage.modifier.mel"
+        },
+        {
+          "match": "\\bproc\\b",
+          "name": "storage.type.function.mel"
+        },
+        {
+          "match": "\\b(?:continue|default|return|switch|break|while|case|else|for|do|if|in)\\b",
+          "name": "keyword.control.mel"
+        },
+        {
+          "match": "\\b(?:true|false|on|off|yes|no)\\b",
+          "name": "constant.language.boolean.mel"
+        }
+      ]
+    },
+    "proc": {
+      "begin": "(?:\\b(global)[ \\t]+)?\\b(proc)[ \\t]+(?:(matrix|string|vector|float|int)[ \\t]*(\\[\\])?[ \\t]+)?([A-Za-z_]\\w*)[ \\t]*(\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.modifier.mel"
+        },
+        "2": {
+          "name": "storage.type.function.mel"
+        },
+        "3": {
+          "name": "storage.type.mel"
+        },
+        "4": {
+          "name": "punctuation.definition.array.mel"
+        },
+        "5": {
+          "name": "entity.name.function.mel"
+        },
+        "6": {
+          "name": "punctuation.definition.parameters.begin.mel"
+        }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.parameters.end.mel"
+        }
+      },
+      "name": "meta.function.mel",
+      "patterns": [
+        {
+          "match": "\\b(?:matrix|string|vector|float|int)\\b",
+          "name": "storage.type.mel"
+        },
+        {
+          "match": "(\\$)[A-Za-z_]\\w*",
+          "name": "variable.parameter.mel",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.mel"
+            }
+          }
+        },
+        {
+          "match": "\\[\\]",
+          "name": "punctuation.definition.array.mel"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.parameter.mel"
+        },
+        {
+          "include": "#comment"
+        }
+      ]
+    },
+    "command": {
+      "match": "(?:^|(?<=[;{`]))[ \\t]*(?!(?:continue|default|global|matrix|return|string|switch|vector|break|false|float|while|case|else|proc|true|for|int|off|yes|do|if|in|no|on)\\b)([A-Za-z_]\\w*)\\b(?![ \\t]*(?:\\.(?!\\.)|[\\[{=(]))",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.command.mel"
+        }
+      }
+    },
+    "call": {
+      "match": "\\b(?!(?:continue|default|global|matrix|return|string|switch|vector|break|false|float|while|case|else|proc|true|for|int|off|yes|do|if|in|no|on)\\b)([A-Za-z_]\\w*)(?=[ \\t]*\\()",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.mel"
+        }
+      }
+    },
+    "vector": {
+      "match": "<<|>>",
+      "name": "punctuation.definition.vector.mel"
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "\\+\\+|--",
+          "name": "keyword.operator.increment.mel"
+        },
+        {
+          "match": "&&|\\|\\||!(?!=)",
+          "name": "keyword.operator.logical.mel"
+        },
+        {
+          "match": "==|!=|<=|>=|<|>",
+          "name": "keyword.operator.comparison.mel"
+        },
+        {
+          "match": "[-+*/%^]?=",
+          "name": "keyword.operator.assignment.mel"
+        },
+        {
+          "match": "[-+*/%^]",
+          "name": "keyword.operator.arithmetic.mel"
+        },
+        {
+          "match": "[?:]",
+          "name": "keyword.operator.ternary.mel"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": ";",
+          "name": "punctuation.terminator.statement.mel"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.mel"
+        },
+        {
+          "match": "\\.",
+          "name": "punctuation.accessor.mel"
+        },
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.mel"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.section.brackets.mel"
+        },
+        {
+          "match": "[{}]",
+          "name": "punctuation.section.braces.mel"
+        }
+      ]
+    }
+  }
+}

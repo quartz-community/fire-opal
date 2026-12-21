@@ -1,0 +1,195 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "kumir",
+  "displayName": "KuMir",
+  "scopeName": "source.kumir",
+  "aliases": ["kum"],
+  "comment": "Opal's own grammar for KuMir (MIT, Opal contributors), the Russian educational language: | comments, # lines, strings, algorithm headers (алг with their result type, name and parameter list with арг/рез/аргрез modes and types), keywords (нач/кон, если/то/иначе/все, выбор/при, нц/кц, пока, для/от/до/шаг, раз, кон исп, кц при, …), types (цел, вещ, лог, сим, лит and their таб arrays; компл, сканкод, файл, цвет), да/нет, и/или/не, знач, names (which may hold spaces), numbers (decimal, $hex, exponents), := and operators. Written from the KuMir documentation (https://www.niisi.ru/kumir/, https://www.niisi.ru/kumir/books/) and Opal's Prism-based grammar (src/languages/kumir.ts).",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#prolog"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#algorithm"
+    },
+    {
+      "include": "#words"
+    },
+    {
+      "include": "#name"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#punctuation"
+    },
+    {
+      "include": "#operator"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "match": "(\\|).*$",
+      "name": "comment.line.vertical-line.kumir",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.kumir"
+        }
+      }
+    },
+    "prolog": {
+      "match": "(#).*$",
+      "name": "comment.line.number-sign.kumir",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.kumir"
+        }
+      }
+    },
+    "string": {
+      "patterns": [
+        {
+          "match": "\"[^\"\\r\\n]*\"",
+          "name": "string.quoted.double.kumir"
+        },
+        {
+          "match": "'[^'\\r\\n]*'",
+          "name": "string.quoted.single.kumir"
+        }
+      ]
+    },
+    "algorithm": {
+      "begin": "(?<![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])(алг)(?![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])(?:[ \\t]+((?:вещ|лит|лог|сим|цел)(?:[ ]*таб)?)(?![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e]))?(?:[ \\t]+((?!\\d)(?!(?:использовать|ВКЛЮЧИТЬ|сканкод|аргрез|выбор|вывод|выход|иначе|компл|пауза|ввод|дано|если|знач|надо|пока|раза|стоп|файл|цвет|алг|арг|вещ|все|всё|для|или|исп|кон|лит|лог|нач|нет|при|раз|рез|сим|таб|утв|цел|шаг|да|до|дс|кц|не|нс|нц|от|то|и)(?![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e]))[^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e]+(?:[ ]+(?!(?:использовать|ВКЛЮЧИТЬ|сканкод|аргрез|выбор|вывод|выход|иначе|компл|пауза|ввод|дано|если|знач|надо|пока|раза|стоп|файл|цвет|алг|арг|вещ|все|всё|для|или|исп|кон|лит|лог|нач|нет|при|раз|рез|сим|таб|утв|цел|шаг|да|до|дс|кц|не|нс|нц|от|то|и)(?![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e]))[^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e]+)*))?",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.function.kumir"
+        },
+        "2": {
+          "name": "storage.type.kumir"
+        },
+        "3": {
+          "name": "entity.name.function.kumir"
+        }
+      },
+      "end": "(?=[|#\\r\\n])|$",
+      "name": "meta.function.kumir",
+      "patterns": [
+        {
+          "match": "(?<![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])(?:аргрез|арг|рез)(?![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])",
+          "name": "storage.modifier.kumir"
+        },
+        {
+          "match": "(?<![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])(?:вещ|лит|лог|сим|цел)(?:[ ]*таб)?(?![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])",
+          "name": "storage.type.kumir"
+        },
+        {
+          "match": "(?<![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])(?!\\d)(?!(?:использовать|ВКЛЮЧИТЬ|сканкод|аргрез|выбор|вывод|выход|иначе|компл|пауза|ввод|дано|если|знач|надо|пока|раза|стоп|файл|цвет|алг|арг|вещ|все|всё|для|или|исп|кон|лит|лог|нач|нет|при|раз|рез|сим|таб|утв|цел|шаг|да|до|дс|кц|не|нс|нц|от|то|и)(?![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e]))[^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e]+(?:[ ]+(?!(?:использовать|ВКЛЮЧИТЬ|сканкод|аргрез|выбор|вывод|выход|иначе|компл|пауза|ввод|дано|если|знач|надо|пока|раза|стоп|файл|цвет|алг|арг|вещ|все|всё|для|или|исп|кон|лит|лог|нач|нет|при|раз|рез|сим|таб|утв|цел|шаг|да|до|дс|кц|не|нс|нц|от|то|и)(?![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e]))[^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e]+)*",
+          "name": "variable.parameter.kumir"
+        },
+        {
+          "include": "#punctuation"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#operator"
+        }
+      ]
+    },
+    "words": {
+      "patterns": [
+        {
+          "match": "(?<![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])(?:да|нет)(?![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])",
+          "name": "constant.language.boolean.kumir"
+        },
+        {
+          "match": "(?<![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])(?:и|или|не)(?![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])",
+          "name": "keyword.operator.logical.kumir"
+        },
+        {
+          "match": "(?<![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])знач(?![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])",
+          "name": "variable.language.kumir"
+        },
+        {
+          "match": "(?<![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])(?:вещ|лит|лог|сим|цел)(?:[ ]*таб)?(?![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])",
+          "name": "storage.type.kumir"
+        },
+        {
+          "match": "(?<![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])(?:сканкод|компл|файл|цвет)(?![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])",
+          "name": "storage.type.kumir"
+        },
+        {
+          "match": "(?<![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])(?:арг[ ]*рез|арг|рез)(?![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])",
+          "name": "storage.modifier.kumir"
+        },
+        {
+          "match": "(?<![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])(?:кон(?:[ ]+|_)исп|кц(?:[ ]+|_)при|выбор|выход|иначе|пауза|если|пока|раза|стоп|все|всё|для|при|раз|шаг|до|кц|нц|от|то)(?![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])",
+          "name": "keyword.control.kumir"
+        },
+        {
+          "match": "(?<![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])(?:использовать|ВКЛЮЧИТЬ|вывод|ввод|дано|надо|алг|исп|кон|нач|таб|утв|дс|нс)(?![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])",
+          "name": "keyword.other.kumir"
+        }
+      ]
+    },
+    "name": {
+      "patterns": [
+        {
+          "match": "(?<![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])(?!\\d)(?!(?:использовать|ВКЛЮЧИТЬ|сканкод|аргрез|выбор|вывод|выход|иначе|компл|пауза|ввод|дано|если|знач|надо|пока|раза|стоп|файл|цвет|алг|арг|вещ|все|всё|для|или|исп|кон|лит|лог|нач|нет|при|раз|рез|сим|таб|утв|цел|шаг|да|до|дс|кц|не|нс|нц|от|то|и)(?![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e]))[^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e]+(?:[ ]+(?!(?:использовать|ВКЛЮЧИТЬ|сканкод|аргрез|выбор|вывод|выход|иначе|компл|пауза|ввод|дано|если|знач|надо|пока|раза|стоп|файл|цвет|алг|арг|вещ|все|всё|для|или|исп|кон|лит|лог|нач|нет|при|раз|рез|сим|таб|утв|цел|шаг|да|до|дс|кц|не|нс|нц|от|то|и)(?![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e]))[^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e]+)*(?=[ \\t]*\\()",
+          "name": "entity.name.function.kumir"
+        },
+        {
+          "match": "(?<![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e])(?!\\d)(?!(?:использовать|ВКЛЮЧИТЬ|сканкод|аргрез|выбор|вывод|выход|иначе|компл|пауза|ввод|дано|если|знач|надо|пока|раза|стоп|файл|цвет|алг|арг|вещ|все|всё|для|или|исп|кон|лит|лог|нач|нет|при|раз|рез|сим|таб|утв|цел|шаг|да|до|дс|кц|не|нс|нц|от|то|и)(?![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e]))[^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e]+(?:[ ]+(?!(?:использовать|ВКЛЮЧИТЬ|сканкод|аргрез|выбор|вывод|выход|иначе|компл|пауза|ввод|дано|если|знач|надо|пока|раза|стоп|файл|цвет|алг|арг|вещ|все|всё|для|или|исп|кон|лит|лог|нач|нет|при|раз|рез|сим|таб|утв|цел|шаг|да|до|дс|кц|не|нс|нц|от|то|и)(?![^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e]))[^\\s\\x00-\\x1f\\x22-\\x2f\\x3a-\\x3f\\x5b-\\x5e\\x60\\x7b-\\x7e]+)*",
+          "name": "variable.other.kumir"
+        }
+      ]
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "\\$[\\da-fA-F]+\\b",
+          "name": "constant.numeric.hex.kumir"
+        },
+        {
+          "match": "(?:\\b\\d+(?:\\.\\d*)?|(?<!\\w)\\.\\d+)(?:[eE][-+]?\\d+)?",
+          "name": "constant.numeric.kumir"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": ":=",
+          "name": "keyword.operator.assignment.kumir"
+        },
+        {
+          "match": "[,;:]",
+          "name": "punctuation.separator.kumir"
+        },
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.kumir"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.section.brackets.kumir"
+        }
+      ]
+    },
+    "operator": {
+      "match": "\\*\\*?|<[=>]?|>=?|[-+/=]",
+      "name": "keyword.operator.kumir"
+    }
+  }
+}

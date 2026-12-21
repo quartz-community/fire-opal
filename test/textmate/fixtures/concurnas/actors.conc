@@ -1,0 +1,33 @@
+// Test text written for Opal (MIT): functions, classes, actors, strings.
+import java.util.ArrayList
+from com.mycompany.myproduct.langs using SimpleLisp
+
+/* A data class and an actor */
+class Point(x int, y int) {
+  def dist(other Point) double {
+    dx = x - other.x
+    dy = y - other.y
+    Math.sqrt(dx*dx + dy*dy)
+  }
+}
+
+actor Counter {
+  count = 0
+  def inc(by int = 1) { count += by }
+}
+
+@Deprecated
+def greet(name String, times int) {
+  for (i in 0 to times) {
+    System.out.println("hello {name}, number {i}")
+  }
+}
+
+val big = 123_456L
+var mask = 0x0F band 0b0000_1011
+pattern = r"\d+(\.\d+)?"
+res = SimpleLisp||(+ 1 2 (* 3 3))||
+onchange(x) { System.out.println('x is now {x}') }
+if (x > 10 and not done) { ok = true } elif (x == 3) { ok = false } else { ok = null }
+c = new Counter()
+c.inc(2)

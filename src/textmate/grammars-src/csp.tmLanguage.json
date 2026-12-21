@@ -1,0 +1,148 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "csp",
+  "displayName": "Content-Security-Policy",
+  "scopeName": "source.csp",
+  "comment": "Opal's own grammar for Content-Security-Policy header values (MIT, Opal contributors): directives (CSP Level 3 and older ones Prism knows), source expressions ('self', 'none', 'unsafe-*' keywords, nonces, hashes, schemes, hosts with * wildcards, ports and paths), sandbox flags, the header name if present, `;` and `,`. Written from the W3C Content Security Policy Level 3 specification (https://www.w3.org/TR/CSP3/, directive and source-expression grammar), MDN's directive reference (https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy) and Opal's Prism-based grammar (src/languages/csp.ts).",
+  "patterns": [
+    {
+      "include": "#header"
+    },
+    {
+      "include": "#directive"
+    },
+    {
+      "include": "#values"
+    }
+  ],
+  "repository": {
+    "header": {
+      "match": "^[ \\t]*(Content-Security-Policy(?:-Report-Only)?|X-Content-Security-Policy|X-WebKit-CSP)[ \\t]*(:)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.header-name.csp"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.csp"
+        }
+      }
+    },
+    "directive": {
+      "match": "(?i)(?:^|(?<=[;,:]))[ \\t]*(?:(input-protection-selectors|require-trusted-types-for|upgrade-insecure-requests|block-all-mixed-content|input-protection-clip|fenced-frame-src|input-protection|frame-ancestors|require-sri-for|script-src-attr|script-src-elem|style-src-attr|style-src-elem|disown-opener|frame-options|reflected-xss|trusted-types|manifest-src|plugin-types|prefetch-src|connect-src|default-src|form-action|navigate-to|object-src|policy-uri|report-uri|script-src|worker-src|child-src|frame-src|media-src|report-to|style-src|base-uri|font-src|referrer|img-src|sandbox|webrtc)|([a-z][a-z0-9-]*))(?=[\\s;,]|$)",
+      "captures": {
+        "1": {
+          "name": "support.type.property-name.directive.csp"
+        },
+        "2": {
+          "name": "meta.directive.unknown.csp"
+        }
+      }
+    },
+    "values": {
+      "patterns": [
+        {
+          "match": ";",
+          "name": "punctuation.terminator.directive.csp"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.policy.csp"
+        },
+        {
+          "match": "(?i)(')(none)(')(?=[\\s;,]|$)",
+          "name": "constant.language.none.csp",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.keyword.begin.csp"
+            },
+            "3": {
+              "name": "punctuation.definition.keyword.end.csp"
+            }
+          }
+        },
+        {
+          "match": "(?i)(')(unsafe-[a-z-]+)(')(?=[\\s;,]|$)",
+          "name": "keyword.other.unsafe.csp",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.keyword.begin.csp"
+            },
+            "3": {
+              "name": "punctuation.definition.keyword.end.csp"
+            }
+          }
+        },
+        {
+          "match": "(?i)(')(nonce|sha256|sha384|sha512)(-)([A-Za-z0-9+/_=-]+)(')(?=[\\s;,]|$)",
+          "name": "meta.source-expression.csp",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.keyword.begin.csp"
+            },
+            "2": {
+              "name": "storage.type.hash-algorithm.csp"
+            },
+            "3": {
+              "name": "punctuation.separator.csp"
+            },
+            "4": {
+              "name": "constant.other.base64.csp"
+            },
+            "5": {
+              "name": "punctuation.definition.keyword.end.csp"
+            }
+          }
+        },
+        {
+          "match": "(?i)(')([a-z][a-z-]*)(')(?=[\\s;,]|$)",
+          "name": "constant.language.keyword.csp",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.keyword.begin.csp"
+            },
+            "3": {
+              "name": "punctuation.definition.keyword.end.csp"
+            }
+          }
+        },
+        {
+          "match": "(?i)(?<=^|\\s)(allow-top-navigation-to-custom-protocols|allow-storage-access-by-user-activation|allow-top-navigation-by-user-activation|allow-popups-to-escape-sandbox|allow-orientation-lock|allow-top-navigation|allow-pointer-lock|allow-presentation|allow-same-origin|allow-downloads|allow-scripts|allow-modals|allow-popups|allow-forms)(?=[\\s;,]|$)",
+          "name": "support.constant.sandbox.csp"
+        },
+        {
+          "match": "(?i)(?<=^|\\s)([a-z][a-z0-9+.-]*)(:)(?=[\\s;,]|$)",
+          "captures": {
+            "1": {
+              "name": "support.constant.scheme.csp"
+            },
+            "2": {
+              "name": "punctuation.separator.scheme.csp"
+            }
+          }
+        },
+        {
+          "match": "(?i)(?<=^|\\s)((?:[a-z][a-z0-9+.-]*://)?(?:\\*|\\*\\.[a-z0-9-]+(?:\\.[a-z0-9-]+)*|[a-z0-9-]+(?:\\.[a-z0-9-]+)*)(?::(?:\\d+|\\*))?(?:/[^\\s;,']*)?)(?=[\\s;,]|$)",
+          "captures": {
+            "1": {
+              "name": "string.unquoted.host.csp",
+              "patterns": [
+                {
+                  "match": "\\*",
+                  "name": "keyword.operator.wildcard.csp"
+                },
+                {
+                  "match": "(?<=:)(?:\\d+)(?=/|$)",
+                  "name": "constant.numeric.port.csp"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "'[^'\\s;]*'",
+          "name": "string.quoted.single.csp"
+        }
+      ]
+    }
+  }
+}

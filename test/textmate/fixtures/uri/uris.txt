@@ -1,0 +1,13 @@
+https://john.doe:s3cret@www.example.com:8443/forum/questions/?tag=networking&order=newest#top
+ftp://ftp.is.co.za/rfc/rfc1808.txt
+http://[2001:db8::7]:8080/c=GB?objectClass?one
+https://[v1.fe80::a+en1]/
+//192.0.2.16:80/
+mailto:John.Doe@example.com?subject=Hello%20World
+news:comp.infosystems.www.servers.unix
+tel:+1-816-555-1212
+urn:oasis:names:specification:docbook:dtd:xml:4.1.2
+data:text/plain;charset=utf-8,Hello%2C%20World
+/path/to/resource%20name.txt
+../relative/path?x=1;y=2
+#section-3.1

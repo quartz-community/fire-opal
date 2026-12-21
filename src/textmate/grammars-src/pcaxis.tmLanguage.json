@@ -1,0 +1,170 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "pcaxis",
+  "displayName": "PC-Axis",
+  "scopeName": "source.pcaxis",
+  "aliases": ["px"],
+  "comment": "Opal's own grammar for the PC-Axis (PX) statistics file format (MIT, Opal contributors): keywords at the start of a statement with their [language] code and (\"sub-key\", …) parameters, =, values: strings, numbers, YES/NO, TLIST(time scale, \"from\"-\"to\" | values), ; and , punctuation, and the DATA section's numbers and missing-value markers. Written from Statistics Sweden's PX file format specification (https://www.scb.se/globalassets/vara-tjanster/px-programmen/px-file_format_specification_2013.pdf) and Opal's Prism-based grammar (src/languages/pcaxis.ts).",
+  "patterns": [
+    {
+      "include": "#keyword"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#tlist"
+    },
+    {
+      "include": "#operator"
+    },
+    {
+      "include": "#punctuation"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#boolean"
+    }
+  ],
+  "repository": {
+    "keyword": {
+      "begin": "(?:^|(?<=;))[ \\t]*([A-Z][-A-Z\\d]*)(?=\\s*(?:\\[[-\\w]+\\]\\s*)?(?:\\((?:\\s*\\\"[^\\\"]*\\\"\\s*,?)*\\)\\s*)?=)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.key.pcaxis"
+        }
+      },
+      "end": "(?==)",
+      "name": "meta.key.pcaxis",
+      "patterns": [
+        {
+          "match": "(\\[)([-\\w]+)(\\])",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.language.begin.pcaxis"
+            },
+            "2": {
+              "name": "constant.other.language-code.pcaxis"
+            },
+            "3": {
+              "name": "punctuation.definition.language.end.pcaxis"
+            }
+          }
+        },
+        {
+          "begin": "\\(",
+          "end": "\\)",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.parameters.begin.pcaxis"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.parameters.end.pcaxis"
+            }
+          },
+          "patterns": [
+            {
+              "match": "(\")[^\"]*(\")",
+              "name": "variable.parameter.sub-key.pcaxis",
+              "captures": {
+                "1": {
+                  "name": "punctuation.definition.string.begin.pcaxis"
+                },
+                "2": {
+                  "name": "punctuation.definition.string.end.pcaxis"
+                }
+              }
+            },
+            {
+              "match": ",",
+              "name": "punctuation.separator.comma.pcaxis"
+            }
+          ]
+        }
+      ]
+    },
+    "string": {
+      "match": "(\")[^\"]*(\")",
+      "name": "string.quoted.double.pcaxis",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.string.begin.pcaxis"
+        },
+        "2": {
+          "name": "punctuation.definition.string.end.pcaxis"
+        }
+      }
+    },
+    "tlist": {
+      "begin": "\\b(TLIST)\\s*(\\()\\s*(\\w+)",
+      "beginCaptures": {
+        "1": {
+          "name": "support.function.tlist.pcaxis"
+        },
+        "2": {
+          "name": "punctuation.section.parens.begin.pcaxis"
+        },
+        "3": {
+          "name": "constant.other.time-scale.pcaxis"
+        }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.end.pcaxis"
+        }
+      },
+      "name": "meta.tlist.pcaxis",
+      "patterns": [
+        {
+          "match": "(\")[^\"]*(\")",
+          "name": "string.quoted.double.pcaxis",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.pcaxis"
+            },
+            "2": {
+              "name": "punctuation.definition.string.end.pcaxis"
+            }
+          }
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.pcaxis"
+        },
+        {
+          "match": "-",
+          "name": "keyword.operator.range.pcaxis"
+        }
+      ]
+    },
+    "operator": {
+      "match": "=",
+      "name": "keyword.operator.assignment.pcaxis"
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": ";",
+          "name": "punctuation.terminator.statement.pcaxis"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.pcaxis"
+        }
+      ]
+    },
+    "number": {
+      "match": "(?<![^\\s,;=])-?\\d+(?:\\.\\d+)?(?![^\\s,;])",
+      "name": "constant.numeric.pcaxis"
+    },
+    "boolean": {
+      "match": "\\b(?:YES|NO)\\b",
+      "name": "constant.language.boolean.pcaxis"
+    }
+  }
+}

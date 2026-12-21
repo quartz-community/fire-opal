@@ -1,0 +1,37 @@
+$ git log -p -1 --decorate
+commit 3f9c2a1b7d4e5f60718293a4b5c6d7e8f9012345 (HEAD -> main, origin/main, tag: v1.2.0)
+Author: Ada Lovelace <ada@example.org>
+Date:   Mon Dec 21 20:30:05 2026 +0100
+
+    Fix the "unknown option" message
+
+    The parser printed 'undefined' for options it didn't know.
+
+diff --git a/src/args.ts b/src/args.ts
+index 1a2b3c4..5d6e7f8 100644
+--- a/src/args.ts
++++ b/src/args.ts
+@@ -10,7 +10,7 @@ export function parse(argv: string[]) {
+   for (const arg of argv) {
+     if (!known.has(arg)) {
+-      throw new Error(`unknown option ${undefined}`);
++      throw new Error(`unknown option ${arg}`);
+     }
+   }
+ }
+diff --git a/docs/old.md b/docs/new.md
+similarity index 90%
+rename from docs/old.md
+rename to docs/new.md
+new file mode 100644
+
+user@host:~/repo$ git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   src/args.ts
+	new file:   docs/new.md
+
+$ git commit --amend -m "Fix the message" -- src/args.ts
+# Please enter the commit message for your changes. Lines starting
+# with '#' will be ignored, and an empty message aborts the commit.

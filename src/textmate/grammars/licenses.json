@@ -259,6 +259,20 @@
     "(c) You must retain, in the Source form of any Derivative Works"
    ]
   },
+  "arff": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/arff.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "ARFF documentation: https://waikato.github.io/weka-wiki/formats_and_processing/arff_stable/, https://waikato.github.io/weka-wiki/formats_and_processing/arff_developer/",
+    "Opal's Prism-based grammar: src/languages/arff.ts"
+   ]
+  },
   "asciidoc": {
    "origin": "shiki",
    "source": "https://github.com/asciidoctor/asciidoctor-vscode/blob/09c406fcd67a300cfc1f49267c70cc97db978986/syntaxes/asciidoc.tmLanguage.json",
@@ -282,6 +296,37 @@
    "licenseUrl": "https://raw.githubusercontent.com/13xforever/x86_64-assembly-vscode/master/LICENSE.txt",
    "copyright": [
     "Copyright (c) 2012-2015 Ilya Veselov (13xforever)"
+   ]
+  },
+  "asmatmel": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/asmatmel.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Microchip AVR Assembler user guide: https://ww1.microchip.com/downloads/en/DeviceDoc/40001917A.pdf",
+    "AVR Instruction Set Manual: https://ww1.microchip.com/downloads/en/DeviceDoc/AVR-InstructionSet-Manual-DS40002198.pdf",
+    "Opal's Prism-based grammar: src/languages/asmatmel.ts"
+   ]
+  },
+  "aspnet": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/aspnet.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "ASP.NET Web Forms page syntax: https://learn.microsoft.com/en-us/previous-versions/aspnet/fy30at8h(v=vs.100)",
+    "ASP.NET Web Forms directives: https://learn.microsoft.com/en-us/previous-versions/aspnet/xz702w3e(v=vs.100)",
+    "Embedded code blocks: https://learn.microsoft.com/en-us/previous-versions/aspnet/ms178135(v=vs.100)",
+    "Opal's Prism-based grammar: src/languages/aspnet.ts"
    ]
   },
   "astro": {
@@ -378,6 +423,19 @@
     "Copyright (c) Microsoft Corporation."
    ]
   },
+  "birb": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/birb.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Opal's Prism-based grammar: src/languages/birb.ts"
+   ]
+  },
   "bird2": {
    "origin": "shiki",
    "source": "https://github.com/bird-chinese-community/BIRD-tm-language-grammar/blob/42fec06af41a569aa4c7d055ed9751603354b5e4/grammars/bird2.tmLanguage.json",
@@ -449,6 +507,20 @@
     "copyright license to reproduce, prepare Derivative Works of,",
     "(c) You must retain, in the Source form of any Derivative Works",
     "Copyright 2024 StarkWare Industries Ltd."
+   ]
+  },
+  "chaiscript": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/chaiscript.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "ChaiScript documentation: https://chaiscript.com/, https://github.com/ChaiScript/ChaiScript/blob/develop/cheatsheet.md, https://codedocs.xyz/ChaiScript/ChaiScript/LangStandardLibraryRef.html",
+    "Opal's Prism-based grammar: src/languages/chaiscript.ts"
    ]
   },
   "chapel": {
@@ -542,6 +614,20 @@
     "Copyright (c) 2020 Qingpeng Li"
    ]
   },
+  "concurnas": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/concurnas.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Concurnas documentation: https://concurnas.com/docs/",
+    "Opal's Prism-based grammar: src/languages/concurnas.ts"
+   ]
+  },
   "coq": {
    "origin": "shiki",
    "source": "https://github.com/rocq-prover/vsrocq/blob/ba5025861983936e41bce13bc74966ade0700799/client/syntax/rocq.tmLanguage.json",
@@ -590,6 +676,21 @@
    "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
    "copyright": [
     "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "csp": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/csp.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "W3C Content Security Policy Level 3: https://www.w3.org/TR/CSP3/",
+    "MDN Content-Security-Policy reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy",
+    "Opal's Prism-based grammar: src/languages/csp.ts"
    ]
   },
   "css": {
@@ -884,6 +985,20 @@
     "Copyright (c) 2018 Tobimori (Victor Novikov)"
    ]
   },
+  "false": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/false.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "FALSE language reference: https://strlen.com/false-language/, https://strlen.com/files/lang/false/false.txt",
+    "Opal's Prism-based grammar: src/languages/false.ts"
+   ]
+  },
   "fennel": {
    "origin": "shiki",
    "source": "https://github.com/kongeor/vsc-fennel/blob/664148923d7bd72531120d0cba712c6dba6f698d/syntaxes/fennel.tmLanguage.json",
@@ -994,6 +1109,20 @@
    "licenseUrl": "https://raw.githubusercontent.com/alexkrechik/VSCucumberAutoComplete/master/LICENSE",
    "copyright": [
     "Copyright (c) 2018 Alexander Krechik"
+   ]
+  },
+  "git": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/git.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Git documentation: https://git-scm.com/docs/git-log, https://git-scm.com/docs/git-diff#_generating_patch_text_with_p, https://git-scm.com/docs/diff-format, https://git-scm.com/docs/git-status",
+    "Opal's Prism-based Git grammar: src/languages/git.ts"
    ]
   },
   "git-commit": {
@@ -1207,6 +1336,35 @@
     "Copyright (c) 2015 - present Microsoft Corporation"
    ]
   },
+  "hpkp": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/hpkp.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "RFC 7469, Public Key Pinning Extension for HTTP, section 2.1: https://www.rfc-editor.org/rfc/rfc7469#section-2.1",
+    "Opal's Prism-based grammar: src/languages/hpkp.ts"
+   ]
+  },
+  "hsts": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/hsts.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "RFC 6797, HTTP Strict Transport Security, section 6.1: https://www.rfc-editor.org/rfc/rfc6797#section-6.1",
+    "MDN Strict-Transport-Security reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security",
+    "Opal's Prism-based grammar: src/languages/hsts.ts"
+   ]
+  },
   "html": {
    "origin": "shiki",
    "source": "https://github.com/microsoft/vscode/blob/45324363153075dab0482312ae24d8c068d81e4f/extensions/html/syntaxes/html.tmLanguage.json",
@@ -1269,6 +1427,20 @@
     "Copyright (c) 2022 Caleb Figgers"
    ]
   },
+  "ichigojam": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/ichigojam.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "IchigoJam command reference: https://ichigojam.net/IchigoJam-en.html",
+    "Opal's Prism-based grammar: src/languages/ichigojam.ts"
+   ]
+  },
   "imba": {
    "origin": "shiki",
    "source": "https://github.com/imba/imba/blob/183643518e567f0e125046b47b6d81f1aa7bdbb1/packages/vscode-imba/syntaxes/imba.tmLanguage.json",
@@ -1309,6 +1481,20 @@
     "Copyright (c) 2015 - present Microsoft Corporation"
    ]
   },
+  "javadoc": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/javadoc.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "JavaDoc documentation comment specification: https://docs.oracle.com/en/java/javase/21/docs/specs/javadoc/doc-comment-spec.html",
+    "Opal's Prism-based grammar: src/languages/java.ts (javadoc)"
+   ]
+  },
   "javascript": {
    "origin": "shiki",
    "source": "https://github.com/microsoft/vscode/blob/210541906e5a96ab39f9c753f921b1bd35f4138b/extensions/javascript/syntaxes/JavaScript.tmLanguage.json",
@@ -1317,6 +1503,34 @@
    "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
    "copyright": [
     "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "javastacktrace": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/javastacktrace.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Java SE API documentation: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Throwable.html#printStackTrace(), https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StackTraceElement.html#toString()",
+    "Opal's Prism-based grammar: src/languages/javastacktrace.ts"
+   ]
+  },
+  "jexl": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/jexl.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Jexl documentation: https://github.com/TomFrost/Jexl#readme",
+    "Opal's Prism-based grammar: src/languages/jexl.ts"
    ]
   },
   "jinja": {
@@ -1421,6 +1635,21 @@
     "Copyright (c) 2017 John Haugeland"
    ]
   },
+  "jsstacktrace": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/jsstacktrace.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "V8 stack trace API: https://v8.dev/docs/stack-trace-api",
+    "Node.js errors: https://nodejs.org/api/errors.html#errorstack",
+    "Opal's Prism-based grammar: src/languages/jsstacktrace.ts"
+   ]
+  },
   "jsx": {
    "origin": "shiki",
    "source": "https://github.com/microsoft/vscode/blob/210541906e5a96ab39f9c753f921b1bd35f4138b/extensions/javascript/syntaxes/JavaScriptReact.tmLanguage.json",
@@ -1463,6 +1692,34 @@
     "(c) You must retain, in the Source form of any Derivative Works"
    ]
   },
+  "keepalived": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/keepalived.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "keepalived.conf(5): https://keepalived.org/manpage.html, https://www.keepalived.org/doc/configuration_synopsis.html",
+    "Opal's Prism-based grammar: src/languages/keepalived.ts (its keyword and constant lists)"
+   ]
+  },
+  "keyman": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/keyman.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Keyman Developer language reference: https://help.keyman.com/developer/language/reference/, https://help.keyman.com/developer/language/guide/",
+    "Opal's Prism-based grammar: src/languages/keyman.ts"
+   ]
+  },
   "kotlin": {
    "origin": "shiki",
    "source": "https://github.com/fwcd/vscode-kotlin/blob/626e20d5c51a4379c4c0ee293aa89e58b5232aec/syntaxes/kotlin.tmLanguage.json",
@@ -1472,6 +1729,20 @@
    "copyright": [
     "Copyright (c) 2016 George Fraser",
     "Copyright (c) 2018 fwcd"
+   ]
+  },
+  "kumir": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/kumir.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "KuMir documentation: https://www.niisi.ru/kumir/, https://www.niisi.ru/kumir/books/",
+    "Opal's Prism-based grammar: src/languages/kumir.ts"
    ]
   },
   "kusto": {
@@ -1496,6 +1767,20 @@
    "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
    "copyright": [
     "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "latte": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/latte.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Latte documentation: https://latte.nette.org/en/syntax, https://latte.nette.org/en/tags, https://latte.nette.org/en/filters",
+    "Opal's Prism-based grammar: src/languages/latte.ts"
    ]
   },
   "lean": {
@@ -1702,6 +1987,20 @@
     "Copyright (c) Titus Wormer <tituswormer@gmail.com>"
    ]
   },
+  "mel": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/mel.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Autodesk Maya MEL documentation: https://help.autodesk.com/view/MAYAUL/2025/ENU/?guid=GUID-60178D26-F5B9-4B88-9C20-8C68F9ABBE87, https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/Commands/index.html",
+    "Opal's Prism-based grammar: src/languages/mel.ts"
+   ]
+  },
   "mermaid": {
    "origin": "shiki",
    "source": "https://github.com/bpruitt-goddard/vscode-mermaid-syntax-highlight/blob/8b62f487cb7a89afcd152febfbf47f5d4787657f/syntaxes/mermaid.tmLanguage.yaml",
@@ -1755,6 +2054,20 @@
    "licenseUrl": "https://raw.githubusercontent.com/damirka/move-syntax/main/LICENSE",
    "copyright": [
     "Copyright 2021 Damir Shamanaev"
+   ]
+  },
+  "naniscript": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/naniscript.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Naninovel documentation: https://naninovel.com/guide/naninovel-scripts, https://naninovel.com/guide/script-expressions, https://naninovel.com/api/",
+    "Opal's Prism-based grammar: src/languages/naniscript.ts"
    ]
   },
   "narrat": {
@@ -1909,6 +2222,34 @@
    "licenseText": "src/textmate/grammars-vendor/licenses/org.LICENSE",
    "notes": "Replaces Shiki's Org grammar (vscode-org-mode/vscode-org-mode, GPL-3.0)."
   },
+  "parigp": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/parigp.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "PARI/GP User's Guide and function reference: https://pari.math.u-bordeaux.fr/pub/pari/manuals/2.15.4/users.pdf, https://pari.math.u-bordeaux.fr/dochtml/html/",
+    "Opal's Prism-based grammar: src/languages/parigp.ts"
+   ]
+  },
+  "parser": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/parser.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Parser3 documentation: https://www.parser.ru/en/docs/lang/, https://www.parser.ru/en/docs/lang/?id=operators",
+    "Opal's Prism-based grammar: src/languages/parser.ts"
+   ]
+  },
   "pascal": {
    "origin": "shiki",
    "source": "https://github.com/alefragnani/vscode-language-pascal/blob/f2d6345bd9fe83932f4d04fcacf98ce7d74b8034/syntaxes/pascal.tmLanguage",
@@ -1917,6 +2258,20 @@
    "licenseUrl": "https://raw.githubusercontent.com/alefragnani/vscode-language-pascal/master/LICENSE.md",
    "copyright": [
     "Copyright (c) 2015 Alessandro Fragnani"
+   ]
+  },
+  "pcaxis": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/pcaxis.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "PX file format specification (Statistics Sweden): https://www.scb.se/globalassets/vara-tjanster/px-programmen/px-file_format_specification_2013.pdf",
+    "Opal's Prism-based grammar: src/languages/pcaxis.ts"
    ]
   },
   "perl": {
@@ -1937,6 +2292,20 @@
    "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
    "copyright": [
     "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "phpdoc": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/phpdoc.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "phpDocumentor reference: https://docs.phpdoc.org/guide/references/phpdoc/index.html (tags: https://docs.phpdoc.org/guide/references/phpdoc/tags/index.html, types: https://docs.phpdoc.org/guide/references/phpdoc/types.html)",
+    "Opal's Prism-based grammar: src/languages/php.ts (phpdoc)"
    ]
   },
   "pkl": {
@@ -2066,6 +2435,20 @@
     "copyright notice that is included in or attached to the work",
     "copyright license to reproduce, prepare Derivative Works of,",
     "(c) You must retain, in the Source form of any Derivative Works"
+   ]
+  },
+  "pure": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/pure.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Pure Manual: https://agraef.github.io/pure-docs/pure.html; Pure Library Manual: https://agraef.github.io/pure-docs/purelib.html",
+    "Opal's Prism-based grammar: src/languages/pure.ts, src/languages/pure-words.ts"
    ]
   },
   "purescript": {
@@ -2228,6 +2611,19 @@
    "licenseUrl": "https://raw.githubusercontent.com/rhaiscript/vscode-rhai/master/LICENSE",
    "copyright": []
   },
+  "rip": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/rip.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Opal's Prism-based grammar: src/languages/rip.ts"
+   ]
+  },
   "riscv": {
    "origin": "shiki",
    "source": "https://github.com/zhuanhao-wu/vscode-riscv-support/blob/2736b60e45ff2ef738d784055e136cf38d6290cd/syntaxes/riscv.tmLanguage",
@@ -2237,6 +2633,20 @@
    "copyright": [
     "Copyright (c) 2021 Zhuanhao Wu",
     "Copyright (c) 2020 Darkhan Kubigenov"
+   ]
+  },
+  "roboconf": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/roboconf.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Roboconf user guide: http://roboconf.github.io/en/user-guide/graph-resources.html, http://roboconf.github.io/en/user-guide/instances.html, http://roboconf.github.io/en/user-guide/roboconf-dsl.html",
+    "Opal's Prism-based grammar: src/languages/roboconf.ts"
    ]
   },
   "ron": {
@@ -2573,6 +2983,21 @@
     "Copyright (c) 2021 Liu Yue"
    ]
   },
+  "t4-vb": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/t4-vb.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Writing a T4 text template: https://learn.microsoft.com/en-us/visualstudio/modeling/writing-a-t4-text-template",
+    "T4 text template directives: https://learn.microsoft.com/en-us/visualstudio/modeling/t4-text-template-directives",
+    "Opal's Prism-based grammar: src/languages/t4-vb.ts, src/languages/t4-templating.ts"
+   ]
+  },
   "talonscript": {
    "origin": "shiki",
    "source": "https://github.com/mrob95/vscode-TalonScript/blob/91f3a6faaf926c02582f36ee155f2c4a02b9cc48/syntaxes/talon.tmLanguage.json",
@@ -2743,6 +3168,34 @@
     "copyright license to reproduce, prepare Derivative Works of,",
     "(c) You must retain, in the Source form of any Derivative Works",
     "Copyright 2023-2025 Myriad Dreamin, Nathan Varner"
+   ]
+  },
+  "uorazor": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/uorazor.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Razor Community Edition scripting guide: https://www.razorce.com/guide/, https://www.razorce.com/guide/commands/, https://www.razorce.com/guide/expressions/",
+    "Opal's Prism-based grammar: src/languages/uorazor.ts"
+   ]
+  },
+  "uri": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/uri.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "RFC 3986, Uniform Resource Identifier (URI): Generic Syntax: https://www.rfc-editor.org/rfc/rfc3986",
+    "Opal's Prism-based grammar: src/languages/uri.ts"
    ]
   },
   "v": {
@@ -2993,6 +3446,20 @@
    "evidence": [
     "https://github.com/WolframResearch/vscode-wolfram/blob/8b55fb1724d971a303120b3f5b981d654c308c59/LICENSE",
     "https://github.com/WolframResearch/vscode-wolfram/blob/8b55fb1724d971a303120b3f5b981d654c308c59/package.json (\"license\": \"MIT\")"
+   ]
+  },
+  "xeora": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/xeora.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Xeora framework documentation: https://github.com/xeora/v7, https://github.com/xeora/v7/wiki",
+    "Opal's Prism-based grammar: src/languages/xeora.ts"
    ]
   },
   "xml": {
