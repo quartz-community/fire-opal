@@ -2,5 +2,8 @@
 // vue.pug.raw-text: 2 rules, 2 regexes. The grammar's licence: see licenses.json.
 import type { GrammarData } from "../engine";
 
-const grammar: GrammarData = JSON.parse(String.raw`{"name":"vue-pug-raw-text","scope":"vue.pug.raw-text","embedded":["pug"],"injectTo":["text.html.vue","text.pug"],"injectionSelector":"L:text.pug -comment -string -source -meta.tag -meta.raw-text.pug.vue","rules":[[3,[1]],[1,0,"meta.raw-text.pug.vue",0,1,0,["text.pug"]]],"regexes":[["(?<![\\s\\S])(?=(\ue000\\s\ue001[\\p{White_Space}]\ue002*)s(?:cript(?:|[#(.][^\\n]*(?:(?:text|application)\\/javascript|module)[^\\n]*)|tyle(?:|[#(.][^\\n]*))\\.(?![^\\n]))","<1","000000000000000000000000000000000","00e300001000000000000000000080001","000000000000000000000000000080001","",".st"],["(?<![\\s\\S])(?!\ue003)(?!\ue101\ue000\\s\ue001[\\p{White_Space}]\ue002|\ue000\\s\ue001[\\p{White_Space}]\ue002*(?![^\\n]))","GB<1","000000000000000000000000000000000"]]}`);
+const grammar: GrammarData = {
+  ...{"name":"vue-pug-raw-text","scope":"vue.pug.raw-text","embedded":["pug"],"injectTo":["text.html.vue","text.pug"],"injectionSelector":"L:text.pug -comment -string -source -meta.tag -meta.raw-text.pug.vue","heads":{"0":3}},
+  body: String.raw`[[[3,[1]],[1,0,"meta.raw-text.pug.vue",0,1,0,["text.pug"]]],[["(?<![\\s\\S])(?=(\ue000\\s\ue001[\\p{White_Space}]\ue002*)s(?:cript(?:|[#(.][^\\n]*(?:(?:text|application)\\/javascript|module)[^\\n]*)|tyle(?:|[#(.][^\\n]*))\\.(?![^\\n]))","<1","000000000000000000000000000000000","00e300001000000000000000000080001","000000000000000000000000000080001","",".st"],["(?<![\\s\\S])(?!\ue003)(?!\ue101\ue000\\s\ue001[\\p{White_Space}]\ue002|\ue000\\s\ue001[\\p{White_Space}]\ue002*(?![^\\n]))","GB<1","000000000000000000000000000000000"]]]`,
+};
 export default grammar;

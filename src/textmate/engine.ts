@@ -11,8 +11,21 @@
 //
 // Each regex is tried only where it can match: by the character there (and, at a space, the next
 // one that isn't), the one before it, the one after it, and characters the rest of the line must
-// have; a regex is compiled when first tried. A line of ASCII text runs each regex's ASCII reading
-// (no `u` flag); any other line its Unicode reading.
+// have; a regex is compiled when first tried. Where the text a regex can look at (from as many
+// characters before the position as its lookbehinds reach, to the line's end) is ASCII, it runs its
+// ASCII reading (no `u` flag), else its Unicode reading (only where astral characters are there, for
+// regexes whose readings are the same). A list of words (`\b(?:if|else|…)\b`) isn't a regex: the
+// word at the position is looked up.
+//
+// Grammars load lazily, so that languages that embed many others (Ruby's heredocs, PHP, HTML,
+// Markdown's fences) cost little when a text doesn't enter them: a grammar module holds its rules
+// and regexes as JSON in a string, parsed when a tokenizer first needs one of them; another
+// grammar's root or exported rule that has patterns whatever grammars are loaded (the generator
+// records which) is included without being read, until the text enters it. Tokenizing stays
+// synchronous: the grammars a language may embed must be in the registry before (Shiki's closure,
+// manifest.json's `embedded`, as a `loadLanguages` would import them; an import is cheap: the
+// module's text), and only those a text reaches are parsed and linked. Which grammars are added
+// decides how includes resolve (as in Shiki), never whether they have been read.
 //
 // Where it isn't Shiki: lines over LONG_LINE characters are matched in windows (lookarounds see
 // WINDOW_BACK / WINDOW_AHEAD characters around the position: linear time); scope stacks stop growing
@@ -132,8 +145,28 @@ export interface GrammarData {
   injectionSelector?: string;
   /** Repository rules other grammars include. */
   exports?: Readonly<Record<string, number>>;
-  rules: readonly RuleRow[];
-  regexes: readonly RegexRow[];
+  /**
+   * The root's and exports' kinds (+4: it has patterns whatever grammars are loaded): other
+   * grammars include them without reading the rules (see `body`).
+   */
+  heads?: Readonly<Record<string, number>>;
+  /**
+   * The rules and regexes, as JSON (`[rules, regexes]`): parsed when a tokenizer first needs one of
+   * them (an embedded grammar a text never enters costs its module's import only).
+   */
+  body?: string;
+  rules?: readonly RuleRow[];
+  regexes?: readonly RegexRow[];
+}
+
+/** A grammar's rules and regexes (its body parsed when first needed). */
+function bodyOf(g: GrammarData): { rules: readonly RuleRow[]; regexes: readonly RegexRow[] } {
+  if (g.rules === undefined) {
+    const [rules, regexes] = JSON.parse(g.body!) as [RuleRow[], RegexRow[]];
+    g.rules = rules;
+    g.regexes = regexes;
+  }
+  return g as { rules: readonly RuleRow[]; regexes: readonly RegexRow[] };
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -321,16 +354,18 @@ interface Rule {
   flat: Rule[] | undefined;
   /** Per bucket key (see `keyAt`): the flat rules that can match there. */
   cands: Array<Rule[] | undefined> | undefined;
+  /** Another grammar's rule, included but not read yet (its kind known, and that it has patterns). */
+  stub: boolean;
 }
 
 /** A grammar's regexes, shared by every base grammar that links it. */
 const regexesOf = new WeakMap<GrammarData, Array<Re | undefined>>();
 function regexOf(g: GrammarData, id: number): Re {
   let list = regexesOf.get(g);
-  if (!list) regexesOf.set(g, (list = new Array(g.regexes.length)));
+  if (!list) regexesOf.set(g, (list = new Array(bodyOf(g).regexes.length)));
   let re = list[id];
   if (!re) {
-    const r = g.regexes[id]!;
+    const r = bodyOf(g).regexes[id]!;
     list[id] = re = new Re(r[0]!, r[1]!, r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9]);
   }
   return re;
@@ -416,14 +451,17 @@ export class Linked {
     this.injections.sort((a, b) => a.priority - b.priority);
   }
 
-  rule(g: GrammarData, id: number): Rule {
+  /** A rule of a grammar (`stub`: another grammar's root or export that has patterns, not read yet). */
+  rule(g: GrammarData, id: number, stub = false): Rule {
     let list = this.rules.get(g);
-    if (!list) this.rules.set(g, (list = new Array(g.rules.length)));
+    if (!list) this.rules.set(g, (list = []));
     let r = list[id];
-    if (r) return r;
-    const row = g.rules[id]!;
+    if (r) {
+      if (r.stub && !stub) this.read(r);
+      return r;
+    }
     r = {
-      kind: row[0],
+      kind: stub ? g.heads![id]! & 3 : bodyOf(g).rules[id]![0],
       grammar: g,
       id,
       head: undefined,
@@ -440,11 +478,21 @@ export class Linked {
       missing: false,
       flat: undefined,
       cands: undefined,
+      stub,
     };
     list[id] = r;
+    if (!stub) this.read(r);
+    return r;
+  }
+
+  /** A rule's row read. */
+  private read(r: Rule): void {
+    r.stub = false;
+    const g = r.grammar;
+    const row = bodyOf(g).rules[r.id]!;
     if (row[0] === Kind.IncludeOnly) {
       r.refs = row[1];
-      return r;
+      return;
     }
     r.head = regexOf(g, row[1]);
     r.name = row[2];
@@ -460,7 +508,6 @@ export class Linked {
       r.endRefs = /[\uE100-\uE1FF]/.test(r.end.src);
       if (r.content.includes("$")) r.head.d = true;
     }
-    return r;
   }
 
   private caps(g: GrammarData, rows: readonly CapRow[] | 0): Cap[] | undefined {
@@ -478,21 +525,23 @@ export class Linked {
     const hash = ref.indexOf("#");
     const target = this.registry.get(hash < 0 ? ref : ref.slice(0, hash));
     if (!target) return undefined;
-    if (hash < 0) return this.rule(target, 0);
-    const id = target.exports?.[ref.slice(hash + 1)];
-    return id === undefined ? undefined : this.rule(target, id);
+    const id = hash < 0 ? 0 : target.exports?.[ref.slice(hash + 1)];
+    if (id === undefined) return undefined;
+    // (one that has patterns whatever grammars are loaded: read when entered)
+    return this.rule(target, id, (target.heads?.[id] ?? 0) >= 4);
   }
 
   /** A rule's patterns (vscode-textmate's _compilePatterns). */
   patterns(r: Rule): Rule[] {
     if (r.pats) return r.pats;
+    if (r.stub) this.read(r);
     const pats: Rule[] = [];
     r.pats = pats;
     r.resolving = true;
     for (const ref of r.refs ?? []) {
       const t = this.resolve(r.grammar, ref);
       if (!t) continue;
-      if (t.kind !== Kind.Match && !t.resolving) {
+      if (t.kind !== Kind.Match && !t.resolving && !t.stub) {
         this.patterns(t);
         // a rule whose patterns are all missing is left out
         if (t.missing && t.pats!.length === 0) continue;
@@ -512,6 +561,7 @@ export class Linked {
     const walk = (x: Rule) => {
       for (const p of this.patterns(x)) {
         if (p.kind !== Kind.IncludeOnly) {
+          if (p.stub) this.read(p);
           if (!out.includes(p)) out.push(p);
         } else if (!visiting.has(p)) {
           visiting.add(p);
@@ -1366,7 +1416,7 @@ function isLowSurrogateAt(line: string, q: number): boolean {
  * line's start) ahead of use: the cost a first highlight otherwise pays for those it runs.
  */
 export function precompile(g: GrammarData): void {
-  for (let id = 0; id < g.regexes.length; id++) {
+  for (let id = 0; id < bodyOf(g).regexes.length; id++) {
     const re = regexOf(g, id);
     if (re.lit !== undefined || re.kw !== undefined) continue;
     const r = re.get(0);

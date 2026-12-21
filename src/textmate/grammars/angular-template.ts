@@ -2,5 +2,8 @@
 // template.ng: 2 rules, 2 regexes. The grammar's licence: see licenses.json.
 import type { GrammarData } from "../engine";
 
-const grammar: GrammarData = JSON.parse(String.raw`{"name":"angular-template","scope":"template.ng","embedded":["angular-expression"],"injectTo":["text.html.derivative","text.html.derivative.ng","source.ts.ng"],"injectionSelector":"L:text.html -comment","rules":[[3,[1]],[1,0,"",[[0,"punctuation.definition.block.ts","",-1]],1,[[0,"punctuation.definition.block.ts","",-1]],["expression.ng"],"expression.ng"]],"regexes":[["\\{\\{","","000000000000000000000000000000800","000000000000000000000000000000800","000000000000000000000000000000800","","{","{{","000000000000000000000000000000800"],["\\}\\}","","000000000000000000000000000000020","000000000000000000000000000000020","000000000000000000000000000000020","","}","}}","000000000000000000000000000000020"]]}`);
+const grammar: GrammarData = {
+  ...{"name":"angular-template","scope":"template.ng","embedded":["angular-expression"],"injectTo":["text.html.derivative","text.html.derivative.ng","source.ts.ng"],"injectionSelector":"L:text.html -comment","heads":{"0":3}},
+  body: String.raw`[[[3,[1]],[1,0,"",[[0,"punctuation.definition.block.ts","",-1]],1,[[0,"punctuation.definition.block.ts","",-1]],["expression.ng"],"expression.ng"]],[["\\{\\{","","000000000000000000000000000000800","000000000000000000000000000000800","000000000000000000000000000000800","","{","{{","000000000000000000000000000000800"],["\\}\\}","","000000000000000000000000000000020","000000000000000000000000000000020","000000000000000000000000000000020","","}","}}","000000000000000000000000000000020"]]]`,
+};
 export default grammar;

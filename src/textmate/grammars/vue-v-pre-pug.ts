@@ -2,5 +2,8 @@
 // vue.v-pre.pug: 1 rules, 0 regexes. The grammar's licence: see licenses.json.
 import type { GrammarData } from "../engine";
 
-const grammar: GrammarData = JSON.parse(String.raw`{"name":"vue-v-pre-pug","scope":"vue.v-pre.pug","injectTo":["text.html.vue","text.html.markdown","text.html.derivative","text.pug"],"injectionSelector":"L:text.pug -comment -string.comment -meta.raw-text.pug.vue -text.html.vue meta.template.html.vue text.html.derivative -meta.v-pre.vue","rules":[[3,["text.html.vue#vue-v-pre-pug"]]],"regexes":[]}`);
+const grammar: GrammarData = {
+  ...{"name":"vue-v-pre-pug","scope":"vue.v-pre.pug","injectTo":["text.html.vue","text.html.markdown","text.html.derivative","text.pug"],"injectionSelector":"L:text.pug -comment -string.comment -meta.raw-text.pug.vue -text.html.vue meta.template.html.vue text.html.derivative -meta.v-pre.vue","heads":{"0":3}},
+  body: String.raw`[[[3,["text.html.vue#vue-v-pre-pug"]]],[]]`,
+};
 export default grammar;
