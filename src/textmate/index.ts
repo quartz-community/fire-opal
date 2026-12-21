@@ -6,6 +6,7 @@ import { grammarFor, tokenizerFor } from "../languages";
 import { Emitter, type ScopedToken, type Scoper } from "./emit";
 import { javascript } from "./javascript";
 import { go } from "./go";
+import { php } from "./php";
 import { python } from "./python";
 import { segments } from "./segments";
 import { Theme, type Style, type TextmateTheme } from "./theme";
@@ -17,6 +18,7 @@ const SCOPERS: Record<string, { root: string; scoper: Scoper }> = {
   javascript: { root: "source.js", scoper: javascript },
   python: { root: "source.python", scoper: python },
   go: { root: "source.go", scoper: go },
+  php: { root: "source.php", scoper: php },
 };
 
 /** Fence names (aliases included) to the scoper's language. */
@@ -26,6 +28,7 @@ const NAMES: Record<string, string> = {
   python: "python",
   py: "python",
   go: "go",
+  php: "php",
 };
 
 /** Languages with TextMate scopes, by any fence name. */
