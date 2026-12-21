@@ -24,8 +24,6 @@
 // One pass over the units (after one over their spacing); every lookahead is the next unit or a
 // bracket's partner: linear.
 import type { Token, TokenStream } from "../core/token";
-import { spacing } from "./spacing";
-
 import {
   ID,
   identifier,
@@ -36,6 +34,7 @@ import {
   TokenKind,
   type Unit,
 } from "./engine";
+import { spacing } from "./spacing";
 
 /** The units' spacing (`spacing`), for the helpers. */
 let gaps: Uint8Array = new Uint8Array(0);
