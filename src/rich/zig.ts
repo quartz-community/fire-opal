@@ -200,9 +200,9 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
         }
         const parent = frames[depth]!;
         // a container's declaration (`fn f() {…}`) ends at its body's `}`
-        if (u.text === "}" && parent.role !== Role.Code && parent.role !== Role.Other)
+        if (parent.role === Role.Params) parent.fresh = false;
+        else if (u.text === "}" && parent.role !== Role.Code && parent.role !== Role.Other)
           parent.fresh = true;
-        else if (parent.role === Role.Params) parent.fresh = false;
       }
       continue;
     }
