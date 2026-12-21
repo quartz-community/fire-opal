@@ -48,10 +48,10 @@ Each `<code class="language-…">` inside a `<pre>` whose language Obsidian's Pr
 its names, case-insensitive, also `lang-…`) gets Prism's `<span class="token …">` markup; other
 blocks are left as they are, as Obsidian leaves them.
 
-| Option       | Type                     | Default      | Description                                                                                                                                                                                                        |
-| ------------ | ------------------------ | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).                                                                                 |
-| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++, Go, Rust, Ruby, PHP and Lua. |
+| Option       | Type                     | Default      | Description                                                                                                                                                                                                             |
+| ------------ | ------------------------ | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).                                                                                      |
+| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++, Go, Rust, Ruby, PHP, Lua and Nix. |
 
 ### Colours
 
@@ -84,7 +84,7 @@ Obsidian's tokens are the default, and stay exactly Prism's and Obsidian's (the 
 them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as plain text, in
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
 tokens: JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++,
-Go, Rust, Ruby, PHP and Lua; the others are unchanged in rich mode.
+Go, Rust, Ruby, PHP, Lua and Nix; the others are unchanged in rich mode.
 
 JavaScript, TypeScript, JSX and TSX:
 
@@ -282,6 +282,23 @@ of the same name hides it to the end of its block (a `for (int x …)` head's, C
 `auto [a, b]` names to the end of the loop's body); C++'s template value parameters (`int N`) are
 visible in their declaration. Members (`s.x`, `S::x`), labels, `goto`'s target and macros' bodies
 stay plain.
+
+Nix (Prism already has keywords, many builtins such as `map` and `import`, strings and paths):
+
+| What                                                                      | Token             | Colour            |
+| ------------------------------------------------------------------------- | ----------------- | ----------------- |
+| attribute sets' keys and attribute paths (`{ a.b = 1; }`, `rec { … }`)    | `property`        | `--code-property` |
+| selects: `x.a.b`, `x.${y}.c`                                              | `property-access` | `--code-function` |
+| calls: a name applied to an argument (`mkDerivation { … }`, `f x`)        | `function`        | `--code-function` |
+| lambdas' parameters: `x:`, `{ a, b ? d, ... }@args:`                      | `parameter`       | `--code-property` |
+| parameters' uses in the lambda's body, its formals' defaults and `"${…}"` | `parameter`       | `--code-property` |
+
+A lambda's body ends where its expression does: at a `;`, a `,` or a bracket's end that isn't its
+own, or a `then`, `else` or `in` around it. A `let` or a `rec { }` binding the same name hides a
+parameter in all of it (before its binding too: a `let` is recursive); a plain set's keys and a
+`with` don't (Nix's lexical names win over a `with`'s). A `let`'s names, `inherit`'s names, a list's
+elements (`[ a b ]` is no call), `x ? a.b`'s attribute and names with a `-` (Prism splits
+`foo-bar` at its operator `-`; a key's or a select's pieces are coloured) stay plain.
 
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });

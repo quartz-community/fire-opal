@@ -47,6 +47,7 @@ export const RICH_LANGUAGES = [
   "ruby",
   "php",
   "lua",
+  "nix",
 ];
 
 /** The files a language's block is made of: JSX and TSX also take JavaScript's and TypeScript's. */
