@@ -7,16 +7,28 @@ import { Emitter, type ScopedToken, type Scoper } from "./emit";
 import { javascript } from "./javascript";
 import { go } from "./go";
 import { python } from "./python";
+import { java } from "./java";
+import { csharp } from "./csharp";
+import { kotlinScopes } from "./kotlin";
 import { segments } from "./segments";
 import { Theme, type Style, type TextmateTheme } from "./theme";
 
 export { type ScopedToken } from "./emit";
 export { Theme, type Style, type TextmateTheme, type ThemeRule, FontStyle } from "./theme";
 
-const SCOPERS: Record<string, { root: string; scoper: Scoper }> = {
+/**
+ * A scoper that reads the code's text itself, for grammars that are lexical (what a name is follows
+ * from the text around it): no rich tokens needed.
+ */
+type TextScoper = (code: string, out: Emitter) => void;
+
+const SCOPERS: Record<string, { root: string; scoper?: Scoper; text?: TextScoper }> = {
   javascript: { root: "source.js", scoper: javascript },
   python: { root: "source.python", scoper: python },
   go: { root: "source.go", scoper: go },
+  java: { root: "source.java", text: java },
+  csharp: { root: "source.cs", scoper: csharp },
+  kotlin: { root: "source.kotlin", text: kotlinScopes },
 };
 
 /** Fence names (aliases included) to the scoper's language. */
@@ -26,6 +38,13 @@ const NAMES: Record<string, string> = {
   python: "python",
   py: "python",
   go: "go",
+  java: "java",
+  csharp: "csharp",
+  cs: "csharp",
+  "c#": "csharp",
+  kotlin: "kotlin",
+  kt: "kotlin",
+  kts: "kotlin",
 };
 
 /** Languages with TextMate scopes, by any fence name. */
@@ -40,11 +59,17 @@ export function hasScopes(name: string): boolean {
 export function scopeTokenizerFor(name: string): ((text: string) => ScopedToken[]) | undefined {
   const id = Object.hasOwn(NAMES, name.toLowerCase()) ? NAMES[name.toLowerCase()]! : undefined;
   if (id === undefined || !grammarFor(id)) return undefined;
+  const { root, scoper, text: scopeText } = SCOPERS[id]!;
+  if (scopeText)
+    return (text) => {
+      const out = new Emitter(root);
+      scopeText(text, out);
+      return out.tokens;
+    };
   const rich = tokenizerFor(id, { tokens: "rich" })!;
-  const { root, scoper } = SCOPERS[id]!;
   return (text) => {
     const out = new Emitter(root);
-    scoper(segments(rich(text)), out);
+    scoper!(segments(rich(text)), out);
     return out.tokens;
   };
 }
