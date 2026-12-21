@@ -9,12 +9,14 @@ import { go } from "./go";
 import { hcl } from "./hcl";
 import { java } from "./java";
 import { javascript, typescript } from "./js";
+import { julia } from "./julia";
 import { kotlin } from "./kotlin";
 import { lua } from "./lua";
 import { nix } from "./nix";
 import { php } from "./php";
 import { powershell } from "./powershell";
 import { python } from "./python";
+import { r } from "./r";
 import { ruby } from "./ruby";
 import { rust } from "./rust";
 import { scala } from "./scala";
@@ -36,11 +38,13 @@ export const REFINERS: Record<string, Refiner> = {
   kotlin,
   typescript,
   tsx: typescript,
+  julia,
   lua,
   nix,
   php,
   powershell,
   python,
+  r,
   ruby,
   rust,
   scala,

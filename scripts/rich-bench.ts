@@ -52,6 +52,8 @@ export const RICH_LANGUAGES = [
   "sql",
   "bash",
   "powershell",
+  "r",
+  "julia",
 ];
 
 /** The files a language's block is made of: JSX and TSX also take JavaScript's and TypeScript's. */

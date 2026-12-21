@@ -84,8 +84,8 @@ Obsidian's tokens are the default, and stay exactly Prism's and Obsidian's (the 
 them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as plain text, in
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
 tokens: JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++,
-Go, Rust, Ruby, PHP, Lua, Nix, HCL, SQL, Bash (and shell sessions) and PowerShell; the others are
-unchanged in rich mode.
+Go, Rust, Ruby, PHP, Lua, Nix, HCL, SQL, Bash (and shell sessions), PowerShell, R and Julia; the others
+are unchanged in rich mode.
 
 JavaScript, TypeScript, JSX and TSX:
 
@@ -402,6 +402,38 @@ expression: `'{0}' -f $x`, `$a -ceq $b` stay plain). A command's other arguments
 conditions, an enum's members, attributes' arguments and names Prism splits (`Do-Thing`, whose
 verb it doesn't know: its `-` is an operator) stay plain; so does the rest of a block after a
 quote Prism leaves unpaired. A prompt (`PS C:\> cmd`) keeps the command's place.
+
+R (Prism colours no names at all: only keywords, operators, numbers, strings):
+
+| What                                                                       | Token             | Colour            |
+| -------------------------------------------------------------------------- | ----------------- | ----------------- |
+| calls: `f(x)`, `is.na(x)`, `pkg::f(x)`, `x$f(x)`; `f <- function(…)`'s `f` | `function`        | `--code-function` |
+| `x$name`, `x@slot` that isn't called                                       | `property-access` | `--code-function` |
+| parameters (`function(x, y = 1)`, `\(x)`), named arguments (`f(n = 1)`)    | `parameter`       | `--code-property` |
+| parameters' uses in their function and the functions inside it             | `parameter`       | `--code-property` |
+
+A parameter's use is a name that refers to it in its function (its defaults after it too) or in a
+function inside it, up to an assignment that makes the name a variable of that inner function
+(`x <- …`, `… -> x`, `for (x in …)`: after its statement; in the parameter's own function they
+assign the parameter, and `<<-` assigns the one around). Namespaces (`pkg::`) and their data
+(`pkg::name`), formulas' terms, names in backticks and other variables stay plain.
+
+Julia (Prism colours no names either):
+
+| What                                                                           | Token             | Colour            |
+| ------------------------------------------------------------------------------ | ----------------- | ----------------- |
+| calls (`f(x)`, `f.(x)`, `push!(v)`, `obj.f(x)`), macros (`@show`), def names   | `function`        | `--code-function` |
+| types: after `::`, `Vector{T}`, `where {T <: Real}`, `struct`/`abstract` names | `class-name`      | `--code-function` |
+| `obj.field` that isn't called                                                  | `property-access` | `--code-function` |
+| parameters (`function`, `f(x) = …`, `x -> …`, `do x`), keyword arguments       | `parameter`       | `--code-property` |
+| parameters' uses in their function and its closures                            | `parameter`       | `--code-property` |
+| struct fields (`x::T`, `y`, `const z`)                                         | `property`        | `--code-property` |
+
+A parameter's use is a name that refers to it in its function (`end`'s blocks, or an `f(x) = …`'s
+or an arrow's expression) or in a closure inside it (where `x = …` assigns it too), up to a new
+variable of the same name: a loop's or a `let`'s (after their line), a comprehension's, `catch e`
+or `local x`. Symbols (`:name`), modules (`Base.`), `import`/`using` lines and other variables stay
+plain, as do names Prism split (`2x`, `approxπ`, `$x`).
 
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });
