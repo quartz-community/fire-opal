@@ -28,6 +28,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-## C# TextMate grammar
+## TextMate grammars
 
-`src/textmate/csharp-grammar.ts` is compiled (by `scripts/textmate/gen-grammar.ts`) from the C# TextMate grammar of [dotnet/csharp-tmLanguage](https://github.com/dotnet/csharp-tmLanguage), as Shiki distributes it (`@shikijs/langs`): its rules, with their regular expressions rewritten for JavaScript. The grammar is released under the MIT license (the same terms as above), Copyright (c) 2016 .NET Foundation.
+The modules in `src/textmate/grammars/` are compiled (by `scripts/textmate/gen-grammar.ts`) from the TextMate grammars Shiki distributes (`@shikijs/langs` 4.7.0; their metadata from tm-grammars 1.33.0, the release published just before Shiki 4.7.0): their rules, with their regular expressions rewritten for JavaScript. Each grammar has its own source and licence; `src/textmate/grammars/licenses.json` lists, per grammar, its source file (repository and commit), SPDX licence, licence URL and the copyright lines of its licence text, as tm-grammars records them (a grammar whose licence text has none has an empty list there).
+
+The textmate mode currently uses three of them, all three from VS Code's repository ([microsoft/vscode](https://github.com/microsoft/vscode), `extensions/*/syntaxes`), released under the MIT license (the same terms as above), Copyright (c) 2015 - present Microsoft Corporation:
+
+- Python: MagicPython (`extensions/python/syntaxes/MagicPython.tmLanguage.json`)
+- Go: `extensions/go/syntaxes/go.tmLanguage.json`
+- C#: `extensions/csharp/syntaxes/csharp.tmLanguage.json`, VS Code's copy of the grammar of [dotnet/csharp-tmLanguage](https://github.com/dotnet/csharp-tmLanguage) (MIT, Copyright (c) 2016 .NET Foundation)

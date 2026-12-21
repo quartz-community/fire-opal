@@ -164,9 +164,15 @@ describe("textmate engine: Shiki's scopes", () => {
     const css = "meta.embedded.block.html source.css meta.property-list.css";
     const js = "meta.embedded.block.html source.js meta.var.expr.js";
     compare(at, html, [
-      ["<", "meta.embedded.block.html meta.tag.metadata.style.start.html punctuation.definition.tag.begin.html"],
+      [
+        "<",
+        "meta.embedded.block.html meta.tag.metadata.style.start.html punctuation.definition.tag.begin.html",
+      ],
       ["style", "meta.embedded.block.html meta.tag.metadata.style.start.html entity.name.tag.html"],
-      [">", "meta.embedded.block.html meta.tag.metadata.style.start.html punctuation.definition.tag.end.html"],
+      [
+        ">",
+        "meta.embedded.block.html meta.tag.metadata.style.start.html punctuation.definition.tag.end.html",
+      ],
       ["a", "meta.embedded.block.html source.css"],
       ["{", `${css} punctuation.section.property-list.begin.bracket.curly.css`],
       ["color", `${css} meta.property-name.css support.type.property-name.css`],
@@ -177,12 +183,27 @@ describe("textmate engine: Shiki's scopes", () => {
         "<",
         "meta.embedded.block.html meta.tag.metadata.style.end.html punctuation.definition.tag.begin.html source.css-ignored-vscode",
       ],
-      ["/", "meta.embedded.block.html meta.tag.metadata.style.end.html punctuation.definition.tag.begin.html"],
+      [
+        "/",
+        "meta.embedded.block.html meta.tag.metadata.style.end.html punctuation.definition.tag.begin.html",
+      ],
       ["style", "meta.embedded.block.html meta.tag.metadata.style.end.html entity.name.tag.html"],
-      [">", "meta.embedded.block.html meta.tag.metadata.style.end.html punctuation.definition.tag.end.html"],
-      ["<", "meta.embedded.block.html meta.tag.metadata.script.start.html punctuation.definition.tag.begin.html"],
-      ["script", "meta.embedded.block.html meta.tag.metadata.script.start.html entity.name.tag.html"],
-      [">", "meta.embedded.block.html meta.tag.metadata.script.start.html punctuation.definition.tag.end.html"],
+      [
+        ">",
+        "meta.embedded.block.html meta.tag.metadata.style.end.html punctuation.definition.tag.end.html",
+      ],
+      [
+        "<",
+        "meta.embedded.block.html meta.tag.metadata.script.start.html punctuation.definition.tag.begin.html",
+      ],
+      [
+        "script",
+        "meta.embedded.block.html meta.tag.metadata.script.start.html entity.name.tag.html",
+      ],
+      [
+        ">",
+        "meta.embedded.block.html meta.tag.metadata.script.start.html punctuation.definition.tag.end.html",
+      ],
       ["let", `${js} storage.type.js`],
       [
         "x",
@@ -211,7 +232,10 @@ describe("textmate engine: Shiki's scopes", () => {
       ['"', `${dir} punctuation.definition.string.end.html.vue`],
       [">", `${t} meta.tag.html punctuation.definition.tag.end.html`],
       ["{{", `${t} expression.embedded.vue punctuation.definition.interpolation.begin.html.vue`],
-      ["msg", `${t} expression.embedded.vue source.ts.embedded.html.vue variable.other.readwrite.ts`],
+      [
+        "msg",
+        `${t} expression.embedded.vue source.ts.embedded.html.vue variable.other.readwrite.ts`,
+      ],
       ["}}", `${t} expression.embedded.vue punctuation.definition.interpolation.end.html.vue`],
       ["<", `${t} meta.tag.html punctuation.definition.tag.begin.html`],
       ["/", `${t} meta.tag.html punctuation.definition.tag.begin.html`],

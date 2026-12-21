@@ -2,5 +2,5 @@
 // source.ts.tags: 1 rules, 0 regexes. The grammar's licence: see licenses.json.
 import type { GrammarData } from "../engine";
 
-const grammar: GrammarData = JSON.parse(String.raw`{"name":"ts-tags","scope":"source.ts.tags","rules":[[3,["source.ts"]]],"regexes":[]}`);
+const grammar: GrammarData = JSON.parse(String.raw`{"name":"ts-tags","scope":"source.ts.tags","embedded":["typescript","es-tag-css","es-tag-glsl","es-tag-graphql","es-tag-html","es-tag-sql","es-tag-xml"],"rules":[[3,["source.ts"]]],"regexes":[]}`);
 export default grammar;

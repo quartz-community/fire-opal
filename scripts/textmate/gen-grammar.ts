@@ -37,7 +37,9 @@ for (const f of fs.readdirSync(path.join(langsDir, "dist")).sort()) {
 }
 const byScope = new Map<string, any>();
 for (const g of grammars.values()) if (!byScope.has(g.scopeName)) byScope.set(g.scopeName, g);
-const { bundledLanguagesInfo } = await import(pathToFileURL(path.join(shikiDir, "dist/index.mjs")).href);
+const { bundledLanguagesInfo } = await import(
+  pathToFileURL(path.join(shikiDir, "dist/index.mjs")).href
+);
 const info = new Map<string, any>(bundledLanguagesInfo.map((l: any) => [l.id, l]));
 
 // repository rules other grammars include (`source.x#name`): each grammar exports those
@@ -94,7 +96,17 @@ function compileGrammar(g: any): { data: any; deps: string[]; failures: string[]
       // a regex that can't be translated never matches (reported)
       t = translate("(?!)", new Set());
     }
-    const row = [t.src, t.flags, t.first, t.firstAtStart, t.ws, t.prev, t.req, t.lit ?? ""];
+    const row = [
+      t.src,
+      t.flags,
+      t.first,
+      t.firstAtStart,
+      t.ws,
+      t.prev,
+      t.req,
+      t.lit ?? "",
+      t.second,
+    ];
     while (row.length > 2 && row[row.length - 1] === "") row.pop();
     const key = JSON.stringify(row);
     let id = regexIds.get(key);
@@ -174,14 +186,19 @@ function compileGrammar(g: any): { data: any; deps: string[]; failures: string[]
     if (desc.repository) repo = { ...repo, ...desc.repository };
     if (desc.match) {
       const re = regex(desc.match, keepOf(desc.captures, desc.name));
-      out.rules[id] = [0, re.id, renameGroups(desc.name, re.groups), captures(desc.captures, re.groups, repo)];
+      out.rules[id] = [
+        0,
+        re.id,
+        renameGroups(desc.name, re.groups),
+        captures(desc.captures, re.groups, repo),
+      ];
     } else if (desc.begin === undefined) {
       let pats = desc.patterns;
       if (pats === undefined && desc.include) pats = [{ include: desc.include }];
       out.rules[id] = [3, patterns(pats, repo)];
     } else {
       const isWhile = !!desc.while;
-      const tail: string = isWhile ? desc.while : (desc.end || "\uFFFF");
+      const tail: string = isWhile ? desc.while : desc.end || "\uFFFF";
       const beginCaps = desc.beginCaptures || desc.captures;
       const tailCaps = (isWhile ? desc.whileCaptures : desc.endCaptures) || desc.captures;
       const keep = keepOf(beginCaps, desc.name, desc.contentName);
@@ -218,6 +235,9 @@ function compileGrammar(g: any): { data: any; deps: string[]; failures: string[]
     const r = repository[name];
     if (r) ex[name] = ruleId(r, repository);
   }
+  // the languages it embeds (Shiki loads them with it) and those it can embed when loaded
+  if (g.embeddedLangs?.length) data.embedded = g.embeddedLangs;
+  if (g.embeddedLangsLazy?.length) data.embeddedLazy = g.embeddedLangsLazy;
   if (injections.length) data.injections = injections;
   if (g.injectTo) data.injectTo = g.injectTo;
   // (an array reads as its items joined by commas, as vscode-textmate's matcher reads it)
@@ -235,7 +255,10 @@ function compileGrammar(g: any): { data: any; deps: string[]; failures: string[]
  * with no backtick or `${` (each JSON escapes of the same characters, inside its strings).
  */
 const rawJson = (json: string) =>
-  json.replace(/[^\x20-\x7e]|`|\$(?=\{)/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
+  json.replace(
+    /[^\x20-\x7e]|`|\$(?=\{)/g,
+    (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"),
+  );
 
 const only = process.argv.slice(2);
 fs.mkdirSync(OUT, { recursive: true });

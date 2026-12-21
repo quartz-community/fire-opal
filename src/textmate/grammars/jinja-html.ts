@@ -2,5 +2,5 @@
 // text.html.jinja: 1 rules, 0 regexes. The grammar's licence: see licenses.json.
 import type { GrammarData } from "../engine";
 
-const grammar: GrammarData = JSON.parse(String.raw`{"name":"jinja-html","scope":"text.html.jinja","rules":[[3,["source.jinja","text.html.basic"]]],"regexes":[]}`);
+const grammar: GrammarData = JSON.parse(String.raw`{"name":"jinja-html","scope":"text.html.jinja","embedded":["html"],"rules":[[3,["source.jinja","text.html.basic"]]],"regexes":[]}`);
 export default grammar;

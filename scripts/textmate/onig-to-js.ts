@@ -1,21 +1,38 @@
 // Dev-only: Oniguruma regexes (as vscode-oniguruma, and so Shiki, compiles them: Unicode, all groups
 // numbered) translated into JavaScript regexes for src/textmate/engine.ts, with what the engine needs
-// to know about each: where a match can start (the character there, past spaces, before it) and
-// which characters every match has.
+// to know about each: where a match can start (the character there, past spaces, the one before,
+// the second one), which characters every match has, whether it is plain text. Parsing is
+// oniguruma-parser's (the parser of oniguruma-to-es, Shiki's JavaScript engine), so every
+// Oniguruma construct is read as Oniguruma reads it; the translation is this file's.
 //
 // Each regex comes in two readings, merged into one source: for a line of ASCII text (classes as the
 // ASCII characters they match, no `u` flag: the fast common case) and for any other line (the `u`
 // flag, Unicode's properties). Where they differ the source has `\uE000 ascii \uE001 unicode
-// \uE002`; the engine picks one side when it compiles the regex. `\G` and `\A` are U+E003 and U+E004 (the
-// engine compiles a variant where each can match and one where it can't). An end or while regex's
-// back references to its begin's captures are U+E100 + group (in a class: U+E180 + group; + 0x40
-// when case-insensitive): the engine puts the captured text there.
+// \uE002`, or for a common pair one character from U+E005 (READINGS); the engine picks one side
+// when it compiles the regex. `\G` and `\A` are U+E003 and U+E004 (the engine compiles a variant
+// where each can match and one where it can't). An end or while regex's back references to its
+// begin's captures are U+E100 + group (+ 0x40 case-insensitive): the engine puts the captured text
+// there.
 //
-// Exact by construction, but for: a backreference to a group that didn't take part matches empty (in
-// Oniguruma it fails); case-insensitive parts of a regex fold non-ASCII ranges by simple case
-// mapping; subexpression calls are inlined three deep (their captures aren't recorded); an absent
-// repeater `(?~X)` stops before any X starting in it, even one reaching past its end; atomic groups
-// in a lookbehind are plain groups.
+// Oniguruma's constructs and how they are read: atomic groups and possessive repeats as
+// `(?=(X))\N` (a possessive repeat of one set as `X*(?!X)`); scoped and isolated flags (`(?i:…)`,
+// `a(?i)b|c` = `a(?i:b|c)`, `(?x)`, `(?m)` as dot-all) by case variants or the `i` flag where the
+// whole regex is case-insensitive; POSIX brackets, `\p{…}` (scripts too), `\h`, `\R`, `\N`,
+// `\O`, nested classes and `&&` intersections (as lookaheads in the Unicode reading); named groups
+// and backreferences (numbered: all groups count, as with ONIG_OPTION_CAPTURE_GROUP); subexpression
+// calls (`\g<name>`, `\g<1>`, `\g<0>`) inlined; `\A`, `\z` (vscode-textmate's `$(?!\n)(?<!\n)`),
+// `\Z`, `\G`, `^` and `$` (a line's, not before `\r`), `\b` by Unicode's word characters; astral
+// `\x{…}`; `a{n}?` as `(?:a{n})?`; absent repeaters `(?~X)`.
+//
+// Not exact: a backreference to a group that didn't take part matches empty (in Oniguruma it
+// fails); a capture inside a repeat keeps the last iteration's value in Oniguruma even when that
+// iteration skipped it, in JS it is reset (Ada's `\d(?:(_)?\d)*`); case-insensitive parts of a
+// regex that isn't case-insensitive throughout fold by simple case mapping (no `ß` = `ss`), and with
+// the `i` flag JS folds simply too; subexpression calls are inlined three deep (their captures aren't
+// recorded); an absent repeater `(?~X)` stops before any X starting in it, even one reaching past its
+// end; atomic groups in a lookbehind are plain groups. Oniguruma gives up a search past its
+// backtracking limit (vscode-oniguruma then reports no match for the whole scanner: Shiki leaves the
+// rest of that line unscoped); JS backtracks on (a nested repeat on a long word can take long).
 import { parse } from "oniguruma-parser/parser";
 
 // ------------------------------------------------------------------------------------------------
@@ -80,12 +97,6 @@ const POSIX_U: Record<string, string> = {
   word: "\\p{Alpha}\\p{M}\\p{Nd}\\p{Pc}",
   xdigit: "0-9A-Fa-f",
 };
-/** Non-ASCII characters to try a set on (whether it can match beyond ASCII). */
-const SAMPLES = [
-  ..."éÉ中²٣  ́‿Ⅷ\u0085«—×﻿ßΩж　 KſİµⅠก­​‍�\uffff",
-  "\u{1f600}",
-  "\u{10400}",
-];
 const ascii = (c: number) => String.fromCharCode(c);
 
 function propertyU(name: string, negate: boolean): string {
@@ -109,13 +120,12 @@ function propertyU(name: string, negate: boolean): string {
   throw new Error("Unicode property " + name);
 }
 
-/** A set's ASCII characters and whether it has others, from its Unicode reading. */
-function evalSet(u: string, ci: boolean): { bits: Uint8Array; other: boolean } {
+/** A set's ASCII characters, from its Unicode reading (case-insensitive as Oniguruma, `i` and `u`). */
+function evalSet(u: string, ci: boolean): Uint8Array {
   const re = new RegExp("^(?:" + u + ")$", ci ? "iu" : "u");
   const bits = new Uint8Array(128);
   for (let k = 0; k < 128; k++) bits[k] = re.test(ascii(k)) ? 1 : 0;
-  const other = /\\P|\[\^|\(\?!/.test(u) || SAMPLES.some((s) => re.test(s));
-  return { bits, other };
+  return bits;
 }
 
 const isWordCode = (k: number) =>
@@ -170,7 +180,8 @@ function asciiSource(bits: Uint8Array, portable: boolean): string {
   if (portable) {
     // (`\w` and `\d` are ASCII's in either reading without the `i` flag; a set that has `k` or `s`
     // with it isn't portable)
-    for (const [name, f] of JS_SETS.slice(0, 2)) if (bits.every((b, k) => !!b === f(k))) return name;
+    for (const [name, f] of JS_SETS.slice(0, 2))
+      if (bits.every((b, k) => !!b === f(k))) return name;
     return "[" + ranges(bits, 1) + "]";
   }
   if (n === 128) return "[\\s\\S]";
@@ -251,7 +262,12 @@ function classU(n: ONode, ctx: Ctx, wantCi: boolean): UClass {
         case "hex":
           return { ...wrap("0-9A-Fa-f", neg), word: !neg };
         case "dot":
-          return { inner: undefined, expr: ctx.dot ? "[\\s\\S]" : "[^\\n]", word: false, nonWord: false };
+          return {
+            inner: undefined,
+            expr: ctx.dot ? "[\\s\\S]" : "[^\\n]",
+            word: false,
+            nonWord: false,
+          };
         case "any":
           return { inner: undefined, expr: "[\\s\\S]", word: false, nonWord: false };
         case "newline":
@@ -262,9 +278,8 @@ function classU(n: ONode, ctx: Ctx, wantCi: boolean): UClass {
           let inner = POSIX_U[v];
           if (wantCi && (v === "upper" || v === "lower")) inner = "\\p{Lower}\\p{Upper}\\p{Lt}";
           if (v === "graph" || v === "print") {
-            const graph = "\\P{White_Space}&&\\P{Cc}&&\\P{Cn}&&\\P{Cs}";
+            // (graph: no space, control, unassigned or surrogate)
             const g = "(?:(?=\\P{White_Space})(?=\\P{Cc})(?=\\P{Cn})\\P{Cs})";
-            void graph;
             const pos = v === "graph" ? g : "(?:" + g + "|\\p{Zs})";
             return {
               inner: undefined,
@@ -276,7 +291,11 @@ function classU(n: ONode, ctx: Ctx, wantCi: boolean): UClass {
           if (inner === undefined) throw new Error("POSIX class " + v);
           const word = ["alnum", "alpha", "digit", "word", "upper", "lower", "xdigit"].includes(v);
           const nonWord = ["space", "blank", "cntrl"].includes(v);
-          return { ...wrap(inner, neg), word: word && !neg, nonWord: (nonWord && !neg) || (word && neg && v === "word") };
+          return {
+            ...wrap(inner, neg),
+            word: word && !neg,
+            nonWord: (nonWord && !neg) || (word && neg && v === "word"),
+          };
         }
         case "property": {
           const p = propertyU(n.value, neg);
@@ -290,7 +309,14 @@ function classU(n: ONode, ctx: Ctx, wantCi: boolean): UClass {
       const kids = n.body.map((k: ONode) => classU(k, ctx, wantCi));
       if (n.kind === "intersection") {
         const parts = kids.map((k: UClass) => k.expr);
-        const pos = "(?:" + parts.slice(0, -1).map((p: string) => "(?=" + p + ")").join("") + parts.at(-1) + ")";
+        const pos =
+          "(?:" +
+          parts
+            .slice(0, -1)
+            .map((p: string) => "(?=" + p + ")")
+            .join("") +
+          parts.at(-1) +
+          ")";
         return {
           inner: undefined,
           expr: n.negate ? "(?:(?!" + pos + ")[\\s\\S])" : pos,
@@ -302,7 +328,8 @@ function classU(n: ONode, ctx: Ctx, wantCi: boolean): UClass {
       const nonWord = kids.length > 0 && kids.every((k: UClass) => k.nonWord);
       if (kids.every((k: UClass) => k.inner !== undefined)) {
         const inner = kids.map((k: UClass) => k.inner).join("");
-        if (!n.negate) return { inner, expr: kids.length === 0 ? "[]" : "[" + inner + "]", word, nonWord };
+        if (!n.negate)
+          return { inner, expr: kids.length === 0 ? "[]" : "[" + inner + "]", word, nonWord };
         return { inner: undefined, expr: "[^" + inner + "]", word: false, nonWord: false };
       }
       const plain = kids.filter((k: UClass) => k.inner !== undefined).map((k: UClass) => k.inner);
@@ -325,12 +352,13 @@ function makeSet(n: ONode, ctx: Ctx, globalCi: boolean): SetIR {
   const c = classU(n, ctx, ctx.ci && !globalCi);
   // the ASCII reading: the characters the Unicode reading (case-insensitive as Oniguruma) matches
   const base = classU(n, ctx, false);
-  const { bits } = evalSet(base.expr, ctx.ci);
+  const bits = evalSet(base.expr, ctx.ci);
   // whether the Unicode reading can match beyond ASCII (from its source: properties, negations,
   // escapes of other characters; `k` and `s` with the `i` flag, as the Kelvin sign and long s)
   const ks = globalCi && ctx.ci && (bits[75] || bits[107] || bits[83] || bits[115]);
   const other = /\\[pPsSWDu]|\[\^|\(\?!|[^\0-\x7f]/.test(c.expr) || !!ks;
-  const word = c.word || (!other && bits.every((b, k) => !b || isWordCode(k)) && bits.some((b) => b));
+  const word =
+    c.word || (!other && bits.every((b, k) => !b || isWordCode(k)) && bits.some((b) => b));
   const nonWord = c.nonWord || (!other && bits.every((b, k) => !b || !isWordCode(k)));
   let a: string;
   let u: string;
@@ -484,7 +512,14 @@ class Builder {
         if (lazy && min === max) {
           // Oniguruma's `a{n}?` is `(?:a{n})?`
           lazy = false;
-          return { t: "rep", body: { t: "rep", body, min, max, lazy: false, poss: false }, min: 0, max: 1, lazy, poss };
+          return {
+            t: "rep",
+            body: { t: "rep", body, min, max, lazy: false, poss: false },
+            min: 0,
+            max: 1,
+            lazy,
+            poss,
+          };
         }
         return { t: "rep", body, min, max, lazy, poss };
       }
@@ -499,7 +534,16 @@ class Builder {
       case "Subroutine": {
         const key = String(n.ref);
         const depth = ctx.calls.filter((c) => c === key).length;
-        if (depth >= 3) return { t: "set", bits: new Uint8Array(128), other: false, a: "[]", u: "[]", word: false, nonWord: false };
+        if (depth >= 3)
+          return {
+            t: "set",
+            bits: new Uint8Array(128),
+            other: false,
+            a: "[]",
+            u: "[]",
+            word: false,
+            nonWord: false,
+          };
         let target: ONode;
         if (n.ref === 0) target = this.groups.root;
         else if (typeof n.ref === "number") target = this.groups.byNum.get(n.ref);
@@ -573,7 +617,9 @@ export const READINGS: ReadonlyArray<readonly [string, string]> = [
   ["\\d", "\\p{Nd}"],
   ["\\D", "\\P{Nd}"],
 ];
-const readingIds = new Map(READINGS.map(([a, u], k) => [a + "\0" + u, String.fromCharCode(0xe005 + k)]));
+const readingIds = new Map(
+  READINGS.map(([a, u], k) => [a + "\0" + u, String.fromCharCode(0xe005 + k)]),
+);
 const both = (a: string, u: string) =>
   a === u ? a : (readingIds.get(a + "\0" + u) ?? MARK_A + a + MARK_U + u + MARK_END);
 
@@ -632,7 +678,9 @@ function emit(ir: IR, map: Map<number, number>): string {
     case "bref": {
       const js = ir.onig.map((o) => map.get(o)).filter((x) => x !== undefined);
       if (!js.length) return "";
-      return js.length === 1 ? "(?:\\" + js[0] + ")" : "(?:" + js.map((j) => "\\" + j).join("|") + ")";
+      return js.length === 1
+        ? "(?:\\" + js[0] + ")"
+        : "(?:" + js.map((j) => "\\" + j).join("|") + ")";
     }
     case "ph":
       return String.fromCharCode(0xe100 + ir.n + (ir.ci ? 0x40 : 0));
@@ -651,7 +699,14 @@ function emit(ir: IR, map: Map<number, number>): string {
                   ? `{${ir.min}}`
                   : `{${ir.min},${ir.max}}`;
       const inner = emit(ir.body, map);
-      const atom = ir.body.t === "set" || ir.body.t === "cap" || ir.body.t === "group" || ir.body.t === "atomic" || ir.body.t === "newline" ? inner : "(?:" + inner + ")";
+      const atom =
+        ir.body.t === "set" ||
+        ir.body.t === "cap" ||
+        ir.body.t === "group" ||
+        ir.body.t === "atomic" ||
+        ir.body.t === "newline"
+          ? inner
+          : "(?:" + inner + ")";
       if (ir.poss) {
         // a possessive repeat of one character set, unbounded: as many as there are (none may follow)
         if (ir.body.t === "set" && ir.max === Infinity) return atom + q + "(?!" + atom + ")";
@@ -897,6 +952,65 @@ function lastSet(ir: IR): SetIR | undefined {
   return undefined;
 }
 
+/**
+ * The sequences of `n` character sets every match starts with (zero-width parts skipped), when there
+ * are few enough of them and every match is that long: for keyword lists, what the second
+ * character can be (most positions where a keyword's first letter is fail there, without running
+ * the regex: and its regex isn't compiled until one does).
+ */
+function prefixes(items: IR[], n: number, budget = { left: 400 }): SetIR[][] | undefined {
+  if (n === 0) return [[]];
+  if (--budget.left < 0) return undefined;
+  if (!items.length) return undefined;
+  const [head, ...rest] = items as [IR, ...IR[]];
+  switch (head.t) {
+    case "assert":
+    case "look":
+      return prefixes(rest, n, budget);
+    case "set": {
+      const tails = prefixes(rest, n - 1, budget);
+      return tails?.map((t) => [head, ...t]);
+    }
+    case "seq":
+      return prefixes([...head.items, ...rest], n, budget);
+    case "cap":
+    case "group":
+    case "atomic":
+      return prefixes([head.body, ...rest], n, budget);
+    case "alt": {
+      const out: SetIR[][] = [];
+      for (const a of head.alts) {
+        const p = prefixes([a, ...rest], n, budget);
+        if (!p) return undefined;
+        out.push(...p);
+      }
+      return out;
+    }
+    case "rep": {
+      if (head.max === 0) return prefixes(rest, n, budget);
+      const once: IR =
+        head.max === 1 ? head.body : { ...head, min: Math.max(0, head.min - 1), max: head.max - 1 };
+      const taken = prefixes([head.body, ...(head.max === 1 ? [] : [once]), ...rest], n, budget);
+      if (head.min > 0) return taken;
+      const skipped = prefixes(rest, n, budget);
+      return taken && skipped ? [...taken, ...skipped] : undefined;
+    }
+  }
+  return undefined;
+}
+function secondOf(ir: IR): Bits | undefined {
+  const p = prefixes([ir], 2);
+  if (!p || !p.length || p.some((x) => x[0]!.other)) return undefined;
+  const b = none();
+  for (const [, s] of p) {
+    for (let k = 0; k < 128; k++) b[k] |= s!.bits[k]!;
+    if (s!.other) b[128] = 1;
+  }
+  let n = 0;
+  for (let k = 0; k < 129; k++) n += b[k]!;
+  return n > 60 ? undefined : b;
+}
+
 /** A regex that is only literal text (no case folding): that text. */
 function literal(ir: IR): string | undefined {
   const items = ir.t === "seq" ? ir.items : [ir];
@@ -920,7 +1034,8 @@ function literal(ir: IR): string | undefined {
 function encodeBits(b: Bits | undefined): string {
   if (!b || b.every((x) => x)) return "";
   let s = "";
-  for (let k = 0; k < NB; k += 4) s += ((b[k]! | (b[k + 1]! << 1) | (b[k + 2]! << 2) | (b[k + 3]! << 3)) >>> 0).toString(16);
+  for (let k = 0; k < NB; k += 4)
+    s += ((b[k]! | (b[k + 1]! << 1) | (b[k + 2]! << 2) | (b[k + 3]! << 3)) >>> 0).toString(16);
   return s;
 }
 
@@ -942,6 +1057,8 @@ export interface JsRegex {
   req: string;
   /** Literal text (the whole regex). */
   lit: string | undefined;
+  /** Encoded: the characters a match's second character can be ("" for any). */
+  second: string;
   /** The regex, with each reading expanded (to check that it compiles). */
   test: string[];
 }
@@ -963,7 +1080,10 @@ export function translate(src: string, keep: Set<number>, endOf?: Map<number, nu
   if (endOf) {
     // vscode-textmate replaces `\1` in an end's source with the begin's (escaped) capture before
     // compiling it: a stand-in character here (a code point no grammar uses)
-    onig = onig.replace(/\\(\d+)/g, (_, d) => "\\x{" + (0xf0000 + (endOf.get(Number(d)) ?? 0xff)).toString(16) + "}");
+    onig = onig.replace(
+      /\\(\d+)/g,
+      (_, d) => "\\x{" + (0xf0000 + (endOf.get(Number(d)) ?? 0xff)).toString(16) + "}",
+    );
   }
   const ast = parse(onig, PARSE as any);
   const groups = collectGroups(ast);
@@ -995,7 +1115,11 @@ export function translate(src: string, keep: Set<number>, endOf?: Map<number, nu
   const map = new Map<number, number>();
   number(ir, map);
   const js = emit(ir, map);
-  const flags = (globalCi ? "i" : "") + (js.includes("\uE003") ? "G" : "") + (js.includes("\uE004") ? "A" : "") + (/[\uE100-\uE1FF]/.test(js) ? "B" : "");
+  const flags =
+    (globalCi ? "i" : "") +
+    (js.includes("\uE003") ? "G" : "") +
+    (js.includes("\uE004") ? "A" : "") +
+    (/[\uE100-\uE1FF]/.test(js) ? "B" : "");
   // both readings must compile
   const test = [readAs(js, false), readAs(js, true)];
   new RegExp(test[0]!, "dy" + (globalCi ? "i" : ""));
@@ -1004,7 +1128,10 @@ export function translate(src: string, keep: Set<number>, endOf?: Map<number, nu
   const fs = first(ir, true);
   const ws = first(ir, true, true);
   const pb = before(ir);
-  const req = [...must(ir)].filter((c) => c !== "\n").sort().join("");
+  const req = [...must(ir)]
+    .filter((c) => c !== "\n")
+    .sort()
+    .join("");
   return {
     src: js,
     flags,
@@ -1015,6 +1142,7 @@ export function translate(src: string, keep: Set<number>, endOf?: Map<number, nu
     prev: encodeBits(pb),
     req,
     lit: globalCi ? undefined : literal(ir),
+    second: encodeBits(secondOf(ir)),
     test,
   };
 }

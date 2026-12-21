@@ -4,3 +4,4 @@ package-lock.json
 CHANGELOG.md
 bench/history/
 bench/REPORT.md
+src/textmate/grammars/

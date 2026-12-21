@@ -20,15 +20,29 @@ type Ref = number | string;
 type CapRow = readonly [number, string, string, number];
 type RuleRow =
   | readonly [0, number, string, readonly CapRow[] | 0]
-  | readonly [1 | 2, number, string, readonly CapRow[] | 0, number, readonly CapRow[] | 0, readonly Ref[], string?, number?]
+  | readonly [
+      1 | 2,
+      number,
+      string,
+      readonly CapRow[] | 0,
+      number,
+      readonly CapRow[] | 0,
+      readonly Ref[],
+      string?,
+      number?,
+    ]
   | readonly [3, readonly Ref[]];
-/** Source, flags, first characters (away from / at a line's start), past spaces, before, characters needed, literal. */
+/** Source, flags, first characters (away from / at a line's start), past spaces, before, characters needed, literal, second characters. */
 type RegexRow = readonly string[];
 
 /** A grammar as gen-grammar.ts writes it. */
 export interface GrammarData {
   name: string;
   scope: string;
+  /** Languages (grammar names) it embeds: Shiki loads them with it. */
+  embedded?: readonly string[];
+  /** Languages it embeds if they are loaded too (Markdown's fences). */
+  embeddedLazy?: readonly string[];
   injections?: ReadonlyArray<readonly [string, number]>;
   injectTo?: readonly string[];
   injectionSelector?: string;
@@ -45,9 +59,13 @@ export interface GrammarData {
 const OTHER = 128;
 const END = 129;
 
+/** Decoded sets by their encoding: grammars repeat theirs. */
+const decoded = new Map<string, Uint8Array>();
 function decodeBits(s: string | undefined): Uint8Array | undefined {
   if (!s) return undefined;
-  const b = new Uint8Array(130);
+  let b = decoded.get(s);
+  if (b) return b;
+  decoded.set(s, (b = new Uint8Array(130)));
   for (let k = 0; k < s.length; k++) {
     const v = parseInt(s[k]!, 16);
     for (let j = 0; j < 4 && k * 4 + j < 130; j++) b[k * 4 + j] = (v >> j) & 1;
@@ -65,6 +83,8 @@ class Re {
   readonly prev: Uint8Array | undefined;
   readonly req: string;
   readonly lit: string | undefined;
+  /** The characters a match's second character can be. */
+  readonly second: Uint8Array | undefined;
   /** Captures needed (the `d` flag). */
   d = false;
   /** Compiled variants: by Unicode (4), `\G` allowed (2), `\A` allowed (1). */
@@ -78,6 +98,7 @@ class Re {
     prev?: string,
     req?: string,
     lit?: string,
+    second?: string,
   ) {
     this.g = flags.includes("G");
     this.a = flags.includes("A");
@@ -88,6 +109,7 @@ class Re {
     this.prev = decodeBits(prev);
     this.req = req ?? "";
     this.lit = lit || undefined;
+    this.second = decodeBits(second);
   }
   get(variant: number): RegExp {
     return (this.v[variant] ??= compile(this, variant));
@@ -119,10 +141,11 @@ const READINGS: ReadonlyArray<readonly [string, string]> = [
 ];
 function compile(re: Re, variant: number): RegExp {
   const unicode = variant >= 4;
-  let src = re.src.includes("\uE000")
-    ? re.src.replace(READING, unicode ? "$2" : "$1")
-    : re.src;
-  src = src.replace(/[\uE005-\uE014]/g, (c) => READINGS[c.charCodeAt(0) - 0xe005]![unicode ? 1 : 0]!);
+  let src = re.src.includes("\uE000") ? re.src.replace(READING, unicode ? "$2" : "$1") : re.src;
+  src = src.replace(
+    /[\uE005-\uE014]/g,
+    (c) => READINGS[c.charCodeAt(0) - 0xe005]![unicode ? 1 : 0]!,
+  );
   // (where they can't match, vscode-textmate has U+FFFF in their place)
   if (re.g) src = src.replace(/\uE003/g, variant & 2 ? "(?:)" : "\\uffff");
   if (re.a) src = src.replace(/\uE004/g, variant & 1 ? "(?<![\\s\\S])" : "\\uffff");
@@ -196,7 +219,7 @@ function regexOf(g: GrammarData, id: number): Re {
   let re = list[id];
   if (!re) {
     const r = g.regexes[id]!;
-    list[id] = re = new Re(r[0]!, r[1]!, r[2], r[3], r[4], r[5], r[6], r[7]);
+    list[id] = re = new Re(r[0]!, r[1]!, r[2], r[3], r[4], r[5], r[6], r[7], r[8]);
   }
   return re;
 }
@@ -438,7 +461,9 @@ export class Linked {
 // ------------------------------------------------------------------------------------------------
 // scope selectors (vscode-textmate's matcher), for injections
 
-function selectors(selector: string): Array<{ matches: (s: readonly string[]) => boolean; priority: number }> {
+function selectors(
+  selector: string,
+): Array<{ matches: (s: readonly string[]) => boolean; priority: number }> {
   const tokens = selector.match(/([LR]:|[\w.:][\w.:-]*|[,|\-()])/g) ?? [];
   let i = 0;
   let token: string | undefined = tokens[i++];
@@ -454,7 +479,8 @@ function selectors(selector: string): Array<{ matches: (s: readonly string[]) =>
     if (token === "(") {
       next();
       const inner = inner_();
-      if (token === ")") next();
+      // (`token` moved on in inner_)
+      if ((token as string | undefined) === ")") next();
       return inner;
     }
     if (isIdent(token)) {
@@ -664,7 +690,7 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
     }
   };
 
-  for (let pos = 0; ; ) {
+  for (let pos = 0; ;) {
     const nl = code.indexOf("\n", pos);
     let e = nl < 0 ? code.length : nl;
     // `\r\n` is a line break (Shiki's lines leave the `\r` out)
@@ -828,7 +854,11 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
 
   function sameRule(before: Frame, pushed: Frame): boolean {
     const at = pushed.enterPos;
-    for (let f: Frame | undefined = before; f && f.line === lineNo && f.enterPos === at; f = f.parent)
+    for (
+      let f: Frame | undefined = before;
+      f && f.line === lineNo && f.enterPos === at;
+      f = f.parent
+    )
       if (f.rule === pushed.rule) return true;
     return false;
   }
@@ -956,6 +986,10 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
       const p = line.charCodeAt(q - 1);
       if (re.prev[p < 128 ? p : OTHER] !== 1) return null;
     }
+    if (re.second !== undefined) {
+      const c = q + 1 < line.length ? line.charCodeAt(q + 1) : -1;
+      if (re.second[c < 0 ? END : c < 128 ? c : OTHER] !== 1) return null;
+    }
     if (re.req) {
       // the characters every match has: each one's next place from q, looked up once per scan
       for (let k = 0; k < re.req.length; k++) {
@@ -992,7 +1026,9 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
         // (a noncharacter stands for the text cut off on either side)
         const pre = scan.winStart > 0 ? "\ufdd0" : "";
         scan.win =
-          pre + line.slice(scan.winStart, scan.winEnd) + (scan.winEnd < line.length ? "\ufdd0" : "");
+          pre +
+          line.slice(scan.winStart, scan.winEnd) +
+          (scan.winEnd < line.length ? "\ufdd0" : "");
         scan.winShift = scan.winStart - pre.length;
       }
       text = scan.win;
@@ -1050,7 +1086,14 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
           nameScopes,
           contentScopes: nameScopes.push(nameOf(cap.content, line, m)),
         };
-        tokenizeLine(line.slice(0, r[1]), isFirstLine && r[0] === 0, r[0], clone, false, scan.unicode);
+        tokenizeLine(
+          line.slice(0, r[1]),
+          isFirstLine && r[0] === 0,
+          r[0],
+          clone,
+          false,
+          scan.unicode,
+        );
         continue;
       }
       if (cap.name) {
@@ -1070,6 +1113,21 @@ function isLowSurrogateAt(line: string, q: number): boolean {
   if (c < 0xdc00 || c > 0xdfff) return false;
   const p = line.charCodeAt(q - 1);
   return p >= 0xd800 && p <= 0xdbff;
+}
+
+/**
+ * Compiles a grammar's regexes (their ASCII reading, `\G` and `\A` as they would be away from the
+ * line's start) ahead of use: the cost a first highlight otherwise pays for those it runs.
+ */
+export function precompile(g: GrammarData): void {
+  for (let id = 0; id < g.regexes.length; id++) {
+    const re = regexOf(g, id);
+    if (re.lit !== undefined) continue;
+    const r = re.get(0);
+    // (V8 compiles a regex when it first runs)
+    r.lastIndex = 0;
+    r.exec("");
+  }
 }
 
 /** For benchmarks: how many regexes are compiled so far. */
