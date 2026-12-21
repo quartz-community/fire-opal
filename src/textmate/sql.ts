@@ -83,6 +83,9 @@ export const sql: Scoper = (segs, out) => {
   }
   /** What is open, innermost last (block comments nest). */
   const stack: C[] = [];
+  let lineNo = 0;
+  /** The line where no `}` follows an interpolation's `#{`. */
+  let noBraceLine = -1;
   /** Block comments open past the stack's limit. */
   let deeper = 0;
   let l = "";
@@ -118,6 +121,7 @@ export const sql: Scoper = (segs, out) => {
     while (col < l.length) col = step(col);
     flush();
     start = end;
+    lineNo++;
   }
 
   function metaOf(): string {
@@ -209,8 +213,13 @@ export const sql: Scoper = (segs, out) => {
   /** `#{…}` in a string. */
   function interpolation(col: number, m: string): number {
     if (l[col] !== "#" || l[col + 1] !== "{") return 0;
+    // no `}` after an earlier `#{` on this line: none after this one either (linear time)
+    if (noBraceLine === lineNo) return 0;
     const close = l.indexOf("}", col + 2);
-    if (close < 0) return 0;
+    if (close < 0) {
+      noBraceLine = lineNo;
+      return 0;
+    }
     const s = m ? m + " string.interpolated.sql" : "string.interpolated.sql";
     emit("#{", s, "punctuation.definition.string.begin.sql");
     plain(l.slice(col + 2, close), s);

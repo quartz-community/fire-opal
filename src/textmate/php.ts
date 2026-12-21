@@ -1983,13 +1983,26 @@ function interpolated(body: string, k: string, out: Emitter, quote: string, sql 
   flush(body.length);
 }
 
-/** The first `}` after `p` on its line (-1 if none): a bounded search, so `{$` repeated stays linear. */
+/**
+ * The first `}` after `p` on its line (-1 if none). A search that finds none remembers where the
+ * line ends, so `{$` repeated on a line without `}` stays linear.
+ */
+let noCloseBody = "";
+let noCloseFrom = -1;
+let noCloseTo = -1;
 function closeOnLine(body: string, p: number): number {
+  if (body === noCloseBody && p >= noCloseFrom && p < noCloseTo) return -1;
   for (let e = p + 1; e < body.length; e++) {
     const c = body.charCodeAt(e);
     if (c === 0x7d) return e;
-    if (c === 0x0a) return -1;
+    if (c === 0x0a) return remember(body, p, e);
   }
+  return remember(body, p, body.length);
+}
+function remember(body: string, from: number, to: number): number {
+  noCloseBody = body;
+  noCloseFrom = from;
+  noCloseTo = to;
   return -1;
 }
 
