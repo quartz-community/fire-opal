@@ -8,6 +8,7 @@ import { javascript } from "./javascript";
 import { go } from "./go";
 import { php } from "./php";
 import { python } from "./python";
+import { ruby } from "./ruby";
 import { segments } from "./segments";
 import { Theme, type Style, type TextmateTheme } from "./theme";
 
@@ -19,6 +20,7 @@ const SCOPERS: Record<string, { root: string; scoper: Scoper }> = {
   python: { root: "source.python", scoper: python },
   go: { root: "source.go", scoper: go },
   php: { root: "source.php", scoper: php },
+  ruby: { root: "source.ruby", scoper: ruby },
 };
 
 /** Fence names (aliases included) to the scoper's language. */
@@ -29,6 +31,8 @@ const NAMES: Record<string, string> = {
   py: "python",
   go: "go",
   php: "php",
+  ruby: "ruby",
+  rb: "ruby",
 };
 
 /** Languages with TextMate scopes, by any fence name. */
