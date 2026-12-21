@@ -2746,7 +2746,7 @@ function classify(
       if (angle < 0) return;
     }
     if (angle !== 0) return;
-    if (units[i + 1]!.kind !== ID && !isText(units[i + 1], ".")) return;
+    if (units[i + 1]?.kind !== ID && !isText(units[i + 1], ".")) return;
     const after = units[close + 1];
     if (after === undefined) return;
     if (after.kind === TOKEN) {
