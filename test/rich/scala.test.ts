@@ -8,6 +8,7 @@ import { params, refined, richGrowth, supersetSuite } from "./helpers";
 /** The parity pieces, and what the refiner looks at: definitions, types, lambdas, patterns. */
 const RICH_PIECES = [
   ...PIECES,
+  "if (a > 1)\n  a\nelse ",
   "1 to n",
   "{ el: (Char, Int) => ",
   "{ x: Int }",
@@ -210,6 +211,9 @@ describe("Scala parameter uses", () => {
     // (a brace lambda's typed parameter; `{ x: Int }` ascribes a type)
     expect(p("def f(x: Int) = xs.map { el: (Char, Int) => el._1 + x } ++ { x: Int }")).toBe(
       "def f([x]: Int) = xs.map { [el]: (Char, Int) => [el]._1 + [x] } ++ { x: Int }",
+    );
+    expect(p("def f(a: Int) =\n  if (a > 1)\n    a\n  else\n    0\na")).toBe(
+      "def f([a]: Int) =\n  if ([a] > 1)\n    [a]\n  else\n    0\na",
     );
     expect(p("def f(n: Int) = for (j <- (n + 1) until (n * 2)) yield j")).toBe(
       "def f([n]: Int) = for (j <- ([n] + 1) until ([n] * 2)) yield j",

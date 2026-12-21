@@ -749,6 +749,17 @@ function classify(
       t === ";"
     );
   };
+  /** The `)` at `k` closes an `if`'s, a `while`'s or a `for`'s condition. */
+  const condition = (k: number): boolean => {
+    const o = partner[k]!;
+    if (o <= 0) return false;
+    const w = units[o - 1]!;
+    return (
+      w.kind === TOKEN &&
+      w.type === "keyword" &&
+      (w.text === "if" || w.text === "while" || w.text === "for")
+    );
+  };
   /** Whether a unit at a line's start continues the line before (`.x`, `?: y`, `&& z`). */
   const continues = (u: Unit): boolean => {
     if (u.kind === ID) return false;
@@ -1017,6 +1028,8 @@ function classify(
       (f.skip ||
         (!open(prev) &&
           !continues(u) &&
+          // (`if (c)\n  x`: the condition's statement goes on)
+          !(prev === units[i - 1] && isPunct(prev, ")") && condition(i - 1)) &&
           // (Scala's `class A(x: T)\n  extends B with C {`: the header goes on)
           !(
             d.headingKeywords !== undefined &&
