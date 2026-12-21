@@ -10,6 +10,7 @@ import { arduino, c, cpp, glsl, hlsl, objectivec } from "./c";
 import { csharp } from "./csharp";
 import { dart } from "./dart";
 import type { Refiner } from "./engine";
+import { elixir } from "./elixir";
 import { fsharp } from "./fsharp";
 import { gdscript } from "./gdscript";
 import { go } from "./go";
@@ -78,4 +79,5 @@ export const REFINERS: Record<string, Refiner> = {
   perl,
   matlab,
   tcl,
+  elixir,
 };

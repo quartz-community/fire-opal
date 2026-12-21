@@ -1,0 +1,30 @@
+defmodule Shop.Cart do
+  @moduledoc "A shopping cart."
+  defstruct items: [], total: 0
+
+  alias Shop.Item
+
+  def add(%__MODULE__{items: items} = cart, %Item{} = item, qty \\ 1) do
+    IO.puts "adding #{item.name}"
+    total = cart.total + item.price * qty
+    %{cart | items: [item | items], total: total}
+  end
+
+  def remove(cart, id) when is_binary(id) do
+    items = Enum.reject(cart.items, fn item -> item.id == id end)
+    %{cart | items: items, total: sum(items)}
+  end
+
+  defp sum(items), do: Enum.reduce(items, 0, fn %{price: p}, acc -> p + acc end)
+
+  def checkout(cart, payment) do
+    with {:ok, charge} <- Payment.charge(payment, cart.total),
+         :ok <- Logger.info("charged #{charge.id}") do
+      {:ok, %{cart | items: []}}
+    else
+      {:error, reason} -> {:error, reason}
+    end
+  end
+
+  def parse(<<size::8, rest::binary>>), do: {size, rest}
+end

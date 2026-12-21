@@ -71,6 +71,7 @@ export const RICH_LANGUAGES = [
   "perl",
   "matlab",
   "tcl",
+  "elixir",
 ];
 
 /** The files a language's block is made of: JSX and TSX also take JavaScript's and TypeScript's. */

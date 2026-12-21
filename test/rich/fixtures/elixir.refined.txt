@@ -1,0 +1,26 @@
+  def add(%__MODULE__{items: items} = cart, %Item{} = item, qty \\ 1) do
+    items:parameter  cart:parameter  item:parameter  qty:parameter
+    IO.puts "adding #{item.name}"
+    puts:function  name:property-access
+    total = cart.total + item.price * qty
+    cart:parameter  total:property-access  item:parameter  price:property-access  qty:parameter
+    %{cart | items: [item | items], total: total}
+    cart:parameter  item:parameter  items:parameter
+  def remove(cart, id) when is_binary(id) do
+    cart:parameter  id:parameter  id:parameter
+    items = Enum.reject(cart.items, fn item -> item.id == id end)
+    cart:parameter  items:property-access  item:parameter  item:parameter  id:property-access  id:parameter
+    %{cart | items: items, total: sum(items)}
+    cart:parameter
+  defp sum(items), do: Enum.reduce(items, 0, fn %{price: p}, acc -> p + acc end)
+    items:parameter  items:parameter  p:parameter  acc:parameter  p:parameter  acc:parameter
+  def checkout(cart, payment) do
+    cart:parameter  payment:parameter
+    with {:ok, charge} <- Payment.charge(payment, cart.total),
+    payment:parameter  cart:parameter  total:property-access
+         :ok <- Logger.info("charged #{charge.id}") do
+    id:property-access
+      {:ok, %{cart | items: []}}
+    cart:parameter
+  def parse(<<size::8, rest::binary>>), do: {size, rest}
+    size:parameter  rest:parameter  size:parameter  rest:parameter
