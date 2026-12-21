@@ -85,9 +85,10 @@ them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as 
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
 tokens: JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++,
 Objective-C, GLSL, HLSL, Arduino, Go, Rust, Ruby, PHP, Lua, Apex, Solidity, Groovy, Gradle,
-Vala, D, Crystal, Nix, HCL, SQL, Bash (and shell sessions), PowerShell, R, Julia, OCaml, F#, Zig,
-Odin, V, Haskell, Elm, PureScript, Common Lisp (and Emacs Lisp), Clojure, Scheme, Racket, GDScript,
-MATLAB, Tcl, Perl, Elixir and Erlang; the others are unchanged in rich mode.
+Vala, D, Crystal, Nix, HCL, SQL, Bash (and shell sessions), PowerShell, R, Julia, OCaml, F#, Nim,
+Pascal, Fortran, Zig, Odin, V, Haskell, Elm, PureScript, Common Lisp (and Emacs Lisp), Clojure,
+Scheme, Racket, GDScript, MATLAB, Tcl, Perl, Elixir and Erlang; the others are unchanged in rich
+mode.
 
 JavaScript, TypeScript, JSX and TSX:
 
