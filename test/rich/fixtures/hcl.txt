@@ -1,0 +1,42 @@
+# A module, as Terraform writes them
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
+variable "subnets" {
+  type = list(object({
+    name = string
+    cidr = string
+    tags = optional(map(string), {})
+  }))
+  default = []
+}
+
+locals {
+  by_name = { for s in var.subnets : s.name => s }
+  names   = [for name, s in local.by_name : upper(name) if s.cidr != ""]
+  tags    = merge(var.tags, { Name: "${var.prefix}-${terraform.workspace}" })
+}
+
+resource "aws_subnet" "this" {
+  for_each   = local.by_name
+  vpc_id     = module.vpc.outputs.id
+  cidr_block = each.value.cidr
+  tags       = merge(local.tags, each.value.tags)
+
+  dynamic "timeouts" {
+    for_each = var.timeouts[*].create
+    content {
+      create = timeouts.value
+    }
+  }
+}
+
+output "ids" {
+  value = [for k, v in aws_subnet.this : "${k}: ${v.id}"]
+}

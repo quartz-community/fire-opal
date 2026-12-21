@@ -96,6 +96,51 @@ export function releaseWasm(name: string, tag: string, sha256: string): Promise<
   );
 }
 
+/**
+ * A tree-sitter grammar built from source at a pinned revision (for grammars without a release
+ * wasm): `rev` is shallow-fetched into .corpus/tree-sitter-src/<name>-<rev>, built with the
+ * tree-sitter CLI (`tree-sitter build --wasm`, 0.26.11; byte-reproducible) and kept as
+ * .corpus/tree-sitter/tree-sitter-<name>-<rev>.wasm. The wasm embeds its file's basename, so it
+ * is built as `<name>.wasm` in a temporary directory and copied: `sha256` is that file's (as a
+ * build of `<name>.wasm` anywhere gives), not a hash for the copy's own name.
+ */
+export async function sourceWasm(
+  name: string,
+  repoUrl: string,
+  rev: string,
+  sha256: string,
+  subdir?: string,
+): Promise<string> {
+  const target = path.join(root, ".corpus/tree-sitter", `tree-sitter-${name}-${rev}.wasm`);
+  const hash = (f: string) => crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+  if (fs.existsSync(target) && hash(target) === sha256) return target;
+  const { execFileSync } = await import("node:child_process");
+  const os = await import("node:os");
+  const run = (cmd: string, args: string[], cwd?: string) =>
+    execFileSync(cmd, args, { cwd, stdio: "pipe", timeout: 600_000 });
+  const src = path.join(root, ".corpus/tree-sitter-src", `${name}-${rev}`);
+  if (!fs.existsSync(path.join(src, ".git", "FETCH_DONE"))) {
+    fs.rmSync(src, { recursive: true, force: true });
+    fs.mkdirSync(src, { recursive: true });
+    run("git", ["init", "-q"], src);
+    run("git", ["fetch", "-q", "--depth", "1", repoUrl, rev], src);
+    run("git", ["checkout", "-q", "FETCH_HEAD"], src);
+    fs.writeFileSync(path.join(src, ".git", "FETCH_DONE"), rev);
+  }
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), `tree-sitter-${name}-`));
+  try {
+    const out = path.join(tmp, `${name}.wasm`);
+    run("tree-sitter", ["build", "--wasm", "-o", out, subdir ? path.join(src, subdir) : src]);
+    const got = hash(out);
+    if (got !== sha256) throw new Error(`${repoUrl}@${rev}: SHA-256 ${got}, want ${sha256}`);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.copyFileSync(out, target);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+  return target;
+}
+
 // ---- nvim-treesitter's queries
 
 /** nvim-treesitter's queries: this commit (2026-12-19). */

@@ -137,6 +137,7 @@ const BUILT_IN_IDS = new Map<Grammar, string>([
   [jsx, "jsx"],
   [typescript, "typescript"],
   [tsx, "tsx"],
+  [sql, "sql"],
 ]);
 
 /** The Prism id of a fence's language name (for its rich refiner). */

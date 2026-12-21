@@ -5,15 +5,18 @@ import { csharp } from "./csharp";
 import { dart } from "./dart";
 import type { Refiner } from "./engine";
 import { go } from "./go";
+import { hcl } from "./hcl";
 import { java } from "./java";
 import { javascript, typescript } from "./js";
 import { kotlin } from "./kotlin";
 import { lua } from "./lua";
+import { nix } from "./nix";
 import { php } from "./php";
 import { python } from "./python";
 import { ruby } from "./ruby";
 import { rust } from "./rust";
 import { scala } from "./scala";
+import { sql } from "./sql";
 import { swift } from "./swift";
 
 export const REFINERS: Record<string, Refiner> = {
@@ -22,6 +25,7 @@ export const REFINERS: Record<string, Refiner> = {
   csharp,
   dart,
   go,
+  hcl,
   java,
   javascript,
   jsx: javascript,
@@ -29,10 +33,12 @@ export const REFINERS: Record<string, Refiner> = {
   typescript,
   tsx: typescript,
   lua,
+  nix,
   php,
   python,
   ruby,
   rust,
   scala,
+  sql,
   swift,
 };
