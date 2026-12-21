@@ -4822,5 +4822,329 @@
   "regexes": 229,
   "bytes": 110423,
   "gzip": 15181
+ },
+ "antlr4": {
+  "scope": "source.antlr",
+  "display": "antlr-ng",
+  "aliases": [
+   "g4"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 36,
+  "regexes": 35,
+  "bytes": 9449,
+  "gzip": 1972
+ },
+ "armasm": {
+  "scope": "source.armasm",
+  "display": "ARM Assembly",
+  "aliases": [
+   "arm-asm"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 37,
+  "regexes": 32,
+  "bytes": 9701,
+  "gzip": 2782
+ },
+ "autoit": {
+  "scope": "source.autoit",
+  "display": "AutoIt Script",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 65,
+  "regexes": 53,
+  "bytes": 118845,
+  "gzip": 22255
+ },
+ "cooklang": {
+  "scope": "source.cooklang",
+  "display": "Cooklang",
+  "embedded": [
+   "yaml"
+  ],
+  "includes": [
+   "source.yaml"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 66,
+  "regexes": 41,
+  "bytes": 14662,
+  "gzip": 2074
+ },
+ "dns-zone-file": {
+  "scope": "text.zone_file",
+  "display": "Bind Zone Files",
+  "aliases": [
+   "dns-zone",
+   "zone"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 8,
+  "regexes": 7,
+  "bytes": 2778,
+  "gzip": 826
+ },
+ "ejs": {
+  "scope": "text.html.js",
+  "display": "JavaScript Template",
+  "aliases": [
+   "eta"
+  ],
+  "embedded": [
+   "html",
+   "javascript"
+  ],
+  "includes": [
+   "source.js",
+   "text.html.basic"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 2,
+  "regexes": 2,
+  "bytes": 1046,
+  "gzip": 496
+ },
+ "excel-formula": {
+  "scope": "source.excel-formula",
+  "display": "excel-formula",
+  "aliases": [
+   "xls",
+   "xlsx"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 19,
+  "regexes": 10,
+  "bytes": 3417,
+  "gzip": 1145
+ },
+ "firestore-security-rules": {
+  "scope": "source.firebase",
+  "display": "firestorerules",
+  "aliases": [
+   "firestore"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 28,
+  "regexes": 32,
+  "bytes": 8700,
+  "gzip": 1946
+ },
+ "gcode": {
+  "scope": "source.gcode",
+  "display": "VSCode GCode Syntax",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 47,
+  "regexes": 35,
+  "bytes": 8962,
+  "gzip": 1629
+ },
+ "go-module": {
+  "scope": "go.mod",
+  "aliases": [
+   "go-mod",
+   "gomod"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 20,
+  "regexes": 16,
+  "bytes": 4419,
+  "gzip": 1226
+ },
+ "icu-message-format": {
+  "scope": "source.icu",
+  "display": "ICU Message Format",
+  "aliases": [
+   "icu"
+  ],
+  "embedded": [
+   "typescript"
+  ],
+  "includes": [
+   "source.js",
+   "source.ts"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 20,
+  "regexes": 19,
+  "bytes": 5916,
+  "gzip": 1323
+ },
+ "iecst": {
+  "scope": "source.st",
+  "display": "Structured Text",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 103,
+  "regexes": 101,
+  "bytes": 30787,
+  "gzip": 5805
+ },
+ "jsoniq": {
+  "scope": "source.jsoniq",
+  "display": "JSONiq",
+  "embedded": [
+   "xquery"
+  ],
+  "includes": [
+   "source.xq"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "Apache-2.0",
+  "sibling": true,
+  "rules": 51,
+  "regexes": 51,
+  "bytes": 15545,
+  "gzip": 3085
+ },
+ "lilypond": {
+  "scope": "source.lilypond",
+  "display": "LilyPond",
+  "aliases": [
+   "ly"
+  ],
+  "includes": [
+   "source.lisp"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 92,
+  "regexes": 74,
+  "bytes": 69566,
+  "gzip": 21431,
+  "untranslated": 2
+ },
+ "processing": {
+  "scope": "source.processing",
+  "display": "Processing",
+  "bundled": true,
+  "source": "vendor",
+  "license": "LicenseRef-TextMate-bundle-grant",
+  "rules": 101,
+  "regexes": 92,
+  "bytes": 29320,
+  "gzip": 6220
+ },
+ "q": {
+  "scope": "source.q",
+  "display": "q",
+  "bundled": true,
+  "source": "vendor",
+  "license": "Apache-2.0",
+  "rules": 40,
+  "regexes": 35,
+  "bytes": 13282,
+  "gzip": 3506
+ },
+ "qsharp": {
+  "scope": "source.qsharp",
+  "display": "qsharp",
+  "aliases": [
+   "qs",
+   "q#"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 120,
+  "regexes": 105,
+  "bytes": 34054,
+  "gzip": 5064
+ },
+ "reason": {
+  "scope": "source.reason",
+  "display": "Reason",
+  "embedded": [
+   "javascript"
+  ],
+  "includes": [
+   "source.js"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "ISC",
+  "rules": 258,
+  "regexes": 256,
+  "bytes": 79351,
+  "gzip": 8309,
+  "untranslated": 1
+ },
+ "renpy": {
+  "scope": "source.renpy",
+  "display": "Ren'Py",
+  "aliases": [
+   "rpy"
+  ],
+  "embedded": [
+   "regexp"
+  ],
+  "includes": [
+   "source.regexp.python"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 132,
+  "regexes": 144,
+  "bytes": 56253,
+  "gzip": 8510
+ },
+ "smarty": {
+  "scope": "text.html.smarty",
+  "display": "Smarty",
+  "embedded": [
+   "html"
+  ],
+  "includes": [
+   "text.html.basic"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "LicenseRef-TextMate-bundle-grant",
+  "rules": 24,
+  "regexes": 19,
+  "bytes": 7529,
+  "gzip": 1773
+ },
+ "xquery": {
+  "scope": "source.xq",
+  "display": "XQuery",
+  "embedded": [
+   "jsoniq"
+  ],
+  "includes": [
+   "source.jsoniq"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "Apache-2.0",
+  "rules": 36,
+  "regexes": 40,
+  "bytes": 9927,
+  "gzip": 2249
  }
 }

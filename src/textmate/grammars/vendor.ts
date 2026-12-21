@@ -2,39 +2,121 @@
 // (src/textmate/grammars-vendor/, licences in its licenses.json) by fence name: each language's
 // root scope and the grammars it needs (its own first, then those it includes).
 import type { GrammarData } from "../engine";
+import g_antlr4 from "./antlr4";
+import g_armasm from "./armasm";
+import g_autoit from "./autoit";
+import g_cooklang from "./cooklang";
+import g_css from "./css";
+import g_dns_zone_file from "./dns-zone-file";
 import g_dot from "./dot";
+import g_ejs from "./ejs";
 import g_etc from "./etc";
+import g_excel_formula from "./excel-formula";
+import g_firestore_security_rules from "./firestore-security-rules";
+import g_gcode from "./gcode";
+import g_go_module from "./go-module";
+import g_html from "./html";
+import g_icu_message_format from "./icu-message-format";
+import g_iecst from "./iecst";
 import g_ignore from "./ignore";
+import g_javascript from "./javascript";
+import g_jsoniq from "./jsoniq";
+import g_lilypond from "./lilypond";
 import g_plant_uml from "./plant-uml";
+import g_processing from "./processing";
 import g_promql from "./promql";
+import g_q from "./q";
+import g_qsharp from "./qsharp";
+import g_reason from "./reason";
+import g_regexp from "./regexp";
 import g_rego from "./rego";
+import g_renpy from "./renpy";
 import g_robotframework from "./robotframework";
+import g_smarty from "./smarty";
+import g_typescript from "./typescript";
+import g_xquery from "./xquery";
+import g_yaml from "./yaml";
 
 /** Vendored languages: root scope, grammars. */
 export const VENDOR_LANGUAGES: Record<string, readonly [string, readonly GrammarData[]]> = {
+  "antlr4": ["source.antlr", [g_antlr4]],
+  "armasm": ["source.armasm", [g_armasm]],
+  "autoit": ["source.autoit", [g_autoit]],
+  "cooklang": ["source.cooklang", [g_cooklang, g_yaml]],
+  "dns-zone-file": ["text.zone_file", [g_dns_zone_file]],
   "dot": ["source.dot", [g_dot]],
+  "ejs": ["text.html.js", [g_ejs, g_html, g_javascript, g_css]],
+  "excel-formula": ["source.excel-formula", [g_excel_formula]],
+  "firestore-security-rules": ["source.firebase", [g_firestore_security_rules]],
+  "gcode": ["source.gcode", [g_gcode]],
+  "go-module": ["go.mod", [g_go_module]],
+  "icu-message-format": ["source.icu", [g_icu_message_format, g_typescript]],
+  "iecst": ["source.st", [g_iecst]],
   "ignore": ["source.gitignore", [g_ignore, g_etc]],
+  "lilypond": ["source.lilypond", [g_lilypond]],
   "plant-uml": ["source.wsd", [g_plant_uml]],
+  "processing": ["source.processing", [g_processing]],
   "promql": ["source.promql", [g_promql]],
+  "q": ["source.q", [g_q]],
+  "qsharp": ["source.qsharp", [g_qsharp]],
+  "reason": ["source.reason", [g_reason, g_javascript]],
   "rego": ["source.rego", [g_rego]],
+  "renpy": ["source.renpy", [g_renpy, g_regexp]],
   "robotframework": ["source.robotframework", [g_robotframework]],
+  "smarty": ["text.html.smarty", [g_smarty, g_html, g_javascript, g_css]],
+  "xquery": ["source.xq", [g_xquery, g_jsoniq]],
 };
 
 /** Fence names (lower case, aliases included) to the vendored language. */
 export const VENDOR_NAMES: Record<string, string> = {
+  "antlr4": "antlr4",
+  "arm-asm": "armasm",
+  "armasm": "armasm",
+  "autoit": "autoit",
+  "cooklang": "cooklang",
+  "dns-zone": "dns-zone-file",
+  "dns-zone-file": "dns-zone-file",
   "dot": "dot",
+  "ejs": "ejs",
+  "eta": "ejs",
+  "excel-formula": "excel-formula",
+  "firestore": "firestore-security-rules",
+  "firestore-security-rules": "firestore-security-rules",
+  "g4": "antlr4",
+  "gcode": "gcode",
   "gitignore": "ignore",
+  "go-mod": "go-module",
+  "go-module": "go-module",
+  "gomod": "go-module",
   "graphviz": "dot",
   "gv": "dot",
   "hgignore": "ignore",
+  "icu": "icu-message-format",
+  "icu-message-format": "icu-message-format",
+  "iecst": "iecst",
   "ignore": "ignore",
+  "lilypond": "lilypond",
+  "ly": "lilypond",
   "npmignore": "ignore",
   "plant-uml": "plant-uml",
   "plantuml": "plant-uml",
+  "processing": "processing",
   "promql": "promql",
   "puml": "plant-uml",
+  "q": "q",
+  "q#": "qsharp",
+  "qs": "qsharp",
+  "qsharp": "qsharp",
+  "reason": "reason",
   "rego": "rego",
+  "renpy": "renpy",
   "robot": "robotframework",
   "robot-framework": "robotframework",
   "robotframework": "robotframework",
+  "rpy": "renpy",
+  "smarty": "smarty",
+  "xls": "excel-formula",
+  "xlsx": "excel-formula",
+  "xquery": "xquery",
+  "zone": "dns-zone-file",
 };

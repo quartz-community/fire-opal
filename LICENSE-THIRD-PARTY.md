@@ -44,19 +44,70 @@ The textmate mode currently uses three of them, all three from VS Code's reposit
 
 The modules of `src/textmate/grammars/vendor.ts` (in `src/textmate/grammars/`) are compiled (by `scripts/textmate/gen-local.ts`) from third-party TextMate grammars vendored in `src/textmate/grammars-vendor/`, for languages Prism has and Shiki hasn't: their rules, with their regular expressions rewritten for JavaScript. They also include some of the Shiki grammars above (HTML, JavaScript, C++, …: `src/textmate/grammars/vendor.ts` lists them). Each vendored grammar's source, licence, copyright lines and licence text are also in `src/textmate/grammars-vendor/licenses.json`.
 
-| grammar                                  | source                                                                                                                                                                                                            | licence                          | copyright                             | changes           |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | ------------------------------------- | ----------------- |
-| dot (`source.dot`)                       | [textmate/graphviz.tmbundle@d1d489f `Syntaxes/DOT.plist`](https://github.com/textmate/graphviz.tmbundle/blob/d1d489f893a0e6ef5d9021bf7dc1ffd08b3f9b90/Syntaxes/DOT.plist)                                         | LicenseRef-TextMate-bundle-grant | none in the licence                   | converted to JSON |
-| etc (`etc`)                              | [Alhadis/language-etc@7c9360a `grammars/etc.cson`](https://github.com/Alhadis/language-etc/blob/7c9360a05601560e50275279447ea648bd83bd92/grammars/etc.cson)                                                       | ISC                              | Copyright (c) 2018-2026, John Gardner | converted to JSON |
-| ignore (`source.gitignore`)              | [Alhadis/language-etc@7c9360a `grammars/gitignore.cson`](https://github.com/Alhadis/language-etc/blob/7c9360a05601560e50275279447ea648bd83bd92/grammars/gitignore.cson)                                           | ISC                              | Copyright (c) 2018-2026, John Gardner | converted to JSON |
-| plant-uml (`source.wsd`)                 | [qjebbs/vscode-plantuml@7bc1758 `syntaxes/plantuml.yaml-tmLanguage`](https://github.com/qjebbs/vscode-plantuml/blob/7bc1758ed73dc269f5721d78c6c6c01f461d7cb0/syntaxes/plantuml.yaml-tmLanguage)                   | MIT                              | Copyright (c) 2016 jebbs              | converted to JSON |
-| promql (`source.promql`)                 | [prometheus-community/vscode-promql@343bdff `syntaxes/promql.tmlanguage.yml`](https://github.com/prometheus-community/vscode-promql/blob/343bdff321c3d0901755adacadf81cb62f9d2e2d/syntaxes/promql.tmlanguage.yml) | Apache-2.0                       | none in the licence                   | converted to JSON |
-| rego (`source.rego`)                     | [open-policy-agent/vscode-opa@103c78b `syntaxes/Rego.tmLanguage`](https://github.com/open-policy-agent/vscode-opa/blob/103c78bda90d67e2361a79e7ffea8f7ed39ab016/syntaxes/Rego.tmLanguage)                         | Apache-2.0                       | none in the licence                   | converted to JSON |
-| robotframework (`source.robotframework`) | [robotcodedev/robotcode@3ca9f86 `syntaxes/robotframework.tmLanguage.json`](https://github.com/robotcodedev/robotcode/blob/3ca9f86a81c2048ad8d3a253ec94a7624837a311/syntaxes/robotframework.tmLanguage.json)       | Apache-2.0                       | none in the licence                   | none              |
+| grammar                                      | source                                                                                                                                                                                                                                    | licence                          | copyright                                                                                                                                                                                     | changes           |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| antlr4 (`source.antlr`)                      | [mike-lischke/vscode-antlr4@6dc3a1e `syntaxes/antlr.json`](https://github.com/mike-lischke/vscode-antlr4/blob/6dc3a1e1d732a7c81660b8782005cf3113c2a9ca/syntaxes/antlr.json)                                                               | MIT                              | Copyright (c) 2016 - present Mike Lischke                                                                                                                                                     | none              |
+| armasm (`source.armasm`)                     | [bavison/language-riscos@a6718cd `grammars/armasm.tmLanguage.json`](https://github.com/bavison/language-riscos/blob/a6718cd858ee6b7f390d7a2a5684e036a4a22e47/grammars/armasm.tmLanguage.json)                                             | MIT                              | Copyright (c) 2019-2026 Ben Avison                                                                                                                                                            | none              |
+| autoit (`source.autoit`)                     | [loganch/AutoIt-VSCode@b532794 `syntaxes/autoit.tmLanguage.json`](https://github.com/loganch/AutoIt-VSCode/blob/b5327941b2729e0b8ae8f616b7a32c2661d96a6f/syntaxes/autoit.tmLanguage.json)                                                 | MIT                              | Copyright (c) 2018 Logan Hampton                                                                                                                                                              | none              |
+| cooklang (`source.cooklang`)                 | [cooklang/CookVSCode@204a222 `syntaxes/cooklang.tmLanguage.json`](https://github.com/cooklang/CookVSCode/blob/204a2226ecd7e419e2efcceec5cc20df91d690c2/syntaxes/cooklang.tmLanguage.json)                                                 | MIT                              | Copyright (c) 2021 cooklang                                                                                                                                                                   | none              |
+| dns-zone-file (`text.zone_file`)             | [sixty4k/st2-zonefile@18002cc `Bind Zone Files.json-tmLanguage`](https://github.com/sixty4k/st2-zonefile/blob/18002cc24c43432ba545ff279127a1b890970d0a/Bind Zone Files.json-tmLanguage)                                                   | MIT                              | Copyright (c) 2015 Mike Robinson                                                                                                                                                              | none              |
+| dot (`source.dot`)                           | [textmate/graphviz.tmbundle@d1d489f `Syntaxes/DOT.plist`](https://github.com/textmate/graphviz.tmbundle/blob/d1d489f893a0e6ef5d9021bf7dc1ffd08b3f9b90/Syntaxes/DOT.plist)                                                                 | LicenseRef-TextMate-bundle-grant | none in the licence                                                                                                                                                                           | converted to JSON |
+| ejs (`text.html.js`)                         | [gregory-m/ejs-tmbundle@5e48fff `Syntaxes/JavaScript Template.tmLanguage`](https://github.com/gregory-m/ejs-tmbundle/blob/5e48fff7258a94a8f57b142fa38571a1f9f68c44/Syntaxes/JavaScript Template.tmLanguage)                               | MIT                              | Copyright (c) 2016 Gregory Man                                                                                                                                                                | converted to JSON |
+| etc (`etc`)                                  | [Alhadis/language-etc@7c9360a `grammars/etc.cson`](https://github.com/Alhadis/language-etc/blob/7c9360a05601560e50275279447ea648bd83bd92/grammars/etc.cson)                                                                               | ISC                              | Copyright (c) 2018-2026, John Gardner                                                                                                                                                         | converted to JSON |
+| excel-formula (`source.excel-formula`)       | [miguelangelcdm/excel-formula-formatter@b5cc71f `syntaxes/excel-formula.tmLanguage.json`](https://github.com/miguelangelcdm/excel-formula-formatter/blob/b5cc71ffd833c09401bbeacc2ac0a5b9ad618855/syntaxes/excel-formula.tmLanguage.json) | MIT                              | Copyright (c) 2025 Miguel Garay                                                                                                                                                               | none              |
+| firestore-security-rules (`source.firebase`) | [ChFlick/firecode@94b741d `syntaxes/firestorerules.tmLanguage.json`](https://github.com/ChFlick/firecode/blob/94b741d72441916bfddf02177dfcc536e92ba044/syntaxes/firestorerules.tmLanguage.json)                                           | MIT                              | Copyright (c) 2019 Christoph Flick                                                                                                                                                            | none              |
+| gcode (`source.gcode`)                       | [appliedengdesign/vscode-gcode-syntax@85465f6 `syntaxes/gcode.tmLanguage.json`](https://github.com/appliedengdesign/vscode-gcode-syntax/blob/85465f621309c49d1a6f37767975be8171c37bc5/syntaxes/gcode.tmLanguage.json)                     | MIT                              | Copyright (c) 2022 Applied Engineering & Design                                                                                                                                               | none              |
+| go-module (`go.mod`)                         | [golang/vscode-go@4cc002e `extension/syntaxes/go.mod.tmGrammar.json`](https://github.com/golang/vscode-go/blob/4cc002e35e9089f5c44f68e46f83af7b1e605ce2/extension/syntaxes/go.mod.tmGrammar.json)                                         | MIT                              | Original Work Copyright (c) 2015-2020 Microsoft Corporation; Current Work and Modifications Copyright (c) 2020-present The Go Authors                                                         | none              |
+| icu-message-format (`source.icu`)            | [vktrl/vscode-icu-message-format@48350d7 `syntaxes/icu.tmLanguage.json`](https://github.com/vktrl/vscode-icu-message-format/blob/48350d78bf0c4bf6cc7da733dd9a40a3a5ca224d/syntaxes/icu.tmLanguage.json)                                   | MIT                              | none in the licence                                                                                                                                                                           | none              |
+| iecst (`source.st`)                          | [Serhioromano/vscode-st@47be4b8 `syntaxes/st.tmLanguage.json`](https://github.com/Serhioromano/vscode-st/blob/47be4b8c3319c8f787ec24eeeb0ba1168d222e8b/syntaxes/st.tmLanguage.json)                                                       | MIT                              | Copyright (c) 2018 Sergey Romanov                                                                                                                                                             | none              |
+| ignore (`source.gitignore`)                  | [Alhadis/language-etc@7c9360a `grammars/gitignore.cson`](https://github.com/Alhadis/language-etc/blob/7c9360a05601560e50275279447ea648bd83bd92/grammars/gitignore.cson)                                                                   | ISC                              | Copyright (c) 2018-2026, John Gardner                                                                                                                                                         | converted to JSON |
+| jsoniq (`source.jsoniq`)                     | [wcandillon/language-jsoniq@89a3515 `grammars/jsoniq.cson`](https://github.com/wcandillon/language-jsoniq/blob/89a3515410d82ef32995a1d713ece09bd15eb840/grammars/jsoniq.cson)                                                             | Apache-2.0                       | none in the licence                                                                                                                                                                           | converted to JSON |
+| lilypond (`source.lilypond`)                 | [nwhetsell/linter-lilypond@eca5b0f `grammars/lilypond.cson`](https://github.com/nwhetsell/linter-lilypond/blob/eca5b0f91b959d598b601c3dcdf2194a6b1e8e79/grammars/lilypond.cson)                                                           | MIT                              | Copyright © Nathan Whetsell                                                                                                                                                                   | converted to JSON |
+| plant-uml (`source.wsd`)                     | [qjebbs/vscode-plantuml@7bc1758 `syntaxes/plantuml.yaml-tmLanguage`](https://github.com/qjebbs/vscode-plantuml/blob/7bc1758ed73dc269f5721d78c6c6c01f461d7cb0/syntaxes/plantuml.yaml-tmLanguage)                                           | MIT                              | Copyright (c) 2016 jebbs                                                                                                                                                                      | converted to JSON |
+| processing (`source.processing`)             | [textmate/processing.tmbundle@214b342 `Syntaxes/Processing.plist`](https://github.com/textmate/processing.tmbundle/blob/214b3420f12d65b125e82dc039d580326257f71b/Syntaxes/Processing.plist)                                               | LicenseRef-TextMate-bundle-grant | none in the licence                                                                                                                                                                           | converted to JSON |
+| promql (`source.promql`)                     | [prometheus-community/vscode-promql@343bdff `syntaxes/promql.tmlanguage.yml`](https://github.com/prometheus-community/vscode-promql/blob/343bdff321c3d0901755adacadf81cb62f9d2e2d/syntaxes/promql.tmlanguage.yml)                         | Apache-2.0                       | none in the licence                                                                                                                                                                           | converted to JSON |
+| q (`source.q`)                               | [KxSystems/kx-vscode@23fde1f `syntaxes/q.tmLanguage.json`](https://github.com/KxSystems/kx-vscode/blob/23fde1f39e81aa9c6036fc9d8a4fe5cc56f3fa3c/syntaxes/q.tmLanguage.json)                                                               | Apache-2.0                       | none in the licence                                                                                                                                                                           | none              |
+| qsharp (`source.qsharp`)                     | [microsoft/qdk@d602c27 `source/vscode/syntaxes/qsharp.tmLanguage.json`](https://github.com/microsoft/qdk/blob/d602c2707c447506eb244561d670f31ab9484a79/source/vscode/syntaxes/qsharp.tmLanguage.json)                                     | MIT                              | Copyright (c) Microsoft Corporation.                                                                                                                                                          | none              |
+| reason (`source.reason`)                     | [ocamllabs/vscode-ocaml-platform@1513bae `syntaxes/reason.json`](https://github.com/ocamllabs/vscode-ocaml-platform/blob/1513bae609b8411a2e0c0268f73f6d995954ef43/syntaxes/reason.json)                                                   | ISC                              | Copyright (c) 2019 OCaml Labs                                                                                                                                                                 | none              |
+| rego (`source.rego`)                         | [open-policy-agent/vscode-opa@103c78b `syntaxes/Rego.tmLanguage`](https://github.com/open-policy-agent/vscode-opa/blob/103c78bda90d67e2361a79e7ffea8f7ed39ab016/syntaxes/Rego.tmLanguage)                                                 | Apache-2.0                       | none in the licence                                                                                                                                                                           | converted to JSON |
+| renpy (`source.renpy`)                       | [renpy/language-renpy@3b45924 `grammars/renpy.cson`](https://github.com/renpy/language-renpy/blob/3b459241a21c563f364586fa5935a18714e3dcac/grammars/renpy.cson)                                                                           | MIT                              | Original work Copyright (c) 2014 GitHub Inc.; Modified work Copyright (c) 2016-2018 William Tumeo <tumeowilliam@gmail.com>; Modified work Copyright (c) 2018 Tom Rothamel <pytom@bishoujo.us> | converted to JSON |
+| robotframework (`source.robotframework`)     | [robotcodedev/robotcode@3ca9f86 `syntaxes/robotframework.tmLanguage.json`](https://github.com/robotcodedev/robotcode/blob/3ca9f86a81c2048ad8d3a253ec94a7624837a311/syntaxes/robotframework.tmLanguage.json)                               | Apache-2.0                       | none in the licence                                                                                                                                                                           | none              |
+| smarty (`text.html.smarty`)                  | [textmate/php-smarty.tmbundle@3888046 `Syntaxes/Smarty.plist`](https://github.com/textmate/php-smarty.tmbundle/blob/3888046662241e02f1a7a39eb14bc4844acc082e/Syntaxes/Smarty.plist)                                                       | LicenseRef-TextMate-bundle-grant | none in the licence                                                                                                                                                                           | converted to JSON |
+| xquery (`source.xq`)                         | [wcandillon/language-jsoniq@89a3515 `grammars/xquery.cson`](https://github.com/wcandillon/language-jsoniq/blob/89a3515410d82ef32995a1d713ece09bd15eb840/grammars/xquery.cson)                                                             | Apache-2.0                       | none in the licence                                                                                                                                                                           | converted to JSON |
 
 ### Licence texts
 
-#### LicenseRef-TextMate-bundle-grant: dot
+#### MIT: antlr4, armasm, autoit, cooklang, dns-zone-file, ejs, excel-formula, firestore-security-rules, gcode, go-module, icu-message-format, iecst, lilypond, plant-uml, qsharp
+
+(The text as one of these grammars has it; each has its own copyright lines: see the table above.)
+
+```text
+MIT License
+
+Copyright (c) 2016 - present Mike Lischke
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+#### LicenseRef-TextMate-bundle-grant: dot, processing, smarty
+
+(The text as one of these grammars has it; each has its own copyright lines: see the table above.)
 
 ```text
 If not otherwise specified (see below), files in this repository fall under the following license:
@@ -69,7 +120,7 @@ If not otherwise specified (see below), files in this repository fall under the 
 An exception is made for files in readable text which contain their own license information, or files where an accompanying file exists (in the same directory) with a “-license” suffix added to the base-name name of the original file, and an extension of txt, html, or similar. For example “tidy” is accompanied by “tidy-license.txt”.
 ```
 
-#### ISC: etc, ignore
+#### ISC: etc, ignore, reason
 
 (The text as one of these grammars has it; each has its own copyright lines: see the table above.)
 
@@ -89,30 +140,7 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-#### MIT: plant-uml
-
-```text
-The MIT License (MIT)
-
-Copyright (c) 2016 jebbs
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
-associated documentation files (the "Software"), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
-following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
-THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
-CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-```
-
-#### Apache-2.0: promql, rego, robotframework
+#### Apache-2.0: jsoniq, promql, q, rego, robotframework, xquery
 
 (The text as one of these grammars has it; each has its own copyright lines: see the table above.)
 
@@ -293,6 +321,45 @@ Apache License
       of your accepting any such warranty or additional liability.
 
    END OF TERMS AND CONDITIONS
+```
+
+#### MIT: renpy
+
+```text
+Original work Copyright (c) 2014 GitHub Inc.
+Modified work Copyright (c) 2016-2018 William Tumeo <tumeowilliam@gmail.com>
+Modified work Copyright (c) 2018 Tom Rothamel <pytom@bishoujo.us>
+
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+--------------------------------------------------------------------
+
+This package was derived from a TextMate bundle located at
+https://github.com/textmate/python.tmbundle and distributed under the following
+license, located in `README.mdown`:
+
+Permission to copy, use, modify, sell and distribute this
+software is granted. This software is provided "as is" without
+express or implied warranty, and with no claim as to its
+suitability for any purpose.
 ```
 
 <!-- end of vendored grammars -->
