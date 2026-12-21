@@ -48,10 +48,10 @@ Each `<code class="language-…">` inside a `<pre>` whose language Obsidian's Pr
 its names, case-insensitive, also `lang-…`) gets Prism's `<span class="token …">` markup; other
 blocks are left as they are, as Obsidian leaves them.
 
-| Option       | Type                     | Default      | Description                                                                                                                                                                                                        |
-| ------------ | ------------------------ | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).                                                                                 |
-| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++, Go, Rust, Ruby, PHP and Lua. |
+| Option       | Type                     | Default      | Description                                                                                                                                                                                                                                               |
+| ------------ | ------------------------ | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).                                                                                                                        |
+| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++, Go, Rust, Ruby, PHP, Lua, Bash (and shell sessions) and PowerShell. |
 
 ### Colours
 
@@ -84,7 +84,8 @@ Obsidian's tokens are the default, and stay exactly Prism's and Obsidian's (the 
 them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as plain text, in
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
 tokens: JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++,
-Go, Rust, Ruby, PHP and Lua; the others are unchanged in rich mode.
+Go, Rust, Ruby, PHP, Lua, Bash (and shell sessions) and PowerShell; the others are unchanged in
+rich mode.
 
 JavaScript, TypeScript, JSX and TSX:
 
@@ -282,6 +283,45 @@ of the same name hides it to the end of its block (a `for (int x …)` head's, C
 `auto [a, b]` names to the end of the loop's body); C++'s template value parameters (`int N`) are
 visible in their declaration. Members (`s.x`, `S::x`), labels, `goto`'s target and macros' bodies
 stay plain.
+
+Bash and shell sessions (`$ cmd`; Prism already colours the commands and builtins it knows,
+keywords, variables, options such as `-v` and `--name`, and functions defined with a `{` body):
+
+| What                                                                                  | Token       | Colour            |
+| ------------------------------------------------------------------------------------- | ----------- | ----------------- |
+| commands Prism doesn't know, where a command starts (`mytool`, `./configure`, `g++`)  | `function`  | `--code-function` |
+| function definitions Prism misses (`f() ( … )`, `function f (`)                       | `function`  | `--code-function` |
+| options Prism misses: with a `-` in the name (`--dry-run`), right before `;` `\|` `)` | `parameter` | `--code-property` |
+
+A command starts a line (one a `\` doesn't continue) or follows `;`, `&`, `|`, `&&`, `||`, `!`,
+a group's `{`, a subshell's `(`, `if`/`then`/`do`/`else`/`while`/`until`, the assignments before
+it (`X=1 cmd`), or opens `$(…)`, `` `…` `` (in strings too) and `<(…)`; it is a whole word (not
+`foo"x"` or `foo$x`), and a prompt (`$ cmd`, in a note) keeps its place. Arguments stay plain,
+also the commands that wrappers run (`sudo cmd`, `xargs cmd`: arguments, as tree-sitter has them),
+`[ … ]`/`[[ … ]]` tests, arrays, `case` patterns, a `for`'s words and here-documents. Where Prism
+loses track of the quotes (a quote it leaves unpaired, a `)` that closes nothing, as after
+`"$(cd "$(dirname "$0")")"`), the rest of the block stays plain: its strings' text may look like
+code there.
+
+PowerShell (Prism already colours cmdlets with an approved verb, its aliases, keywords and
+variables):
+
+| What                                                                                   | Token             | Colour            |
+| -------------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| types: `[System.IO.File]`, `[List[string]]`, casts, attributes (`[Parameter(…)]`)      | `class-name`      | `--code-function` |
+| class and enum names, base types (`class Foo : Bar`)                                   | `class-name`      | `--code-function` |
+| `.Member` and `[Type]::Member` that aren't called                                      | `property-access` | `--code-function` |
+| method calls (`$a.Trim()`, `[Math]::Round(…)`), commands Prism doesn't know (`mytool`) | `function`        | `--code-function` |
+| function, filter and method definitions (`function Build`, `Run() {`)                  | `function`        | `--code-function` |
+| a command's parameters (`-Path`, `-Force`)                                             | `parameter`       | `--code-property` |
+| hashtable keys (`@{ Key = 1 }`)                                                        | `property`        | `--code-property` |
+
+A type's names are in Prism's `namespace` token, which Obsidian leaves uncoloured: its text is
+split around them. A parameter is a name right after a `-` in a command's arguments (not in an
+expression: `'{0}' -f $x`, `$a -ceq $b` stay plain). A command's other arguments, a `switch`'s
+conditions, an enum's members, attributes' arguments and names Prism splits (`Do-Thing`, whose
+verb it doesn't know: its `-` is an operator) stay plain; so does the rest of a block after a
+quote Prism leaves unpaired. A prompt (`PS C:\> cmd`) keeps the command's place.
 
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });
