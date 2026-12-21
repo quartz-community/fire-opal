@@ -18,6 +18,7 @@ import { rust } from "./rust";
 import { scala } from "./scala";
 import { solidity } from "./solidity";
 import { swift } from "./swift";
+import { vala } from "./vala";
 
 export const REFINERS: Record<string, Refiner> = {
   apex,
@@ -42,4 +43,5 @@ export const REFINERS: Record<string, Refiner> = {
   scala,
   solidity,
   swift,
+  vala,
 };

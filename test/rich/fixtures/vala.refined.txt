@@ -1,0 +1,46 @@
+    public errordomain LoadError { NOT_FOUND, failed }
+    LoadError:class-name  failed:property
+    public class Window : Gtk.ApplicationWindow, Loadable {
+    Loadable:class-name
+        private int count = 0;
+    count:property
+        private Gee.HashMap<string, Item?> items;
+    Gee:class-name  HashMap:class-name  Item:class-name  items:property
+        public string title { get; set; default = "Demo"; }
+    title:property
+        public Window (Gtk.Application app, string? name = null) {
+    app:parameter  name:parameter
+            Object (application: app, title: name ?? "Demo");
+    application:parameter  app:parameter  title:parameter  name:parameter
+            this.count = app.get_windows ().length ();
+    count:property-access  app:parameter
+            var box = new Gtk.Box (Gtk.Orientation.VERTICAL, 6) {
+    Orientation:property-access
+                hexpand = true,
+    hexpand:property
+                margin_start = 12,
+    margin_start:property
+            button.clicked.connect ((b) => {
+    clicked:property-access  b:parameter
+                print ("%d %s\n", count, b.label);
+    b:parameter  label:property-access
+            foreach (var item in items.values) {
+    values:property-access
+        public Window.with_title (string title) {
+    Window:class-name  title:parameter
+            this (null, title);
+    title:parameter
+        public async void load (owned Cancellable? cancellable) throws LoadError, IOError {
+    cancellable:parameter  LoadError:class-name  IOError:class-name
+            var data = yield fetch<string> (cancellable);
+    fetch:function  cancellable:parameter
+            changed (data.length);
+    length:property-access
+        private static Item[] sorted (Gee.List<Item> list, CompareFunc<Item> cmp) {
+    Item:class-name  Gee:class-name  List:class-name  Item:class-name  list:parameter  CompareFunc:class-name  Item:class-name  cmp:parameter
+            var copy = list.to_array ();
+    list:parameter
+            return (Item[]) copy;
+    Item:class-name
+    public enum Kind { TOOL, food }
+    food:property

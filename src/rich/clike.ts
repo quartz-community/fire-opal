@@ -250,6 +250,13 @@ export interface CLike {
    * most): never a name; `class`, `interface`, `trait`, `enum` start a type's declaration.
    */
   reservedWords?: ReadonlySet<string>;
+  /**
+   * `List<T> x`, `Map<K, V>[] f(`: a capitalised type whose type arguments are Prism's operators,
+   * before a declared name or a method's (Vala; Groovy's `commandCalls` have it too).
+   */
+  operatorGenerics?: boolean;
+  /** `class A : B, C {`: a type's supertypes after `:` (Vala). */
+  colonHeritage?: boolean;
 }
 
 /** `typeModifiers`' default: keywords in a Kotlin type. */
@@ -549,6 +556,8 @@ function complete(d: CLike): CLike {
     wordParams: d.wordParams,
     commandCalls: d.commandCalls,
     reservedWords: d.reservedWords,
+    operatorGenerics: d.operatorGenerics,
+    colonHeritage: d.colonHeritage,
     typeCalls: d.typeCalls,
     structArguments: d.structArguments,
   } satisfies Record<keyof CLike, unknown>;
@@ -569,7 +578,12 @@ const isOp = (u: Unit | undefined, text: string): boolean =>
  * (names, `.`, `,`, `?`, `*`, nested `<…>`, `in`/`out`; with `params`, also `:` bounds and
  * `reified`), within `SCAN` units; -1 otherwise (`a < b && c > d` is a comparison).
  */
-export function angleClose(units: Unit[], i: number, params: boolean): number {
+export function angleClose(
+  units: Unit[],
+  i: number,
+  params: boolean,
+  types?: ReadonlySet<string>,
+): number {
   let depth = 0;
   const n = units.length;
   for (let k = i; k < n && k < i + SCAN; k++) {
@@ -586,7 +600,12 @@ export function angleClose(units: Unit[], i: number, params: boolean): number {
       t === "*" ||
       (params && t === ":") ||
       (u.kind === TOKEN &&
-        ((u.type === "keyword" && (t === "in" || t === "out" || (params && t === "reified"))) ||
+        ((u.type === "keyword" &&
+          (t === "in" ||
+            t === "out" ||
+            (params && t === "reified") ||
+            // (Vala's `f<string> (`)
+            (types !== undefined && types.has(t)))) ||
           u.type === "class-name" ||
           u.type === "annotation"))
     ))
@@ -992,7 +1011,7 @@ function classify(
 
   /** `T[] x`, `T[][] x` at `i` (`commandCalls`: Prism leaves Groovy's types plain): an array type before a name. */
   const arrayBeforeName = (i: number): boolean => {
-    if (d.commandCalls === undefined) return false;
+    if (d.commandCalls === undefined && d.operatorGenerics !== true) return false;
     const k = arrayEnd(i + 1);
     return k > i + 1 && units[k]?.kind === ID;
   };
@@ -1009,15 +1028,21 @@ function classify(
   const groovyType = (i: number): number => {
     const u = units[i]!;
     if (
-      d.commandCalls === undefined ||
+      (d.commandCalls === undefined && d.operatorGenerics !== true) ||
       !(capital(u) || (u.end - u.offset <= 7 && isWordOf(u, host, d.typeKeywords)))
     )
       return -1;
-    let end = i;
-    if (isOp(units[i + 1], "<")) {
+    // (`GLib.List<T>`: a qualified type's capitalised parts)
+    let head = i;
+    for (let m = 0; m < 4 && isText(units[head + 1], ".") && units[head + 2]?.kind === ID; m++) {
+      if (!capital(units[head + 2]!)) return -1;
+      head += 2;
+    }
+    let end = head;
+    if (isOp(units[head + 1], "<")) {
       let depth = 0;
       end = -1;
-      for (let k = i + 1; k < n && k < i + SCAN; k++) {
+      for (let k = head + 1; k < n && k < head + SCAN; k++) {
         const u = units[k]!;
         if (u.kind === ID) continue;
         const t = u.text;
@@ -1032,17 +1057,21 @@ function classify(
           t === "," ||
           t === "." ||
           t === "?" ||
-          isKeyword(u, "extends") ||
-          isKeyword(u, "super")
+          u.type === "class-name" ||
+          // (Vala's `List<weak T>`, `Map<string, int>`; Groovy's `<T extends A>`)
+          u.type === "keyword"
         ))
           break;
       }
       if (end < 0) return -1;
     }
-    const k = arrayEnd(end + 1);
+    // (Vala's `T? x`, `T* p`, `T*[] a`)
+    let q = end + 1;
+    for (let m = 0; m < 2 && (isOp(units[q], "?") || isOp(units[q], "*")); m++) q++;
+    const k = arrayEnd(q);
     const a = units[k];
     if (a === undefined || a.nl) return -1;
-    if (a.kind === ID) return end > i || k > end + 1 ? end : -1;
+    if (a.kind === ID) return end > i || k > end + 1 ? Math.max(end, k - 1) : -1;
     return a.type === "function" && isPunct(units[k + 1], "(") ? end : -1;
   };
 
@@ -1442,7 +1471,15 @@ function classify(
     else if (isPunct(u, "{")) brace(i, f, justClosed);
     else if (isPunct(u, "[")) {
       const close = partner[i]!;
-      if (units[i + 1]?.type === "attribute" && close >= 0) {
+      if (
+        close >= 0 &&
+        (units[i + 1]?.type === "attribute" ||
+          // Vala's `[CCode (cname = "x")]` before a member (Prism's `class-name`)
+          (d.colonHeritage === true &&
+            f.start &&
+            units[i + 1]?.type === "class-name" &&
+            (f.role === Role.ClassBody || f.role === Role.Block)))
+      ) {
         // a C# attribute `[A(…)]`, Prism's: the member or parameter starts after it
         prev2 = prev;
         prev = units[close]!;
@@ -2183,7 +2220,12 @@ function classify(
 
   /** `f<T>(`, `f<T> {`: a generic call (its type arguments up to `typeUntil`). */
   function genericCall(i: number): boolean {
-    const c = angleClose(units, i + 1, false);
+    const c = angleClose(
+      units,
+      i + 1,
+      false,
+      d.operatorGenerics === true ? d.typeKeywords : undefined,
+    );
     const after = c >= 0 ? units[c + 1] : undefined;
     if (
       after === undefined ||
@@ -2943,6 +2985,13 @@ function classify(
       f.start = true;
       f.bound = -1;
       f.waiting = false;
+      return;
+    }
+    if (d.colonHeritage === true && t === ":" && f.pending === Role.ClassBody) {
+      // Vala's `class A : B, C {`
+      f.type = Type.Heading;
+      f.angle = 0;
+      f.typeName = false;
       return;
     }
     if (postfix && t === ":") {
