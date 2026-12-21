@@ -13,6 +13,7 @@ import type { Refiner } from "./engine";
 import { fsharp } from "./fsharp";
 import { go } from "./go";
 import { hcl } from "./hcl";
+import { elm, haskell, purescript } from "./haskell";
 import { java } from "./java";
 import { javascript, typescript } from "./js";
 import { julia } from "./julia";
@@ -76,4 +77,7 @@ export const REFINERS: Record<string, Refiner> = {
   zig,
   odin,
   v,
+  elm,
+  haskell,
+  purescript,
 };

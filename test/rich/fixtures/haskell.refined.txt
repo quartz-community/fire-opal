@@ -1,0 +1,40 @@
+  { itemName :: String
+    itemName:property
+  , price, quantity :: Int
+    price:property  quantity:property
+newtype Store = Store { items :: Map.Map String Item }
+    items:property
+  cost :: a -> Int
+    cost:function
+  cost (Item _ p q) = p * q
+    cost:function  p:parameter  q:parameter  p:parameter  q:parameter
+total :: Store -> Int
+    total:function
+total (Store m) = sum (map cost (Map.elems m))
+    total:function  m:parameter  Map.elems:function  m:parameter
+restock :: Int -> Store -> Store
+    restock:function
+restock n store@Store { items = m }
+    restock:function  n:parameter  store:parameter  items:property  m:parameter
+  | n <= 0 = store
+    n:parameter  store:parameter
+  | otherwise = store { items = Map.map bump m }
+    store:parameter  items:property  m:parameter
+    bump item = item { quantity = quantity item + n }
+    bump:function  item:parameter  item:parameter  quantity:property  quantity:function  item:parameter  n:parameter
+cheapest :: [Item] -> Maybe Item
+    cheapest:function
+cheapest = \case
+    cheapest:function
+  xs -> Just (head (sortOn price xs))
+    sortOn:function
+report :: Store -> IO ()
+    report:function
+report store = do
+    report:function  store:parameter
+  let names = [itemName i | i <- Map.elems (items store), quantity i > 0]
+    itemName:function  Map.elems:function  items:function  store:parameter  quantity:function
+  n <- pure (total store)
+    pure:function  total:function  store:parameter
+x `plus` y = x + y
+    x:parameter  y:parameter  x:parameter  y:parameter

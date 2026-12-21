@@ -1,0 +1,42 @@
+    { count : Int
+    count:property
+    , step : Int
+    step:property
+    { count = 0, step = 1 }
+    count:property  step:property
+update : Msg -> Model -> Model
+    update:function
+update msg model =
+    update:function  msg:parameter  model:parameter
+    case msg of
+    msg:parameter
+            { model | count = model.count + model.step }
+    model:parameter  count:property  model:parameter  count:property-access  model:parameter  step:property-access
+            { model | count = model.count - model.step }
+    model:parameter  count:property  model:parameter  count:property-access  model:parameter  step:property-access
+            { model | step = clamp 1 10 n }
+    model:parameter  step:property
+view : Model -> Html Msg
+    view:function
+view model =
+    view:function  model:parameter
+            String.fromInt model.count
+    String.fromInt:function  model:parameter  count:property-access
+            List.map (\s -> button [ onClick (SetStep s) ] [ text (String.fromInt s) ]) (List.range 1 3)
+    List.map:function  s:parameter  button:function  onClick:function  s:parameter  text:function  String.fromInt:function  s:parameter  List.range:function
+    div []
+    div:function
+        [ button [ onClick Decrement ] [ text "-" ]
+    button:function  onClick:function  text:function
+        , div [] [ text label ]
+    div:function  text:function
+        , button [ onClick Increment ] [ text "+" ]
+    button:function  onClick:function  text:function
+        , div [] steps
+    div:function
+names : List { a | name : String } -> List String
+    names:function  name:property
+names =
+    names:function
+    List.map .name
+    List.map:function  name:property-access
