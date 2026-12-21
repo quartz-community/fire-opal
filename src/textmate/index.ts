@@ -9,6 +9,7 @@ import { go } from "./go";
 import { python } from "./python";
 import { json } from "./json";
 import { css } from "./css";
+import { yaml } from "./yaml";
 import { segments } from "./segments";
 import { Theme, type Style, type TextmateTheme } from "./theme";
 
@@ -21,6 +22,7 @@ const SCOPERS: Record<string, { root: string; scoper: Scoper }> = {
   go: { root: "source.go", scoper: go },
   json: { root: "source.json", scoper: json },
   css: { root: "source.css", scoper: css },
+  yaml: { root: "source.yaml", scoper: yaml },
 };
 
 /** Fence names (aliases included) to the scoper's language. */
@@ -32,6 +34,8 @@ const NAMES: Record<string, string> = {
   go: "go",
   json: "json",
   css: "css",
+  yaml: "yaml",
+  yml: "yaml",
 };
 
 /** Languages with TextMate scopes, by any fence name. */
