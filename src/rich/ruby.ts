@@ -228,13 +228,20 @@ function touching(u: Unit, next: Unit | undefined, host: TokenStream): boolean {
   );
 }
 
+/** A plain `in`: Crystal's keyword (Ruby's is Prism's keyword: never plain). */
+function crystalIn(u: Unit, host: TokenStream): boolean {
+  if (u.end - u.offset !== 2) return false;
+  const s = host[u.at] as string;
+  return s.charCodeAt(u.offset) === 0x69 && s.charCodeAt(u.offset + 1) === 0x6e;
+}
+
 /** Keywords a call without parentheses can take as its first argument. */
 const ARGUMENT_KEYWORDS = new Set(["nil", "self", "not", "defined", "super", "do"]);
 
 /** Whether a unit can start a call's first argument, as in `puts x` (after a space). */
 function argument(u: Unit | undefined, host: TokenStream): boolean {
   if (u === undefined || u.nl) return false;
-  if (u.kind === ID) return !glued(u, host);
+  if (u.kind === ID) return !glued(u, host) && !crystalIn(u, host);
   if (u.kind !== TOKEN) return false;
   const t = u.type;
   return (
@@ -480,7 +487,9 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
     if (u.kind === ID) {
       let cls: string | undefined;
       const call = isPunct(next, "(") && !next!.nl;
-      if (header) {
+      if (crystalIn(u, host)) {
+        // Crystal's `in` (no keyword in Prism's grammar): `{% for x in xs %}`, `case x in`
+      } else if (header) {
         // a name Prism's `\w` misses (beyond ASCII): `def é(`
         cls = "function";
         header = afterName(next, touching(u, next, host));
@@ -682,10 +691,16 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
       }
     } else if (isText(u, "|") && f.role === Role.Block) {
       stack.pop();
-    } else if (isText(u, "-") && isText(next, ">") && next!.at === u.at + 1) {
+    } else if (
+      (isText(u, "-") && isText(next, ">") && next!.at === u.at + 1) ||
+      // (Crystal's `->` is one operator; `->obj.m(T)` and `A -> B` aren't lambdas)
+      (isText(u, "->") && crystalLambda(units, partner, i, host))
+    ) {
       // `->(x)`, `-> x {`
-      i++;
-      prev = next;
+      if (isText(u, "-")) {
+        i++;
+        prev = next;
+      } else prev = u;
       lambda = [];
       lambdaDepth = stack.length;
       const after = units[i + 1];
@@ -745,3 +760,40 @@ function touchingBefore(u: Unit, host: TokenStream): boolean {
 }
 
 export const ruby = refiner(LEXICON, classify);
+
+/**
+ * Whether Crystal's `->` at `i` starts a proc literal: `->(x : T) {` (its `)` before `{` or `do`)
+ * or `-> x {` (a lowercase name after a space); not a method's pointer (`->obj.m(T)`, `->f`) or a
+ * proc type (`A -> B`, `-> Int32`).
+ */
+function crystalLambda(units: Unit[], partner: Int32Array, i: number, host: TokenStream): boolean {
+  const n = units[i + 1];
+  if (n === undefined) return false;
+  if (isPunct(n, "(")) {
+    const c = partner[i + 1]!;
+    return c > 0 && (isPunct(units[c + 1], "{") || isKeyword(units[c + 1], "do"));
+  }
+  if (n.kind !== ID || n.offset === 0) return false;
+  const s = host[n.at] as string;
+  const before = s.charCodeAt(n.offset - 1);
+  const first = s.charCodeAt(n.offset);
+  return (before === 0x20 || before === 0x09) && !(first >= 0x41 && first <= 0x5a);
+}
+
+/**
+ * Crystal: Prism's Crystal grammar extends Ruby's, and so does its refiner. Crystal's own tokens
+ * hold code: annotations `@[Link("m")]` (their arguments) and macro expansions `{{ x }}`.
+ */
+export const crystal = refiner(
+  {
+    ascii: LEXICON.ascii,
+    hash: false,
+    tokens: {
+      ...LEXICON.tokens,
+      attribute: TokenKind.Holder,
+      args: TokenKind.Code,
+      expansion: TokenKind.Holder,
+    },
+  },
+  classify,
+);

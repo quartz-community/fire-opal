@@ -14,7 +14,7 @@ import { kotlin } from "./kotlin";
 import { lua } from "./lua";
 import { php } from "./php";
 import { python } from "./python";
-import { ruby } from "./ruby";
+import { crystal, ruby } from "./ruby";
 import { rust } from "./rust";
 import { scala } from "./scala";
 import { solidity } from "./solidity";
@@ -25,6 +25,7 @@ export const REFINERS: Record<string, Refiner> = {
   apex,
   c,
   cpp,
+  crystal,
   csharp,
   d,
   dart,
