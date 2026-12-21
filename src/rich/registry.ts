@@ -19,6 +19,7 @@ import { julia } from "./julia";
 import { kotlin } from "./kotlin";
 import { lua } from "./lua";
 import { nix } from "./nix";
+import { odin } from "./odin";
 import { ocaml } from "./ml";
 import { php } from "./php";
 import { powershell } from "./powershell";
@@ -72,4 +73,5 @@ export const REFINERS: Record<string, Refiner> = {
   solidity,
   vala,
   zig,
+  odin,
 };

@@ -1,0 +1,77 @@
+package game
+
+import "core:fmt"
+import rl "vendor:raylib"
+
+Vec2 :: [2]f32
+Entity_Id :: distinct u32
+
+Entity :: struct {
+	id:       Entity_Id,
+	pos, vel: Vec2,
+	name:     string,
+	using base: Base,
+	children: [dynamic]^Entity,
+}
+
+Kind :: enum u8 {
+	Player,
+	Enemy = 2,
+}
+
+Shape :: union {
+	Circle,
+	Rect,
+}
+
+@(private = "file")
+world: map[Entity_Id]Entity
+
+spawn :: proc(name: string, pos := Vec2{0, 0}, allocator := context.allocator) -> (e: ^Entity, ok: bool) {
+	e = new(Entity, allocator)
+	e^ = Entity{name = name, pos = pos}
+	e.vel = {1, 0}
+	world[e.id] = e^
+	return e, true
+}
+
+update :: proc(entities: []^Entity, dt: f32) {
+	for e, i in entities {
+		e.pos += e.vel * dt
+		if e.pos.x > 100 do e.pos.x = 0
+		fmt.printfln("%d: %v", i, e.pos)
+	}
+	dt := dt * 2
+	fmt.println(dt)
+}
+
+area :: proc(s: Shape) -> f32 {
+	switch v in s {
+	case Circle:
+		return v.r * v.r * 3.14
+	case Rect:
+		return v.w * v.h
+	}
+	return 0
+}
+
+Stack :: struct($T: typeid, $N: int) {
+	items: [N]T,
+	len:   int,
+}
+
+push :: proc(s: ^Stack($T, $N), x: T) {
+	s.items[s.len] = x
+	s.len += 1
+}
+
+main :: proc() {
+	e, ok := spawn("player", pos = {1, 2})
+	if !ok do return
+	update([]^Entity{e}, 0.016)
+	speed := cast(f32)len(e.children)
+	rl.DrawText("hi", 10, 10, 20, rl.RED)
+	kind := Kind.Player
+	_ = speed
+	_ = kind
+}
