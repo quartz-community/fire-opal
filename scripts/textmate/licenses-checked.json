@@ -1,0 +1,259 @@
+{
+  "checked": "2026-12-21",
+  "about": "Licences of Shiki's grammars that tm-grammars records without one (or as NOASSERTION), checked by hand against each grammar's repository at the pinned commit; scripts/textmate/licenses.ts applies them over tm-grammars' records.",
+  "grammars": {
+    "abap": {
+      "license": "LicenseRef-TextMate-bundle-grant",
+      "copyright": [],
+      "evidence": [
+        "https://github.com/pvl/abap.tmbundle/blob/92e17e62a9449d2a6f87bfb30b4f920986c24018/README.md (# License)"
+      ],
+      "notes": "pvl's bundle reuses the textmate.org README licence text. No per-file -license file in Syntaxes/. Grant text: \"Permission to copy, use, modify, sell and distribute this software is granted. This software is provided \"as is\" without express or implied warranty, and with no claim as to its suitability for any purpose.\" (TextMate bundle grant; no SPDX id). No copyright holder named."
+    },
+    "applescript": {
+      "license": "LicenseRef-TextMate-bundle-grant",
+      "copyright": [],
+      "evidence": [
+        "https://github.com/textmate/applescript.tmbundle/blob/4947cad7494eba084c21cfe04689b4efce96700f/README.mdown (# License)"
+      ],
+      "notes": "No per-file -license file in Syntaxes/. Grant text: \"Permission to copy, use, modify, sell and distribute this software is granted. This software is provided \"as is\" without express or implied warranty, and with no claim as to its suitability for any purpose.\" (TextMate bundle grant; no SPDX id). No copyright holder named."
+    },
+    "dream-maker": {
+      "license": "MIT",
+      "copyright": ["Copyright (c) 2016 Pieter-Jan Briers, Kyle J. Kemp"],
+      "attribution": "upstream; port itself has no licence",
+      "evidence": [
+        "https://github.com/gbasood/vscode-atomic-dreams/blob/22d2bf0325f65697ea542856280f66e9e098f4a2/README.md ('straight port of Atomic Dreams')",
+        "https://github.com/PJB3005/atomic-dreams/blob/master/LICENSE",
+        "https://github.com/PJB3005/atomic-dreams/blob/master/grammars/dream%20maker.cson"
+      ],
+      "notes": "gbasood/vscode-atomic-dreams has no licence, but its dm.tmLanguage.cson is identical to the MIT upstream except one regex (`(?:\\b(var))` -> `(var)`); the .json is a cson2json conversion. Ship with the upstream MIT notice; small residual risk on the port's trivial change."
+    },
+    "erb": {
+      "license": "LicenseRef-TextMate-bundle-grant",
+      "copyright": [],
+      "evidence": [
+        "https://github.com/textmate/ruby.tmbundle/blob/ecf0f1df23984bcff9b51552e35d9696cb0d9539/README.mdown (# License)"
+      ],
+      "notes": "No 'HTML (Ruby - ERB)-license' file in Syntaxes/. Grant text: \"Permission to copy, use, modify, sell and distribute this software is granted. This software is provided \"as is\" without express or implied warranty, and with no claim as to its suitability for any purpose.\" (TextMate bundle grant; no SPDX id). No copyright holder named."
+    },
+    "hurl": {
+      "license": "MIT",
+      "copyright": [],
+      "attribution": "package.json only; no copyright line; package.json author: Niklas Mollenhauer",
+      "evidence": [
+        "https://github.com/nikeee/language-hurl/blob/dec5d90bea8a13d21fd8365d5a0d2d35453653c1/package.json (\"license\": \"MIT\")"
+      ],
+      "notes": "No LICENSE file in the repo (licence API 404), only the package.json field. Attribute to Niklas Mollenhauer."
+    },
+    "kusto": {
+      "license": "Apache-2.0",
+      "copyright": [],
+      "attribution": "no copyright line in LICENSE; README: forked from josin/kusto-syntax-highlighting, original author Josef Sin",
+      "evidence": [
+        "https://github.com/rosshamish/kuskus/blob/2a5d25aa9e1680b90e77b2477d710d11af8fcd88/kusto-syntax-highlighting/LICENSE",
+        "https://github.com/rosshamish/kuskus/blob/2a5d25aa9e1680b90e77b2477d710d11af8fcd88/kusto-syntax-highlighting/package.json (\"license\": \"Apache-2.0\")",
+        "https://github.com/rosshamish/kuskus/blob/2a5d25aa9e1680b90e77b2477d710d11af8fcd88/kusto-syntax-highlighting/README.md"
+      ],
+      "notes": "Licence is in the subdirectory, so tm-grammars (repo-level licence API) missed it. Lineage: josin/kusto-syntax-highlighting (Apache-2.0) <- madskristensen/TextmateBundleInstaller kusto.plist (repo Apache-2.0, 'Copyright 2016 Mads Kristensen'). Apache-2.0 needs licence text + notice of modification; no NOTICE file exists."
+    },
+    "logo": {
+      "license": "LicenseRef-TextMate-bundle-grant",
+      "copyright": [],
+      "evidence": [
+        "https://github.com/textmate/logo.tmbundle/blob/3205e987ed2a2aa11accdd55a7d094832441f89c/README.mdown (# License)"
+      ],
+      "notes": "Grant text: \"Permission to copy, use, modify, sell and distribute this software is granted. This software is provided \"as is\" without express or implied warranty, and with no claim as to its suitability for any purpose.\" (TextMate bundle grant; no SPDX id). No copyright holder named."
+    },
+    "matlab": {
+      "license": "BSD-2-Clause",
+      "copyright": ["Copyright 2018 The MathWorks, Inc."],
+      "evidence": [
+        "https://github.com/mathworks/MATLAB-Language-grammar/blob/69dbf20c1eb19efd629c0438a2a493e60617e8de/license.txt",
+        "https://github.com/mathworks/MATLAB-Language-grammar/blob/69dbf20c1eb19efd629c0438a2a493e60617e8de/package.json (\"license\": \"BSD-2-Clause\")"
+      ],
+      "notes": "File is license.txt (lower case), which GitHub's licence API does not detect."
+    },
+    "mipsasm": {
+      "license": "LicenseRef-TextMate-bundle-grant",
+      "copyright": [],
+      "evidence": [
+        "https://github.com/textmate/mips.tmbundle/blob/eb7601016a109bf912a48a1c21988f3c4a59fb3a/README.mdown (# License)"
+      ],
+      "notes": "Grant text: \"Permission to copy, use, modify, sell and distribute this software is granted. This software is provided \"as is\" without express or implied warranty, and with no claim as to its suitability for any purpose.\" (TextMate bundle grant; no SPDX id). No copyright holder named."
+    },
+    "po": {
+      "license": "LicenseRef-TextMate-bundle-grant",
+      "copyright": [],
+      "evidence": [
+        "https://github.com/textmate/gettext.tmbundle/blob/08bb69558d82ada8d4f36b8869f871ce69014749/README.mdown (# License)"
+      ],
+      "notes": "Grant text: \"Permission to copy, use, modify, sell and distribute this software is granted. This software is provided \"as is\" without express or implied warranty, and with no claim as to its suitability for any purpose.\" (TextMate bundle grant; no SPDX id). No copyright holder named."
+    },
+    "rel": {
+      "license": "MIT",
+      "copyright": [],
+      "attribution": "README statement only; no copyright line; package.json author: Mohammad Dashti and Amy Tabor, support@relational.ai",
+      "evidence": [
+        "https://github.com/relationalai-oss/rel_vscode/blob/63dda4dee48c67b037357f47b562185484555ea9/README.md (## License -> MIT)"
+      ],
+      "notes": "No LICENSE file and no package.json license; only README says MIT."
+    },
+    "sparql": {
+      "license": "Apache-2.0",
+      "copyright": [],
+      "attribution": "no copyright line; Stardog Union",
+      "evidence": [
+        "https://github.com/stardog-union/stardog-vsc/blob/a1963c610cde0eab23c44fc01ab36652565524de/stardog-rdf-grammars/LICENSE",
+        "https://github.com/stardog-union/stardog-vsc/blob/a1963c610cde0eab23c44fc01ab36652565524de/stardog-rdf-grammars/package.json (\"license\": \"Apache-2.0\")",
+        "https://github.com/stardog-union/stardog-vsc/blob/a1963c610cde0eab23c44fc01ab36652565524de/stardog-rdf-grammars/README.md (## License)"
+      ],
+      "notes": "Licence in subdirectory, missed by tm-grammars."
+    },
+    "toml": {
+      "license": "LicenseRef-TextMate-bundle-grant",
+      "copyright": [],
+      "evidence": [
+        "https://github.com/textmate/toml.tmbundle/blob/e82b64c1e86396220786846201e9aa3f0a2d9ca2/README.mdown (# License)"
+      ],
+      "notes": "Grant text: \"Permission to copy, use, modify, sell and distribute this software is granted. This software is provided \"as is\" without express or implied warranty, and with no claim as to its suitability for any purpose.\" (TextMate bundle grant; no SPDX id). No copyright holder named."
+    },
+    "ts-tags": {
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2021 Pine Wu",
+        "Copyright (c) 2023 Anthony Fu <https://github.com/antfu>"
+      ],
+      "attribution": "tm-grammars' own",
+      "evidence": [
+        "https://github.com/shikijs/textmate-grammars-themes/blob/main/sources-grammars.ts (inline `source: () => ({patterns:[{include:'source.ts'}], scopeName:'source.ts.tags'})`)",
+        "https://github.com/shikijs/textmate-grammars-themes/blob/main/LICENSE"
+      ],
+      "notes": "No upstream: a 121-byte stub written by Shiki that includes source.ts; the actual content comes from its embedded langs typescript + es-tag-css/glsl/graphql/html/sql/xml, all MIT per licenses.json - check those separately."
+    },
+    "turtle": {
+      "license": "Apache-2.0",
+      "copyright": [],
+      "attribution": "no copyright line; Stardog Union",
+      "evidence": [
+        "https://github.com/stardog-union/stardog-vsc/blob/3f1364b08bdbf4b4d77f123682db7d2b708b2f6e/stardog-rdf-grammars/LICENSE",
+        "https://github.com/stardog-union/stardog-vsc/blob/3f1364b08bdbf4b4d77f123682db7d2b708b2f6e/stardog-rdf-grammars/package.json (\"license\": \"Apache-2.0\")"
+      ],
+      "notes": "Same package as sparql (different commit)."
+    },
+    "yaml": {
+      "license": "MIT",
+      "copyright": ["Copyright (c) 2015 FichteFoll <fichtefoll2@googlemail.com>"],
+      "evidence": [
+        "https://github.com/textmate/yaml.tmbundle/blob/e54ceae3b719506dba7e481a77cea4a8b576ae46/Syntaxes/YAML-license.txt"
+      ],
+      "notes": "Per-file exception in the textmate README: YAML.tmLanguage is accompanied by YAML-license.txt (MIT), which overrides the TextMate grant."
+    },
+    "apache": {
+      "license": "BSD-2-Clause",
+      "copyright": ["Copyright (c) 2012, Colin T.A. Gray"],
+      "evidence": [
+        "https://github.com/colinta/ApacheConf.tmLanguage/blob/1fdb47b6fe2cea20cfedbc522bff3ff1ed656c07/LICENSE"
+      ],
+      "notes": "Provenance caveat: README says the grammar was 'spearheaded' by GreyWyvern (with radiosilence) on the Sublime forum; package.json author is 'GreyWyvern and radiosilence'. No licence from those original authors found."
+    },
+    "apex": {
+      "license": "BSD-3-Clause",
+      "copyright": [
+        "Copyright (c) 2018, Salesforce.com, Inc.",
+        "Copyright (c) 2016 .NET Foundation (upstream dotnet/csharp-tmLanguage, MIT)"
+      ],
+      "evidence": [
+        "https://github.com/forcedotcom/apex-tmLanguage/blob/611becc66c4553876ac6fd0287f57135581e2e59/LICENSE ('License for modifications and not otherwise marked')",
+        "https://github.com/forcedotcom/apex-tmLanguage/blob/611becc66c4553876ac6fd0287f57135581e2e59/README.md (copied from dotnet/csharp-tmLanguage)",
+        "https://github.com/dotnet/csharp-tmLanguage/blob/main/LICENSE"
+      ],
+      "notes": "package.json says MIT, LICENSE says BSD-3-Clause; both permissive. Include both notices (BSD-3 for Salesforce, MIT for .NET Foundation upstream)."
+    },
+    "asciidoc": {
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2016 - present, João Pinto and the Asciidoctor Project",
+        "Copyright (c) 2015 - present Microsoft Corporation"
+      ],
+      "evidence": [
+        "https://github.com/asciidoctor/asciidoctor-vscode/blob/09c406fcd67a300cfc1f49267c70cc97db978986/LICENSE"
+      ],
+      "notes": "NOASSERTION only because the MIT text has an extra 'Based on vscode markdown' line. package.json: MIT."
+    },
+    "cue": {
+      "license": "MIT",
+      "copyright": [
+        "Original Work Copyright (c) 2019-2020 Andrew Hodges",
+        "Current Work and Modifications Copyright (c) 2020-present The CUE Authors"
+      ],
+      "evidence": [
+        "https://github.com/cue-lang/vscode-cue/blob/63389986b37e0e16e1069a00dfa6da01ed9eccf5/LICENSE",
+        "https://github.com/cue-lang/vscode-cue/blob/63389986b37e0e16e1069a00dfa6da01ed9eccf5/extension/LICENSE",
+        "https://github.com/cue-lang/vscode-cue/blob/63389986b37e0e16e1069a00dfa6da01ed9eccf5/extension/package.json (\"license\": \"MIT\")"
+      ],
+      "notes": "tm-grammars metadata had no copyright lines for cue (its regex missed the 'Original Work Copyright' wording)."
+    },
+    "llvm": {
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "copyright": [],
+      "attribution": "no copyright line; LLVM Project",
+      "evidence": [
+        "https://github.com/llvm/llvm-project/blob/932a5ca59564c9e5fe15e21b13d25e67b1ababb6/LICENSE.TXT",
+        "https://github.com/llvm/llvm-project/blob/932a5ca59564c9e5fe15e21b13d25e67b1ababb6/llvm/utils/vscode/llvm/README.md (translated from llvm/utils/textmate)"
+      ],
+      "notes": "Apache-2.0 obligations (licence text, modification notice)."
+    },
+    "luau": {
+      "license": "MIT",
+      "copyright": ["Copyright (c) JohnnyMorganz", "Copyright (c) Microsoft Corporation"],
+      "evidence": [
+        "https://github.com/JohnnyMorganz/Luau.tmLanguage/blob/526755d5c55faf38b0ed35f4ab8eb4d0f750fb06/LICENSE.md",
+        "https://github.com/JohnnyMorganz/Luau.tmLanguage/blob/526755d5c55faf38b0ed35f4ab8eb4d0f750fb06/README.md (forked from microsoft/TypeScript-TmLanguage, MIT)"
+      ],
+      "notes": "LICENSE.md contains two MIT notices (own + TypeScript-TmLanguage)."
+    },
+    "nim": {
+      "license": "MIT",
+      "copyright": ["Copyright (c) Xored Software Inc."],
+      "evidence": [
+        "https://github.com/pragmagic/vscode-nim/blob/0272a0544ddf147fde98f8a8f2b624b7dcb19eb3/LICENSE",
+        "https://github.com/pragmagic/vscode-nim/blob/0272a0544ddf147fde98f8a8f2b624b7dcb19eb3/package.json (\"license\": \"MIT\")"
+      ],
+      "notes": ""
+    },
+    "purescript": {
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2015 Nicholas Wolverson",
+        "Copyright (c) 2014 Darin Morrison",
+        "Copyright (c) 2015 Atom-Haskell"
+      ],
+      "evidence": [
+        "https://github.com/nwolverson/vscode-language-purescript/blob/b7641936190d6d8eb346660284dab3a5d1cc636f/LICENSE.md"
+      ],
+      "notes": "Derived from atom-language-purescript (MIT), itself derived from atom-haskell/language-haskell (MIT); all three notices are in LICENSE.md."
+    },
+    "sass": {
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2016-2019 Robin Bentley, 2019-present Leonard Grosoli",
+        "Copyright (c) 2011-2019 GitHub Inc. (atom/language-sass, 'Sass grammar definitions (Sass.json only)')"
+      ],
+      "evidence": [
+        "https://github.com/TheRealSyler/vscode-sass-indented/blob/f0e50cfaca4b64a1d49f8d938f188d6fd0bcfb6f/LICENSE",
+        "https://github.com/TheRealSyler/vscode-sass-indented/blob/f0e50cfaca4b64a1d49f8d938f188d6fd0bcfb6f/package.json (\"license\": \"MIT\")"
+      ],
+      "notes": ""
+    },
+    "wolfram": {
+      "license": "MIT",
+      "copyright": ["Copyright 2021 Wolfram Research Inc."],
+      "evidence": [
+        "https://github.com/WolframResearch/vscode-wolfram/blob/8b55fb1724d971a303120b3f5b981d654c308c59/LICENSE",
+        "https://github.com/WolframResearch/vscode-wolfram/blob/8b55fb1724d971a303120b3f5b981d654c308c59/package.json (\"license\": \"MIT\")"
+      ],
+      "notes": "At the pinned commit LICENSE is plain MIT (17 lines). Current master's LICENSE (commit 9edfe6b2ab, 2024-11-19) appends 'This project includes work covered by...' + the Apache-2.0 text without naming the work; that is what tm-grammars' NOTICE embeds and why it says NOASSERTION. Not tied to the grammar at the pinned commit."
+    }
+  }
+}

@@ -5,8 +5,12 @@
    "origin": "shiki",
    "source": "https://github.com/pvl/abap.tmbundle/blob/92e17e62a9449d2a6f87bfb30b4f920986c24018/Syntaxes/ABAP.tmLanguage",
    "repository": "https://github.com/pvl/abap.tmbundle",
-   "license": null,
-   "copyright": []
+   "license": "LicenseRef-TextMate-bundle-grant",
+   "copyright": [],
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/pvl/abap.tmbundle/blob/92e17e62a9449d2a6f87bfb30b4f920986c24018/README.md (# License)"
+   ]
   },
   "abnf": {
    "origin": "shiki",
@@ -194,20 +198,31 @@
    "origin": "shiki",
    "source": "https://github.com/colinta/ApacheConf.tmLanguage/blob/1fdb47b6fe2cea20cfedbc522bff3ff1ed656c07/ApacheConf.tmLanguage",
    "repository": "https://github.com/colinta/ApacheConf.tmLanguage",
-   "license": "NOASSERTION",
+   "license": "BSD-2-Clause",
    "licenseUrl": "https://raw.githubusercontent.com/colinta/ApacheConf.tmLanguage/main/LICENSE",
    "copyright": [
     "Copyright (c) 2012, Colin T.A. Gray"
+   ],
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/colinta/ApacheConf.tmLanguage/blob/1fdb47b6fe2cea20cfedbc522bff3ff1ed656c07/LICENSE"
    ]
   },
   "apex": {
    "origin": "shiki",
    "source": "https://github.com/forcedotcom/apex-tmLanguage/blob/611becc66c4553876ac6fd0287f57135581e2e59/grammars/apex.tmLanguage",
    "repository": "https://github.com/forcedotcom/apex-tmLanguage",
-   "license": "NOASSERTION",
+   "license": "BSD-3-Clause",
    "licenseUrl": "https://raw.githubusercontent.com/forcedotcom/apex-tmLanguage/main/LICENSE",
    "copyright": [
-    "Copyright (c) 2018, Salesforce.com, Inc."
+    "Copyright (c) 2018, Salesforce.com, Inc.",
+    "Copyright (c) 2016 .NET Foundation (upstream dotnet/csharp-tmLanguage, MIT)"
+   ],
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/forcedotcom/apex-tmLanguage/blob/611becc66c4553876ac6fd0287f57135581e2e59/LICENSE ('License for modifications and not otherwise marked')",
+    "https://github.com/forcedotcom/apex-tmLanguage/blob/611becc66c4553876ac6fd0287f57135581e2e59/README.md (copied from dotnet/csharp-tmLanguage)",
+    "https://github.com/dotnet/csharp-tmLanguage/blob/main/LICENSE"
    ]
   },
   "apl": {
@@ -225,8 +240,12 @@
    "origin": "shiki",
    "source": "https://github.com/textmate/applescript.tmbundle/blob/4947cad7494eba084c21cfe04689b4efce96700f/Syntaxes/AppleScript.tmLanguage",
    "repository": "https://github.com/textmate/applescript.tmbundle",
-   "license": null,
-   "copyright": []
+   "license": "LicenseRef-TextMate-bundle-grant",
+   "copyright": [],
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/textmate/applescript.tmbundle/blob/4947cad7494eba084c21cfe04689b4efce96700f/README.mdown (# License)"
+   ]
   },
   "ara": {
    "origin": "shiki",
@@ -244,11 +263,15 @@
    "origin": "shiki",
    "source": "https://github.com/asciidoctor/asciidoctor-vscode/blob/09c406fcd67a300cfc1f49267c70cc97db978986/syntaxes/asciidoc.tmLanguage.json",
    "repository": "https://github.com/asciidoctor/asciidoctor-vscode",
-   "license": "NOASSERTION",
+   "license": "MIT",
    "licenseUrl": "https://raw.githubusercontent.com/asciidoctor/asciidoctor-vscode/main/LICENSE",
    "copyright": [
     "Copyright (c) 2016 - present, João Pinto and the Asciidoctor Project",
     "Copyright (c) 2015 - present Microsoft Corporation"
+   ],
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/asciidoctor/asciidoctor-vscode/blob/09c406fcd67a300cfc1f49267c70cc97db978986/LICENSE"
    ]
   },
   "asm": {
@@ -593,9 +616,18 @@
    "origin": "shiki",
    "source": "https://github.com/cue-lang/vscode-cue/blob/63389986b37e0e16e1069a00dfa6da01ed9eccf5/extension/syntaxes/cue.tmLanguage.json",
    "repository": "https://github.com/cue-lang/vscode-cue",
-   "license": "NOASSERTION",
+   "license": "MIT",
    "licenseUrl": "https://raw.githubusercontent.com/cue-lang/vscode-cue/master/LICENSE",
-   "copyright": []
+   "copyright": [
+    "Original Work Copyright (c) 2019-2020 Andrew Hodges",
+    "Current Work and Modifications Copyright (c) 2020-present The CUE Authors"
+   ],
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/cue-lang/vscode-cue/blob/63389986b37e0e16e1069a00dfa6da01ed9eccf5/LICENSE",
+    "https://github.com/cue-lang/vscode-cue/blob/63389986b37e0e16e1069a00dfa6da01ed9eccf5/extension/LICENSE",
+    "https://github.com/cue-lang/vscode-cue/blob/63389986b37e0e16e1069a00dfa6da01ed9eccf5/extension/package.json (\"license\": \"MIT\")"
+   ]
   },
   "cypher": {
    "origin": "shiki",
@@ -695,8 +727,17 @@
    "origin": "shiki",
    "source": "https://github.com/gbasood/vscode-atomic-dreams/blob/22d2bf0325f65697ea542856280f66e9e098f4a2/syntaxes/dm.tmLanguage.json",
    "repository": "https://github.com/gbasood/vscode-atomic-dreams",
-   "license": null,
-   "copyright": []
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2016 Pieter-Jan Briers, Kyle J. Kemp"
+   ],
+   "attribution": "upstream; port itself has no licence",
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/gbasood/vscode-atomic-dreams/blob/22d2bf0325f65697ea542856280f66e9e098f4a2/README.md ('straight port of Atomic Dreams')",
+    "https://github.com/PJB3005/atomic-dreams/blob/master/LICENSE",
+    "https://github.com/PJB3005/atomic-dreams/blob/master/grammars/dream%20maker.cson"
+   ]
   },
   "edge": {
    "origin": "shiki",
@@ -764,8 +805,12 @@
    "origin": "shiki",
    "source": "https://github.com/textmate/ruby.tmbundle/blob/ecf0f1df23984bcff9b51552e35d9696cb0d9539/Syntaxes/HTML%20(Ruby%20-%20ERB).tmLanguage",
    "repository": "https://github.com/textmate/ruby.tmbundle",
-   "license": null,
-   "copyright": []
+   "license": "LicenseRef-TextMate-bundle-grant",
+   "copyright": [],
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/textmate/ruby.tmbundle/blob/ecf0f1df23984bcff9b51552e35d9696cb0d9539/README.mdown (# License)"
+   ]
   },
   "erlang": {
    "origin": "shiki",
@@ -1196,8 +1241,13 @@
    "origin": "shiki",
    "source": "https://github.com/nikeee/language-hurl/blob/dec5d90bea8a13d21fd8365d5a0d2d35453653c1/grammars/hurl.tmlanguage.json",
    "repository": "https://github.com/nikeee/language-hurl",
-   "license": null,
-   "copyright": []
+   "license": "MIT",
+   "copyright": [],
+   "attribution": "package.json only; no copyright line; package.json author: Niklas Mollenhauer",
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/nikeee/language-hurl/blob/dec5d90bea8a13d21fd8365d5a0d2d35453653c1/package.json (\"license\": \"MIT\")"
+   ]
   },
   "hxml": {
    "origin": "shiki",
@@ -1428,8 +1478,15 @@
    "origin": "shiki",
    "source": "https://github.com/rosshamish/kuskus/blob/2a5d25aa9e1680b90e77b2477d710d11af8fcd88/kusto-syntax-highlighting/syntaxes/kusto.tmLanguage.json",
    "repository": "https://github.com/rosshamish/kuskus",
-   "license": null,
-   "copyright": []
+   "license": "Apache-2.0",
+   "copyright": [],
+   "attribution": "no copyright line in LICENSE; README: forked from josin/kusto-syntax-highlighting, original author Josef Sin",
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/rosshamish/kuskus/blob/2a5d25aa9e1680b90e77b2477d710d11af8fcd88/kusto-syntax-highlighting/LICENSE",
+    "https://github.com/rosshamish/kuskus/blob/2a5d25aa9e1680b90e77b2477d710d11af8fcd88/kusto-syntax-highlighting/package.json (\"license\": \"Apache-2.0\")",
+    "https://github.com/rosshamish/kuskus/blob/2a5d25aa9e1680b90e77b2477d710d11af8fcd88/kusto-syntax-highlighting/README.md"
+   ]
   },
   "latex": {
    "origin": "shiki",
@@ -1477,9 +1534,15 @@
    "origin": "shiki",
    "source": "https://github.com/llvm/llvm-project/blob/932a5ca59564c9e5fe15e21b13d25e67b1ababb6/llvm/utils/vscode/llvm/syntaxes/ll.tmLanguage.yaml",
    "repository": "https://github.com/llvm/llvm-project",
-   "license": "NOASSERTION",
+   "license": "Apache-2.0 WITH LLVM-exception",
    "licenseUrl": "https://raw.githubusercontent.com/llvm/llvm-project/main/LICENSE.TXT",
-   "copyright": []
+   "copyright": [],
+   "attribution": "no copyright line; LLVM Project",
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/llvm/llvm-project/blob/932a5ca59564c9e5fe15e21b13d25e67b1ababb6/LICENSE.TXT",
+    "https://github.com/llvm/llvm-project/blob/932a5ca59564c9e5fe15e21b13d25e67b1ababb6/llvm/utils/vscode/llvm/README.md (translated from llvm/utils/textmate)"
+   ]
   },
   "log": {
    "origin": "shiki",
@@ -1495,8 +1558,12 @@
    "origin": "shiki",
    "source": "https://github.com/textmate/logo.tmbundle/blob/3205e987ed2a2aa11accdd55a7d094832441f89c/Syntaxes/Logo.tmLanguage",
    "repository": "https://github.com/textmate/logo.tmbundle",
-   "license": null,
-   "copyright": []
+   "license": "LicenseRef-TextMate-bundle-grant",
+   "copyright": [],
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/textmate/logo.tmbundle/blob/3205e987ed2a2aa11accdd55a7d094832441f89c/README.mdown (# License)"
+   ]
   },
   "lua": {
    "origin": "shiki",
@@ -1512,10 +1579,16 @@
    "origin": "shiki",
    "source": "https://github.com/JohnnyMorganz/Luau.tmLanguage/blob/526755d5c55faf38b0ed35f4ab8eb4d0f750fb06/Luau.tmLanguage",
    "repository": "https://github.com/JohnnyMorganz/Luau.tmLanguage",
-   "license": "NOASSERTION",
+   "license": "MIT",
    "licenseUrl": "https://raw.githubusercontent.com/JohnnyMorganz/Luau.tmLanguage/main/LICENSE.md",
    "copyright": [
-    "Copyright (c) JohnnyMorganz"
+    "Copyright (c) JohnnyMorganz",
+    "Copyright (c) Microsoft Corporation"
+   ],
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/JohnnyMorganz/Luau.tmLanguage/blob/526755d5c55faf38b0ed35f4ab8eb4d0f750fb06/LICENSE.md",
+    "https://github.com/JohnnyMorganz/Luau.tmLanguage/blob/526755d5c55faf38b0ed35f4ab8eb4d0f750fb06/README.md (forked from microsoft/TypeScript-TmLanguage, MIT)"
    ]
   },
   "macaulay2": {
@@ -1599,8 +1672,15 @@
    "origin": "shiki",
    "source": "https://github.com/mathworks/MATLAB-Language-grammar/blob/69dbf20c1eb19efd629c0438a2a493e60617e8de/Matlab.tmbundle/Syntaxes/MATLAB.tmLanguage",
    "repository": "https://github.com/mathworks/MATLAB-Language-grammar",
-   "license": null,
-   "copyright": []
+   "license": "BSD-2-Clause",
+   "copyright": [
+    "Copyright 2018 The MathWorks, Inc."
+   ],
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/mathworks/MATLAB-Language-grammar/blob/69dbf20c1eb19efd629c0438a2a493e60617e8de/license.txt",
+    "https://github.com/mathworks/MATLAB-Language-grammar/blob/69dbf20c1eb19efd629c0438a2a493e60617e8de/package.json (\"license\": \"BSD-2-Clause\")"
+   ]
   },
   "mdc": {
    "origin": "shiki",
@@ -1636,8 +1716,12 @@
    "origin": "shiki",
    "source": "https://github.com/textmate/mips.tmbundle/blob/eb7601016a109bf912a48a1c21988f3c4a59fb3a/Syntaxes/MIPS.tmLanguage",
    "repository": "https://github.com/textmate/mips.tmbundle",
-   "license": null,
-   "copyright": []
+   "license": "LicenseRef-TextMate-bundle-grant",
+   "copyright": [],
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/textmate/mips.tmbundle/blob/eb7601016a109bf912a48a1c21988f3c4a59fb3a/README.mdown (# License)"
+   ]
   },
   "mojo": {
    "origin": "shiki",
@@ -1721,10 +1805,15 @@
    "origin": "shiki",
    "source": "https://github.com/pragmagic/vscode-nim/blob/0272a0544ddf147fde98f8a8f2b624b7dcb19eb3/syntaxes/nim.json",
    "repository": "https://github.com/pragmagic/vscode-nim",
-   "license": "NOASSERTION",
+   "license": "MIT",
    "licenseUrl": "https://raw.githubusercontent.com/pragmagic/vscode-nim/master/LICENSE",
    "copyright": [
     "Copyright (c) Xored Software Inc."
+   ],
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/pragmagic/vscode-nim/blob/0272a0544ddf147fde98f8a8f2b624b7dcb19eb3/LICENSE",
+    "https://github.com/pragmagic/vscode-nim/blob/0272a0544ddf147fde98f8a8f2b624b7dcb19eb3/package.json (\"license\": \"MIT\")"
    ]
   },
   "nix": {
@@ -1876,8 +1965,12 @@
    "origin": "shiki",
    "source": "https://github.com/textmate/gettext.tmbundle/blob/08bb69558d82ada8d4f36b8869f871ce69014749/Syntaxes/Gettext.tmLanguage",
    "repository": "https://github.com/textmate/gettext.tmbundle",
-   "license": null,
-   "copyright": []
+   "license": "LicenseRef-TextMate-bundle-grant",
+   "copyright": [],
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/textmate/gettext.tmbundle/blob/08bb69558d82ada8d4f36b8869f871ce69014749/README.mdown (# License)"
+   ]
   },
   "polar": {
    "origin": "shiki",
@@ -1979,12 +2072,16 @@
    "origin": "shiki",
    "source": "https://github.com/nwolverson/vscode-language-purescript/blob/b7641936190d6d8eb346660284dab3a5d1cc636f/syntaxes/purescript.json",
    "repository": "https://github.com/nwolverson/vscode-language-purescript",
-   "license": "NOASSERTION",
+   "license": "MIT",
    "licenseUrl": "https://raw.githubusercontent.com/nwolverson/vscode-language-purescript/master/LICENSE.md",
    "copyright": [
     "Copyright (c) 2015 Nicholas Wolverson",
     "Copyright (c) 2014 Darin Morrison",
     "Copyright (c) 2015 Atom-Haskell"
+   ],
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/nwolverson/vscode-language-purescript/blob/b7641936190d6d8eb346660284dab3a5d1cc636f/LICENSE.md"
    ]
   },
   "python": {
@@ -2107,8 +2204,13 @@
    "origin": "shiki",
    "source": "https://github.com/relationalai-oss/rel_vscode/blob/63dda4dee48c67b037357f47b562185484555ea9/syntaxes/rel.tmLanguage.json",
    "repository": "https://github.com/relationalai-oss/rel_vscode",
-   "license": null,
-   "copyright": []
+   "license": "MIT",
+   "copyright": [],
+   "attribution": "README statement only; no copyright line; package.json author: Mohammad Dashti and Amy Tabor, support@relational.ai",
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/relationalai-oss/rel_vscode/blob/63dda4dee48c67b037357f47b562185484555ea9/README.md (## License -> MIT)"
+   ]
   },
   "rescript": {
    "origin": "shiki",
@@ -2211,11 +2313,16 @@
    "origin": "shiki",
    "source": "https://github.com/TheRealSyler/vscode-sass-indented/blob/f0e50cfaca4b64a1d49f8d938f188d6fd0bcfb6f/syntaxes/sass.tmLanguage.json",
    "repository": "https://github.com/TheRealSyler/vscode-sass-indented",
-   "license": "NOASSERTION",
+   "license": "MIT",
    "licenseUrl": "https://raw.githubusercontent.com/TheRealSyler/vscode-sass-indented/master/LICENSE",
    "copyright": [
     "Copyright (c) 2016-2019 Robin Bentley, 2019-present Leonard Grosoli",
-    "Copyright (c) 2011-2019 GitHub Inc."
+    "Copyright (c) 2011-2019 GitHub Inc. (atom/language-sass, 'Sass grammar definitions (Sass.json only)')"
+   ],
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/TheRealSyler/vscode-sass-indented/blob/f0e50cfaca4b64a1d49f8d938f188d6fd0bcfb6f/LICENSE",
+    "https://github.com/TheRealSyler/vscode-sass-indented/blob/f0e50cfaca4b64a1d49f8d938f188d6fd0bcfb6f/package.json (\"license\": \"MIT\")"
    ]
   },
   "scala": {
@@ -2352,8 +2459,15 @@
    "origin": "shiki",
    "source": "https://github.com/stardog-union/stardog-vsc/blob/a1963c610cde0eab23c44fc01ab36652565524de/stardog-rdf-grammars/syntaxes/sparql.tmLanguage.json",
    "repository": "https://github.com/stardog-union/stardog-vsc",
-   "license": null,
-   "copyright": []
+   "license": "Apache-2.0",
+   "copyright": [],
+   "attribution": "no copyright line; Stardog Union",
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/stardog-union/stardog-vsc/blob/a1963c610cde0eab23c44fc01ab36652565524de/stardog-rdf-grammars/LICENSE",
+    "https://github.com/stardog-union/stardog-vsc/blob/a1963c610cde0eab23c44fc01ab36652565524de/stardog-rdf-grammars/package.json (\"license\": \"Apache-2.0\")",
+    "https://github.com/stardog-union/stardog-vsc/blob/a1963c610cde0eab23c44fc01ab36652565524de/stardog-rdf-grammars/README.md (## License)"
+   ]
   },
   "splunk": {
    "origin": "shiki",
@@ -2524,13 +2638,26 @@
    "origin": "shiki",
    "source": "https://github.com/textmate/toml.tmbundle/blob/e82b64c1e86396220786846201e9aa3f0a2d9ca2/Syntaxes/TOML.tmLanguage",
    "repository": "https://github.com/textmate/toml.tmbundle",
-   "license": null,
-   "copyright": []
+   "license": "LicenseRef-TextMate-bundle-grant",
+   "copyright": [],
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/textmate/toml.tmbundle/blob/e82b64c1e86396220786846201e9aa3f0a2d9ca2/README.mdown (# License)"
+   ]
   },
   "ts-tags": {
    "origin": "shiki",
-   "license": null,
-   "copyright": []
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2021 Pine Wu",
+    "Copyright (c) 2023 Anthony Fu <https://github.com/antfu>"
+   ],
+   "attribution": "tm-grammars' own",
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/shikijs/textmate-grammars-themes/blob/main/sources-grammars.ts (inline `source: () => ({patterns:[{include:'source.ts'}], scopeName:'source.ts.tags'})`)",
+    "https://github.com/shikijs/textmate-grammars-themes/blob/main/LICENSE"
+   ]
   },
   "tsrx": {
    "origin": "shiki",
@@ -2566,8 +2693,14 @@
    "origin": "shiki",
    "source": "https://github.com/stardog-union/stardog-vsc/blob/3f1364b08bdbf4b4d77f123682db7d2b708b2f6e/stardog-rdf-grammars/syntaxes/turtle.tmLanguage.json",
    "repository": "https://github.com/stardog-union/stardog-vsc",
-   "license": null,
-   "copyright": []
+   "license": "Apache-2.0",
+   "copyright": [],
+   "attribution": "no copyright line; Stardog Union",
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/stardog-union/stardog-vsc/blob/3f1364b08bdbf4b4d77f123682db7d2b708b2f6e/stardog-rdf-grammars/LICENSE",
+    "https://github.com/stardog-union/stardog-vsc/blob/3f1364b08bdbf4b4d77f123682db7d2b708b2f6e/stardog-rdf-grammars/package.json (\"license\": \"Apache-2.0\")"
+   ]
   },
   "twig": {
    "origin": "shiki",
@@ -2851,14 +2984,15 @@
    "origin": "shiki",
    "source": "https://github.com/WolframResearch/vscode-wolfram/blob/8b55fb1724d971a303120b3f5b981d654c308c59/syntaxes/wolfram.tmLanguage.json",
    "repository": "https://github.com/WolframResearch/vscode-wolfram",
-   "license": "NOASSERTION",
+   "license": "MIT",
    "licenseUrl": "https://raw.githubusercontent.com/WolframResearch/vscode-wolfram/master/LICENSE",
    "copyright": [
-    "Copyright 2021 Wolfram Research Inc.",
-    "COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER",
-    "copyright notice that is included in or attached to the work",
-    "copyright license to reproduce, prepare Derivative Works of,",
-    "(c) You must retain, in the Source form of any Derivative Works"
+    "Copyright 2021 Wolfram Research Inc."
+   ],
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/WolframResearch/vscode-wolfram/blob/8b55fb1724d971a303120b3f5b981d654c308c59/LICENSE",
+    "https://github.com/WolframResearch/vscode-wolfram/blob/8b55fb1724d971a303120b3f5b981d654c308c59/package.json (\"license\": \"MIT\")"
    ]
   },
   "xml": {
@@ -2885,8 +3019,14 @@
    "origin": "shiki",
    "source": "https://github.com/textmate/yaml.tmbundle/blob/e54ceae3b719506dba7e481a77cea4a8b576ae46/Syntaxes/YAML.tmLanguage",
    "repository": "https://github.com/textmate/yaml.tmbundle",
-   "license": null,
-   "copyright": []
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2015 FichteFoll <fichtefoll2@googlemail.com>"
+   ],
+   "checked": "2026-12-21",
+   "evidence": [
+    "https://github.com/textmate/yaml.tmbundle/blob/e54ceae3b719506dba7e481a77cea4a8b576ae46/Syntaxes/YAML-license.txt"
+   ]
   },
   "zenscript": {
    "origin": "shiki",
