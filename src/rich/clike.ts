@@ -1311,6 +1311,16 @@ function classify(
       cls = "class-name";
       f.typeName = false;
       if (isOp(next, "<")) typeUntil = Math.max(typeUntil, angleClose(units, i + 1, true));
+    } else if (
+      d.thisParams &&
+      f.role === Role.ClassBody &&
+      (start || isKeyword(prev, "const")) &&
+      isText(next, ".") &&
+      isName(units[i + 2]) &&
+      isPunct(units[i + 3], "(")
+    ) {
+      // Dart's named constructor `_Impl._(`, `PCG32.seeded(`: its class's name
+      cls = "class-name";
     } else if (d.enumCases && f.entries && start) {
       // `case a, b(T)`: enum cases
       cls = "property";
@@ -1393,7 +1403,9 @@ function classify(
         isText(next, ",") ||
         isOp(next, "=") ||
         i + 1 === f.close ||
-        (isPunct(next, "[") && isPunct(units[i + 2], "]"))
+        (isPunct(next, "[") && isPunct(units[i + 2], "]")) ||
+        // (Dart's old default `{bool b: false}`)
+        (d.optionalParams === true && isText(next, ":") && braced(f))
       ) {
         cls = "parameter";
         f.state = 1;
@@ -1406,7 +1418,11 @@ function classify(
         next?.kind === ID ||
         nullableName(i) ||
         (d.returnTypes && typeBefore(i)) ||
-        genericHead(i)
+        genericHead(i) ||
+        // Dart's `A(int this.x, T super.y)`
+        (d.thisParams === true &&
+          (isKeyword(next, "this") || isKeyword(next, "super")) &&
+          isText(units[i + 2], "."))
       ) {
         cls = "class-name";
       }
@@ -2377,6 +2393,17 @@ function classify(
       f.returns = false;
       f.type = Type.Return;
       f.angle = 0;
+      return;
+    }
+    if (
+      d.optionalParams === true &&
+      t === ":" &&
+      f.role === Role.Params &&
+      f.state === 1 &&
+      prev?.cls === "parameter"
+    ) {
+      // Dart's `{bool b: false}`: the default value
+      f.state = 2;
       return;
     }
     if (d.labelArguments && t === ":" && f.role === Role.Call && prev?.cls === "parameter") {

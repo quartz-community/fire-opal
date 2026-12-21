@@ -10,6 +10,8 @@ const RICH_PIECES = [
   ...PIECES,
   "class A extends B with M implements I {",
   "enum E { a, b }",
+  "_N._(int this.a, ",
+  "f({bool m: false, ",
   "Future<(int, {bool b})> f(",
   "<(int a, String)>[",
   "Map<K, (A, B)>> m",
@@ -278,6 +280,29 @@ describe("Dart refinements", () => {
     expect(dt("f(a, extension, b) {\n  for (final extension in extensions) { int x; }\n}")).toEqual(
       ["a:parameter", "b:parameter", "int:class-name"],
     );
+  });
+  it("private and lowercase named constructors, typed field parameters, old defaults", () => {
+    expect(
+      dt(
+        "class _N {\n  _N._(int this.a, _T this.b);\n  const _N.c({T super.k});\n  PCG.seeded() {}\n}",
+      ),
+    ).toEqual([
+      "_N:class-name",
+      "_N:class-name",
+      "int:class-name",
+      "a:parameter",
+      "_T:class-name",
+      "b:parameter",
+      "_N:class-name",
+      "k:parameter",
+      "PCG:class-name",
+    ]);
+    expect(dt("String f({bool m: false, List<String> xs: const []}) => xs;")).toEqual([
+      "bool:class-name",
+      "m:parameter",
+      "xs:parameter",
+      "xs:parameter",
+    ]);
   });
   it("extension types: the representation, `type` plain", () => {
     expect(dt("extension type Meters(int v) {}\nextension type const M._(T v) {}")).toEqual([
