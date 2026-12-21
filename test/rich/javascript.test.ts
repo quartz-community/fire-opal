@@ -21,6 +21,10 @@ const SCOPE_PIECES = [
   "var a = ",
   "for (const a of b) ",
   "catch (a) { ",
+  "c ? ",
+  " : ",
+  "f(a => ",
+  "function* (a) { ",
   "class a { m(b) { ",
   "x = a; ",
   "\n",
@@ -139,6 +143,31 @@ describe("TypeScript refinements", () => {
       "Foo:class-name",
     ]);
   });
+  it("shorthand properties (TypeScript's properties), in literals and assignment patterns", () => {
+    expect(ts("return { a, b: 1, c }")).toEqual(["a:property", "b:property", "c:property"]);
+    expect(ts("({ a, c } = o)")).toEqual(["a:property", "c:property"]);
+    expect(ts("f({ a,\n  b })")).toEqual(["a:property", "b:property"]);
+    // not: spreads, blocks, values, patterns, imports
+    expect(ts("if (x) { a }\n() => { a }\nconst { d, e } = o\nimport { g, h } from 'i'")).toEqual(
+      [],
+    );
+    expect(ts("o = { k: a, ...b }")).toEqual(["k:property"]);
+    // (nor JSX Prism takes for code: `a={b}`)
+    expect(ts("o = { a }; p={b}")).toEqual(["a:property"]);
+  });
+  it("TSX: capitalised member names", () => {
+    expect(refined("tsx", "const o = { Plugins: [], Fragment, Ab }")).toEqual([
+      "Plugins:property",
+      "Fragment:property",
+      "Ab:property",
+    ]);
+    expect(refined("tsx", "interface P { Component: C; Other?: D }")).toEqual([
+      "Component:property",
+      "Other:property",
+    ]);
+    // not: values, spreads
+    expect(refined("tsx", "const o = { a: Foo, ...Bar }")).toEqual(["a:property"]);
+  });
   it("property access", () => {
     expect(ts("a.b?.c.d()")).toEqual(["b:property-access", "c:property-access"]);
   });
@@ -147,7 +176,7 @@ describe("TypeScript refinements", () => {
     expect(ts("const v = a\n  ? b\n  : c")).toEqual([]);
     expect(ts("switch (x) { case y: break }")).toEqual([]);
     expect(ts("outer: for (;;) {}")).toEqual([]);
-    expect(ts("const o = { ...rest, a }")).toEqual([]);
+    expect(ts("const o = { ...rest, a }")).toEqual(["a:property"]);
     expect(ts("const A = MAX_SIZE + Foo.bar")).toEqual(["bar:property-access"]);
     expect(ts("const f = Foo(Bar)")).toEqual([]);
     expect(ts("import { A as B } from 'x'; import * as ns from 'y'")).toEqual([]);
@@ -241,12 +270,67 @@ describe("parameter uses", () => {
       "function F(x) { return <div a={[x]}>x {[x]}</div> }",
     );
   });
+  it("in a concise body's conditionals, multi-line ones included", () => {
+    expect(ts("const f = (n) => n < 0 ? -n : n; n")).toBe(
+      "const f = ([n]) => [n] < 0 ? -[n] : [n]; n",
+    );
+    expect(ts("const f = (n) =>\n  n\n    ? g(n)\n    : n\nn")).toBe(
+      "const f = ([n]) =>\n  [n]\n    ? g([n])\n    : [n]\nn",
+    );
+    expect(ts("xs.sort((a, b) => a < b ? -1 : a > b ? 1 : 0)")).toBe(
+      "xs.sort(([a], [b]) => [a] < [b] ? -1 : [a] > [b] ? 1 : 0)",
+    );
+    // a `?` before the arrow isn't the body's: its `:` ends the body
+    expect(ts("const v = c ? (a) => a : a")).toBe("const v = c ? ([a]) => a : a");
+    // an inner body's conditional: the outer body ends early, never late
+    expect(ts("a => b ? (c) => c ? 1 : 2 : c")).toBe("[a] => b ? ([c]) => [c] ? 1 : 2 : c");
+    expect(params("javascript", "const g = x => x ? x : 0; x")).toBe(
+      "const g = x => [x] ? [x] : 0; x",
+    );
+  });
+  it("in an anonymous generator function", () => {
+    expect(ts("const it = f => function* (x) { yield f(x) }")).toBe(
+      "const it = [f] => function* ([x]) { yield f([x]) }",
+    );
+  });
+  it("TSX's capitalised parameters (uncoloured `maybe-class-name`), declared and used", () => {
+    expect(
+      params(
+        "tsx",
+        "function F({ a: Content }, Comp) { return <A>{xs.map((Bc) => r(Bc, Content, Comp.x))}</A> }",
+      ),
+    ).toBe(
+      "function F({ a: [Content] }, [Comp]) { return <A>{xs.map(([Bc]) => r([Bc], [Content], [Comp].x))}</A> }",
+    );
+    // not: a key, a member, a value no parameter has, a local
+    expect(params("tsx", "function F(Ab) { return { Ab: Bc, c: x.Ab, d: Cd } }")).toBe(
+      "function F([Ab]) { return { Ab: Bc, c: x.Ab, d: Cd } }",
+    );
+    expect(params("tsx", "function F(Ab) { { const Ab = 1; Ab } Ab }")).toBe(
+      "function F([Ab]) { { const Ab = 1; Ab } [Ab] }",
+    );
+  });
+  it("other parameter lists: after a name Prism colours, computed names, signatures", () => {
+    expect(ts("export function Date({ date }: P) { return date }")).toBe(
+      "export function Date({ [date] }: P) { return [date] }",
+    );
+    expect(ts("interface I { (p: P): V; new (q: T): U; [Symbol.iterator](r: T): I }")).toBe(
+      "interface I { ([p]: P): V; new ([q]: T): U; [Symbol.iterator]([r]: T): I }",
+    );
+    expect(ts("class C { [Symbol.match](v) { return v } }")).toBe(
+      "class C { [Symbol.match]([v]) { return [v] } }",
+    );
+  });
   it("JavaScript's parameter lists Prism already colours", () => {
     expect(
       params("javascript", "function f(a, { b, c: d } = { x: y }, ...e) { a + b + c + d + e + x }"),
     ).toBe("function f(a, { b, c: d } = { x: y }, ...e) { [a] + [b] + c + [d] + [e] + x }");
     expect(params("javascript", "const g = (a, b) => a + b; h = x => x; a")).toBe(
       "const g = (a, b) => [a] + [b]; h = x => [x]; a",
+    );
+    // a call's first argument `x => …` is the arrow's parameter, not the call's arguments
+    expect(params("javascript", "map(x => x * x, b); f(x => n <= x, m)")).toBe(
+      "map(x => [x] * [x], b); f(x => n <= [x], m)",
     );
   });
   it("leaves alone: names outside the function, after a concise body, members, keys, labels", () => {
@@ -273,7 +357,7 @@ describe("parameter uses", () => {
       "function f([a]) { if (c) { let a = 1; a } [a] }",
     );
     expect(ts("function f(e) { try {} catch (e) { e } e }")).toBe(
-      "function f([e]) { try {} catch ([e]) { e } [e] }",
+      "function f([e]) { try {} catch (e) { e } [e] }",
     );
     expect(ts("function f(a, c) { { const { a: b, c } = o; function a() {} b; c; a } }")).toBe(
       "function f([a], [c]) { { const { a: b, c } = o; function a() {} b; c; a } }",

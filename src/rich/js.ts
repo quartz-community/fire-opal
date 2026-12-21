@@ -216,12 +216,22 @@ interface Frame {
   bodyFn: number;
   /** Concise arrow bodies (`x => x + 1`) in it: their bindings from here, or -1. */
   concise: number;
+  /**
+   * Conditionals (`?`) open in it (since its last concise body started): a `:` ends one, not the
+   * body, and `x :` is a value, not a key or a label.
+   */
+  ternary: number;
   /** Params and patterns: its names don't bind parameters (`catch (e)`, a declaration). */
   local: boolean;
   /** `var` (function-scoped) in this declaration. */
   declVar: boolean;
   /** Params opened inside a type (a function type's): no body. */
   inType: boolean;
+  /**
+   * An object literal whose shorthand names are properties: not one glued to an `=` (`a={b}`), as
+   * JSX Prism doesn't take for JSX writes its attributes.
+   */
+  shorthand: boolean;
 }
 
 function frame(role: Role, close: number, type = TypeFrom.None): Frame {
@@ -231,9 +241,11 @@ function frame(role: Role, close: number, type = TypeFrom.None): Frame {
     bodyMark: -1,
     bodyFn: 0,
     concise: -1,
+    ternary: 0,
     local: false,
     declVar: false,
     inType: false,
+    shorthand: true,
     role,
     close,
     type,
@@ -500,6 +512,21 @@ function classify(units: Unit[], partner: Int32Array, dialect: Dialect, host: To
     }
     bind(name, true, fr.bodyFn);
   };
+  /** Whether a name at unit `i` is a value (could be a use), not a key, label or member. */
+  const valueAt = (
+    f: Frame,
+    memberStart: boolean,
+    prev: Unit | undefined,
+    next: Unit | undefined,
+  ) =>
+    (f.role === Role.Block ||
+      f.role === Role.Other ||
+      (f.role === Role.Object && !memberStart) ||
+      f.state === 2) &&
+    f.role !== Role.Index &&
+    (!isText(next, ":") || f.ternary > 0 || isKeyword(prev, "case")) &&
+    !isKeyword(prev, "break") &&
+    !isKeyword(prev, "continue");
   /** Whether `u` (an identifier) is a use of a visible parameter. */
   const paramUse = (u: Unit): boolean => {
     const b = scope.lookup(u, host);
@@ -532,16 +559,21 @@ function classify(units: Unit[], partner: Int32Array, dialect: Dialect, host: To
       }
     }
     // the end of concise arrow bodies (and their parameters' scopes)
-    if (
-      f.concise >= 0 &&
-      f.type === TypeFrom.None &&
-      (t === "," ||
-        t === ";" ||
-        t === ":" ||
-        (u.nl && (f.role === Role.Block || f.role === Role.ClassBody) && lineEnds(prev, u)))
-    ) {
-      unwind(f.concise);
-      f.concise = -1;
+    if (f.type === TypeFrom.None) {
+      if (t === "?" && u.type === "operator") f.ternary++;
+      else if (t === ":" && f.ternary > 0) {
+        // a conditional's `:` (in a concise body: `x => x ? a : b`)
+        f.ternary--;
+      } else if (
+        f.concise >= 0 &&
+        (t === "," ||
+          t === ";" ||
+          t === ":" ||
+          (u.nl && (f.role === Role.Block || f.role === Role.ClassBody) && lineEnds(prev, u)))
+      ) {
+        unwind(f.concise);
+        f.concise = -1;
+      }
     }
     // a declaration list ends with its line (unless the line ends in `,`)
     if (u.nl && f.declList && typeComplete(prev) && f.type === TypeFrom.None) f.declList = false;
@@ -667,12 +699,14 @@ function classify(units: Unit[], partner: Int32Array, dialect: Dialect, host: To
         if (isText(prev, ".") || isText(prev, "?.")) {
           u.cls = "property-access";
         } else if (f.role === Role.Params && f.state === 0) {
-          u.cls = "parameter";
+          // (`catch (e)`'s is a variable, as its uses are)
+          if (!f.local) u.cls = "parameter";
           f.state = 1;
           bindParam(f, identifier(u, host));
         } else if (f.role === Role.Index && f.state === 0) {
           if (isKeyword(next, "in")) u.cls = "class-name";
-          else u.cls = "parameter";
+          // (an index signature's `[k: T]`, not a computed name's `[Symbol.iterator]`)
+          else if (isText(next, ":")) u.cls = "parameter";
           f.state = 1;
         } else if (
           (f.role === Role.ParamPattern || f.role === Role.DeclPattern) &&
@@ -682,7 +716,7 @@ function classify(units: Unit[], partner: Int32Array, dialect: Dialect, host: To
             u.cls = "property";
             f.state = 3;
           } else {
-            if (f.role === Role.ParamPattern) u.cls = "parameter";
+            if (f.role === Role.ParamPattern && !f.local) u.cls = "parameter";
             f.state = 1;
             bindParam(f, identifier(u, host));
           }
@@ -691,6 +725,14 @@ function classify(units: Unit[], partner: Int32Array, dialect: Dialect, host: To
           arrowParam(f, identifier(u, host));
         } else if (f.role === Role.Object && memberStart && isText(next, ":")) {
           u.cls = functionValueAt(i + 1) ? "function" : "property";
+        } else if (
+          f.role === Role.Object &&
+          f.shorthand &&
+          memberStart &&
+          (isText(next, ",") || f.close === i + 1)
+        ) {
+          // a shorthand property (`{ a, b }`): a property to TypeScript
+          u.cls = "property";
         } else if ((f.role === Role.ClassBody || f.role === Role.TypeBody) && memberStart) {
           const nt = next && next.kind !== ID ? next.text : "";
           if (nt === ":" || nt === "=") {
@@ -719,18 +761,7 @@ function classify(units: Unit[], partner: Int32Array, dialect: Dialect, host: To
         } else if (scope.size > 0) {
           if (isKeyword(prev, "function") || isKeyword(prev, "class"))
             shadow(identifier(u, host), f.fn, false);
-          else if (
-            !u.flag &&
-            (f.role === Role.Block ||
-              f.role === Role.Other ||
-              (f.role === Role.Object && !memberStart) ||
-              f.state === 2) &&
-            f.role !== Role.Index &&
-            (!isText(next, ":") || isText(prev, "?") || isKeyword(prev, "case")) &&
-            !isKeyword(prev, "break") &&
-            !isKeyword(prev, "continue") &&
-            paramUse(u)
-          )
+          else if (!u.flag && valueAt(f, memberStart, prev, next) && paramUse(u))
             u.cls = "parameter";
         }
       } else if (isKeyword(prev, "function") && scope.size > 0) {
@@ -789,6 +820,18 @@ function classify(units: Unit[], partner: Int32Array, dialect: Dialect, host: To
       let role = Role.Other;
       let arrow = false;
       if (isKeyword(prev, "function") || isKeyword(prev, "catch")) role = Role.Params;
+      else if (isText(prev, "*") && isKeyword(prev2, "function")) role = Role.Params;
+      // (a name Prism colours otherwise: `function Date(…)`)
+      else if (isKeyword(prev2, "function") && prev!.kind === TOKEN && isIdText(prev!.text))
+        role = Role.Params;
+      // a computed member name's method (`[Symbol.iterator](…)`), a call or construct signature
+      // (`(x: T): U`, `new (x: T): U`)
+      else if (
+        (f.role === Role.ClassBody || f.role === Role.TypeBody) &&
+        (isPunct(prev, "]") ? memberKey : memberStart && f.role === Role.TypeBody)
+      )
+        role = Role.Params;
+      else if (f.role === Role.TypeBody && isKeyword(prev, "new")) role = Role.Params;
       else if (isName(prev) && prev!.flag) role = Role.Params;
       else if (isText(prev, "?") && isName(prev2) && prev2!.flag) role = Role.Params;
       else if (arrowAt(i)) {
@@ -855,6 +898,8 @@ function classify(units: Unit[], partner: Int32Array, dialect: Dialect, host: To
       if (role === Role.ParamPattern || role === Role.DeclPattern) openPattern(role, close, f);
       else {
         const body = frame(role, close);
+        if (role === Role.Object && isText(prev, "=") && prev!.at + 1 === u.at)
+          body.shorthand = false;
         open(body);
         if (f.bodyMark >= 0) {
           // a function's body: its parameters' scope
@@ -929,6 +974,16 @@ function classify(units: Unit[], partner: Int32Array, dialect: Dialect, host: To
     } else if (u.kind === TOKEN && u.type === "decorator") {
       // keeps a member's or parameter's start
     } else if (u.kind === TOKEN && isIdText(u.text)) {
+      // a member's capitalised name (TSX's `maybe-class-name`, which Obsidian leaves uncoloured)
+      if (
+        memberStart &&
+        (f.role === Role.Object
+          ? isText(next, ":") || (f.shorthand && (isText(next, ",") || f.close === i + 1))
+          : (f.role === Role.ClassBody || f.role === Role.TypeBody) &&
+            (isText(next, ":") || (isText(next, "?") && isText(units[i + 2], ":")))) &&
+        uncoloured(tokenOf(u, host))
+      )
+        u.cls = "property";
       // a name Obsidian already colours (`function-variable`, `constant`, …) where a binding goes
       if (
         (f.role === Role.Params ||
@@ -939,10 +994,24 @@ function classify(units: Unit[], partner: Int32Array, dialect: Dialect, host: To
       ) {
         const key =
           isText(next, ":") && f.state === 0 && f.role !== Role.Params && f.role !== Role.Index;
-        if (!key && f.role !== Role.Index) bindParam(f, u.text);
+        if (!key && f.role !== Role.Index) {
+          bindParam(f, u.text);
+          // (TSX's capitalised `maybe-class-name`, which Obsidian leaves uncoloured)
+          if (f.role !== Role.DeclPattern && !f.local && uncoloured(tokenOf(u, host)))
+            u.cls = "parameter";
+        }
         f.state = key ? 3 : 1;
       } else if (scope.size > 0 && (f.decl === 1 || isKeyword(prev, "class")))
         shadow(u.text, f.fn, f.decl === 1 && f.declVar);
+      else if (
+        scope.size > 0 &&
+        !isText(prev, ".") &&
+        !isText(prev, "?.") &&
+        valueAt(f, memberStart, prev, next) &&
+        scope.get(u.text)?.param === true &&
+        uncoloured(tokenOf(u, host))
+      )
+        u.cls = "parameter";
       if (f.decl === 1) f.decl = 2;
       if ((f.role === Role.ClassBody || f.role === Role.TypeBody) && memberStart)
         f.memberKey = true;
@@ -952,13 +1021,16 @@ function classify(units: Unit[], partner: Int32Array, dialect: Dialect, host: To
       if (f.bodyMark >= 0 && !isPunct(next, "{")) {
         if (f.concise < 0) f.concise = f.bodyMark;
         f.bodyMark = -1;
+        // (a `?` before it, `c ? x => y : z`, isn't the body's: its `:` ends the body)
+        f.ternary = 0;
       }
       f.memberStart = false;
       if (f.decl === 1) f.decl = 0;
     } else if (u.kind === TOKEN && u.type === "parameter") {
       // JavaScript's parameter lists Prism takes whole (`(a, { b } = {})`, `x =>`)
-      if (f.role === Role.Other && isPunct(prev, "(") && f.close >= 0) {
-        // (a function's, after a name the refiner doesn't know for one: `function F(x)`)
+      if (f.role === Role.Other && isPunct(prev, "(") && f.close === i + 1) {
+        // (a function's, after a name the refiner doesn't know for one: `function F(x)`; not
+        // a call's `x =>` argument, `f(x => x, y)`, whose token is the arrow's parameter only)
         f.role = Role.Params;
         f.fn = ++fns;
       }

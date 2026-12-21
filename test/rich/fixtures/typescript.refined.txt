@@ -35,7 +35,7 @@ export const emit = async ({ ctx, files: [first, ...rest] }: EmitArgs, ...extra:
   const data = (await readFile(first, "utf8")) as string satisfies string;
     first:parameter  satisfies:class-name
   return rest.map((file, index) => ({ file, index, size: options.onFile(file) }));
-    rest:parameter  file:parameter  index:parameter  size:property  file:parameter
+    rest:parameter  file:parameter  index:parameter  file:property  index:property  size:property  file:parameter
 function assertNode(node: unknown): asserts node is Element {
     node:parameter  node:parameter  Element:class-name
   if (typeof node !== "object" || node === null) throw new TypeError(`bad ${node}`);
