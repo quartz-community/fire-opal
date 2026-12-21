@@ -42,3 +42,11 @@ fn apply<F: Fn(u8) -> u8>(f: F, xs: &mut Vec<u8>) -> usize where F: Copy {
     iovec:class-name  iov_base:property  xs:parameter  c_void:class-name  iov_len:property  xs:parameter
     v.iov_len
     iov_len:property-access
+fn names(words: &[&str]) -> Vec<String> {
+    words:parameter
+    let parsed: Vec<u8> = words.iter().map(|w| w.trim()).filter_map(str::parse).collect();
+    words:parameter  w:parameter  w:parameter  parse:property-access
+    crate::trace!("{}", parsed.len());
+    ::trace:property
+    words.iter().copied().map(String::from).collect()
+    words:parameter  from:property-access
