@@ -5,6 +5,7 @@
 //   f(x: 1), super.init(frame: r)              x, frame: parameter (argument labels)
 //   { a, b in }, { [weak self] (a: T) -> R in } a, b: parameter (closures)
 //   f(to b: Int) { g(b, "\(b)") }, { $0 + 1 }  b, $0: parameter (uses; newValue, oldValue too)
+//   case n, .a(n), let x where x > n:          n: parameter (expression patterns, guards)
 //   struct S { let x: Int; var y = 1 }         x, y: property (a type's members)
 //   enum E { case a, b(Int) }                  a, b: property (enum cases)
 //   obj.prop, .red, xs.map { }, f<T>(x)        prop, red: property-access;  map, f: function
