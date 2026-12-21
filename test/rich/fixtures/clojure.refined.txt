@@ -1,0 +1,58 @@
+  (:import (java.util Date UUID)))
+    Date:class-name  UUID:class-name
+(defprotocol Shape
+    Shape:class-name
+  (area [this] "The shape's area.")
+    this:parameter
+  (scale [this factor]))
+    this:parameter  factor:parameter
+(defrecord Circle [radius]
+    Circle:class-name
+  Shape
+    Shape:class-name
+  (area [this] (* Math/PI radius radius))
+    this:parameter
+  (scale [this factor] (->Circle (* radius factor))))
+    this:parameter  factor:parameter  factor:parameter
+(defn total-area
+    total-area:function
+  [shapes]
+    shapes:parameter
+  (reduce + (map area shapes)))
+    shapes:parameter
+(defn describe
+    describe:function
+  ([shape] (describe shape {}))
+    shape:parameter  shape:parameter
+  ([shape {:keys [unit precision] :or {precision 2} :as opts}]
+    shape:parameter  unit:parameter  precision:parameter  opts:parameter
+   (let [a (area shape)
+    shape:parameter
+         label (str/join " " [(format (str "%." precision "f") a) unit])]
+    precision:parameter  unit:parameter
+     (when (:verbose opts)
+    opts:parameter
+(defn ^String stamp [^Date d]
+    String:class-name  stamp:function  Date:class-name  d:parameter
+  (str (.getTime d) "-" (UUID/randomUUID)))
+    d:parameter
+(defmulti render (fn [shape _] (type shape)))
+    render:function  shape:parameter  shape:parameter
+(defmethod render Circle [c out]
+    render:function  Circle:class-name  c:parameter  out:parameter
+  (.write out (str "circle " (:radius c))))
+    out:parameter  c:parameter
+(defn squares [n]
+    squares:function  n:parameter
+  (for [i (range n)
+    n:parameter
+(defn safe-div [a b]
+    safe-div:function  a:parameter  b:parameter
+    (/ a b)
+    a:parameter  b:parameter
+    (catch ArithmeticException e
+    ArithmeticException:class-name
+(defmacro unless [test & body]
+    unless:function  test:parameter  body:parameter
+  `(if ~test nil (do ~@body)))
+    test:parameter  body:parameter

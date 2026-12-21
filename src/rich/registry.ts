@@ -19,6 +19,7 @@ import { javascript, typescript } from "./js";
 import { julia } from "./julia";
 import { kotlin } from "./kotlin";
 import { lua } from "./lua";
+import { clojure, lisp, racket, scheme } from "./lisp";
 import { nix } from "./nix";
 import { odin } from "./odin";
 import { ocaml } from "./ml";
@@ -80,4 +81,8 @@ export const REFINERS: Record<string, Refiner> = {
   elm,
   haskell,
   purescript,
+  lisp,
+  clojure,
+  scheme,
+  racket,
 };

@@ -486,6 +486,28 @@ variable of the same name: a loop's or a `let`'s (after their line), a comprehen
 or `local x`. Symbols (`:name`), modules (`Base.`), `import`/`using` lines and other variables stay
 plain, as do names Prism split (`2x`, `approxπ`, `$x`).
 
+Common Lisp (and Emacs Lisp), Clojure, Scheme and Racket (Prism already colours keywords, Scheme's,
+Racket's and Clojure's list heads, `:keywords`, quoted symbols, and Common Lisp's `defun` names and
+lambda lists):
+
+| What                                                                                          | Token        | Colour            |
+| --------------------------------------------------------------------------------------------- | ------------ | ----------------- |
+| Common Lisp: calls and macros, a list's head in code (`(foo x)`, `(loop …)`, `(dolist …)`)    | `function`   | `--code-function` |
+| function names: `(defn f …)`, `(defmethod m …)`, `flet`'s and `labels`' functions             | `function`   | `--code-function` |
+| parameters: `(define (f a . rest))`, `(lambda (x))`, `(fn [{:keys [a]} & more])`, `#:k [b 1]` | `parameter`  | `--code-property` |
+| parameters' uses in their function and its closures (and in later parameters' defaults)       | `parameter`  | `--code-property` |
+| Clojure: type hints (`^String s`), class names (`Date`, `java.util.Date`), records, protocols | `class-name` | `--code-function` |
+
+The forms say what a name is: a list's head in code is a call, and the special forms each dialect
+has say what their arguments are (lambda lists, bindings, clauses, data). A parameter's use is a
+name that refers to it where no `let`, `do`, `loop` clause, `dolist`, `multiple-value-bind`, Clojure
+binding vector (`let`, `for`, `loop`, `doseq`, …), `match` pattern or internal `define` hides it.
+Quoted data (`'(a b)`, a quasiquote's template outside its `,x` / `~x` unquotes, `#(…)`),
+`declare` forms, `defclass` and `defstruct` slots, `case` keys, binding names (`(let ((x 1)))`),
+`syntax-rules` and other macros' patterns and templates stay plain; so do unknown `def…` macros
+in Common Lisp, whose lists may be data. Names Prism took for a head keep its colour, even where
+they bind (Scheme's `(let ((x 1))`: `x` is Prism's `function`).
+
 Objective-C, GLSL, HLSL and Arduino take C's refinements (Arduino C++'s; its grammar
 leaves C++'s keywords such as `const`, `static`, `class` plain, and they stay plain), and:
 

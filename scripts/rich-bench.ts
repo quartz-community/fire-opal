@@ -73,6 +73,10 @@ export const RICH_LANGUAGES = [
   "haskell",
   "elm",
   "purescript",
+  "lisp",
+  "clojure",
+  "scheme",
+  "racket",
 ];
 
 /** The files a language's block is made of: JSX and TSX also take JavaScript's and TypeScript's. */
