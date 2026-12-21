@@ -6,9 +6,9 @@ import { grammarFor, tokenizerFor } from "../languages";
 import { Emitter, type ScopedToken, type Scoper } from "./emit";
 import { bash } from "./bash";
 import { javascript } from "./javascript";
-import { go } from "./go";
+import { scanGo } from "./go";
 import { php } from "./php";
-import { python } from "./python";
+import { scanPython } from "./python";
 import { java } from "./java";
 import { csharp } from "./csharp";
 import { kotlinScopes } from "./kotlin";
@@ -44,8 +44,8 @@ const fromText =
 
 const SCOPERS: Record<string, { root: string; scoper?: Scoper; text?: TextScoper }> = {
   javascript: { root: "source.js", scoper: javascript },
-  python: { root: "source.python", scoper: python },
-  go: { root: "source.go", scoper: go },
+  python: { root: "source.python", text: scanPython },
+  go: { root: "source.go", text: scanGo },
   java: { root: "source.java", text: java },
   csharp: { root: "source.cs", scoper: csharp },
   kotlin: { root: "source.kotlin", text: kotlinScopes },
