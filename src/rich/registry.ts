@@ -29,6 +29,7 @@ import { rust } from "./rust";
 import { scala } from "./scala";
 import { sql } from "./sql";
 import { swift } from "./swift";
+import { zig } from "./zig";
 
 export const REFINERS: Record<string, Refiner> = {
   arduino,
@@ -70,4 +71,5 @@ export const REFINERS: Record<string, Refiner> = {
   groovy,
   solidity,
   vala,
+  zig,
 };
