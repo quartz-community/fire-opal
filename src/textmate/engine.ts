@@ -10,8 +10,8 @@
 // whose patterns are all missing is left out.
 //
 // Each regex is tried only where it can match: by the character there (and, at a space, the next
-// one that isn't), the one before it, the one after it, and characters the rest of the line must
-// have; a regex is compiled when first tried. Where the text a regex can look at (from as many
+// one that isn't), the one before it, the one after it, and characters (or one of a few) the rest
+// of the line must have; a regex is compiled when first tried. Where the text a regex can look at (from as many
 // characters before the position as its lookbehinds reach, to the line's end) is ASCII, it runs its
 // ASCII reading (no `u` flag), else its Unicode reading (only where astral characters are there, for
 // regexes whose readings are the same). A list of words (`\b(?:if|else|…)\b`) isn't a regex: the
@@ -33,7 +33,8 @@
 // decides how includes resolve (as in Shiki), never whether they have been read.
 //
 // Where it isn't Shiki: lines over LONG_LINE characters are matched in windows (lookarounds see
-// WINDOW_BACK / WINDOW_AHEAD characters around the position: linear time); scope stacks stop growing
+// WINDOW_BACK / WINDOW_AHEAD characters around the position: linear time; at the line's start the
+// whole line, where a `^…$` regex would fail on a window by every split); scope stacks stop growing
 // past MAX_SCOPES characters; a regex Oniguruma gives up on (its backtracking limit) still matches
 // here; what scripts/textmate/onig-to-js.ts lists for the regexes.
 import type { Emitter } from "./emit";
@@ -230,6 +231,7 @@ class Re {
   readonly ws: Uint8Array | undefined;
   readonly prev: Uint8Array | undefined;
   readonly req: string;
+  readonly reqSets: string[];
   readonly lit: string | undefined;
   /** The characters a match's second character can be. */
   readonly second: Uint8Array | undefined;
@@ -278,7 +280,10 @@ class Re {
     this.firstAtStart = decodeBits(firstAtStart);
     this.ws = decodeBits(ws);
     this.prev = decodeBits(prev);
-    this.req = req ?? "";
+    // (then, each after U+0000, sets of characters it has one of)
+    const parts = (req ?? "").split("\0");
+    this.req = parts[0]!;
+    this.reqSets = parts.slice(1);
     this.lit = lit || undefined;
     this.second = decodeBits(second);
     if (lead)
@@ -795,8 +800,17 @@ function fitsKey(re: Re, key: number): boolean {
 const MAX_SCOPES = 32_000;
 
 /** A scope stack (the root's included), built once per distinct stack. */
+/**
+ * Stacks longer than this many characters are kept for one tokenize call only (deep nesting in one
+ * text doesn't stay in memory for the next).
+ */
+const KEPT_SCOPES = 4_000;
+/** Which tokenize call it is (deep stacks of an earlier one are dropped). */
+let generation = 0;
+
 class Scopes {
   private kids: Map<string, Scopes> | undefined;
+  private gen = 0;
   /** For injections: the scopes as a list, and which injections apply (per base grammar). */
   private list: string[] | undefined;
   injFor: Linked | undefined;
@@ -804,6 +818,10 @@ class Scopes {
   constructor(readonly s: string) {}
   push(name: string): Scopes {
     if (!name || this.s.length > MAX_SCOPES) return this;
+    if (this.s.length > KEPT_SCOPES && this.gen !== generation) {
+      this.gen = generation;
+      this.kids = undefined;
+    }
     this.kids ??= new Map();
     let k = this.kids.get(name);
     if (k === undefined) this.kids.set(name, (k = new Scopes(this.s + " " + name)));
@@ -908,6 +926,7 @@ interface Memo {
 export function tokenize(registry: Registry, scope: string, code: string, out: Emitter): void {
   const linked = registry.linkedFor(scope);
   if (!linked) throw new Error("no grammar " + scope);
+  generation++;
   let root = roots.get(out.root);
   if (!root) roots.set(out.root, (root = new Scopes(out.root)));
   let stack: Frame = {
@@ -1275,13 +1294,31 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
       memo.lo = memo.hi = linePos;
       memo.found = undefined;
     }
+    // (matchAt's loop, inlined: the hot path)
     const line = scan.line;
+    const endFirst = end !== undefined && !rule.endLast;
+    const endLast = end !== undefined && rule.endLast;
     for (; q < limit; q++) {
       if (scan.unicode && q > linePos && isLowSurrogateAt(line, q)) continue;
       const g = allowG && q === linePos;
       const a = isFirstLine && q === 0;
-      const f = matchAt(scan, q, g, a, rule, end);
-      if (f) {
+      const key = keyAt(scan, q);
+      let m: RegExpExecArray | null = null;
+      let r: Rule | undefined;
+      if (endFirst && fitsKey(end, key)) m = exec(end, scan, q, g, a);
+      if (m === null) {
+        const cands = linked!.candidates(rule, key);
+        for (let k = 0; k < cands.length && m === null; k++) {
+          r = cands[k]!;
+          m = exec(r.head!, scan, q, g, a);
+        }
+        if (m === null) {
+          r = undefined;
+          if (endLast && fitsKey(end, key)) m = exec(end, scan, q, g, a);
+        }
+      }
+      if (m !== null) {
+        const f: Found = { rule: r, m, priority: 0 };
         memo.hi = q;
         memo.found = g || a ? undefined : f;
         return f;
@@ -1348,18 +1385,20 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
       const c = q + 1 < line.length ? line.charCodeAt(q + 1) : -1;
       if (re.second[c < 0 ? END : c < 128 ? c : OTHER] !== 1) return null;
     }
-    if (re.req) {
-      // the characters every match has: each one's next place from q, looked up once per scan
-      for (let k = 0; k < re.req.length; k++) {
-        const c = re.req.charCodeAt(k);
-        let at = scan.next[c]!;
-        // (looked up again when the last lookup was from further on and found none, or found it before q)
-        if (scan.stamp[c] !== scan.id || (at >= 0 ? at < q : scan.from[c]! > q)) {
-          scan.stamp[c] = scan.id;
-          scan.from[c] = q;
-          scan.next[c] = at = line.indexOf(re.req[k]!, q);
+    if (re.req || re.reqSets.length) {
+      // the characters every match has (from q on): each one's next place, looked up once per scan
+      for (let k = 0; k < re.req.length; k++)
+        if (nextAt(scan, re.req.charCodeAt(k), q) < 0) return null;
+      // and one of each set it needs one of
+      for (let k = 0; k < re.reqSets.length; k++) {
+        const set = re.reqSets[k]!;
+        let found = false;
+        for (let j = 0; j < set.length && !found; j++) {
+          const c = set.charCodeAt(j);
+          // (U+0080: any character other than ASCII)
+          found = c === 0x80 ? scan.lastNonAscii >= q : nextAt(scan, c, q) >= 0;
         }
-        if (at < 0) return null;
+        if (!found) return null;
       }
     }
     if (re.lit !== undefined) {
@@ -1379,8 +1418,10 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
     const r = re.get((unicode ? 4 : 0) | (re.g && g ? 2 : 0) | (re.a && a ? 1 : 0));
     let text = line;
     let shift = 0;
-    if (line.length > LONG_LINE) {
-      // a long line: the regexes see a window of it around q (lookarounds stay bounded: linear time)
+    if (line.length > LONG_LINE && q > 0) {
+      // a long line: the regexes see a window of it around q (lookarounds stay bounded: linear time);
+      // at its start, all of it (a regex of the whole line, `^…$`, would fail on a window by every
+      // way its repeats can split the window, often catastrophically; it is tried once per line)
       if (
         scan.win === "" ||
         q < scan.winStart + (scan.winStart > 0 ? WINDOW_BACK / 2 : 0) ||
@@ -1425,6 +1466,18 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
       }
     }
     return m;
+  }
+
+  /** An ASCII character's next index from q (-1: none), looked up once per scan. */
+  function nextAt(scan: Scan, c: number, q: number): number {
+    let at = scan.next[c]!;
+    // (looked up again when the last lookup was from further on and found none, or found it before q)
+    if (scan.stamp[c] !== scan.id || (at >= 0 ? at < q : scan.from[c]! > q)) {
+      scan.stamp[c] = scan.id;
+      scan.from[c] = q;
+      scan.next[c] = at = scan.line.indexOf(String.fromCharCode(c), q);
+    }
+    return at;
   }
 
   /** A list of words' match at `q` (as its regex would match it), or null. */
