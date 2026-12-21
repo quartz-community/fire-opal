@@ -8,7 +8,8 @@ function findStore(): string {
   let dir = import.meta.dirname;
   for (let i = 0; i < 8; i++) {
     const store = path.join(dir, "node_modules/.pnpm");
-    if (fs.existsSync(store) && fs.readdirSync(store).some((d) => d.startsWith("shiki@"))) return store;
+    if (fs.existsSync(store) && fs.readdirSync(store).some((d) => d.startsWith("shiki@")))
+      return store;
     dir = path.dirname(dir);
   }
   throw new Error("no Shiki: set SHIKI_DIR to a shiki package directory");
@@ -16,7 +17,11 @@ function findStore(): string {
 
 const store = process.env.SHIKI_DIR ? undefined : findStore();
 const pick = (prefix: string, sub: string) => {
-  const d = fs.readdirSync(store!).filter((x) => x.startsWith(prefix)).sort().pop()!;
+  const d = fs
+    .readdirSync(store!)
+    .filter((x) => x.startsWith(prefix))
+    .sort()
+    .pop()!;
   return path.join(store!, d, "node_modules", sub);
 };
 const shikiDir = process.env.SHIKI_DIR ?? pick("shiki@", "shiki");

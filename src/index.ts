@@ -8,3 +8,16 @@ export { type RenderOptions, toHast } from "./render";
 export { default as rehypeHighlight, highlightElement, type HighlightOptions } from "./rehype";
 export { default } from "./rehype";
 export { lexJsStage1, tokenizeJs } from "./fast/javascript";
+export {
+  compileTheme,
+  hasScopes,
+  highlightWithTheme,
+  type ScopedToken,
+  scopeTokenizerFor,
+  type Style,
+  type TextmateTheme,
+  Theme,
+  type ThemedToken,
+  themedHast,
+  type ThemeRule,
+} from "./textmate/index";

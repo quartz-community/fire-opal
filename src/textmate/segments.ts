@@ -75,7 +75,14 @@ export function segments(stream: TokenStream): Segment[] {
       }
       const tc = classesOf(t);
       if (typeof t.content === "string") {
-        if (t.content) out.push({ kind: TOKEN, text: t.content, type: t.type, cls: tc, outer: type ? (outer ? outer + " " + type : type) : outer });
+        if (t.content)
+          out.push({
+            kind: TOKEN,
+            text: t.content,
+            type: t.type,
+            cls: tc,
+            outer: type ? (outer ? outer + " " + type : type) : outer,
+          });
       } else walk(t.content, t.type, tc, type ? (outer ? outer + " " + type : type) : outer);
     }
   };

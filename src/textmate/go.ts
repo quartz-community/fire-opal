@@ -1,9 +1,8 @@
 // Go's TextMate scopes, as VS Code's (and Shiki's) Go grammar gives them, from Opal's rich tokens
 // (types, parameters and fields are the refiner's): one pass over the segments, with the
 // statement's start for assignments (`a, b :=`, `x.y =`) and one segment of lookahead.
-import { tokenizerFor } from "../languages";
 import { type Emitter, isSym, nextSignificant, type Scoper, wordSet } from "./emit";
-import { CHAR, type Segment, segments, SPACE, TOKEN, WORD } from "./segments";
+import { type Segment, SPACE, TOKEN, WORD } from "./segments";
 
 const KEYWORDS: Record<string, string> = {
   chan: "keyword.channel.go",
@@ -72,16 +71,6 @@ export const go: Scoper = (segs, out) => {
       }
       continue;
     }
-    // Prism reads the rune '`' as a raw string's start (and every raw string after it inside out)
-    if (s.kind === CHAR && text === "'" && segs[i + 1]?.type === "string" && segs[i + 1]!.text.startsWith("`'")) {
-      out.emit("'", "string.quoted.rune.go punctuation.definition.string.begin.go");
-      out.emit("`", "string.quoted.rune.go constant.other.rune.go");
-      out.emit("'", "string.quoted.rune.go punctuation.definition.string.end.go");
-      let rest = segs[i + 1]!.text.slice(2);
-      for (let j = i + 2; j < segs.length; j++) rest += segs[j]!.text;
-      go(segments(goTokens()(rest)), out);
-      return;
-    }
     if (isComment(s)) {
       comment(text, out);
       continue;
@@ -96,9 +85,17 @@ export const go: Scoper = (segs, out) => {
       out.emit(text.slice(1, -1), "string.quoted.rune.go constant.other.rune.go");
       out.emit(text.slice(-1), "string.quoted.rune.go punctuation.definition.string.end.go");
     } else if (s.type === "number") number(text, out);
-    else if (text === "_") out.emit(text, assigning(i) ? "variable.other.assignment.go" : "variable.other.go");
+    else if (text === "_")
+      out.emit(text, assigning(i) ? "variable.other.assignment.go" : "variable.other.go");
     else if (s.type === "boolean" || text === "iota") {
-      out.emit(text, text === "nil" ? "constant.language.null.go" : text === "iota" ? "constant.language.iota.go" : "constant.language.boolean.go");
+      out.emit(
+        text,
+        text === "nil"
+          ? "constant.language.null.go"
+          : text === "iota"
+            ? "constant.language.iota.go"
+            : "constant.language.boolean.go",
+      );
     } else if (s.type === "keyword" && !isSym(prev, ".")) {
       out.emit(text, KEYWORDS[text] ?? "keyword.control.go");
       after = text;
@@ -110,10 +107,13 @@ export const go: Scoper = (segs, out) => {
       if (text === "import" && isSym(nx, "(")) importDepth = depth;
       prev = s;
       continue;
-    } else if (s.kind === WORD || s.kind === TOKEN && s.type !== "operator" && s.type !== "punctuation") {
+    } else if (
+      s.kind === WORD ||
+      (s.kind === TOKEN && s.type !== "operator" && s.type !== "punctuation")
+    ) {
       word(s, nx, start, i);
     } else symbol(s, start);
-    if (s.kind !== SPACE) after = s.type === "keyword" ? text : "";
+    after = "";
     prev = s;
   }
 
@@ -121,23 +121,31 @@ export const go: Scoper = (segs, out) => {
     const text = s.text;
     if (declNames && declKind && !isSym(prev, ".")) {
       declNames = isSym(nx, ",");
-      return out.emit(text, declKind === "const" ? "variable.other.constant.go" : "variable.other.assignment.go");
+      return out.emit(
+        text,
+        declKind === "const" ? "variable.other.constant.go" : "variable.other.assignment.go",
+      );
     }
     if (after === "package") return out.emit(text, "entity.name.type.package.go");
-    if (after === "goto" || after === "break" || after === "continue") return out.emit(text, "variable.other.label.go");
+    if (after === "goto" || after === "break" || after === "continue")
+      return out.emit(text, "variable.other.label.go");
     const called = isSym(nx, "(");
     const ty = typeScope(text);
     if (called) {
-      if (after === "func" || isSym(prev, ")") && s.type === "function" && funcDecl(i)) return out.emit(text, "entity.name.function.go");
+      if (after === "func" || (isSym(prev, ")") && s.type === "function" && funcDecl(i)))
+        return out.emit(text, "entity.name.function.go");
       if (ty) return out.emit(text, ty);
-      if (BUILTINS.has(text) && !isSym(prev, ".")) return out.emit(text, "entity.name.function.support.builtin.go");
+      if (BUILTINS.has(text) && !isSym(prev, "."))
+        return out.emit(text, "entity.name.function.support.builtin.go");
       return out.emit(text, "entity.name.function.support.go");
     }
     if (ty && !isSym(prev, ".")) return out.emit(text, ty);
     if (assigning(i)) return out.emit(text, "variable.other.assignment.go");
-    if (isSym(nx, ":") && s.type !== "class-name") return out.emit(text, start ? "variable.other.label.go" : "variable.other.property.go");
+    if (isSym(nx, ":") && s.type !== "class-name")
+      return out.emit(text, start ? "variable.other.label.go" : "variable.other.property.go");
     if (s.type === "class-name") return out.emit(text, "entity.name.type.go");
-    if (s.type === "parameter" && sigDepth >= 0 && depth > sigDepth) return out.emit(text, "variable.parameter.go");
+    if (s.type === "parameter" && sigDepth >= 0 && depth > sigDepth)
+      return out.emit(text, "variable.parameter.go");
     if (s.type === "property") return out.emit(text, "variable.other.property.go");
     out.emit(text, "variable.other.go");
   }
@@ -176,7 +184,7 @@ export const go: Scoper = (segs, out) => {
       if (t === ":=") return !dotted;
       if (t === "=") return true;
       if (t === "." || t === "*") dotted = true;
-      else if (!(t === "," || s.kind === WORD || s.kind === TOKEN && isName(t))) return false;
+      else if (!(t === "," || s.kind === WORD || (s.kind === TOKEN && isName(t)))) return false;
     }
     return false;
   }
@@ -189,7 +197,12 @@ export const go: Scoper = (segs, out) => {
       case "[":
         if (text === "{" && sigDepth === depth) sigDepth = -1;
         depth++;
-        out.emit(text, "punctuation.definition.begin.bracket." + (text === "(" ? "round" : text === "{" ? "curly" : "square") + ".go");
+        out.emit(
+          text,
+          "punctuation.definition.begin.bracket." +
+            (text === "(" ? "round" : text === "{" ? "curly" : "square") +
+            ".go",
+        );
         return;
       case ")":
       case "}":
@@ -201,8 +214,13 @@ export const go: Scoper = (segs, out) => {
           declKind = "";
           declNames = false;
         }
-        out.emit(text, "punctuation.definition.end.bracket." + (text === ")" ? "round" : text === "}" ? "curly" : "square") + ".go");
-        if (text === "{" || text === "}") lhs = true;
+        out.emit(
+          text,
+          "punctuation.definition.end.bracket." +
+            (text === ")" ? "round" : text === "}" ? "curly" : "square") +
+            ".go",
+        );
+        if (text === "}") lhs = true;
         return;
       case ",":
         if (start) lhs = true;
@@ -229,12 +247,14 @@ export const go: Scoper = (segs, out) => {
     out.emit(text, operator(text, prev));
   }
 };
-
-let goRich: ((text: string) => import("../core/token").TokenStream) | undefined;
-const goTokens = () => (goRich ??= tokenizerFor("go", { tokens: "rich" })!);
-
 function operator(text: string, prev: Segment | undefined): string {
-  if ((text === "&" || text === "*") && (prev === undefined || prev.type === "operator" || prev.type === "punctuation" && prev.text !== ")" && prev.text !== "]" || prev.type === "keyword"))
+  if (
+    (text === "&" || text === "*") &&
+    (prev === undefined ||
+      prev.type === "operator" ||
+      (prev.type === "punctuation" && prev.text !== ")" && prev.text !== "]") ||
+      prev.type === "keyword")
+  )
     return "keyword.operator.address.go";
   switch (text) {
     case "<-":
@@ -279,7 +299,10 @@ function number(text: string, out: Emitter): void {
   const t = text.toLowerCase();
   if (t.startsWith("0x") || t.startsWith("0b") || t.startsWith("0o")) {
     const unit = t[1] === "x" ? "hexadecimal" : t[1] === "b" ? "binary" : "octal";
-    out.emit(text.slice(0, 2), "constant.numeric." + unit + ".go keyword.other.unit." + unit + ".go");
+    out.emit(
+      text.slice(0, 2),
+      "constant.numeric." + unit + ".go keyword.other.unit." + unit + ".go",
+    );
     out.emit(text.slice(2), "constant.numeric." + unit + ".go");
     return;
   }
@@ -307,13 +330,26 @@ function placeholders(body: string, kind: string, out: Emitter, escapes: boolean
     let scope = "";
     if (c === "\\" && escapes) {
       const d = body[i + 1];
-      len = d === "x" ? 4 : d === "u" ? 6 : d === "U" ? 10 : d !== undefined && d >= "0" && d <= "7" ? 4 : 2;
+      len =
+        d === "x"
+          ? 4
+          : d === "u"
+            ? 6
+            : d === "U"
+              ? 10
+              : d !== undefined && d >= "0" && d <= "7"
+                ? 4
+                : 2;
       len = Math.min(len, body.length - i);
       scope = "constant.character.escape.go";
     } else if (c === "%") {
       let j = i + 1;
       while (j < body.length && "+-# 0".includes(body[j]!)) j++;
-      while (j < body.length && ((body[j]! >= "0" && body[j]! <= "9") || body[j] === "*" || body[j] === ".")) j++;
+      while (
+        j < body.length &&
+        ((body[j]! >= "0" && body[j]! <= "9") || body[j] === "*" || body[j] === ".")
+      )
+        j++;
       const v = body[j];
       if (v !== undefined && "vTtbcdoOqxXUeEfFgGspw%".includes(v)) len = j + 1 - i;
       scope = "constant.other.placeholder.go";

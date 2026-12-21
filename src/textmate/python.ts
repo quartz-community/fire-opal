@@ -1,7 +1,7 @@
 // Python's TextMate scopes, as MagicPython (VS Code's and Shiki's Python grammar) gives them, from
 // Opal's rich tokens: one pass over the segments with a stack of brackets (calls, parameters,
 // subscripts, class bases, …), the statement's first keyword, and one segment of lookahead.
-import { type Emitter, has, isCaps, isSym, nextSignificant, type Scoper, wordSet } from "./emit";
+import { type Emitter, has, isSym, nextSignificant, type Scoper, wordSet } from "./emit";
 import { CHAR, type Segment, SPACE, TOKEN, WORD } from "./segments";
 
 const BUILTIN_FUNCTIONS = wordSet(
@@ -87,8 +87,6 @@ interface Frame {
 
 const isComment = (s: Segment) => s.type === "comment";
 
-const STRING = " string triple-quoted-string ";
-
 export const python: Scoper = (segs, out) => {
   const next = nextSignificant(segs, isComment);
   const frames: Frame[] = [];
@@ -126,7 +124,10 @@ export const python: Scoper = (segs, out) => {
       continue;
     }
     if (s.type === "comment") {
-      out.emit(text.slice(0, 1), "comment.line.number-sign.python punctuation.definition.comment.python");
+      out.emit(
+        text.slice(0, 1),
+        "comment.line.number-sign.python punctuation.definition.comment.python",
+      );
       out.emit(text.slice(1), "comment.line.number-sign.python");
       continue;
     }
@@ -143,13 +144,23 @@ export const python: Scoper = (segs, out) => {
     }
     if (has(s, "string") || has(s, "triple-quoted-string")) {
       const triple = s.type === "triple-quoted-string";
+      const raw = isRaw(text);
+      // MagicPython reads raw strings as regular expressions (raw docstrings as docstrings)
       const kind = triple
         ? wasStart
-          ? "string.quoted.docstring.multi.python"
-          : "string.quoted.multi.python"
+          ? raw
+            ? "string.quoted.docstring.raw.multi.python"
+            : "string.quoted.docstring.multi.python"
+          : raw
+            ? "string.regexp.quoted.multi.python"
+            : "string.quoted.multi.python"
         : wasStart && frames.length === 0
-          ? "string.quoted.docstring.single.python"
-          : "string.quoted.single.python";
+          ? raw
+            ? "string.quoted.docstring.raw.single.python"
+            : "string.quoted.docstring.single.python"
+          : raw
+            ? "string.regexp.quoted.single.python"
+            : "string.quoted.single.python";
       stringScopes(text, kind, out);
       prev = s;
       continue;
@@ -157,13 +168,19 @@ export const python: Scoper = (segs, out) => {
     if (s.type === "decorator" || s.outer.includes("decorator")) {
       const d = "meta.function.decorator.python";
       if (text === "@")
-        out.emit(text, d + " entity.name.function.decorator.python punctuation.definition.decorator.python");
-      else if (text === ".") out.emit(text, d + " entity.name.function.decorator.python punctuation.separator.period.python");
+        out.emit(
+          text,
+          d + " entity.name.function.decorator.python punctuation.definition.decorator.python",
+        );
+      else if (text === ".")
+        out.emit(
+          text,
+          d + " entity.name.function.decorator.python punctuation.separator.period.python",
+        );
       else if (BUILTIN_TYPES.has(text)) out.emit(text, d + " support.type.python");
       else out.emit(text, d + " entity.name.function.decorator.python");
       prev = s;
-      if (isSym(nx, "(") && nx!.outer === "")
-        pending = "decorator";
+      if (isSym(nx, "(") && nx!.outer === "") pending = "decorator";
       continue;
     }
     if (s.type === "number") {
@@ -171,7 +188,12 @@ export const python: Scoper = (segs, out) => {
       prev = s;
       continue;
     }
-    if (s.type === "boolean" || text === "None" || text === "NotImplemented" || text === "Ellipsis") {
+    if (
+      s.type === "boolean" ||
+      text === "None" ||
+      text === "NotImplemented" ||
+      text === "Ellipsis"
+    ) {
       out.emit(text, "constant.language.python");
       prev = s;
       continue;
@@ -181,7 +203,17 @@ export const python: Scoper = (segs, out) => {
       prev = s;
       continue;
     }
-    if (s.kind === WORD || s.kind === TOKEN && (s.type === "builtin" || s.type === "keyword" || s.type === "function" || s.type === "class-name" || s.type === "parameter" || s.type === "property" || s.type === "property-access")) {
+    if (
+      s.kind === WORD ||
+      (s.kind === TOKEN &&
+        (s.type === "builtin" ||
+          s.type === "keyword" ||
+          s.type === "function" ||
+          s.type === "class-name" ||
+          s.type === "parameter" ||
+          s.type === "property" ||
+          s.type === "property-access"))
+    ) {
       name(s, nx, f);
       prev = s;
       continue;
@@ -206,7 +238,10 @@ export const python: Scoper = (segs, out) => {
       scope = "storage.type.function.python";
     } else if (text === "async") {
       // `async def`: one storage.type.function
-      scope = nx?.text === "def" ? "meta.function.python storage.type.function.python" : "keyword.control.flow.python";
+      scope =
+        nx?.text === "def"
+          ? "meta.function.python storage.type.function.python"
+          : "keyword.control.flow.python";
     } else if (text === "class") {
       pending = "class";
       scope = "meta.class.python storage.type.class.python";
@@ -214,14 +249,21 @@ export const python: Scoper = (segs, out) => {
       lambdaDepth = frames.length;
       lambdaStart = true;
       scope = "meta.lambda-function.python storage.type.function.lambda.python";
-    } else if (text === "global" || text === "nonlocal") scope = "storage.modifier.declaration.python";
+    } else if (text === "global" || text === "nonlocal")
+      scope = "storage.modifier.declaration.python";
     else if (text === "import") scope = "keyword.control.import.python";
-    else if (text === "from") scope = stmt === "from" ? "keyword.control.import.python" : "keyword.control.flow.python";
-    else if (text === "as") scope = stmt === "import" || stmt === "from" ? "keyword.control.import.python" : "keyword.control.flow.python";
+    else if (text === "from")
+      scope = stmt === "from" ? "keyword.control.import.python" : "keyword.control.flow.python";
+    else if (text === "as")
+      scope =
+        stmt === "import" || stmt === "from"
+          ? "keyword.control.import.python"
+          : "keyword.control.flow.python";
     else if (LOGICAL.has(text)) scope = "keyword.operator.logical.python";
     else if (FLOW.has(text)) scope = "keyword.control.flow.python";
     else scope = "keyword.control.flow.python";
-    if (text === "in" && stmt === "for" && frames.length === 0) scope = "keyword.control.flow.python";
+    if (text === "in" && stmt === "for" && frames.length === 0)
+      scope = "keyword.control.flow.python";
     out.emit(text, scope);
   }
 
@@ -232,9 +274,12 @@ export const python: Scoper = (segs, out) => {
     // `def name` / `class Name`
     if (pending === "def") {
       pending = "params";
+      // (inside `def`'s meta.function)
       out.emit(
         text,
-        "meta.function.python " + (MAGIC_FUNCTIONS.has(dunder(text)) ? "support.function.magic.python" : "entity.name.function.python"),
+        MAGIC_FUNCTIONS.has(dunder(text))
+          ? "support.function.magic.python"
+          : "entity.name.function.python",
       );
       return;
     }
@@ -246,31 +291,51 @@ export const python: Scoper = (segs, out) => {
     // parameters
     if (f && f.kind === F.Params && f.start) {
       f.start = false;
-      const special = text === "self" ? " variable.parameter.function.language.special.self.python" : text === "cls" ? " variable.parameter.function.language.special.cls.python" : "";
+      const special =
+        text === "self"
+          ? " variable.parameter.function.language.special.self.python"
+          : text === "cls"
+            ? " variable.parameter.function.language.special.cls.python"
+            : "";
       out.emit(text, "variable.parameter.function.language.python" + special);
       return;
     }
     if (lambdaDepth === frames.length && lambdaStart) {
-      out.emit(text, "meta.lambda-function.python meta.function.lambda.parameters.python variable.parameter.function.language.python");
+      out.emit(
+        text,
+        "meta.lambda-function.python meta.function.lambda.parameters.python variable.parameter.function.language.python",
+      );
       return;
     }
-    if (f && f.kind === F.Call && f.start && isSym(nx, "=") ) {
+    if (f && f.kind === F.Call && f.start && isSym(nx, "=")) {
       f.start = false;
       out.emit(text, "variable.parameter.function-call.python");
       return;
     }
     if (f) f.start = false;
     if (f && f.kind === F.Bases && !isSym(prev, ".") && !isSym(nx, "=")) {
-      out.emit(text, BUILTIN_TYPES.has(text) ? "support.type.python" : isException(text) ? "support.type.exception.python" : "entity.other.inherited-class.python");
+      out.emit(
+        text,
+        BUILTIN_TYPES.has(text)
+          ? "support.type.python"
+          : isException(text)
+            ? "support.type.exception.python"
+            : "entity.other.inherited-class.python",
+      );
       return;
     }
     let leaf = "";
     if (isSym(prev, ".")) {
       const d = dunder(text);
-      if (d && MAGIC_VARIABLES.has(d)) leaf = "meta.member.access.python support.variable.magic.python";
-      else if (d && MAGIC_FUNCTIONS.has(d)) leaf = "meta.member.access.python support.function.magic.python";
-      else if (called) leaf = "meta.member.access.python meta.function-call.python meta.function-call.generic.python";
-      else if (indexed) leaf = "meta.member.access.python meta.item-access.python meta.indexed-name.python";
+      if (d && MAGIC_VARIABLES.has(d))
+        leaf = "meta.member.access.python support.variable.magic.python";
+      else if (d && MAGIC_FUNCTIONS.has(d))
+        leaf = "meta.member.access.python support.function.magic.python";
+      else if (called)
+        leaf =
+          "meta.member.access.python meta.function-call.python meta.function-call.generic.python";
+      else if (indexed)
+        leaf = "meta.member.access.python meta.item-access.python meta.indexed-name.python";
       else if (isCapsName(text)) leaf = "meta.member.access.python constant.other.caps.python";
       else leaf = "meta.member.access.python meta.attribute.python";
       if (called) pending = "call";
@@ -299,21 +364,48 @@ export const python: Scoper = (segs, out) => {
 
   function symbol(s: Segment, nx: Segment | undefined, f: Frame | undefined): void {
     const text = s.text;
-    if (text === "(" ) {
+    if (text === "(") {
       const p = pending;
       pending = "";
       if (p === "params") {
-        push(F.Params, "meta.function.parameters.python", "punctuation.definition.parameters.begin.python", "punctuation.definition.parameters.end.python", "meta.function.python");
+        push(
+          F.Params,
+          "meta.function.parameters.python",
+          "punctuation.definition.parameters.begin.python",
+          "punctuation.definition.parameters.end.python",
+          "meta.function.python",
+        );
         out.meta = "meta.function.python meta.function.parameters.python";
       } else if (p === "bases") {
-        push(F.Bases, "meta.class.inheritance.python", "punctuation.definition.inheritance.begin.python", "punctuation.definition.inheritance.end.python", "meta.class.python");
+        push(
+          F.Bases,
+          "meta.class.inheritance.python",
+          "punctuation.definition.inheritance.begin.python",
+          "punctuation.definition.inheritance.end.python",
+          "meta.class.python",
+        );
         out.meta = "meta.class.python meta.class.inheritance.python";
       } else if (p === "call" || p === "decorator") {
         const around = p === "decorator" ? "meta.function.decorator.python" : metaHere();
         const callMeta = p === "decorator" ? "" : "meta.function-call.python";
-        push(F.Call, (callMeta ? callMeta + " " : "") + (p === "decorator" ? "meta.function.decorator.arguments.python" : "meta.function-call.arguments.python"), "punctuation.definition.arguments.begin.python", "punctuation.definition.arguments.end.python", around);
+        push(
+          F.Call,
+          (callMeta ? callMeta + " " : "") +
+            (p === "decorator"
+              ? "meta.function.decorator.arguments.python"
+              : "meta.function-call.arguments.python"),
+          "punctuation.definition.arguments.begin.python",
+          "punctuation.definition.arguments.end.python",
+          around,
+        );
         out.meta = callMeta ? (around ? around + " " + callMeta : callMeta) : around;
-      } else push(F.Group, "", "punctuation.parenthesis.begin.python", "punctuation.parenthesis.end.python");
+      } else
+        push(
+          F.Group,
+          "",
+          "punctuation.parenthesis.begin.python",
+          "punctuation.parenthesis.end.python",
+        );
       out.emit(text, top()!.begin);
       return;
     }
@@ -321,32 +413,56 @@ export const python: Scoper = (segs, out) => {
       const p = pending;
       pending = "";
       if (p === "item") {
-        push(F.Item, "meta.item-access.python meta.item-access.arguments.python", "punctuation.definition.arguments.begin.python", "punctuation.definition.arguments.end.python");
+        push(
+          F.Item,
+          "meta.item-access.python meta.item-access.arguments.python",
+          "punctuation.definition.arguments.begin.python",
+          "punctuation.definition.arguments.end.python",
+        );
         out.meta = metaHere();
         const o = top()!.outer;
         out.meta = o ? o + " meta.item-access.python" : "meta.item-access.python";
-      } else push(F.List, "", "punctuation.definition.list.begin.python", "punctuation.definition.list.end.python");
+      } else
+        push(
+          F.List,
+          "",
+          "punctuation.definition.list.begin.python",
+          "punctuation.definition.list.end.python",
+        );
       out.emit(text, top()!.begin);
       return;
     }
     if (text === "{") {
       pending = "";
-      push(F.Dict, "", "punctuation.definition.dict.begin.python", "punctuation.definition.dict.end.python");
+      push(
+        F.Dict,
+        "",
+        "punctuation.definition.dict.begin.python",
+        "punctuation.definition.dict.end.python",
+      );
       out.emit(text, top()!.begin);
       return;
     }
     if ((text === ")" || text === "]" || text === "}") && f) {
       frames.pop();
-      if (f.kind === F.Call) out.meta = f.outer ? f.outer + " meta.function-call.python" : "meta.function-call.python";
-      else if (f.kind === F.Item) out.meta = f.outer ? f.outer + " meta.item-access.python" : "meta.item-access.python";
-      else if (f.kind === F.Params) out.meta = "meta.function.python meta.function.parameters.python";
+      if (f.kind === F.Call)
+        out.meta = f.outer ? f.outer + " meta.function-call.python" : "meta.function-call.python";
+      else if (f.kind === F.Item)
+        out.meta = f.outer ? f.outer + " meta.item-access.python" : "meta.item-access.python";
+      else if (f.kind === F.Params)
+        out.meta = "meta.function.python meta.function.parameters.python";
       else if (f.kind === F.Bases) out.meta = "meta.class.python meta.class.inheritance.python";
       else out.meta = f.outer;
       if (f.kind === F.Call && f.outer === "meta.function.decorator.python") out.meta = f.outer;
       out.emit(text, f.end);
       return;
     }
-    pending = pending === "params" || pending === "bases" ? "" : pending === "call" || pending === "item" || pending === "decorator" ? "" : pending;
+    pending =
+      pending === "params" || pending === "bases"
+        ? ""
+        : pending === "call" || pending === "item" || pending === "decorator"
+          ? ""
+          : pending;
     if (text === ",") {
       if (f) {
         f.start = true;
@@ -371,7 +487,10 @@ export const python: Scoper = (segs, out) => {
       if (lambdaDepth === frames.length && lambdaStart) {
         lambdaStart = false;
         lambdaDepth = -1;
-        out.emit(text, "meta.lambda-function.python punctuation.section.function.lambda.begin.python");
+        out.emit(
+          text,
+          "meta.lambda-function.python punctuation.section.function.lambda.begin.python",
+        );
         return;
       }
       if (f?.kind === F.Params) {
@@ -393,11 +512,23 @@ export const python: Scoper = (segs, out) => {
         out.emit(text, "punctuation.separator.colon.python");
         return;
       }
-      out.emit(text, f.kind === F.Dict ? "punctuation.separator.dict.python" : f.kind === F.Item ? "punctuation.separator.slice.python" : "punctuation.separator.colon.python");
+      out.emit(
+        text,
+        f.kind === F.Dict
+          ? "punctuation.separator.dict.python"
+          : f.kind === F.Item
+            ? "punctuation.separator.slice.python"
+            : "punctuation.separator.colon.python",
+      );
       return;
     }
     if (text === ".") {
-      out.emit(text, isSym(prev, ".") || isSym(nx, ".") ? "constant.other.ellipsis.python" : "meta.member.access.python punctuation.separator.period.python");
+      out.emit(
+        text,
+        isSym(prev, ".") || isSym(nx, ".")
+          ? "constant.other.ellipsis.python"
+          : "meta.member.access.python punctuation.separator.period.python",
+      );
       return;
     }
     if (text === ";") {
@@ -415,11 +546,14 @@ export const python: Scoper = (segs, out) => {
         f.annotation = true;
         return "keyword.operator.python";
       }
-      if ((text === "*" || text === "**") && f.start) return "keyword.operator.unpacking.parameter.python";
+      if ((text === "*" || text === "**") && f.start)
+        return "keyword.operator.unpacking.parameter.python";
       if (text === "/" && f.start) return "keyword.operator.positional.parameter.python";
     }
-    if (f?.kind === F.Call && f.start && (text === "*" || text === "**")) return "keyword.operator.unpacking.arguments.python";
-    if (lambdaDepth === frames.length && lambdaStart && (text === "*" || text === "**")) return "keyword.operator.unpacking.parameter.python";
+    if (f?.kind === F.Call && f.start && (text === "*" || text === "**"))
+      return "keyword.operator.unpacking.arguments.python";
+    if (lambdaDepth === frames.length && lambdaStart && (text === "*" || text === "**"))
+      return "keyword.operator.unpacking.parameter.python";
     switch (text) {
       case "=":
       case ":=":
@@ -456,6 +590,16 @@ export const python: Scoper = (segs, out) => {
   }
 };
 
+/** `r"…"`, `Rb'…'`: a raw string's prefix. */
+function isRaw(text: string): boolean {
+  for (let i = 0; i < text.length && i < 3; i++) {
+    const c = text[i];
+    if (c === "r" || c === "R") return true;
+    if (c === '"' || c === "'") return false;
+  }
+  return false;
+}
+
 function numberScope(text: string): string {
   const t = text.toLowerCase();
   if (t.endsWith("j")) return "constant.numeric.dec.python"; // imaginary: the `j` is storage.type
@@ -482,10 +626,19 @@ function stringScopes(text: string, kind: string, out: Emitter): void {
   if (end - qlen >= i && text.endsWith(q.repeat(qlen))) end -= qlen;
   else end = text.length;
   body(text, i, end, kind, raw, bytes, out);
-  if (end < text.length) out.emit(text.slice(end), kind + " punctuation.definition.string.end.python");
+  if (end < text.length)
+    out.emit(text.slice(end), kind + " punctuation.definition.string.end.python");
 }
 
-function body(text: string, from: number, to: number, kind: string, raw: boolean, bytes: boolean, out: Emitter): void {
+function body(
+  text: string,
+  from: number,
+  to: number,
+  kind: string,
+  raw: boolean,
+  bytes: boolean,
+  out: Emitter,
+): void {
   let start = from;
   for (let i = from; i < to; i++) {
     const c = text[i];
@@ -575,7 +728,11 @@ function fstring(
 ): void {
   const meta = "meta.fstring.python";
   const text = s.text;
-  if (s.type === "string" && !s.outer.includes("interpolation ") && !s.outer.endsWith(" interpolation")) {
+  if (
+    s.type === "string" &&
+    !s.outer.includes("interpolation ") &&
+    !s.outer.endsWith(" interpolation")
+  ) {
     const kind = "string.interpolated.python string.quoted.single.python";
     const first = !before || !before.outer.includes("string-interpolation");
     const last = !after || !after.outer.includes("string-interpolation");
@@ -586,7 +743,10 @@ function fstring(
       out.emit(text.slice(0, i), meta + " " + kind + " storage.type.string.python");
       const q = text[i];
       const qlen = q !== undefined && text.startsWith(q + q + q, i) ? 3 : 1;
-      out.emit(text.slice(i, i + qlen), meta + " punctuation.definition.string.begin.python " + kind);
+      out.emit(
+        text.slice(i, i + qlen),
+        meta + " punctuation.definition.string.begin.python " + kind,
+      );
       i += qlen;
     }
     let tail = "";
@@ -623,7 +783,11 @@ function fstring(
     return;
   }
   // inside `{…}`
-  if (s.type === "punctuation" && (text === "{" || text === "}") && s.outer.endsWith("interpolation")) {
+  if (
+    s.type === "punctuation" &&
+    (text === "{" || text === "}") &&
+    s.outer.endsWith("interpolation")
+  ) {
     out.emit(text, meta + " constant.character.format.placeholder.other.python");
     return;
   }
@@ -641,8 +805,10 @@ function fstring(
 function fstringCode(s: Segment): string {
   const t = s.text;
   if (s.type === "number") return numberScope(t);
-  if (s.type === "operator") return t === "." ? "punctuation.separator.period.python" : "keyword.operator.arithmetic.python";
-  if (s.type === "keyword") return LOGICAL.has(t) ? "keyword.operator.logical.python" : "keyword.control.flow.python";
+  if (s.type === "operator")
+    return t === "." ? "punctuation.separator.period.python" : "keyword.operator.arithmetic.python";
+  if (s.type === "keyword")
+    return LOGICAL.has(t) ? "keyword.operator.logical.python" : "keyword.control.flow.python";
   if (s.type === "boolean") return "constant.language.python";
   if (t === ".") return "meta.member.access.python punctuation.separator.period.python";
   if (s.kind === CHAR || s.type === "punctuation") return "";

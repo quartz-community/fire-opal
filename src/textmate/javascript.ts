@@ -5,8 +5,6 @@
 import { type Emitter, has, isCaps, isSym, nextSignificant, type Scoper, wordSet } from "./emit";
 import { CHAR, type Segment, SPACE, TOKEN, WORD } from "./segments";
 
-const J = ".js";
-
 const KEYWORDS: Record<string, string> = {
   const: "storage.type.js",
   let: "storage.type.js",
@@ -100,7 +98,8 @@ interface Frame {
   key: boolean;
 }
 
-const isComment = (s: Segment) => s.type === "comment" || s.type === "doc-comment" || s.type === "hashbang";
+const isComment = (s: Segment) =>
+  s.type === "comment" || s.type === "doc-comment" || s.type === "hashbang";
 
 export const javascript: Scoper = (segs, out) => {
   const next = nextSignificant(segs, isComment);
@@ -110,7 +109,14 @@ export const javascript: Scoper = (segs, out) => {
     const open: number[] = [];
     for (let i = 0; i < segs.length; i++) {
       const s = segs[i]!;
-      if (s.kind === SPACE || s.text.length !== 1 || isComment(s) || s.outer.includes("template-string") || has(s, "string")) continue;
+      if (
+        s.kind === SPACE ||
+        s.text.length !== 1 ||
+        isComment(s) ||
+        s.outer.includes("template-string") ||
+        has(s, "string")
+      )
+        continue;
       const t = s.text;
       if (t === "(" || t === "[" || t === "{") open.push(i);
       else if ((t === ")" || t === "]" || t === "}") && open.length) partner[open.pop()!] = i;
@@ -132,10 +138,26 @@ export const javascript: Scoper = (segs, out) => {
   let caseDepth = -1;
   let ternaries = 0;
   const top = () => frames[frames.length - 1];
-  const metaHere = () => top()?.meta ?? "";
+  /** In a `const`/`let`/`var` statement (`meta.var.expr`), at this depth. */
+  let varDepth = -1;
+  /** The last segment of an access chain that ends in a call (`a.b.c(`): `meta.function-call`. */
+  let chainEnd = -1;
+  const metaHere = () => {
+    const base = top()?.meta ?? "";
+    return varDepth === frames.length
+      ? base
+        ? base + " meta.var.expr.js"
+        : "meta.var.expr.js"
+      : base;
+  };
   const push = (kind: F, own: string) => {
     const around = metaHere();
-    frames.push({ kind, meta: own ? (around ? around + " " + own : own) : around, binding: false, key: kind === F.Object || kind === F.Class });
+    frames.push({
+      kind,
+      meta: own ? (around ? around + " " + own : own) : around,
+      binding: false,
+      key: kind === F.Object || kind === F.Class,
+    });
   };
 
   for (let i = 0; i < segs.length; i++) {
@@ -143,14 +165,23 @@ export const javascript: Scoper = (segs, out) => {
     const text = s.text;
     out.meta = metaHere();
     if (s.kind === SPACE) {
+      // a declaration ends with its line, unless the line's last token continues it
+      if (varDepth === frames.length && text.includes("\n") && prev && !continues(prev))
+        varDepth = -1;
       out.space(text);
       continue;
     }
+    if (i < chainEnd)
+      out.meta = out.meta ? out.meta + " meta.function-call.js" : "meta.function-call.js";
     if (isComment(s) || s.outer.startsWith("doc-comment")) {
       // a doc comment's nested tokens: the comment, whole
       let t = text;
       if (s.type === "doc-comment" || s.outer.startsWith("doc-comment"))
-        while (i + 1 < segs.length && (segs[i + 1]!.type === "doc-comment" || segs[i + 1]!.outer.startsWith("doc-comment"))) t += segs[++i]!.text;
+        while (
+          i + 1 < segs.length &&
+          (segs[i + 1]!.type === "doc-comment" || segs[i + 1]!.outer.startsWith("doc-comment"))
+        )
+          t += segs[++i]!.text;
       comment(t, out);
       continue;
     }
@@ -168,7 +199,7 @@ export const javascript: Scoper = (segs, out) => {
       }
     }
     if (s.type === "string" || has(s, "string") || s.type === "string-property") {
-      if (s.type === "string-property" || has(s, "property") && f?.kind === F.Object) {
+      if (s.type === "string-property" || (has(s, "property") && f?.kind === F.Object)) {
         // a quoted key: `"a": 1`
         stringScopes(text, "meta.object-literal.key.js string.quoted", out);
       } else stringScopes(text, "string.quoted", out);
@@ -188,11 +219,55 @@ export const javascript: Scoper = (segs, out) => {
       prevIndex = i;
       continue;
     }
-    if (s.kind === WORD || s.kind === TOKEN && isNameToken(s)) {
+    if (s.kind === WORD || (s.kind === TOKEN && isNameToken(s))) {
+      if (
+        i > chainEnd &&
+        (isSym(nx, ".") || isSym(nx, "?.")) &&
+        !isSym(prev, ".") &&
+        !isSym(prev, "?.")
+      ) {
+        const end = callChain(nxIndex);
+        if (end > 0) {
+          chainEnd = end;
+          out.meta = out.meta ? out.meta + " meta.function-call.js" : "meta.function-call.js";
+        }
+      }
       word(s, nx, f);
     } else symbol(s, nx, nxIndex, f, i);
     prev = s;
     prevIndex = i;
+  }
+
+  /** From a `.` after a name: the last name of `.a.b.c(` (bounded), or -1 if no call ends it. */
+  function callChain(dot: number): number {
+    let j = dot;
+    for (let k = 0; k < 12; k++) {
+      const name = segs[next[j + 1]!];
+      if (!name || !(name.kind === WORD || (name.kind === TOKEN && isNameToken(name)))) return -1;
+      const n = next[j + 1]!;
+      const after = segs[next[n + 1]!];
+      if (isSym(after, "(")) return n;
+      if (!(isSym(after, ".") || isSym(after, "?."))) return -1;
+      j = next[n + 1]!;
+    }
+    return -1;
+  }
+
+  /** Whether a line ending with this segment goes on (an operator, `,`, `=`, an opening bracket). */
+  function continues(p: Segment): boolean {
+    const t = p.text;
+    return (
+      p.type === "operator" ||
+      t === "," ||
+      t === "=" ||
+      t === "(" ||
+      t === "[" ||
+      t === "{" ||
+      t === "." ||
+      t === "=>" ||
+      t === "?" ||
+      t === ":"
+    );
   }
 
   function isNameToken(s: Segment): boolean {
@@ -212,7 +287,26 @@ export const javascript: Scoper = (segs, out) => {
     const afterDot = isSym(prev, ".") || isSym(prev, "?.");
     const called = isSym(nx, "(");
     // keywords (Prism's, and the words it leaves plain)
-    if (!afterDot && Object.hasOwn(KEYWORDS, text) && (s.type === "keyword" || s.type === "boolean" || text === "this" || text === "super" || text === "undefined" || text === "NaN" || text === "Infinity" || text === "arguments" || text === "of" || text === "get" || text === "set" || text === "async" || text === "static" || text === "from" || text === "as" || text === "constructor")) {
+    if (
+      !afterDot &&
+      Object.hasOwn(KEYWORDS, text) &&
+      (s.type === "keyword" ||
+        s.type === "boolean" ||
+        text === "this" ||
+        text === "super" ||
+        text === "undefined" ||
+        text === "NaN" ||
+        text === "Infinity" ||
+        text === "arguments" ||
+        text === "of" ||
+        text === "get" ||
+        text === "set" ||
+        text === "async" ||
+        text === "static" ||
+        text === "from" ||
+        text === "as" ||
+        text === "constructor")
+    ) {
       if (!(f?.kind === F.Object && f.key && isSym(nx, ":"))) {
         keyword(text, nx, f);
         return;
@@ -235,7 +329,7 @@ export const javascript: Scoper = (segs, out) => {
       return;
     }
     // parameters
-    if (f?.kind === F.Params || s.type === "parameter" && s.kind === WORD) {
+    if (f?.kind === F.Params || (s.type === "parameter" && s.kind === WORD)) {
       if (isSym(nx, ":") && f?.kind === F.Object) {
         out.emit(text, "meta.object-literal.key.js");
         return;
@@ -271,20 +365,33 @@ export const javascript: Scoper = (segs, out) => {
     }
     // object literal keys and class members
     if (f && (f.kind === F.Object || f.kind === F.Class) && f.key && !afterDot) {
-      if (isSym(nx, ":") || f.kind === F.Class && (isSym(nx, "=") || isSym(nx, ";"))) {
+      if (isSym(nx, ":") || (f.kind === F.Class && (isSym(nx, "=") || isSym(nx, ";")))) {
         f.key = false;
         if (f.kind === F.Class) {
-          out.emit(text, "meta.field.declaration.js meta.definition.property.js variable.object.property.js");
+          out.emit(
+            text,
+            "meta.field.declaration.js meta.definition.property.js variable.object.property.js",
+          );
           return;
         }
-        out.emit(text, has(s, "function") ? "meta.object-literal.key.js entity.name.function.js" : "meta.object-literal.key.js");
+        out.emit(
+          text,
+          has(s, "function")
+            ? "meta.object-literal.key.js entity.name.function.js"
+            : "meta.object-literal.key.js",
+        );
         return;
       }
       if (called) {
         // a method: `name(…) {`
         f.key = false;
         paramsNext = true;
-        out.emit(text, f.kind === F.Class ? "meta.method.declaration.js meta.definition.method.js entity.name.function.js" : "meta.method.declaration.js meta.definition.method.js entity.name.function.js");
+        out.emit(
+          text,
+          f.kind === F.Class
+            ? "meta.method.declaration.js meta.definition.method.js entity.name.function.js"
+            : "meta.method.declaration.js meta.definition.method.js entity.name.function.js",
+        );
         return;
       }
       if (isSym(nx, ",") || isSym(nx, "}")) {
@@ -294,7 +401,10 @@ export const javascript: Scoper = (segs, out) => {
     }
     if (text === "function" && s.type === "keyword") return keyword(text, nx, f);
     // function declarations
-    if (isSym(prev, "function") || prev?.text === "*" && segs[prevIndex - 1]?.text === "function") {
+    if (
+      isSym(prev, "function") ||
+      (prev?.text === "*" && segs[prevIndex - 1]?.text === "function")
+    ) {
       paramsNext = true;
       out.emit(text, "meta.definition.function.js entity.name.function.js");
       return;
@@ -306,10 +416,20 @@ export const javascript: Scoper = (segs, out) => {
         out.emit(text, "meta.function-call.js entity.name.function.js");
         return;
       }
-      if (obj === "Math" && MATH_CONSTANTS.has(text)) return out.emit(text, "support.constant.property.math.js");
-      if (isSym(nx, ".") || isSym(nx, "?.")) return out.emit(text, isCaps(text) ? "variable.other.constant.object.property.js" : "variable.other.object.property.js");
+      if (obj === "Math" && MATH_CONSTANTS.has(text))
+        return out.emit(text, "support.constant.property.math.js");
+      if (isSym(nx, ".") || isSym(nx, "?."))
+        return out.emit(
+          text,
+          isCaps(text)
+            ? "variable.other.constant.object.property.js"
+            : "variable.other.object.property.js",
+        );
       if (SUPPORT_PROPERTIES.has(text)) return out.emit(text, "support.variable.property.js");
-      out.emit(text, isCaps(text) ? "variable.other.constant.property.js" : "variable.other.property.js");
+      out.emit(
+        text,
+        isCaps(text) ? "variable.other.constant.property.js" : "variable.other.property.js",
+      );
       return;
     }
     if (called) {
@@ -317,7 +437,10 @@ export const javascript: Scoper = (segs, out) => {
       return;
     }
     if (isSym(nx, ".") || isSym(nx, "?.")) {
-      out.emit(text, isCaps(text) ? "variable.other.constant.object.js" : "variable.other.object.js");
+      out.emit(
+        text,
+        isCaps(text) ? "variable.other.constant.object.js" : "variable.other.object.js",
+      );
       return;
     }
     if (Object.hasOwn(SUPPORT, text) && text !== "require") {
@@ -354,13 +477,16 @@ export const javascript: Scoper = (segs, out) => {
 
   function keyword(text: string, nx: Segment | undefined, f: Frame | undefined): void {
     if (text === "const" || text === "let" || text === "var") {
+      varDepth = frames.length;
+      out.meta = metaHere();
       decl = text;
       declName = true;
       declDepth = frames.length;
-    } else if (text === "function") paramsNext = !isNameToken(nx ?? { text: "(" } as Segment) || nx === undefined;
+    } else if (text === "function")
+      paramsNext = !isNameToken(nx ?? ({ text: "(" } as Segment)) || nx === undefined;
     else if (text === "class") classNext = nx && nx.text !== "{" && nx.text !== "extends" ? 1 : 0;
     else if (text === "extends") classNext = 2;
-    else if (text === "case" || text === "default" && !isSym(nx, ")")) {
+    else if (text === "case" || (text === "default" && !isSym(nx, ")"))) {
       caseDepth = frames.length;
       ternaries = 0;
     }
@@ -368,39 +494,69 @@ export const javascript: Scoper = (segs, out) => {
     out.emit(text, KEYWORDS[text] ?? "keyword.control.js");
   }
 
-  function symbol(s: Segment, nx: Segment | undefined, nxIndex: number, f: Frame | undefined, i: number): void {
+  function symbol(
+    s: Segment,
+    nx: Segment | undefined,
+    nxIndex: number,
+    f: Frame | undefined,
+    i: number,
+  ): void {
     const text = s.text;
     switch (text) {
       case "(": {
-        const isParams = paramsNext || (partner[i]! >= 0 && isSym(segs[next[partner[i]! + 1]!], "=>"));
+        const isParams =
+          paramsNext || (partner[i]! >= 0 && isSym(segs[next[partner[i]! + 1]!], "=>"));
         paramsNext = false;
         if (isParams) {
           push(F.Params, "meta.parameters.js");
           top()!.key = true;
-          out.emit(text, "meta.parameters.js punctuation.definition.parameters.begin.js");
+          out.meta = metaHere();
+          out.emit(text, "punctuation.definition.parameters.begin.js");
         } else {
-          const call = prev !== undefined && (prev.kind === WORD || prev.kind === TOKEN && isNameToken(prev) && !(prev.type === "keyword" && prev.text !== "this" && prev.text !== "super")) || isSym(prev, ")") || isSym(prev, "]");
+          const call =
+            (prev !== undefined &&
+              (prev.kind === WORD ||
+                (prev.kind === TOKEN &&
+                  isNameToken(prev) &&
+                  !(prev.type === "keyword" && prev.text !== "this" && prev.text !== "super")))) ||
+            isSym(prev, ")") ||
+            isSym(prev, "]");
           push(call ? F.Call : F.Paren, "");
           out.emit(text, "meta.brace.round.js");
         }
         return;
       }
-      case "[":
-        push(F.Square, "");
-        if (f?.binding || declName && frames.length - 1 === declDepth) top()!.binding = true;
+      case "[": {
+        const index =
+          prev !== undefined &&
+          (prev.kind === WORD ||
+            (prev.kind === TOKEN && isNameToken(prev) && prev.type !== "keyword") ||
+            isSym(prev, ")") ||
+            isSym(prev, "]"));
+        push(F.Square, index ? "" : "meta.array.literal.js");
+        out.meta = metaHere();
+        if (f?.binding || (declName && frames.length - 1 === declDepth)) top()!.binding = true;
         out.emit(text, "meta.brace.square.js");
         return;
+      }
       case "{": {
         const objectLike =
-          f?.kind === F.Params || declName && frames.length === declDepth || f?.binding
+          f?.kind === F.Params || (declName && frames.length === declDepth) || f?.binding
             ? "binding"
-            : prev === undefined || isSym(prev, ")") || isSym(prev, "=>") || prev.type === "keyword" && text !== "" && !isSym(prev, "return") || isSym(prev, ";") || isSym(prev, "{") || isSym(prev, "}")
+            : prev === undefined ||
+                isSym(prev, ")") ||
+                isSym(prev, "=>") ||
+                (prev.type === "keyword" && !isSym(prev, "return")) ||
+                isSym(prev, ";") ||
+                isSym(prev, "{") ||
+                isSym(prev, "}")
               ? "block"
               : classNext === 3
                 ? "class"
                 : "object";
-        if (prev && (prev.type === "class-name" || isSym(prev, "class")) || classBody(i)) {
+        if ((prev && (prev.type === "class-name" || isSym(prev, "class"))) || classBody(i)) {
           push(F.Class, "meta.class.js");
+          out.meta = metaHere();
           out.emit(text, "punctuation.definition.block.js");
           return;
         }
@@ -411,15 +567,22 @@ export const javascript: Scoper = (segs, out) => {
           out.emit(text, "punctuation.definition.binding-pattern.object.js");
           return;
         }
-        push(objectLike === "object" ? F.Object : F.Block, "");
+        push(
+          objectLike === "object" ? F.Object : F.Block,
+          objectLike === "object" ? "meta.objectliteral.js" : "meta.block.js",
+        );
+        out.meta = metaHere();
         out.emit(text, "punctuation.definition.block.js");
         return;
       }
       case ")":
       case "]":
       case "}":
+        // `]`, `}` and parameters' `)` are inside their bracket's meta scopes
+        if ((f && f.kind !== F.Template && text !== ")") || f?.kind === F.Params)
+          out.meta = metaHere();
         if (f && f.kind !== F.Template) frames.pop();
-        out.meta = metaHere();
+        if (text === ")" && f?.kind !== F.Params) out.meta = metaHere();
         if (top()?.kind === F.Class) top()!.key = true;
         if (f?.kind === F.Template) {
           out.emit(text);
@@ -429,7 +592,7 @@ export const javascript: Scoper = (segs, out) => {
           text,
           text === ")"
             ? f?.kind === F.Params
-              ? "meta.parameters.js punctuation.definition.parameters.end.js"
+              ? "punctuation.definition.parameters.end.js"
               : "meta.brace.round.js"
             : text === "]"
               ? "meta.brace.square.js"
@@ -438,17 +601,26 @@ export const javascript: Scoper = (segs, out) => {
                 : "punctuation.definition.block.js",
         );
         if (frames.length < declDepth) declName = false;
+        if (frames.length < varDepth) varDepth = -1;
         return;
       case ";":
         declName = false;
         decl = "";
-        if (f && (f.kind === F.Class)) f.key = true;
+        if (varDepth === frames.length) varDepth = -1;
+        if (f && f.kind === F.Class) f.key = true;
         out.emit(text, "punctuation.terminator.statement.js");
         return;
       case ",":
         if (f) f.key = true;
         if (decl && frames.length === declDepth) declName = true;
-        out.emit(text, f?.kind === F.Params ? "punctuation.separator.parameter.js" : f?.kind === F.Object ? "punctuation.separator.comma.js" : "punctuation.separator.comma.js");
+        out.emit(
+          text,
+          f?.kind === F.Params
+            ? "punctuation.separator.parameter.js"
+            : f?.kind === F.Object
+              ? "punctuation.separator.comma.js"
+              : "punctuation.separator.comma.js",
+        );
         return;
       case ".":
         out.emit(text, "punctuation.accessor.js");
@@ -496,7 +668,15 @@ export const javascript: Scoper = (segs, out) => {
       const s = segs[j]!;
       if (s.kind === SPACE) continue;
       if (s.text === "class" && s.type === "keyword") return true;
-      if (!(s.kind === WORD || s.text === "extends" || s.text === "." || s.type === "class-name" || s.type === "maybe-class-name" || s.outer.includes("class-name"))) return false;
+      if (!(
+        s.kind === WORD ||
+        s.text === "extends" ||
+        s.text === "." ||
+        s.type === "class-name" ||
+        s.type === "maybe-class-name" ||
+        s.outer.includes("class-name")
+      ))
+        return false;
     }
     return false;
   }
@@ -507,7 +687,12 @@ export const javascript: Scoper = (segs, out) => {
     if (s.type === "template-punctuation") {
       const before = segs[i0 - 1];
       const begin = before === undefined || !before.outer.startsWith(s.outer);
-      out.emit(t, "string.template.js punctuation.definition.string.template." + (begin ? "begin" : "end") + ".js");
+      out.emit(
+        t,
+        "string.template.js punctuation.definition.string.template." +
+          (begin ? "begin" : "end") +
+          ".js",
+      );
       return true;
     }
     if (s.type === "interpolation-punctuation") {
@@ -529,7 +714,6 @@ export const javascript: Scoper = (segs, out) => {
     }
     return false;
   }
-
 };
 
 function operator(text: string): string {
@@ -647,7 +831,15 @@ function jsdoc(body: string, out: Emitter): void {
   const kind = "comment.block.documentation.js";
   let start = 0;
   for (let i = 0; i < body.length; i++) {
-    if (body[i] !== "@" || (i > 0 && body[i - 1] !== " " && body[i - 1] !== "*" && body[i - 1] !== "\n" && body[i - 1] !== "\t")) continue;
+    if (
+      body[i] !== "@" ||
+      (i > 0 &&
+        body[i - 1] !== " " &&
+        body[i - 1] !== "*" &&
+        body[i - 1] !== "\n" &&
+        body[i - 1] !== "\t")
+    )
+      continue;
     let j = i + 1;
     while (j < body.length && /[a-zA-Z]/.test(body[j]!)) j++;
     if (j === i + 1) continue;
@@ -663,13 +855,26 @@ function jsdoc(body: string, out: Emitter): void {
       const close = body.indexOf("}", k);
       if (close !== -1 && !body.slice(k, close).includes("\n")) {
         out.emit(body.slice(start, k), kind);
-        out.emit("{", kind + " entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.begin.jsdoc");
+        out.emit(
+          "{",
+          kind +
+            " entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.begin.jsdoc",
+        );
         out.emit(body.slice(k + 1, close), kind + " entity.name.type.instance.jsdoc");
-        out.emit("}", kind + " entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.end.jsdoc");
+        out.emit(
+          "}",
+          kind + " entity.name.type.instance.jsdoc punctuation.definition.bracket.curly.end.jsdoc",
+        );
         start = k = close + 1;
       }
     }
-    if (tag === "param" || tag === "arg" || tag === "argument" || tag === "property" || tag === "prop") {
+    if (
+      tag === "param" ||
+      tag === "arg" ||
+      tag === "argument" ||
+      tag === "property" ||
+      tag === "prop"
+    ) {
       while (body[k] === " ") k++;
       let e = k;
       while (e < body.length && /[\w$.[\]]/.test(body[e]!)) e++;
@@ -688,7 +893,10 @@ function regex(s: Segment, before: Segment | undefined, out: Emitter): void {
   const t = s.text;
   if (s.type === "regex-delimiter") {
     const begin = before === undefined || !before.outer.startsWith(s.outer);
-    out.emit(t, "string.regexp.js punctuation.definition.string." + (begin ? "begin" : "end") + ".js");
+    out.emit(
+      t,
+      "string.regexp.js punctuation.definition.string." + (begin ? "begin" : "end") + ".js",
+    );
     return;
   }
   if (s.type === "regex-flags") {
@@ -697,6 +905,5 @@ function regex(s: Segment, before: Segment | undefined, out: Emitter): void {
   }
   out.emit(t, "string.regexp.js");
 }
-
 
 void CHAR;

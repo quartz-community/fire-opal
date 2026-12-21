@@ -18,11 +18,20 @@ export class Emitter {
   /** Emits `text` with `scope` (one or more scopes, "" for none) inside the current meta scopes. */
   emit(text: string, scope = ""): void {
     if (!text) return;
-    let stack = this.root;
-    if (this.meta) stack += " " + this.meta;
-    if (scope) stack += " " + scope;
+    // the stacks are few: cache them by meta scopes and scope (no string built per token)
+    let byScope = this.stacks.get(this.meta);
+    if (byScope === undefined) this.stacks.set(this.meta, (byScope = new Map()));
+    let stack = byScope.get(scope);
+    if (stack === undefined) {
+      stack = this.root;
+      if (this.meta) stack += " " + this.meta;
+      if (scope) stack += " " + scope;
+      byScope.set(scope, stack);
+    }
     this.raw(text, stack);
   }
+
+  private readonly stacks = new Map<string, Map<string, string>>();
 
   /** Emits `text` with a whole stack (root included). */
   raw(text: string, stack: string): void {
@@ -54,8 +63,16 @@ export function nextSignificant(segs: Segment[], isComment: (s: Segment) => bool
 }
 
 export const isWordSeg = (s: Segment | undefined): boolean => s !== undefined && s.kind === WORD;
-export const has = (s: Segment | undefined, cls: string): boolean =>
-  s !== undefined && s.cls.includes(" " + cls + " ");
+/** Whether a segment's token has this class (`cls` is space-separated: ` type alias `). */
+export function has(s: Segment | undefined, cls: string): boolean {
+  if (s === undefined || s.cls === "") return false;
+  let at = s.cls.indexOf(cls);
+  while (at !== -1) {
+    if (s.cls.charCodeAt(at - 1) === 32 && s.cls.charCodeAt(at + cls.length) === 32) return true;
+    at = s.cls.indexOf(cls, at + 1);
+  }
+  return false;
+}
 /** A punctuation or operator segment (token or plain character) with this text. */
 export const isSym = (s: Segment | undefined, text: string): boolean =>
   s !== undefined && s.text === text && (s.kind === CHAR || s.kind === TOKEN);

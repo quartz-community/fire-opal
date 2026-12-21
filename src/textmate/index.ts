@@ -1,6 +1,7 @@
 // The textmate mode: Opal's rich tokens, labelled with the TextMate scopes VS Code's (and Shiki's)
 // grammars give the same code, and coloured by a TextMate theme (a VS Code / Shiki theme's JSON).
 // Prototype: JavaScript, Python and Go.
+import type { Element, ElementContent } from "hast";
 import { grammarFor, tokenizerFor } from "../languages";
 import { Emitter, type ScopedToken, type Scoper } from "./emit";
 import { javascript } from "./javascript";
@@ -76,8 +77,35 @@ export function highlightWithTheme(
   let last: ThemedToken | undefined;
   for (const tok of tokenize(code)) {
     const s = t.resolve(tok.scopes);
-    if (last && last.color === s.color && last.fontStyle === s.fontStyle) last.content += tok.content;
+    if (last && last.color === s.color && last.fontStyle === s.fontStyle)
+      last.content += tok.content;
     else out.push((last = { content: tok.content, color: s.color, fontStyle: s.fontStyle }));
+  }
+  return out;
+}
+
+/** Themed tokens as hast: a `<span style="color: …">` per token (plain text in the default colour). */
+export function themedHast(tokens: readonly ThemedToken[], theme: Theme): ElementContent[] {
+  const out: ElementContent[] = [];
+  for (const t of tokens) {
+    if (t.color === theme.foreground && t.fontStyle <= 0) {
+      out.push({ type: "text", value: t.content });
+      continue;
+    }
+    let style = `color:${t.color}`;
+    if (t.fontStyle > 0) {
+      if (t.fontStyle & 1) style += ";font-style:italic";
+      if (t.fontStyle & 2) style += ";font-weight:bold";
+      if (t.fontStyle & 12)
+        style += `;text-decoration:${[t.fontStyle & 4 ? "underline" : "", t.fontStyle & 8 ? "line-through" : ""].filter(Boolean).join(" ")}`;
+    }
+    const span: Element = {
+      type: "element",
+      tagName: "span",
+      properties: { style },
+      children: [{ type: "text", value: t.content }],
+    };
+    out.push(span);
   }
   return out;
 }

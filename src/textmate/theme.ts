@@ -227,7 +227,10 @@ export class Theme {
     this.foreground = fg;
     this.background = bg;
     this.defaults = { color: fg, fontStyle };
-    this.root = new Node({ depth: 0, parents: [], fontStyle: FontStyle.NotSet, foreground: "" }, []);
+    this.root = new Node(
+      { depth: 0, parents: [], fontStyle: FontStyle.NotSet, foreground: "" },
+      [],
+    );
     for (; i < parsed.length; i++) {
       const r = parsed[i]!;
       insert(this.root, 0, r.scope, r.parents, r.fontStyle, r.fg);
