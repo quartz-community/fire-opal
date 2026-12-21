@@ -1,4 +1,4 @@
-// Fetches real code to compare on, into the git-ignored .corpus/ (test/parity/corpus.ts reads it;
+// Fetches real code to compare on, into the git-ignored .corpus/ (test/inputs/corpus.ts reads it;
 // nothing of it is committed):
 // - RosettaCode's solutions (acmeism/RosettaCodeData, a pinned commit), for the languages in
 //   test/corpus/rosetta.json (Prism id -> RosettaCode language): a sparse, blob-filtered clone
@@ -8,7 +8,7 @@
 //   projects' Makefiles), into .corpus/github/<id>/<repo>/<path>.
 // - Prism v1.30.0's own test fixtures (tests/languages/<id>/*.test), their code into
 //   .corpus/prism/<id>/.
-// Usage: tsx scripts/fetch-corpus.ts [prism ids…]   (default: the mapped languages we have)
+// Usage: tsx scripts/fetch-corpus.ts [prism ids…]   (default: every language mapped)
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -24,12 +24,8 @@ const mapping = JSON.parse(
 ) as Record<string, string>;
 
 const ids = process.argv.slice(2);
-// by default the languages we have (a module in src/languages)
-const wanted = ids.length
-  ? ids
-  : Object.keys(mapping).filter((id) =>
-      fs.existsSync(path.join(root, "src/languages", `${id}.ts`)),
-    );
+// by default every language mapped
+const wanted = ids.length ? ids : Object.keys(mapping);
 const unknown = wanted.filter((id) => !mapping[id]);
 if (unknown.length) console.warn(`no RosettaCode language for: ${unknown.join(", ")}`);
 const names = wanted.flatMap((id) => (mapping[id] ? [mapping[id]] : []));
@@ -83,7 +79,6 @@ const github = JSON.parse(
 ) as Record<string, Array<{ repo: string; sha: string; paths: string[] }>>;
 const jobs: Array<{ url: string; file: string }> = [];
 for (const id of ids.length ? ids : Object.keys(github)) {
-  if (!ids.length && !fs.existsSync(path.join(root, "src/languages", `${id}.ts`))) continue;
   for (const { repo, sha, paths } of github[id] ?? []) {
     for (const p of paths) {
       const file = path.join(root, ".corpus/github", id, repo, p);

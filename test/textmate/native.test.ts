@@ -4,12 +4,12 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadLanguages, scopeTokenizerFor } from "../../src/index";
-import { corpus } from "../parity/corpus";
-import { randomText, rng } from "../parity/fuzz";
-import { PIECES as C } from "../parity/c-pieces";
-import { PIECES as CPP } from "../parity/cpp-pieces";
-import { PIECES as RUST } from "../parity/rust-pieces";
-import { PIECES as SWIFT } from "../parity/swift-pieces";
+import { corpus } from "../inputs/corpus";
+import { randomText, rng } from "../inputs/fuzz";
+import { PIECES as C } from "../inputs/c-pieces";
+import { PIECES as CPP } from "../inputs/cpp-pieces";
+import { PIECES as RUST } from "../inputs/rust-pieces";
+import { PIECES as SWIFT } from "../inputs/swift-pieces";
 
 await loadLanguages([
   "javascript",

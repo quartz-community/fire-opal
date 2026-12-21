@@ -2,7 +2,7 @@
 
 ## Prism
 
-`src/core/tokenize.ts` is a port of the tokenizer in Prism's `prism-core.js`, and the grammars in `src/languages/` reproduce Prism's language definitions (with matcher functions in place of their regular expressions). Prism is released under the MIT license:
+Some of Fire Opal's own grammars (`src/textmate/grammars-src/`) were written with reference to Prism's language definitions, as Opal's former Prism mode reproduced them (its `src/languages/`, since removed). Prism is released under the MIT license:
 
 ```
 MIT LICENSE

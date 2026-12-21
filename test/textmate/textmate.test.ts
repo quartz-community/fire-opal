@@ -4,11 +4,11 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { highlightWithTheme, loadLanguages, scopeTokenizerFor, Theme } from "../../src/index";
-import { corpus } from "../parity/corpus";
-import { randomText, rng } from "../parity/fuzz";
-import { PIECES as GO } from "../parity/go-pieces";
-import { PIECES as JS } from "../parity/javascript-pieces";
-import { PIECES as PY } from "../parity/python-pieces";
+import { corpus } from "../inputs/corpus";
+import { randomText, rng } from "../inputs/fuzz";
+import { PIECES as GO } from "../inputs/go-pieces";
+import { PIECES as JS } from "../inputs/javascript-pieces";
+import { PIECES as PY } from "../inputs/python-pieces";
 
 await loadLanguages([
   "javascript",

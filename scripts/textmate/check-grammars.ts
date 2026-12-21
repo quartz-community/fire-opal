@@ -1,6 +1,6 @@
 // Dev-only: the generated grammars (src/textmate/grammars/, run by src/textmate/engine.ts) against
 // Shiki (Oniguruma) itself, grammar by grammar: the full scope stack of every non-space character on
-// (a) the Opal corpus where it has the language (test/parity/corpus.ts; its ids are Prism's) and
+// (a) the Opal corpus where it has the language (test/inputs/corpus.ts; its ids are Prism's) and
 // (b) tm-grammars' sample of the grammar (--samples) and (c) fuzz input made of the grammar's own literals and random code-ish text; speed (warm, both on
 // the same texts) and, with --cold, a first highlight in a fresh process (import, regex
 // compilation, one highlight) for both.
@@ -14,8 +14,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 import { pathToFileURL } from "node:url";
-import { corpus } from "../../test/parity/corpus";
-import { rng } from "../../test/parity/fuzz";
+import { corpus } from "../../test/inputs/corpus";
+import { rng } from "../../test/inputs/fuzz";
 import { Emitter } from "../../src/textmate/emit";
 import { type GrammarData, Registry, tokenize } from "../../src/textmate/engine";
 import { shiki } from "./shiki";

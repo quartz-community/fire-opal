@@ -2,7 +2,7 @@
 // scopes and ours. tsx scripts/textmate/diff.ts <lang> [filter regex on "shiki <- ours"] [n]
 //   CODE='…' to scope a snippet instead (prints every token: ours and Shiki's).
 import fs from "node:fs";
-import { corpus } from "../../test/parity/corpus";
+import { corpus } from "../../test/inputs/corpus";
 import { loadTheme, shiki, THEMES } from "./shiki";
 import { scopeTokenizerFor, Theme } from "../../src/textmate/index";
 

@@ -4,10 +4,10 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadLanguages, scopeTokenizerFor } from "../../src/index";
-import { corpus } from "../parity/corpus";
-import { randomText, rng } from "../parity/fuzz";
-import { PIECES as JSX, TSX_PIECES } from "../parity/jsx-pieces";
-import { PIECES as TS } from "../parity/typescript-pieces";
+import { corpus } from "../inputs/corpus";
+import { randomText, rng } from "../inputs/fuzz";
+import { PIECES as JSX, TSX_PIECES } from "../inputs/jsx-pieces";
+import { PIECES as TS } from "../inputs/typescript-pieces";
 
 await loadLanguages([
   "javascript",

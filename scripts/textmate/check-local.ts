@@ -1,12 +1,12 @@
 // Dev-only: Opal's own and vendored grammars (scripts/textmate/gen-local.ts) on Opal's engine
 // against the same grammars run by Shiki (vscode-textmate and Oniguruma): the full scope stack of
-// every non-space character on the test fixtures, the corpus (test/parity/corpus.ts) and texts
+// every non-space character on the test fixtures, the corpus (test/inputs/corpus.ts) and texts
 // made of their lines shuffled (with unclosed brackets and quotes).
 //   tsx scripts/textmate/check-local.ts [id …]     (default: every local grammar)
 import fs from "node:fs";
 import path from "node:path";
-import { corpus } from "../../test/parity/corpus";
-import { rng } from "../../test/parity/fuzz";
+import { corpus } from "../../test/inputs/corpus";
+import { rng } from "../../test/inputs/fuzz";
 import { Emitter } from "../../src/textmate/emit";
 import { Registry, tokenize } from "../../src/textmate/engine";
 import { LANGS, LOADERS } from "../../src/textmate/grammars/index";

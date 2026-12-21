@@ -3,11 +3,9 @@
 // tsx scripts/textmate/parity.ts [lang …]   (THEMES=a,b  BUDGET=chars  GAPS=n  RESOLVER=1)
 import fs from "node:fs";
 import { performance } from "node:perf_hooks";
-import { corpus } from "../../test/parity/corpus";
+import { corpus } from "../../test/inputs/corpus";
 import { loadTheme, shiki, THEMES } from "./shiki";
-import { tokenizerFor } from "../../src/prism";
 import { loadLanguages, scopeTokenizerFor, Theme } from "../../src/textmate/index";
-import { category } from "../../src/category";
 
 const langs = process.argv.slice(2).length
   ? process.argv.slice(2)
@@ -54,40 +52,15 @@ function texts(lang: string): string[] {
   return out;
 }
 
-/** Rich tokens' Obsidian categories, per char (for the fitted baseline). */
-function categories(code: string, stream: any[]): string[] {
-  const out: string[] = new Array(code.length).fill("plain");
-  let pos = 0;
-  const walk = (items: any[], inherited: string) => {
-    for (const t of items) {
-      if (typeof t === "string") {
-        out.fill(inherited, pos, pos + t.length);
-        pos += t.length;
-        continue;
-      }
-      const c = category([t.type, ...(t.alias === undefined ? [] : [t.alias].flat())]) ?? inherited;
-      if (typeof t.content === "string") {
-        out.fill(c, pos, pos + t.content.length);
-        pos += t.content.length;
-      } else walk(t.content, c);
-    }
-  };
-  walk(stream, "plain");
-  return out;
-}
-
 const ok: Record<string, Record<string, [number, number]>> = {};
 const resolverOk: Record<string, [number, number]> = {};
 const fontOk: [number, number] = [0, 0];
-const fit: Record<string, Record<string, Map<string, Map<string, number>>>> = {}; // theme -> lang -> cat -> colour -> n
 const gaps = new Map<string, number>();
 let gapTotal = 0;
 const timing: Record<string, any> = {};
 
 for (const lang of langs) {
   const tm = scopeTokenizerFor(lang)!;
-  // the Prism mode's tokens, coloured by a fitted mapping: the baseline
-  const prism = tokenizerFor(CORPUS[lang] ?? lang)!;
   ok[lang] = {};
   const all = texts(lang);
   for (const code of all) {
@@ -114,7 +87,6 @@ for (const lang of langs) {
     }
     if (pos !== code.length)
       throw new Error(`${lang}: scoped text is ${pos} chars, code ${code.length}`);
-    const cats = categories(code, prism(code));
     for (const theme of THEMES) {
       const th = themes.get(theme)!;
       const fg = norm((hl.getTheme(theme) as any).fg);
@@ -127,7 +99,6 @@ for (const lang of langs) {
         }
       const r = (ok[lang][theme] ??= [0, 0]);
       const rv = (resolverOk[theme] ??= [0, 0]);
-      const fm = ((fit[theme] ??= {})[lang] ??= new Map());
       for (let i = 0; i < code.length; i++) {
         const ch = code.charCodeAt(i);
         if (ch === 32 || ch === 9 || ch === 10) continue;
@@ -145,9 +116,6 @@ for (const lang of langs) {
         gapTotal++;
         rv[1]++;
         if (th.resolve(stack[i]!).color === want) rv[0]++;
-        let m = fm.get(cats[i]!);
-        if (!m) fm.set(cats[i]!, (m = new Map()));
-        m.set(want, (m.get(want) ?? 0) + 1);
       }
     }
   }
@@ -169,7 +137,6 @@ for (const lang of langs) {
   };
   timing[lang] = {
     chars: block.length,
-    prism: time((b) => prism(b)),
     scopes: time((b) => tm(b)),
     themed: time((b) => {
       for (const t of tm(b)) th.resolve(t.scopes);
@@ -181,35 +148,11 @@ for (const lang of langs) {
 process.stderr.write("\n");
 
 const pct = (x: number) => (x * 100).toFixed(1) + "%";
-// fitted baseline: one category -> colour mapping per theme, over these languages
-const fitted: Record<string, Record<string, number>> = {};
-for (const theme of THEMES) {
-  const merged = new Map<string, Map<string, number>>();
-  for (const m of Object.values(fit[theme]!))
-    for (const [c, r] of m) {
-      let x = merged.get(c);
-      if (!x) merged.set(c, (x = new Map()));
-      for (const [col, n] of r) x.set(col, (x.get(col) ?? 0) + n);
-    }
-  const best = new Map([...merged].map(([c, r]) => [c, [...r].sort((a, b) => b[1] - a[1])[0]![0]]));
-  for (const [lang, m] of Object.entries(fit[theme]!)) {
-    let good = 0,
-      all = 0;
-    for (const [c, r] of m)
-      for (const [col, n] of r) {
-        all += n;
-        if (best.get(c) === col) good += n;
-      }
-    (fitted[lang] ??= {})[theme] = good / all;
-  }
-}
-console.log(
-  `\n## Colour parity with Shiki (non-space characters): Prism mode + fitted → TextMate mode resolved\n`,
-);
+console.log(`\n## Colour parity with Shiki (non-space characters): TextMate mode\n`);
 console.log(`| language | ${THEMES.join(" | ")} |\n|---|${THEMES.map(() => "---").join("|")}|`);
 for (const lang of langs)
   console.log(
-    `| ${lang} | ${THEMES.map((t) => `${pct(fitted[lang]![t]!)} → **${pct(ok[lang]![t]![0] / ok[lang]![t]![1])}**`).join(" | ")} |`,
+    `| ${lang} | ${THEMES.map((t) => pct(ok[lang]![t]![0] / ok[lang]![t]![1])).join(" | ")} |`,
   );
 console.log(
   `\nFont style (italic/bold) agreement, all languages and themes: ${pct(fontOk[0] / fontOk[1])}`,
@@ -227,9 +170,9 @@ for (const [k, n] of [...gaps]
   .slice(0, GAPS))
   console.log(`${((100 * n) / gapTotal).toFixed(2)}%\t${k}`);
 console.log(
-  `\n## Speed (ms, warm, median of 5)\n\n| language | chars | prism mode | textmate scopes | + theme | shiki (oniguruma) | ×prism | shiki× |\n|---|---|---|---|---|---|---|---|`,
+  `\n## Speed (ms, warm, median of 5)\n\n| language | chars | textmate scopes | + theme | shiki (oniguruma) | shiki× |\n|---|---|---|---|---|---|`,
 );
 for (const [l, t] of Object.entries(timing))
   console.log(
-    `| ${l} | ${t.chars} | ${t.prism.toFixed(1)} | ${t.scopes.toFixed(1)} | ${t.themed.toFixed(1)} | ${t.shiki.toFixed(1)} | ${(t.themed / t.prism).toFixed(2)} | ${(t.shiki / t.themed).toFixed(1)} |`,
+    `| ${l} | ${t.chars} | ${t.scopes.toFixed(1)} | ${t.themed.toFixed(1)} | ${t.shiki.toFixed(1)} | ${(t.shiki / t.themed).toFixed(1)} |`,
   );
