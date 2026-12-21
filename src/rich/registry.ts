@@ -11,6 +11,7 @@ import { csharp } from "./csharp";
 import { dart } from "./dart";
 import type { Refiner } from "./engine";
 import { fsharp } from "./fsharp";
+import { gdscript } from "./gdscript";
 import { go } from "./go";
 import { hcl } from "./hcl";
 import { java } from "./java";
@@ -70,4 +71,5 @@ export const REFINERS: Record<string, Refiner> = {
   groovy,
   solidity,
   vala,
+  gdscript,
 };

@@ -1,0 +1,51 @@
+@tool
+class_name Player
+extends CharacterBody2D
+
+signal health_changed(old_value, new_value)
+
+enum State { Idle, Running, Jumping }
+
+const MAX_SPEED := 300.0
+const Bullet = preload("res://bullet.tscn")
+
+@export var speed: float = 200.0
+@export var items: Array[String] = []
+@onready var sprite: Sprite2D = $Visuals/Sprite
+@onready var label := %HealthLabel
+
+var health := 100:
+	set(value):
+		health_changed.emit(health, value)
+		health = clampi(value, 0, 100)
+
+var state: State = State.Idle
+
+
+func _physics_process(delta: float) -> void:
+	var direction := Input.get_axis("left", "right")
+	velocity.x = direction * speed * delta
+	if direction != 0.0:
+		sprite.flip_h = direction < 0
+		state = State.Running
+	move_and_slide()
+
+
+func shoot(target: Node2D, spread := 0.1) -> void:
+	var bullet := Bullet.instantiate()
+	bullet.global_position = global_position
+	bullet.direction = (target.global_position - global_position).normalized()
+	bullet.rotate(randf_range(-spread, spread))
+	get_parent().add_child(bullet)
+	$Timer.timeout.connect(func():
+		bullet.queue_free()
+	)
+
+
+func take_damage(amount: int, source = null) -> bool:
+	if source is Enemy and amount > 0:
+		health -= amount
+	for item: String in items:
+		print(item.to_upper())
+	var scaled = items.map(func(s): return s.length() * amount)
+	return health <= 0
