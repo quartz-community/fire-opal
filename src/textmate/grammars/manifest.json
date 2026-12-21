@@ -231,10 +231,11 @@
   "scope": "source.ahk2",
   "display": "AutoHotkey2",
   "bundled": true,
-  "rules": 253,
-  "regexes": 194,
-  "bytes": 75401,
-  "gzip": 14032
+  "source": "opal",
+  "rules": 101,
+  "regexes": 80,
+  "bytes": 53396,
+  "gzip": 9800
  },
  "al": {
   "scope": "source.al",
@@ -3675,10 +3676,11 @@
   "scope": "source.racket",
   "display": "Racket",
   "bundled": true,
-  "rules": 146,
+  "source": "opal",
+  "rules": 92,
   "regexes": 68,
-  "bytes": 98553,
-  "gzip": 15994
+  "bytes": 42909,
+  "gzip": 7981
  },
  "razor": {
   "scope": "text.aspnetcorerazor",

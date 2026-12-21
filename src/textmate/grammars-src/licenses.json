@@ -1,0 +1,19 @@
+{
+  "from": "Opal",
+  "grammars": {
+    "ahk2": {
+      "source": "src/textmate/grammars-src/ahk2.tmLanguage.json",
+      "repository": "https://github.com/quartz-community/opal",
+      "license": "MIT",
+      "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+      "written from": "https://www.autohotkey.com/docs/v2/"
+    },
+    "racket": {
+      "source": "src/textmate/grammars-src/racket.tmLanguage.json",
+      "repository": "https://github.com/quartz-community/opal",
+      "license": "MIT",
+      "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+      "written from": "https://docs.racket-lang.org/reference/ and https://docs.racket-lang.org/guide/"
+    }
+  }
+}
