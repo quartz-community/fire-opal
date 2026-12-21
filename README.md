@@ -48,10 +48,10 @@ Each `<code class="language-…">` inside a `<pre>` whose language Obsidian's Pr
 its names, case-insensitive, also `lang-…`) gets Prism's `<span class="token …">` markup; other
 blocks are left as they are, as Obsidian leaves them.
 
-| Option       | Type                     | Default      | Description                                                                                                                                                                                                             |
-| ------------ | ------------------------ | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).                                                                                      |
-| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++, Go, Rust, Ruby, PHP, Lua and Nix. |
+| Option       | Type                     | Default      | Description                                                                                                                                                                                                                  |
+| ------------ | ------------------------ | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).                                                                                           |
+| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++, Go, Rust, Ruby, PHP, Lua, Nix and HCL. |
 
 ### Colours
 
@@ -84,7 +84,7 @@ Obsidian's tokens are the default, and stay exactly Prism's and Obsidian's (the 
 them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as plain text, in
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
 tokens: JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++,
-Go, Rust, Ruby, PHP, Lua and Nix; the others are unchanged in rich mode.
+Go, Rust, Ruby, PHP, Lua, Nix and HCL; the others are unchanged in rich mode.
 
 JavaScript, TypeScript, JSX and TSX:
 
@@ -299,6 +299,21 @@ parameter in all of it (before its binding too: a `let` is recursive); a plain s
 `with` don't (Nix's lexical names win over a `with`'s). A `let`'s names, `inherit`'s names, a list's
 elements (`[ a b ]` is no call), `x ? a.b`'s attribute and names with a `-` (Prism splits
 `foo-bar` at its operator `-`; a key's or a select's pieces are coloured) stay plain.
+
+HCL and Terraform (Prism already has block types and labels, keys before `=`, and in `${…}`
+`var.x` and calls):
+
+| What                                                                | Token             | Colour            |
+| ------------------------------------------------------------------- | ----------------- | ----------------- |
+| attribute accesses: `var.x.y`, `module.m.out[0].id`, `each.value`   | `property-access` | `--code-function` |
+| calls: `merge(a, b)`, `provider::aws::arn_parse(x)`                 | `function`        | `--code-function` |
+| for expressions' variables, and their uses in the body and `"${…}"` | `parameter`       | `--code-property` |
+| objects' keys with `:` (`{ a: 1 }`)                                 | `property`        | `--code-property` |
+| type keywords in a `type = …` attribute (`list(string)`: `string`)  | `class-name`      | `--code-function` |
+
+The names before an access (`var`, `local`, `each`, other variables), unquoted block labels and
+the keywords Prism leaves plain (`for`, `in`, `if`) stay plain; a for expression's variables
+aren't visible in its collection (`for x in x`), and a `:` in it waits for its ternary's `?`.
 
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });
