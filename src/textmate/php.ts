@@ -5,6 +5,7 @@
 // heredocs and doc comments are scoped from their text.
 import { type Emitter, type Scoper, wordSet } from "./emit";
 import { isIdChar } from "./segments";
+import { embeddedSql } from "./sql";
 import { PHP_CLASSES, PHP_CONSTANTS, PHP_FUNCTIONS } from "./words";
 
 const FUNCTIONS = PHP_FUNCTIONS.map(([g, re]) => [g, new RegExp(re, "i")] as const);
@@ -13,15 +14,32 @@ const CONSTANTS = PHP_CONSTANTS.map(([g, re]) => [g, new RegExp(re)] as const);
 const ANY_CONSTANT = new RegExp(PHP_CONSTANTS.map(([, re]) => re).join("|"));
 const CLASSES = new RegExp(PHP_CLASSES, "i");
 
+/** Names looked up in the builtin lists (big alternations): their answers, kept (up to a limit). */
+const known = new Map<string, string>();
+function lookup(key: string, find: () => string | undefined): string | undefined {
+  let v = known.get(key);
+  if (v === undefined) {
+    if (known.size > 20_000) known.clear();
+    known.set(key, (v = find() ?? ""));
+  }
+  return v || undefined;
+}
 function supportFunction(name: string): string | undefined {
-  if (!ANY_FUNCTION.test(name)) return undefined;
-  for (const [g, re] of FUNCTIONS) if (re.test(name)) return "support.function." + g + ".php";
-  return undefined;
+  return lookup("f" + name.toLowerCase(), () => {
+    if (!ANY_FUNCTION.test(name)) return undefined;
+    for (const [g, re] of FUNCTIONS) if (re.test(name)) return "support.function." + g + ".php";
+    return undefined;
+  });
 }
 function supportConstant(name: string): string | undefined {
-  if (!ANY_CONSTANT.test(name)) return undefined;
-  for (const [g, re] of CONSTANTS) if (re.test(name)) return "support.constant." + g + ".php";
-  return undefined;
+  return lookup("c" + name, () => {
+    if (!ANY_CONSTANT.test(name)) return undefined;
+    for (const [g, re] of CONSTANTS) if (re.test(name)) return "support.constant." + g + ".php";
+    return undefined;
+  });
+}
+function builtinClass(name: string): boolean {
+  return lookup("k" + name.toLowerCase(), () => (CLASSES.test(name) ? "1" : undefined)) === "1";
 }
 
 const LANGUAGE_CONSTANTS = wordSet(
@@ -47,6 +65,9 @@ const MAGIC = wordSet(
   "__call __callstatic __clone __debuginfo __destruct __get __invoke __isset __serialize __set __set_state __sleep __tostring __unserialize __unset __wakeup __autoload",
 );
 const MODIFIERS = wordSet("public private protected static readonly final abstract var");
+
+/** The longest meta scope stack kept: deeper nesting reuses it (time and memory stay linear). */
+const MAX_META = 600;
 
 const lower = (s: string) => s.toLowerCase();
 const isNameStart = (c: number) =>
@@ -133,7 +154,8 @@ export const php: Scoper = (segs, out) => {
     after: string,
     word = "",
   ) => frames.push({ kind, meta, closeMeta, close, after, ternary: 0, inDefault: false, word });
-  const join = (a: string, b: string) => (a ? (b ? a + " " + b : a) : b);
+  // meta scopes stop growing past MAX_META characters (deeply nested code stays linear)
+  const join = (a: string, b: string) => (a.length > MAX_META ? a : a ? (b ? a + " " + b : a) : b);
 
   /** Header state. */
   let header = H.None;
@@ -336,7 +358,7 @@ export const php: Scoper = (segs, out) => {
     const parts = qn.split("\\");
     const last = parts.pop()!;
     const builtin =
-      CLASSES.test(last) && (parts.length === 0 || (parts.length === 1 && parts[0] === ""));
+      builtinClass(last) && (parts.length === 0 || (parts.length === 1 && parts[0] === ""));
     if (kind !== "exception" && builtin && parts.length <= 1) {
       if (parts.length === 1)
         out.emit("\\", "support.class.builtin.php punctuation.separator.inheritance.php");
@@ -1478,6 +1500,7 @@ function comment(t: string, out: Emitter): void {
 }
 
 const DOC = "comment.block.documentation.phpdoc.php";
+const BLANKS = /[ \t]+/y;
 function docComment(t: string, closed: boolean, out: Emitter): void {
   out.emit("/**", DOC + " punctuation.definition.comment.php");
   const body = t.slice(3, closed ? -2 : undefined);
@@ -1511,9 +1534,10 @@ function docComment(t: string, closed: boolean, out: Emitter): void {
       if (
         close > 0 &&
         (nl < 0 || close < nl) &&
-        close > p + 1 + (/^\{(@(?:link|inherit[Dd]oc))/.exec(body.slice(p))?.[1]!.length ?? 0)
+        close >
+          p + 1 + (/^\{(@(?:link|inherit[Dd]oc))/.exec(body.slice(p, p + 20))?.[1]!.length ?? 0)
       ) {
-        const tag = /^\{(@(?:link|inherit[Dd]oc))/.exec(body.slice(p))![1]!;
+        const tag = /^\{(@(?:link|inherit[Dd]oc))/.exec(body.slice(p, p + 20))![1]!;
         out.emit("{", DOC + " meta.tag.inline.phpdoc.php");
         out.emit(tag, DOC + " meta.tag.inline.phpdoc.php keyword.other.phpdoc.php");
         out.emit(body.slice(p + 1 + tag.length, close + 1), DOC + " meta.tag.inline.phpdoc.php");
@@ -1560,7 +1584,8 @@ function docComment(t: string, closed: boolean, out: Emitter): void {
         out.emit("@" + tag, DOC + " keyword.other.phpdoc.php");
         p += 1 + tag.length;
         if (DOC_TYPED.has(tag)) {
-          const sp = /^[ \t]+/.exec(body.slice(p));
+          BLANKS.lastIndex = p;
+          const sp = BLANKS.exec(body);
           if (
             sp &&
             /^[(?A-Za-z\\_\x7f-\uffff]/.test(body.slice(p + sp[0].length, p + sp[0].length + 1))
@@ -1661,7 +1686,7 @@ function docTypeWord(w: string, out: Emitter): void {
   if (DOC_TYPES.has(w)) return out.emit(w, DOC_TYPE + " keyword.other.type.php");
   const parts = w.split("\\");
   const last = parts.pop()!;
-  if (parts.length <= 1 && (parts.length === 0 || parts[0] === "") && CLASSES.test(last)) {
+  if (parts.length <= 1 && (parts.length === 0 || parts[0] === "") && builtinClass(last)) {
     if (parts.length)
       out.emit("\\", DOC_TYPE + " support.class.builtin.php punctuation.separator.inheritance.php");
     return out.emit(last, DOC_TYPE + " support.class.builtin.php");
@@ -1707,9 +1732,9 @@ function stringScopes(t: string, out: Emitter): void {
   }
   if (closed && SQL_START.test(body)) {
     const k = q === "'" ? "string.quoted.single.sql.php" : "string.quoted.double.sql.php";
-    out.emit(q, k + " punctuation.definition.string.begin.php");
-    if (q === '"') interpolated(body, k + " source.sql.embedded.php", out, '"', true);
-    else out.emit(body, k + " source.sql.embedded.php");
+    const lead = /^\s*/.exec(body)![0];
+    out.emit(q + lead, k + " punctuation.definition.string.begin.php");
+    sqlBody(body.slice(lead.length), k + " source.sql.embedded.php", q, out);
     out.emit(q, k + " punctuation.definition.string.end.php");
     return;
   }
@@ -1733,6 +1758,87 @@ function stringScopes(t: string, out: Emitter): void {
   out.emit(q, k + " punctuation.definition.string.begin.php");
   interpolated(body, k, out, '"');
   if (closed) out.emit(q, k + " punctuation.definition.string.end.php");
+}
+
+/**
+ * SQL in a PHP string (or a `<<<SQL` heredoc): its own comments, escapes and quoted strings, PHP's
+ * interpolation (`"` strings and heredocs), and the rest scoped by the SQL grammar.
+ */
+function sqlBody(body: string, k: string, q: string, out: Emitter): void {
+  let chunk = 0;
+  const flush = (p: number) => {
+    if (p > chunk) embeddedSql(body.slice(chunk, p), k, out);
+  };
+  const interpolating = q !== "'";
+  for (let p = 0; p < body.length; p++) {
+    const c = body[p]!;
+    if ((c === "#" || (c === "-" && body[p + 1] === "-")) && q !== "") {
+      // a comment, to the string's end or the line's
+      flush(p);
+      const nl = body.indexOf("\n", p);
+      const e = nl < 0 ? body.length : nl;
+      const lead = c === "#" ? "#" : "--";
+      const s = k + " comment.line." + (c === "#" ? "number-sign" : "double-dash") + ".sql";
+      out.emit(lead, s + " punctuation.definition.comment.sql");
+      out.emit(body.slice(p + lead.length, e), s);
+      p = e - 1;
+      chunk = e;
+      continue;
+    }
+    if (c === "\\" && /["'\\`]/.test(body[p + 1] ?? "") && q !== "") {
+      flush(p);
+      out.emit(body.slice(p, p + 2), k + " constant.character.escape.php");
+      p++;
+      chunk = p + 1;
+      continue;
+    }
+    if (!interpolating) continue;
+    if (c === "'" || c === "`") {
+      // a quoted SQL string, with interpolation; unclosed: just its quote
+      let e = p + 1;
+      while (e < body.length && body[e] !== c && body[e] !== "\n") e += body[e] === "\\" ? 2 : 1;
+      flush(p);
+      const s = k + (c === "'" ? " string.quoted.single.sql" : " string.quoted.other.backtick.sql");
+      if (body[e] === c) {
+        out.emit(c, s);
+        interpolated(body.slice(p + 1, e), s, out, '"');
+        out.emit(c, s);
+        p = e;
+      } else
+        out.emit(
+          c,
+          k +
+            (c === "'"
+              ? " string.quoted.single.unclosed.sql"
+              : " string.quoted.other.backtick.unclosed.sql"),
+        );
+      chunk = p + 1;
+      continue;
+    }
+    if (c === "$" && /[A-Za-z_\x7f-\uffff{]/.test(body[p + 1] ?? "")) {
+      // `$name`, `$name->prop`, `$name[…]`: as in any interpolating string
+      const m = /^\$([A-Za-z_\x7f-\uffff][\w\x7f-\uffff]*)/.exec(body.slice(p, p + 80));
+      if (m) {
+        flush(p);
+        const e = interpolatedVariable(body, p, m[1]!, k, out);
+        p = e - 1;
+        chunk = e;
+      }
+      continue;
+    }
+    if (c === "{" && body[p + 1] === "$") {
+      const close = closeOnLine(body, p);
+      if (close > 0) {
+        flush(p);
+        out.emit("{", k + " punctuation.definition.variable.php");
+        embedded(body.slice(p + 1, close), k, out);
+        out.emit("}", k + " punctuation.definition.variable.php");
+        p = close;
+        chunk = p + 1;
+      }
+    }
+  }
+  flush(body.length);
 }
 
 function regexString(q: string, body: string, out: Emitter): void {
@@ -1844,9 +1950,8 @@ function interpolated(body: string, k: string, out: Emitter, quote: string, sql 
       continue;
     }
     if (c === "{" && body[p + 1] === "$") {
-      const close = body.indexOf("}", p);
-      const nl = body.indexOf("\n", p);
-      if (close > 0 && (nl < 0 || close < nl)) {
+      const close = closeOnLine(body, p);
+      if (close > 0) {
         flush(p);
         out.emit("{", k + " punctuation.definition.variable.php");
         embedded(body.slice(p + 1, close), k, out);
@@ -1876,6 +1981,16 @@ function interpolated(body: string, k: string, out: Emitter, quote: string, sql 
     }
   }
   flush(body.length);
+}
+
+/** The first `}` after `p` on its line (-1 if none): a bounded search, so `{$` repeated stays linear. */
+function closeOnLine(body: string, p: number): number {
+  for (let e = p + 1; e < body.length; e++) {
+    const c = body.charCodeAt(e);
+    if (c === 0x7d) return e;
+    if (c === 0x0a) return -1;
+  }
+  return -1;
 }
 
 function varScope(nm: string): string {
@@ -1999,18 +2114,34 @@ function heredoc(src: string, at: number, out: Emitter): number {
     if (nl < 0) break;
     p = nl + 1;
   }
-  out.emit("<<<", k + " punctuation.definition.string.php");
+  // `<<<SQL`: the body is SQL (the grammar embeds other languages too: HTML, XML, JS, … not here)
+  const isSql = id === "SQL" || id === "DQL";
+  const e = isSql ? k + " meta.embedded.sql" : k;
+  const begin = isSql ? e + " punctuation.section.embedded.begin.php" : e;
+  out.emit("<<<", begin + " punctuation.definition.string.php");
   const head = m[0].slice(3);
   const idAt = head.indexOf(id);
-  out.emit(head.slice(0, idAt), k);
-  out.emit(id, k + " " + kw);
-  out.emit(head.slice(idAt + id.length), k);
+  out.emit(head.slice(0, idAt), begin);
+  out.emit(id, begin + " " + kw);
+  const tail = head.slice(idAt + id.length);
+  if (isSql) {
+    // the begin match stops at the line's end; the trailing spaces are invalid
+    const sp = tail.replace(/\r?\n$/, "");
+    out.emit(
+      sp.slice(sp.startsWith(m[1]!) && m[1] ? 1 : 0),
+      begin + " invalid.illegal.trailing-whitespace.php",
+    );
+    if (m[1] && sp.startsWith(m[1])) out.emit(m[1], begin);
+    out.emit(tail.slice(sp.length), e + " source.sql");
+  } else out.emit(tail, e);
   const bodyEnd = close < 0 ? src.length : close;
   const body = src.slice(at + m[0].length, bodyEnd);
-  if (now) out.emit(body, k);
+  if (isSql) sqlBody(body, e + " source.sql", now ? "'" : "", out);
+  else if (now) out.emit(body, k);
   else interpolated(body, k, out, "");
   if (close < 0) return src.length;
-  out.emit(src.slice(close, closeAt), k);
-  out.emit(id, k + " " + kw);
+  const end = isSql ? e + " punctuation.section.embedded.end.php" : k;
+  out.emit(src.slice(close, closeAt), end);
+  out.emit(id, end + " " + kw);
   return closeAt + id.length;
 }

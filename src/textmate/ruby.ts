@@ -205,7 +205,7 @@ export const ruby: Scoper = (segs, out) => {
 
   /** The meta scopes of a context's content. */
   function metaOf(c: Ctx): string {
-    return c.content ? (c.meta ? c.meta + " " + c.content : c.content) : c.meta;
+    return c.content ? cat(c.meta, c.content) : c.meta;
   }
 
   /** One step in the innermost context: returns the next column. */
@@ -282,7 +282,7 @@ export const ruby: Scoper = (segs, out) => {
       case C.DefBare: {
         if (
           ch === ";" ||
-          (/[\]!"')?`}\w]/.test(l[col - 1] ?? "") && /^[ \t]*(?:#|\n|$)/.test(l.slice(col)))
+          (/[\]!"')?`}\w]/.test(l[col - 1] ?? "") && restIsBlankOrComment(l, col))
         ) {
           st.pop();
           return col;
@@ -397,7 +397,7 @@ export const ruby: Scoper = (segs, out) => {
     if (l[col] !== "#") return 0;
     const n = l[col + 1];
     if (n === "{") {
-      const meta = m ? m + " meta.embedded.line.ruby" : "meta.embedded.line.ruby";
+      const meta = cat(m, "meta.embedded.line.ruby");
       emit("#{", meta, "punctuation.section.embedded.begin.ruby");
       st.push(ctx(C.Embedded, meta, "source.ruby"));
       return 2;
@@ -546,7 +546,7 @@ export const ruby: Scoper = (segs, out) => {
     if (
       ch === "#" &&
       (col === 0 || /\s/.test(l[col - 1]!)) &&
-      /^#\s[-\t !,.0-9?A-Za-z\u0080-￿]*$/.test(l.slice(col).replace(/\n$/, ""))
+      ((REGEX_COMMENT.lastIndex = col), REGEX_COMMENT.test(l))
     ) {
       const s = "comment.line.number-sign.ruby";
       emit("#", m, s + " punctuation.definition.comment.ruby");
@@ -572,7 +572,7 @@ export const ruby: Scoper = (segs, out) => {
     open = "",
     flags = false,
   ): void {
-    const meta = m ? m + " " + name : name;
+    const meta = cat(m, name);
     emit(begin, meta, beginScope);
     const c = ctx(C.Str, meta, "");
     c.close = close;
@@ -780,7 +780,7 @@ export const ruby: Scoper = (segs, out) => {
       }
       case "#": {
         // a comment, to the line's end
-        if (col === 0 || /^[ \t]*$/.test(l.slice(0, col)) || true) {
+        {
           const body = l.endsWith("\n") ? l.slice(col + 1, -1) : l.slice(col + 1);
           emit("#", m, "comment.line.number-sign.ruby punctuation.definition.comment.ruby");
           emit(body, m, "comment.line.number-sign.ruby");
@@ -826,8 +826,8 @@ export const ruby: Scoper = (segs, out) => {
         break;
       }
       case "|": {
-        if (/(?:\{|\{\s+|[^$0-:@-Z_a-z]do|^do|[^$0-:@-Z_a-z]do\s+|^do\s+)$/.test(l.slice(0, col))) {
-          const meta = m ? m + " meta.block.parameters.ruby" : "meta.block.parameters.ruby";
+        if (blockParamsStart(l, col)) {
+          const meta = cat(m, "meta.block.parameters.ruby");
           emit("|", meta, "punctuation.separator.variable.ruby");
           st.push(ctx(C.Block, meta, ""));
           return col + 1;
@@ -1015,7 +1015,7 @@ export const ruby: Scoper = (segs, out) => {
       r.lastIndex = col;
       const cm = col === 0 || !/\w/.test(prev!) ? r.exec(l) : null;
       if (cm) {
-        const meta = m ? m + " meta." + w + ".ruby" : "meta." + w + ".ruby";
+        const meta = cat(m, "meta." + w + ".ruby");
         emit(cm[1]!, meta, "keyword.control." + w + ".ruby");
         emit(cm[2]!, meta, "");
         names(cm[3]!, meta, "entity.name.type." + w + ".ruby");
@@ -1032,7 +1032,7 @@ export const ruby: Scoper = (segs, out) => {
         s.lastIndex = col;
         const sm = s.exec(l);
         if (sm) {
-          const meta = m ? m + " meta.class.ruby" : "meta.class.ruby";
+          const meta = cat(m, "meta.class.ruby");
           emit(sm[1]!, meta, "keyword.control.class.ruby");
           emit(sm[2]!, meta, "");
           emit(sm[3]!, meta, "punctuation.separator.inheritance.ruby");
@@ -1053,7 +1053,7 @@ export const ruby: Scoper = (segs, out) => {
     // `if x ||= …`, `while y = …`
     if (!dotBefore && /^(case|if|elsif|unless|until|while)$/.test(w)) {
       const r =
-        /(\s*)(\(*?)(\s*)([a-z_][0-9A-Za-z_]*)(\s*)((?:&&|\|\||[-%*+/]|\*\*|[&^|]|<<|>>)?=)(?=[^=>]|$)/y;
+        /(\s*)((?:\(+\s*)?)()([a-z_][0-9A-Za-z_]*)(\s*)((?:&&|\|\||[-%*+/]|\*\*|[&^|]|<<|>>)?=)(?=[^=>]|$)/y;
       r.lastIndex = e;
       const am = r.exec(l);
       if (am && (am[6] !== "=" || /[^=>]/.test(l[e + am[0].length] ?? "\n"))) {
@@ -1118,13 +1118,13 @@ export const ruby: Scoper = (segs, out) => {
       return e;
     }
     if ((w === "require" || w === "require_relative") && !bang && !afterDot && !afterColons) {
-      const meta = m ? m + " meta.require.ruby" : "meta.require.ruby";
+      const meta = cat(m, "meta.require.ruby");
       emit(w, meta, "keyword.other.special-method.ruby");
       st.push(ctx(C.Require, meta, ""));
       return e;
     }
     if (w === "ENV" && next === "[") {
-      const meta = m ? m + " meta.environment-variable.ruby" : "meta.environment-variable.ruby";
+      const meta = cat(m, "meta.environment-variable.ruby");
       emit(w, meta, "variable.other.constant.ruby");
       emit("[", meta, "");
       st.push(ctx(C.Env, meta, ""));
@@ -1200,11 +1200,7 @@ export const ruby: Scoper = (segs, out) => {
       let k = e;
       while (k < l.length && /[!?\w]/.test(l[k]!)) k++;
       if (k < l.length) {
-        emit(
-          l.slice(col, k),
-          m ? m + " meta.function-call.ruby" : "meta.function-call.ruby",
-          "entity.name.function.ruby",
-        );
+        emit(l.slice(col, k), cat(m, "meta.function-call.ruby"), "entity.name.function.ruby");
         return k;
       }
     }
@@ -1213,7 +1209,7 @@ export const ruby: Scoper = (segs, out) => {
       let k = e;
       if (l[k] === "!" || l[k] === "?") k++;
       if (l[k] === "(" && /[A-Za-z]/.test(w[0]!)) {
-        const meta = m ? m + " meta.function-call.ruby" : "meta.function-call.ruby";
+        const meta = cat(m, "meta.function-call.ruby");
         emit(l.slice(col, k), meta, "entity.name.function.ruby");
         emit("(", meta, "punctuation.section.function.ruby");
         st.push(ctx(C.Call, meta, ""));
@@ -1306,7 +1302,35 @@ export const ruby: Scoper = (segs, out) => {
   }
 };
 
+/** The longest meta scope stack kept: deeper nesting reuses it (time and memory stay linear). */
+const MAX_META = 600;
+/** Meta scopes `b` nested in `a` (past MAX_META characters, `a` alone). */
+const cat = (a: string, b: string) => (a.length > MAX_META ? a : a ? a + " " + b : b);
+
 const isNameStart = (c: number) =>
   (c >= 0x61 && c <= 0x7a) || (c >= 0x41 && c <= 0x5a) || c === 0x5f || c >= 0x80;
 const isNameChar = (c: number) => isNameStart(c) || (c >= 0x30 && c <= 0x39);
+/** A regex's `# comment` (extended mode): `#`, a space, then simple characters to the line's end. */
+const REGEX_COMMENT = /#\s[-\t !,.0-9?A-Za-z\u0080-\uffff]*$/my;
+
+/** Only spaces, then a comment or the line's end, from `col`. */
+function restIsBlankOrComment(l: string, col: number): boolean {
+  let k = col;
+  while (l[k] === " " || l[k] === "\t") k++;
+  return k >= l.length || l[k] === "#" || l[k] === "\n";
+}
+
+/** The grammar's `(?<=\{|\{\s+|[^$0-:@-Z_a-z]do|^do|[^$0-:@-Z_a-z]do\s+|^do\s+)` before `|`. */
+function blockParamsStart(l: string, col: number): boolean {
+  let k = col - 1;
+  while (k >= 0 && /\s/.test(l[k]!)) k--;
+  if (k < 0) return false;
+  if (l[k] === "{") return true;
+  if (k >= 1 && l[k] === "o" && l[k - 1] === "d") {
+    const b = k - 2;
+    return b < 0 || !/[$0-:@-Z_a-z]/.test(l[b]!);
+  }
+  return false;
+}
+
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

@@ -119,6 +119,11 @@ const MATH_OP =
   /\+{1,2}|-{1,2}|[!~]|\*{1,2}|[%/]|<[<=]?|>[=>]?|==|!=|\|{1,2}|&{1,2}|[,:=?]|[-%&*+/^|]=|<<=|>>=/y;
 const SPECIAL_EXPANSION = /!|:[-=?]?|[*@]|##?|%%|[%/]/y;
 
+/**
+ * The longest meta scope stack kept: deeper nesting (hundreds of open blocks) reuses it, so time
+ * and memory stay linear in the code's length.
+ */
+const MAX_META = 600;
 const S_CMD = "entity.name.function.call.shell entity.name.command.shell";
 /**
  * What a rule returns when it opened a rule at column 0 without taking anything (0 would read as
@@ -148,9 +153,12 @@ export const bash: Scoper = (segs, out) => {
   function metaOf(c: Ctx): string {
     return c.content ? join(c.meta, c.content) : c.meta;
   }
+  /** Meta scopes nested in `a`: past MAX_META characters (deeply nested code) they stop growing. */
   function join(a: string, b: string): string {
+    if (a.length > MAX_META) return a;
     return a ? (b ? a + " " + b : a) : b;
   }
+
   function flush(): void {
     if (!pendText) return;
     out.meta = pendMeta;
@@ -172,6 +180,18 @@ export const bash: Scoper = (segs, out) => {
   function atAnchor(c: Ctx, col: number): boolean {
     return c.line === lineNo && c.col === col;
   }
+  /** For each column of the line, the next column that isn't a space or a tab. */
+  let blank = new Int32Array(1);
+  function setLine(text: string): void {
+    l = text;
+    if (blank.length < l.length + 1) blank = new Int32Array(l.length * 2 + 1);
+    blank[l.length] = l.length;
+    for (let k = l.length - 1; k >= 0; k--) {
+      const c = l.charCodeAt(k);
+      blank[k] = c === 0x20 || c === 0x09 ? blank[k + 1]! : k;
+    }
+  }
+
   function sticky(re: RegExp, col: number): RegExpExecArray | null {
     re.lastIndex = col;
     return re.exec(l);
@@ -181,9 +201,7 @@ export const bash: Scoper = (segs, out) => {
     if (l[col - 1] === "\\") return false;
     const ch = l[col];
     if (ch === undefined || "\n&);`{|}]".includes(ch)) return true;
-    let k = col;
-    while (l[k] === " " || l[k] === "\t") k++;
-    return l[k] === "#";
+    return l[blank[col]!] === "#";
   }
 
   /** One step in the innermost rule: returns the next column. */
@@ -647,6 +665,27 @@ export const bash: Scoper = (segs, out) => {
   /** The grammar's `initial_context` rules at `col`. */
   function initial(col: number, m: string): number {
     const ch = l[col]!;
+    if (ch === " " || ch === "\t") {
+      // a run of blanks: the rules that take leading blanks are tried at its start only (they'd
+      // match from any column of it alike), and a statement may start one blank after a keyword
+      const n =
+        comment(col, m) ||
+        assignment(col, m) ||
+        functionDef(col, m) ||
+        alias(col, m) ||
+        statement(col, m);
+      if (n) return n;
+      const k = blank[col]!;
+      if (
+        k > col + 1 &&
+        /(?:until|while|elif|else|then|do|if)$/.test(l.slice(Math.max(0, col - 5), col))
+      ) {
+        plain(ch, m);
+        return col + 1;
+      }
+      plain(l.slice(col, k), m);
+      return k;
+    }
     let n =
       comment(col, m) ||
       pipeline(col, m) ||
@@ -736,11 +775,8 @@ export const bash: Scoper = (segs, out) => {
   }
 
   function comment(col: number, m: string): number {
-    let k = col;
-    if (col > 0) {
-      if (l[col] !== " " && l[col] !== "\t") return 0;
-      while (l[k] === " " || l[k] === "\t") k++;
-    } else while (l[k] === " " || l[k] === "\t") k++;
+    if (col > 0 && l[col] !== " " && l[col] !== "\t") return 0;
+    const k = blank[col]!;
     if (l[k] !== "#") return 0;
     plain(l.slice(col, k), m);
     const body = l.endsWith("\n") ? l.slice(k, -1) : l.slice(k);
@@ -843,7 +879,7 @@ export const bash: Scoper = (segs, out) => {
     let k = col + a[0].length;
     const sp = sticky(/[\t ]*\(/y, k);
     if (!sp) return 0;
-    assignHead(col, a, m);
+    assignHead(a, m);
     plain(sp[0].slice(0, -1), m);
     emit("(", m, "punctuation.definition.array.shell");
     stack.push(ctx(C.Array, m, ""));
@@ -851,8 +887,8 @@ export const bash: Scoper = (segs, out) => {
     return k;
   }
 
-  function assignHead(col: number, a: RegExpExecArray, m: string): void {
-    const lead = a[0].length - a[0].trimStart().length;
+  function assignHead(a: RegExpExecArray, m: string): void {
+    const lead = blanks(a[0]);
     plain(a[0].slice(0, lead), m);
     emit(a[1]!, m, "variable.other.assignment.shell");
     if (a[2]) {
@@ -874,7 +910,6 @@ export const bash: Scoper = (segs, out) => {
         ? "keyword.operator.assignment.shell"
         : "keyword.operator.assignment.compound.shell",
     );
-    void col;
   }
 
   function modified(col: number, m: string): number {
@@ -890,7 +925,7 @@ export const bash: Scoper = (segs, out) => {
     const a = sticky(ASSIGN, col);
     if (!a) return 0;
     const meta = join(m, "meta.expression.assignment.shell");
-    assignHead(col, a, meta);
+    assignHead(a, meta);
     stack.push(ctx(C.Assignment, meta, ""));
     return col + a[0].length;
   }
@@ -941,11 +976,16 @@ export const bash: Scoper = (segs, out) => {
 
   /** Scopes `text` (at `at` in the line) with `initial_context`, on its own. */
   function sub(text: string, at: number, m: string): void {
-    const saved = l;
-    const savedStack = stack.splice(0, stack.length, ctx(C.Initial, m, ""));
-    const prefix = saved.slice(0, at);
-    l = prefix + text;
-    let col = at;
+    // the text on its own line, after a few characters of the real one (for lookbehinds); a rule
+    // of its own on the stack, so what it opens is closed at its end
+    const savedLine = l;
+    const savedBlank = blank;
+    const keep = Math.min(at, 16);
+    blank = new Int32Array(1);
+    setLine(savedLine.slice(at - keep, at) + text);
+    const base = stack.length;
+    stack.push(ctx(C.Initial, m, ""));
+    let col = keep;
     let guard = 0;
     while (col < l.length) {
       const next = Math.max(step(col), col);
@@ -961,8 +1001,9 @@ export const bash: Scoper = (segs, out) => {
       }
     }
     flush();
-    stack.splice(0, stack.length, ...savedStack);
-    l = saved;
+    stack.length = base;
+    l = savedLine;
+    blank = savedBlank;
   }
 
   function caseStep(c: Ctx, col: number, m: string): number {
@@ -988,7 +1029,12 @@ export const bash: Scoper = (segs, out) => {
       stack.push(ctx(C.CaseBody, join(m, "meta.case.entry.body.shell"), ""));
       return col;
     }
-    if (!/^[\t ]*(?:esac\b|\n|$)/.test(l.slice(col))) {
+    const k = blank[col]!;
+    if (!(
+      k >= l.length ||
+      l[k] === "\n" ||
+      (l.startsWith("esac", k) && !/\w/.test(l[k + 4] ?? ""))
+    )) {
       stack.push(ctx(C.CasePattern, join(m, "meta.case.entry.pattern.shell"), ""));
       return col;
     }
@@ -1155,7 +1201,7 @@ export const bash: Scoper = (segs, out) => {
     const f = sticky(FUNCTION_DEF, col);
     if (!f) return 0;
     const meta = join(m, "meta.function.shell");
-    const lead = f[0].length - f[0].trimStart().length;
+    const lead = blanks(f[0]);
     plain(l.slice(col, col + lead), meta);
     if (f[1]) {
       emit("function", meta, "storage.type.function.shell");
@@ -1770,7 +1816,7 @@ export const bash: Scoper = (segs, out) => {
   for (let start = 0; start < src.length; lineNo++) {
     const nl = src.indexOf("\n", start);
     const end = nl < 0 ? src.length : nl + 1;
-    l = src.slice(start, end);
+    setLine(src.slice(start, end));
     let col = 0;
     let guard = 0;
     while (col < l.length) {
@@ -1791,5 +1837,12 @@ export const bash: Scoper = (segs, out) => {
     start = end;
   }
 };
+
+/** The length of the spaces and tabs `s` starts with (not other white space: the grammar's `[\t ]*`). */
+function blanks(s: string): number {
+  let k = 0;
+  while (s[k] === " " || s[k] === "\t") k++;
+  return k;
+}
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

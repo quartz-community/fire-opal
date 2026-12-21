@@ -11,6 +11,7 @@ import { php } from "./php";
 import { python } from "./python";
 import { ruby } from "./ruby";
 import { segments, TOKEN } from "./segments";
+import { sql } from "./sql";
 import { Theme, type Style, type TextmateTheme } from "./theme";
 
 export { type ScopedToken } from "./emit";
@@ -23,14 +24,15 @@ const SCOPERS: Record<string, { root: string; scoper: Scoper }> = {
   php: { root: "source.php", scoper: php },
   ruby: { root: "source.ruby", scoper: ruby },
   bash: { root: "source.shell", scoper: bash },
+  sql: { root: "source.sql", scoper: sql },
 };
 
 /**
- * Scopers that read the code's text alone: their grammars (PHP, Ruby, shell) are line lexers whose
+ * Scopers that read the code's text alone: their grammars (PHP, Ruby, shell, SQL) are line lexers whose
  * reading Opal's tokens don't add to (PHP's grammar even reads HTML around `<?php` as PHP), so these
  * skip the rich tokenizer.
  */
-const FROM_TEXT: ReadonlySet<string> = new Set(["php", "ruby", "bash"]);
+const FROM_TEXT: ReadonlySet<string> = new Set(["php", "ruby", "bash", "sql"]);
 
 /** Fence names (aliases included) to the scoper's language. */
 const NAMES: Record<string, string> = {
@@ -47,6 +49,7 @@ const NAMES: Record<string, string> = {
   shell: "bash",
   zsh: "bash",
   shellscript: "bash",
+  sql: "sql",
 };
 
 /** Languages with TextMate scopes, by any fence name. */
