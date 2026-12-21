@@ -701,7 +701,8 @@ class Scanner {
     if (end > this.p) {
       const meta = this.out.meta;
       this.out.meta = cssMeta;
-      scanCss(t.slice(this.p, end), this.out);
+      const lineStart = t.lastIndexOf("\n", this.p - 1) + 1;
+      scanCss(t.slice(this.p, end), this.out, t.slice(lineStart, this.p));
       this.out.meta = meta;
       this.p = end;
     }

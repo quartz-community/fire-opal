@@ -263,8 +263,9 @@ const isLetterDash = (c: number) =>
   (c >= 0x61 && c <= 0x7a) || (c >= 0x41 && c <= 0x5a) || c === 0x2d;
 
 /** Scopes CSS `text` into `out` (its meta scopes around everything: the caller's). */
-export function scanCss(text: string, out: Emitter): void {
-  new Scanner(text, out).run();
+export function scanCss(text: string, out: Emitter, before = ""): void {
+  // `before`: the line's text before the CSS (in a `<style>`), which lookbehinds see
+  new Scanner(before + text, out, before.length).run();
 }
 
 export const css: Scoper = (segs, out) => {
@@ -285,7 +286,9 @@ class Scanner {
   constructor(
     private readonly text: string,
     private readonly out: Emitter,
+    start = 0,
   ) {
+    this.p = start;
     this.n = text.length;
     this.base = out.meta;
     this.stack = [{ kind: TOP, meta: out.meta, end: "", sub: 0 }];
