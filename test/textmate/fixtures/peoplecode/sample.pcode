@@ -1,0 +1,9 @@
+/* check the balance */
+Local number &balance = 100;
+Local string &msg;
+If &balance > 50 Then
+   &msg = "high";
+Else
+   &msg = "low";
+End-If;
+MessageBox(0, "", 0, 0, "Balance is " | &msg);

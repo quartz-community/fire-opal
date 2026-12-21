@@ -1,0 +1,10 @@
+# collect disk usage
+requires 3;
+total = 0;
+foreach line (lines(execute("OS", "df -k"))) {
+    fields = trim(line);
+    if (fields != "") {
+        total = total + 1;
+    }
+}
+print("lines: " . total . "\n");

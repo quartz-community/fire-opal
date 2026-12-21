@@ -1,0 +1,315 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "ICU Message Format",
+  "scopeName": "source.icu",
+  "patterns": [
+    {
+      "include": "#message"
+    }
+  ],
+  "repository": {
+    "message": {
+      "patterns": [
+        {
+          "include": "#interpolation"
+        },
+        {
+          "include": "#quoted-text"
+        },
+        {
+          "include": "#placeholder"
+        }
+      ]
+    },
+    "interpolation": {
+      "patterns": [
+        {
+          "include": "source.ts#template-substitution-element"
+        },
+        {
+          "include": "source.js#template-substitution-element"
+        }
+      ]
+    },
+    "quoted-text": {
+      "patterns": [
+        {
+          "name": "constant.character.escape.icu",
+          "match": "''"
+        },
+        {
+          "name": "string.quoted.single.icu",
+          "begin": "'(?=[{}#])",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.icu"
+            }
+          },
+          "end": "'",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.icu"
+            }
+          }
+        }
+      ]
+    },
+    "placeholder": {
+      "name": "meta.placeholder.icu",
+      "begin": "\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.placeholder.begin.icu"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.placeholder.end.icu"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#interpolation"
+        },
+        {
+          "include": "#placeholder-inner"
+        },
+        {
+          "include": "#argument-rest"
+        }
+      ]
+    },
+    "placeholder-inner": {
+      "begin": "\\s*([0-9]+|[A-Za-z_][A-Za-z0-9_]*)\\s*",
+      "beginCaptures": {
+        "1": {
+          "name": "variable.other.argument.icu"
+        }
+      },
+      "end": "(?=\\})",
+      "patterns": [
+        {
+          "include": "#interpolation"
+        },
+        {
+          "include": "#argument-rest"
+        }
+      ]
+    },
+    "argument-rest": {
+      "begin": ",",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.separator.comma.icu"
+        }
+      },
+      "end": "(?=\\})",
+      "patterns": [
+        {
+          "include": "#interpolation"
+        },
+        {
+          "include": "#plural-or-selectordinal"
+        },
+        {
+          "include": "#select"
+        },
+        {
+          "include": "#simple-or-custom-type"
+        }
+      ]
+    },
+    "plural-or-selectordinal": {
+      "name": "meta.argument.plural.icu",
+      "begin": "\\s*(plural|selectordinal)\\s*(,)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.argument-type.icu"
+        },
+        "2": {
+          "name": "punctuation.separator.comma.icu"
+        }
+      },
+      "end": "(?=\\})",
+      "patterns": [
+        {
+          "include": "#plural-offset"
+        },
+        {
+          "include": "#interpolation"
+        },
+        {
+          "include": "#plural-selector-body"
+        },
+        {
+          "include": "#bare-selector-body"
+        }
+      ]
+    },
+    "plural-offset": {
+      "match": "\\s*(offset)\\s*(:)\\s*(\\d+)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.offset.icu"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.icu"
+        },
+        "3": {
+          "name": "constant.numeric.offset.icu"
+        }
+      }
+    },
+    "plural-selector-body": {
+      "begin": "\\s*(=\\d+|[A-Za-z_][A-Za-z0-9_]*)\\s*(\\{)",
+      "beginCaptures": {
+        "1": {
+          "name": "constant.other.language.selector.icu"
+        },
+        "2": {
+          "name": "punctuation.section.block.begin.icu"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.block.end.icu"
+        }
+      },
+      "contentName": "meta.selector-body.icu",
+      "patterns": [
+        {
+          "include": "#pound"
+        },
+        {
+          "include": "#message"
+        }
+      ]
+    },
+    "select": {
+      "name": "meta.argument.select.icu",
+      "begin": "\\s*(select)\\s*(,)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.argument-type.icu"
+        },
+        "2": {
+          "name": "punctuation.separator.comma.icu"
+        }
+      },
+      "end": "(?=\\})",
+      "patterns": [
+        {
+          "include": "#interpolation"
+        },
+        {
+          "include": "#select-selector-body"
+        },
+        {
+          "include": "#bare-selector-body"
+        }
+      ]
+    },
+    "select-selector-body": {
+      "begin": "\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*(\\{)",
+      "beginCaptures": {
+        "1": {
+          "name": "constant.language.selector.icu"
+        },
+        "2": {
+          "name": "punctuation.section.block.begin.icu"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.block.end.icu"
+        }
+      },
+      "contentName": "meta.selector-body.icu",
+      "patterns": [
+        {
+          "include": "#message"
+        }
+      ]
+    },
+    "bare-selector-body": {
+      "begin": "\\s*(\\{)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.block.begin.icu"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.block.end.icu"
+        }
+      },
+      "contentName": "meta.selector-body.icu",
+      "patterns": [
+        {
+          "include": "#pound"
+        },
+        {
+          "include": "#message"
+        }
+      ]
+    },
+    "simple-or-custom-type": {
+      "name": "meta.argument.simple.icu",
+      "begin": "\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*(,)?",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.argument-type.icu"
+        },
+        "2": {
+          "name": "punctuation.separator.comma.icu"
+        }
+      },
+      "end": "(?=\\})",
+      "patterns": [
+        {
+          "include": "#interpolation"
+        },
+        {
+          "include": "#quoted-text"
+        },
+        {
+          "include": "#skeleton"
+        },
+        {
+          "include": "#predefined-style"
+        },
+        {
+          "name": "string.unquoted.style.icu",
+          "match": "[^{}']+"
+        }
+      ]
+    },
+    "skeleton": {
+      "match": "\\s*(::)([^\\s}]+)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.skeleton.icu"
+        },
+        "2": {
+          "name": "constant.other.skeleton.icu"
+        }
+      }
+    },
+    "predefined-style": {
+      "match": "\\s*\\b(short|medium|long|full|integer|currency|percent|scientific)\\b",
+      "captures": {
+        "1": {
+          "name": "support.constant.style.icu"
+        }
+      }
+    },
+    "pound": {
+      "name": "constant.other.placeholder.pound.icu",
+      "match": "#"
+    }
+  }
+}

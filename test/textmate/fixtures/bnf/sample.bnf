@@ -1,0 +1,4 @@
+<postal-address> ::= <name-part> <street-address> <zip-part>
+<name-part>      ::= <personal-part> <last-name> <EOL>
+                   | <personal-part> <name-part>
+<zip-part>       ::= <town-name> "," <state-code> <ZIP-code> <EOL>

@@ -1,9 +1,7 @@
 {
   "ada": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/ada.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -14,21 +12,15 @@
   },
   "ahk2": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/ahk2.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
-    "basedOn": [
-      "https://www.autohotkey.com/docs/v2/"
-    ]
+    "basedOn": ["https://www.autohotkey.com/docs/v2/"]
   },
   "arff": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/arff.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -39,9 +31,7 @@
   },
   "asmatmel": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/asmatmel.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -53,9 +43,7 @@
   },
   "aspnet": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/aspnet.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -68,21 +56,15 @@
   },
   "birb": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/birb.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
-    "basedOn": [
-      "Opal's Prism-based grammar: src/languages/birb.ts"
-    ]
+    "basedOn": ["Opal's Prism-based grammar: src/languages/birb.ts"]
   },
   "chaiscript": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/chaiscript.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -93,9 +75,7 @@
   },
   "concurnas": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/concurnas.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -106,9 +86,7 @@
   },
   "csp": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/csp.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -120,9 +98,7 @@
   },
   "false": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/false.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -133,9 +109,7 @@
   },
   "git": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/git.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -146,9 +120,7 @@
   },
   "hpkp": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/hpkp.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -159,9 +131,7 @@
   },
   "hsts": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/hsts.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -173,9 +143,7 @@
   },
   "ichigojam": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/ichigojam.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -186,9 +154,7 @@
   },
   "javadoc": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/javadoc.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -199,9 +165,7 @@
   },
   "javastacktrace": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/javastacktrace.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -212,9 +176,7 @@
   },
   "jexl": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/jexl.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -225,9 +187,7 @@
   },
   "jsstacktrace": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/jsstacktrace.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -239,9 +199,7 @@
   },
   "keepalived": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/keepalived.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -252,9 +210,7 @@
   },
   "keyman": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/keyman.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -265,9 +221,7 @@
   },
   "kumir": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/kumir.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -278,9 +232,7 @@
   },
   "latte": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/latte.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -291,9 +243,7 @@
   },
   "mel": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/mel.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -304,9 +254,7 @@
   },
   "naniscript": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/naniscript.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -317,9 +265,7 @@
   },
   "nginx": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/nginx.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -330,9 +276,7 @@
   },
   "parigp": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/parigp.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -343,9 +287,7 @@
   },
   "parser": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/parser.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -356,9 +298,7 @@
   },
   "pcaxis": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/pcaxis.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -369,9 +309,7 @@
   },
   "phpdoc": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/phpdoc.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -382,9 +320,7 @@
   },
   "pure": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/pure.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -395,33 +331,23 @@
   },
   "racket": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/racket.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
-    "basedOn": [
-      "https://docs.racket-lang.org/reference/ and https://docs.racket-lang.org/guide/"
-    ]
+    "basedOn": ["https://docs.racket-lang.org/reference/ and https://docs.racket-lang.org/guide/"]
   },
   "rip": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/rip.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
-    "basedOn": [
-      "Opal's Prism-based grammar: src/languages/rip.ts"
-    ]
+    "basedOn": ["Opal's Prism-based grammar: src/languages/rip.ts"]
   },
   "roboconf": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/roboconf.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -432,9 +358,7 @@
   },
   "t4-vb": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/t4-vb.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -446,9 +370,7 @@
   },
   "uorazor": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/uorazor.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -459,9 +381,7 @@
   },
   "uri": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/uri.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
@@ -472,9 +392,7 @@
   },
   "xeora": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/fire-opal",
     "source": "src/textmate/grammars-src/xeora.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",

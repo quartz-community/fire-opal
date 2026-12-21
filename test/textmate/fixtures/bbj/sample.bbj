@@ -1,0 +1,10 @@
+REM greeting
+use java.util.ArrayList
+class public Greeter
+  field public BBjString Name$
+  method public void greet()
+    print "Hello, ", #Name$
+  methodend
+classend
+a$ = "World"
+x = 42

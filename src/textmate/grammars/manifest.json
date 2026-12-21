@@ -5067,5 +5067,1221 @@
   "regexes": 12,
   "bytes": 7772,
   "gzip": 1310
+ },
+ "antlr4": {
+  "scope": "source.antlr",
+  "display": "ANTLR4",
+  "aliases": [
+   "g4"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 36,
+  "regexes": 35,
+  "bytes": 9663,
+  "gzip": 1968
+ },
+ "armasm": {
+  "scope": "source.armasm",
+  "display": "ARM Assembly",
+  "aliases": [
+   "arm-asm"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 37,
+  "regexes": 32,
+  "bytes": 11367,
+  "gzip": 3011
+ },
+ "arturo": {
+  "scope": "source.arturo",
+  "display": "Arturo",
+  "aliases": [
+   "art"
+  ],
+  "embedded": [
+   "css",
+   "javascript",
+   "shellscript",
+   "sql",
+   "html-derivative",
+   "markdown"
+  ],
+  "includes": [
+   "source.css",
+   "source.js",
+   "source.shell",
+   "source.sql",
+   "text.html.derivative",
+   "text.html.markdown"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 37,
+  "regexes": 31,
+  "bytes": 14556,
+  "gzip": 4045
+ },
+ "asm6502": {
+  "scope": "source.ca65",
+  "display": "6502 Assembly",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 40,
+  "regexes": 29,
+  "bytes": 12587,
+  "gzip": 2667
+ },
+ "autoit": {
+  "scope": "source.autoit",
+  "display": "AutoIt",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 65,
+  "regexes": 53,
+  "bytes": 120092,
+  "gzip": 22266
+ },
+ "avisynth": {
+  "scope": "source.avisynth",
+  "display": "AviSynth",
+  "aliases": [
+   "avs"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 20,
+  "regexes": 21,
+  "bytes": 6751,
+  "gzip": 1653
+ },
+ "avro-idl": {
+  "scope": "source.avro",
+  "display": "Avro IDL",
+  "aliases": [
+   "avdl"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 69,
+  "regexes": 48,
+  "bytes": 13908,
+  "gzip": 2489
+ },
+ "basic": {
+  "scope": "source.basic",
+  "display": "BASIC",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 11,
+  "regexes": 10,
+  "bytes": 9059,
+  "gzip": 2220
+ },
+ "bbcode": {
+  "scope": "text.bbcode",
+  "display": "BBCode",
+  "aliases": [
+   "shortcode"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 11,
+  "regexes": 13,
+  "bytes": 2504,
+  "gzip": 754
+ },
+ "bbj": {
+  "scope": "source.bbj",
+  "display": "BBj",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 7,
+  "regexes": 7,
+  "bytes": 4761,
+  "gzip": 1381
+ },
+ "bison": {
+  "scope": "source.yacc",
+  "display": "Bison",
+  "embedded": [
+   "cpp",
+   "java"
+  ],
+  "includes": [
+   "source.cpp",
+   "source.java"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 50,
+  "regexes": 49,
+  "bytes": 17595,
+  "gzip": 2838
+ },
+ "bnf": {
+  "scope": "source.bnf",
+  "display": "Backus-Naur Form",
+  "aliases": [
+   "rbnf"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 20,
+  "regexes": 24,
+  "bytes": 5616,
+  "gzip": 1244
+ },
+ "bqn": {
+  "scope": "source.bqn",
+  "display": "BQN",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 18,
+  "regexes": 10,
+  "bytes": 4611,
+  "gzip": 1226,
+  "untranslated": 1
+ },
+ "brainfuck": {
+  "scope": "source.bf",
+  "display": "Brainfuck",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 7,
+  "regexes": 6,
+  "bytes": 1453,
+  "gzip": 579
+ },
+ "brightscript": {
+  "scope": "source.brs",
+  "display": "BrightScript",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 92,
+  "regexes": 88,
+  "bytes": 57788,
+  "gzip": 7722
+ },
+ "bro": {
+  "scope": "source.zeek",
+  "display": "Zeek",
+  "aliases": [
+   "zeek"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 65,
+  "regexes": 65,
+  "bytes": 22695,
+  "gzip": 3299
+ },
+ "cfscript": {
+  "scope": "source.cfscript",
+  "display": "CFScript",
+  "aliases": [
+   "cfc"
+  ],
+  "embedded": [
+   "sql",
+   "javadoc"
+  ],
+  "includes": [
+   "source.sql",
+   "text.html.javadoc"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 75,
+  "regexes": 63,
+  "bytes": 48211,
+  "gzip": 7828
+ },
+ "cil": {
+  "scope": "source.il",
+  "display": "IL Assembly",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 56,
+  "regexes": 50,
+  "bytes": 24585,
+  "gzip": 3450
+ },
+ "cooklang": {
+  "scope": "source.cooklang",
+  "display": "Cooklang",
+  "embedded": [
+   "yaml"
+  ],
+  "includes": [
+   "source.yaml"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 66,
+  "regexes": 41,
+  "bytes": 14684,
+  "gzip": 2062
+ },
+ "dataweave": {
+  "scope": "source.data-weave",
+  "display": "DataWeave",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 40,
+  "regexes": 31,
+  "bytes": 9111,
+  "gzip": 1835
+ },
+ "dns-zone-file": {
+  "scope": "text.zone_file",
+  "display": "DNS zone file",
+  "aliases": [
+   "dns-zone",
+   "zone"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 8,
+  "regexes": 7,
+  "bytes": 2707,
+  "gzip": 784
+ },
+ "dot": {
+  "scope": "source.dot",
+  "display": "Graphviz (DOT)",
+  "aliases": [
+   "gv",
+   "graphviz"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 15,
+  "regexes": 17,
+  "bytes": 7147,
+  "gzip": 1733
+ },
+ "ebnf": {
+  "scope": "source.ebnf",
+  "display": "Extended Backus-Naur Form",
+  "embedded": [
+   "lex-regexp"
+  ],
+  "includes": [
+   "source.lex.regexp"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 27,
+  "regexes": 27,
+  "bytes": 7693,
+  "gzip": 1646
+ },
+ "eiffel": {
+  "scope": "source.eiffel",
+  "display": "Eiffel",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 16,
+  "regexes": 22,
+  "bytes": 6692,
+  "gzip": 1622
+ },
+ "ejs": {
+  "scope": "text.html.js",
+  "display": "EJS",
+  "aliases": [
+   "eta"
+  ],
+  "embedded": [
+   "javascript",
+   "html"
+  ],
+  "includes": [
+   "source.js",
+   "text.html.basic"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 2,
+  "regexes": 2,
+  "bytes": 967,
+  "gzip": 448
+ },
+ "etc": {
+  "scope": "etc",
+  "bundled": false,
+  "source": "vendor",
+  "rules": 28,
+  "regexes": 25,
+  "bytes": 5604,
+  "gzip": 1228
+ },
+ "etlua": {
+  "scope": "text.html.etlua",
+  "display": "etlua",
+  "embedded": [
+   "lua",
+   "html"
+  ],
+  "includes": [
+   "source.lua",
+   "text.html.basic"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 11,
+  "regexes": 9,
+  "bytes": 3123,
+  "gzip": 825
+ },
+ "excel-formula": {
+  "scope": "source.excel-formula",
+  "display": "Excel formula",
+  "aliases": [
+   "xls",
+   "xlsx"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 19,
+  "regexes": 10,
+  "bytes": 3420,
+  "gzip": 1131
+ },
+ "factor": {
+  "scope": "source.factor",
+  "display": "Factor",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 39,
+  "regexes": 41,
+  "bytes": 22183,
+  "gzip": 4811
+ },
+ "firestore-security-rules": {
+  "scope": "source.firebase",
+  "display": "Firestore security rules",
+  "aliases": [
+   "firestore"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 28,
+  "regexes": 32,
+  "bytes": 8823,
+  "gzip": 1943
+ },
+ "gap": {
+  "scope": "source.gap",
+  "display": "GAP",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 22,
+  "regexes": 21,
+  "bytes": 215548,
+  "gzip": 47604
+ },
+ "gcode": {
+  "scope": "source.gcode",
+  "display": "G-code",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 47,
+  "regexes": 35,
+  "bytes": 9500,
+  "gzip": 1690
+ },
+ "gedcom": {
+  "scope": "source.gedcom",
+  "display": "GEDCOM",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 75,
+  "regexes": 35,
+  "bytes": 17800,
+  "gzip": 3129
+ },
+ "gml": {
+  "scope": "source.gml",
+  "display": "GameMaker Language",
+  "aliases": [
+   "gamemakerlanguage"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 50,
+  "regexes": 39,
+  "bytes": 12812,
+  "gzip": 2532
+ },
+ "go-module": {
+  "scope": "go.mod",
+  "display": "Go module",
+  "aliases": [
+   "go-mod",
+   "gomod"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 20,
+  "regexes": 16,
+  "bytes": 4341,
+  "gzip": 1185
+ },
+ "hoon": {
+  "scope": "source.hoon",
+  "display": "Hoon",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 14,
+  "regexes": 16,
+  "bytes": 3467,
+  "gzip": 1023
+ },
+ "icon": {
+  "scope": "source.icn",
+  "display": "Icon",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 21,
+  "regexes": 18,
+  "bytes": 8126,
+  "gzip": 2090
+ },
+ "icu-message-format": {
+  "scope": "source.icu",
+  "display": "ICU Message Format",
+  "aliases": [
+   "icu"
+  ],
+  "embedded": [
+   "javascript",
+   "typescript"
+  ],
+  "includes": [
+   "source.js",
+   "source.ts"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 20,
+  "regexes": 19,
+  "bytes": 5917,
+  "gzip": 1304
+ },
+ "idris": {
+  "scope": "source.idris",
+  "display": "Idris",
+  "aliases": [
+   "idr"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 55,
+  "regexes": 52,
+  "bytes": 20157,
+  "gzip": 3730
+ },
+ "iecst": {
+  "scope": "source.st",
+  "display": "Structured Text (IEC 61131-3)",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 103,
+  "regexes": 101,
+  "bytes": 32268,
+  "gzip": 5962
+ },
+ "ignore": {
+  "scope": "source.gitignore",
+  "display": "Ignore List",
+  "aliases": [
+   "gitignore",
+   "hgignore",
+   "npmignore"
+  ],
+  "embedded": [
+   "etc"
+  ],
+  "includes": [
+   "etc"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 34,
+  "regexes": 25,
+  "bytes": 7327,
+  "gzip": 1746
+ },
+ "inform7": {
+  "scope": "source.inform7",
+  "display": "Inform 7",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 19,
+  "regexes": 11,
+  "bytes": 3626,
+  "gzip": 1065
+ },
+ "io": {
+  "scope": "source.io",
+  "display": "Io",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 22,
+  "regexes": 23,
+  "bytes": 6860,
+  "gzip": 1664
+ },
+ "j": {
+  "scope": "source.j",
+  "display": "J",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 51,
+  "regexes": 37,
+  "bytes": 11948,
+  "gzip": 2256
+ },
+ "jolie": {
+  "scope": "source.jolie",
+  "display": "Jolie",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 16,
+  "regexes": 16,
+  "bytes": 6188,
+  "gzip": 1484
+ },
+ "jsoniq": {
+  "scope": "source.jsoniq",
+  "embedded": [
+   "xquery"
+  ],
+  "includes": [
+   "source.xq"
+  ],
+  "bundled": false,
+  "source": "vendor",
+  "rules": 51,
+  "regexes": 51,
+  "bytes": 15559,
+  "gzip": 3074
+ },
+ "lex-regexp": {
+  "scope": "source.lex.regexp",
+  "bundled": false,
+  "source": "vendor",
+  "rules": 26,
+  "regexes": 25,
+  "bytes": 6707,
+  "gzip": 1521
+ },
+ "linker-script": {
+  "scope": "source.c.linker",
+  "display": "Linker script",
+  "aliases": [
+   "ld"
+  ],
+  "embedded": [
+   "c"
+  ],
+  "includes": [
+   "source.c"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 7,
+  "regexes": 6,
+  "bytes": 3818,
+  "gzip": 1285
+ },
+ "livescript": {
+  "scope": "source.livescript",
+  "display": "LiveScript",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 23,
+  "regexes": 14,
+  "bytes": 4312,
+  "gzip": 1165
+ },
+ "lolcode": {
+  "scope": "source.lolcode",
+  "display": "LOLCODE",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 24,
+  "regexes": 17,
+  "bytes": 6439,
+  "gzip": 1720
+ },
+ "magma": {
+  "scope": "source.magma",
+  "display": "Magma",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 43,
+  "regexes": 45,
+  "bytes": 117234,
+  "gzip": 28354
+ },
+ "maxscript": {
+  "scope": "source.maxscript",
+  "display": "MAXScript",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 51,
+  "regexes": 47,
+  "bytes": 16530,
+  "gzip": 2871
+ },
+ "metafont": {
+  "scope": "source.metafont",
+  "display": "METAFONT",
+  "embedded": [
+   "metapost"
+  ],
+  "includes": [
+   "source.metapost"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 3,
+  "regexes": 2,
+  "bytes": 2258,
+  "gzip": 877
+ },
+ "metapost": {
+  "scope": "source.metapost",
+  "embedded": [
+   "latex"
+  ],
+  "includes": [
+   "text.tex.latex"
+  ],
+  "bundled": false,
+  "source": "vendor",
+  "rules": 40,
+  "regexes": 34,
+  "bytes": 15837,
+  "gzip": 3666
+ },
+ "mizar": {
+  "scope": "source.miz",
+  "display": "Mizar",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 13,
+  "regexes": 6,
+  "bytes": 3912,
+  "gzip": 1233
+ },
+ "moonscript": {
+  "scope": "source.moonscript",
+  "display": "MoonScript",
+  "aliases": [
+   "moon"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 25,
+  "regexes": 24,
+  "bytes": 8498,
+  "gzip": 2192
+ },
+ "n1ql": {
+  "scope": "source.n1ql",
+  "display": "N1QL",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 31,
+  "regexes": 32,
+  "bytes": 21034,
+  "gzip": 3706
+ },
+ "nand2tetris-hdl": {
+  "scope": "source.hdl",
+  "display": "Nand To Tetris HDL",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 10,
+  "regexes": 10,
+  "bytes": 2607,
+  "gzip": 781
+ },
+ "neon": {
+  "scope": "source.neon",
+  "display": "NEON",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 35,
+  "regexes": 36,
+  "bytes": 12791,
+  "gzip": 2276
+ },
+ "nevod": {
+  "scope": "source.np",
+  "display": "Nevod",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 21,
+  "regexes": 17,
+  "bytes": 9707,
+  "gzip": 1568
+ },
+ "openqasm": {
+  "scope": "source.openqasm",
+  "display": "OpenQASM",
+  "aliases": [
+   "qasm"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 20,
+  "regexes": 13,
+  "bytes": 4116,
+  "gzip": 1282
+ },
+ "oz": {
+  "scope": "source.oz",
+  "display": "Oz",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 15,
+  "regexes": 15,
+  "bytes": 4214,
+  "gzip": 1357
+ },
+ "pascaligo": {
+  "scope": "source.ligo",
+  "display": "PascaLIGO",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 14,
+  "regexes": 14,
+  "bytes": 4521,
+  "gzip": 1250
+ },
+ "peoplecode": {
+  "scope": "source.psft.peoplecode",
+  "display": "PeopleCode",
+  "aliases": [
+   "pcode"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 27,
+  "regexes": 23,
+  "bytes": 17542,
+  "gzip": 3356
+ },
+ "plant-uml": {
+  "scope": "source.wsd",
+  "display": "PlantUML",
+  "aliases": [
+   "plantuml",
+   "puml"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 62,
+  "regexes": 59,
+  "bytes": 38074,
+  "gzip": 4740
+ },
+ "processing": {
+  "scope": "source.processing",
+  "display": "Processing",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 101,
+  "regexes": 92,
+  "bytes": 29771,
+  "gzip": 6243
+ },
+ "promql": {
+  "scope": "source.promql",
+  "display": "PromQL",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 20,
+  "regexes": 19,
+  "bytes": 5161,
+  "gzip": 1556
+ },
+ "psl": {
+  "scope": "source.psl",
+  "display": "PSL",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 49,
+  "regexes": 38,
+  "bytes": 15765,
+  "gzip": 3445
+ },
+ "purebasic": {
+  "scope": "source.purebasic",
+  "display": "PureBasic",
+  "aliases": [
+   "pbfasm"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 42,
+  "regexes": 30,
+  "bytes": 14149,
+  "gzip": 2777
+ },
+ "q": {
+  "scope": "source.q",
+  "display": "q",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 40,
+  "regexes": 35,
+  "bytes": 14236,
+  "gzip": 3661
+ },
+ "qore": {
+  "scope": "source.qore",
+  "display": "Qore",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 119,
+  "regexes": 104,
+  "bytes": 33327,
+  "gzip": 5026
+ },
+ "qsharp": {
+  "scope": "source.qsharp",
+  "display": "Q#",
+  "aliases": [
+   "qs",
+   "q#"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 120,
+  "regexes": 105,
+  "bytes": 35218,
+  "gzip": 5097
+ },
+ "reason": {
+  "scope": "source.reason",
+  "display": "Reason",
+  "embedded": [
+   "javascript"
+  ],
+  "includes": [
+   "source.js"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 258,
+  "regexes": 254,
+  "bytes": 81122,
+  "gzip": 8490
+ },
+ "rego": {
+  "scope": "source.rego",
+  "display": "Rego",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 24,
+  "regexes": 20,
+  "bytes": 6700,
+  "gzip": 1637
+ },
+ "renpy": {
+  "scope": "source.renpy",
+  "display": "Ren'Py",
+  "aliases": [
+   "rpy"
+  ],
+  "embedded": [
+   "regexp"
+  ],
+  "includes": [
+   "source.regexp.python"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 132,
+  "regexes": 144,
+  "bytes": 57152,
+  "gzip": 8600
+ },
+ "robotframework": {
+  "scope": "source.robotframework",
+  "display": "Robot Framework",
+  "aliases": [
+   "robot",
+   "robot-framework"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 329,
+  "regexes": 229,
+  "bytes": 111435,
+  "gzip": 15260
+ },
+ "smali": {
+  "scope": "source.smali",
+  "display": "Smali",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 82,
+  "regexes": 85,
+  "bytes": 58360,
+  "gzip": 4555
+ },
+ "smarty": {
+  "scope": "text.html.smarty",
+  "display": "Smarty",
+  "embedded": [
+   "html"
+  ],
+  "includes": [
+   "text.html.basic"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 24,
+  "regexes": 19,
+  "bytes": 7510,
+  "gzip": 1743
+ },
+ "sml": {
+  "scope": "source.ml",
+  "display": "Standard ML",
+  "aliases": [
+   "smlnj",
+   "standard-ml"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 28,
+  "regexes": 32,
+  "bytes": 11663,
+  "gzip": 1998
+ },
+ "solution-file": {
+  "scope": "source.solution",
+  "display": "Solution file",
+  "aliases": [
+   "sln"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 24,
+  "regexes": 19,
+  "bytes": 5067,
+  "gzip": 1230
+ },
+ "sqf": {
+  "scope": "source.sqf",
+  "display": "SQF",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 44,
+  "regexes": 49,
+  "bytes": 67080,
+  "gzip": 17097
+ },
+ "squirrel": {
+  "scope": "source.nut",
+  "display": "Squirrel",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 28,
+  "regexes": 31,
+  "bytes": 10071,
+  "gzip": 2014
+ },
+ "supercollider": {
+  "scope": "source.supercollider",
+  "display": "SuperCollider",
+  "aliases": [
+   "sclang"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 17,
+  "regexes": 16,
+  "bytes": 5058,
+  "gzip": 1348
+ },
+ "t4-cs": {
+  "scope": "source.t4",
+  "display": "T4 (C#)",
+  "aliases": [
+   "t4"
+  ],
+  "embedded": [
+   "csharp"
+  ],
+  "includes": [
+   "source.cs"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 6,
+  "regexes": 5,
+  "bytes": 1339,
+  "gzip": 555
+ },
+ "tap": {
+  "scope": "source.tap",
+  "display": "Tap",
+  "embedded": [
+   "yaml"
+  ],
+  "includes": [
+   "source.yaml"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 6,
+  "regexes": 6,
+  "bytes": 1944,
+  "gzip": 676
+ },
+ "textile": {
+  "scope": "text.html.textile",
+  "display": "Textile",
+  "embedded": [
+   "html"
+  ],
+  "includes": [
+   "text.html.basic"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 21,
+  "regexes": 20,
+  "bytes": 8831,
+  "gzip": 1574
+ },
+ "tremor": {
+  "scope": "source.tremor",
+  "display": "Tremor",
+  "aliases": [
+   "trickle",
+   "troy"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 40,
+  "regexes": 35,
+  "bytes": 13511,
+  "gzip": 2089
+ },
+ "tt2": {
+  "scope": "source.tt2",
+  "display": "Template Toolkit 2",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 29,
+  "regexes": 30,
+  "bytes": 8445,
+  "gzip": 1811
+ },
+ "typoscript": {
+  "scope": "source.typoscript",
+  "display": "TypoScript",
+  "aliases": [
+   "tsconfig"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 26,
+  "regexes": 24,
+  "bytes": 6377,
+  "gzip": 1657
+ },
+ "unrealscript": {
+  "scope": "source.uc",
+  "display": "UnrealScript",
+  "aliases": [
+   "uc",
+   "uscript"
+  ],
+  "embedded": [
+   "cpp"
+  ],
+  "includes": [
+   "source.cpp"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 195,
+  "regexes": 133,
+  "bytes": 51797,
+  "gzip": 6910
+ },
+ "velocity": {
+  "scope": "source.velocity",
+  "display": "Velocity",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 31,
+  "regexes": 24,
+  "bytes": 6660,
+  "gzip": 1524
+ },
+ "warpscript": {
+  "scope": "source.warpscript",
+  "display": "WarpScript",
+  "embedded": [
+   "javadoc"
+  ],
+  "includes": [
+   "text.html.javadoc"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 119,
+  "regexes": 69,
+  "bytes": 50385,
+  "gzip": 9622
+ },
+ "wren": {
+  "scope": "source.wren",
+  "display": "Wren",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 44,
+  "regexes": 37,
+  "bytes": 10326,
+  "gzip": 2031
+ },
+ "xquery": {
+  "scope": "source.xq",
+  "display": "XQuery",
+  "embedded": [
+   "jsoniq"
+  ],
+  "includes": [
+   "source.jsoniq"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 36,
+  "regexes": 40,
+  "bytes": 9971,
+  "gzip": 2236
+ },
+ "yang": {
+  "scope": "source.yang",
+  "display": "YANG",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 11,
+  "regexes": 11,
+  "bytes": 4490,
+  "gzip": 1454
  }
 }

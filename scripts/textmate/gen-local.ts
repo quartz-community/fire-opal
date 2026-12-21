@@ -18,15 +18,22 @@
 //     "licenseText"?: path (from the repository root) of the licence's full text when it isn't a
 //     standard one (a vendored LICENSE as upstream has it), "notes"?: string, "basedOn"?: [what an
 //     own grammar was written from],
-//     "display"?: the language's name, "aliases"?: [other names] }
+//     "display"?: the language's name, "aliases"?: [other names],
+//     vendored grammars only: "noticeText"?: path of the repository's NOTICE file (Apache-2.0),
+//     "modifications"?: [what Opal changed: a format conversion, nothing else],
+//     "sibling"?: true for a grammar shipped only because others include it (not a language of
+//     its own: no public name, `bundled: false`), with "usedBy": [the grammars that include it] }
 // (display and aliases otherwise from the grammar's own `displayName` and `aliases`, else Shiki's
-// for that id, if it has one). A local grammar's injections compile as Shiki's do; its id and
+// for that id, if it has one; ALIASES below adds fence names). A local grammar's injections compile
+// as Shiki's do, its rules other grammars include (`scope#rule`) are exported, and a quantified
+// lookaround (`(?=x)?`, which Oniguruma takes) is read as `(?:(?=x))?` (compile.ts). Its id and
 // aliases are public names of the TextMate mode, loaded lazily through the catalogue like any other
 // grammar (nothing imports a grammar module statically).
 //
 // Manifest fields of a local grammar: scope, display, aliases, embedded (the ids of the grammars it
-// includes, loaded with it), includes (their scopes), bundled: true, source: "opal" | "vendor",
-// rules, regexes, bytes, gzip (untranslated: regexes that couldn't be translated).
+// includes, loaded with it: only those an include of actually resolves in, the whole grammar or a
+// rule its repository has), includes (their scopes), bundled (false for a sibling), source: "opal"
+// | "vendor", rules, regexes, bytes, gzip (untranslated: regexes that couldn't be translated).
 //   tsx scripts/textmate/gen-local.ts [id …]     (default: every local grammar)
 import fs from "node:fs";
 import { createRequire } from "node:module";
@@ -60,6 +67,40 @@ export const EXCLUDED = [
   "glsl",
   "tcl",
 ];
+
+/** Fence names of local grammars besides their records' and grammars' aliases. */
+export const ALIASES: Record<string, string[]> = {
+  dot: ["graphviz"],
+  bro: ["zeek"],
+  "plant-uml": ["puml"],
+  robotframework: ["robot-framework"],
+  "go-module": ["gomod"],
+  "icu-message-format": ["icu"],
+  "dns-zone-file": ["zone"],
+  qsharp: ["q#"],
+  sml: ["standard-ml"],
+  "firestore-security-rules": ["firestore"],
+};
+
+/** Whether one of `g`'s includes of `scope` resolves in `target` (the whole grammar, or a rule it has). */
+function reaches(g: any, scope: string, target: any): boolean {
+  let found = false;
+  const seen = new Set<any>();
+  const walk = (r: any) => {
+    if (found || !r || typeof r !== "object" || seen.has(r)) return;
+    seen.add(r);
+    if (Array.isArray(r)) return r.forEach(walk);
+    if (typeof r.include === "string") {
+      const hash = r.include.indexOf("#");
+      const s = hash < 0 ? r.include : r.include.slice(0, hash);
+      if (s === scope && (hash < 0 || !target || target.repository?.[r.include.slice(hash + 1)]))
+        found = true;
+    }
+    for (const v of Object.values(r)) walk(v);
+  };
+  walk(g);
+  return found;
+}
 
 export interface LocalGrammar {
   id: string;
@@ -131,6 +172,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
   for (const [id, m] of Object.entries<any>(manifest))
     if (!idOfScope.has(m.scope)) idOfScope.set(m.scope, id);
   for (const l of local.values()) idOfScope.set(l.grammar.scopeName, l.id);
+  // each scope's grammar as written (for which includes resolve): Shiki's, then the local ones
+  const rawOfScope = new Map<string, any>();
+  for (const g of shikiGrammars) if (!rawOfScope.has(g.scopeName)) rawOfScope.set(g.scopeName, g);
+  for (const l of local.values()) rawOfScope.set(l.grammar.scopeName, l.grammar);
 
   let failed = 0;
   for (const l of local.values()) {
@@ -144,6 +189,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
       const id = idOfScope.get(scope);
       if (id === undefined)
         console.log(`  ${l.id}: includes ${scope}, which Opal has no grammar for`);
+      else if (!reaches(l.grammar, scope, rawOfScope.get(scope)))
+        console.log(`  ${l.id}: includes rules ${scope} hasn't: left out`);
       else if (id !== l.id && !embedded.includes(id)) embedded.push(id);
     }
     if (embedded.length) data.embedded = embedded;
@@ -159,8 +206,18 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
     const prev = manifest[l.id] ?? {};
     const display =
       l.record.display ?? l.grammar.displayName ?? info.get(l.id)?.name ?? prev.display;
-    const aliases =
-      l.record.aliases ?? l.grammar.aliases ?? info.get(l.id)?.aliases ?? prev.aliases;
+    const aliases = l.record.sibling
+      ? []
+      : [
+          ...new Set([
+            ...(l.record.aliases ??
+              l.grammar.aliases ??
+              info.get(l.id)?.aliases ??
+              prev.aliases ??
+              []),
+            ...(ALIASES[l.id] ?? []),
+          ]),
+        ].filter((a) => a !== l.id);
     manifest[l.id] = {
       scope: g.scopeName,
       ...(display ? { display } : {}),
@@ -168,7 +225,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
       ...(embedded.length ? { embedded } : {}),
       ...(deps.length ? { includes: deps } : {}),
       ...(g.injectTo ? { injectTo: g.injectTo } : {}),
-      bundled: true,
+      bundled: !l.record.sibling,
       source: l.origin,
       rules: data.rules.length,
       regexes: data.regexes.length,

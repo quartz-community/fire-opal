@@ -1,0 +1,8 @@
+# route events
+define flow main
+flow
+  use std::time::nanos;
+  select { "msg": event.message, "level": event.level }
+  from in where event.level == "error"
+  into out;
+end;

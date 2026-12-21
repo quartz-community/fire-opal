@@ -1,0 +1,6 @@
+(* a tiny language *)
+program = { statement } ;
+statement = identifier , "=" , expression , ";" ;
+expression = term , { ( "+" | "-" ) , term } ;
+digit = "0" | "1" | "2" | "3" ;
+identifier = letter , { letter | digit } ;

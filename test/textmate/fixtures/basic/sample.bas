@@ -1,0 +1,8 @@
+10 REM count to ten
+20 LET N = 10
+30 FOR I = 1 TO N
+40 PRINT "I = "; I
+50 NEXT I
+60 IF N > 5 THEN GOTO 80
+70 END
+80 PRINT "done"

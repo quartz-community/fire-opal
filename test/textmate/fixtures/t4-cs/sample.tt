@@ -1,0 +1,6 @@
+<#@ template language="C#" #>
+<#@ output extension=".cs" #>
+// generated
+<# for (int i = 0; i < 3; i++) { #>
+public class Item<#= i #> { }
+<# } #>

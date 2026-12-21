@@ -1,0 +1,7 @@
+[%# list of users %]
+<ul>
+[% FOREACH user IN users %]
+  <li>[% user.name | html %] ([% user.age %])</li>
+[% END %]
+</ul>
+[% IF total > 10 %]many[% ELSE %]few[% END %]

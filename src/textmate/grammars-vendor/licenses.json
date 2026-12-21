@@ -1,4 +1,290 @@
 {
+  "antlr4": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2016 - present Mike Lischke"
+    ],
+    "repository": "https://github.com/mike-lischke/vscode-antlr4",
+    "source": "https://github.com/mike-lischke/vscode-antlr4/blob/6dc3a1e1d732a7c81660b8782005cf3113c2a9ca/syntaxes/antlr.json",
+    "commit": "6dc3a1e1d732a7c81660b8782005cf3113c2a9ca",
+    "licenseUrl": "https://github.com/mike-lischke/vscode-antlr4/blob/6dc3a1e1d732a7c81660b8782005cf3113c2a9ca/License.txt",
+    "licenseText": "src/textmate/grammars-vendor/licenses/antlr4.LICENSE",
+    "display": "ANTLR4",
+    "aliases": [
+      "g4"
+    ]
+  },
+  "armasm": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2019-2026 Ben Avison"
+    ],
+    "repository": "https://github.com/bavison/language-riscos",
+    "source": "https://github.com/bavison/language-riscos/blob/a6718cd858ee6b7f390d7a2a5684e036a4a22e47/grammars/armasm.tmLanguage.json",
+    "commit": "a6718cd858ee6b7f390d7a2a5684e036a4a22e47",
+    "licenseUrl": "https://github.com/bavison/language-riscos/blob/a6718cd858ee6b7f390d7a2a5684e036a4a22e47/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/armasm.LICENSE",
+    "display": "ARM Assembly",
+    "aliases": [
+      "arm-asm"
+    ]
+  },
+  "arturo": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2019-2022 Yanis Zafirópulos (aka Dr.Kameleon)"
+    ],
+    "repository": "https://github.com/arturo-lang/vscode-extension",
+    "source": "https://github.com/arturo-lang/vscode-extension/blob/ddad1ee8fed301aed30039561b88462e6bbe00c3/grammar/definition.json",
+    "commit": "ddad1ee8fed301aed30039561b88462e6bbe00c3",
+    "licenseUrl": "https://github.com/arturo-lang/vscode-extension/blob/ddad1ee8fed301aed30039561b88462e6bbe00c3/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/arturo.LICENSE",
+    "display": "Arturo",
+    "aliases": [
+      "art"
+    ]
+  },
+  "asm6502": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2018 Cole Campbell"
+    ],
+    "repository": "https://github.com/tlgkccampbell/code-ca65",
+    "source": "https://github.com/tlgkccampbell/code-ca65/blob/7b38075a60df29d366597fe756b1b14d771e0be1/syntaxes/ca65.tmLanguage.json",
+    "commit": "7b38075a60df29d366597fe756b1b14d771e0be1",
+    "licenseUrl": "https://github.com/tlgkccampbell/code-ca65/blob/7b38075a60df29d366597fe756b1b14d771e0be1/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/asm6502.LICENSE",
+    "display": "6502 Assembly"
+  },
+  "autoit": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2018 Logan Hampton"
+    ],
+    "repository": "https://github.com/loganch/AutoIt-VSCode",
+    "source": "https://github.com/loganch/AutoIt-VSCode/blob/b5327941b2729e0b8ae8f616b7a32c2661d96a6f/syntaxes/autoit.tmLanguage.json",
+    "commit": "b5327941b2729e0b8ae8f616b7a32c2661d96a6f",
+    "licenseUrl": "https://github.com/loganch/AutoIt-VSCode/blob/b5327941b2729e0b8ae8f616b7a32c2661d96a6f/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/autoit.LICENSE",
+    "display": "AutoIt"
+  },
+  "avisynth": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2026 Purfview"
+    ],
+    "repository": "https://github.com/Purfview/avisynth-textmate",
+    "source": "https://github.com/Purfview/avisynth-textmate/blob/df390bf32d57d342b6d4c1f61f93ae3dd01e2d90/syntaxes/avisynth.tmLanguage.json",
+    "commit": "df390bf32d57d342b6d4c1f61f93ae3dd01e2d90",
+    "licenseUrl": "https://github.com/Purfview/avisynth-textmate/blob/df390bf32d57d342b6d4c1f61f93ae3dd01e2d90/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/avisynth.LICENSE",
+    "display": "AviSynth",
+    "aliases": [
+      "avs"
+    ]
+  },
+  "avro-idl": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2017 Jason Dent"
+    ],
+    "repository": "https://github.com/Jason3S/avro.tmLanguage",
+    "source": "https://github.com/Jason3S/avro.tmLanguage/blob/480a3c747f589b212ace27c9073337b9cebc9ff3/avro.tmLanguage.json",
+    "commit": "480a3c747f589b212ace27c9073337b9cebc9ff3",
+    "licenseUrl": "https://github.com/Jason3S/avro.tmLanguage/blob/480a3c747f589b212ace27c9073337b9cebc9ff3/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/avro-idl.LICENSE",
+    "display": "Avro IDL",
+    "aliases": [
+      "avdl"
+    ]
+  },
+  "basic": {
+    "license": "Apache-2.0",
+    "copyright": [
+      "Copyright 2021 - Present https://github.com/telnet23"
+    ],
+    "repository": "https://github.com/telnet23/language-basic",
+    "source": "https://github.com/telnet23/language-basic/blob/44d37a874e3e2fd74ee6535422d08a1c4b727168/grammars/basic.cson",
+    "commit": "44d37a874e3e2fd74ee6535422d08a1c4b727168",
+    "licenseUrl": "https://github.com/telnet23/language-basic/blob/44d37a874e3e2fd74ee6535422d08a1c4b727168/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/basic.LICENSE",
+    "modifications": [
+      "Converted from CSON (basic.cson) to JSON; content unchanged."
+    ],
+    "display": "BASIC"
+  },
+  "bbcode": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2025 ModiLogist"
+    ],
+    "repository": "https://github.com/ModiLogist/VSC-BBCode",
+    "source": "https://github.com/ModiLogist/VSC-BBCode/blob/47f00279b204c6ec2293f2fa154acb88b4582260/syntaxes/bbcode.tmLanguage.json",
+    "commit": "47f00279b204c6ec2293f2fa154acb88b4582260",
+    "licenseUrl": "https://github.com/ModiLogist/VSC-BBCode/blob/47f00279b204c6ec2293f2fa154acb88b4582260/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/bbcode.LICENSE",
+    "display": "BBCode",
+    "aliases": [
+      "shortcode"
+    ]
+  },
+  "bbj": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright 2023 BASIS International Ltd."
+    ],
+    "repository": "https://github.com/BBx-Kitchen/bbj-language-server",
+    "source": "https://github.com/BBx-Kitchen/bbj-language-server/blob/8f7f65da8085e007d534f92fbf71b78f203f0e7f/bbj-vscode/syntaxes/bbj.tmLanguage.json",
+    "commit": "8f7f65da8085e007d534f92fbf71b78f203f0e7f",
+    "licenseUrl": "https://github.com/BBx-Kitchen/bbj-language-server/blob/8f7f65da8085e007d534f92fbf71b78f203f0e7f/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/bbj.LICENSE",
+    "display": "BBj"
+  },
+  "bison": {
+    "license": "ISC",
+    "copyright": [
+      "Copyright (c) 2018-2022, John Gardner"
+    ],
+    "repository": "https://github.com/Alhadis/language-grammars",
+    "source": "https://github.com/Alhadis/language-grammars/blob/50dd298026fd94a5848bcef57d26725feab6cfd0/grammars/yacc.cson",
+    "commit": "50dd298026fd94a5848bcef57d26725feab6cfd0",
+    "licenseUrl": "https://github.com/Alhadis/language-grammars/blob/50dd298026fd94a5848bcef57d26725feab6cfd0/LICENSE.md",
+    "licenseText": "src/textmate/grammars-vendor/licenses/bison.LICENSE",
+    "modifications": [
+      "Converted from CSON (yacc.cson) to JSON; content unchanged."
+    ],
+    "display": "Bison"
+  },
+  "bnf": {
+    "license": "ISC",
+    "copyright": [
+      "Copyright (c) 2018-2022, John Gardner"
+    ],
+    "repository": "https://github.com/Alhadis/language-grammars",
+    "source": "https://github.com/Alhadis/language-grammars/blob/50dd298026fd94a5848bcef57d26725feab6cfd0/grammars/bnf.cson",
+    "commit": "50dd298026fd94a5848bcef57d26725feab6cfd0",
+    "licenseUrl": "https://github.com/Alhadis/language-grammars/blob/50dd298026fd94a5848bcef57d26725feab6cfd0/LICENSE.md",
+    "licenseText": "src/textmate/grammars-vendor/licenses/bnf.LICENSE",
+    "modifications": [
+      "Converted from CSON (bnf.cson) to JSON; content unchanged."
+    ],
+    "display": "Backus-Naur Form",
+    "aliases": [
+      "rbnf"
+    ]
+  },
+  "bqn": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright 2021 Raghu Ranganathan."
+    ],
+    "repository": "https://github.com/razetime/bqn-vscode",
+    "source": "https://github.com/razetime/bqn-vscode/blob/b117874fe3f745e0d759e34d78f492466b4fc9f6/syntaxes/bqn.tmLanguage.json",
+    "commit": "b117874fe3f745e0d759e34d78f492466b4fc9f6",
+    "licenseUrl": "https://github.com/razetime/bqn-vscode/blob/b117874fe3f745e0d759e34d78f492466b4fc9f6/LICENSE.md",
+    "licenseText": "src/textmate/grammars-vendor/licenses/bqn.LICENSE",
+    "display": "BQN"
+  },
+  "brainfuck": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2013 Felix Bytow <felix.bytow@googlemail.com>"
+    ],
+    "repository": "https://github.com/Drako/SublimeBrainfuck",
+    "source": "https://github.com/Drako/SublimeBrainfuck/blob/4fda534b0edfba46f1e0d920aad5f519746f2ab2/Brainfuck.tmLanguage",
+    "commit": "4fda534b0edfba46f1e0d920aad5f519746f2ab2",
+    "licenseUrl": "https://github.com/Drako/SublimeBrainfuck/blob/4fda534b0edfba46f1e0d920aad5f519746f2ab2/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/brainfuck.LICENSE",
+    "modifications": [
+      "Converted from plist (Brainfuck.tmLanguage) to JSON; content unchanged."
+    ],
+    "display": "Brainfuck"
+  },
+  "brightscript": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2017 Bronley Plumb"
+    ],
+    "repository": "https://github.com/rokucommunity/vscode-brightscript-language",
+    "source": "https://github.com/rokucommunity/vscode-brightscript-language/blob/bac3fe90721deb2f670f61f9030400b3a7137b81/syntaxes/brightscript.tmLanguage.json",
+    "commit": "bac3fe90721deb2f670f61f9030400b3a7137b81",
+    "licenseUrl": "https://github.com/rokucommunity/vscode-brightscript-language/blob/bac3fe90721deb2f670f61f9030400b3a7137b81/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/brightscript.LICENSE",
+    "display": "BrightScript"
+  },
+  "bro": {
+    "license": "BSD-3-Clause",
+    "copyright": [
+      "Copyright (c) 2019 by Corelight, Inc"
+    ],
+    "repository": "https://github.com/zeek/zeek-sublime",
+    "source": "https://github.com/zeek/zeek-sublime/blob/01cfdcff93d367c024d014556f3ea6fb9c5effdc/Zeek.YAML-tmLanguage",
+    "commit": "01cfdcff93d367c024d014556f3ea6fb9c5effdc",
+    "licenseUrl": "https://github.com/zeek/zeek-sublime/blob/01cfdcff93d367c024d014556f3ea6fb9c5effdc/COPYING",
+    "licenseText": "src/textmate/grammars-vendor/licenses/bro.LICENSE",
+    "modifications": [
+      "Converted from YAML (Zeek.YAML-tmLanguage) to JSON.",
+      "patterns/17/match: \"(&&)|(||)|(!)\" -> \"(&&)|(\\\\|\\\\|)|(!)\" (the unescaped (||) matches the empty string at every position: vscode-textmate (and Opal's engine, which follows it) then stops tokenizing the line, so no Zeek line got any scope)"
+    ],
+    "notes": "One regex fixed (see modifications); otherwise as upstream.",
+    "display": "Zeek"
+  },
+  "cfscript": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2012"
+    ],
+    "repository": "https://github.com/SublimeText/ColdFusion",
+    "source": "https://github.com/SublimeText/ColdFusion/blob/dbe2f76038fe77fe90b4cc4a0651aa817f14f1a3/Cfscript.tmLanguage",
+    "commit": "dbe2f76038fe77fe90b4cc4a0651aa817f14f1a3",
+    "licenseUrl": "https://github.com/SublimeText/ColdFusion/blob/dbe2f76038fe77fe90b4cc4a0651aa817f14f1a3/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/cfscript.LICENSE",
+    "modifications": [
+      "Converted from plist (Cfscript.tmLanguage) to JSON; content unchanged."
+    ],
+    "notes": "Includes text.html.javadoc (doc comments): Opal has no such grammar; the include is left out at run time.",
+    "display": "CFScript",
+    "aliases": [
+      "cfc"
+    ]
+  },
+  "cil": {
+    "license": "Unlicense",
+    "copyright": [],
+    "repository": "https://github.com/mg0x7BE/il-assembly-grammar",
+    "source": "https://github.com/mg0x7BE/il-assembly-grammar/blob/bbdcb6ceef3892923d13288a68606999965fde14/syntaxes/il-assembly.tmLanguage.json",
+    "commit": "bbdcb6ceef3892923d13288a68606999965fde14",
+    "licenseUrl": "https://github.com/mg0x7BE/il-assembly-grammar/blob/bbdcb6ceef3892923d13288a68606999965fde14/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/cil.LICENSE",
+    "display": "IL Assembly"
+  },
+  "cooklang": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2021 cooklang"
+    ],
+    "repository": "https://github.com/cooklang/CookVSCode",
+    "source": "https://github.com/cooklang/CookVSCode/blob/204a2226ecd7e419e2efcceec5cc20df91d690c2/syntaxes/cooklang.tmLanguage.json",
+    "commit": "204a2226ecd7e419e2efcceec5cc20df91d690c2",
+    "licenseUrl": "https://github.com/cooklang/CookVSCode/blob/204a2226ecd7e419e2efcceec5cc20df91d690c2/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/cooklang.LICENSE",
+    "display": "Cooklang"
+  },
+  "dataweave": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) Mulesoft inc"
+    ],
+    "repository": "https://github.com/mulesoft/data-weave-tmLanguage",
+    "source": "https://github.com/mulesoft/data-weave-tmLanguage/blob/279d3962e0bef35b11d2a0eaec438b48cd36afa1/DataWeave.YAML-tmLanguage",
+    "commit": "279d3962e0bef35b11d2a0eaec438b48cd36afa1",
+    "licenseUrl": "https://github.com/mulesoft/data-weave-tmLanguage/blob/279d3962e0bef35b11d2a0eaec438b48cd36afa1/LICENSE.txt",
+    "licenseText": "src/textmate/grammars-vendor/licenses/dataweave.LICENSE",
+    "modifications": [
+      "Converted from YAML (DataWeave.YAML-tmLanguage) to JSON; content unchanged."
+    ],
+    "display": "DataWeave"
+  },
   "dax": {
     "license": "MIT",
     "copyright": [
@@ -10,6 +296,196 @@
     "licenseUrl": "https://github.com/andrjohns/dax-grammar/blob/3ff765295c346a983ec1f49212470e590854834d/LICENSE",
     "licenseText": "src/textmate/grammars-vendor/licenses/dax.LICENSE",
     "notes": "Replaces Shiki's DAX grammar (huyza/dax-language, no licence). GitHub Linguist uses this grammar."
+  },
+  "dns-zone-file": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2015 Mike Robinson"
+    ],
+    "repository": "https://github.com/sixty4k/st2-zonefile",
+    "source": "https://github.com/sixty4k/st2-zonefile/blob/18002cc24c43432ba545ff279127a1b890970d0a/Bind Zone Files.json-tmLanguage",
+    "commit": "18002cc24c43432ba545ff279127a1b890970d0a",
+    "licenseUrl": "https://github.com/sixty4k/st2-zonefile/blob/18002cc24c43432ba545ff279127a1b890970d0a/LICENSE.txt",
+    "licenseText": "src/textmate/grammars-vendor/licenses/dns-zone-file.LICENSE",
+    "display": "DNS zone file",
+    "aliases": [
+      "dns-zone"
+    ]
+  },
+  "dot": {
+    "license": "LicenseRef-TextMate-bundle-grant",
+    "copyright": [],
+    "repository": "https://github.com/textmate/graphviz.tmbundle",
+    "source": "https://github.com/textmate/graphviz.tmbundle/blob/d1d489f893a0e6ef5d9021bf7dc1ffd08b3f9b90/Syntaxes/DOT.plist",
+    "commit": "d1d489f893a0e6ef5d9021bf7dc1ffd08b3f9b90",
+    "licenseUrl": "https://github.com/textmate/graphviz.tmbundle/blob/d1d489f893a0e6ef5d9021bf7dc1ffd08b3f9b90/README.mdown",
+    "licenseText": "src/textmate/grammars-vendor/licenses/dot.LICENSE",
+    "modifications": [
+      "Converted from plist (DOT.plist) to JSON; content unchanged."
+    ],
+    "display": "Graphviz (DOT)",
+    "aliases": [
+      "gv"
+    ]
+  },
+  "ebnf": {
+    "license": "ISC",
+    "copyright": [
+      "Copyright (c) 2018-2022, John Gardner"
+    ],
+    "repository": "https://github.com/Alhadis/language-grammars",
+    "source": "https://github.com/Alhadis/language-grammars/blob/50dd298026fd94a5848bcef57d26725feab6cfd0/grammars/ebnf.cson",
+    "commit": "50dd298026fd94a5848bcef57d26725feab6cfd0",
+    "licenseUrl": "https://github.com/Alhadis/language-grammars/blob/50dd298026fd94a5848bcef57d26725feab6cfd0/LICENSE.md",
+    "licenseText": "src/textmate/grammars-vendor/licenses/ebnf.LICENSE",
+    "modifications": [
+      "Converted from CSON (ebnf.cson) to JSON; content unchanged."
+    ],
+    "display": "Extended Backus-Naur Form"
+  },
+  "eiffel": {
+    "license": "LicenseRef-TextMate-bundle-grant",
+    "copyright": [],
+    "repository": "https://github.com/textmate/eiffel.tmbundle",
+    "source": "https://github.com/textmate/eiffel.tmbundle/blob/90662167c35bc4dcd1623400c5e9f99136b95992/Syntaxes/Eiffel.plist",
+    "commit": "90662167c35bc4dcd1623400c5e9f99136b95992",
+    "licenseUrl": "https://github.com/textmate/eiffel.tmbundle/blob/90662167c35bc4dcd1623400c5e9f99136b95992/README.mdown",
+    "licenseText": "src/textmate/grammars-vendor/licenses/eiffel.LICENSE",
+    "modifications": [
+      "Converted from plist (Eiffel.plist) to JSON; content unchanged."
+    ],
+    "display": "Eiffel"
+  },
+  "ejs": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2016 Gregory Man"
+    ],
+    "repository": "https://github.com/gregory-m/ejs-tmbundle",
+    "source": "https://github.com/gregory-m/ejs-tmbundle/blob/5e48fff7258a94a8f57b142fa38571a1f9f68c44/Syntaxes/JavaScript Template.tmLanguage",
+    "commit": "5e48fff7258a94a8f57b142fa38571a1f9f68c44",
+    "licenseUrl": "https://github.com/gregory-m/ejs-tmbundle/blob/5e48fff7258a94a8f57b142fa38571a1f9f68c44/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/ejs.LICENSE",
+    "modifications": [
+      "Converted from plist (JavaScript Template.tmLanguage) to JSON; content unchanged."
+    ],
+    "display": "EJS",
+    "aliases": [
+      "eta"
+    ]
+  },
+  "etc": {
+    "license": "ISC",
+    "copyright": [
+      "Copyright (c) 2018-2026, John Gardner"
+    ],
+    "repository": "https://github.com/Alhadis/language-etc",
+    "source": "https://github.com/Alhadis/language-etc/blob/7c9360a05601560e50275279447ea648bd83bd92/grammars/etc.cson",
+    "commit": "7c9360a05601560e50275279447ea648bd83bd92",
+    "licenseUrl": "https://github.com/Alhadis/language-etc/blob/7c9360a05601560e50275279447ea648bd83bd92/LICENSE.md",
+    "licenseText": "src/textmate/grammars-vendor/licenses/etc.LICENSE",
+    "modifications": [
+      "Converted from CSON (etc.cson) to JSON; content unchanged."
+    ],
+    "sibling": true,
+    "usedBy": [
+      "ignore"
+    ],
+    "notes": "Includes source.regexp.posix#charClass / #localeClasses: Opal has no such grammar; left out at run time. Included by gitignore (etc#colon, etc#comma)."
+  },
+  "etlua": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2019 Commita"
+    ],
+    "repository": "https://github.com/commita/vscode-lua-templates",
+    "source": "https://github.com/commita/vscode-lua-templates/blob/f25acbfbf2d32352a7890f5a3be16b06ae6651b6/syntaxes/html.etlua.tmLanguage",
+    "commit": "f25acbfbf2d32352a7890f5a3be16b06ae6651b6",
+    "licenseUrl": "https://github.com/commita/vscode-lua-templates/blob/f25acbfbf2d32352a7890f5a3be16b06ae6651b6/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/etlua.LICENSE",
+    "modifications": [
+      "Converted from plist (html.etlua.tmLanguage) to JSON; content unchanged."
+    ],
+    "display": "etlua"
+  },
+  "excel-formula": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2025 Miguel Garay"
+    ],
+    "repository": "https://github.com/miguelangelcdm/excel-formula-formatter",
+    "source": "https://github.com/miguelangelcdm/excel-formula-formatter/blob/b5cc71ffd833c09401bbeacc2ac0a5b9ad618855/syntaxes/excel-formula.tmLanguage.json",
+    "commit": "b5cc71ffd833c09401bbeacc2ac0a5b9ad618855",
+    "licenseUrl": "https://github.com/miguelangelcdm/excel-formula-formatter/blob/b5cc71ffd833c09401bbeacc2ac0a5b9ad618855/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/excel-formula.LICENSE",
+    "display": "Excel formula",
+    "aliases": [
+      "xls",
+      "xlsx"
+    ]
+  },
+  "factor": {
+    "license": "BSD-2-Clause",
+    "copyright": [],
+    "repository": "https://github.com/slavapestov/factor",
+    "source": "https://github.com/slavapestov/factor/blob/d99c9e16632d2eb1e5a8862182529d3dcc6b7c56/misc/Factor.tmbundle/Syntaxes/Factor.tmLanguage",
+    "commit": "d99c9e16632d2eb1e5a8862182529d3dcc6b7c56",
+    "licenseUrl": "https://github.com/slavapestov/factor/blob/d99c9e16632d2eb1e5a8862182529d3dcc6b7c56/license.txt",
+    "licenseText": "src/textmate/grammars-vendor/licenses/factor.LICENSE",
+    "modifications": [
+      "Converted from plist (Factor.tmLanguage) to JSON; content unchanged."
+    ],
+    "notes": "The licence file (license.txt, BSD-2-Clause) has no copyright line; the README says the Factor project's source is under a BSD licence.",
+    "display": "Factor"
+  },
+  "firestore-security-rules": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2019 Christoph Flick"
+    ],
+    "repository": "https://github.com/ChFlick/firecode",
+    "source": "https://github.com/ChFlick/firecode/blob/94b741d72441916bfddf02177dfcc536e92ba044/syntaxes/firestorerules.tmLanguage.json",
+    "commit": "94b741d72441916bfddf02177dfcc536e92ba044",
+    "licenseUrl": "https://github.com/ChFlick/firecode/blob/94b741d72441916bfddf02177dfcc536e92ba044/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/firestore-security-rules.LICENSE",
+    "display": "Firestore security rules"
+  },
+  "gap": {
+    "license": "LicenseRef-TextMate-bundle-grant",
+    "copyright": [],
+    "repository": "https://github.com/dhowden/gap-tmbundle",
+    "source": "https://github.com/dhowden/gap-tmbundle/blob/8b090cbfbff2c02df21d82f92bfc2abcf755cc64/Syntaxes/GAP.tmLanguage",
+    "commit": "8b090cbfbff2c02df21d82f92bfc2abcf755cc64",
+    "licenseUrl": "https://github.com/dhowden/gap-tmbundle/blob/8b090cbfbff2c02df21d82f92bfc2abcf755cc64/README.md",
+    "licenseText": "src/textmate/grammars-vendor/licenses/gap.LICENSE",
+    "modifications": [
+      "Converted from plist (GAP.tmLanguage) to JSON; content unchanged."
+    ],
+    "display": "GAP"
+  },
+  "gcode": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2022 Applied Engineering & Design"
+    ],
+    "repository": "https://github.com/appliedengdesign/vscode-gcode-syntax",
+    "source": "https://github.com/appliedengdesign/vscode-gcode-syntax/blob/85465f621309c49d1a6f37767975be8171c37bc5/syntaxes/gcode.tmLanguage.json",
+    "commit": "85465f621309c49d1a6f37767975be8171c37bc5",
+    "licenseUrl": "https://github.com/appliedengdesign/vscode-gcode-syntax/blob/85465f621309c49d1a6f37767975be8171c37bc5/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/gcode.LICENSE",
+    "display": "G-code"
+  },
+  "gedcom": {
+    "license": "Apache-2.0",
+    "copyright": [
+      "Copyright 2020 Florian Guitton"
+    ],
+    "repository": "https://github.com/fguitton/vscode-gedcom",
+    "source": "https://github.com/fguitton/vscode-gedcom/blob/5244259d2d4f2610137fa08f0d532dc5e54e74cf/syntaxes/gedcom.tmLanguage.json",
+    "commit": "5244259d2d4f2610137fa08f0d532dc5e54e74cf",
+    "licenseUrl": "https://github.com/fguitton/vscode-gedcom/blob/5244259d2d4f2610137fa08f0d532dc5e54e74cf/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/gedcom.LICENSE",
+    "display": "GEDCOM"
   },
   "glsl": {
     "license": "MIT",
@@ -23,6 +499,21 @@
     "licenseText": "src/textmate/grammars-vendor/licenses/glsl.LICENSE",
     "notes": "Replaces Shiki's GLSL grammar (polym0rph/GLSL.tmbundle, no licence). Its README credits expressions from euler0/sublime-glsl (Unlicense)."
   },
+  "gml": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright 2023 Butterscotch Shenanigans"
+    ],
+    "repository": "https://github.com/bscotch/stitch",
+    "source": "https://github.com/bscotch/stitch/blob/43361bc50c4b8d185a23a862b4d60892036d3cfc/packages/vscode/syntaxes/gml.tmLanguage.json",
+    "commit": "43361bc50c4b8d185a23a862b4d60892036d3cfc",
+    "licenseUrl": "https://github.com/bscotch/stitch/blob/43361bc50c4b8d185a23a862b4d60892036d3cfc/packages/vscode/LICENSE.md",
+    "licenseText": "src/textmate/grammars-vendor/licenses/gml.LICENSE",
+    "display": "GameMaker Language",
+    "aliases": [
+      "gamemakerlanguage"
+    ]
+  },
   "gnuplot": {
     "license": "MIT",
     "copyright": [
@@ -34,6 +525,404 @@
     "licenseUrl": "https://github.com/mattfoster/gnuplot-tmbundle/blob/1950830563977a831eb127e4f92307dbf43830cb/LICENSE",
     "licenseText": "src/textmate/grammars-vendor/licenses/gnuplot.LICENSE",
     "notes": "Converted from the plist to JSON. Replaces Shiki's gnuplot grammar (MarioSchwalbe/vscode-gnuplot, GPL-3.0). GitHub Linguist uses this grammar."
+  },
+  "go-module": {
+    "license": "MIT",
+    "copyright": [
+      "Original Work Copyright (c) 2015-2020 Microsoft Corporation",
+      "Current Work and Modifications Copyright (c) 2020-present The Go Authors"
+    ],
+    "repository": "https://github.com/golang/vscode-go",
+    "source": "https://github.com/golang/vscode-go/blob/4cc002e35e9089f5c44f68e46f83af7b1e605ce2/extension/syntaxes/go.mod.tmGrammar.json",
+    "commit": "4cc002e35e9089f5c44f68e46f83af7b1e605ce2",
+    "licenseUrl": "https://github.com/golang/vscode-go/blob/4cc002e35e9089f5c44f68e46f83af7b1e605ce2/extension/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/go-module.LICENSE",
+    "notes": "licenseText is the extension's MIT licence (extension/LICENSE up to its third-party notices, which cover npm packages bundled into the extension, not the grammar).",
+    "display": "Go module",
+    "aliases": [
+      "go-mod"
+    ]
+  },
+  "hoon": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2022 Pyry Kovanen"
+    ],
+    "repository": "https://github.com/pkova/hoon-grammar",
+    "source": "https://github.com/pkova/hoon-grammar/blob/262617397fd058a8cc294ac7ece0b55e76638e12/hoon.tmLanguage",
+    "commit": "262617397fd058a8cc294ac7ece0b55e76638e12",
+    "licenseUrl": "https://github.com/pkova/hoon-grammar/blob/262617397fd058a8cc294ac7ece0b55e76638e12/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/hoon.LICENSE",
+    "modifications": [
+      "Converted from plist (hoon.tmLanguage) to JSON; content unchanged."
+    ],
+    "display": "Hoon"
+  },
+  "icon": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2022 nobodywasishere"
+    ],
+    "repository": "https://github.com/Jafaral/unicon-vscode-syntax",
+    "source": "https://github.com/Jafaral/unicon-vscode-syntax/blob/25cb4871e24fa3cd6d83d6a3a73f7066f81df803/syntaxes/icn.tmLanguage.json",
+    "commit": "25cb4871e24fa3cd6d83d6a3a73f7066f81df803",
+    "licenseUrl": "https://github.com/Jafaral/unicon-vscode-syntax/blob/25cb4871e24fa3cd6d83d6a3a73f7066f81df803/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/icon.LICENSE",
+    "display": "Icon"
+  },
+  "icu-message-format": {
+    "license": "MIT",
+    "copyright": [],
+    "repository": "https://github.com/vktrl/vscode-icu-message-format",
+    "source": "https://github.com/vktrl/vscode-icu-message-format/blob/48350d78bf0c4bf6cc7da733dd9a40a3a5ca224d/syntaxes/icu.tmLanguage.json",
+    "commit": "48350d78bf0c4bf6cc7da733dd9a40a3a5ca224d",
+    "licenseUrl": "https://github.com/vktrl/vscode-icu-message-format/blob/48350d78bf0c4bf6cc7da733dd9a40a3a5ca224d/LICENSE.md",
+    "licenseText": "src/textmate/grammars-vendor/licenses/icu-message-format.LICENSE",
+    "notes": "Includes source.js#template-substitution-element and source.ts#template-substitution-element (for ICU inside JS/TS template strings): the TypeScript one resolves against Shiki's TypeScript grammar (which exports that rule); Opal's generated JavaScript module doesn't export it, so that include is left out at run time.",
+    "display": "ICU Message Format"
+  },
+  "idris": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2013-2015 Alexey Alekhin, Niklas Larsson"
+    ],
+    "repository": "https://github.com/idris-hackers/idris-sublime",
+    "source": "https://github.com/idris-hackers/idris-sublime/blob/c3a9f006d8f717c3092fdc89f559710fbe4fa6f7/Idris.YAML-tmLanguage",
+    "commit": "c3a9f006d8f717c3092fdc89f559710fbe4fa6f7",
+    "licenseUrl": "https://github.com/idris-hackers/idris-sublime/blob/c3a9f006d8f717c3092fdc89f559710fbe4fa6f7/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/idris.LICENSE",
+    "modifications": [
+      "Converted from YAML (Idris.YAML-tmLanguage) to JSON; content unchanged."
+    ],
+    "notes": "README: developed from SublimeHaskell (MIT).",
+    "display": "Idris",
+    "aliases": [
+      "idr"
+    ]
+  },
+  "iecst": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2018 Sergey Romanov"
+    ],
+    "repository": "https://github.com/Serhioromano/vscode-st",
+    "source": "https://github.com/Serhioromano/vscode-st/blob/47be4b8c3319c8f787ec24eeeb0ba1168d222e8b/syntaxes/st.tmLanguage.json",
+    "commit": "47be4b8c3319c8f787ec24eeeb0ba1168d222e8b",
+    "licenseUrl": "https://github.com/Serhioromano/vscode-st/blob/47be4b8c3319c8f787ec24eeeb0ba1168d222e8b/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/iecst.LICENSE",
+    "display": "Structured Text (IEC 61131-3)"
+  },
+  "ignore": {
+    "license": "ISC",
+    "copyright": [
+      "Copyright (c) 2018-2026, John Gardner"
+    ],
+    "repository": "https://github.com/Alhadis/language-etc",
+    "source": "https://github.com/Alhadis/language-etc/blob/7c9360a05601560e50275279447ea648bd83bd92/grammars/gitignore.cson",
+    "commit": "7c9360a05601560e50275279447ea648bd83bd92",
+    "licenseUrl": "https://github.com/Alhadis/language-etc/blob/7c9360a05601560e50275279447ea648bd83bd92/LICENSE.md",
+    "licenseText": "src/textmate/grammars-vendor/licenses/ignore.LICENSE",
+    "modifications": [
+      "Converted from CSON (gitignore.cson) to JSON; content unchanged."
+    ],
+    "notes": "Linguist's grammar for .gitignore files; used for Prism's ignore, gitignore, hgignore and npmignore.",
+    "display": "Ignore List",
+    "aliases": [
+      "gitignore",
+      "hgignore",
+      "npmignore"
+    ]
+  },
+  "inform7": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2016, Andrew Plotkin"
+    ],
+    "repository": "https://github.com/iftechfoundation/language-inform7",
+    "source": "https://github.com/iftechfoundation/language-inform7/blob/fed775fdc2f2a3b5057f586fe97d2013c912cf48/grammars/inform.cson",
+    "commit": "fed775fdc2f2a3b5057f586fe97d2013c912cf48",
+    "licenseUrl": "https://github.com/iftechfoundation/language-inform7/blob/fed775fdc2f2a3b5057f586fe97d2013c912cf48/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/inform7.LICENSE",
+    "modifications": [
+      "Converted from CSON (inform.cson) to JSON; content unchanged."
+    ],
+    "display": "Inform 7"
+  },
+  "io": {
+    "license": "LicenseRef-TextMate-bundle-grant",
+    "copyright": [],
+    "repository": "https://github.com/textmate/io.tmbundle",
+    "source": "https://github.com/textmate/io.tmbundle/blob/e8f7b3773544cfc14a7ede7344ed94683f7ed602/Syntaxes/Io.plist",
+    "commit": "e8f7b3773544cfc14a7ede7344ed94683f7ed602",
+    "licenseUrl": "https://github.com/textmate/io.tmbundle/blob/e8f7b3773544cfc14a7ede7344ed94683f7ed602/README.mdown",
+    "licenseText": "src/textmate/grammars-vendor/licenses/io.LICENSE",
+    "modifications": [
+      "Converted from plist (Io.plist) to JSON; content unchanged."
+    ],
+    "display": "Io"
+  },
+  "j": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2014 Brendan Curran-Johnson"
+    ],
+    "repository": "https://github.com/tikkanz/JSyntax",
+    "source": "https://github.com/tikkanz/JSyntax/blob/b20c93c2e8a8704934d991120e75a32cb53e9cb4/J.tmLanguage",
+    "commit": "b20c93c2e8a8704934d991120e75a32cb53e9cb4",
+    "licenseUrl": "https://github.com/tikkanz/JSyntax/blob/b20c93c2e8a8704934d991120e75a32cb53e9cb4/LICENSE.txt",
+    "licenseText": "src/textmate/grammars-vendor/licenses/j.LICENSE",
+    "modifications": [
+      "Converted from plist (J.tmLanguage) to JSON; content unchanged."
+    ],
+    "display": "J"
+  },
+  "jolie": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2015 Fabrizio Montesi <famontesi@gmail.com>"
+    ],
+    "repository": "https://github.com/fmontesi/language-jolie",
+    "source": "https://github.com/fmontesi/language-jolie/blob/7abac1ef825820dff3877cbc1d7573774df98e7c/grammars/jolie.cson",
+    "commit": "7abac1ef825820dff3877cbc1d7573774df98e7c",
+    "licenseUrl": "https://github.com/fmontesi/language-jolie/blob/7abac1ef825820dff3877cbc1d7573774df98e7c/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/jolie.LICENSE",
+    "modifications": [
+      "Converted from CSON (jolie.cson) to JSON; content unchanged."
+    ],
+    "display": "Jolie"
+  },
+  "jsoniq": {
+    "license": "Apache-2.0",
+    "copyright": [],
+    "repository": "https://github.com/wcandillon/language-jsoniq",
+    "source": "https://github.com/wcandillon/language-jsoniq/blob/89a3515410d82ef32995a1d713ece09bd15eb840/grammars/jsoniq.cson",
+    "commit": "89a3515410d82ef32995a1d713ece09bd15eb840",
+    "licenseUrl": "https://github.com/wcandillon/language-jsoniq/blob/89a3515410d82ef32995a1d713ece09bd15eb840/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/jsoniq.LICENSE",
+    "modifications": [
+      "Converted from CSON (jsoniq.cson) to JSON; content unchanged."
+    ],
+    "sibling": true,
+    "usedBy": [
+      "xquery"
+    ],
+    "notes": "Included by xquery (source.jsoniq)."
+  },
+  "lex-regexp": {
+    "license": "ISC",
+    "copyright": [
+      "Copyright (c) 2018-2022, John Gardner"
+    ],
+    "repository": "https://github.com/Alhadis/language-grammars",
+    "source": "https://github.com/Alhadis/language-grammars/blob/50dd298026fd94a5848bcef57d26725feab6cfd0/grammars/lex-regexp.cson",
+    "commit": "50dd298026fd94a5848bcef57d26725feab6cfd0",
+    "licenseUrl": "https://github.com/Alhadis/language-grammars/blob/50dd298026fd94a5848bcef57d26725feab6cfd0/LICENSE.md",
+    "licenseText": "src/textmate/grammars-vendor/licenses/lex-regexp.LICENSE",
+    "modifications": [
+      "Converted from CSON (lex-regexp.cson) to JSON; content unchanged."
+    ],
+    "sibling": true,
+    "usedBy": [
+      "ebnf"
+    ],
+    "notes": "Included by ebnf (source.lex.regexp#quantifier)."
+  },
+  "linker-script": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2025 Elisha Hollander"
+    ],
+    "repository": "https://github.com/donno2048/Linker.tmLanguage",
+    "source": "https://github.com/donno2048/Linker.tmLanguage/blob/5d4e7e99dfe7d68ee5e5d3fbdb41cbb413551557/Linker.tmLanguage",
+    "commit": "5d4e7e99dfe7d68ee5e5d3fbdb41cbb413551557",
+    "licenseUrl": "https://github.com/donno2048/Linker.tmLanguage/blob/5d4e7e99dfe7d68ee5e5d3fbdb41cbb413551557/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/linker-script.LICENSE",
+    "modifications": [
+      "Converted from plist (Linker.tmLanguage) to JSON; content unchanged."
+    ],
+    "display": "Linker script",
+    "aliases": [
+      "ld"
+    ]
+  },
+  "livescript": {
+    "license": "Apache-2.0",
+    "copyright": [
+      "Copyright 2025 Rihaan Meher"
+    ],
+    "repository": "https://github.com/sharktide/livescript-vscode",
+    "source": "https://github.com/sharktide/livescript-vscode/blob/04b9ae5dc9f50caff43bcb1f09b66e093c8e8ba5/syntaxes/livescript.tmLanguage.json",
+    "commit": "04b9ae5dc9f50caff43bcb1f09b66e093c8e8ba5",
+    "licenseUrl": "https://github.com/sharktide/livescript-vscode/blob/04b9ae5dc9f50caff43bcb1f09b66e093c8e8ba5/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/livescript.LICENSE",
+    "display": "LiveScript"
+  },
+  "lolcode": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2023 Ivan Shabalin"
+    ],
+    "repository": "https://github.com/KrazIvan/LOLCODE-grammar-vscode",
+    "source": "https://github.com/KrazIvan/LOLCODE-grammar-vscode/blob/2091c60ebe0b20e169853e5a0385b4bfb54c86f0/syntaxes/lolcode.tmLanguage.json",
+    "commit": "2091c60ebe0b20e169853e5a0385b4bfb54c86f0",
+    "licenseUrl": "https://github.com/KrazIvan/LOLCODE-grammar-vscode/blob/2091c60ebe0b20e169853e5a0385b4bfb54c86f0/LICENSE.md",
+    "licenseText": "src/textmate/grammars-vendor/licenses/lolcode.LICENSE",
+    "display": "LOLCODE"
+  },
+  "magma": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) Erkan Tairi. All rights reserved."
+    ],
+    "repository": "https://github.com/etairi/vscode-magma",
+    "source": "https://github.com/etairi/vscode-magma/blob/21090553d396d099665759b61667240319949efc/syntaxes/magma.tmLanguage",
+    "commit": "21090553d396d099665759b61667240319949efc",
+    "licenseUrl": "https://github.com/etairi/vscode-magma/blob/21090553d396d099665759b61667240319949efc/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/magma.LICENSE",
+    "modifications": [
+      "Converted from plist (magma.tmLanguage) to JSON; content unchanged."
+    ],
+    "display": "Magma"
+  },
+  "maxscript": {
+    "license": "ISC",
+    "copyright": [
+      "Copyright (c) 2015-2018, John Gardner"
+    ],
+    "repository": "https://github.com/Alhadis/language-maxscript",
+    "source": "https://github.com/Alhadis/language-maxscript/blob/d873ebb6b8de284daede1e6de6c6133d1913ae05/grammars/maxscript.cson",
+    "commit": "d873ebb6b8de284daede1e6de6c6133d1913ae05",
+    "licenseUrl": "https://github.com/Alhadis/language-maxscript/blob/d873ebb6b8de284daede1e6de6c6133d1913ae05/LICENSE.md",
+    "licenseText": "src/textmate/grammars-vendor/licenses/maxscript.LICENSE",
+    "modifications": [
+      "Converted from CSON (maxscript.cson) to JSON; content unchanged."
+    ],
+    "display": "MAXScript"
+  },
+  "metafont": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2026 sigilante"
+    ],
+    "repository": "https://github.com/sigilante/metapost-plugin",
+    "source": "https://github.com/sigilante/metapost-plugin/blob/9acdfab99f86b83f4ec15ad23328f963b644c1c9/syntaxes/metafont.tmLanguage.json",
+    "commit": "9acdfab99f86b83f4ec15ad23328f963b644c1c9",
+    "licenseUrl": "https://github.com/sigilante/metapost-plugin/blob/9acdfab99f86b83f4ec15ad23328f963b644c1c9/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/metafont.LICENSE",
+    "notes": "The METAFONT grammar (source.metafont) is 2 rules over the same repository's MetaPost grammar (vendored as metapost).",
+    "display": "METAFONT"
+  },
+  "metapost": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2026 sigilante"
+    ],
+    "repository": "https://github.com/sigilante/metapost-plugin",
+    "source": "https://github.com/sigilante/metapost-plugin/blob/9acdfab99f86b83f4ec15ad23328f963b644c1c9/syntaxes/metapost.tmLanguage.json",
+    "commit": "9acdfab99f86b83f4ec15ad23328f963b644c1c9",
+    "licenseUrl": "https://github.com/sigilante/metapost-plugin/blob/9acdfab99f86b83f4ec15ad23328f963b644c1c9/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/metapost.LICENSE",
+    "sibling": true,
+    "usedBy": [
+      "metafont"
+    ],
+    "notes": "Included by metafont (source.metapost)."
+  },
+  "mizar": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2019 mimosa-project"
+    ],
+    "repository": "https://github.com/mimosa-project/emvscode",
+    "source": "https://github.com/mimosa-project/emvscode/blob/fbb13d76bd33794adf1cde1f8bbf43b52c8d024d/syntaxes/Mizar.tmLanguage.json",
+    "commit": "fbb13d76bd33794adf1cde1f8bbf43b52c8d024d",
+    "licenseUrl": "https://github.com/mimosa-project/emvscode/blob/fbb13d76bd33794adf1cde1f8bbf43b52c8d024d/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/mizar.LICENSE",
+    "display": "Mizar"
+  },
+  "moonscript": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (C) 2014 by Leaf Corcoran"
+    ],
+    "repository": "https://github.com/leafo/moonscript-tmbundle",
+    "source": "https://github.com/leafo/moonscript-tmbundle/blob/cf69300f2a38d4c585bef4c5ad8543f5e258de8d/Syntaxes/MoonScript.tmLanguage",
+    "commit": "cf69300f2a38d4c585bef4c5ad8543f5e258de8d",
+    "licenseUrl": "https://github.com/leafo/moonscript-tmbundle/blob/cf69300f2a38d4c585bef4c5ad8543f5e258de8d/LICENSE.md",
+    "licenseText": "src/textmate/grammars-vendor/licenses/moonscript.LICENSE",
+    "modifications": [
+      "Converted from plist (MoonScript.tmLanguage) to JSON; content unchanged."
+    ],
+    "display": "MoonScript",
+    "aliases": [
+      "moon"
+    ]
+  },
+  "n1ql": {
+    "license": "Apache-2.0",
+    "copyright": [],
+    "repository": "https://github.com/Couchbase-Ecosystem/VSCode-Couchbase",
+    "source": "https://github.com/Couchbase-Ecosystem/VSCode-Couchbase/blob/588e7f30d1fd4045b73df557ff63e6030b639321/language/n1ql.tmLanguage",
+    "commit": "588e7f30d1fd4045b73df557ff63e6030b639321",
+    "licenseUrl": "https://github.com/Couchbase-Ecosystem/VSCode-Couchbase/blob/588e7f30d1fd4045b73df557ff63e6030b639321/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/n1ql.LICENSE",
+    "modifications": [
+      "Converted from plist (n1ql.tmLanguage) to JSON; content unchanged."
+    ],
+    "display": "N1QL"
+  },
+  "nand2tetris-hdl": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2020 Mat Zaremba"
+    ],
+    "repository": "https://github.com/matzar/hdl-lang",
+    "source": "https://github.com/matzar/hdl-lang/blob/4eb31ca96bc6bbb52592e740da2220a8eeac959a/syntaxes/hdl.tmLanguage.json",
+    "commit": "4eb31ca96bc6bbb52592e740da2220a8eeac959a",
+    "licenseUrl": "https://github.com/matzar/hdl-lang/blob/4eb31ca96bc6bbb52592e740da2220a8eeac959a/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/nand2tetris-hdl.LICENSE",
+    "display": "Nand To Tetris HDL"
+  },
+  "neon": {
+    "license": "ISC",
+    "copyright": [
+      "Copyright (c) 2018-2026, John Gardner"
+    ],
+    "repository": "https://github.com/Alhadis/language-etc",
+    "source": "https://github.com/Alhadis/language-etc/blob/7c9360a05601560e50275279447ea648bd83bd92/grammars/neon.cson",
+    "commit": "7c9360a05601560e50275279447ea648bd83bd92",
+    "licenseUrl": "https://github.com/Alhadis/language-etc/blob/7c9360a05601560e50275279447ea648bd83bd92/LICENSE.md",
+    "licenseText": "src/textmate/grammars-vendor/licenses/neon.LICENSE",
+    "modifications": [
+      "Converted from CSON (neon.cson) to JSON; content unchanged."
+    ],
+    "display": "NEON"
+  },
+  "nevod": {
+    "license": "Apache-2.0",
+    "copyright": [],
+    "repository": "https://github.com/nezaboodka/nevod-vscode",
+    "source": "https://github.com/nezaboodka/nevod-vscode/blob/e78d8fbebc83cbc3966c4d624886c57f6a7e986c/syntaxes/nevod.tmLanguage.json",
+    "commit": "e78d8fbebc83cbc3966c4d624886c57f6a7e986c",
+    "licenseUrl": "https://github.com/nezaboodka/nevod-vscode/blob/e78d8fbebc83cbc3966c4d624886c57f6a7e986c/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/nevod.LICENSE",
+    "noticeText": "src/textmate/grammars-vendor/licenses/nevod.NOTICE",
+    "display": "Nevod"
+  },
+  "openqasm": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) Microsoft Corporation."
+    ],
+    "repository": "https://github.com/microsoft/qdk",
+    "source": "https://github.com/microsoft/qdk/blob/3b5dc49aebc4a371cc779f10750aa5bd8cd1853c/source/vscode/syntaxes/openqasm.tmLanguage.json",
+    "commit": "3b5dc49aebc4a371cc779f10750aa5bd8cd1853c",
+    "licenseUrl": "https://github.com/microsoft/qdk/blob/3b5dc49aebc4a371cc779f10750aa5bd8cd1853c/source/vscode/LICENSE.txt",
+    "licenseText": "src/textmate/grammars-vendor/licenses/openqasm.LICENSE",
+    "display": "OpenQASM",
+    "aliases": [
+      "qasm"
+    ]
   },
   "org": {
     "license": "MIT",
@@ -47,6 +936,349 @@
     "licenseText": "src/textmate/grammars-vendor/licenses/org.LICENSE",
     "notes": "Replaces Shiki's Org grammar (vscode-org-mode/vscode-org-mode, GPL-3.0)."
   },
+  "oz": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2010 Benoit Daloze"
+    ],
+    "repository": "https://github.com/eregon/oz-tmbundle",
+    "source": "https://github.com/eregon/oz-tmbundle/blob/ae97a56fadad87b07b5ab8fa869f478844559825/Syntaxes/Oz.tmLanguage",
+    "commit": "ae97a56fadad87b07b5ab8fa869f478844559825",
+    "licenseUrl": "https://github.com/eregon/oz-tmbundle/blob/ae97a56fadad87b07b5ab8fa869f478844559825/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/oz.LICENSE",
+    "modifications": [
+      "Converted from plist (Oz.tmLanguage) to JSON; content unchanged."
+    ],
+    "display": "Oz"
+  },
+  "pascaligo": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2022 Pierre-Emmanuel Wulfman"
+    ],
+    "repository": "https://github.com/pewulfman/Ligo-grammar",
+    "source": "https://github.com/pewulfman/Ligo-grammar/blob/73ffbf6f2b63b861d9f5165c5a64e8d4eee06ea1/syntaxes/ligo.tmLanguage.json",
+    "commit": "73ffbf6f2b63b861d9f5165c5a64e8d4eee06ea1",
+    "licenseUrl": "https://github.com/pewulfman/Ligo-grammar/blob/73ffbf6f2b63b861d9f5165c5a64e8d4eee06ea1/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/pascaligo.LICENSE",
+    "display": "PascaLIGO"
+  },
+  "peoplecode": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2026 Jared Norris"
+    ],
+    "repository": "https://github.com/HypergraphIntel/peoplesoft-studio",
+    "source": "https://github.com/HypergraphIntel/peoplesoft-studio/blob/9ed764261498fd72aeeb3c9f9c21ebaa6e012a93/syntaxes/peoplecode.tmLanguage.json",
+    "commit": "9ed764261498fd72aeeb3c9f9c21ebaa6e012a93",
+    "licenseUrl": "https://github.com/HypergraphIntel/peoplesoft-studio/blob/9ed764261498fd72aeeb3c9f9c21ebaa6e012a93/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/peoplecode.LICENSE",
+    "display": "PeopleCode",
+    "aliases": [
+      "pcode"
+    ]
+  },
+  "plant-uml": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2016 jebbs"
+    ],
+    "repository": "https://github.com/qjebbs/vscode-plantuml",
+    "source": "https://github.com/qjebbs/vscode-plantuml/blob/7bc1758ed73dc269f5721d78c6c6c01f461d7cb0/syntaxes/plantuml.yaml-tmLanguage",
+    "commit": "7bc1758ed73dc269f5721d78c6c6c01f461d7cb0",
+    "licenseUrl": "https://github.com/qjebbs/vscode-plantuml/blob/7bc1758ed73dc269f5721d78c6c6c01f461d7cb0/LICENSE.txt",
+    "licenseText": "src/textmate/grammars-vendor/licenses/plant-uml.LICENSE",
+    "modifications": [
+      "Converted from YAML (plantuml.yaml-tmLanguage) to JSON; content unchanged."
+    ],
+    "display": "PlantUML",
+    "aliases": [
+      "plantuml"
+    ]
+  },
+  "processing": {
+    "license": "LicenseRef-TextMate-bundle-grant",
+    "copyright": [],
+    "repository": "https://github.com/textmate/processing.tmbundle",
+    "source": "https://github.com/textmate/processing.tmbundle/blob/214b3420f12d65b125e82dc039d580326257f71b/Syntaxes/Processing.plist",
+    "commit": "214b3420f12d65b125e82dc039d580326257f71b",
+    "licenseUrl": "https://github.com/textmate/processing.tmbundle/blob/214b3420f12d65b125e82dc039d580326257f71b/README.mdown",
+    "licenseText": "src/textmate/grammars-vendor/licenses/processing.LICENSE",
+    "modifications": [
+      "Converted from plist (Processing.plist) to JSON; content unchanged."
+    ],
+    "notes": "Grammar comment: 'based on the Java grammar (https://github.com/textmate/java.tmbundle)', a TextMate bundle under the same grant.",
+    "display": "Processing"
+  },
+  "promql": {
+    "license": "Apache-2.0",
+    "copyright": [],
+    "repository": "https://github.com/prometheus-community/vscode-promql",
+    "source": "https://github.com/prometheus-community/vscode-promql/blob/343bdff321c3d0901755adacadf81cb62f9d2e2d/syntaxes/promql.tmlanguage.yml",
+    "commit": "343bdff321c3d0901755adacadf81cb62f9d2e2d",
+    "licenseUrl": "https://github.com/prometheus-community/vscode-promql/blob/343bdff321c3d0901755adacadf81cb62f9d2e2d/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/promql.LICENSE",
+    "modifications": [
+      "Converted from YAML (promql.tmlanguage.yml) to JSON; content unchanged."
+    ],
+    "display": "PromQL"
+  },
+  "psl": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2020 Sentry Software"
+    ],
+    "repository": "https://github.com/sentrysoftware/vscode-psl-lang",
+    "source": "https://github.com/sentrysoftware/vscode-psl-lang/blob/e91f18982d8ca49c29ec1b7dc0c0595d7e417f4b/syntaxes/psl.tmLanguage.json",
+    "commit": "e91f18982d8ca49c29ec1b7dc0c0595d7e417f4b",
+    "licenseUrl": "https://github.com/sentrysoftware/vscode-psl-lang/blob/e91f18982d8ca49c29ec1b7dc0c0595d7e417f4b/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/psl.LICENSE",
+    "display": "PSL"
+  },
+  "purebasic": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2024 PureBasic Language Support"
+    ],
+    "repository": "https://github.com/meimingqi222/vscode-pb-lang-support",
+    "source": "https://github.com/meimingqi222/vscode-pb-lang-support/blob/469ce3986a282051af2973b83728f009a58ee6ee/syntaxes/purebasic.tmLanguage.json",
+    "commit": "469ce3986a282051af2973b83728f009a58ee6ee",
+    "licenseUrl": "https://github.com/meimingqi222/vscode-pb-lang-support/blob/469ce3986a282051af2973b83728f009a58ee6ee/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/purebasic.LICENSE",
+    "display": "PureBasic",
+    "aliases": [
+      "pbfasm"
+    ]
+  },
+  "q": {
+    "license": "Apache-2.0",
+    "copyright": [],
+    "repository": "https://github.com/KxSystems/kx-vscode",
+    "source": "https://github.com/KxSystems/kx-vscode/blob/23fde1f39e81aa9c6036fc9d8a4fe5cc56f3fa3c/syntaxes/q.tmLanguage.json",
+    "commit": "23fde1f39e81aa9c6036fc9d8a4fe5cc56f3fa3c",
+    "licenseUrl": "https://github.com/KxSystems/kx-vscode/blob/23fde1f39e81aa9c6036fc9d8a4fe5cc56f3fa3c/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/q.LICENSE",
+    "display": "q"
+  },
+  "qore": {
+    "license": "MIT",
+    "copyright": [],
+    "repository": "https://github.com/qoretechnologies/qore-vscode",
+    "source": "https://github.com/qoretechnologies/qore-vscode/blob/894f6b2dd7ecbb4d5bb9c87811b2b4f27b55ee2c/syntaxes/qore.tmLanguage.json",
+    "commit": "894f6b2dd7ecbb4d5bb9c87811b2b4f27b55ee2c",
+    "licenseUrl": "https://github.com/qoretechnologies/qore-vscode/blob/894f6b2dd7ecbb4d5bb9c87811b2b4f27b55ee2c/LICENSE.txt",
+    "licenseText": "src/textmate/grammars-vendor/licenses/qore.LICENSE",
+    "display": "Qore"
+  },
+  "qsharp": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) Microsoft Corporation."
+    ],
+    "repository": "https://github.com/microsoft/qdk",
+    "source": "https://github.com/microsoft/qdk/blob/d602c2707c447506eb244561d670f31ab9484a79/source/vscode/syntaxes/qsharp.tmLanguage.json",
+    "commit": "d602c2707c447506eb244561d670f31ab9484a79",
+    "licenseUrl": "https://github.com/microsoft/qdk/blob/d602c2707c447506eb244561d670f31ab9484a79/source/vscode/LICENSE.txt",
+    "licenseText": "src/textmate/grammars-vendor/licenses/qsharp.LICENSE",
+    "display": "Q#",
+    "aliases": [
+      "qs"
+    ]
+  },
+  "reason": {
+    "license": "ISC",
+    "copyright": [
+      "Copyright (c) 2019 OCaml Labs"
+    ],
+    "repository": "https://github.com/ocamllabs/vscode-ocaml-platform",
+    "source": "https://github.com/ocamllabs/vscode-ocaml-platform/blob/1513bae609b8411a2e0c0268f73f6d995954ef43/syntaxes/reason.json",
+    "commit": "1513bae609b8411a2e0c0268f73f6d995954ef43",
+    "licenseUrl": "https://github.com/ocamllabs/vscode-ocaml-platform/blob/1513bae609b8411a2e0c0268f73f6d995954ef43/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/reason.LICENSE",
+    "display": "Reason"
+  },
+  "rego": {
+    "license": "Apache-2.0",
+    "copyright": [],
+    "repository": "https://github.com/open-policy-agent/vscode-opa",
+    "source": "https://github.com/open-policy-agent/vscode-opa/blob/103c78bda90d67e2361a79e7ffea8f7ed39ab016/syntaxes/Rego.tmLanguage",
+    "commit": "103c78bda90d67e2361a79e7ffea8f7ed39ab016",
+    "licenseUrl": "https://github.com/open-policy-agent/vscode-opa/blob/103c78bda90d67e2361a79e7ffea8f7ed39ab016/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/rego.LICENSE",
+    "modifications": [
+      "Converted from plist (Rego.tmLanguage) to JSON; content unchanged."
+    ],
+    "display": "Rego"
+  },
+  "renpy": {
+    "license": "MIT",
+    "copyright": [
+      "Original work Copyright (c) 2014 GitHub Inc.",
+      "Modified work Copyright (c) 2016-2018 William Tumeo <tumeowilliam@gmail.com>",
+      "Modified work Copyright (c) 2018 Tom Rothamel <pytom@bishoujo.us>"
+    ],
+    "repository": "https://github.com/renpy/language-renpy",
+    "source": "https://github.com/renpy/language-renpy/blob/3b459241a21c563f364586fa5935a18714e3dcac/grammars/renpy.cson",
+    "commit": "3b459241a21c563f364586fa5935a18714e3dcac",
+    "licenseUrl": "https://github.com/renpy/language-renpy/blob/3b459241a21c563f364586fa5935a18714e3dcac/LICENSE.md",
+    "licenseText": "src/textmate/grammars-vendor/licenses/renpy.LICENSE",
+    "modifications": [
+      "Converted from CSON (renpy.cson) to JSON; content unchanged."
+    ],
+    "notes": "Converted from atom/language-python (MIT, GitHub Inc.), as the licence's 'Original work' line says.",
+    "display": "Ren'Py",
+    "aliases": [
+      "rpy"
+    ]
+  },
+  "robotframework": {
+    "license": "Apache-2.0",
+    "copyright": [],
+    "repository": "https://github.com/robotcodedev/robotcode",
+    "source": "https://github.com/robotcodedev/robotcode/blob/3ca9f86a81c2048ad8d3a253ec94a7624837a311/syntaxes/robotframework.tmLanguage.json",
+    "commit": "3ca9f86a81c2048ad8d3a253ec94a7624837a311",
+    "licenseUrl": "https://github.com/robotcodedev/robotcode/blob/3ca9f86a81c2048ad8d3a253ec94a7624837a311/LICENSE.txt",
+    "licenseText": "src/textmate/grammars-vendor/licenses/robotframework.LICENSE",
+    "display": "Robot Framework",
+    "aliases": [
+      "robot"
+    ]
+  },
+  "smali": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2015 Shane Wilton"
+    ],
+    "repository": "https://github.com/QuinnWilton/sublime-smali",
+    "source": "https://github.com/QuinnWilton/sublime-smali/blob/36add49df8c7d8dde1d5cf0d68c4098183b2714f/smali.JSON-tmLanguage",
+    "commit": "36add49df8c7d8dde1d5cf0d68c4098183b2714f",
+    "licenseUrl": "https://github.com/QuinnWilton/sublime-smali/blob/36add49df8c7d8dde1d5cf0d68c4098183b2714f/LICENSE.md",
+    "licenseText": "src/textmate/grammars-vendor/licenses/smali.LICENSE",
+    "display": "Smali"
+  },
+  "smarty": {
+    "license": "LicenseRef-TextMate-bundle-grant",
+    "copyright": [],
+    "repository": "https://github.com/textmate/php-smarty.tmbundle",
+    "source": "https://github.com/textmate/php-smarty.tmbundle/blob/3888046662241e02f1a7a39eb14bc4844acc082e/Syntaxes/Smarty.plist",
+    "commit": "3888046662241e02f1a7a39eb14bc4844acc082e",
+    "licenseUrl": "https://github.com/textmate/php-smarty.tmbundle/blob/3888046662241e02f1a7a39eb14bc4844acc082e/README.mdown",
+    "licenseText": "src/textmate/grammars-vendor/licenses/smarty.LICENSE",
+    "modifications": [
+      "Converted from plist (Smarty.plist) to JSON; content unchanged."
+    ],
+    "display": "Smarty"
+  },
+  "sml": {
+    "license": "LicenseRef-TextMate-bundle-grant",
+    "copyright": [],
+    "repository": "https://github.com/textmate/standard-ml.tmbundle",
+    "source": "https://github.com/textmate/standard-ml.tmbundle/blob/b52a5ebf528f89f19bead3f92b10f772ccda74aa/Syntaxes/Standard ML.plist",
+    "commit": "b52a5ebf528f89f19bead3f92b10f772ccda74aa",
+    "licenseUrl": "https://github.com/textmate/standard-ml.tmbundle/blob/b52a5ebf528f89f19bead3f92b10f772ccda74aa/README.mdown",
+    "licenseText": "src/textmate/grammars-vendor/licenses/sml.LICENSE",
+    "modifications": [
+      "Converted from plist (Standard ML.plist) to JSON; content unchanged."
+    ],
+    "display": "Standard ML",
+    "aliases": [
+      "smlnj"
+    ]
+  },
+  "solution-file": {
+    "license": "ISC",
+    "copyright": [
+      "Copyright © 2021 Nixinova"
+    ],
+    "repository": "https://github.com/Nixinova/NovaGrammars",
+    "source": "https://github.com/Nixinova/NovaGrammars/blob/c6dfb955f070c5aaf3ca7f6ee8d0b1802c6aed95/grammars/solution.yaml-tmLanguage",
+    "commit": "c6dfb955f070c5aaf3ca7f6ee8d0b1802c6aed95",
+    "licenseUrl": "https://github.com/Nixinova/NovaGrammars/blob/c6dfb955f070c5aaf3ca7f6ee8d0b1802c6aed95/license.md",
+    "licenseText": "src/textmate/grammars-vendor/licenses/solution-file.LICENSE",
+    "modifications": [
+      "Converted from YAML (solution.yaml-tmLanguage) to JSON; content unchanged."
+    ],
+    "display": "Solution file",
+    "aliases": [
+      "sln"
+    ]
+  },
+  "sqf": {
+    "license": "Apache-2.0",
+    "copyright": [
+      "Copyright 2014 Matthew Graham"
+    ],
+    "repository": "https://github.com/JonBons/Sublime-SQF-Language",
+    "source": "https://github.com/JonBons/Sublime-SQF-Language/blob/c861738120bc3b8f6bb780ab02f30269c2815620/SQF.tmLanguage",
+    "commit": "c861738120bc3b8f6bb780ab02f30269c2815620",
+    "licenseUrl": "https://github.com/JonBons/Sublime-SQF-Language/blob/c861738120bc3b8f6bb780ab02f30269c2815620/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/sqf.LICENSE",
+    "modifications": [
+      "Converted from plist (SQF.tmLanguage) to JSON; content unchanged."
+    ],
+    "notes": "Taken at HEAD (c861738, 2026-12-19) rather than Linguist's pin: at that pin the command lists were generated from vlad333000/vscode-sqf (GPL-3.0); since 2026-12 tools/generate_sqf_template.py regenerates them from the HEMTT wiki (github.com/hemtt/wiki, dist branch; that repository states no licence: the grammar takes only command/function names from it, plus 7 legacy command names kept in tools/legacy_commands.txt).",
+    "display": "SQF"
+  },
+  "squirrel": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2017 Mathew Mariani"
+    ],
+    "repository": "https://github.com/mathewmariani/squirrel-language",
+    "source": "https://github.com/mathewmariani/squirrel-language/blob/e3fc608676caad0bc3fd6001dadae90590b697e0/grammars/squirrel.cson",
+    "commit": "e3fc608676caad0bc3fd6001dadae90590b697e0",
+    "licenseUrl": "https://github.com/mathewmariani/squirrel-language/blob/e3fc608676caad0bc3fd6001dadae90590b697e0/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/squirrel.LICENSE",
+    "modifications": [
+      "Converted from CSON (squirrel.cson) to JSON; content unchanged."
+    ],
+    "display": "Squirrel"
+  },
+  "supercollider": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2014-2015 Chris Sattinger"
+    ],
+    "repository": "https://github.com/supercollider/language-supercollider",
+    "source": "https://github.com/supercollider/language-supercollider/blob/1d21ff70c8830610c7fa9ec408f377fc9bce0ba4/grammars/supercollider.cson",
+    "commit": "1d21ff70c8830610c7fa9ec408f377fc9bce0ba4",
+    "licenseUrl": "https://github.com/supercollider/language-supercollider/blob/1d21ff70c8830610c7fa9ec408f377fc9bce0ba4/LICENSE.md",
+    "licenseText": "src/textmate/grammars-vendor/licenses/supercollider.LICENSE",
+    "modifications": [
+      "Converted from CSON (supercollider.cson) to JSON; content unchanged."
+    ],
+    "display": "SuperCollider",
+    "aliases": [
+      "sclang"
+    ]
+  },
+  "t4-cs": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2018 Zachary Becknell"
+    ],
+    "repository": "https://github.com/zbecknell/t4-support",
+    "source": "https://github.com/zbecknell/t4-support/blob/1ce1d9b699d31a1d1d4348eacff49a403fbb883a/syntaxes/t4.tmLanguage.json",
+    "commit": "1ce1d9b699d31a1d1d4348eacff49a403fbb883a",
+    "licenseUrl": "https://github.com/zbecknell/t4-support/blob/1ce1d9b699d31a1d1d4348eacff49a403fbb883a/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/t4-cs.LICENSE",
+    "display": "T4 (C#)",
+    "aliases": [
+      "t4"
+    ]
+  },
+  "tap": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright 2018, Kin Numaru"
+    ],
+    "repository": "https://github.com/numaru/vscode-tap",
+    "source": "https://github.com/numaru/vscode-tap/blob/2c546fa3df90eaf0f49284248d4f80f9f9eec67c/syntaxes/tap.tmLanguage.json",
+    "commit": "2c546fa3df90eaf0f49284248d4f80f9f9eec67c",
+    "licenseUrl": "https://github.com/numaru/vscode-tap/blob/2c546fa3df90eaf0f49284248d4f80f9f9eec67c/LICENSE.txt",
+    "licenseText": "src/textmate/grammars-vendor/licenses/tap.LICENSE",
+    "display": "Tap"
+  },
   "tcl": {
     "license": "LicenseRef-TextMate-bundle-grant",
     "copyright": [],
@@ -56,6 +1288,88 @@
     "licenseUrl": "https://github.com/textmate/tcl.tmbundle/blob/f06f80144c01ff1e3836cef21cbac62f8e1c5df6/README.mdown",
     "licenseText": "src/textmate/grammars-vendor/licenses/tcl.LICENSE",
     "notes": "Converted from the plist to JSON. The TextMate bundles' grant (README.mdown, # License): \"Permission to copy, use, modify, sell and distribute this software is granted. This software is provided \\\"as is\\\" without express or implied warranty, and with no claim as to its suitability for any purpose.\" Replaces Shiki's Tcl grammar (sleutho/tcl, no licence), which derives from this one."
+  },
+  "textile": {
+    "license": "LicenseRef-TextMate-bundle-grant",
+    "copyright": [],
+    "repository": "https://github.com/textmate/textile.tmbundle",
+    "source": "https://github.com/textmate/textile.tmbundle/blob/6951fec27ccefe4245b76fda33987e746b91758a/Syntaxes/Textile.plist",
+    "commit": "6951fec27ccefe4245b76fda33987e746b91758a",
+    "licenseUrl": "https://github.com/textmate/textile.tmbundle/blob/6951fec27ccefe4245b76fda33987e746b91758a/README.mdown",
+    "licenseText": "src/textmate/grammars-vendor/licenses/textile.LICENSE",
+    "modifications": [
+      "Converted from plist (Textile.plist) to JSON; content unchanged."
+    ],
+    "display": "Textile"
+  },
+  "tremor": {
+    "license": "Apache-2.0",
+    "copyright": [
+      "Copyright 2018 Wayfair GmbH"
+    ],
+    "repository": "https://github.com/tremor-rs/tremor-vscode",
+    "source": "https://github.com/tremor-rs/tremor-vscode/blob/14a33ebc71218ef0990f6885b69552b585798a26/syntaxes/tremor.tmLanguage",
+    "commit": "14a33ebc71218ef0990f6885b69552b585798a26",
+    "licenseUrl": "https://github.com/tremor-rs/tremor-vscode/blob/14a33ebc71218ef0990f6885b69552b585798a26/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/tremor.LICENSE",
+    "modifications": [
+      "Converted from plist (tremor.tmLanguage) to JSON; content unchanged."
+    ],
+    "display": "Tremor",
+    "aliases": [
+      "trickle",
+      "troy"
+    ]
+  },
+  "tt2": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2019 Alexey Tabakman"
+    ],
+    "repository": "https://github.com/samosad/vscode-template-toolkit",
+    "source": "https://github.com/samosad/vscode-template-toolkit/blob/69e0de43ddc93f6fbe605aeeeed83d7f5cf97308/syntaxes/TT2.tmLanguage",
+    "commit": "69e0de43ddc93f6fbe605aeeeed83d7f5cf97308",
+    "licenseUrl": "https://github.com/samosad/vscode-template-toolkit/blob/69e0de43ddc93f6fbe605aeeeed83d7f5cf97308/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/tt2.LICENSE",
+    "modifications": [
+      "Converted from plist (TT2.tmLanguage) to JSON; content unchanged."
+    ],
+    "notes": "The repository's HTML+TT2 wrapper (a full copy of an old HTML grammar) is not vendored: TT2.tmLanguage alone scopes the [% %] directives, the text around them stays plain.",
+    "display": "Template Toolkit 2"
+  },
+  "typoscript": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2017 Benjamin Kott"
+    ],
+    "repository": "https://github.com/benjaminkott/vscode-typo3-typoscript",
+    "source": "https://github.com/benjaminkott/vscode-typo3-typoscript/blob/c3410838b8f9595d2e64a01e5d90a1f54dc4255b/syntaxes/typoscript.tmLanguage.json",
+    "commit": "c3410838b8f9595d2e64a01e5d90a1f54dc4255b",
+    "licenseUrl": "https://github.com/benjaminkott/vscode-typo3-typoscript/blob/c3410838b8f9595d2e64a01e5d90a1f54dc4255b/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/typoscript.LICENSE",
+    "display": "TypoScript",
+    "aliases": [
+      "tsconfig"
+    ]
+  },
+  "unrealscript": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) Eliot van Uytfanghe"
+    ],
+    "repository": "https://github.com/EliotVU/UnrealScript-Language-Service",
+    "source": "https://github.com/EliotVU/UnrealScript-Language-Service/blob/51fabf32f35eb80dca220361faed1915979d561e/syntaxes/UnrealScript.YAML-tmLanguage",
+    "commit": "51fabf32f35eb80dca220361faed1915979d561e",
+    "licenseUrl": "https://github.com/EliotVU/UnrealScript-Language-Service/blob/51fabf32f35eb80dca220361faed1915979d561e/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/unrealscript.LICENSE",
+    "modifications": [
+      "Converted from YAML (UnrealScript.YAML-tmLanguage) to JSON; content unchanged."
+    ],
+    "display": "UnrealScript",
+    "aliases": [
+      "uc",
+      "uscript"
+    ]
   },
   "v": {
     "license": "MIT",
@@ -68,5 +1382,71 @@
     "licenseUrl": "https://github.com/vlang/vscode-vlang/blob/cd91c608ea6852ec2f258a3552d27d65f665f470/LICENSE",
     "licenseText": "src/textmate/grammars-vendor/licenses/v.LICENSE",
     "notes": "The file's last MIT revision: the next commit (8cabe29) relicensed the repository to GPL-2.0-only, its README saying existing MIT files keep that licence. Shiki's grammar is a later (GPL) revision of the same file. GitHub Linguist pins this commit."
+  },
+  "velocity": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2015 Seth Benjamin"
+    ],
+    "repository": "https://github.com/animecyc/AtomLanguageVelocity",
+    "source": "https://github.com/animecyc/AtomLanguageVelocity/blob/6eb92de5a24991192192d768241be12337015884/grammars/velocity.cson",
+    "commit": "6eb92de5a24991192192d768241be12337015884",
+    "licenseUrl": "https://github.com/animecyc/AtomLanguageVelocity/blob/6eb92de5a24991192192d768241be12337015884/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/velocity.LICENSE",
+    "modifications": [
+      "Converted from CSON (velocity.cson) to JSON; content unchanged."
+    ],
+    "display": "Velocity"
+  },
+  "warpscript": {
+    "license": "Apache-2.0",
+    "copyright": [],
+    "repository": "https://github.com/senx/VSCode-WarpScriptLanguage",
+    "source": "https://github.com/senx/VSCode-WarpScriptLanguage/blob/133ff0c3f8f18bd28a7a6dbe2811bae7d5521211/syntaxes/warpscript.tmLanguage.json",
+    "commit": "133ff0c3f8f18bd28a7a6dbe2811bae7d5521211",
+    "licenseUrl": "https://github.com/senx/VSCode-WarpScriptLanguage/blob/133ff0c3f8f18bd28a7a6dbe2811bae7d5521211/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/warpscript.LICENSE",
+    "notes": "Includes text.html.javadoc (doc comments): Opal has no such grammar; the include is left out at run time.",
+    "display": "WarpScript"
+  },
+  "wren": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2016 Johann Muszynski"
+    ],
+    "repository": "https://github.com/Nelarius/vscode-wren",
+    "source": "https://github.com/Nelarius/vscode-wren/blob/6a0bab51586ff0c01dda151445fa2208d4488db9/syntaxes/wren.json",
+    "commit": "6a0bab51586ff0c01dda151445fa2208d4488db9",
+    "licenseUrl": "https://github.com/Nelarius/vscode-wren/blob/6a0bab51586ff0c01dda151445fa2208d4488db9/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/wren.LICENSE",
+    "display": "Wren"
+  },
+  "xquery": {
+    "license": "Apache-2.0",
+    "copyright": [],
+    "repository": "https://github.com/wcandillon/language-jsoniq",
+    "source": "https://github.com/wcandillon/language-jsoniq/blob/89a3515410d82ef32995a1d713ece09bd15eb840/grammars/xquery.cson",
+    "commit": "89a3515410d82ef32995a1d713ece09bd15eb840",
+    "licenseUrl": "https://github.com/wcandillon/language-jsoniq/blob/89a3515410d82ef32995a1d713ece09bd15eb840/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/xquery.LICENSE",
+    "modifications": [
+      "Converted from CSON (xquery.cson) to JSON; content unchanged."
+    ],
+    "display": "XQuery"
+  },
+  "yang": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2014 Ján Hajnár"
+    ],
+    "repository": "https://github.com/DzonyKalafut/language-yang",
+    "source": "https://github.com/DzonyKalafut/language-yang/blob/c2d4a701d15e0ea7a1cef4f2fe4396b336504d7c/grammars/yang.cson",
+    "commit": "c2d4a701d15e0ea7a1cef4f2fe4396b336504d7c",
+    "licenseUrl": "https://github.com/DzonyKalafut/language-yang/blob/c2d4a701d15e0ea7a1cef4f2fe4396b336504d7c/LICENSE.md",
+    "licenseText": "src/textmate/grammars-vendor/licenses/yang.LICENSE",
+    "modifications": [
+      "Converted from CSON (yang.cson) to JSON; content unchanged."
+    ],
+    "display": "YANG"
   }
 }

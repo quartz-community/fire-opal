@@ -1,0 +1,9 @@
+# page setup
+page = PAGE
+page.typeNum = 0
+page.10 = TEXT
+page.10.value = Hello World
+page.10.wrap = <h1>|</h1>
+[globalVar = GP:L = 1]
+  page.10.value = Hallo Welt
+[END]

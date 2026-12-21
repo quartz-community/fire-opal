@@ -1,0 +1,3 @@
+=IF(SUM(A1:A10)>100, "High", "Low")
+=VLOOKUP($B2, Sheet2!$A$1:$C$50, 3, FALSE)
+=ROUND(AVERAGE(C2:C9) * 1.05, 2) & " EUR"

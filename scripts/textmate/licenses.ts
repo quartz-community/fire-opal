@@ -5,8 +5,11 @@
 // tm-grammars found no licence; the local grammars' records (the licenses.json of
 // src/textmate/grammars-src/ and grammars-vendor/, see gen-local.ts). One record per grammar module
 // of the manifest, each with its `origin` ("shiki", "opal", "vendor"). Licence texts:
-// scripts/textmate/licence-texts/ (one per licence; NOTICE files of Apache-2.0 grammars in
-// notices/), a vendored grammar's own licence file where it has one. gen-local.ts runs it.
+// scripts/textmate/licence-texts/ (one per licence; NOTICE files of Shiki's Apache-2.0 grammars in
+// notices/), a vendored grammar's own licence file and NOTICE file where it has them
+// (grammars-vendor/licenses/: the licence files printed once per text, those whose terms are the same
+// but for their copyright lines together). The one generator of LICENSE-THIRD-PARTY.md's grammar
+// part. gen-local.ts runs it.
 //   tsx scripts/textmate/licenses.ts
 import fs from "node:fs";
 import path from "node:path";
@@ -69,6 +72,7 @@ const LICENCES: Record<string, { title: string; texts: string[] }> = {
     texts: ["Apache-2.0.txt", "LLVM-exception.txt"],
   },
   "MPL-2.0": { title: "Mozilla Public License 2.0", texts: ["MPL-2.0.txt"] },
+  Unlicense: { title: "The Unlicense", texts: ["Unlicense.txt"] },
   "LicenseRef-TextMate-bundle-grant": {
     title: "The TextMate bundles' licence",
     texts: ["LicenseRef-TextMate-bundle-grant.txt"],
@@ -76,6 +80,19 @@ const LICENCES: Record<string, { title: string; texts: string[] }> = {
 };
 
 const md = (s: string) => s.replace(/</g, "&lt;");
+
+/**
+ * A licence text's terms: from its first "Permission" / "Redistribution" / "TERMS AND CONDITIONS"
+ * on (an Apache-2.0 text up to "END OF TERMS AND CONDITIONS": the appendix is a how-to), letters
+ * only: texts that differ only in their copyright lines have the same terms.
+ */
+function terms(text: string): string {
+  const start = text.search(/Permission|Redistribution|TERMS AND CONDITIONS|In jurisdictions/);
+  let t = start >= 0 ? text.slice(start) : text;
+  const end = t.indexOf("END OF TERMS AND CONDITIONS");
+  if (end >= 0) t = t.slice(0, end);
+  return t.toLowerCase().replace(/[^a-z]+/g, "");
+}
 
 /**
  * A copyright line (tm-grammars takes every line of the licence text that starts like one: not
@@ -108,7 +125,7 @@ The TextMate mode's grammars (\`src/textmate/grammars/\`, in the package \`dist/
     const r = records[id];
     const name = manifest[id]?.display ? `${manifest[id].display} (\`${id}\`)` : `\`${id}\``;
     const src = r.source?.startsWith("http")
-      ? `[${md(r.repository?.replace("https://github.com/", "") ?? "source")}](${r.source})`
+      ? `[${md(r.repository?.replace("https://github.com/", "") ?? "source")}](${/[()]/.test(r.source) ? `<${r.source}>` : r.source})`
       : r.origin === "opal"
         ? "Opal"
         : md(r.source ?? "");
@@ -119,9 +136,14 @@ The TextMate mode's grammars (\`src/textmate/grammars/\`, in the package \`dist/
       ),
       ...(r.attribution ? [r.attribution] : []),
     ]
-      .map(md)
+      .map((l: string) => md(l.replace(/\s+/g, " ")))
       .join("; ");
-    s += `- ${name}: ${src}, ${r.license}${copyright ? `. ${copyright}` : ""}\n`;
+    // (what Opal changed in a vendored grammar, besides converting it to JSON)
+    const changes = (r.modifications ?? []).filter((m: string) => !m.startsWith("Converted from"));
+    const used = r.sibling
+      ? ` Included by ${r.usedBy.map((u: string) => `\`${u}\``).join(", ")}.`
+      : "";
+    s += `- ${name}: ${src}, ${r.license}${copyright ? `. ${copyright}` : ""}.${used}${changes.length ? ` Changed: ${md(changes.join("; "))}` : ""}\n`;
   }
   s += `\n### Licence texts\n\nEach grammar's copyright lines are in the list above; the texts are the licences' own.\n`;
   const used = [...new Set(ids.map((id) => records[id].license as string))].sort();
@@ -135,27 +157,38 @@ The TextMate mode's grammars (\`src/textmate/grammars/\`, in the package \`dist/
     for (const t of texts)
       s += "\n```\n" + fs.readFileSync(path.join(TEXTS, t), "utf8").trimEnd() + "\n```\n";
   }
-  const notices = fs
-    .readdirSync(path.join(TEXTS, "notices"))
-    .filter((f) => f.endsWith(".NOTICE"))
-    .sort();
-  if (notices.length) {
+  // NOTICE files: Shiki's Apache-2.0 grammars' (licence-texts/notices/), vendored grammars' own
+  const notices = new Map<string, string>();
+  for (const f of fs.readdirSync(path.join(TEXTS, "notices")))
+    if (f.endsWith(".NOTICE"))
+      notices.set(f.slice(0, -".NOTICE".length), path.join(TEXTS, "notices", f));
+  for (const id of ids)
+    if (records[id].noticeText) notices.set(id, path.join(root, records[id].noticeText));
+  if (notices.size) {
     s += `\n### NOTICE files\n\nThe NOTICE files of Apache-2.0 grammars' repositories, at the grammars' commits.\n`;
-    for (const f of notices)
+    for (const id of [...notices.keys()].sort())
       s +=
-        `\n#### \`${f.slice(0, -".NOTICE".length)}\`\n\n` +
+        `\n#### \`${id}\`\n\n` +
         "```\n" +
-        fs.readFileSync(path.join(TEXTS, "notices", f), "utf8").trimEnd() +
+        fs.readFileSync(notices.get(id)!, "utf8").trimEnd() +
         "\n```\n";
   }
-  const own = ids.filter((id) => records[id].licenseText);
-  if (own.length) {
-    s += `\n### Vendored grammars' licence files\n\nAs their repositories have them, at the grammars' commits.\n`;
-    for (const id of own)
+  // vendored grammars' licence files: each text once, with the grammars it covers
+  const groups = new Map<string, { text: string; ids: string[] }>();
+  for (const id of ids.filter((i) => records[i].licenseText)) {
+    const text = fs.readFileSync(path.join(root, records[id].licenseText), "utf8");
+    const key = records[id].license + "\n" + terms(text);
+    let g = groups.get(key);
+    if (!g) groups.set(key, (g = { text, ids: [] }));
+    g.ids.push(id);
+  }
+  if (groups.size) {
+    s += `\n### Vendored grammars' licence files\n\nAs their repositories have them, at the grammars' commits; a text whose terms several grammars share (their copyright lines differ: see the list above) is given once, as the first of them has it.\n`;
+    for (const { text, ids: covered } of groups.values())
       s +=
-        `\n#### \`${id}\` (${records[id].repository})\n\n` +
+        `\n#### ${records[covered[0]!].license}: ${covered.map((u) => `\`${u}\``).join(", ")}\n\n` +
         "```\n" +
-        fs.readFileSync(path.join(root, records[id].licenseText), "utf8").trimEnd() +
+        text.trimEnd() +
         "\n```\n";
   }
   fs.writeFileSync(file, s);

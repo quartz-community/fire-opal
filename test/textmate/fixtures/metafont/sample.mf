@@ -1,0 +1,8 @@
+% a simple character
+mode_setup;
+beginchar("A", 10pt#, 12pt#, 0);
+  pickup pencircle scaled 0.4pt;
+  z1 = (0, 0); z2 = (w/2, h); z3 = (w, 0);
+  draw z1--z2--z3;
+endchar;
+end
