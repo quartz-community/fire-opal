@@ -1040,6 +1040,276 @@ function encodeBits(b: Bits | undefined): string {
 }
 
 // ------------------------------------------------------------------------------------------------
+// keyword lists, matched without running the regex
+
+/**
+ * A guard of a keyword list: the character before (`b`) or after (`a`) the word is (`neg`: isn't)
+ * one of a set (ASCII characters as 32 hex digits, the Unicode reading's class for the others, ""
+ * when it has none).
+ */
+type KwGuard = [neg: 0 | 1, bits: string, other: string];
+/**
+ * A regex that is a list of words between guards (`\b(?:if|else|…)\b`, `(?<![-\w])(?:a|b)(?![-\w])`,
+ * an optional literal before them, the words captured or not): the engine takes the word at the
+ * position (the longest run of the characters a guard after them excludes, which the words are
+ * made of: the only end any of them can have there) and looks it up. Alternatives that aren't
+ * such words (`create\s+or\s+alter`) are regexes of their own, run (in order) where they come
+ * before the word found: the first alternative that matches wins, as in the regex.
+ */
+export interface Keywords {
+  /** Literal text before the words; optional (tried first, as a greedy `?`); its group. */
+  pre: string;
+  preOpt: 0 | 1;
+  preCap: number;
+  before: KwGuard[];
+  /**
+   * Each alternative's words (`,`-separated; lower case if case-insensitive: all of them with the
+   * `i` flag, else those `fold` lists), "" for a regex of its own.
+   */
+  alts: string[];
+  fold: number[];
+  /** Those regexes: alternative, source (both readings, the guards after it in it), first characters. */
+  irr: Array<[number, string, string]>;
+  /** 1: case-insensitive (the `i` flag: the Kelvin sign and long s fold too). */
+  ci: 0 | 1;
+  /** The words' group (0: none). */
+  cap: number;
+  after: KwGuard[];
+  /** The guard (in `after`) whose set the words are made of. */
+  run: number;
+  /** The regex's groups. */
+  groups: number;
+}
+
+const hex128 = (bits: Uint8Array) => {
+  let s = "";
+  for (let k = 0; k < 128; k += 4)
+    s += (bits[k]! | (bits[k + 1]! << 1) | (bits[k + 2]! << 2) | (bits[k + 3]! << 3)).toString(16);
+  return s;
+};
+const WORD_BITS = Uint8Array.from({ length: 128 }, (_, k) => (isWordCode(k) ? 1 : 0));
+
+/** Whether a set's Unicode reading matches other characters only by the Kelvin sign and long s (`i`). */
+const onlyKs = (s: SetIR) => !/\\[pPsSWDu]|\[\^|\(\?!|[^\0-\x7f]/.test(s.u);
+
+/** The strings a part of the regex matches (case-insensitive: lower case), if few and plain. */
+function wordsOf(ir: IR, ci: boolean, budget: { left: number }): string[] | undefined {
+  if (--budget.left < 0) return undefined;
+  switch (ir.t) {
+    case "set": {
+      if (ir.other && !(ci && onlyKs(ir))) return undefined;
+      const out = new Set<string>();
+      for (let k = 0; k < 128; k++) {
+        if (!ir.bits[k]) continue;
+        const ch = ascii(k);
+        if (ci && /[A-Za-z]/.test(ch)) {
+          // (a letter stands for both its cases)
+          if (!ir.bits[ch.toLowerCase().charCodeAt(0)] || !ir.bits[ch.toUpperCase().charCodeAt(0)])
+            return undefined;
+          out.add(ch.toLowerCase());
+        } else out.add(ch);
+      }
+      return out.size ? [...out] : undefined;
+    }
+    case "seq": {
+      let acc = [""];
+      for (const x of ir.items) {
+        const w = wordsOf(x, ci, budget);
+        if (!w) return undefined;
+        const next: string[] = [];
+        for (const a of acc) for (const b of w) next.push(a + b);
+        if (next.length > 20000) return undefined;
+        acc = next;
+      }
+      return acc;
+    }
+    case "alt": {
+      const out: string[] = [];
+      for (const a of ir.alts) {
+        const w = wordsOf(a, ci, budget);
+        if (!w) return undefined;
+        out.push(...w);
+      }
+      return out.length > 20000 ? undefined : out;
+    }
+    case "group":
+      return wordsOf(ir.body, ci, budget);
+    case "rep": {
+      if (ir.poss || ir.max > 3) return undefined;
+      const w = wordsOf(ir.body, ci, budget);
+      if (!w) return undefined;
+      let out: string[] = [];
+      let acc = [""];
+      for (let n = 0; n <= ir.max; n++) {
+        if (n >= ir.min) out.push(...acc);
+        if (n < ir.max) acc = acc.flatMap((a) => w.map((b) => a + b));
+        if (out.length + acc.length > 20000) return undefined;
+      }
+      return out;
+    }
+  }
+  return undefined;
+}
+
+/** A guard: `\b` (by the word next to it) or a lookaround of one set. */
+function guardOf(x: IR, behind: boolean): KwGuard | "b" | undefined {
+  if (x.t === "assert" && x.k === "b") return "b";
+  if (x.t === "look" && x.body.t === "seq" && x.body.items.length === 1)
+    return guardOf({ ...x, body: x.body.items[0]! }, behind);
+  if (x.t === "look" && x.behind === behind && x.body.t === "set")
+    return [x.neg ? 1 : 0, hex128(x.body.bits), x.body.other ? x.body.u : ""];
+  if (x.t === "group" && x.body.t !== "seq") return guardOf(x.body, behind);
+  return undefined;
+}
+
+/** Whether a part of the regex has groups, back references or placeholders. */
+function hasGroups(ir: IR): boolean {
+  switch (ir.t) {
+    case "cap":
+    case "atomic":
+    case "bref":
+    case "ph":
+      return true;
+    case "seq":
+      return ir.items.some(hasGroups);
+    case "alt":
+      return ir.alts.some(hasGroups);
+    case "group":
+    case "rep":
+    case "look":
+    case "absent":
+      return hasGroups(ir.body);
+  }
+  return false;
+}
+
+const bitOf = (hex: string, k: number) => (parseInt(hex[k >> 2]!, 16) >> (k & 3)) & 1;
+
+function keywordsOf(
+  ir: IR,
+  ci: boolean,
+  groups: number,
+  map: Map<number, number>,
+): Keywords | undefined {
+  // the regex's items, non-capturing groups of a sequence spliced in
+  const items: IR[] = [];
+  const flat = (x: IR) => {
+    if (x.t === "seq") x.items.forEach(flat);
+    else if (x.t === "group" && x.body.t === "seq") flat(x.body);
+    else items.push(x);
+  };
+  flat(ir);
+  let i = 0;
+  const kw: Keywords = {
+    pre: "",
+    preOpt: 0,
+    preCap: 0,
+    before: [],
+    alts: [],
+    fold: [],
+    irr: [],
+    ci: ci ? 1 : 0,
+    cap: 0,
+    after: [],
+    run: -1,
+    groups,
+  };
+  // a literal before (no letters: case doesn't matter), optional or not, captured or not
+  const literalText = (x: IR): string | undefined => {
+    const t = x.t === "cap" || x.t === "group" ? x.body : x;
+    const lit = literal(t);
+    return lit !== undefined && !/[A-Za-z]/.test(lit) ? lit : undefined;
+  };
+  {
+    const x = items[0];
+    if (x?.t === "rep" && x.min === 0 && x.max === 1 && !x.lazy && !x.poss) {
+      const lit = literalText(x.body);
+      if (lit !== undefined) {
+        kw.pre = lit;
+        kw.preOpt = 1;
+        kw.preCap = x.body.t === "cap" ? x.body.js : 0;
+        i++;
+      }
+    } else if (x && (x.t === "cap" || x.t === "set") && items.length > 1) {
+      const lit = literalText(x);
+      if (lit !== undefined) {
+        kw.pre = lit;
+        kw.preCap = x.t === "cap" ? x.js : 0;
+        i++;
+      }
+    }
+  }
+  const before: Array<KwGuard | "b"> = [];
+  for (let g; i < items.length && (g = guardOf(items[i]!, true)); i++) before.push(g);
+  const wordPart = items[i++];
+  if (!wordPart) return undefined;
+  const afterItems = items.slice(i);
+  const after: Array<KwGuard | "b"> = [];
+  for (const x of afterItems) {
+    const g = guardOf(x, false);
+    if (!g) return undefined;
+    after.push(g);
+  }
+  if (!after.length) return undefined;
+  let body = wordPart;
+  if (body.t === "cap") {
+    kw.cap = body.js;
+    body = body.body;
+  }
+  while (body.t === "group" && body.body.t !== "seq") body = body.body;
+  const W: KwGuard = [1, hex128(WORD_BITS), W_U];
+  // the set the words are made of: the first guard after that excludes characters
+  const runSet = after.find((g) => g === "b" || g[0] === 1)!;
+  if (!runSet) return undefined;
+  const runBits = runSet === "b" ? W[1] : runSet[1];
+  const alternatives = body.t === "alt" ? body.alts : [body];
+  const pure: string[][] = [];
+  const firstWord = (k: number) => k < 128 && isWordCode(k);
+  for (const [n, alt] of alternatives.entries()) {
+    if (hasGroups(alt)) return undefined;
+    // (case-insensitive where every letter is in both cases: lower case, looked up folded)
+    let words = wordsOf(alt, true, { left: 100_000 });
+    if (words && !ci) kw.fold.push(n);
+    if (!words && !ci) {
+      words = wordsOf(alt, false, { left: 100_000 });
+      if (words && words.length > 64 * alternatives.length) words = undefined;
+    }
+    if (
+      words &&
+      words.length &&
+      !words.includes("") &&
+      words.every((w) => [...w].every((ch) => bitOf(runBits, ch.charCodeAt(0)) === 1))
+    ) {
+      pure.push(words);
+      kw.alts.push(words.join(","));
+      continue;
+    }
+    // a regex of its own: the alternative and the guards after it
+    const f = first(alt, false);
+    if (f.nullable || f.bits[129]) return undefined;
+    if (before.includes("b") && f.bits.some((b, k) => b && !firstWord(k))) return undefined;
+    const src = "(?:" + emit(alt, map) + ")" + emit({ t: "seq", items: afterItems }, map);
+    kw.irr.push([n, src, encodeBits(f.bits)]);
+    kw.alts.push("");
+  }
+  if (!pure.length || kw.irr.length > 16) return undefined;
+  const all = pure.flat();
+  // `\b` before / after: by the word next to it
+  for (const g of before) {
+    if (g !== "b") kw.before.push(g);
+    else if (all.every((w) => firstWord(w.charCodeAt(0)))) kw.before.push(W);
+    else return undefined;
+  }
+  for (const g of after) {
+    if (g !== "b") kw.after.push(g);
+    else if (all.every((w) => firstWord(w.charCodeAt(w.length - 1)))) kw.after.push(W);
+    else return undefined;
+  }
+  kw.run = after.indexOf(runSet);
+  return kw;
+}
+
+// ------------------------------------------------------------------------------------------------
 
 export interface JsRegex {
   /** The source (both readings, see above). */
@@ -1059,6 +1329,8 @@ export interface JsRegex {
   lit: string | undefined;
   /** Encoded: the characters a match's second character can be ("" for any). */
   second: string;
+  /** A list of words: matched by looking the word up (see Keywords). */
+  kw: Keywords | undefined;
   /** The regex, with each reading expanded (to check that it compiles). */
   test: string[];
 }
@@ -1113,7 +1385,8 @@ export function translate(src: string, keep: Set<number>, endOf?: Map<number, nu
   }
   ir = possessiveToAtomic(ir);
   const map = new Map<number, number>();
-  number(ir, map);
+  const counter = { n: 0 };
+  number(ir, map, counter);
   const js = emit(ir, map);
   const flags =
     (globalCi ? "i" : "") +
@@ -1143,6 +1416,7 @@ export function translate(src: string, keep: Set<number>, endOf?: Map<number, nu
     req,
     lit: globalCi ? undefined : literal(ir),
     second: encodeBits(secondOf(ir)),
+    kw: flags.replace("i", "") ? undefined : keywordsOf(ir, globalCi, counter.n, map),
     test,
   };
 }

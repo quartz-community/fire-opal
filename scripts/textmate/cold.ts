@@ -60,10 +60,17 @@ if (which === "ours") {
       import(pathToFileURL(path.join(root, "node_modules/shiki/dist/wasm.mjs")).href),
     ),
     langs: [langs],
-    themes: [],
+    // (a real theme: with none, Shiki skips tokenizing)
+    themes: [
+      (
+        await import(
+          pathToFileURL(path.join(root, "node_modules/@shikijs/themes/dist/github-dark.mjs")).href
+        )
+      ).default,
+    ],
   });
   const t1 = performance.now();
-  hl.codeToTokensBase(code, { lang: name, theme: "none", tokenizeTimeLimit: 0 });
+  hl.codeToTokensBase(code, { lang: name, theme: "github-dark", tokenizeTimeLimit: 0 });
   const t2 = performance.now();
   console.log(JSON.stringify({ import: t1 - t0, first: t2 - t1 }));
 }

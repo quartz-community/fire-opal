@@ -96,8 +96,9 @@ function compileGrammar(g: any): { data: any; deps: string[]; failures: string[]
       // a regex that can't be translated never matches (reported)
       t = translate("(?!)", new Set());
     }
+    // (a list of words is looked up: its source isn't needed)
     const row = [
-      t.src,
+      t.kw ? "" : t.src,
       t.flags,
       t.first,
       t.firstAtStart,
@@ -106,6 +107,7 @@ function compileGrammar(g: any): { data: any; deps: string[]; failures: string[]
       t.req,
       t.lit ?? "",
       t.second,
+      t.kw ? JSON.stringify(t.kw) : "",
     ];
     while (row.length > 2 && row[row.length - 1] === "") row.pop();
     const key = JSON.stringify(row);

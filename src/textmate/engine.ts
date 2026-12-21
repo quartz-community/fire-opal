@@ -38,8 +38,84 @@ type RuleRow =
       number?,
     ]
   | readonly [3, readonly Ref[]];
-/** Source, flags, first characters (away from / at a line's start), past spaces, before, characters needed, literal, second characters. */
+/**
+ * Source, flags, first characters (away from / at a line's start), past spaces, before, characters
+ * needed, literal, second characters, a list of words (JSON, see KwSpec: the source is then empty).
+ */
 type RegexRow = readonly string[];
+
+/** A guard of a list of words: the character before / after is (`neg`: isn't) one of a set. */
+type KwGuardRow = [neg: 0 | 1, bits: string, other: string];
+/** A regex that is a list of words between guards (scripts/textmate/onig-to-js.ts's Keywords). */
+interface KwSpec {
+  pre: string;
+  preOpt: 0 | 1;
+  preCap: number;
+  before: KwGuardRow[];
+  alts: string[];
+  fold: number[];
+  irr: Array<[number, string, string]>;
+  ci: 0 | 1;
+  cap: number;
+  after: KwGuardRow[];
+  run: number;
+  groups: number;
+}
+/** A guard, decoded: ASCII characters by bit, others by a class (compiled when first needed). */
+interface KwGuard {
+  neg: boolean;
+  bits: Uint8Array;
+  other: string;
+  flags: string;
+  re: RegExp | undefined;
+}
+interface Kw {
+  spec: KwSpec;
+  before: KwGuard[];
+  after: KwGuard[];
+  run: KwGuard;
+  /** Each word's alternative (the first it is in): as it is, and case-insensitive (lower case). */
+  words: Map<string, number> | undefined;
+  folded: Map<string, number> | undefined;
+  /** The alternatives that are regexes of their own: alternative, regex. */
+  irr: Array<[number, Re]>;
+}
+function kwGuard([neg, bits, other]: KwGuardRow, ci: boolean): KwGuard {
+  const b = new Uint8Array(128);
+  for (let k = 0; k < 128; k++) b[k] = (parseInt(bits[k >> 2]!, 16) >> (k & 3)) & 1;
+  return { neg: neg === 1, bits: b, other, flags: ci ? "iu" : "u", re: undefined };
+}
+/** Whether a code point (-1: none, the text's start or end) is in a guard's set. */
+function inGuard(g: KwGuard, c: number): boolean {
+  if (c < 0) return false;
+  if (c < 128) return g.bits[c] === 1;
+  if (!g.other) return false;
+  g.re ??= new RegExp("^" + g.other + "$", g.flags);
+  return g.re.test(String.fromCodePoint(c));
+}
+function codePointBefore(line: string, p: number): number {
+  if (p <= 0) return -1;
+  const c = line.charCodeAt(p - 1);
+  if (c >= 0xdc00 && c <= 0xdfff && p >= 2) {
+    const h = line.charCodeAt(p - 2);
+    if (h >= 0xd800 && h <= 0xdbff) return (h - 0xd800) * 0x400 + (c - 0xdc00) + 0x10000;
+  }
+  return c;
+}
+const codePointAt = (line: string, p: number): number =>
+  p < line.length ? line.codePointAt(p)! : -1;
+/** Case-insensitive (the `i` and `u` flags): ASCII letters, the Kelvin sign and long s. */
+function foldWord(w: string, ks: boolean): string {
+  let out = "";
+  for (let k = 0; k < w.length; k++) {
+    const c = w.charCodeAt(k);
+    if (c < 128) out += c >= 65 && c <= 90 ? String.fromCharCode(c + 32) : w[k];
+    else if (ks && c === 0x212a) out += "k";
+    else if (ks && c === 0x17f) out += "s";
+    else out += w[k];
+  }
+  return out;
+}
 
 /** A grammar as gen-grammar.ts writes it. */
 export interface GrammarData {
@@ -91,6 +167,8 @@ class Re {
   readonly lit: string | undefined;
   /** The characters a match's second character can be. */
   readonly second: Uint8Array | undefined;
+  /** A list of words, looked up (no regex). */
+  readonly kw: Kw | undefined;
   /** Captures needed (the `d` flag). */
   d = false;
   /** Compiled variants: by Unicode (4), `\G` allowed (2), `\A` allowed (1). */
@@ -105,6 +183,7 @@ class Re {
     req?: string,
     lit?: string,
     second?: string,
+    kw?: string,
   ) {
     this.g = flags.includes("G");
     this.a = flags.includes("A");
@@ -116,6 +195,20 @@ class Re {
     this.req = req ?? "";
     this.lit = lit || undefined;
     this.second = decodeBits(second);
+    if (kw) {
+      const spec: KwSpec = JSON.parse(kw);
+      const ci = spec.ci === 1;
+      const after = spec.after.map((g) => kwGuard(g, ci));
+      this.kw = {
+        spec,
+        before: spec.before.map((g) => kwGuard(g, ci)),
+        after,
+        run: after[spec.run]!,
+        words: undefined,
+        folded: undefined,
+        irr: spec.irr.map(([k, src, first]) => [k, new Re(src, ci ? "i" : "", first, first)]),
+      };
+    }
   }
   get(variant: number): RegExp {
     return (this.v[variant] ??= compile(this, variant));
@@ -225,7 +318,7 @@ function regexOf(g: GrammarData, id: number): Re {
   let re = list[id];
   if (!re) {
     const r = g.regexes[id]!;
-    list[id] = re = new Re(r[0]!, r[1]!, r[2], r[3], r[4], r[5], r[6], r[7], r[8]);
+    list[id] = re = new Re(r[0]!, r[1]!, r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9]);
   }
   return re;
 }
@@ -1017,6 +1110,7 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
       m.indices = [[q, q + re.lit.length]] as unknown as RegExpIndicesArray;
       return m;
     }
+    if (re.kw !== undefined) return kwMatch(re.kw, scan, q);
     const r = re.get((scan.unicode ? 4 : 0) | (re.g && g ? 2 : 0) | (re.a && a ? 1 : 0));
     let text = line;
     let shift = 0;
@@ -1051,6 +1145,107 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
         }
     }
     return m;
+  }
+
+  /** A list of words' match at `q` (as its regex would match it), or null. */
+  function kwMatch(kw: Kw, scan: Scan, q: number): RegExpExecArray | null {
+    const line = scan.line;
+    const spec = kw.spec;
+    for (let pass = 0; pass < 2; pass++) {
+      let p = q;
+      if (spec.pre) {
+        if (pass === 0) {
+          if (!line.startsWith(spec.pre, q)) continue;
+          p += spec.pre.length;
+        } else if (!spec.preOpt) return null;
+      } else if (pass === 1) return null;
+      const prev = codePointBefore(line, p);
+      let ok = true;
+      for (let k = 0; k < kw.before.length; k++) {
+        const g = kw.before[k]!;
+        if (inGuard(g, prev) === g.neg) {
+          ok = false;
+          break;
+        }
+      }
+      if (!ok) continue;
+      // the word: the run of the characters the guard after excludes
+      let e = p;
+      let ascii = true;
+      const run = kw.run;
+      for (;;) {
+        if (e >= line.length) break;
+        const c = line.charCodeAt(e);
+        if (c < 128) {
+          if (run.bits[c] !== 1) break;
+          e++;
+        } else {
+          const cp = line.codePointAt(e)!;
+          if (!inGuard(run, cp)) break;
+          ascii = false;
+          e += cp > 0xffff ? 2 : 1;
+        }
+      }
+      let alt = Infinity;
+      if (e > p) {
+        const next = codePointAt(line, e);
+        for (let k = 0; k < kw.after.length; k++) {
+          const g = kw.after[k]!;
+          if (inGuard(g, next) === g.neg) {
+            ok = false;
+            break;
+          }
+        }
+        if (ok) {
+          if (kw.words === undefined) {
+            kw.words = new Map();
+            kw.folded = new Map();
+            const fold = new Set(spec.fold);
+            for (let k = 0; k < spec.alts.length; k++) {
+              if (!spec.alts[k]) continue;
+              const map = spec.ci || fold.has(k) ? kw.folded : kw.words;
+              for (const w of spec.alts[k]!.split(",")) if (!map.has(w)) map.set(w, k);
+            }
+          }
+          const word = line.slice(p, e);
+          alt = kw.words.get(word) ?? Infinity;
+          if (kw.folded!.size) {
+            const f = kw.folded!.get(ascii ? word.toLowerCase() : foldWord(word, spec.ci === 1));
+            if (f !== undefined && f < alt) alt = f;
+          }
+        }
+      }
+      // an alternative before it that is a regex of its own
+      for (let k = 0; k < kw.irr.length; k++) {
+        const [n, re] = kw.irr[k]!;
+        if (n > alt) break;
+        const c = p < line.length ? line.charCodeAt(p) : -1;
+        if (re.first !== undefined && re.first[c < 0 ? END : c < 128 ? c : OTHER] !== 1) continue;
+        const r = exec(re, scan, p, false, false);
+        if (r) {
+          e = r.index + r[0].length;
+          alt = n;
+          break;
+        }
+      }
+      if (alt === Infinity) continue;
+      const m = new Array(spec.groups + 1) as unknown as RegExpExecArray;
+      const idx = new Array(spec.groups + 1) as unknown as RegExpIndicesArray;
+      m[0] = line.slice(q, e);
+      idx[0] = [q, e];
+      if (spec.preCap && p > q) {
+        m[spec.preCap] = spec.pre;
+        idx[spec.preCap] = [q, p];
+      }
+      if (spec.cap) {
+        m[spec.cap] = line.slice(p, e);
+        idx[spec.cap] = [p, e];
+      }
+      m.index = q;
+      m.indices = idx;
+      return m;
+    }
+    return null;
   }
 
   /** A match's captures (vscode-textmate's handleCaptures): scopes, nested by range; patterns retokenize. */
@@ -1128,7 +1323,7 @@ function isLowSurrogateAt(line: string, q: number): boolean {
 export function precompile(g: GrammarData): void {
   for (let id = 0; id < g.regexes.length; id++) {
     const re = regexOf(g, id);
-    if (re.lit !== undefined) continue;
+    if (re.lit !== undefined || re.kw !== undefined) continue;
     const r = re.get(0);
     // (V8 compiles a regex when it first runs)
     r.lastIndex = 0;
