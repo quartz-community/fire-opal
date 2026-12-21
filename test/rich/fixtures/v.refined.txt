@@ -1,0 +1,70 @@
+	Base
+    Base:class-name
+	name  string = 'app' @[json: 'name']
+    name:property
+	items []Item
+    items:property  Item:class-name
+	limit ?int
+    limit:property
+	cb    fn (mut Config, int) bool = unsafe { nil }
+    cb:property  Config:class-name
+	red
+    red:property
+	green = 2
+    green:property
+	draw(mut c Canvas, scale f32)
+    c:parameter  Canvas:class-name  scale:parameter
+	label string
+    label:property
+type Expr = Add | Num | Neg
+    Add:class-name  Num:class-name  Neg:class-name
+fn (mut c Config) add[T](item T, opts ?Opts) !Item {
+    c:parameter  Config:class-name  add:function  T:class-name  item:parameter  T:class-name  opts:parameter  Opts:class-name  Item:class-name
+	if c.items.len >= max_items {
+    c:parameter  items:property-access  len:property-access
+		return error('full: ${c.name}')
+    name:property-access
+	new_item := Item{
+    Item:class-name
+		id:   c.items.len
+    id:property  c:parameter  items:property-access  len:property-access
+		name: item.str()
+    name:property  item:parameter
+	c.items << new_item
+    c:parameter  items:property-access
+	res := match item {
+    item:parameter
+		Add { item.left }
+    item:parameter  left:property-access
+fn summarize(cfg Config, mut b strings.Builder) map[string]int {
+    cfg:parameter  Config:class-name  b:parameter  Builder:class-name
+	for i, it in cfg.items {
+    cfg:parameter  items:property-access
+		counts[it.name] += i
+    name:property-access
+		b.write_string(it.name)
+    b:parameter  name:property-access
+	check := fn [cfg] (n int) bool { return n < cfg.items.len }
+    cfg:parameter  n:parameter  n:parameter  cfg:parameter  items:property-access  len:property-access
+	if check(3) && cfg.limit != none {
+    cfg:parameter  limit:property-access
+		b.write_string('limited')
+    b:parameter
+	nums := []int{len: 3, init: index * 2}
+    len:property  init:property
+	color := Color.red
+    red:property-access
+	shape := Shape(Square{side: 2})
+    Square:class-name  side:property
+	if shape is Square {
+    Square:class-name
+		println(shape.side)
+    side:property-access
+	n := Expr(Num{}) as Num
+    Num:class-name  Num:class-name
+	mut cfg := &Config{name: 'demo'}
+    Config:class-name  name:property
+	cfg.add[string]('x', none) or { panic(err) }
+    add:property-access
+	println(text.len)
+    len:property-access

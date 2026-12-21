@@ -30,6 +30,7 @@ import { rust } from "./rust";
 import { scala } from "./scala";
 import { sql } from "./sql";
 import { swift } from "./swift";
+import { v } from "./v";
 import { zig } from "./zig";
 
 export const REFINERS: Record<string, Refiner> = {
@@ -74,4 +75,5 @@ export const REFINERS: Record<string, Refiner> = {
   vala,
   zig,
   odin,
+  v,
 };

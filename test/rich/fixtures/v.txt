@@ -1,0 +1,78 @@
+module main
+
+import os
+import strings { Builder }
+
+@[heap]
+pub struct Config {
+	Base
+pub mut:
+	name  string = 'app' @[json: 'name']
+	items []Item
+	limit ?int
+	cb    fn (mut Config, int) bool = unsafe { nil }
+}
+
+pub enum Color {
+	red
+	green = 2
+}
+
+interface Shape {
+	area() f64
+	draw(mut c Canvas, scale f32)
+mut:
+	label string
+}
+
+type Expr = Add | Num | Neg
+
+const max_items = 10
+
+fn (mut c Config) add[T](item T, opts ?Opts) !Item {
+	if c.items.len >= max_items {
+		return error('full: ${c.name}')
+	}
+	new_item := Item{
+		id:   c.items.len
+		name: item.str()
+	}
+	c.items << new_item
+	res := match item {
+		Add { item.left }
+		Num { 0 }
+		else { -1 }
+	}
+	println(res)
+	return new_item
+}
+
+fn summarize(cfg Config, mut b strings.Builder) map[string]int {
+	mut counts := map[string]int{}
+	for i, it in cfg.items {
+		counts[it.name] += i
+		b.write_string(it.name)
+	}
+	check := fn [cfg] (n int) bool { return n < cfg.items.len }
+	if check(3) && cfg.limit != none {
+		b.write_string('limited')
+	}
+	nums := []int{len: 3, init: index * 2}
+	color := Color.red
+	shape := Shape(Square{side: 2})
+	if shape is Square {
+		println(shape.side)
+	}
+	n := Expr(Num{}) as Num
+	_ = nums
+	_ = color
+	_ = n
+	return counts
+}
+
+fn main() {
+	mut cfg := &Config{name: 'demo'}
+	cfg.add[string]('x', none) or { panic(err) }
+	text := os.read_file('a.txt') or { '' }
+	println(text.len)
+}
