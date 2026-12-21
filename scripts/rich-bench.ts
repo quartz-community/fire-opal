@@ -68,6 +68,7 @@ export const RICH_LANGUAGES = [
   "d",
   "crystal",
   "gdscript",
+  "perl",
 ];
 
 /** The files a language's block is made of: JSX and TSX also take JavaScript's and TypeScript's. */

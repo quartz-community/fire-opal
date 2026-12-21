@@ -21,6 +21,7 @@ import { kotlin } from "./kotlin";
 import { lua } from "./lua";
 import { nix } from "./nix";
 import { ocaml } from "./ml";
+import { perl } from "./perl";
 import { php } from "./php";
 import { powershell } from "./powershell";
 import { python } from "./python";
@@ -72,4 +73,5 @@ export const REFINERS: Record<string, Refiner> = {
   solidity,
   vala,
   gdscript,
+  perl,
 };

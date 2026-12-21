@@ -1,0 +1,38 @@
+package My::Counter;
+    My:class-name  Counter:class-name
+    my $self = bless { count => 0, name => $args{name} // 'anon' }, $class;
+    bless:function
+    $self->init(%args);
+    init:function
+    my $self = shift;
+    shift:function
+    croak "counter overflow" if $self->{count} >= MAX;
+    croak:function
+    printf $fh "%s: %d\n", $self->{name}, $self->{count};
+    printf:function
+    my @keys = sort { $a cmp $b } keys %$self;
+    sort:function  keys:function
+    push @keys, scalar localtime;
+    push:function  scalar:function  localtime:function
+    return join(", ", map { uc } @keys);
+    join:function  map:function
+package main;
+    main:class-name
+my $c = My::Counter->new(name => 'clicks');
+    My:class-name  Counter:class-name  new:function
+$c->increment->increment;
+    increment:function  increment:function
+my $text = $c->report(\*STDOUT);
+    report:function
+warn sprintf("%d keys\n", scalar split /, /, $text);
+    warn:function  sprintf:function  scalar:function  split:function
+open(my $out, '>', 'report.txt') or die "Cannot open: $!";
+    open:function
+close $out;
+    close:function
+    chomp $line;
+    chomp:function
+    next LINE unless length $line;
+    length:function
+    process_line($line);
+    process_line:function
