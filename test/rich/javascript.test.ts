@@ -25,6 +25,8 @@ const SCOPE_PIECES = [
   " : ",
   "f(a => ",
   "function* (a) { ",
+  "function a() {} ",
+  "const a = () => ",
   "class a { m(b) { ",
   "x = a; ",
   "\n",
@@ -153,7 +155,7 @@ describe("TypeScript refinements", () => {
     );
     expect(ts("o = { k: a, ...b }")).toEqual(["k:property"]);
     // (nor JSX Prism takes for code: `a={b}`)
-    expect(ts("o = { a }; p={b}")).toEqual(["a:property"]);
+    expect(ts("o = { a }; p={b}; q = 1+{c}")).toEqual(["a:property"]);
   });
   it("TSX: capitalised member names", () => {
     expect(refined("tsx", "const o = { Plugins: [], Fragment, Ab }")).toEqual([
@@ -374,6 +376,47 @@ describe("parameter uses", () => {
   });
 });
 
+describe("function references", () => {
+  const fns = (language: string, code: string) =>
+    refined(language, code).filter((r) => r.endsWith(":function"));
+  it("a declared function's or function-valued constant's name as a value", () => {
+    expect(fns("typescript", "function go(x) {} xs.map(go); export default go")).toEqual([
+      "go:function",
+      "go:function",
+    ]);
+    expect(
+      fns("javascript", "const f = x => x, g = function () {}; h(f, g); let k = 1; h(k)"),
+    ).toEqual(["f:function", "g:function"]);
+    expect(
+      fns("typescript", "const f = (a: T): U => a; [f]; async function* gen() {} gen"),
+    ).toEqual(["f:function", "f:function", "gen:function"]);
+    // a nested function's name: to the end of its block
+    expect(fns("typescript", "function k() { function inner() {} inner } inner")).toEqual([
+      "inner:function",
+    ]);
+  });
+  it("leaves alone: expressions' names, hoisted uses, shadowed names, members and keys", () => {
+    expect(fns("javascript", "x = function y() {}; y; (function z() {}); z")).toEqual([]);
+    expect(fns("typescript", "go; function go() {}")).toEqual([]);
+    expect(
+      fns(
+        "typescript",
+        "function go() {} function a(go) { go } function b() { const go = 1; go } function c() { for (const go of x) go }",
+      ),
+    ).toEqual([]);
+    expect(
+      fns("typescript", "function go() {} o.go; o = { go: 1 }; go: for (;;) { break go }"),
+    ).toEqual([]);
+    expect(fns("typescript", "function f(go) { function go() {} go }")).toEqual([]);
+    // (a function called at once, or bound)
+    expect(
+      fns("javascript", "const a = function () {}(), b = function () {}.bind(o); h(a, b)"),
+    ).toEqual([]);
+    // (a typed constant: TypeScript goes by its type)
+    expect(fns("typescript", "const C: Component = () => 1; C.css = s; h(C)")).toEqual([]);
+  });
+});
+
 describe("rich tokens: linear time", () => {
   const cases = {
     "nested parentheses": "(a: (b: (c, ",
@@ -386,6 +429,7 @@ describe("rich tokens: linear time", () => {
     "property access": "a.b?.c.",
     "parameter uses": "function f(a: T) { return a + ",
     closures: "(a) => { (b) => { a + b; ",
+    functions: "function f() {} { const g = () => f; ",
   };
   richGrowth("typescript", cases);
   richGrowth("tsx", { ...cases, jsx: "<A b={(c: D) => e.f} /> " });
@@ -395,6 +439,7 @@ describe("rich tokens: linear time", () => {
     "nested functions": "function f(a) { a; ",
     "concise bodies": "a => b => a + b, ",
     shadows: "function f(a) { { let a = a; ",
+    functions: "function f() {} { const g = () => f; ",
     // (unclosed `${` nest, and Prism's templates grow with their nesting: closed ones here)
     "template strings": "function f(a) { (b) => `${a} ${b}` + ",
   });

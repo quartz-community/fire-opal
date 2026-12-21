@@ -166,6 +166,8 @@ const language: OracleLanguage = {
     "class as value",
     "function decl",
     "call",
+    // a function's name as a value (`xs.map(f)`), not called
+    "function ref",
     "property decl",
     "property use",
     "parameter decl",
