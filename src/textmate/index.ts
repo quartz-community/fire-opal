@@ -4,8 +4,10 @@
 import type { Element, ElementContent } from "hast";
 import { grammarFor, tokenizerFor } from "../languages";
 import { Emitter, type ScopedToken, type Scoper } from "./emit";
+import { bash } from "./bash";
 import { javascript } from "./javascript";
 import { go } from "./go";
+import { php } from "./php";
 import { python } from "./python";
 import { java } from "./java";
 import { csharp } from "./csharp";
@@ -20,7 +22,9 @@ import { c } from "./c";
 import { cpp } from "./cpp";
 import { rust } from "./rust";
 import { swift } from "./swift";
-import { segments } from "./segments";
+import { segments, TOKEN } from "./segments";
+import { ruby } from "./ruby";
+import { sql } from "./sql";
 import { Theme, type Style, type TextmateTheme } from "./theme";
 
 export { type ScopedToken } from "./emit";
@@ -31,6 +35,12 @@ export { Theme, type Style, type TextmateTheme, type ThemeRule, FontStyle } from
  * from the text around it): no rich tokens needed.
  */
 type TextScoper = (code: string, out: Emitter) => void;
+
+/** A scoper that only reads its segments' text, run on the code's text as one segment. */
+const fromText =
+  (scoper: Scoper): TextScoper =>
+  (code, out) =>
+    scoper([{ kind: TOKEN, text: code, type: "", cls: "", outer: "" }], out);
 
 const SCOPERS: Record<string, { root: string; scoper?: Scoper; text?: TextScoper }> = {
   javascript: { root: "source.js", scoper: javascript },
@@ -51,6 +61,10 @@ const SCOPERS: Record<string, { root: string; scoper?: Scoper; text?: TextScoper
   cpp: { root: "source.cpp", scoper: cpp },
   rust: { root: "source.rust", scoper: rust },
   swift: { root: "source.swift", scoper: swift },
+  php: { root: "source.php", text: fromText(php) },
+  ruby: { root: "source.ruby", text: fromText(ruby) },
+  bash: { root: "source.shell", text: fromText(bash) },
+  sql: { root: "source.sql", text: fromText(sql) },
 };
 
 /** Fence names (aliases included) to the scoper's language. */
@@ -89,6 +103,15 @@ const NAMES: Record<string, string> = {
   rust: "rust",
   rs: "rust",
   swift: "swift",
+  php: "php",
+  ruby: "ruby",
+  rb: "ruby",
+  bash: "bash",
+  sh: "bash",
+  shell: "bash",
+  zsh: "bash",
+  shellscript: "bash",
+  sql: "sql",
 };
 
 /** Languages with TextMate scopes, by any fence name. */
