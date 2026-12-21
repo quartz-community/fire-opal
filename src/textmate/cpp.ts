@@ -344,8 +344,7 @@ export const cpp: Scoper = (segs, out) => {
       s.type !== "function" &&
       s.type !== "class-name" &&
       nx?.text === "<" &&
-      ni === i + 1 &&
-      m !== K.AngleDef
+      ni === i + 1
     ) {
       const close = templateAhead(ni);
       if (close >= 0) {
