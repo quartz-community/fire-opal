@@ -370,6 +370,8 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
   let pendingClass = -1;
   /** The statement is directly in a class body. */
   let inClassBody = false;
+  /** A class body on its header's line (`class A: x = 1; y = 2`). */
+  let inlineClass = false;
   /** The statement's first unit. */
   let first = 0;
 
@@ -433,8 +435,10 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
           pendingClass = -1;
         }
       }
+      if (line) inlineClass = false;
       inClassBody =
-        column >= 0 && classes.length > 0 && classes[classes.length - 1]!.body === column;
+        inlineClass ||
+        (column >= 0 && classes.length > 0 && classes[classes.length - 1]!.body === column);
       if (isKeyword(u, "class") && column >= 0) pendingClass = column;
       if (isKeyword(u, "import") || isKeyword(u, "from")) importing = true;
       if (isKeyword(u, "global") || isKeyword(u, "nonlocal") || isKeyword(u, "case"))
@@ -665,6 +669,11 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
         owner = owners;
         recording = closure;
         for (const name of header.names) bind(name, true, owner);
+        if (header.cls && next !== undefined && !next.nl) {
+          // the body on the header's line: a statement in it
+          inlineClass = inClassBody = simple = true;
+          first = i + 1;
+        }
         header = undefined;
         pending.length = 0;
       } else if (f.role === Role.Params && f.state === 1) f.type = Type.Param;

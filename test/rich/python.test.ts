@@ -159,6 +159,14 @@ describe("Python refinements", () => {
     ]);
     // the class body ends with its indentation
     expect(py("class A:\n    x = 1\ny = 2\n")).toEqual(["x:property"]);
+    // a body on the header's line
+    expect(py("class A: x = 1; y: T = 2\nz = 3\nclass B:e= f(k)\nw = 1")).toEqual([
+      "x:property",
+      "y:property",
+      "T:class-name",
+      "e:property",
+      "f:function",
+    ]);
   });
   it("a soft keyword before a `.` is a module's name", () => {
     expect(py("class A(case.TestCase):\n    pass\nexcept match.Skip as e: pass")).toEqual([
