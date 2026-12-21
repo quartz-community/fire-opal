@@ -1,13 +1,17 @@
 // Dev-only: Oniguruma regexes (as vscode-oniguruma, and so Shiki, compiles them: Unicode, all groups
 // numbered) translated into JavaScript regexes for src/textmate/engine.ts, with what the engine needs
 // to know about each: where a match can start (the character there, past spaces, the one before,
-// the second one), which characters every match has, whether it is plain text. Parsing is
+// the second one), which characters every match has, whether it is plain text or a list of words
+// (looked up, see Keywords), the tests of one character it starts with (the engine's, see leadOf),
+// how far before its start it can look. Parsing is
 // oniguruma-parser's (the parser of oniguruma-to-es, Shiki's JavaScript engine), so every
 // Oniguruma construct is read as Oniguruma reads it; the translation is this file's.
 //
-// Each regex comes in two readings, merged into one source: for a line of ASCII text (classes as the
-// ASCII characters they match, no `u` flag: the fast common case) and for any other line (the `u`
-// flag, Unicode's properties). Where they differ the source has `\uE000 ascii \uE001 unicode
+// Each regex comes in two readings, merged into one source: for ASCII text (classes as the ASCII
+// characters they match, no `u` flag: the fast common case) and for any other (the `u` flag,
+// Unicode's properties). A regex case-insensitive throughout has its letters' cases spelled out
+// (`[aA]`, the Kelvin sign and long s with `k` and `s`) where that reads as the `i` flag does,
+// checked class by class: V8 compiles case-insensitive regexes several times slower. Where they differ the source has `\uE000 ascii \uE001 unicode
 // \uE002`, or for a common pair one character from U+E005 (READINGS); the engine picks one side
 // when it compiles the regex. `\G` and `\A` are U+E003 and U+E004 (the engine compiles a variant
 // where each can match and one where it can't). An end or while regex's back references to its
