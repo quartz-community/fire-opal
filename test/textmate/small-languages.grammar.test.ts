@@ -36,7 +36,7 @@ describe("roboconf grammar: scopes", () => {
     expect(leaf(code, "import")).toBe("keyword.control.import" + S);
     expect(leaf(code, "facet")).toBe("storage.type.facet" + S);
     expect(leaf(code, "deployable")).toBe("entity.name.type.facet" + S);
-    expect(leaf(code, "installer")).toBe("variable.other.property" + S);
+    expect(leaf(code, "installer")).toBe("support.type.property-name" + S);
     expect(leaf(code, "Tomcat")).toBe("entity.name.type.component" + S);
     expect(leaf(code, "8080")).toBe("string.unquoted.value" + S);
     expect(leaf(code, "(optional)", 0, false)).toBe("storage.modifier.optional" + S);

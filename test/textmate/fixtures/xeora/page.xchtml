@@ -1,0 +1,15 @@
+<!-- Test text written for Opal (MIT): a Xeora template. -->
+<div class="page">
+    <h1>$=Title$</h1>
+    <p>Welcome back, $^UserName$! You have $#MessageCount$ messages.</p>
+    $C:MenuItems:{!NOCACHE
+        <li><a href="$F:Site?Links.Build,=Page|~Section$">$C:ItemTitle$</a></li>
+    }:MenuItems:{
+        <li>No items</li>
+    }:MenuItems$
+    $C#1[MenuItems]:Badge$
+    $T:footer$
+    $XF:{Site?Stats.Visits,@-Request.Path}:XF$
+    <small>Rendered in $PageRenderDuration$ ms</small>
+    $DomainContents$
+</div>

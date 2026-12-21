@@ -78,7 +78,7 @@
       "match": "([\\w.-]+)[ \\t]*(:)",
       "captures": {
         "1": {
-          "name": "variable.other.property.roboconf"
+          "name": "support.type.property-name.roboconf"
         },
         "2": {
           "name": "punctuation.separator.key-value.roboconf"

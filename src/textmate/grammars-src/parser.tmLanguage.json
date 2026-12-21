@@ -1,0 +1,500 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "parser",
+  "displayName": "Parser3",
+  "scopeName": "text.html.parser",
+  "embeddedLangs": ["html"],
+  "comment": "Opal's own grammar for Parser3 (MIT, Opal contributors), over HTML (text.html.basic): # comment lines, ^rem{} comments, method definitions (@name[params][locals], @GET_/@SET_ properties), @CLASS/@BASE/@USE/@OPTIONS directives, $variables with their fields ($a.b, $MAIN:x, $.key) and assignments, ^method calls ($obj.method, ^Class::method, built-in classes) with their (expression), [parameters] and {code} arguments, operators (^if, ^switch, ^case, ^for, ^while, ^eval, ^try, ^throw, …), ^-escapes (^$, ^;, ^#20, …), and in expressions: numbers, strings, true/false, operators and their words (eq, ne, lt, gt, le, ge, is, def, in, -f, -d). Parser code also reaches into HTML attribute values and text by injection. Written from the Parser3 documentation (https://www.parser.ru/en/docs/lang/, https://www.parser.ru/en/docs/lang/?id=operators) and Opal's Prism-based grammar (src/languages/parser.ts).",
+  "patterns": [
+    {
+      "include": "text.html.basic"
+    }
+  ],
+  "injections": {
+    "L:text.html.parser - (comment | source.css | source.js | string | meta.tag | meta.expression.parser)": {
+      "patterns": [
+        {
+          "include": "#comment"
+        }
+      ]
+    },
+    "L:text.html.parser - (comment.line.number-sign.parser | comment.block.rem.parser)": {
+      "patterns": [
+        {
+          "include": "#rem"
+        },
+        {
+          "include": "#definition"
+        },
+        {
+          "include": "#directive"
+        },
+        {
+          "include": "#escape"
+        },
+        {
+          "include": "#keyword"
+        },
+        {
+          "include": "#call"
+        },
+        {
+          "include": "#variable"
+        }
+      ]
+    }
+  },
+  "repository": {
+    "comment": {
+      "match": "(?:^|(?<=\\s))(#).*$",
+      "name": "comment.line.number-sign.parser",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.parser"
+        }
+      }
+    },
+    "rem": {
+      "begin": "(\\^)(rem)(\\{)",
+      "end": "\\}",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.call.parser"
+        },
+        "2": {
+          "name": "keyword.other.rem.parser"
+        },
+        "3": {
+          "name": "punctuation.definition.comment.begin.parser"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.end.parser"
+        }
+      },
+      "name": "comment.block.rem.parser",
+      "patterns": [
+        {
+          "include": "#rem-braces"
+        }
+      ]
+    },
+    "rem-braces": {
+      "begin": "\\{",
+      "end": "\\}",
+      "patterns": [
+        {
+          "include": "#rem-braces"
+        }
+      ]
+    },
+    "definition": {
+      "match": "^(@)(?:(GET_|SET_)|(?=[\\w-]+\\[))([\\w-]+)(?:(\\[)([^\\]\\r\\n]*)(\\]))?(?:(\\[)([^\\]\\r\\n]*)(\\]))?",
+      "name": "meta.function.parser",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.method.parser"
+        },
+        "2": {
+          "name": "storage.modifier.accessor.parser"
+        },
+        "3": {
+          "name": "entity.name.function.parser"
+        },
+        "4": {
+          "name": "punctuation.definition.parameters.begin.parser"
+        },
+        "5": {
+          "patterns": [
+            {
+              "match": "[\\w-]+",
+              "name": "variable.parameter.parser"
+            },
+            {
+              "match": ";",
+              "name": "punctuation.separator.parameter.parser"
+            }
+          ]
+        },
+        "6": {
+          "name": "punctuation.definition.parameters.end.parser"
+        },
+        "7": {
+          "name": "punctuation.definition.locals.begin.parser"
+        },
+        "8": {
+          "patterns": [
+            {
+              "match": "[\\w-]+",
+              "name": "variable.other.local.parser"
+            },
+            {
+              "match": ";",
+              "name": "punctuation.separator.parser"
+            }
+          ]
+        },
+        "9": {
+          "name": "punctuation.definition.locals.end.parser"
+        }
+      }
+    },
+    "directive": {
+      "match": "^(@)(BASE|CLASS|OPTIONS|USE|GET_DEFAULT|SET_DEFAULT|GET|SET)\\b",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.directive.parser"
+        },
+        "2": {
+          "name": "keyword.other.directive.parser"
+        }
+      }
+    },
+    "escape": {
+      "match": "(?i)\\^(?:[$^;@()\\[\\]{}\\\"':]|#[\\da-f]{2})",
+      "name": "constant.character.escape.parser"
+    },
+    "keyword": {
+      "begin": "(\\^)(apply\\-taint|continue|connect|process|untaint|return|switch|break|cache|sleep|taint|throw|while|case|eval|def|for|rem|try|use|if)(?![\\w.:-])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.call.parser"
+        },
+        "2": {
+          "name": "keyword.control.parser"
+        }
+      },
+      "end": "(?![\\[({])(?!(?<=[\\])}])(?:\\.|::?)[\\w-])",
+      "name": "meta.function-call.parser",
+      "patterns": [
+        {
+          "match": "(?<=[\\])}])(\\.|::?)([\\w-]+)",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.parser"
+            },
+            "2": {
+              "name": "entity.name.function.parser"
+            }
+          }
+        },
+        {
+          "include": "#paren-args"
+        },
+        {
+          "include": "#bracket-args"
+        },
+        {
+          "include": "#brace-args"
+        }
+      ]
+    },
+    "call": {
+      "begin": "(\\^)(?:(reflection|hashfile|response|console|request|cookie|double|memory|status|string|array|image|regex|table|xnode|bool|curl|date|file|form|hash|inet|json|mail|math|void|xdoc|env|int)(?=::?|\\.)|([\\w-]+)(?=\\.|::?)|([\\w-]+))((?:(?:\\.|::?)[\\w-]+)*)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.call.parser"
+        },
+        "2": {
+          "name": "support.class.parser"
+        },
+        "3": {
+          "name": "variable.other.object.parser"
+        },
+        "4": {
+          "name": "entity.name.function.parser"
+        },
+        "5": {
+          "patterns": [
+            {
+              "match": "\\.|::?",
+              "name": "punctuation.accessor.parser"
+            },
+            {
+              "match": "[\\w-]+",
+              "name": "entity.name.function.parser"
+            }
+          ]
+        }
+      },
+      "end": "(?![\\[({])(?!(?<=[\\])}])(?:\\.|::?)[\\w-])",
+      "name": "meta.function-call.parser",
+      "patterns": [
+        {
+          "match": "(?<=[\\])}])(\\.|::?)([\\w-]+)",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.parser"
+            },
+            "2": {
+              "name": "entity.name.function.parser"
+            }
+          }
+        },
+        {
+          "include": "#paren-args"
+        },
+        {
+          "include": "#bracket-args"
+        },
+        {
+          "include": "#brace-args"
+        }
+      ]
+    },
+    "variable": {
+      "begin": "(\\$)(?:(self|result|caller|MAIN)\\b|([\\w-]+)|(?=[.{\\[(]))((?:(?:\\.|::?)(?:[\\w-]+|(?=\\[)))*)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.variable.parser"
+        },
+        "2": {
+          "name": "variable.language.parser"
+        },
+        "3": {
+          "name": "variable.other.parser"
+        },
+        "4": {
+          "patterns": [
+            {
+              "match": "\\.|::?",
+              "name": "punctuation.accessor.parser"
+            },
+            {
+              "match": "[\\w-]+",
+              "name": "variable.other.member.parser"
+            }
+          ]
+        }
+      },
+      "end": "(?![\\[({])(?!(?<=[\\])}])(?:\\.|::?)[\\w-])",
+      "name": "meta.variable.parser",
+      "patterns": [
+        {
+          "match": "(?<=[\\])}])(\\.|::?)([\\w-]+)",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.parser"
+            },
+            "2": {
+              "name": "entity.name.function.parser"
+            }
+          }
+        },
+        {
+          "include": "#paren-args"
+        },
+        {
+          "include": "#bracket-args"
+        },
+        {
+          "include": "#brace-args"
+        }
+      ]
+    },
+    "paren-args": {
+      "begin": "\\(",
+      "end": "\\)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.expression.begin.parser"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.expression.end.parser"
+        }
+      },
+      "name": "meta.expression.parser",
+      "patterns": [
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "bracket-args": {
+      "begin": "\\[",
+      "end": "\\]",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.parameters.begin.parser"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parameters.end.parser"
+        }
+      },
+      "patterns": [
+        {
+          "match": ";",
+          "name": "punctuation.separator.parameter.parser"
+        },
+        {
+          "include": "#nested-brackets"
+        },
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    "nested-brackets": {
+      "begin": "\\[",
+      "end": "\\]",
+      "patterns": [
+        {
+          "include": "#nested-brackets"
+        },
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    "brace-args": {
+      "begin": "\\{",
+      "end": "\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.code.begin.parser"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.code.end.parser"
+        }
+      },
+      "patterns": [
+        {
+          "match": ";",
+          "name": "punctuation.separator.parser"
+        },
+        {
+          "include": "#nested-braces"
+        },
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    "nested-braces": {
+      "begin": "\\{",
+      "end": "\\}",
+      "patterns": [
+        {
+          "include": "#nested-braces"
+        },
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    "expression": {
+      "patterns": [
+        {
+          "include": "#escape"
+        },
+        {
+          "include": "#keyword"
+        },
+        {
+          "include": "#call"
+        },
+        {
+          "include": "#variable"
+        },
+        {
+          "begin": "\\(",
+          "end": "\\)",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.parens.parser"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.parens.parser"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#expression"
+            }
+          ]
+        },
+        {
+          "begin": "\"",
+          "end": "\"",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.parser"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.parser"
+            }
+          },
+          "name": "string.quoted.double.parser",
+          "patterns": [
+            {
+              "include": "#escape"
+            },
+            {
+              "include": "#call"
+            },
+            {
+              "include": "#variable"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "end": "'",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.parser"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.parser"
+            }
+          },
+          "name": "string.quoted.single.parser",
+          "patterns": [
+            {
+              "include": "#escape"
+            },
+            {
+              "include": "#call"
+            },
+            {
+              "include": "#variable"
+            }
+          ]
+        },
+        {
+          "match": "(?i)\\b(?:0x[\\da-f]+|\\d+(?:\\.\\d*)?(?:e[-+]?\\d+)?)\\b",
+          "name": "constant.numeric.parser"
+        },
+        {
+          "match": "\\b(?:true|false)\\b",
+          "name": "constant.language.boolean.parser"
+        },
+        {
+          "match": "\\b(?:def|eq|ge|gt|in|is|le|lt|ne)\\b",
+          "name": "keyword.operator.word.parser"
+        },
+        {
+          "match": "-[fd]\\b",
+          "name": "keyword.operator.file-test.parser"
+        },
+        {
+          "match": "!\\|\\|?|!=|&&?|\\|\\|?|==|<[<=]?|>[>=]?|[~+*/\\\\%!-]",
+          "name": "keyword.operator.parser"
+        }
+      ]
+    }
+  }
+}

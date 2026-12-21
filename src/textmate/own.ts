@@ -37,6 +37,7 @@ import latte from "./grammars/latte";
 import mel from "./grammars/mel";
 import naniscript from "./grammars/naniscript";
 import parigp from "./grammars/parigp";
+import parser from "./grammars/parser";
 import pcaxis from "./grammars/pcaxis";
 import phpdoc from "./grammars/phpdoc";
 import pure from "./grammars/pure";
@@ -46,6 +47,7 @@ import t4vb from "./grammars/t4-vb";
 import uorazor from "./grammars/uorazor";
 import uri from "./grammars/uri";
 import vb from "./grammars/vb";
+import xeora from "./grammars/xeora";
 
 interface Own {
   /** The grammar, then the grammars it includes. */
@@ -89,6 +91,8 @@ for (const [names, entry] of [
   [["birb"], own(birb)],
   [["rip"], own(rip)],
   [["false"], own(falseGrammar)],
+  [["parser"], own(parser, html, css, javascript)],
+  [["xeora", "xeoracube"], own(xeora, html, css, javascript)],
 ] as const)
   for (const name of names) OWN[name] = entry;
 

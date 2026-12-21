@@ -362,5 +362,27 @@
       "FALSE language reference: https://strlen.com/false-language/, https://strlen.com/files/lang/false/false.txt",
       "Opal's Prism-based grammar: src/languages/false.ts"
     ]
+  },
+  "parser": {
+    "source": "src/textmate/grammars-src/parser.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "Parser3 documentation: https://www.parser.ru/en/docs/lang/, https://www.parser.ru/en/docs/lang/?id=operators",
+      "Opal's Prism-based grammar: src/languages/parser.ts"
+    ]
+  },
+  "xeora": {
+    "source": "src/textmate/grammars-src/xeora.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "Xeora framework documentation: https://github.com/xeora/v7, https://github.com/xeora/v7/wiki",
+      "Opal's Prism-based grammar: src/languages/xeora.ts"
+    ]
   }
 }

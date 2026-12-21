@@ -4973,8 +4973,8 @@
   "own": true,
   "rules": 56,
   "regexes": 46,
-  "bytes": 15697,
-  "gzip": 2781
+  "bytes": 15585,
+  "gzip": 2769
  },
  "naniscript": {
   "scope": "source.naniscript",
@@ -5042,8 +5042,8 @@
   "own": true,
   "rules": 17,
   "regexes": 14,
-  "bytes": 4133,
-  "gzip": 1120
+  "bytes": 4136,
+  "gzip": 1115
  },
  "uorazor": {
   "scope": "source.uorazor",
@@ -5084,5 +5084,40 @@
   "regexes": 17,
   "bytes": 3659,
   "gzip": 948
+ },
+ "parser": {
+  "scope": "text.html.parser",
+  "display": "Parser3",
+  "embedded": [
+   "html"
+  ],
+  "includes": [
+   "text.html.basic"
+  ],
+  "bundled": true,
+  "own": true,
+  "rules": 43,
+  "regexes": 26,
+  "bytes": 10478,
+  "gzip": 2329
+ },
+ "xeora": {
+  "scope": "text.html.xeora",
+  "display": "Xeora",
+  "aliases": [
+   "xeoracube"
+  ],
+  "embedded": [
+   "html"
+  ],
+  "includes": [
+   "text.html.basic"
+  ],
+  "bundled": true,
+  "own": true,
+  "rules": 24,
+  "regexes": 12,
+  "bytes": 7723,
+  "gzip": 1277
  }
 }

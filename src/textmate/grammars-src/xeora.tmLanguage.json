@@ -1,0 +1,352 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "xeora",
+  "displayName": "Xeora",
+  "scopeName": "text.html.xeora",
+  "aliases": ["xeoracube"],
+  "embeddedLangs": ["html"],
+  "comment": "Opal's own grammar for Xeora (XeoraCube) templates (MIT, Opal contributors), over HTML (text.html.basic): special constants ($DomainContents$, $PageRenderDuration$), variables ($Name$, with their scope operators ^ ~ - + = * # @ and object properties), inline functions ($F:Library?Class.Function,params$) and function blocks ($XF:{…}:XF$) with their library, function and parameters, inline directives ($C:Control$, $C#1[Parent]:Control$, $T:…$), directive blocks ($C:Control:{!NOCACHE … }:Control:{ … }:Control$) with their kind, level, parent, control name and options. Reaches into HTML attribute values and text by injection. Written from the Xeora framework documentation (https://github.com/xeora/v7, https://github.com/xeora/v7/wiki) and Opal's Prism-based grammar (src/languages/xeora.ts).",
+  "patterns": [
+    {
+      "include": "text.html.basic"
+    }
+  ],
+  "injections": {
+    "L:text.html.xeora - comment": {
+      "patterns": [
+        {
+          "include": "#constant"
+        },
+        {
+          "include": "#function-block"
+        },
+        {
+          "include": "#function-inline"
+        },
+        {
+          "include": "#block-open"
+        },
+        {
+          "include": "#block-separator"
+        },
+        {
+          "include": "#block-close"
+        },
+        {
+          "include": "#directive"
+        },
+        {
+          "include": "#variable"
+        }
+      ]
+    }
+  },
+  "repository": {
+    "constant": {
+      "match": "(\\$)(DomainContents|PageRenderDuration)(\\$)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.variable.begin.xeora"
+        },
+        "2": {
+          "name": "support.constant.xeora"
+        },
+        "3": {
+          "name": "punctuation.definition.variable.end.xeora"
+        }
+      }
+    },
+    "variable": {
+      "match": "(\\$)(@)?((?:#+|[-+*~=^]))?([\\w.]+)(\\$)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.variable.begin.xeora"
+        },
+        "2": {
+          "name": "keyword.operator.object.xeora"
+        },
+        "3": {
+          "name": "keyword.operator.scope.xeora"
+        },
+        "4": {
+          "name": "variable.other.xeora",
+          "patterns": [
+            {
+              "match": "\\.",
+              "name": "punctuation.accessor.xeora"
+            }
+          ]
+        },
+        "5": {
+          "name": "punctuation.definition.variable.end.xeora"
+        }
+      }
+    },
+    "function-inline": {
+      "match": "(\\$)(F)(:)([-\\w.]+\\?[-\\w.]+(?:[,|]@?(?:#+|[-+*~=^])?[\\w.]+)*)(\\$)",
+      "name": "meta.function-call.xeora",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.directive.begin.xeora"
+        },
+        "2": {
+          "name": "keyword.other.directive.xeora"
+        },
+        "3": {
+          "name": "punctuation.separator.directive.xeora"
+        },
+        "4": {
+          "patterns": [
+            {
+              "match": "([-\\w.]+)(\\?)((?:[-\\w]+\\.)*)([-\\w]+)",
+              "captures": {
+                "1": {
+                  "name": "entity.name.namespace.library.xeora"
+                },
+                "2": {
+                  "name": "punctuation.separator.library.xeora"
+                },
+                "3": {
+                  "patterns": [
+                    {
+                      "match": "\\.",
+                      "name": "punctuation.accessor.xeora"
+                    },
+                    {
+                      "match": "[-\\w]+",
+                      "name": "entity.name.type.class.xeora"
+                    }
+                  ]
+                },
+                "4": {
+                  "name": "entity.name.function.xeora"
+                }
+              }
+            },
+            {
+              "match": "([,|])(@?)((?:#+|[-+*~=^]))?([\\w.]+)",
+              "captures": {
+                "1": {
+                  "name": "punctuation.separator.argument.xeora"
+                },
+                "2": {
+                  "name": "keyword.operator.object.xeora"
+                },
+                "3": {
+                  "name": "keyword.operator.scope.xeora"
+                },
+                "4": {
+                  "name": "variable.parameter.xeora"
+                }
+              }
+            }
+          ]
+        },
+        "5": {
+          "name": "punctuation.section.directive.end.xeora"
+        }
+      }
+    },
+    "function-block": {
+      "match": "(\\$)(XF)(:)(\\{)([-\\w.]+\\?[-\\w.]+(?:[,|]@?(?:#+|[-+*~=^])?[\\w.]+)*)(\\})(:)(XF)(\\$)",
+      "name": "meta.function-call.block.xeora",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.directive.begin.xeora"
+        },
+        "2": {
+          "name": "keyword.other.directive.xeora"
+        },
+        "3": {
+          "name": "punctuation.separator.directive.xeora"
+        },
+        "4": {
+          "name": "punctuation.section.block.begin.xeora"
+        },
+        "5": {
+          "patterns": [
+            {
+              "match": "([-\\w.]+)(\\?)((?:[-\\w]+\\.)*)([-\\w]+)",
+              "captures": {
+                "1": {
+                  "name": "entity.name.namespace.library.xeora"
+                },
+                "2": {
+                  "name": "punctuation.separator.library.xeora"
+                },
+                "3": {
+                  "patterns": [
+                    {
+                      "match": "\\.",
+                      "name": "punctuation.accessor.xeora"
+                    },
+                    {
+                      "match": "[-\\w]+",
+                      "name": "entity.name.type.class.xeora"
+                    }
+                  ]
+                },
+                "4": {
+                  "name": "entity.name.function.xeora"
+                }
+              }
+            },
+            {
+              "match": "([,|])(@?)((?:#+|[-+*~=^]))?([\\w.]+)",
+              "captures": {
+                "1": {
+                  "name": "punctuation.separator.argument.xeora"
+                },
+                "2": {
+                  "name": "keyword.operator.object.xeora"
+                },
+                "3": {
+                  "name": "keyword.operator.scope.xeora"
+                },
+                "4": {
+                  "name": "variable.parameter.xeora"
+                }
+              }
+            }
+          ]
+        },
+        "6": {
+          "name": "punctuation.section.block.end.xeora"
+        },
+        "7": {
+          "name": "punctuation.separator.directive.xeora"
+        },
+        "8": {
+          "name": "keyword.other.directive.xeora"
+        },
+        "9": {
+          "name": "punctuation.section.directive.end.xeora"
+        }
+      }
+    },
+    "block-open": {
+      "match": "(\\$)(\\w)(?:(#)(\\d+)(\\+)?)?(?:(\\[)([-\\w.]+)(\\]))?(:)([-\\w.]+)(:)(\\{)(?:(!)([A-Z]+))?",
+      "name": "meta.directive.block.xeora",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.directive.begin.xeora"
+        },
+        "2": {
+          "name": "keyword.other.directive.xeora"
+        },
+        "3": {
+          "name": "punctuation.definition.level.xeora"
+        },
+        "4": {
+          "name": "constant.numeric.level.xeora"
+        },
+        "5": {
+          "name": "keyword.operator.level.xeora"
+        },
+        "6": {
+          "name": "punctuation.section.parent.begin.xeora"
+        },
+        "7": {
+          "name": "entity.name.tag.parent.xeora"
+        },
+        "8": {
+          "name": "punctuation.section.parent.end.xeora"
+        },
+        "9": {
+          "name": "punctuation.separator.directive.xeora"
+        },
+        "10": {
+          "name": "entity.name.function.xeora"
+        },
+        "11": {
+          "name": "punctuation.separator.directive.xeora"
+        },
+        "12": {
+          "name": "punctuation.section.block.begin.xeora"
+        },
+        "13": {
+          "name": "punctuation.definition.option.xeora"
+        },
+        "14": {
+          "name": "storage.modifier.option.xeora"
+        }
+      }
+    },
+    "block-separator": {
+      "match": "(\\})(:)([-\\w.]+)(:)(\\{)",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.block.end.xeora"
+        },
+        "2": {
+          "name": "punctuation.separator.directive.xeora"
+        },
+        "3": {
+          "name": "entity.name.function.xeora"
+        },
+        "4": {
+          "name": "punctuation.separator.directive.xeora"
+        },
+        "5": {
+          "name": "punctuation.section.block.begin.xeora"
+        }
+      }
+    },
+    "block-close": {
+      "match": "(\\})(:)([-\\w.]+)(\\$)",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.block.end.xeora"
+        },
+        "2": {
+          "name": "punctuation.separator.directive.xeora"
+        },
+        "3": {
+          "name": "entity.name.function.xeora"
+        },
+        "4": {
+          "name": "punctuation.section.directive.end.xeora"
+        }
+      }
+    },
+    "directive": {
+      "match": "(\\$)(\\w)(?:(#)(\\d+)(\\+)?)?(?:(\\[)([-\\w.]+)(\\]))?(:)([-/\\w.]+)(\\$)",
+      "name": "meta.directive.xeora",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.directive.begin.xeora"
+        },
+        "2": {
+          "name": "keyword.other.directive.xeora"
+        },
+        "3": {
+          "name": "punctuation.definition.level.xeora"
+        },
+        "4": {
+          "name": "constant.numeric.level.xeora"
+        },
+        "5": {
+          "name": "keyword.operator.level.xeora"
+        },
+        "6": {
+          "name": "punctuation.section.parent.begin.xeora"
+        },
+        "7": {
+          "name": "entity.name.tag.parent.xeora"
+        },
+        "8": {
+          "name": "punctuation.section.parent.end.xeora"
+        },
+        "9": {
+          "name": "punctuation.separator.directive.xeora"
+        },
+        "10": {
+          "name": "entity.name.function.xeora"
+        },
+        "11": {
+          "name": "punctuation.section.directive.end.xeora"
+        }
+      }
+    }
+  }
+}
