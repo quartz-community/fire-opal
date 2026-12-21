@@ -21,6 +21,7 @@ import git from "./grammars/git";
 import hpkp from "./grammars/hpkp";
 import hsts from "./grammars/hsts";
 import html from "./grammars/html";
+import ichigojam from "./grammars/ichigojam";
 import java from "./grammars/java";
 import javadoc from "./grammars/javadoc";
 import javascript from "./grammars/javascript";
@@ -28,8 +29,11 @@ import javastacktrace from "./grammars/javastacktrace";
 import jexl from "./grammars/jexl";
 import jsstacktrace from "./grammars/jsstacktrace";
 import keepalived from "./grammars/keepalived";
+import keyman from "./grammars/keyman";
+import kumir from "./grammars/kumir";
 import latte from "./grammars/latte";
 import mel from "./grammars/mel";
+import naniscript from "./grammars/naniscript";
 import parigp from "./grammars/parigp";
 import phpdoc from "./grammars/phpdoc";
 import pure from "./grammars/pure";
@@ -69,6 +73,10 @@ for (const [names, entry] of [
   [["parigp"], own(parigp)],
   [["pure"], own(pure, c, cpp, cppMacro, fortran)],
   [["concurnas", "conc"], own(concurnas)],
+  [["naniscript", "nani"], own(naniscript)],
+  [["kumir", "kum"], own(kumir)],
+  [["keyman"], own(keyman)],
+  [["ichigojam"], own(ichigojam)],
 ] as const)
   for (const name of names) OWN[name] = entry;
 

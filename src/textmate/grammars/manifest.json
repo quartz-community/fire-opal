@@ -4975,5 +4975,51 @@
   "regexes": 46,
   "bytes": 15697,
   "gzip": 2781
+ },
+ "naniscript": {
+  "scope": "source.naniscript",
+  "display": "Naninovel Script",
+  "aliases": [
+   "nani"
+  ],
+  "bundled": true,
+  "own": true,
+  "rules": 31,
+  "regexes": 27,
+  "bytes": 8172,
+  "gzip": 1682
+ },
+ "kumir": {
+  "scope": "source.kumir",
+  "display": "KuMir",
+  "aliases": [
+   "kum"
+  ],
+  "bundled": true,
+  "own": true,
+  "rules": 31,
+  "regexes": 24,
+  "bytes": 45712,
+  "gzip": 2350
+ },
+ "keyman": {
+  "scope": "source.keyman",
+  "display": "Keyman",
+  "bundled": true,
+  "own": true,
+  "rules": 23,
+  "regexes": 18,
+  "bytes": 7096,
+  "gzip": 1809
+ },
+ "ichigojam": {
+  "scope": "source.ichigojam",
+  "display": "IchigoJam BASIC",
+  "bundled": true,
+  "own": true,
+  "rules": 23,
+  "regexes": 17,
+  "bytes": 5017,
+  "gzip": 1493
  }
 }

@@ -258,5 +258,49 @@
       "Concurnas documentation: https://concurnas.com/docs/",
       "Opal's Prism-based grammar: src/languages/concurnas.ts"
     ]
+  },
+  "naniscript": {
+    "source": "src/textmate/grammars-src/naniscript.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "Naninovel documentation: https://naninovel.com/guide/naninovel-scripts, https://naninovel.com/guide/script-expressions, https://naninovel.com/api/",
+      "Opal's Prism-based grammar: src/languages/naniscript.ts"
+    ]
+  },
+  "kumir": {
+    "source": "src/textmate/grammars-src/kumir.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "KuMir documentation: https://www.niisi.ru/kumir/, https://www.niisi.ru/kumir/books/",
+      "Opal's Prism-based grammar: src/languages/kumir.ts"
+    ]
+  },
+  "keyman": {
+    "source": "src/textmate/grammars-src/keyman.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "Keyman Developer language reference: https://help.keyman.com/developer/language/reference/, https://help.keyman.com/developer/language/guide/",
+      "Opal's Prism-based grammar: src/languages/keyman.ts"
+    ]
+  },
+  "ichigojam": {
+    "source": "src/textmate/grammars-src/ichigojam.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "IchigoJam command reference: https://ichigojam.net/IchigoJam-en.html",
+      "Opal's Prism-based grammar: src/languages/ichigojam.ts"
+    ]
   }
 }
