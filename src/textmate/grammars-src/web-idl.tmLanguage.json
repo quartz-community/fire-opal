@@ -1,0 +1,532 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "web-idl",
+  "scopeName": "source.webidl",
+  "displayName": "Web IDL",
+  "aliases": ["webidl"],
+  "fileTypes": ["webidl", "idl"],
+  "comment": "Opal's own Web IDL grammar (MIT, Opal contributors), written from the Web IDL Standard (https://webidl.spec.whatwg.org/, section 2 and the IDL grammar, https://webidl.spec.whatwg.org/#idl-grammar: the terminals integer, decimal, identifier, string, comment and the keyword terminals) and Opal's Prism-based grammar (src/languages/web-idl.ts). Compiled into src/textmate/grammars/ by scripts/textmate/gen-local.ts.",
+  "patterns": [
+    {
+      "include": "#code"
+    }
+  ],
+  "repository": {
+    "code": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#extended-attributes"
+        },
+        {
+          "include": "#definition"
+        },
+        {
+          "include": "#includes"
+        },
+        {
+          "include": "#inheritance"
+        },
+        {
+          "include": "#generic"
+        },
+        {
+          "include": "#union"
+        },
+        {
+          "include": "#keyword"
+        },
+        {
+          "include": "#operation"
+        },
+        {
+          "include": "#member-type"
+        },
+        {
+          "include": "#constant"
+        },
+        {
+          "include": "#arguments"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "arguments": {
+      "begin": "\\(",
+      "end": "\\)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.begin.webidl"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.end.webidl"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#parameter"
+        },
+        {
+          "include": "#code"
+        }
+      ]
+    },
+    "constant": {
+      "match": "(?<![\\w-])([A-Z][A-Z0-9_]*)(?=\\s*=)",
+      "captures": {
+        "1": {
+          "name": "variable.other.constant.webidl"
+        }
+      }
+    },
+    "comment": {
+      "patterns": [
+        {
+          "match": "(//).*$",
+          "name": "comment.line.double-slash.webidl",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.webidl"
+            }
+          }
+        },
+        {
+          "begin": "/\\*",
+          "end": "\\*/",
+          "name": "comment.block.webidl",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.webidl"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.webidl"
+            }
+          }
+        }
+      ]
+    },
+    "string": {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.webidl",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.webidl"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.webidl"
+        }
+      }
+    },
+    "extended-attributes": {
+      "begin": "\\[",
+      "end": "\\]",
+      "name": "meta.extended-attributes.webidl",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.brackets.begin.webidl"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.brackets.end.webidl"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "match": "(?:(?<=[\\[,])|^)\\s*([_-]?[A-Za-z][0-9A-Z_a-z-]*)",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.webidl"
+            }
+          }
+        },
+        {
+          "match": "(=)\\s*([_-]?[A-Za-z][0-9A-Z_a-z-]*)(?=\\s*\\()",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.assignment.webidl"
+            },
+            "2": {
+              "name": "entity.name.function.webidl"
+            }
+          }
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.webidl"
+        },
+        {
+          "match": "\\*",
+          "name": "keyword.operator.wildcard.webidl"
+        },
+        {
+          "include": "#attribute-list"
+        },
+        {
+          "include": "#arguments"
+        },
+        {
+          "include": "#generic"
+        },
+        {
+          "include": "#union"
+        },
+        {
+          "include": "#keyword"
+        },
+        {
+          "include": "#member-type"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#punctuation"
+        },
+        {
+          "match": "[_-]?[A-Za-z][0-9A-Z_a-z-]*",
+          "name": "variable.other.attribute-value.webidl"
+        }
+      ]
+    },
+    "attribute-list": {
+      "comment": "an identifier list after = in an extended attribute: [Exposed=(Window,Worker)]",
+      "begin": "(?<==)\\s*(\\()",
+      "end": "\\)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.parens.begin.webidl"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.end.webidl"
+        }
+      },
+      "patterns": [
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.webidl"
+        },
+        {
+          "match": "[_-]?[A-Za-z][0-9A-Z_a-z-]*",
+          "name": "variable.other.attribute-value.webidl"
+        },
+        {
+          "include": "#comment"
+        }
+      ]
+    },
+    "definition": {
+      "patterns": [
+        {
+          "match": "(?<![\\w-])(interface|callback)(?:\\s+(interface|mixin))?(?:\\s+(mixin))?\\s+(?!(?:SharedArrayBuffer|Uint8ClampedArray|ObservableArray|async_iterable|async_sequence|BigUint64Array|BigInt64Array|unrestricted|Float16Array|Float32Array|Float64Array|constructor|stringifier|FrozenArray|ArrayBuffer|Uint16Array|Uint32Array|dictionary|ByteString|Int16Array|Int32Array|Uint8Array|interface|namespace|attribute|undefined|DOMString|USVString|Int8Array|callback|includes|readonly|required|optional|unsigned|sequence|iterable|DataView|Infinity|partial|typedef|deleter|inherit|boolean|Promise|maplike|setlike|getter|setter|static|bigint|double|object|symbol|record|mixin|const|async|float|octet|short|false|enum|byte|long|void|true|null|any|NaN|or)(?![\\w-]))([_-]?[A-Za-z][0-9A-Z_a-z-]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.webidl"
+            },
+            "2": {
+              "name": "storage.type.webidl"
+            },
+            "3": {
+              "name": "storage.type.webidl"
+            },
+            "4": {
+              "name": "entity.name.type.webidl"
+            }
+          }
+        },
+        {
+          "match": "(?<![\\w-])(dictionary|enum)\\s+(?!(?:SharedArrayBuffer|Uint8ClampedArray|ObservableArray|async_iterable|async_sequence|BigUint64Array|BigInt64Array|unrestricted|Float16Array|Float32Array|Float64Array|constructor|stringifier|FrozenArray|ArrayBuffer|Uint16Array|Uint32Array|dictionary|ByteString|Int16Array|Int32Array|Uint8Array|interface|namespace|attribute|undefined|DOMString|USVString|Int8Array|callback|includes|readonly|required|optional|unsigned|sequence|iterable|DataView|Infinity|partial|typedef|deleter|inherit|boolean|Promise|maplike|setlike|getter|setter|static|bigint|double|object|symbol|record|mixin|const|async|float|octet|short|false|enum|byte|long|void|true|null|any|NaN|or)(?![\\w-]))([_-]?[A-Za-z][0-9A-Z_a-z-]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.webidl"
+            },
+            "2": {
+              "name": "entity.name.type.webidl"
+            }
+          }
+        },
+        {
+          "match": "(?<![\\w-])(namespace)\\s+(?!(?:SharedArrayBuffer|Uint8ClampedArray|ObservableArray|async_iterable|async_sequence|BigUint64Array|BigInt64Array|unrestricted|Float16Array|Float32Array|Float64Array|constructor|stringifier|FrozenArray|ArrayBuffer|Uint16Array|Uint32Array|dictionary|ByteString|Int16Array|Int32Array|Uint8Array|interface|namespace|attribute|undefined|DOMString|USVString|Int8Array|callback|includes|readonly|required|optional|unsigned|sequence|iterable|DataView|Infinity|partial|typedef|deleter|inherit|boolean|Promise|maplike|setlike|getter|setter|static|bigint|double|object|symbol|record|mixin|const|async|float|octet|short|false|enum|byte|long|void|true|null|any|NaN|or)(?![\\w-]))([_-]?[A-Za-z][0-9A-Z_a-z-]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.namespace.webidl"
+            },
+            "2": {
+              "name": "entity.name.namespace.webidl"
+            }
+          }
+        }
+      ]
+    },
+    "includes": {
+      "match": "([_-]?[A-Za-z][0-9A-Z_a-z-]*)\\s+(includes|implements)\\s+([_-]?[A-Za-z][0-9A-Z_a-z-]*)",
+      "captures": {
+        "1": {
+          "name": "entity.name.type.webidl"
+        },
+        "2": {
+          "name": "keyword.other.webidl"
+        },
+        "3": {
+          "name": "entity.name.type.webidl"
+        }
+      }
+    },
+    "inheritance": {
+      "match": "(?<=[\\w-])\\s*(:)\\s*([_-]?[A-Za-z][0-9A-Z_a-z-]*)(?=\\s*\\{|\\s*$)",
+      "captures": {
+        "1": {
+          "name": "punctuation.separator.inheritance.webidl"
+        },
+        "2": {
+          "name": "entity.other.inherited-class.webidl"
+        }
+      }
+    },
+    "generic": {
+      "begin": "(?<![\\w-])(sequence|record|FrozenArray|ObservableArray|Promise|async_iterable|async_sequence|iterable|maplike|setlike)\\s*(<)",
+      "end": ">",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.generic.webidl"
+        },
+        "2": {
+          "name": "punctuation.definition.generic.begin.webidl"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.generic.end.webidl"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#generic"
+        },
+        {
+          "include": "#union"
+        },
+        {
+          "include": "#keyword"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.webidl"
+        },
+        {
+          "match": "\\?",
+          "name": "keyword.operator.optional.webidl"
+        },
+        {
+          "match": "[_-]?[A-Za-z][0-9A-Z_a-z-]*",
+          "name": "entity.name.type.webidl"
+        }
+      ]
+    },
+    "union": {
+      "comment": "the types of a union: (A or B)",
+      "patterns": [
+        {
+          "match": "(?!(?:SharedArrayBuffer|Uint8ClampedArray|ObservableArray|async_iterable|async_sequence|BigUint64Array|BigInt64Array|unrestricted|Float16Array|Float32Array|Float64Array|constructor|stringifier|FrozenArray|ArrayBuffer|Uint16Array|Uint32Array|dictionary|ByteString|Int16Array|Int32Array|Uint8Array|interface|namespace|attribute|undefined|DOMString|USVString|Int8Array|callback|includes|readonly|required|optional|unsigned|sequence|iterable|DataView|Infinity|partial|typedef|deleter|inherit|boolean|Promise|maplike|setlike|getter|setter|static|bigint|double|object|symbol|record|mixin|const|async|float|octet|short|false|enum|byte|long|void|true|null|any|NaN|or)(?![\\w-]))([_-]?[A-Za-z][0-9A-Z_a-z-]*)(?=\\s*\\??\\s+or(?![\\w-]))",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.webidl"
+            }
+          }
+        },
+        {
+          "match": "(?<=\\bor)\\s+(?!(?:SharedArrayBuffer|Uint8ClampedArray|ObservableArray|async_iterable|async_sequence|BigUint64Array|BigInt64Array|unrestricted|Float16Array|Float32Array|Float64Array|constructor|stringifier|FrozenArray|ArrayBuffer|Uint16Array|Uint32Array|dictionary|ByteString|Int16Array|Int32Array|Uint8Array|interface|namespace|attribute|undefined|DOMString|USVString|Int8Array|callback|includes|readonly|required|optional|unsigned|sequence|iterable|DataView|Infinity|partial|typedef|deleter|inherit|boolean|Promise|maplike|setlike|getter|setter|static|bigint|double|object|symbol|record|mixin|const|async|float|octet|short|false|enum|byte|long|void|true|null|any|NaN|or)(?![\\w-]))([_-]?[A-Za-z][0-9A-Z_a-z-]*)",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.webidl"
+            }
+          }
+        }
+      ]
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "match": "(?<![\\w-])(?:dictionary|interface|namespace|callback|includes|partial|typedef|mixin|enum)(?![\\w-])",
+          "name": "storage.type.webidl"
+        },
+        {
+          "match": "(?<![\\w-])(?:constructor|stringifier|attribute|readonly|required|optional|deleter|inherit|getter|setter|static|const|async)(?![\\w-])",
+          "name": "storage.modifier.webidl"
+        },
+        {
+          "match": "(?<![\\w-])(?:unrestricted|undefined|unsigned|boolean|bigint|double|object|symbol|float|octet|short|byte|long|void|any)(?![\\w-])",
+          "name": "storage.type.primitive.webidl"
+        },
+        {
+          "match": "(?<![\\w-])(?:ObservableArray|async_iterable|async_sequence|FrozenArray|sequence|iterable|Promise|maplike|setlike|record)(?![\\w-])",
+          "name": "storage.type.generic.webidl"
+        },
+        {
+          "match": "(?<![\\w-])(?:SharedArrayBuffer|Uint8ClampedArray|BigUint64Array|BigInt64Array|Float16Array|Float32Array|Float64Array|ArrayBuffer|Uint16Array|Uint32Array|ByteString|Int16Array|Int32Array|Uint8Array|DOMString|USVString|Int8Array|DataView)(?![\\w-])",
+          "name": "support.type.webidl"
+        },
+        {
+          "match": "(?<![\\w-])(?:or)(?![\\w-])",
+          "name": "keyword.operator.or.webidl"
+        },
+        {
+          "match": "(?<![\\w-])(?:false|true)(?![\\w-])",
+          "name": "constant.language.boolean.webidl"
+        },
+        {
+          "match": "(?<![\\w-])(?:null)(?![\\w-])",
+          "name": "constant.language.null.webidl"
+        },
+        {
+          "match": "(?<![\\w-])-?(?:Infinity|NaN)(?![\\w-])",
+          "name": "constant.language.numeric.webidl"
+        }
+      ]
+    },
+    "operation": {
+      "match": "(?!(?:SharedArrayBuffer|Uint8ClampedArray|ObservableArray|async_iterable|async_sequence|BigUint64Array|BigInt64Array|unrestricted|Float16Array|Float32Array|Float64Array|constructor|stringifier|FrozenArray|ArrayBuffer|Uint16Array|Uint32Array|dictionary|ByteString|Int16Array|Int32Array|Uint8Array|interface|namespace|attribute|undefined|DOMString|USVString|Int8Array|callback|includes|readonly|required|optional|unsigned|sequence|iterable|DataView|Infinity|partial|typedef|deleter|inherit|boolean|Promise|maplike|setlike|getter|setter|static|bigint|double|object|symbol|record|mixin|const|async|float|octet|short|false|enum|byte|long|void|true|null|any|NaN|or)(?![\\w-]))([_-]?[A-Za-z][0-9A-Z_a-z-]*)(?=\\s*\\()",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.webidl"
+        }
+      }
+    },
+    "member-type": {
+      "comment": "a type before the name of a member, argument or typedef: Node? parent;",
+      "match": "(?!(?:SharedArrayBuffer|Uint8ClampedArray|ObservableArray|async_iterable|async_sequence|BigUint64Array|BigInt64Array|unrestricted|Float16Array|Float32Array|Float64Array|constructor|stringifier|FrozenArray|ArrayBuffer|Uint16Array|Uint32Array|dictionary|ByteString|Int16Array|Int32Array|Uint8Array|interface|namespace|attribute|undefined|DOMString|USVString|Int8Array|callback|includes|readonly|required|optional|unsigned|sequence|iterable|DataView|Infinity|partial|typedef|deleter|inherit|boolean|Promise|maplike|setlike|getter|setter|static|bigint|double|object|symbol|record|mixin|const|async|float|octet|short|false|enum|byte|long|void|true|null|any|NaN|or)(?![\\w-]))([_-]?[A-Za-z][0-9A-Z_a-z-]*)(?=\\s*\\??\\s+(?:\\.\\.\\.\\s*)?[_-]?[A-Za-z][0-9A-Z_a-z-]*\\s*(?:[(),;=]|$))",
+      "captures": {
+        "1": {
+          "name": "entity.name.type.webidl"
+        }
+      }
+    },
+    "parameter": {
+      "comment": "an argument's name, after its type",
+      "match": "(?<=[\\w>?\\]\\)]\\s|\\.\\.\\.)\\s*(?!(?:SharedArrayBuffer|Uint8ClampedArray|ObservableArray|async_iterable|async_sequence|BigUint64Array|BigInt64Array|unrestricted|Float16Array|Float32Array|Float64Array|constructor|stringifier|FrozenArray|ArrayBuffer|Uint16Array|Uint32Array|dictionary|ByteString|Int16Array|Int32Array|Uint8Array|interface|namespace|attribute|undefined|DOMString|USVString|Int8Array|callback|includes|readonly|required|optional|unsigned|sequence|iterable|DataView|Infinity|partial|typedef|deleter|inherit|boolean|Promise|maplike|setlike|getter|setter|static|bigint|double|object|symbol|record|mixin|const|async|float|octet|short|false|enum|byte|long|void|true|null|any|NaN|or)(?![\\w-]))([_-]?[A-Za-z][0-9A-Z_a-z-]*)(?=\\s*(?:[,)]|=(?!=)))",
+      "captures": {
+        "1": {
+          "name": "variable.parameter.webidl"
+        }
+      }
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "(?<![\\w-])-?(?:(?:[0-9]+\\.[0-9]*|[0-9]*\\.[0-9]+)(?:[Ee][+-]?[0-9]+)?|[0-9]+[Ee][+-]?[0-9]+)(?![\\w-])",
+          "name": "constant.numeric.decimal.webidl"
+        },
+        {
+          "match": "(?<![\\w-])-?0[Xx][0-9A-Fa-f]+(?![\\w-])",
+          "name": "constant.numeric.hex.webidl"
+        },
+        {
+          "match": "(?<![\\w-])-?(?:[1-9][0-9]*|0[0-7]*)(?![\\w-])",
+          "name": "constant.numeric.integer.webidl"
+        }
+      ]
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "\\.\\.\\.",
+          "name": "keyword.operator.variadic.webidl"
+        },
+        {
+          "match": "\\?",
+          "name": "keyword.operator.optional.webidl"
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.webidl"
+        },
+        {
+          "match": ":",
+          "name": "punctuation.separator.inheritance.webidl"
+        },
+        {
+          "match": "[<>]",
+          "name": "punctuation.definition.generic.webidl"
+        },
+        {
+          "match": "-",
+          "name": "keyword.operator.webidl"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": ";",
+          "name": "punctuation.terminator.webidl"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.webidl"
+        },
+        {
+          "match": "\\.",
+          "name": "punctuation.accessor.webidl"
+        },
+        {
+          "match": "\\(",
+          "name": "punctuation.section.parens.begin.webidl"
+        },
+        {
+          "match": "\\)",
+          "name": "punctuation.section.parens.end.webidl"
+        },
+        {
+          "match": "\\{",
+          "name": "punctuation.section.braces.begin.webidl"
+        },
+        {
+          "match": "\\}",
+          "name": "punctuation.section.braces.end.webidl"
+        },
+        {
+          "match": "\\[",
+          "name": "punctuation.section.brackets.begin.webidl"
+        },
+        {
+          "match": "\\]",
+          "name": "punctuation.section.brackets.end.webidl"
+        }
+      ]
+    }
+  }
+}

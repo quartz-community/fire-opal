@@ -1,7 +1,8 @@
 // Helpers for the tests of Opal's own TextMate grammars (src/textmate/grammars-src/, compiled by
 // scripts/textmate/gen-local.ts, loaded through the catalogue like any other grammar): a language's
-// tokens through loadLanguages and scopeTokenizerFor, the scopes of a piece of text, linear-time
-// checks (test/textmate/linear.ts).
+// tokens through loadLanguages and scopeTokenizerFor, the scopes of a piece of text, the test text
+// covered, linear-time checks (test/textmate/linear.ts). grammarHelpers loads its language before
+// the file's tests run (`await grammarHelpers(…)` reads the same).
 import fs from "node:fs";
 import path from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -38,7 +39,7 @@ export function grammarHelpers(name: string) {
     let pos = 0;
     for (const t of run(code)) {
       if (pos <= at && at < pos + t.content.length) {
-        expect(t.content.trim(), `token at ${JSON.stringify(text)}`).toBe(text);
+        expect(t.content.trim(), `token at ${JSON.stringify(text)}`).toBe(text.trim());
         return t.scopes.split(" ").slice(1).join(" ");
       }
       pos += t.content.length;
@@ -51,16 +52,14 @@ export function grammarHelpers(name: string) {
   return { run, scopeOf, leaf };
 }
 
-/** Every character of the language's test text is in a token, in order. */
+/** Every character of the language's test text is in a token, in order; the last token is at the top level. */
 export function coversFixture(name: string, file: string) {
   const { run } = grammarHelpers(name);
-  it(`the test text ${path.basename(file)}: every character covered`, () => {
+  it(`the test text ${path.basename(file)}: every character covered, back at the top level`, () => {
     const code = fs.readFileSync(path.join(import.meta.dirname, "fixtures", file), "utf8");
-    expect(
-      run(code)
-        .map((t) => t.content)
-        .join(""),
-    ).toBe(code);
+    const tokens = run(code);
+    expect(tokens.map((t) => t.content).join("")).toBe(code);
+    expect(tokens.at(-1)!.scopes.split(" ").length, JSON.stringify(tokens.at(-1))).toBe(1);
   });
 }
 

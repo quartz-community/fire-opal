@@ -1,0 +1,365 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "monkey",
+  "scopeName": "source.monkey",
+  "displayName": "Monkey",
+  "fileTypes": ["monkey", "cxs"],
+  "comment": "Opal's own Monkey (Monkey X) grammar (MIT, Opal contributors), written from the Monkey language reference (https://github.com/blitz-research/monkey/blob/develop/docs/monkeydoc/Programming/Language%20reference.monkeydoc and Keywords.monkeydoc in the same directory) and Opal's Prism-based grammar (src/languages/monkey.ts). Compiled into src/textmate/grammars/ by scripts/textmate/gen-local.ts.",
+  "patterns": [
+    {
+      "include": "#code"
+    }
+  ],
+  "repository": {
+    "code": {
+      "patterns": [
+        {
+          "include": "#rem"
+        },
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#preprocessor"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#declaration"
+        },
+        {
+          "include": "#type-annotation"
+        },
+        {
+          "include": "#keyword"
+        },
+        {
+          "include": "#function-call"
+        },
+        {
+          "include": "#type-char"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "comment": {
+      "match": "(').*$",
+      "name": "comment.line.apostrophe.monkey",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.monkey"
+        }
+      }
+    },
+    "rem": {
+      "comment": "#Rem ... #End at line starts; #If/#Rem blocks inside nest",
+      "begin": "(?i)^\\s*(#rem)\\b",
+      "end": "(?i)^\\s*(#end)\\b.*$",
+      "name": "comment.block.preprocessor.monkey",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.comment.monkey"
+        }
+      },
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.comment.monkey"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#rem-nested"
+        }
+      ]
+    },
+    "rem-nested": {
+      "begin": "(?i)^\\s*#(?:rem|if)\\b",
+      "end": "(?i)^\\s*#end\\b.*$",
+      "patterns": [
+        {
+          "include": "#rem-nested"
+        }
+      ]
+    },
+    "preprocessor": {
+      "patterns": [
+        {
+          "match": "(?i)^\\s*(#)(If|ElseIf|Else|End|EndIf|Print|Error)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.monkey"
+            },
+            "2": {
+              "name": "keyword.control.directive.monkey"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(#)([A-Za-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.monkey"
+            },
+            "2": {
+              "name": "variable.other.constant.config.monkey"
+            }
+          }
+        }
+      ]
+    },
+    "string": {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.monkey",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.monkey"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.monkey"
+        }
+      },
+      "patterns": [
+        {
+          "match": "~[qnrtz~]",
+          "name": "constant.character.escape.monkey"
+        },
+        {
+          "match": "~.",
+          "name": "invalid.illegal.escape.monkey"
+        }
+      ]
+    },
+    "declaration": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(Function|Method)\\s+([A-Za-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.function.monkey"
+            },
+            "2": {
+              "name": "entity.name.function.monkey"
+            }
+          }
+        },
+        {
+          "match": "(?i)\\b(Class|Interface)\\s+([A-Za-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.class.monkey"
+            },
+            "2": {
+              "name": "entity.name.type.class.monkey"
+            }
+          }
+        },
+        {
+          "match": "(?i)\\b(Extends|Implements)\\s+([A-Za-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "storage.modifier.monkey"
+            },
+            "2": {
+              "name": "entity.other.inherited-class.monkey"
+            }
+          }
+        },
+        {
+          "match": "(?i)\\b(Import)\\s+([\\w.]+)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.import.monkey"
+            },
+            "2": {
+              "name": "entity.name.namespace.monkey"
+            }
+          }
+        }
+      ]
+    },
+    "type-annotation": {
+      "comment": "name:Type (not :=)",
+      "match": "(?<=[\\w)\\]])\\s*(:)(?!=)\\s*(?:(?i:(Void|Bool|Int|Float|String|Array|Object|Throwable))\\b|([A-Za-z_]\\w*))",
+      "captures": {
+        "1": {
+          "name": "punctuation.separator.type.monkey"
+        },
+        "2": {
+          "name": "storage.type.monkey"
+        },
+        "3": {
+          "name": "entity.name.type.monkey"
+        }
+      }
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "match": "(?i)\\bEnd\\s+(?:If|While|For|Select|Function|Method|Class|Interface|Try)\\b",
+          "name": "keyword.control.monkey"
+        },
+        {
+          "match": "(?i)\\bElse\\s+If\\b",
+          "name": "keyword.control.monkey"
+        },
+        {
+          "match": "(?i)\\b(?:Continue|Forever|Default|ElseIf|Repeat|Eachin|Return|Select|EndIf|While|Until|Catch|Throw|Then|Else|Wend|Step|Next|Exit|Case|End|For|Try|If|To)\\b",
+          "name": "keyword.control.monkey"
+        },
+        {
+          "match": "(?i)\\b(?:Interface|Function|Property|Method|Global|Module|Class|Field|Local|Const|Alias)\\b",
+          "name": "storage.type.monkey"
+        },
+        {
+          "match": "(?i)\\bImport\\b",
+          "name": "keyword.control.import.monkey"
+        },
+        {
+          "match": "(?i)\\b(?:Implements|Abstract|Extends|Private|Strict|Public|Extern|Inline|Final)\\b",
+          "name": "storage.modifier.monkey"
+        },
+        {
+          "match": "(?i)\\b(?:Throwable|String|Object|Float|Array|Void|Bool|Int)\\b",
+          "name": "storage.type.primitive.monkey"
+        },
+        {
+          "match": "(?i)\\b(?:False|True)\\b",
+          "name": "constant.language.boolean.monkey"
+        },
+        {
+          "match": "(?i)\\bNull\\b",
+          "name": "constant.language.null.monkey"
+        },
+        {
+          "match": "(?i)\\b(?:Super|Self)\\b",
+          "name": "variable.language.monkey"
+        },
+        {
+          "match": "\\b(?:HOST|LANG|TARGET|CONFIG|CD|MODPATH)\\b",
+          "name": "support.constant.preprocessor.monkey"
+        },
+        {
+          "match": "(?i)\\bNew\\b",
+          "name": "keyword.operator.new.monkey"
+        },
+        {
+          "match": "(?i)\\b(?:Mod|Shl|Shr)=",
+          "name": "keyword.operator.assignment.compound.monkey"
+        },
+        {
+          "match": "(?i)\\b(?:Mod|Shl|Shr|And|Not|Or)\\b",
+          "name": "keyword.operator.word.monkey"
+        }
+      ]
+    },
+    "function-call": {
+      "match": "\\b([A-Za-z_]\\w*)(?=\\s*\\()",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.call.monkey"
+        }
+      }
+    },
+    "type-char": {
+      "comment": "the type shorthands ? (Bool) % (Int) # (Float) $ (String) after a name",
+      "match": "(?<=\\w)[?%#$](?![\\w$])",
+      "name": "storage.type.sigil.monkey"
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "\\$[0-9A-Fa-f]+\\b",
+          "name": "constant.numeric.hex.monkey"
+        },
+        {
+          "match": "%[01]+\\b",
+          "name": "constant.numeric.binary.monkey"
+        },
+        {
+          "match": "(?:\\b\\d+(?:\\.(?!\\.)\\d*)?|(?<![\\w.])\\.\\d+)(?:[eE][+-]?\\d+)?",
+          "name": "constant.numeric.decimal.monkey"
+        }
+      ]
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "\\.\\.",
+          "name": "keyword.operator.slice.monkey"
+        },
+        {
+          "match": ":=",
+          "name": "keyword.operator.assignment.inferred.monkey"
+        },
+        {
+          "match": "[-+*/&~|]=",
+          "name": "keyword.operator.assignment.compound.monkey"
+        },
+        {
+          "match": "<>|<=|>=|<|>",
+          "name": "keyword.operator.comparison.monkey"
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.monkey"
+        },
+        {
+          "match": "[-+*/]",
+          "name": "keyword.operator.arithmetic.monkey"
+        },
+        {
+          "match": "[&|~]",
+          "name": "keyword.operator.bitwise.monkey"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "\\.",
+          "name": "punctuation.accessor.monkey"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.monkey"
+        },
+        {
+          "match": ":",
+          "name": "punctuation.separator.colon.monkey"
+        },
+        {
+          "match": ";",
+          "name": "punctuation.terminator.monkey"
+        },
+        {
+          "match": "\\(",
+          "name": "punctuation.section.parens.begin.monkey"
+        },
+        {
+          "match": "\\)",
+          "name": "punctuation.section.parens.end.monkey"
+        },
+        {
+          "match": "\\[",
+          "name": "punctuation.section.brackets.begin.monkey"
+        },
+        {
+          "match": "\\]",
+          "name": "punctuation.section.brackets.end.monkey"
+        }
+      ]
+    }
+  }
+}

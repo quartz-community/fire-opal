@@ -1,0 +1,402 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "aql",
+  "scopeName": "source.aql",
+  "displayName": "AQL",
+  "fileTypes": ["aql"],
+  "comment": "Opal's own AQL (ArangoDB Query Language) grammar (MIT, Opal contributors), written from ArangoDB's AQL documentation (https://docs.arango.ai/arangodb/stable/aql/fundamentals/syntax/ for the keyword list, pseudo-keywords, names, bind parameters, comments and literals; https://docs.arango.ai/arangodb/stable/aql/operators/; https://docs.arango.ai/arangodb/stable/aql/fundamentals/data-types/) and Opal's Prism-based grammar (src/languages/aql.ts). Compiled into src/textmate/grammars/ by scripts/textmate/gen-local.ts.",
+  "patterns": [
+    {
+      "include": "#expression"
+    }
+  ],
+  "repository": {
+    "expression": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#object"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#quoted-name"
+        },
+        {
+          "include": "#bind-parameter"
+        },
+        {
+          "include": "#with-count"
+        },
+        {
+          "include": "#keyword"
+        },
+        {
+          "include": "#pseudo-keyword"
+        },
+        {
+          "include": "#special-variable"
+        },
+        {
+          "include": "#options"
+        },
+        {
+          "include": "#function-call"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "comment": {
+      "patterns": [
+        {
+          "match": "(//).*$",
+          "name": "comment.line.double-slash.aql",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.aql"
+            }
+          }
+        },
+        {
+          "begin": "/\\*",
+          "end": "\\*/",
+          "name": "comment.block.aql",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.aql"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.aql"
+            }
+          }
+        }
+      ]
+    },
+    "string": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "end": "\"",
+          "name": "string.quoted.double.aql",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.aql"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.aql"
+            }
+          },
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.aql"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "end": "'",
+          "name": "string.quoted.single.aql",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.aql"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.aql"
+            }
+          },
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.aql"
+            }
+          ]
+        }
+      ]
+    },
+    "quoted-name": {
+      "comment": "Names quoted with backticks or forward ticks (´)",
+      "patterns": [
+        {
+          "match": "(`)[^`]*(`)",
+          "name": "variable.other.quoted.aql",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.begin.aql"
+            },
+            "2": {
+              "name": "punctuation.definition.variable.end.aql"
+            }
+          }
+        },
+        {
+          "match": "(´)[^´]*(´)",
+          "name": "variable.other.quoted.aql",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.begin.aql"
+            },
+            "2": {
+              "name": "punctuation.definition.variable.end.aql"
+            }
+          }
+        }
+      ]
+    },
+    "bind-parameter": {
+      "match": "(@@?)[A-Za-z_][\\w]*",
+      "name": "variable.parameter.bind.aql",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.variable.aql"
+        }
+      }
+    },
+    "object": {
+      "begin": "\\{",
+      "end": "\\}",
+      "name": "meta.object.aql",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.braces.begin.aql"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.braces.end.aql"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#property"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "property": {
+      "comment": "An attribute name after { or , (or at a line's start inside braces), before a colon",
+      "patterns": [
+        {
+          "match": "(?:(?<=[{,])|^)\\s*([A-Za-z_$][\\w$]*)\\s*(:)(?!:)",
+          "captures": {
+            "1": {
+              "name": "support.type.property-name.aql"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.aql"
+            }
+          }
+        },
+        {
+          "match": "(?:(?<=[{,])|^)\\s*((\")(?:[^\"\\\\]|\\\\.)*(\"))\\s*(:)(?!:)",
+          "captures": {
+            "1": {
+              "name": "support.type.property-name.quoted.aql"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.aql"
+            },
+            "3": {
+              "name": "punctuation.definition.string.end.aql"
+            },
+            "4": {
+              "name": "punctuation.separator.key-value.aql"
+            }
+          }
+        },
+        {
+          "match": "(?:(?<=[{,])|^)\\s*((')(?:[^'\\\\]|\\\\.)*('))\\s*(:)(?!:)",
+          "captures": {
+            "1": {
+              "name": "support.type.property-name.quoted.aql"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.aql"
+            },
+            "3": {
+              "name": "punctuation.definition.string.end.aql"
+            },
+            "4": {
+              "name": "punctuation.separator.key-value.aql"
+            }
+          }
+        }
+      ]
+    },
+    "with-count": {
+      "match": "(?i)\\b(COUNT)(?=\\s+INTO\\b)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.aql"
+        }
+      }
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(?:COLLECT|REPLACE|FILTER|INSERT|REMOVE|RETURN|UPDATE|UPSERT|WINDOW|LIMIT|MATCH|SORT|WITH|FOR|LET)\\b",
+          "name": "keyword.control.aql"
+        },
+        {
+          "match": "(?i)\\bAT\\s+LEAST\\b",
+          "name": "keyword.other.aql"
+        },
+        {
+          "match": "(?i)\\b(?:LIKE|AND|NOT|OR)\\b",
+          "name": "keyword.operator.logical.aql"
+        },
+        {
+          "match": "(?i)\\b(?:FALSE|TRUE)\\b",
+          "name": "constant.language.boolean.aql"
+        },
+        {
+          "match": "(?i)\\bNULL\\b",
+          "name": "constant.language.null.aql"
+        },
+        {
+          "match": "(?i)\\b(?:ALL_SHORTEST_PATHS|K_SHORTEST_PATHS|SHORTEST_PATH|INNER_JOIN|OUTER_JOIN|RIGHT_JOIN|AGGREGATE|LEFT_JOIN|DISTINCT|OUTBOUND|INBOUND|K_PATHS|GRAPH|UNTIL|WHILE|DESC|FOLD|INTO|NONE|SCAN|ALL|ANY|ASC|IN)\\b",
+          "name": "keyword.other.aql"
+        }
+      ]
+    },
+    "pseudo-keyword": {
+      "comment": "Keywords by context, not reserved: not after a dot or [",
+      "match": "(?i)(?<![.\\[])\\b(?:KEEP|PRUNE|SEARCH|TO|WHERE)\\b",
+      "name": "keyword.other.aql"
+    },
+    "special-variable": {
+      "match": "(?<![.\\[])\\b(?:CURRENT|NEW|OLD)\\b",
+      "name": "variable.language.aql"
+    },
+    "options": {
+      "match": "(?i)\\bOPTIONS(?=\\s*\\{)",
+      "name": "keyword.other.aql"
+    },
+    "function-call": {
+      "match": "\\b((?:[A-Za-z_]\\w*::)*[A-Za-z_]\\w*)\\s*(?=\\()",
+      "captures": {
+        "1": {
+          "name": "support.function.aql"
+        }
+      }
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "(?i)\\b0x[0-9a-f]+\\b",
+          "name": "constant.numeric.hex.aql"
+        },
+        {
+          "match": "(?i)\\b0b[01]+\\b",
+          "name": "constant.numeric.binary.aql"
+        },
+        {
+          "match": "(?i)(?:\\b\\d+(?:\\.\\d+)?|(?<![\\w.])\\.\\d+)(?:e[+-]?\\d+)?\\b",
+          "name": "constant.numeric.decimal.aql"
+        }
+      ]
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "\\.\\.(?!\\.)",
+          "name": "keyword.operator.range.aql"
+        },
+        {
+          "match": "\\.\\.\\.",
+          "name": "keyword.operator.spread.aql"
+        },
+        {
+          "match": "\\*{2,}",
+          "name": "keyword.operator.expansion.aql"
+        },
+        {
+          "match": "=~|!~",
+          "name": "keyword.operator.regex.aql"
+        },
+        {
+          "match": "==|!=|<=|>=|<|>",
+          "name": "keyword.operator.comparison.aql"
+        },
+        {
+          "match": "&&|\\|\\||!",
+          "name": "keyword.operator.logical.aql"
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.aql"
+        },
+        {
+          "match": "[-+*/%]",
+          "name": "keyword.operator.arithmetic.aql"
+        },
+        {
+          "match": "\\?|:(?!:)",
+          "name": "keyword.operator.ternary.aql"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "::",
+          "name": "punctuation.separator.namespace.aql"
+        },
+        {
+          "match": "\\.",
+          "name": "punctuation.accessor.aql"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.aql"
+        },
+        {
+          "match": ";",
+          "name": "punctuation.terminator.aql"
+        },
+        {
+          "match": "\\(",
+          "name": "punctuation.section.parens.begin.aql"
+        },
+        {
+          "match": "\\)",
+          "name": "punctuation.section.parens.end.aql"
+        },
+        {
+          "match": "\\[",
+          "name": "punctuation.section.brackets.begin.aql"
+        },
+        {
+          "match": "\\]",
+          "name": "punctuation.section.brackets.end.aql"
+        },
+        {
+          "match": "\\}",
+          "name": "punctuation.section.braces.end.aql"
+        }
+      ]
+    }
+  }
+}

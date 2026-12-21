@@ -1,0 +1,32 @@
+// Opal's own test text for the AQL grammar (MIT, Opal contributors)
+/* Users older than a bound parameter,
+   with their friends */
+FOR u IN users
+  FILTER u.age >= @minAge AND u.active == true
+  FILTER u.name LIKE "J%" OR u.email =~ '^[a-z]+@example\.com$'
+  LET friends = (
+    FOR v, e, p IN 1..3 OUTBOUND u GRAPH 'social'
+      PRUNE e.since < 2010
+      OPTIONS { order: "bfs", uniqueVertices: "global" }
+      RETURN v._key
+  )
+  SORT u.age DESC, u.name ASC
+  LIMIT 10, 20
+  RETURN { name: u.name, "friend count": LENGTH(friends), `type`: u.´kind´, score: u.score ? : 0 }
+
+FOR doc IN @@collection
+  COLLECT city = doc.city WITH COUNT INTO n
+  AGGREGATE total = SUM(doc.amount) KEEP doc
+  RETURN MERGE(doc, { city, n, ratio: n / 1.5e2, mask: 0xFF, bits: 0b1010, half: .5 })
+
+UPSERT { _key: "a" } INSERT { _key: "a", hits: 1 } UPDATE { hits: OLD.hits + 1 } IN counters
+  RETURN { old: OLD, new: NEW }
+
+FOR x IN [1, 2, 3][* FILTER CURRENT > 1 RETURN CURRENT * 2]
+  FILTER [1, 2, 3] ANY == x AND x NOT IN [4, 5] AND x != null
+  RETURN MYFUNCS::double(x)
+
+LET nested = [[1, 2], [3, [4]]][**]
+FOR v IN 1..5 WINDOW { preceding: 1, following: 1 } AGGREGATE s = SUM(v)
+SEARCH ANALYZER(doc.text IN TOKENS("quick fox", "text_en"), "text_en")
+RETURN DISTINCT { "escaped \" quote": 'it\'s', range: 2010..2013 }

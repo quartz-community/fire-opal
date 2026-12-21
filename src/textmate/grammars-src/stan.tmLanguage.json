@@ -1,0 +1,370 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "stan",
+  "scopeName": "source.stan",
+  "displayName": "Stan",
+  "fileTypes": ["stan"],
+  "comment": "Opal's own Stan grammar (MIT, Opal contributors), written from the Stan Reference Manual (https://mc-stan.org/docs/reference-manual/: expressions.html for reserved names, literals, operators and higher-order functions; types.html for types and constraints; blocks.html; statements.html; user-functions.html; comments.html; includes.html) and Opal's Prism-based grammar (src/languages/stan.ts). Compiled into src/textmate/grammars/ by scripts/textmate/gen-local.ts.",
+  "patterns": [
+    {
+      "include": "#code"
+    }
+  ],
+  "repository": {
+    "code": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#include"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#block"
+        },
+        {
+          "include": "#constrained-type"
+        },
+        {
+          "include": "#type"
+        },
+        {
+          "include": "#higher-order"
+        },
+        {
+          "include": "#keyword"
+        },
+        {
+          "include": "#function"
+        },
+        {
+          "include": "#truncation"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "comment": {
+      "patterns": [
+        {
+          "match": "(//).*$",
+          "name": "comment.line.double-slash.stan",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.stan"
+            }
+          }
+        },
+        {
+          "begin": "/\\*",
+          "end": "\\*/",
+          "name": "comment.block.stan",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.stan"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.stan"
+            }
+          }
+        },
+        {
+          "comment": "the deprecated # comment",
+          "match": "(#)(?!include\\b).*$",
+          "name": "comment.line.number-sign.stan",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.stan"
+            }
+          }
+        }
+      ]
+    },
+    "include": {
+      "match": "^\\s*(#include)\\b\\s*(.*?)\\s*(?=//|$)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.directive.include.stan"
+        },
+        "2": {
+          "name": "string.unquoted.include.stan"
+        }
+      }
+    },
+    "string": {
+      "begin": "\"",
+      "end": "\"|$",
+      "name": "string.quoted.double.stan",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.stan"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.stan"
+        }
+      }
+    },
+    "block": {
+      "patterns": [
+        {
+          "match": "\\b(?:(?:transformed\\s+)?(?:data|parameters)|generated\\s+quantities|functions|model)\\b(?=\\s*(?:\\{|$|//|/\\*))",
+          "name": "keyword.other.block.stan"
+        },
+        {
+          "match": "\\b(?:transformed|parameters|quantities|functions|generated|model|data)\\b",
+          "name": "keyword.other.block.stan"
+        }
+      ]
+    },
+    "constrained-type": {
+      "comment": "A type with its constraints: real<lower=0, upper=1>, vector<offset=mu, multiplier=sigma>",
+      "begin": "\\b(column_stochastic_matrix|row_stochastic_matrix|cholesky_factor_corr|cholesky_factor_cov|complex_row_vector|sum_to_zero_vector|sum_to_zero_matrix|positive_ordered|complex_vector|complex_matrix|unit_vector|corr_matrix|row_vector|cov_matrix|complex|simplex|ordered|vector|matrix|real|int)\\s*(<)",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.stan"
+        },
+        "2": {
+          "name": "punctuation.definition.constraint.begin.stan"
+        }
+      },
+      "end": ">",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.constraint.end.stan"
+        }
+      },
+      "name": "meta.constraint.stan",
+      "patterns": [
+        {
+          "match": "\\b(lower|upper|offset|multiplier)\\s*(=)",
+          "captures": {
+            "1": {
+              "name": "variable.parameter.constraint.stan"
+            },
+            "2": {
+              "name": "keyword.operator.assignment.stan"
+            }
+          }
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.stan"
+        },
+        {
+          "include": "#constraint-paren"
+        },
+        {
+          "include": "#code"
+        }
+      ]
+    },
+    "constraint-paren": {
+      "begin": "\\(",
+      "end": "\\)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.begin.stan"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.end.stan"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#constraint-paren"
+        },
+        {
+          "include": "#code"
+        }
+      ]
+    },
+    "type": {
+      "patterns": [
+        {
+          "match": "\\b(?:column_stochastic_matrix|row_stochastic_matrix|cholesky_factor_corr|cholesky_factor_cov|complex_row_vector|sum_to_zero_matrix|sum_to_zero_vector|positive_ordered|complex_matrix|complex_vector|corr_matrix|unit_vector|cov_matrix|row_vector|complex|ordered|simplex|matrix|vector|array|tuple|real|int)\\b",
+          "name": "storage.type.stan"
+        },
+        {
+          "match": "\\bvoid\\b",
+          "name": "storage.type.void.stan"
+        },
+        {
+          "match": "\\bdata\\b",
+          "name": "storage.modifier.stan"
+        }
+      ]
+    },
+    "higher-order": {
+      "patterns": [
+        {
+          "comment": "A higher-order function: its first argument is a function, by name",
+          "match": "\\b(algebra_solver_newton|integrate_ode_adams|ode_adjoint_tol_ctl|integrate_ode_rk45|integrate_ode_bdf|reduce_sum_static|integrate_1d_tol|solve_newton_tol|solve_powell_tol|algebra_solver|integrate_ode|ode_adams_tol|integrate_1d|ode_rk45_tol|ode_ckrk_tol|solve_newton|solve_powell|ode_bdf_tol|reduce_sum|ode_adams|map_rect|ode_rk45|ode_ckrk|ode_bdf|dae_tol|dae)\\s*(\\()\\s*([a-zA-Z]\\w*)",
+          "captures": {
+            "1": {
+              "name": "support.function.higher-order.stan"
+            },
+            "2": {
+              "name": "punctuation.section.parens.begin.stan"
+            },
+            "3": {
+              "name": "entity.name.function.argument.stan"
+            }
+          }
+        },
+        {
+          "match": "\\b(?:algebra_solver_newton|integrate_ode_adams|ode_adjoint_tol_ctl|integrate_ode_rk45|integrate_ode_bdf|reduce_sum_static|integrate_1d_tol|solve_newton_tol|solve_powell_tol|algebra_solver|integrate_ode|ode_adams_tol|integrate_1d|ode_ckrk_tol|ode_rk45_tol|solve_newton|solve_powell|ode_bdf_tol|reduce_sum|ode_adams|map_rect|ode_ckrk|ode_rk45|dae_tol|ode_bdf|dae)\\b",
+          "name": "support.function.higher-order.stan"
+        }
+      ]
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "match": "\\b(?:continue|repeat|return|break|until|while|else|then|for|if|in)\\b",
+          "name": "keyword.control.stan"
+        },
+        {
+          "match": "\\b(?:fatal_error|profile|reject|print)\\b",
+          "name": "keyword.other.stan"
+        },
+        {
+          "match": "\\b(?:target|jacobian)\\b",
+          "name": "variable.language.stan"
+        },
+        {
+          "match": "\\bincrement_log_prob\\b",
+          "name": "keyword.other.deprecated.stan"
+        },
+        {
+          "match": "\\b(?:true|false)\\b",
+          "name": "constant.language.boolean.stan"
+        },
+        {
+          "match": "\\b(?:typedef|export|extern|static|struct|auto|var)\\b",
+          "name": "keyword.other.reserved.stan"
+        }
+      ]
+    },
+    "function": {
+      "patterns": [
+        {
+          "match": "\\b([a-zA-Z]\\w*_(?:lpdf|lpmf|lupdf|lupmf|lcdf|lccdf|cdf|ccdf|rng|lp|jacobian))(?=\\s*\\()",
+          "name": "entity.name.function.distribution.stan"
+        },
+        {
+          "match": "\\b([a-zA-Z]\\w*)(?=\\s*\\()",
+          "name": "entity.name.function.stan"
+        }
+      ]
+    },
+    "truncation": {
+      "match": "\\b(T)(?=\\s*\\[)",
+      "name": "keyword.other.truncation.stan"
+    },
+    "number": {
+      "match": "(?i)(?:\\b\\d+(?:_\\d+)*(?:\\.(?:\\d+(?:_\\d+)*)?)?|(?<![\\w.])\\.\\d+(?:_\\d+)*)(?:e[+-]?\\d+(?:_\\d+)*)?(i)?(?!\\w)",
+      "name": "constant.numeric.stan",
+      "captures": {
+        "1": {
+          "name": "constant.numeric.imaginary.stan"
+        }
+      }
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "~",
+          "name": "keyword.operator.distribution.stan"
+        },
+        {
+          "match": "<-",
+          "name": "keyword.operator.assignment.deprecated.stan"
+        },
+        {
+          "match": "(?:\\.[*/]|[-+*/])=",
+          "name": "keyword.operator.assignment.compound.stan"
+        },
+        {
+          "match": "==|!=|<=|>=|<|>",
+          "name": "keyword.operator.comparison.stan"
+        },
+        {
+          "match": "&&|\\|\\||!",
+          "name": "keyword.operator.logical.stan"
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.stan"
+        },
+        {
+          "match": "%/%|\\.[*/^]|[-+*/%^\\\\]",
+          "name": "keyword.operator.arithmetic.stan"
+        },
+        {
+          "match": "'",
+          "name": "keyword.operator.transpose.stan"
+        },
+        {
+          "match": "\\|",
+          "name": "keyword.operator.conditional.stan"
+        },
+        {
+          "match": "[?:]",
+          "name": "keyword.operator.ternary.stan"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": ";",
+          "name": "punctuation.terminator.stan"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.stan"
+        },
+        {
+          "match": "\\(",
+          "name": "punctuation.section.parens.begin.stan"
+        },
+        {
+          "match": "\\)",
+          "name": "punctuation.section.parens.end.stan"
+        },
+        {
+          "match": "\\[",
+          "name": "punctuation.section.brackets.begin.stan"
+        },
+        {
+          "match": "\\]",
+          "name": "punctuation.section.brackets.end.stan"
+        },
+        {
+          "match": "\\{",
+          "name": "punctuation.section.braces.begin.stan"
+        },
+        {
+          "match": "\\}",
+          "name": "punctuation.section.braces.end.stan"
+        }
+      ]
+    }
+  }
+}

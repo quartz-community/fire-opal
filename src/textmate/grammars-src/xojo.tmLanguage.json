@@ -1,0 +1,280 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "xojo",
+  "scopeName": "source.xojo",
+  "displayName": "Xojo",
+  "fileTypes": ["xojo_code", "xojo_script", "xojo_window", "rbbas"],
+  "comment": "Opal's own Xojo grammar (MIT, Opal contributors), written from the Xojo documentation (https://documentation.xojo.com/getting_started/using_the_xojo_language/reserved_words.html, .../data_types.html, .../variables_and_constants.html, .../controlling_code_flow.html, https://documentation.xojo.com/api/language/commenting.html, https://documentation.xojo.com/api/language/literals/index.html (&b &c &h &o &u), https://documentation.xojo.com/api/compiler_directives/if...endif.html, https://documentation.xojo.com/api/language/operators/index.html) and Opal's Prism-based grammar (src/languages/xojo.ts). Compiled into src/textmate/grammars/ by scripts/textmate/gen-local.ts.",
+  "patterns": [
+    {
+      "include": "#code"
+    }
+  ],
+  "repository": {
+    "code": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#directive"
+        },
+        {
+          "include": "#declaration"
+        },
+        {
+          "include": "#as-type"
+        },
+        {
+          "include": "#keyword"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "comment": {
+      "patterns": [
+        {
+          "match": "('|//).*$",
+          "name": "comment.line.xojo",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.xojo"
+            }
+          }
+        },
+        {
+          "match": "(?i)(?<![\\w.])(rem)\\b.*$",
+          "name": "comment.line.rem.xojo",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.xojo"
+            }
+          }
+        }
+      ]
+    },
+    "string": {
+      "begin": "\"",
+      "end": "\"(?!\")|$",
+      "name": "string.quoted.double.xojo",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.xojo"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.xojo"
+        }
+      },
+      "patterns": [
+        {
+          "match": "\"\"",
+          "name": "constant.character.escape.xojo"
+        }
+      ]
+    },
+    "directive": {
+      "match": "(?i)(#)(If|ElseIf|Else|EndIf|Pragma|Tag)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.control.directive.xojo"
+        },
+        "2": {
+          "name": "keyword.control.directive.xojo"
+        }
+      }
+    },
+    "declaration": {
+      "patterns": [
+        {
+          "match": "(?i)(?<!\\bEnd\\s)(?<!\\bEnd\\s\\s)\\b(Sub|Function|Event|Delegate)\\s+([A-Za-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.function.xojo"
+            },
+            "2": {
+              "name": "entity.name.function.xojo"
+            }
+          }
+        },
+        {
+          "match": "(?i)(?<!\\bEnd\\s)\\b(Class|Module|Interface|Enum|Structure)\\s+([A-Za-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.class.xojo"
+            },
+            "2": {
+              "name": "entity.name.type.xojo"
+            }
+          }
+        },
+        {
+          "match": "(?i)\\b(Inherits|Implements)\\s+([A-Za-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "storage.modifier.xojo"
+            },
+            "2": {
+              "name": "entity.other.inherited-class.xojo"
+            }
+          }
+        }
+      ]
+    },
+    "as-type": {
+      "comment": "the type after As (a built-in type is a keyword)",
+      "match": "(?i)\\b(As)\\s+(?:(New)\\s+)?(?!(?:Boolean|Byte|Short|Integer|Int8|Int16|Int32|Int64|UInt8|UInt16|UInt32|UInt64|UInteger|Int|UInt|Single|Double|Currency|String|Text|Color|Variant|Object|Ptr|Auto|CString|WString|PString|CFStringRef|CGFloat|OSType|WindowPtr|Array)\\b)([A-Za-z_]\\w*(?:\\.[A-Za-z_]\\w*)*)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.as.xojo"
+        },
+        "2": {
+          "name": "keyword.operator.new.xojo"
+        },
+        "3": {
+          "name": "entity.name.type.xojo"
+        }
+      }
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(?:As)\\b",
+          "name": "keyword.other.as.xojo"
+        },
+        {
+          "match": "(?i)\\b(?:RaiseEvent|Continue|Finally|ElseIf|Select|DownTo|Return|While|Until|Catch|Raise|Break|Using|Then|Else|Case|Each|Step|Next|Wend|Loop|Exit|GoTo|Call|End|For|Try|If|In|To|Do)\\b",
+          "name": "keyword.control.xojo"
+        },
+        {
+          "match": "(?i)\\b(?:RemoveHandler|Enumeration|Implements|ParamArray|AddHandler|Aggregates|Interface|Structure|Exception|Function|Delegate|Property|Inherits|Optional|Selector|Declare|Extends|Assigns|Module|Event|Class|Const|ReDim|ByRef|ByVal|Enum|Soft|Sub|Var|Dim|Lib|Get|Set)\\b",
+          "name": "storage.type.xojo"
+        },
+        {
+          "match": "(?i)\\b(?:Protected|Private|Public|Global|Shared|Static)\\b",
+          "name": "storage.modifier.xojo"
+        },
+        {
+          "match": "(?i)\\b(?:CFStringRef|WindowPtr|UInteger|Currency|Boolean|Integer|Variant|CString|WString|PString|CGFloat|UInt16|UInt32|UInt64|Single|Double|String|Object|OSType|Short|Int16|Int32|Int64|UInt8|Color|Array|Byte|Int8|UInt|Text|Auto|Int|Ptr)\\b",
+          "name": "storage.type.primitive.xojo"
+        },
+        {
+          "match": "(?i)\\b(?:False|True)\\b",
+          "name": "constant.language.boolean.xojo"
+        },
+        {
+          "match": "(?i)\\bNil\\b",
+          "name": "constant.language.null.xojo"
+        },
+        {
+          "match": "(?i)\\b(?:Super|Self|Me)\\b",
+          "name": "variable.language.xojo"
+        },
+        {
+          "match": "(?i)\\b(?:CurrentMethodName)\\b",
+          "name": "variable.language.xojo"
+        },
+        {
+          "match": "(?i)\\b(?:WeakAddressOf|AddressOf|CType|And|Not|Xor|Mod|IsA|New|Or|Is)\\b",
+          "name": "keyword.operator.word.xojo"
+        },
+        {
+          "match": "(?i)\\b(?:GetTypeInfo|Exception|UBound|App)\\b",
+          "name": "support.function.xojo"
+        },
+        {
+          "match": "(?i)\\b(?:Attributes|Namespace|Handles|Async|Await|With|Of)\\b",
+          "name": "keyword.other.reserved.xojo"
+        }
+      ]
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "(?i)&h[0-9a-f]+\\b",
+          "name": "constant.numeric.hex.xojo"
+        },
+        {
+          "match": "(?i)&o[0-7]+\\b",
+          "name": "constant.numeric.octal.xojo"
+        },
+        {
+          "match": "(?i)&b[01]+\\b",
+          "name": "constant.numeric.binary.xojo"
+        },
+        {
+          "match": "(?i)&c[0-9a-f]+\\b",
+          "name": "constant.other.color.xojo"
+        },
+        {
+          "match": "(?i)&u[0-9a-f]+\\b",
+          "name": "constant.character.unicode.xojo"
+        },
+        {
+          "match": "(?i)(?:\\b\\d+(?:\\.\\d*)?|(?<![\\w.])\\.\\d+)(?:e[+-]?\\d+)?",
+          "name": "constant.numeric.decimal.xojo"
+        }
+      ]
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "<>|<=|>=|<|>",
+          "name": "keyword.operator.comparison.xojo"
+        },
+        {
+          "match": "[-+*/]=",
+          "name": "keyword.operator.assignment.compound.xojo"
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.xojo"
+        },
+        {
+          "match": "[-+*/\\\\^]",
+          "name": "keyword.operator.arithmetic.xojo"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "\\.",
+          "name": "punctuation.accessor.xojo"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.xojo"
+        },
+        {
+          "match": ":",
+          "name": "punctuation.separator.pair.xojo"
+        },
+        {
+          "match": ";",
+          "name": "punctuation.terminator.xojo"
+        },
+        {
+          "match": "\\(",
+          "name": "punctuation.section.parens.begin.xojo"
+        },
+        {
+          "match": "\\)",
+          "name": "punctuation.section.parens.end.xojo"
+        }
+      ]
+    }
+  }
+}
