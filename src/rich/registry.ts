@@ -11,6 +11,7 @@ import { javascript, typescript } from "./js";
 import { kotlin } from "./kotlin";
 import { lua } from "./lua";
 import { php } from "./php";
+import { powershell } from "./powershell";
 import { python } from "./python";
 import { ruby } from "./ruby";
 import { rust } from "./rust";
@@ -33,6 +34,7 @@ export const REFINERS: Record<string, Refiner> = {
   tsx: typescript,
   lua,
   php,
+  powershell,
   python,
   ruby,
   rust,
