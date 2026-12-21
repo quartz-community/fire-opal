@@ -1,5 +1,6 @@
 // The languages with rich tokens, by Prism id (`components.json`; a fence's aliases map to it):
 // one line per language, its refiner in a module of its own (README.md here).
+import { apex } from "./apex";
 import { c, cpp } from "./c";
 import { csharp } from "./csharp";
 import { dart } from "./dart";
@@ -17,6 +18,7 @@ import { scala } from "./scala";
 import { swift } from "./swift";
 
 export const REFINERS: Record<string, Refiner> = {
+  apex,
   c,
   cpp,
   csharp,

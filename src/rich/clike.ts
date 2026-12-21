@@ -217,6 +217,8 @@ export interface CLike {
    * label binds with `let` or `var`: then they are its variables, hiding parameters (Swift).
    */
   expressionPatterns?: boolean;
+  /** `List<Id>`, `Map<Id, T>.class`: a type keyword's `<…>` holds types (Apex's, Prism's operators). */
+  keywordGenerics?: boolean;
 }
 
 /** `typeModifiers`' default: keywords in a Kotlin type. */
@@ -506,6 +508,7 @@ function complete(d: CLike): CLike {
     recordTypes: d.recordTypes,
     caseGuards: d.caseGuards,
     expressionPatterns: d.expressionPatterns,
+    keywordGenerics: d.keywordGenerics,
   } satisfies Record<keyof CLike, unknown>;
 }
 
@@ -1069,7 +1072,10 @@ function classify(
             t === "{" ||
             t === "=>" ||
             (t === "->" && f.role === Role.Params && braced(f)))) ||
-        (k !== "" && !typeModifiers.has(k))
+        (k !== "" &&
+          !typeModifiers.has(k) &&
+          // (Apex's `implements A, System.Comparable`: a keyword qualifies a supertype)
+          !(f.type === Type.Heading && d.heritageKeywords !== undefined && isText(next, ".")))
       ) {
         f.type = Type.None;
         f.angle = 0;
@@ -1559,9 +1565,13 @@ function classify(
       declare(u, f, true, i);
     } else if (
       f.role === Role.Call &&
-      f.state === 0 &&
       isOp(next, "=") &&
-      (d.namedArguments || annotationArguments(f))
+      ((f.state === 0 && (d.namedArguments || annotationArguments(f))) ||
+        // Apex's `@A(a=1 b='x')`: no commas
+        // (Prism's `class-name` may hold the value before it: `required=false label=`)
+        (prev !== undefined &&
+          (operandEnd(prev) || prev.type === "class-name") &&
+          annotationArguments(f)))
     ) {
       cls = "parameter";
     } else if (f.role === Role.Init && start && isOp(next, "=")) {
@@ -1950,6 +1960,9 @@ function classify(
       return;
     }
     if ((is & TYPE) !== 0) {
+      if (d.keywordGenerics === true && isOp(next, "<"))
+        // `List<Id> x`, `(Map<Id, T>) y`: its type arguments
+        typeUntil = Math.max(typeUntil, angleClose(units, i + 1, false));
       f.start = false;
       if (f.role === Role.ClassBody && f.decl <= 1) f.decl = 1;
       return;
@@ -1958,7 +1971,10 @@ function classify(
       (is & HERITAGE) !== 0 &&
       !isText(prev, ".") &&
       !isText(prev, "?.") &&
-      (next?.kind === ID || next?.type === "class-name")
+      (next?.kind === ID ||
+        next?.type === "class-name" ||
+        // (Apex's `implements System.Comparable`)
+        (isKeyword(next) && isText(units[i + 2], ".")))
     ) {
       // `extends _Base`, `implements int, _I`, `on _E catch`: supertypes up to the `{`
       f.start = false;
