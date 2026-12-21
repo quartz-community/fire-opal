@@ -540,13 +540,13 @@ plain.
 
 Fortran (Prism colours no names; `a(i)` is a call or an array's element):
 
-| What                                                                                           | Token             | Colour            |
-| ---------------------------------------------------------------------------------------------- | ----------------- | ----------------- |
-| `call s(…)`; a function of the code, an `external` or an intrinsic before `(`; units' names    | `function`        | `--code-function` |
-| `type(t)`, `class(t)`, `extends(t)`, `type is (t)`, derived types' names                       | `class-name`      | `--code-function` |
-| `a%b`, `a%f()`                                                                                 | `property-access` | `--code-function` |
-| dummy arguments and their uses (their declarations too), keyword arguments (`f(n=3)`, `len=8`) | `parameter`       | `--code-property` |
-| derived types' components                                                                      | `property`        | `--code-property` |
+| What                                                                                             | Token             | Colour            |
+| ------------------------------------------------------------------------------------------------ | ----------------- | ----------------- |
+| `call s(…)`; a function of the code, an `external` or an intrinsic before `(`; procedures' names | `function`        | `--code-function` |
+| `type(t)`, `class(t)`, `extends(t)`, `type is (t)`, derived types' names                         | `class-name`      | `--code-function` |
+| `a%b`, `a%f()`                                                                                   | `property-access` | `--code-function` |
+| dummy arguments and their uses (their declarations too), keyword arguments (`f(n=3)`, `len=8`)   | `parameter`       | `--code-property` |
+| derived types' components                                                                        | `property`        | `--code-property` |
 
 Names compare case-insensitively. A name before `(` is a call only where the code says so: a
 function or subroutine of the block, an `external`, or an intrinsic (`sqrt`, `size`), and not
