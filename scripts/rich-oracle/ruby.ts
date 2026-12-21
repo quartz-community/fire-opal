@@ -74,8 +74,20 @@ function kind(node: Node): [string, Array<string | null>] {
   }
   if (p.type === "scope_resolution" && same(p.childForFieldName("name"), node))
     return ["method", F];
+  // `_1` to `_9` in a block: its numbered parameters (Ruby 2.7; reserved since Ruby 3.0)
+  if (node.type === "identifier" && /^_[1-9]$/.test(node.text) && inBlock(node))
+    return ["numbered parameter", P];
   // any other name (a local, a parameter's use, a hash key): no colour, or the property colour
   return ["other", [null, "property"]];
+}
+
+/** Whether a node is in a block or a lambda (not only in a method, a class or a module). */
+function inBlock(node: Node): boolean {
+  for (let p = node.parent; p; p = p.parent) {
+    if (BLOCKS.has(p.type)) return true;
+    if (GATES.has(p.type)) return false;
+  }
+  return false;
 }
 
 // ---- Ruby's scopes, for the parameters' uses: `def`, `class` and `module` see none of the names
@@ -168,18 +180,20 @@ const language: OracleLanguage = {
     "parameter decl",
     "block parameter",
     "parameter use",
+    "numbered parameter",
     "other",
   ],
   thresholds: {
     constant: 0.95,
     call: 0.95,
     // (without parentheses: a name followed by an argument on its line, not a bare name)
-    "command call": 0.95,
+    "command call": 0.98,
     method: 0.95,
     "parameter decl": 0.99,
     "block parameter": 0.95,
     // (its misses: names after code Prism tokenizes differently, `'%d' % (i)` as a string)
     "parameter use": 0.995,
+    "numbered parameter": 0.99,
     // names that aren't any of these keep Obsidian's colour (none): precision
     other: 0.99,
   },

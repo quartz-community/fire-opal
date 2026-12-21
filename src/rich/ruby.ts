@@ -5,9 +5,11 @@
 //   { |a, (b, c)| … }, do |x; y| … end    a, b, c, x, y: parameter (block parameters)
 //   ->(x) { … }, -> x { … }               x: parameter
 //   def m(a) a + 1 end, { |x| "#{x}" }    a, x: parameter (their uses: see "Parameter uses")
+//   xs.map { _1 * 2 }                     _1: parameter (a block's numbered parameter)
 //   Foo::Bar, class A < Base, rescue E    Foo, Bar, Base, E: class-name (a capitalised name is a
 //                                         constant: a class or a module, nearly always)
 //   obj.name, obj&.name, Foo::name        name: property-access (function if called with `(`)
+//   256.times, $1.to_i                    times, to_i: property-access (Prism's number has the dot)
 //   f(x), puts x, attr_reader :a, empty?  f, puts, attr_reader, empty: function (calls)
 //
 // Prism already has `def`'s name (`function`), `class`'s and `module`'s names, `X.new`'s class,
@@ -17,8 +19,10 @@
 // hash keys Prism misses stay plain.
 //
 // A call without parentheses (`puts x`) is a name followed on its line by an argument (a string,
-// symbol, number, variable, constant or name, or `do`); not after `alias`/`undef`, not on a line
-// with a ternary `? :` or a `while`/`until`/`for` (whose `do` isn't a block's). One pass over the
+// symbol, number, variable, constant or name, `$1`, a heredoc Prism misses: `<<-X, …`, or `do`);
+// not after `alias`/`undef`, not on a line with a ternary `? :` or a `while`/`until`/`for` (whose
+// `do` isn't a block's). A `do` is the name's only at a statement's start or after an assignment
+// or `@xs <<` (`x = loop do`, `@f ||= lambda do`); after a name it is that call's (`f x do`). One pass over the
 // units with a stack of brackets (parameters, block parameters, other); every lookahead is the
 // next unit or two: linear.
 import { isIdPart } from "../core/chars";
@@ -33,6 +37,7 @@ import {
   isIdText,
   isText,
   type Lexicon,
+  OTHER,
   refiner,
   TOKEN,
   tokenOf,
@@ -112,6 +117,8 @@ function frame(role: Role, close: number, sink = Sink.None): Frame {
 const scope = new Scope();
 /** The parameters visible at an interpolation's stream, for its own classify. */
 const envs = new WeakMap<TokenStream, string[]>();
+/** The interpolations in a block's body (their `_1` is the block's numbered parameter). */
+const inBlocks = new WeakSet<TokenStream>();
 /** At most this many visible names are handed to an interpolation. */
 const ENV_MAX = 64;
 
@@ -127,6 +134,8 @@ interface Construct {
   endless: boolean;
   /** The bracket stack's depth where it opened. */
   depth: number;
+  /** A block's body (or a lambda's, a hash's: a `{`). */
+  block: boolean;
 }
 
 /** Keywords after which `if`, `unless`, `while` and `until` start an expression (not modifiers). */
@@ -179,14 +188,22 @@ function endsValue(prev: Unit, host: TokenStream): boolean {
 /** The parameters visible now, for interpolations (undefined: not known since the last binding). */
 let handed: string[] | undefined;
 
-/** Hands the parameters visible now (of gate `gate`) to the interpolations inside a token. */
-function handOver(t: Token, gate: number): void {
+/**
+ * Hands the parameters visible now (of gate `gate`) to the interpolations inside a token, and
+ * whether they are in a block.
+ */
+function handOver(t: Token, gate: number, block: boolean): void {
   const content = t.content;
   if (typeof content === "string") return;
   const type = t.type;
   if (type === "content") {
-    handed ??= (scope.parameters(ENV_MAX) ?? []).filter((name) => scope.get(name)!.owner === gate);
-    if (handed.length) envs.set(content, handed);
+    if (scope.size > 0) {
+      handed ??= (scope.parameters(ENV_MAX) ?? []).filter(
+        (name) => scope.get(name)!.owner === gate,
+      );
+      if (handed.length) envs.set(content, handed);
+    }
+    if (block) inBlocks.add(content);
   } else if (
     type === "interpolation" ||
     type === "string-literal" ||
@@ -196,7 +213,7 @@ function handOver(t: Token, gate: number): void {
     // (the holders of `LEXICON`)
     for (let k = 0; k < content.length; k++) {
       const x = content[k]!;
-      if (typeof x !== "string" && typeof x.content !== "string") handOver(x, gate);
+      if (typeof x !== "string" && typeof x.content !== "string") handOver(x, gate, block);
     }
   }
 }
@@ -239,6 +256,87 @@ function range(u: Unit | undefined): boolean {
   return u !== undefined && u.type === "number" && u.text.endsWith(".");
 }
 
+/** A method's name after a number Prism ended with its dot: `256.times`, `$1.to_i`. */
+function afterNumber(u: Unit, prev: Unit | undefined): boolean {
+  return (
+    prev !== undefined &&
+    prev.type === "number" &&
+    prev.text.endsWith(".") &&
+    prev.at === u.at - 1 &&
+    (u.kind !== ID || u.offset === 0)
+  );
+}
+
+/**
+ * Whether a call without parentheses takes the unit at `k` as its first argument: one `argument`
+ * starts, a global variable Prism leaves plain (`$1`, `$!`, `$~`), or a heredoc Prism misses (its
+ * name not ending its line: `class_eval <<-RUBY, __FILE__`, `<<~EOS.strip`).
+ */
+function argumentAt(units: Unit[], k: number, host: TokenStream): boolean {
+  const u = units[k];
+  if (argument(u, host)) return true;
+  if (u === undefined || u.nl) return false;
+  const next = units[k + 1];
+  if (u.kind === OTHER) {
+    // (`$` and the token after it: plain text ending with the `$`, then that token)
+    if (u.text !== "$" || next === undefined || next.kind !== TOKEN || next.nl) return false;
+    const before = host[next.at - 1];
+    return typeof before === "string" && before.endsWith("$");
+  }
+  if (u.kind !== TOKEN || u.text !== "<<" || !touchingAfter(u, next)) return false;
+  // `<<-NAME`, `<<~NAME`, `<<-'NAME'` (not `<<NAME`: `buf <<FOO` may append to a local)
+  if (!isText(next, "-") && !isText(next, "~")) return false;
+  const name = units[k + 2];
+  return (
+    touchingAfter(next!, name) &&
+    (name!.kind === ID ||
+      name!.type === "constant" ||
+      name!.type === "class-name" ||
+      name!.type === "string-literal")
+  );
+}
+
+/** Whether `next` starts right where the token `u` ends. */
+function touchingAfter(u: Unit, next: Unit | undefined): boolean {
+  return (
+    next !== undefined &&
+    !next.nl &&
+    next.at === u.at + 1 &&
+    (next.kind !== ID || next.offset === 0)
+  );
+}
+
+/** `_1` to `_9`: a block's numbered parameters (Ruby 2.7; reserved since Ruby 3.0). */
+function numbered(u: Unit, host: TokenStream): boolean {
+  if (u.end - u.offset !== 2) return false;
+  const s = host[u.at] as string;
+  const d = s.charCodeAt(u.offset + 1);
+  return s.charCodeAt(u.offset) === 0x5f && d >= 0x31 && d <= 0x39;
+}
+
+/** Comparisons: operators ending with `=` that don't assign. */
+const COMPARISONS = new Set(["==", "!=", "<=", ">=", "==="]);
+
+/** An assignment: `=`, `||=`, `+=`, `<<=`, … */
+function assigns(u: Unit | undefined): boolean {
+  if (u === undefined || u.kind === ID) return false;
+  const t = u.text;
+  return t === "=" || (u.type === "operator" && t.endsWith("=") && !COMPARISONS.has(t));
+}
+
+/**
+ * `<value> << name` at a statement's start (`@filters << lambda do`): no call without parentheses
+ * before the name, whose `do` would be that call's.
+ */
+function appends(units: Unit[], i: number): boolean {
+  const op = units[i - 1]!;
+  const value = units[i - 2];
+  if (!isText(op, "<<") || op.nl || value === undefined) return false;
+  if (value.kind !== ID && value.type !== "variable") return false;
+  const before = units[i - 3];
+  return value.nl || before === undefined || isText(before, ";");
+}
+
 /** A capitalised ASCII name: a constant (a class or a module). */
 function capitalised(u: Unit, host: TokenStream): boolean {
   const c = (host[u.at] as string).charCodeAt(u.offset);
@@ -279,10 +377,20 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
 
   /** How many of `scopes` an `end` closes (not `{`s). */
   let keywords = 0;
-  const open = (close: number, isGate: boolean): Construct => {
-    const c: Construct = { mark: scope.mark, gate, close, endless: false, depth: stack.length };
+  /** How many of `scopes` are blocks' bodies (where `_1` is a numbered parameter). */
+  let blocks = inBlocks.has(host) ? 1 : 0;
+  const open = (close: number, isGate: boolean, block = false): Construct => {
+    const c: Construct = {
+      mark: scope.mark,
+      gate,
+      close,
+      endless: false,
+      depth: stack.length,
+      block,
+    };
     scopes.push(c);
     if (close < 0) keywords++;
+    if (block) blocks++;
     if (isGate) {
       gate = ++gates;
       handed = undefined;
@@ -299,13 +407,14 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
     for (let j = k; j < scopes.length; j++) {
       const d = scopes[j]!;
       if (d.close < 0) keywords--;
+      if (d.block) blocks--;
       if (d === def) def = undefined;
     }
     scopes.length = k;
   };
   /** A block's or a lambda's body opens: its scope, and a lambda's parameters in it. */
   const body = (close: number): void => {
-    open(close, false);
+    open(close, false, true);
     if (lambda !== undefined && stack.length - (close >= 0 ? 1 : 0) === lambdaDepth) {
       for (const name of lambda) scope.bind(name, true, gate);
       handed = undefined;
@@ -382,11 +491,15 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
       } else if (
         (isText(prev, ".") && !range(units[i - 2])) ||
         isText(prev, "&.") ||
-        prev?.type === "double-colon"
+        prev?.type === "double-colon" ||
+        afterNumber(u, prev)
       ) {
         cls = capitalised(u, host) && !call ? "class-name" : call ? "function" : "property-access";
       } else if (capitalised(u, host)) {
         cls = call && touching(u, next, host) ? "function" : "class-name";
+      } else if (blocks > 0 && !call && numbered(u, host)) {
+        // a block's numbered parameter: `xs.map { _1 * 2 }` (no other name can be `_1`)
+        cls = "parameter";
       } else if (
         scope.size > 0 &&
         !aliasing &&
@@ -396,9 +509,14 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
         !(isPunct(next, "{") && !next!.nl) &&
         !(
           !touching(u, next, host) &&
+          // (not `argumentAt`: `x <<-Y` shifts a local, `x $1` is no Ruby)
           argument(next, host) &&
           next!.type !== "symbol" &&
-          !(loop && isKeyword(next, "do"))
+          !(
+            isKeyword(next, "do") &&
+            // `Dir.chdir path do`, `f x do`: the block is the call's before it, `x` its argument
+            (loop || (prev?.kind === ID && !u.nl && !glued(prev, host)))
+          )
         ) &&
         !((isText(next, "?") || isText(next, "!")) && touching(u, next, host)) &&
         visible(u)
@@ -412,11 +530,16 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
         (!noCommand &&
           (((isText(next, "?") || isText(next, "!")) && touching(u, next, host)) ||
             (!touching(u, next, host) &&
-              argument(next, host) &&
-              // `f x do`: the block is `f`'s; `loop do`, `x = loop do`: the name's
+              argumentAt(units, i + 1, host) &&
+              // `f x do`: the block is `f`'s; `loop do`, `x = loop do`, `@x ||= lambda do`,
+              // `@xs << lambda do`: the name's
               (!isKeyword(next, "do") ||
                 (!loop &&
-                  (prev === undefined || u.nl || isText(prev, "=") || isText(prev, ";")))))))
+                  (prev === undefined ||
+                    u.nl ||
+                    isText(prev, ";") ||
+                    assigns(prev) ||
+                    appends(units, i)))))))
       ) {
         cls = "function";
       }
@@ -501,6 +624,7 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
       // (a keyword after `.` is a method's name: `range.end`, `self.class`)
       const method =
         isText(prev, ".") ||
+        afterNumber(u, prev) ||
         isText(prev, "&.") ||
         prev?.type === "double-colon" ||
         isKeyword(prev, "def") ||
@@ -600,7 +724,8 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
           : false;
       if (params && f.state === 0 && u.kind === TOKEN) f.state = 1;
       // a string's interpolations see the parameters visible here
-      if (u.kind === TOKEN && u.text === "" && scope.size > 0) handOver(tokenOf(u, host), gate);
+      if (u.kind === TOKEN && u.text === "" && (scope.size > 0 || blocks > 0))
+        handOver(tokenOf(u, host), gate, blocks > 0);
     }
     prev = u;
   }
