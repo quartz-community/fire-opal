@@ -4766,5 +4766,61 @@
   "regexes": 12,
   "bytes": 5191,
   "gzip": 1273
+ },
+ "javadoc": {
+  "scope": "text.html.javadoc",
+  "display": "JavaDoc",
+  "embedded": [
+   "java"
+  ],
+  "includes": [
+   "source.java"
+  ],
+  "bundled": true,
+  "own": true,
+  "rules": 45,
+  "regexes": 33,
+  "bytes": 11933,
+  "gzip": 2058
+ },
+ "phpdoc": {
+  "scope": "text.html.phpdoc",
+  "display": "PHPDoc",
+  "bundled": true,
+  "own": true,
+  "rules": 93,
+  "regexes": 34,
+  "bytes": 15574,
+  "gzip": 2725
+ },
+ "csp": {
+  "scope": "source.csp",
+  "display": "Content-Security-Policy",
+  "bundled": true,
+  "own": true,
+  "rules": 17,
+  "regexes": 14,
+  "bytes": 6432,
+  "gzip": 1648
+ },
+ "hsts": {
+  "scope": "source.hsts",
+  "display": "HTTP Strict-Transport-Security",
+  "bundled": true,
+  "own": true,
+  "rules": 8,
+  "regexes": 4,
+  "bytes": 1982,
+  "gzip": 843
+ },
+ "hpkp": {
+  "scope": "source.hpkp",
+  "display": "HTTP Public-Key-Pins",
+  "bundled": true,
+  "own": true,
+  "rules": 12,
+  "regexes": 6,
+  "bytes": 2522,
+  "gzip": 971
  }
 }

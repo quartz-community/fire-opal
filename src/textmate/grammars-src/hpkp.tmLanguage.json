@@ -1,0 +1,88 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "hpkp",
+  "displayName": "HTTP Public-Key-Pins",
+  "scopeName": "source.hpkp",
+  "comment": "Opal's own grammar for Public-Key-Pins header values (MIT, Opal contributors): directives (pin-sha256 with its base64 hash, max-age with its seconds, includeSubDomains, report-uri with its URI, and those Prism knows), quoted values, the header name if present, `;`. Written from RFC 7469 section 2.1 (https://www.rfc-editor.org/rfc/rfc7469#section-2.1) and Opal's Prism-based grammar (src/languages/hpkp.ts).",
+  "patterns": [
+    {
+      "include": "#header"
+    },
+    {
+      "include": "#directive"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "header": {
+      "match": "^[ \\t]*(Public-Key-Pins(?:-Report-Only)?)[ \\t]*(:)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.header-name.hpkp"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.hpkp"
+        }
+      }
+    },
+    "directive": {
+      "match": "(?i)(?<=^|[\\s;:])(?:(includeSubDomains|pin-sha256|report-uri|report-to|max-age|strict)|([A-Za-z0-9!#$%&'*+.^_`|~-]+))[ \\t]*(?:(=)[ \\t]*(?:(\\\")([^\\\"]*)(\\\")|([^\\s;\\\"]*)))?",
+      "captures": {
+        "1": {
+          "name": "support.type.property-name.directive.hpkp"
+        },
+        "2": {
+          "name": "entity.other.attribute-name.directive.hpkp"
+        },
+        "3": {
+          "name": "keyword.operator.assignment.hpkp"
+        },
+        "4": {
+          "name": "punctuation.definition.string.begin.hpkp"
+        },
+        "5": {
+          "name": "string.quoted.double.hpkp",
+          "patterns": [
+            {
+              "match": "[A-Za-z][A-Za-z0-9+.-]*://[^\\s\\\"]*",
+              "name": "markup.underline.link.hpkp"
+            },
+            {
+              "match": "[A-Za-z0-9+/]{16,}=*",
+              "name": "constant.other.base64.hpkp"
+            },
+            {
+              "match": "(?<![\\w.])\\d+(?![\\w.])",
+              "name": "constant.numeric.hpkp"
+            }
+          ]
+        },
+        "6": {
+          "name": "punctuation.definition.string.end.hpkp"
+        },
+        "7": {
+          "patterns": [
+            {
+              "match": "[A-Za-z][A-Za-z0-9+.-]*://[^\\s\\\"]*",
+              "name": "markup.underline.link.hpkp"
+            },
+            {
+              "match": "[A-Za-z0-9+/]{16,}=*",
+              "name": "constant.other.base64.hpkp"
+            },
+            {
+              "match": "(?<![\\w.])\\d+(?![\\w.])",
+              "name": "constant.numeric.hpkp"
+            }
+          ]
+        }
+      }
+    },
+    "punctuation": {
+      "match": ";",
+      "name": "punctuation.terminator.directive.hpkp"
+    }
+  }
+}

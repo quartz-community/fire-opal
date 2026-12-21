@@ -1,0 +1,7 @@
+Content-Security-Policy: default-src 'self'; img-src * data: blob:; media-src media1.com media2.com
+script-src 'self' 'nonce-r4nd0m' 'sha256-EpOpN/ahUF6jhWShDUdy+NvvtaGcu5F7qM6+x2mfkh4=' 'strict-dynamic' https://cdn.example.com:443/js/
+style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors https://*.example.com
+connect-src 'self' wss://api.example.com:*; worker-src blob:; upgrade-insecure-requests
+sandbox allow-scripts allow-same-origin; report-to csp-endpoint; report-uri /csp-report
+require-trusted-types-for 'script'; trusted-types default dompurify 'allow-duplicates'
+x-fake-directive 'self', default-src 'none'

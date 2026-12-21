@@ -65,5 +65,62 @@
       "RFC 3986, Uniform Resource Identifier (URI): Generic Syntax: https://www.rfc-editor.org/rfc/rfc3986",
       "Opal's Prism-based grammar: src/languages/uri.ts"
     ]
+  },
+  "javadoc": {
+    "source": "src/textmate/grammars-src/javadoc.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "JavaDoc documentation comment specification: https://docs.oracle.com/en/java/javase/21/docs/specs/javadoc/doc-comment-spec.html",
+      "Opal's Prism-based grammar: src/languages/java.ts (javadoc)"
+    ]
+  },
+  "phpdoc": {
+    "source": "src/textmate/grammars-src/phpdoc.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "phpDocumentor reference: https://docs.phpdoc.org/guide/references/phpdoc/index.html (tags: https://docs.phpdoc.org/guide/references/phpdoc/tags/index.html, types: https://docs.phpdoc.org/guide/references/phpdoc/types.html)",
+      "Opal's Prism-based grammar: src/languages/php.ts (phpdoc)"
+    ]
+  },
+  "csp": {
+    "source": "src/textmate/grammars-src/csp.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "W3C Content Security Policy Level 3: https://www.w3.org/TR/CSP3/",
+      "MDN Content-Security-Policy reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy",
+      "Opal's Prism-based grammar: src/languages/csp.ts"
+    ]
+  },
+  "hsts": {
+    "source": "src/textmate/grammars-src/hsts.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "RFC 6797, HTTP Strict Transport Security, section 6.1: https://www.rfc-editor.org/rfc/rfc6797#section-6.1",
+      "MDN Strict-Transport-Security reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security",
+      "Opal's Prism-based grammar: src/languages/hsts.ts"
+    ]
+  },
+  "hpkp": {
+    "source": "src/textmate/grammars-src/hpkp.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "RFC 7469, Public Key Pinning Extension for HTTP, section 2.1: https://www.rfc-editor.org/rfc/rfc7469#section-2.1",
+      "Opal's Prism-based grammar: src/languages/hpkp.ts"
+    ]
   }
 }

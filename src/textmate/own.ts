@@ -5,9 +5,15 @@
 // (a template language over HTML) lists them: they're registered with it.
 import { Emitter, type ScopedToken } from "./emit";
 import { Registry, tokenize, type GrammarData } from "./engine";
+import csp from "./grammars/csp";
 import git from "./grammars/git";
+import hpkp from "./grammars/hpkp";
+import hsts from "./grammars/hsts";
+import java from "./grammars/java";
+import javadoc from "./grammars/javadoc";
 import javastacktrace from "./grammars/javastacktrace";
 import jsstacktrace from "./grammars/jsstacktrace";
+import phpdoc from "./grammars/phpdoc";
 import uri from "./grammars/uri";
 
 interface Own {
@@ -25,6 +31,11 @@ for (const [names, entry] of [
   [["javastacktrace"], own(javastacktrace)],
   [["jsstacktrace"], own(jsstacktrace)],
   [["uri", "url"], own(uri)],
+  [["javadoc"], own(javadoc, java)],
+  [["phpdoc"], own(phpdoc)],
+  [["csp"], own(csp)],
+  [["hsts"], own(hsts)],
+  [["hpkp"], own(hpkp)],
 ] as const)
   for (const name of names) OWN[name] = entry;
 
