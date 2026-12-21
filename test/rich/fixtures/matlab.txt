@@ -1,0 +1,32 @@
+classdef (Sealed) Account < handle
+    properties
+        Owner
+        Balance = 0
+    end
+    methods
+        function obj = Account(owner, balance)
+            obj.Owner = owner;
+            obj.Balance = balance;
+        end
+        function deposit(obj, amount)
+            if amount <= 0
+                error('Account:deposit', 'Amount must be positive');
+            end
+            obj.Balance = obj.Balance + amount;
+        end
+    end
+end
+
+function [total, avg] = summarize(values, weights)
+    % weighted total and mean
+    total = sum(values .* weights);
+    avg = total / numel(values);
+    scaled = arrayfun(@(v) v * avg, values);
+    fprintf("%d values\n", numel(scaled));
+    hold on
+    plot(values, scaled, 'o-');
+    s.count = numel(values);
+    s.names = cellfun(@num2str, num2cell(values), 'UniformOutput', false);
+    result = s.count + ... values is a comment here
+        avg;
+end

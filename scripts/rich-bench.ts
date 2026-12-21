@@ -77,6 +77,12 @@ export const RICH_LANGUAGES = [
   "clojure",
   "scheme",
   "racket",
+  "gdscript",
+  "perl",
+  "matlab",
+  "tcl",
+  "elixir",
+  "erlang",
 ];
 
 /** The files a language's block is made of: JSX and TSX also take JavaScript's and TypeScript's. */
@@ -114,7 +120,7 @@ function sound(tokenize: Tokenize, text: string): boolean {
     let last = stream[stream.length - 1];
     if (last === undefined) return false;
     if (typeof last === "string" && last.includes(PROBE)) return true;
-    // (a grammar with a token for every name, Haskell's and Elm's `hvariable`: the probe's token
+    // (a grammar with a token for every name, Haskell's and Elm's `hvariable`, Erlang's atom: the probe's token
     // before the line break)
     if (typeof last === "string" && !last.trim()) last = stream[stream.length - 2];
     if (last === undefined || typeof last === "string") return false;

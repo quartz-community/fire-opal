@@ -1,0 +1,44 @@
+signal health_changed(old_value, new_value)
+    old_value:parameter  new_value:parameter
+@export var items: Array[String] = []
+    String:class-name
+	set(value):
+    value:parameter
+		health_changed.emit(health, value)
+    value:parameter
+		health = clampi(value, 0, 100)
+    value:parameter
+var state: State = State.Idle
+    State:class-name  Idle:property-access
+func _physics_process(delta: float) -> void:
+    delta:parameter
+	var direction := Input.get_axis("left", "right")
+    Input:class-name
+	velocity.x = direction * speed * delta
+    x:property-access  delta:parameter
+		sprite.flip_h = direction < 0
+    flip_h:property-access
+		state = State.Running
+    State:class-name  Running:property-access
+func shoot(target: Node2D, spread := 0.1) -> void:
+    target:parameter  spread:parameter
+	var bullet := Bullet.instantiate()
+    Bullet:class-name
+	bullet.global_position = global_position
+    global_position:property-access
+	bullet.direction = (target.global_position - global_position).normalized()
+    direction:property-access  target:parameter  global_position:property-access
+	bullet.rotate(randf_range(-spread, spread))
+    spread:parameter  spread:parameter
+	$Timer.timeout.connect(func():
+    timeout:property-access
+func take_damage(amount: int, source = null) -> bool:
+    amount:parameter  source:parameter
+	if source is Enemy and amount > 0:
+    source:parameter  Enemy:class-name  amount:parameter
+		health -= amount
+    amount:parameter
+	for item: String in items:
+    String:class-name
+	var scaled = items.map(func(s): return s.length() * amount)
+    s:parameter  s:parameter  amount:parameter

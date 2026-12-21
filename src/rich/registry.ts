@@ -10,7 +10,10 @@ import { arduino, c, cpp, glsl, hlsl, objectivec } from "./c";
 import { csharp } from "./csharp";
 import { dart } from "./dart";
 import type { Refiner } from "./engine";
+import { elixir } from "./elixir";
+import { erlang } from "./erlang";
 import { fsharp } from "./fsharp";
+import { gdscript } from "./gdscript";
 import { go } from "./go";
 import { hcl } from "./hcl";
 import { elm, haskell, purescript } from "./haskell";
@@ -20,9 +23,11 @@ import { julia } from "./julia";
 import { kotlin } from "./kotlin";
 import { lua } from "./lua";
 import { clojure, lisp, racket, scheme } from "./lisp";
+import { matlab } from "./matlab";
 import { nix } from "./nix";
 import { odin } from "./odin";
 import { ocaml } from "./ml";
+import { perl } from "./perl";
 import { php } from "./php";
 import { powershell } from "./powershell";
 import { python } from "./python";
@@ -34,6 +39,7 @@ import { sql } from "./sql";
 import { swift } from "./swift";
 import { v } from "./v";
 import { zig } from "./zig";
+import { tcl } from "./tcl";
 
 export const REFINERS: Record<string, Refiner> = {
   arduino,
@@ -85,4 +91,10 @@ export const REFINERS: Record<string, Refiner> = {
   clojure,
   scheme,
   racket,
+  gdscript,
+  perl,
+  matlab,
+  tcl,
+  elixir,
+  erlang,
 };
