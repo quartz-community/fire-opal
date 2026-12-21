@@ -1,6 +1,6 @@
 // Rich tokens for C and C++: what Prism's C and C++ grammars leave as plain text. One classifier
 // for both, set by a dialect (`cpp` for what C++ adds), and for the languages Prism builds on them:
-// Objective-C, GLSL, HLSL, OpenCL C, Arduino (see "Dialects" at the end, "Objective-C" in
+// Objective-C, GLSL, HLSL, Arduino (see "Dialects" at the end, "Objective-C" in
 // `classify`):
 //
 //   int f(const char *s, Foo **p, int a[])   s, p, a: parameter;  Foo: class-name
@@ -250,14 +250,11 @@ const isOp = (u: Unit | undefined, text: string): boolean =>
   u !== undefined && u.kind === TOKEN && u.type === "operator" && u.text === text;
 const isScope = (u: Unit | undefined): boolean =>
   u !== undefined && u.kind === TOKEN && u.type === "double-colon";
-/** A type Prism has: a `class-name`, OpenCL's host types, OpenCL C's built-in types. */
+/** A type Prism has: a `class-name`, OpenCL's host types. */
 const isTypeToken = (u: Unit | undefined): boolean =>
   u !== undefined &&
   u.kind === TOKEN &&
-  (u.type === "class-name" ||
-    u.type === "type-opencl-host" ||
-    u.type === "type-opencl-host-cpp" ||
-    u.type === "builtin-type");
+  (u.type === "class-name" || u.type === "type-opencl-host" || u.type === "type-opencl-host-cpp");
 /** A function's name Prism has. */
 const isFunction = (u: Unit | undefined): boolean =>
   u !== undefined &&
@@ -2517,7 +2514,7 @@ export const cpp = cfamily({
 // a declaration's start (`in`, `uniform`, `groupshared`), GLSL's `layout(…)` and interface blocks
 // (`uniform Block { … } b;`: Block a type, its fields properties), HLSL's `cbuffer Name {` (its
 // names are globals: plain) and semantics (`float4 p : SV_Position`, `f(…) : SV_Target {`: plain).
-// OpenCL C: its vector types and address spaces. Arduino (Prism's extends C++ but replaces its
+// Arduino (Prism's extends C++ but replaces its
 // keywords): C++ with the keywords Arduino's grammar leaves plain read as keywords. Objective-C
 // (extends C, replacing its keywords): see "Objective-C" in `classify`.
 
@@ -2682,45 +2679,6 @@ export const hlsl = cfamily({
     "export",
   ]),
   known: NONE,
-});
-
-export const opencl = cfamily({
-  ...C_DIALECT,
-  types: new Set([
-    ...C_TYPES,
-    ...words(
-      [
-        "bool",
-        "char",
-        "uchar",
-        "int",
-        "uint",
-        "long",
-        "ulong",
-        "short",
-        "ushort",
-        "half",
-        "quad",
-        "float",
-        "double",
-      ],
-      [""],
-      ["", "2", "3", "4", "8", "16"],
-    ),
-    "complex",
-    "imaginary",
-  ]),
-  specifiers: new Set([
-    ...C_SPECIFIERS,
-    ...words(
-      ["", "__"],
-      ["constant", "global", "kernel", "local", "private", "read_only", "read_write", "write_only"],
-    ),
-    "uniform",
-    "packed",
-    "restrict",
-  ]),
-  known: new Set(["FILE", "bool"]),
 });
 
 /** C++'s keywords Arduino's grammar leaves plain (it replaces C++'s with its own). */

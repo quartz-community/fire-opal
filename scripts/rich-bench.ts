@@ -45,7 +45,6 @@ export const RICH_LANGUAGES = [
   "objectivec",
   "glsl",
   "hlsl",
-  "opencl",
   "arduino",
   "go",
   "rust",

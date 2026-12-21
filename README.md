@@ -84,7 +84,7 @@ Obsidian's tokens are the default, and stay exactly Prism's and Obsidian's (the 
 them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as plain text, in
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
 tokens: JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++,
-Objective-C, GLSL, HLSL, OpenCL C, Arduino, Go, Rust, Ruby, PHP, Lua, Apex, Solidity, Groovy, Gradle,
+Objective-C, GLSL, HLSL, Arduino, Go, Rust, Ruby, PHP, Lua, Apex, Solidity, Groovy, Gradle,
 Vala, D, Crystal, Nix, HCL, SQL, Bash (and shell sessions), PowerShell, R, Julia, OCaml and F#; the
 others are unchanged in rich mode.
 
@@ -460,7 +460,7 @@ variable of the same name: a loop's or a `let`'s (after their line), a comprehen
 or `local x`. Symbols (`:name`), modules (`Base.`), `import`/`using` lines and other variables stay
 plain, as do names Prism split (`2x`, `approxπ`, `$x`).
 
-Objective-C, GLSL, HLSL, OpenCL C and Arduino take C's refinements (Arduino C++'s; its grammar
+Objective-C, GLSL, HLSL and Arduino take C's refinements (Arduino C++'s; its grammar
 leaves C++'s keywords such as `const`, `static`, `class` plain, and they stay plain), and:
 
 | What                                                                                                                    | Token                          | Colour                               |
@@ -522,7 +522,7 @@ milliseconds per 200 KB either way):
 | 10–20%          | JavaScript 13%, TypeScript 11%, JSX 11%, TSX 10%, Java 12%, C# 14%, Kotlin 12%, HLSL 13%, Rust 15%, HCL 12%, PowerShell 14% |
 | 20–30%          | Scala 22%, C++ 25%, Ruby 24%, Go 30%, F# 21%, Apex 25%, Vala 22%, Crystal 29%                                               |
 | 30–45%          | Swift 31%, Dart 41%, Python 44%, Lua 33%, Objective-C 36%, Arduino 38%, Nix 35%, OCaml 35%, Solidity 34%, D 35%             |
-| 45–70%          | C 51%, GLSL 51%, OpenCL C 49%, R 55%, Julia 67%, Groovy 61%, Gradle 54%                                                     |
+| 45–70%          | C 51%, GLSL 51%, R 55%, Julia 67%, Groovy 61%, Gradle 54%                                                                   |
 
 All the languages in one process, as in a site build (`--mixed`): 27%.
 

@@ -6,7 +6,7 @@ import { gradle, groovy } from "./groovy";
 import { d } from "./d";
 import { apex } from "./apex";
 import { bash, shellSession } from "./bash";
-import { arduino, c, cpp, glsl, hlsl, objectivec, opencl } from "./c";
+import { arduino, c, cpp, glsl, hlsl, objectivec } from "./c";
 import { csharp } from "./csharp";
 import { dart } from "./dart";
 import type { Refiner } from "./engine";
@@ -54,7 +54,6 @@ export const REFINERS: Record<string, Refiner> = {
   nix,
   objectivec,
   ocaml,
-  opencl,
   php,
   powershell,
   python,
