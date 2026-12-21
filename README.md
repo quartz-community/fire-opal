@@ -78,7 +78,8 @@ speed: [AGENTS.md](AGENTS.md), [docs/performance.md](docs/performance.md).
 
 ## License
 
-MIT. The grammars keep their own licences (MIT, Apache-2.0, BSD, ISC, MPL-2.0 and others; Shiki's
-GPL and unlicensed grammars are replaced by Fire Opal's own or other permissive ones), listed with
+MIT. The grammars keep their own licences, all permissive (MIT, Apache-2.0, BSD, ISC and TextMate
+bundle grants; Shiki's GPL, MPL-2.0 and unlicensed grammars are replaced by Fire Opal's own or other
+permissive ones), listed with
 their sources and texts in [LICENSE-THIRD-PARTY.md](LICENSE-THIRD-PARTY.md). The Prism mode ports
 Prism (MIT, Lea Verou).

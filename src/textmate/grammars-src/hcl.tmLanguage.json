@@ -1,0 +1,608 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "hcl",
+  "displayName": "HashiCorp HCL",
+  "scopeName": "source.hcl",
+  "comment": "Opal's own HCL grammar (MIT, Opal contributors), written from HCL's native syntax specification (https://github.com/hashicorp/hcl/blob/main/hclsyntax/spec.md: comments, identifiers with dashes, numeric literals, true/false/null, blocks with string or identifier labels, attributes, object and tuple constructors, for expressions, splats, function calls with expansion, templates with ${ } interpolations, %{ } directives, ~ strip markers, $${ and %%{ escapes, heredocs <<EOT and <<-EOT) and Opal's Prism-based grammar (src/languages/hcl.ts). Terraform's grammar (source.hcl.terraform) includes it.",
+  "fileTypes": ["hcl", "nomad", "pkr.hcl"],
+  "patterns": [
+    {
+      "include": "#body"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "begin": "/\\*",
+          "end": "\\*/",
+          "name": "comment.block.hcl",
+          "captures": {
+            "0": {
+              "name": "punctuation.definition.comment.hcl"
+            }
+          }
+        },
+        {
+          "match": "(#).*",
+          "name": "comment.line.number-sign.hcl",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.hcl"
+            }
+          }
+        },
+        {
+          "match": "(//).*",
+          "name": "comment.line.double-slash.hcl",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.hcl"
+            }
+          }
+        }
+      ]
+    },
+    "body": {
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#block"
+        },
+        {
+          "include": "#attribute"
+        },
+        {
+          "include": "#expressions"
+        }
+      ]
+    },
+    "block": {
+      "name": "meta.block.hcl",
+      "begin": "(?:^|(?<=\\{))\\s*([^\\W\\d][\\w-]*)((?:\\s+(?:\"(?:[^\"\\\\]|\\\\.)*\"|[^\\W\\d][\\w-]*))*)\\s*(\\{)",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.name.type.hcl"
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "#block-labels"
+            }
+          ]
+        },
+        "3": {
+          "name": "punctuation.section.block.begin.hcl"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.block.end.hcl"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#body"
+        }
+      ]
+    },
+    "block-labels": {
+      "patterns": [
+        {
+          "match": "(\")((?:[^\"\\\\]|\\\\.)*)(\")",
+          "name": "string.quoted.double.hcl",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.hcl"
+            },
+            "3": {
+              "name": "punctuation.definition.string.end.hcl"
+            }
+          }
+        },
+        {
+          "match": "[^\\W\\d][\\w-]*",
+          "name": "entity.name.label.hcl"
+        }
+      ]
+    },
+    "attribute": {
+      "match": "(?:^|(?<=\\{))\\s*([^\\W\\d][\\w-]*)\\s*(=)(?![=>])",
+      "captures": {
+        "1": {
+          "name": "variable.other.declaration.hcl"
+        },
+        "2": {
+          "name": "keyword.operator.assignment.hcl"
+        }
+      }
+    },
+    "expressions": {
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#heredoc"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#constants"
+        },
+        {
+          "include": "#for-keywords"
+        },
+        {
+          "include": "#function-call"
+        },
+        {
+          "include": "#object"
+        },
+        {
+          "include": "#tuple"
+        },
+        {
+          "include": "#parens"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "include": "#member"
+        },
+        {
+          "include": "#variable"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.hcl"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "match": "(?<![\\w-])\\d+(?:\\.\\d+(?:[eE][+-]?\\d+)?|[eE][+-]?\\d+)(?![\\w-])",
+          "name": "constant.numeric.float.hcl"
+        },
+        {
+          "match": "(?<![\\w-])\\d+(?![\\w-])",
+          "name": "constant.numeric.integer.hcl"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "match": "(?<![\\w.-])(?:true|false)(?![\\w-])",
+          "name": "constant.language.boolean.hcl"
+        },
+        {
+          "match": "(?<![\\w.-])null(?![\\w-])",
+          "name": "constant.language.null.hcl"
+        }
+      ]
+    },
+    "for-keywords": {
+      "patterns": [
+        {
+          "match": "(?<=[\\[{])\\s*(for)\\s+([^\\W\\d][\\w-]*)(?:\\s*(,)\\s*([^\\W\\d][\\w-]*))?\\s+(in)(?![\\w-])",
+          "captures": {
+            "1": {
+              "name": "keyword.control.for.hcl"
+            },
+            "2": {
+              "name": "variable.other.readwrite.hcl"
+            },
+            "3": {
+              "name": "punctuation.separator.hcl"
+            },
+            "4": {
+              "name": "variable.other.readwrite.hcl"
+            },
+            "5": {
+              "name": "keyword.control.in.hcl"
+            }
+          }
+        }
+      ]
+    },
+    "for-if": {
+      "match": "(?<![\\w.-])if(?=\\s|\\()",
+      "name": "keyword.control.conditional.hcl"
+    },
+    "function-call": {
+      "name": "meta.function-call.hcl",
+      "begin": "([^\\W\\d][\\w-]*(?:::[^\\W\\d][\\w-]*)*)\\s*(\\()",
+      "beginCaptures": {
+        "1": {
+          "patterns": [
+            {
+              "include": "#function-name"
+            }
+          ]
+        },
+        "2": {
+          "name": "punctuation.section.parens.begin.hcl"
+        }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.end.hcl"
+        }
+      },
+      "patterns": [
+        {
+          "match": "\\.\\.\\.",
+          "name": "keyword.operator.expand.hcl"
+        },
+        {
+          "include": "#expressions"
+        }
+      ]
+    },
+    "function-name": {
+      "patterns": [
+        {
+          "match": "::",
+          "name": "punctuation.separator.namespace.hcl"
+        },
+        {
+          "match": "[^\\W\\d][\\w-]*(?=::)",
+          "name": "entity.name.namespace.hcl"
+        },
+        {
+          "match": "[^\\W\\d][\\w-]*",
+          "name": "support.function.hcl"
+        }
+      ]
+    },
+    "object": {
+      "name": "meta.braces.hcl",
+      "begin": "\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.braces.begin.hcl"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.braces.end.hcl"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#for-keywords"
+        },
+        {
+          "include": "#for-if"
+        },
+        {
+          "include": "#object-key"
+        },
+        {
+          "match": "=>",
+          "name": "keyword.operator.arrow.hcl"
+        },
+        {
+          "match": "\\.\\.\\.",
+          "name": "keyword.operator.grouping.hcl"
+        },
+        {
+          "include": "#expressions"
+        }
+      ]
+    },
+    "object-key": {
+      "patterns": [
+        {
+          "match": "(?:^|(?<=[{,]))\\s*([^\\W\\d][\\w-]*)\\s*(=|:)(?![=>])",
+          "captures": {
+            "1": {
+              "name": "variable.other.declaration.hcl"
+            },
+            "2": {
+              "name": "keyword.operator.assignment.hcl"
+            }
+          }
+        },
+        {
+          "match": "(?:^|(?<=[{,]))\\s*(\")((?:[^\"\\\\]|\\\\.)*)(\")\\s*(=|:)(?![=>])",
+          "captures": {
+            "1": {
+              "name": "string.quoted.double.hcl punctuation.definition.string.begin.hcl"
+            },
+            "2": {
+              "name": "string.quoted.double.hcl"
+            },
+            "3": {
+              "name": "string.quoted.double.hcl punctuation.definition.string.end.hcl"
+            },
+            "4": {
+              "name": "keyword.operator.assignment.hcl"
+            }
+          }
+        }
+      ]
+    },
+    "tuple": {
+      "name": "meta.brackets.hcl",
+      "begin": "\\[",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.brackets.begin.hcl"
+        }
+      },
+      "end": "\\]",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.brackets.end.hcl"
+        }
+      },
+      "patterns": [
+        {
+          "match": "\\G\\s*\\*(?=\\s*\\])",
+          "name": "keyword.operator.splat.hcl"
+        },
+        {
+          "include": "#for-keywords"
+        },
+        {
+          "include": "#for-if"
+        },
+        {
+          "include": "#expressions"
+        }
+      ]
+    },
+    "parens": {
+      "name": "meta.parens.hcl",
+      "begin": "\\(",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.begin.hcl"
+        }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.end.hcl"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#expressions"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "match": "==|!=|<=|>=|<|>",
+          "name": "keyword.operator.comparison.hcl"
+        },
+        {
+          "match": "&&|\\|\\||!",
+          "name": "keyword.operator.logical.hcl"
+        },
+        {
+          "match": "[-+*/%]",
+          "name": "keyword.operator.arithmetic.hcl"
+        },
+        {
+          "match": "\\?|:",
+          "name": "keyword.operator.conditional.hcl"
+        },
+        {
+          "match": "=>",
+          "name": "keyword.operator.arrow.hcl"
+        },
+        {
+          "match": "\\.\\.\\.",
+          "name": "keyword.operator.expand.hcl"
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.hcl"
+        }
+      ]
+    },
+    "member": {
+      "patterns": [
+        {
+          "match": "(\\.)(\\*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.hcl"
+            },
+            "2": {
+              "name": "keyword.operator.splat.hcl"
+            }
+          }
+        },
+        {
+          "match": "(\\.)\\s*(\\d+)(?![\\w-])",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.hcl"
+            },
+            "2": {
+              "name": "constant.numeric.integer.hcl"
+            }
+          }
+        },
+        {
+          "match": "(\\.)\\s*([^\\W\\d][\\w-]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.hcl"
+            },
+            "2": {
+              "name": "variable.other.member.hcl"
+            }
+          }
+        }
+      ]
+    },
+    "variable": {
+      "match": "[^\\W\\d][\\w-]*",
+      "name": "variable.other.readwrite.hcl"
+    },
+    "string": {
+      "name": "meta.string.hcl",
+      "begin": "\"",
+      "beginCaptures": {
+        "0": {
+          "name": "string.quoted.double.hcl punctuation.definition.string.begin.hcl"
+        }
+      },
+      "end": "\"",
+      "endCaptures": {
+        "0": {
+          "name": "string.quoted.double.hcl punctuation.definition.string.end.hcl"
+        }
+      },
+      "patterns": [
+        {
+          "match": "\\\\(?:[nrt\"\\\\]|u\\h{4}|U\\h{8})",
+          "name": "string.quoted.double.hcl constant.character.escape.hcl"
+        },
+        {
+          "match": "\\\\.",
+          "name": "string.quoted.double.hcl invalid.illegal.escape.hcl"
+        },
+        {
+          "include": "#template"
+        },
+        {
+          "match": "[^\"\\\\$%]+|[$%]",
+          "name": "string.quoted.double.hcl"
+        }
+      ]
+    },
+    "template": {
+      "patterns": [
+        {
+          "match": "\\$\\$\\{|%%\\{",
+          "name": "constant.character.escape.hcl"
+        },
+        {
+          "include": "#interpolation"
+        },
+        {
+          "include": "#directive"
+        }
+      ]
+    },
+    "interpolation": {
+      "name": "meta.interpolation.hcl",
+      "begin": "(\\$\\{)(~)?",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.embedded.begin.hcl"
+        },
+        "2": {
+          "name": "keyword.operator.template.strip.hcl"
+        }
+      },
+      "end": "(~)?(\\})",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.operator.template.strip.hcl"
+        },
+        "2": {
+          "name": "punctuation.section.embedded.end.hcl"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#expressions"
+        }
+      ]
+    },
+    "directive": {
+      "name": "meta.interpolation.directive.hcl",
+      "begin": "(%\\{)(~)?\\s*(?:(for)\\s+([^\\W\\d][\\w-]*)(?:\\s*(,)\\s*([^\\W\\d][\\w-]*))?\\s+(in)(?![\\w-])|(if|else|endif|endfor)(?![\\w-]))?",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.embedded.begin.hcl"
+        },
+        "2": {
+          "name": "keyword.operator.template.strip.hcl"
+        },
+        "3": {
+          "name": "keyword.control.for.hcl"
+        },
+        "4": {
+          "name": "variable.other.readwrite.hcl"
+        },
+        "5": {
+          "name": "punctuation.separator.hcl"
+        },
+        "6": {
+          "name": "variable.other.readwrite.hcl"
+        },
+        "7": {
+          "name": "keyword.control.in.hcl"
+        },
+        "8": {
+          "name": "keyword.control.conditional.hcl"
+        }
+      },
+      "end": "(~)?(\\})",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.operator.template.strip.hcl"
+        },
+        "2": {
+          "name": "punctuation.section.embedded.end.hcl"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#expressions"
+        }
+      ]
+    },
+    "heredoc": {
+      "name": "meta.heredoc.hcl",
+      "begin": "(<<-?)\\s*([^\\W\\d][\\w-]*)\\s*$",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.operator.heredoc.hcl"
+        },
+        "2": {
+          "name": "keyword.control.heredoc.hcl"
+        }
+      },
+      "end": "^\\s*(\\2)\\s*$",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.control.heredoc.hcl"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#template"
+        },
+        {
+          "match": "[^$%]+|[$%]",
+          "name": "string.unquoted.heredoc.hcl"
+        }
+      ]
+    }
+  }
+}

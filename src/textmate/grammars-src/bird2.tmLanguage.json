@@ -1,0 +1,437 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "bird2",
+  "displayName": "BIRD2 Configuration",
+  "aliases": ["bird"],
+  "scopeName": "source.bird2",
+  "comment": "Opal's own grammar for BIRD 2's configuration (MIT, Opal contributors), written from the BIRD 2 user's guide (https://bird.network.cz/?get_doc&v=20&f=bird.html): the configuration file's lexical structure and options (https://bird.network.cz/?get_doc&v=20&f=bird-3.html), the filter language's types, operators, statements, constants, route attributes and literals (https://bird.network.cz/?get_doc&v=20&f=bird-5.html) and the protocols' options (https://bird.network.cz/?get_doc&v=20&f=bird-6.html).",
+  "fileTypes": ["conf"],
+  "patterns": [
+    {
+      "include": "#expressions"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "begin": "/\\*",
+          "end": "\\*/",
+          "name": "comment.block.bird2",
+          "captures": {
+            "0": {
+              "name": "punctuation.definition.comment.bird2"
+            }
+          }
+        },
+        {
+          "match": "(#).*",
+          "name": "comment.line.number-sign.bird2",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.bird2"
+            }
+          }
+        }
+      ]
+    },
+    "string": {
+      "name": "string.quoted.double.bird2",
+      "begin": "\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.bird2"
+        }
+      },
+      "end": "\"",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.bird2"
+        }
+      },
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.bird2"
+        }
+      ]
+    },
+    "quoted-name": {
+      "match": "(')[^'\\n]*(')",
+      "name": "string.quoted.single.bird2",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.string.begin.bird2"
+        },
+        "2": {
+          "name": "punctuation.definition.string.end.bird2"
+        }
+      }
+    },
+    "addresses": {
+      "patterns": [
+        {
+          "match": "(?<![\\w:.])(?:[0-9A-Fa-f]{0,4}(?::[0-9A-Fa-f]{0,4}){2,7}(?:\\.\\d+){0,3}|\\d{1,3}(?:\\.\\d{1,3}){3})(?:(/)(\\d+)(?:(\\{)(\\d+)(,)(\\d+)(\\})|([+-]))?)?(?![\\w:])",
+          "name": "constant.numeric.ip.bird2",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.prefix.bird2"
+            },
+            "3": {
+              "name": "punctuation.section.range.begin.bird2"
+            },
+            "5": {
+              "name": "punctuation.separator.bird2"
+            },
+            "7": {
+              "name": "punctuation.section.range.end.bird2"
+            },
+            "8": {
+              "name": "keyword.operator.prefix-pattern.bird2"
+            }
+          }
+        },
+        {
+          "match": "\\bhex:[0-9A-Fa-f]*",
+          "name": "constant.numeric.bytestring.bird2"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "match": "\\b0x[0-9A-Fa-f]+\\b",
+          "name": "constant.numeric.hex.bird2"
+        },
+        {
+          "match": "\\b\\d+\\b",
+          "name": "constant.numeric.integer.bird2"
+        },
+        {
+          "match": "(?<=\\d)\\s+(s|ms|us)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.other.unit.bird2"
+            }
+          }
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "match": "\\b(?:true|false|on|off|yes|no)\\b",
+          "name": "constant.language.boolean.bird2"
+        },
+        {
+          "match": "\\b(?:RTS|RTD|SCOPE|ROA|ASPA|NET|MPLS_POLICY|ORIGIN|RTC)_[A-Z0-9_]+\\b",
+          "name": "constant.language.bird2"
+        },
+        {
+          "match": "\\b[A-Z][A-Z0-9_]+\\b",
+          "name": "variable.other.constant.bird2"
+        }
+      ]
+    },
+    "bgpmask": {
+      "name": "meta.bgpmask.bird2",
+      "begin": "\\[=",
+      "end": "=\\]",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.bgpmask.begin.bird2"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.bgpmask.end.bird2"
+        }
+      },
+      "patterns": [
+        {
+          "match": "[*?+]",
+          "name": "keyword.operator.wildcard.bird2"
+        },
+        {
+          "include": "#expressions"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "\\b(function|filter)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.function.bird2"
+            },
+            "2": {
+              "name": "entity.name.function.bird2"
+            }
+          }
+        },
+        {
+          "match": "\\b(protocol|template)\\s+(bgp|ospf|rip|static|kernel|device|direct|babel|bfd|radv|pipe|rpki|l3vpn|aggregator|mrt|perf)\\b(?:\\s+(?:(v[23])\\s+)?(?!from\\b)([A-Za-z_][A-Za-z0-9_]*|'[^'\\n]*'))?(?:\\s+(from)\\s+([A-Za-z_][A-Za-z0-9_]*))?",
+          "captures": {
+            "1": {
+              "name": "storage.type.protocol.bird2"
+            },
+            "2": {
+              "name": "support.type.protocol.bird2"
+            },
+            "3": {
+              "name": "storage.modifier.version.bird2"
+            },
+            "4": {
+              "name": "entity.name.type.protocol.bird2"
+            },
+            "5": {
+              "name": "keyword.other.bird2"
+            },
+            "6": {
+              "name": "entity.name.type.template.bird2"
+            }
+          }
+        },
+        {
+          "match": "\\b(define)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.define.bird2"
+            },
+            "2": {
+              "name": "variable.other.constant.bird2"
+            }
+          }
+        },
+        {
+          "match": "\\b(attribute)\\s+([A-Za-z_][A-Za-z0-9_]*)(?:\\s+(set))?\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.attribute.bird2"
+            },
+            "2": {
+              "name": "storage.type.bird2"
+            },
+            "3": {
+              "name": "storage.type.bird2"
+            },
+            "4": {
+              "name": "variable.other.declaration.bird2"
+            }
+          }
+        },
+        {
+          "match": "\\b(table)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.bird2"
+            },
+            "2": {
+              "name": "entity.name.type.table.bird2"
+            }
+          }
+        },
+        {
+          "match": "\\b(bool|int|pair|quad|string|bytestring|ip|prefix|rd|ec|lc|enum|set|bgppath|bgpmask|clist|eclist|lclist)(?:\\s+(set))?\\s+(?!(?:set|then|do|in)\\b)([A-Za-z_][A-Za-z0-9_]*)(?=\\s*[;,)=]|\\s+in\\b)",
+          "captures": {
+            "1": {
+              "name": "storage.type.bird2"
+            },
+            "2": {
+              "name": "storage.type.bird2"
+            },
+            "3": {
+              "name": "variable.other.declaration.bird2"
+            }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "\\b(?:accept|reject|return|case|else|then|for|do|if|in)\\b",
+          "name": "keyword.control.bird2"
+        },
+        {
+          "match": "\\b(?:printn|print|unset)\\b",
+          "name": "keyword.other.statement.bird2"
+        },
+        {
+          "match": "\\b(?:bytestring|bgpmask|bgppath|eclist|lclist|prefix|string|clist|bool|enum|pair|quad|int|set|ec|ip|lc|rd)\\b",
+          "name": "storage.type.bird2"
+        },
+        {
+          "match": "\\b(?:pointomultipoint|authentication|confederation|cryptographic|deterministic|capabilities|communities|description|pointopoint|unreachable|blake2b256|blake2b512|blake2s128|blake2s256|interfaces|multiplier|retransmit|timeformat|advertise|algorithm|attribute|blackhole|broadcast|interface|interpret|keepalive|multipath|neighbors|preferred|protocols|recursive|threshold|channels|commands|disabled|extended|external|filtered|function|generate|graceful|hostname|instance|interval|lifetime|messages|multihop|neighbor|networks|password|priority|prohibit|protocol|security|template|transmit|watchdog|wireless|address|cluster|connect|default|disable|dynamic|filters|gateway|include|latency|missing|mrtdump|passive|persist|receive|refresh|restart|startup|stubnet|summary|timeout|trigger|virtual|warning|accept|action|client|define|direct|domain|enable|events|expire|export|filter|hidden|import|kernel|length|lowest|member|metric|onlink|period|policy|prefer|prefix|reload|remote|router|routes|rxcost|setkey|settle|sha256|sha384|sha512|simple|sorted|states|stderr|strict|syslog|tables|tunnel|update|allow|block|check|class|debug|delay|dnssl|error|fatal|flow4|flow6|hello|keyed|label|learn|limit|local|merge|older|paths|range|rdnss|retry|route|short|start|table|trace|valid|where|wired|area|aspa|auth|base|cost|dead|dscp|ecmp|eval|from|hmac|hold|idle|info|ipv4|ipv6|keep|link|long|mpls|name|nbma|next|none|nssa|peer|poll|port|real|roa4|roa6|rpki|sadr|scan|self|sha1|stub|tick|time|trie|type|vpn4|vpn6|wait|warn|add|all|bfd|bug|hop|igp|iso|krt|log|max|md5|med|min|ptp|ttl|udp|via|vrf|as|gc|id|rr|rx|to|tx)\\b",
+          "name": "keyword.other.bird2"
+        }
+      ]
+    },
+    "calls": {
+      "patterns": [
+        {
+          "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.bird2"
+            },
+            "2": {
+              "name": "support.function.method.bird2"
+            }
+          }
+        },
+        {
+          "match": "(\\.)\\s*(len|mask|first|last|last_nonaggregated|empty|prepend|delete|filter|add|asn|data|data1|data2|ip|maxlen|rd|src|dst|is_v4|type|min|max|reset)\\b",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.bird2"
+            },
+            "2": {
+              "name": "support.variable.property.bird2"
+            }
+          }
+        },
+        {
+          "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.bird2"
+            },
+            "2": {
+              "name": "variable.other.member.bird2"
+            }
+          }
+        },
+        {
+          "match": "\\b(?:defined|roa_check|aspa_check|aspa_check_downstream|aspa_check_upstream|from_hex|format|bt_assert|bt_test_suite|bt_test_same|bt_check_assign)\\b(?=\\s*\\()",
+          "name": "support.function.builtin.bird2"
+        },
+        {
+          "match": "\\b(?!(?:if|for|case|print|printn|unset)\\b)[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()",
+          "name": "entity.name.function.call.bird2"
+        }
+      ]
+    },
+    "attributes": {
+      "patterns": [
+        {
+          "match": "\\b(?:bgp|ospf|rip|babel|krt|radv)_\\w+\\b",
+          "name": "variable.language.attribute.bird2"
+        },
+        {
+          "match": "\\b(?:mpls_policy|igp_metric|mpls_class|mpls_label|preference|gw_mpls|ifindex|ifname|onlink|source|weight|proto|scope|dest|from|net|gw)\\b(?!\\s*\\()",
+          "name": "variable.language.attribute.bird2"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "match": "!~|==|!=|<=|>=|<|>|~",
+          "name": "keyword.operator.comparison.bird2"
+        },
+        {
+          "match": "&&|\\|\\||!",
+          "name": "keyword.operator.logical.bird2"
+        },
+        {
+          "match": "\\.\\.",
+          "name": "keyword.operator.range.bird2"
+        },
+        {
+          "match": "->",
+          "name": "keyword.operator.arrow.bird2"
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.bird2"
+        },
+        {
+          "match": "[-+*/]",
+          "name": "keyword.operator.arithmetic.bird2"
+        },
+        {
+          "match": ":",
+          "name": "punctuation.separator.case.bird2"
+        }
+      ]
+    },
+    "expressions": {
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#quoted-name"
+        },
+        {
+          "include": "#bgpmask"
+        },
+        {
+          "include": "#addresses"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#constants"
+        },
+        {
+          "include": "#declarations"
+        },
+        {
+          "include": "#calls"
+        },
+        {
+          "include": "#keywords"
+        },
+        {
+          "include": "#attributes"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "match": "\\{",
+          "name": "punctuation.section.block.begin.bird2"
+        },
+        {
+          "match": "\\}",
+          "name": "punctuation.section.block.end.bird2"
+        },
+        {
+          "match": "\\(",
+          "name": "punctuation.section.parens.begin.bird2"
+        },
+        {
+          "match": "\\)",
+          "name": "punctuation.section.parens.end.bird2"
+        },
+        {
+          "match": "\\[",
+          "name": "punctuation.section.brackets.begin.bird2"
+        },
+        {
+          "match": "\\]",
+          "name": "punctuation.section.brackets.end.bird2"
+        },
+        {
+          "match": ";",
+          "name": "punctuation.terminator.bird2"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.bird2"
+        },
+        {
+          "match": "[A-Za-z_][A-Za-z0-9_]*",
+          "name": "variable.other.bird2"
+        }
+      ]
+    }
+  }
+}

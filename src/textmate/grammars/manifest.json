@@ -4628,5 +4628,58 @@
   "regexes": 79,
   "bytes": 25494,
   "gzip": 4527
+ },
+ "hcl": {
+  "scope": "source.hcl",
+  "display": "HashiCorp HCL",
+  "bundled": true,
+  "source": "opal",
+  "rules": 62,
+  "regexes": 48,
+  "bytes": 16886,
+  "gzip": 2618
+ },
+ "terraform": {
+  "scope": "source.hcl.terraform",
+  "display": "Terraform",
+  "aliases": [
+   "tf",
+   "tfvars"
+  ],
+  "embedded": [
+   "hcl"
+  ],
+  "includes": [
+   "source.hcl"
+  ],
+  "bundled": true,
+  "source": "opal",
+  "rules": 6,
+  "regexes": 4,
+  "bytes": 3375,
+  "gzip": 1314
+ },
+ "bird2": {
+  "scope": "source.bird2",
+  "display": "BIRD2 Configuration",
+  "aliases": [
+   "bird"
+  ],
+  "bundled": true,
+  "source": "opal",
+  "rules": 59,
+  "regexes": 50,
+  "bytes": 18999,
+  "gzip": 4189
+ },
+ "rhai": {
+  "scope": "source.rhai",
+  "display": "Rhai",
+  "bundled": true,
+  "source": "opal",
+  "rules": 74,
+  "regexes": 63,
+  "bytes": 19665,
+  "gzip": 3246
  }
 }

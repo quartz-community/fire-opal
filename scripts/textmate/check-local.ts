@@ -26,6 +26,10 @@ const extra: Record<string, string[]> = {
   nginx: [FIX + "/nginx/site.conf"],
   racket: [FIX + "/racket/features.rkt"],
   ahk2: [FIX + "/ahk2/features.ahk"],
+  hcl: [FIX + "/hcl/features.hcl"],
+  terraform: [FIX + "/terraform/main.tf", FIX + "/terraform/vars.tfvars"],
+  bird2: [FIX + "/bird2/bird.conf"],
+  rhai: [FIX + "/rhai/features.rhai"],
 };
 const ids = process.argv.slice(2);
 let inexact = 0;
@@ -34,7 +38,11 @@ for (const id of ids.length ? ids : [...local.keys()]) {
   const deps = LANGS[id][1] as string[];
   const hl = await shiki.createHighlighter({
     themes: ["github-dark"],
-    langs: [...deps, { ...l.grammar, name: id }],
+    // (a dependency that is a local grammar too, as Opal has it: terraform includes Opal's hcl)
+    langs: [
+      ...deps.map((d) => (local.has(d) ? { ...local.get(d)!.grammar, name: d } : d)),
+      { ...l.grammar, name: id },
+    ],
   });
   const reg = new Registry();
   const add = async (i: string, seen = new Set<string>()) => {

@@ -97,7 +97,7 @@ function writeNotices(records: Record<string, any>, manifest: Record<string, any
 
 The TextMate mode's grammars (\`src/textmate/grammars/\`, in the package \`dist/\`) are compiled from TextMate grammars: their rules, with their regular expressions rewritten for JavaScript. Each keeps its own licence:
 
-- ${count("shiki")} come from the grammars Shiki distributes (\`@shikijs/langs\` 4.7.0; their sources and licences as tm-grammars 1.33.0 records them, corrected where it found none: \`scripts/textmate/licenses-checked.json\`). Shiki's GPL grammars (Ada, gnuplot, nginx, Org, Racket, V, AutoHotkey v2) and those without a licence (DAX, GLSL, Tcl) are not shipped: Opal has its own or another grammar for each.
+- ${count("shiki")} come from the grammars Shiki distributes (\`@shikijs/langs\` 4.7.0; their sources and licences as tm-grammars 1.33.0 records them, corrected where it found none: \`scripts/textmate/licenses-checked.json\`). Shiki's GPL grammars (Ada, gnuplot, nginx, Org, Racket, V, AutoHotkey v2), its MPL-2.0 ones (HCL, Terraform, BIRD 2, Rhai) and those without a licence (DAX, GLSL, Tcl) are not shipped: Opal has its own or another grammar for each.
 - ${count("vendor")} are third-party grammars under permissive licences (\`src/textmate/grammars-vendor/\`, pinned to a commit).
 - ${count("opal")} are Opal's own (\`src/textmate/grammars-src/\`), under Opal's MIT licence.
 
