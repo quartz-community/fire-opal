@@ -10,8 +10,14 @@
 // whose patterns are all missing is left out.
 //
 // Each regex is tried only where it can match: by the character there (and, at a space, the next
-// one that isn't), the one before it, and characters the rest of the line must have. A line of
-// ASCII text runs each regex's ASCII reading (no `u` flag); any other line its Unicode reading.
+// one that isn't), the one before it, the one after it, and characters the rest of the line must
+// have; a regex is compiled when first tried. A line of ASCII text runs each regex's ASCII reading
+// (no `u` flag); any other line its Unicode reading.
+//
+// Where it isn't Shiki: lines over LONG_LINE characters are matched in windows (lookarounds see
+// WINDOW_BACK / WINDOW_AHEAD characters around the position: linear time); scope stacks stop growing
+// past MAX_SCOPES characters; a regex Oniguruma gives up on (its backtracking limit) still matches
+// here; what scripts/textmate/onig-to-js.ts lists for the regexes.
 import type { Emitter } from "./emit";
 
 /** A pattern: a rule of the grammar, another grammar's (`scope`, `scope#rule`) or `$base`; -1 missing. */

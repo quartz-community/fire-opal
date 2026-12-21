@@ -8,7 +8,7 @@
 //     [--samples dir] [--dump dir]
 //   --regex: also every translated regex against Oniguruma at every position of the texts' lines.
 //   BUDGET=chars of corpus per language (default 40000), FUZZ=fuzz texts (default 24),
-//   REGEX_LINES=lines for --regex (default 100).
+//   REGEX_LINES=lines for --regex (default 100), COLD_RUNS=cold runs per side, best kept (default 3).
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -507,7 +507,7 @@ function cold(
           .pop()!,
       );
     const best = (script: string) => {
-      const r = [run(script), run(script), run(script)];
+      const r = Array.from({ length: Number(process.env.COLD_RUNS ?? 3) }, () => run(script));
       return r.reduce((a, b) => (b.first + b.import < a.first + a.import ? b : a));
     };
     const o = best("ours");
