@@ -26,7 +26,8 @@
 // and backreferences (numbered: all groups count, as with ONIG_OPTION_CAPTURE_GROUP); subexpression
 // calls (`\g<name>`, `\g<1>`, `\g<0>`) inlined; `\A`, `\z` (vscode-textmate's `$(?!\n)(?<!\n)`),
 // `\Z`, `\G`, `^` and `$` (a line's, not before `\r`), `\b` by Unicode's word characters; astral
-// `\x{…}`; `a{n}?` as `(?:a{n})?`; absent repeaters `(?~X)`.
+// `\x{…}`; `a{n}?` as `(?:a{n})?`; absent repeaters `(?~X)`; `\K` as an empty group (flag `K`
+// and its group: the engine starts the match there), outside repeats and lookarounds only.
 //
 // Not exact: a backreference to a group that didn't take part matches empty (in Oniguruma it
 // fails); a capture inside a repeat keeps the last iteration's value in Oniguruma even when that
@@ -79,6 +80,9 @@ interface Ctx {
   /** Inside an inlined subexpression call (its captures aren't recorded). */
   call: number;
   calls: string[];
+  /** Inside a repeat (of more than once) / a lookaround or absent repeater (no `\K` there). */
+  rep?: boolean;
+  look?: boolean;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -521,6 +525,8 @@ class Builder {
   cased = false;
   /** Case variants spelled out in place of the `i` flag (see spelledOut). */
   spellOut = false;
+  /** `\K`s so far (each an empty group, Oniguruma group -1, -2, …). */
+  keeps = 0;
 
   set(n: ONode, ctx: Ctx): SetIR {
     const s = makeSet(n, ctx, this.globalCi, this.spellOut);
@@ -586,7 +592,7 @@ class Builder {
           t: "look",
           behind,
           neg: n.negate,
-          body: this.alts(n.body, { ...ctx, behind: ctx.behind || behind }),
+          body: this.alts(n.body, { ...ctx, behind: ctx.behind || behind, look: true }),
         };
       }
       case "Quantifier": {
@@ -594,7 +600,7 @@ class Builder {
         if (max === null || max === undefined) max = Infinity;
         let lazy = n.kind === "lazy";
         const poss = n.kind === "possessive";
-        const body = this.node(n.body, ctx);
+        const body = this.node(n.body, max > 1 ? { ...ctx, rep: true } : ctx);
         if (lazy && min === max) {
           // Oniguruma's `a{n}?` is `(?:a{n})?`
           lazy = false;
@@ -639,9 +645,16 @@ class Builder {
         return { t: "group", body: this.alts(target.body, c) };
       }
       case "AbsenceFunction":
-        return { t: "absent", body: this.alts(n.body, ctx) };
+        return { t: "absent", body: this.alts(n.body, { ...ctx, look: true }) };
       case "Directive":
         if (n.kind === "flags") return { t: "seq", items: [] };
+        if (n.kind === "keep") {
+          // `\K`: an empty group where the match is to start (the engine moves its start there);
+          // passed once at most (Oniguruma keeps a repeat's earlier `\K` when the last iteration
+          // skips it, JS doesn't), and not in a lookaround
+          if (ctx.rep || ctx.look || ctx.call > 0) throw new Error("\\K in a repeat or lookaround");
+          return { t: "cap", onig: -++this.keeps, js: 0, body: { t: "seq", items: [] } };
+        }
         throw new Error("directive " + n.kind);
     }
     throw new Error("node " + n.type);
@@ -1540,6 +1553,7 @@ export interface JsRegex {
   src: string;
   /**
    * `i`: case-insensitive throughout; `G`/`A`: has `\G`/`\A`; `B`: back references to the begin;
+   * `K3.5`: `\K` at these (empty) JS groups, the match starting at the last one that took part;
    * `<n`: looks at most n characters before where it starts (`<*`: any number; none: 0).
    */
   flags: string;
@@ -1632,11 +1646,19 @@ export function translate(src: string, keep: Set<number>, endOf?: Map<number, nu
   const counter = { n: 0 };
   number(ir, map, counter);
   const js = emit(ir, map);
+  // `\K`s: their groups (the match starts at the last one that took part)
+  const keeps: number[] = [];
+  for (const [o, j] of map)
+    if (o < 0) {
+      keeps.push(j);
+      map.delete(o);
+    }
   const flags0 =
     (iFlag ? "i" : "") +
     (js.includes("\uE003") ? "G" : "") +
     (js.includes("\uE004") ? "A" : "") +
-    (/[\uE100-\uE1FF]/.test(js) ? "B" : "");
+    (/[\uE100-\uE1FF]/.test(js) ? "B" : "") +
+    (keeps.length ? "K" + keeps.sort((a, b) => a - b).join(".") : "");
   const lb = reach(ir);
   const flags = flags0 + (lb === 0 ? "" : lb === Infinity ? "<*" : "<" + lb);
   // both readings must compile
@@ -1651,7 +1673,7 @@ export function translate(src: string, keep: Set<number>, endOf?: Map<number, nu
     .filter((c) => c !== "\n")
     .sort()
     .join("");
-  const lead = flags0.includes("B") ? undefined : leadOf(ir, map, flags0);
+  const lead = flags0.includes("B") || keeps.length ? undefined : leadOf(ir, map, flags0);
   return {
     src: js,
     flags,
@@ -1662,7 +1684,7 @@ export function translate(src: string, keep: Set<number>, endOf?: Map<number, nu
     ws: ws.nullable ? "" : encodeBits(ws.bits),
     prev: encodeBits(pb),
     req,
-    lit: globalCi ? undefined : literal(ir),
+    lit: globalCi || keeps.length ? undefined : literal(ir),
     second: encodeBits(secondOf(ir)),
     kw: flags0.replace("i", "") ? undefined : keywordsOf(ir, globalCi, counter.n, map),
     test,
