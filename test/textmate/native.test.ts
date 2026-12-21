@@ -155,6 +155,13 @@ describe("scopes", () => {
     expect(s).toContainEqual(["map", "support.function.swift"]);
     expect(s).toContainEqual(["$0", "variable.language.closure-parameter.swift"]);
   });
+  it("swift: comments (nested, playground, a `#!` line)", () => {
+    const s = scopes("swift", '#!/usr/bin/swift\n/* a /* b */ c */ x /*: p */ let u = "//"\n');
+    expect(s).toContainEqual(["/usr/bin/swift\n", "comment.line.number-sign.swift"]);
+    expect(s).toContainEqual([" a /* b */ c ", "comment.block.swift"]);
+    expect(s).toContainEqual([" p ", "comment.block.documentation.playground.swift"]);
+    expect(s).toContainEqual(["//", "string.quoted.double.single-line.swift"]);
+  });
 });
 
 /** CPU time (user and system) of `f`, in milliseconds. */
@@ -223,5 +230,7 @@ describe("linear time", () => {
     statements: 'func f(a b: Int) -> String { return "\\(g(b))" }\n',
     "nested calls": "f(x: g(",
     "nested closures": "map { ",
+    "nested block comments": "/* a /** b /*/ ",
+    "line comments": "a // b /* c\n",
   });
 });

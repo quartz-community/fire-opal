@@ -3,7 +3,7 @@
 // with the grammar's contexts: declarations (`func`, types, `let x: T`, `import`, enum cases),
 // their parameter and generic clauses, type annotations, calls' argument lists (`label:`),
 // conditions (no trailing closures), and expressions (calls, members, built-ins, operators).
-import type { Emitter, Scoper } from "./emit";
+import type { Emitter } from "./emit";
 import { wordSet } from "./emit";
 import { SWIFT_BUILTINS } from "./swift-builtins";
 
@@ -85,13 +85,28 @@ interface Frame {
   isEnum: boolean;
 }
 
-export const swift: Scoper = (segs, out) => {
-  let code = "";
-  const commentAt = new Map<number, number>();
-  for (const s of segs) {
-    if (s.type === "comment") commentAt.set(code.length, code.length + s.text.length);
-    code += s.text;
-  }
+/** Swift's scopes for `code`, written to `out`. */
+export function scanSwift(code: string, out: Emitter): void {
+  /** Whether a comment starts at `q` (`//`, `/*`). */
+  const commentStarts = (q: number): boolean =>
+    code.charCodeAt(q) === 0x2f &&
+    (code.charCodeAt(q + 1) === 0x2f || code.charCodeAt(q + 1) === 0x2a);
+  // the last comment's end, by its start (asked more than once for the same comment)
+  let lastStart = -1;
+  let lastEnd = -1;
+  /** The end of the comment at `p` (a line comment: its line's end; nested block comments), or undefined. */
+  const commentEnd = (p: number): number | undefined => {
+    if (!commentStarts(p)) return undefined;
+    if (p === lastStart) return lastEnd;
+    let e: number;
+    if (code.charCodeAt(p + 1) === 0x2f) {
+      e = code.indexOf("\n", p);
+      if (e === -1) e = code.length;
+    } else e = blockCommentEnd(code, p);
+    lastStart = p;
+    return (lastEnd = e);
+  };
+  const commentAt = { get: commentEnd, has: commentStarts };
   const frames: Frame[] = [];
   const top = () => frames[frames.length - 1];
   /** In a type annotation (`x: T`, a result `-> T`, an inheritance clause), up to its end. */
@@ -133,7 +148,15 @@ export const swift: Scoper = (segs, out) => {
   /** The depth of `#available(…)`'s arguments. */
   let availability = -1;
 
-  scan(0, code.length);
+  // a `#!` line at the very start: a comment
+  let start = 0;
+  if (code.startsWith("#!")) {
+    const e = code.indexOf("\n");
+    start = e === -1 ? code.length : e + 1;
+    out.emit("#!", "comment.line.number-sign.swift punctuation.definition.comment.swift");
+    out.emit(code.slice(2, start), "comment.line.number-sign.swift");
+  }
+  scan(start, code.length);
 
   function scan(from: number, to: number): void {
     let p = from;
@@ -1040,7 +1063,31 @@ export const swift: Scoper = (segs, out) => {
     }
     return to;
   }
-};
+}
+
+/**
+ * The end of the block comment at `p` (its `/*`): nested comments (`/*` … `*\/`) end before it, and
+ * at the same place a nested comment's start comes first. The code's end if it never closes.
+ */
+function blockCommentEnd(code: string, p: number): number {
+  let depth = 1;
+  let q = p + 2;
+  // the next `*/` and `/*` from `q` (each searched again only once passed: linear)
+  let star = -2;
+  let slash = -2;
+  for (;;) {
+    if (star !== -1 && star < q) star = code.indexOf("*/", q);
+    if (slash !== -1 && slash < q) slash = code.indexOf("/*", q);
+    if (star === -1) return code.length;
+    if (slash !== -1 && slash < star) {
+      depth++;
+      q = slash + 2;
+      continue;
+    }
+    q = star + 2;
+    if (--depth === 0) return q;
+  }
+}
 
 function comment(t: string, out: Emitter): void {
   if (t.startsWith("///")) {
@@ -1049,15 +1096,21 @@ function comment(t: string, out: Emitter): void {
       "comment.line.triple-slash.documentation.swift punctuation.definition.comment.swift",
     );
     out.emit(t.slice(3), "comment.line.triple-slash.documentation.swift");
+  } else if (t.startsWith("//:")) {
+    const kind = "comment.line.double-slash.documentation.swift";
+    out.emit("//:", kind + " punctuation.definition.comment.swift");
+    out.emit(t.slice(3), kind);
   } else if (t.startsWith("//")) {
     out.emit("//", "comment.line.double-slash.swift punctuation.definition.comment.swift");
     out.emit(t.slice(2), "comment.line.double-slash.swift");
   } else {
     const kind =
-      t.startsWith("/**") && !t.startsWith("/**/")
+      t.startsWith("/**") && t[3] !== "/"
         ? "comment.block.documentation.swift"
-        : "comment.block.swift";
-    const open = kind === "comment.block.swift" ? "/*" : "/**";
+        : t.startsWith("/*:")
+          ? "comment.block.documentation.playground.swift"
+          : "comment.block.swift";
+    const open = kind === "comment.block.swift" ? "/*" : t.slice(0, 3);
     out.emit(open, kind + " punctuation.definition.comment.begin.swift");
     const closed = t.endsWith("*/") && t.length >= open.length + 2;
     out.emit(t.slice(open.length, closed ? -2 : undefined), kind);

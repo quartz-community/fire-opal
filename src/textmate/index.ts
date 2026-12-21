@@ -21,7 +21,7 @@ import { embedded, markdown, scanMarkdown } from "./markdown";
 import { c } from "./c";
 import { cpp } from "./cpp";
 import { scanRust } from "./rust";
-import { swift } from "./swift";
+import { scanSwift } from "./swift";
 import { segments, TOKEN } from "./segments";
 import { ruby } from "./ruby";
 import { sql } from "./sql";
@@ -60,7 +60,7 @@ const SCOPERS: Record<string, { root: string; scoper?: Scoper; text?: TextScoper
   c: { root: "source.c", scoper: c },
   cpp: { root: "source.cpp", scoper: cpp },
   rust: { root: "source.rust", text: scanRust },
-  swift: { root: "source.swift", scoper: swift },
+  swift: { root: "source.swift", text: scanSwift },
   php: { root: "source.php", text: fromText(php) },
   ruby: { root: "source.ruby", text: fromText(ruby) },
   bash: { root: "source.shell", text: fromText(bash) },
