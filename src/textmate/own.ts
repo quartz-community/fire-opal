@@ -5,16 +5,24 @@
 // (a template language over HTML) lists them: they're registered with it.
 import { Emitter, type ScopedToken } from "./emit";
 import { Registry, tokenize, type GrammarData } from "./engine";
+import aspnet from "./grammars/aspnet";
+import csharp from "./grammars/csharp";
+import css from "./grammars/css";
 import csp from "./grammars/csp";
 import git from "./grammars/git";
 import hpkp from "./grammars/hpkp";
 import hsts from "./grammars/hsts";
+import html from "./grammars/html";
 import java from "./grammars/java";
 import javadoc from "./grammars/javadoc";
+import javascript from "./grammars/javascript";
 import javastacktrace from "./grammars/javastacktrace";
 import jsstacktrace from "./grammars/jsstacktrace";
+import latte from "./grammars/latte";
 import phpdoc from "./grammars/phpdoc";
+import t4vb from "./grammars/t4-vb";
 import uri from "./grammars/uri";
+import vb from "./grammars/vb";
 
 interface Own {
   /** The grammar, then the grammars it includes. */
@@ -36,6 +44,9 @@ for (const [names, entry] of [
   [["csp"], own(csp)],
   [["hsts"], own(hsts)],
   [["hpkp"], own(hpkp)],
+  [["aspnet"], own(aspnet, html, css, javascript, csharp)],
+  [["t4-vb"], own(t4vb, vb)],
+  [["latte"], own(latte, html, css, javascript)],
 ] as const)
   for (const name of names) OWN[name] = entry;
 

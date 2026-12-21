@@ -122,5 +122,41 @@
       "RFC 7469, Public Key Pinning Extension for HTTP, section 2.1: https://www.rfc-editor.org/rfc/rfc7469#section-2.1",
       "Opal's Prism-based grammar: src/languages/hpkp.ts"
     ]
+  },
+  "aspnet": {
+    "source": "src/textmate/grammars-src/aspnet.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "ASP.NET Web Forms page syntax: https://learn.microsoft.com/en-us/previous-versions/aspnet/fy30at8h(v=vs.100)",
+      "ASP.NET Web Forms directives: https://learn.microsoft.com/en-us/previous-versions/aspnet/xz702w3e(v=vs.100)",
+      "Embedded code blocks: https://learn.microsoft.com/en-us/previous-versions/aspnet/ms178135(v=vs.100)",
+      "Opal's Prism-based grammar: src/languages/aspnet.ts"
+    ]
+  },
+  "t4-vb": {
+    "source": "src/textmate/grammars-src/t4-vb.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "Writing a T4 text template: https://learn.microsoft.com/en-us/visualstudio/modeling/writing-a-t4-text-template",
+      "T4 text template directives: https://learn.microsoft.com/en-us/visualstudio/modeling/t4-text-template-directives",
+      "Opal's Prism-based grammar: src/languages/t4-vb.ts, src/languages/t4-templating.ts"
+    ]
+  },
+  "latte": {
+    "source": "src/textmate/grammars-src/latte.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "Latte documentation: https://latte.nette.org/en/syntax, https://latte.nette.org/en/tags, https://latte.nette.org/en/filters",
+      "Opal's Prism-based grammar: src/languages/latte.ts"
+    ]
   }
 }

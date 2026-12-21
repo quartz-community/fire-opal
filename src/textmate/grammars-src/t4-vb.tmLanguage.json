@@ -1,0 +1,173 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "t4-vb",
+  "displayName": "T4 (VB)",
+  "scopeName": "text.t4.vb",
+  "comment": "Opal's own grammar for T4 text templates with Visual Basic code (MIT, Opal contributors): directives <#@ template language=\"VB\" #> with their attributes, standard control blocks <# #>, expression blocks <#= #> and class feature blocks <#+ #> with VB.NET inside (source.asp.vb.net), the template's text outside them. Written from Microsoft's T4 documentation (https://learn.microsoft.com/en-us/visualstudio/modeling/writing-a-t4-text-template, https://learn.microsoft.com/en-us/visualstudio/modeling/t4-text-template-directives) and Opal's Prism-based grammar (src/languages/t4-vb.ts, src/languages/t4-templating.ts).",
+  "embeddedLangs": ["vb"],
+  "patterns": [
+    {
+      "include": "#escape"
+    },
+    {
+      "include": "#directive"
+    },
+    {
+      "include": "#expression"
+    },
+    {
+      "include": "#class-feature"
+    },
+    {
+      "include": "#standard"
+    }
+  ],
+  "repository": {
+    "escape": {
+      "match": "\\\\(?=<#|#>)",
+      "name": "constant.character.escape.t4"
+    },
+    "directive": {
+      "begin": "(<#@)\\s*([A-Za-z]\\w*)?",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.embedded.begin.t4"
+        },
+        "2": {
+          "name": "keyword.other.directive.t4"
+        }
+      },
+      "end": "#>",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.t4"
+        }
+      },
+      "name": "meta.directive.t4",
+      "patterns": [
+        {
+          "match": "[A-Za-z_][\\w-]*",
+          "name": "entity.other.attribute-name.t4"
+        },
+        {
+          "match": "=",
+          "name": "punctuation.separator.key-value.t4"
+        },
+        {
+          "match": "(\")([^\"]*)(\")",
+          "name": "string.quoted.double.t4",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.t4"
+            },
+            "3": {
+              "name": "punctuation.definition.string.end.t4"
+            }
+          }
+        },
+        {
+          "match": "(')([^']*)(')",
+          "name": "string.quoted.single.t4",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.t4"
+            },
+            "3": {
+              "name": "punctuation.definition.string.end.t4"
+            }
+          }
+        }
+      ]
+    },
+    "expression": {
+      "begin": "<#=",
+      "end": "#>",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.begin.t4"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.t4"
+        }
+      },
+      "name": "meta.block.expression.t4",
+      "contentName": "meta.embedded.line.vb",
+      "patterns": [
+        {
+          "match": "(').*?(?=#>|$)",
+          "name": "comment.line.apostrophe.vb",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.vb"
+            }
+          }
+        },
+        {
+          "include": "source.asp.vb.net"
+        }
+      ]
+    },
+    "class-feature": {
+      "begin": "<#\\+",
+      "end": "#>",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.begin.t4"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.t4"
+        }
+      },
+      "name": "meta.block.class-feature.t4",
+      "contentName": "meta.embedded.block.vb",
+      "patterns": [
+        {
+          "match": "(').*?(?=#>|$)",
+          "name": "comment.line.apostrophe.vb",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.vb"
+            }
+          }
+        },
+        {
+          "include": "source.asp.vb.net"
+        }
+      ]
+    },
+    "standard": {
+      "begin": "<#",
+      "end": "#>",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.begin.t4"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.t4"
+        }
+      },
+      "name": "meta.block.standard.t4",
+      "contentName": "meta.embedded.block.vb",
+      "patterns": [
+        {
+          "match": "(').*?(?=#>|$)",
+          "name": "comment.line.apostrophe.vb",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.vb"
+            }
+          }
+        },
+        {
+          "include": "source.asp.vb.net"
+        }
+      ]
+    }
+  }
+}

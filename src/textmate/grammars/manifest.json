@@ -4788,10 +4788,10 @@
   "display": "PHPDoc",
   "bundled": true,
   "own": true,
-  "rules": 93,
+  "rules": 44,
   "regexes": 34,
-  "bytes": 15574,
-  "gzip": 2725
+  "bytes": 13418,
+  "gzip": 2585
  },
  "csp": {
   "scope": "source.csp",
@@ -4822,5 +4822,55 @@
   "regexes": 6,
   "bytes": 2522,
   "gzip": 971
+ },
+ "aspnet": {
+  "scope": "text.html.aspnet",
+  "display": "ASP.NET",
+  "embedded": [
+   "html",
+   "csharp"
+  ],
+  "includes": [
+   "source.cs",
+   "text.html.basic"
+  ],
+  "bundled": true,
+  "own": true,
+  "rules": 33,
+  "regexes": 28,
+  "bytes": 10505,
+  "gzip": 2240
+ },
+ "t4-vb": {
+  "scope": "text.t4.vb",
+  "display": "T4 (VB)",
+  "embedded": [
+   "vb"
+  ],
+  "includes": [
+   "source.asp.vb.net"
+  ],
+  "bundled": true,
+  "own": true,
+  "rules": 13,
+  "regexes": 11,
+  "bytes": 3573,
+  "gzip": 897
+ },
+ "latte": {
+  "scope": "text.html.latte",
+  "display": "Latte",
+  "embedded": [
+   "html"
+  ],
+  "includes": [
+   "text.html.basic"
+  ],
+  "bundled": true,
+  "own": true,
+  "rules": 37,
+  "regexes": 34,
+  "bytes": 12103,
+  "gzip": 2228
  }
 }

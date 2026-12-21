@@ -101,6 +101,50 @@
         }
       }
     },
+    "type": {
+      "patterns": [
+        {
+          "match": "(?<![\\w$\\\\-])(?:non-empty-string|non-empty-array|non-empty-list|numeric-string|class-string|negative-int|positive-int|array-key|callable|callback|iterable|resource|boolean|integer|numeric|double|object|parent|scalar|static|string|array|false|float|mixed|never|bool|list|null|self|true|void|int)(?![\\w\\\\-])",
+          "name": "keyword.other.type.phpdoc"
+        },
+        {
+          "match": "\\$this\\b",
+          "name": "variable.language.this.phpdoc"
+        },
+        {
+          "match": "\\\\",
+          "name": "punctuation.separator.namespace.phpdoc"
+        },
+        {
+          "match": "[A-Za-z_\\x{80}-\\x{FFFF}][\\w\\x{80}-\\x{FFFF}]*(?=\\\\)",
+          "name": "entity.name.namespace.phpdoc"
+        },
+        {
+          "match": "[A-Za-z_\\x{80}-\\x{FFFF}][\\w\\x{80}-\\x{FFFF}]*",
+          "name": "entity.name.type.class.phpdoc"
+        },
+        {
+          "match": "[|&]",
+          "name": "punctuation.separator.type.phpdoc"
+        },
+        {
+          "match": "\\?",
+          "name": "keyword.operator.nullable.phpdoc"
+        },
+        {
+          "match": "[\\[\\]()<>{},:]",
+          "name": "punctuation.definition.type.phpdoc"
+        },
+        {
+          "match": "-?\\d+",
+          "name": "constant.numeric.phpdoc"
+        },
+        {
+          "match": "'[^']*'|\\\"[^\\\"]*\\\"",
+          "name": "string.quoted.phpdoc"
+        }
+      ]
+    },
     "content": {
       "patterns": [
         {
@@ -157,44 +201,7 @@
           "name": "meta.type.phpdoc",
           "patterns": [
             {
-              "match": "(?<![\\w$\\\\-])(?:non-empty-string|non-empty-array|non-empty-list|numeric-string|class-string|negative-int|positive-int|array-key|callable|callback|iterable|resource|boolean|integer|numeric|double|object|parent|scalar|static|string|array|false|float|mixed|never|bool|list|null|self|true|void|int)(?![\\w\\\\-])",
-              "name": "keyword.other.type.phpdoc"
-            },
-            {
-              "match": "\\$this\\b",
-              "name": "variable.language.this.phpdoc"
-            },
-            {
-              "match": "\\\\",
-              "name": "punctuation.separator.namespace.phpdoc"
-            },
-            {
-              "match": "[A-Za-z_\\x{80}-\\x{FFFF}][\\w\\x{80}-\\x{FFFF}]*(?=\\\\)",
-              "name": "entity.name.namespace.phpdoc"
-            },
-            {
-              "match": "[A-Za-z_\\x{80}-\\x{FFFF}][\\w\\x{80}-\\x{FFFF}]*",
-              "name": "entity.name.type.class.phpdoc"
-            },
-            {
-              "match": "[|&]",
-              "name": "punctuation.separator.type.phpdoc"
-            },
-            {
-              "match": "\\?",
-              "name": "keyword.operator.nullable.phpdoc"
-            },
-            {
-              "match": "[\\[\\]()<>{},:]",
-              "name": "punctuation.definition.type.phpdoc"
-            },
-            {
-              "match": "-?\\d+",
-              "name": "constant.numeric.phpdoc"
-            },
-            {
-              "match": "'[^']*'|\\\"[^\\\"]*\\\"",
-              "name": "string.quoted.phpdoc"
+              "include": "#type"
             }
           ]
         },
@@ -228,44 +235,7 @@
           "name": "meta.type.phpdoc",
           "patterns": [
             {
-              "match": "(?<![\\w$\\\\-])(?:non-empty-string|non-empty-array|non-empty-list|numeric-string|class-string|negative-int|positive-int|array-key|callable|callback|iterable|resource|boolean|integer|numeric|double|object|parent|scalar|static|string|array|false|float|mixed|never|bool|list|null|self|true|void|int)(?![\\w\\\\-])",
-              "name": "keyword.other.type.phpdoc"
-            },
-            {
-              "match": "\\$this\\b",
-              "name": "variable.language.this.phpdoc"
-            },
-            {
-              "match": "\\\\",
-              "name": "punctuation.separator.namespace.phpdoc"
-            },
-            {
-              "match": "[A-Za-z_\\x{80}-\\x{FFFF}][\\w\\x{80}-\\x{FFFF}]*(?=\\\\)",
-              "name": "entity.name.namespace.phpdoc"
-            },
-            {
-              "match": "[A-Za-z_\\x{80}-\\x{FFFF}][\\w\\x{80}-\\x{FFFF}]*",
-              "name": "entity.name.type.class.phpdoc"
-            },
-            {
-              "match": "[|&]",
-              "name": "punctuation.separator.type.phpdoc"
-            },
-            {
-              "match": "\\?",
-              "name": "keyword.operator.nullable.phpdoc"
-            },
-            {
-              "match": "[\\[\\]()<>{},:]",
-              "name": "punctuation.definition.type.phpdoc"
-            },
-            {
-              "match": "-?\\d+",
-              "name": "constant.numeric.phpdoc"
-            },
-            {
-              "match": "'[^']*'|\\\"[^\\\"]*\\\"",
-              "name": "string.quoted.phpdoc"
+              "include": "#type"
             }
           ]
         }
@@ -307,44 +277,7 @@
           "name": "meta.type.phpdoc",
           "patterns": [
             {
-              "match": "(?<![\\w$\\\\-])(?:non-empty-string|non-empty-array|non-empty-list|numeric-string|class-string|negative-int|positive-int|array-key|callable|callback|iterable|resource|boolean|integer|numeric|double|object|parent|scalar|static|string|array|false|float|mixed|never|bool|list|null|self|true|void|int)(?![\\w\\\\-])",
-              "name": "keyword.other.type.phpdoc"
-            },
-            {
-              "match": "\\$this\\b",
-              "name": "variable.language.this.phpdoc"
-            },
-            {
-              "match": "\\\\",
-              "name": "punctuation.separator.namespace.phpdoc"
-            },
-            {
-              "match": "[A-Za-z_\\x{80}-\\x{FFFF}][\\w\\x{80}-\\x{FFFF}]*(?=\\\\)",
-              "name": "entity.name.namespace.phpdoc"
-            },
-            {
-              "match": "[A-Za-z_\\x{80}-\\x{FFFF}][\\w\\x{80}-\\x{FFFF}]*",
-              "name": "entity.name.type.class.phpdoc"
-            },
-            {
-              "match": "[|&]",
-              "name": "punctuation.separator.type.phpdoc"
-            },
-            {
-              "match": "\\?",
-              "name": "keyword.operator.nullable.phpdoc"
-            },
-            {
-              "match": "[\\[\\]()<>{},:]",
-              "name": "punctuation.definition.type.phpdoc"
-            },
-            {
-              "match": "-?\\d+",
-              "name": "constant.numeric.phpdoc"
-            },
-            {
-              "match": "'[^']*'|\\\"[^\\\"]*\\\"",
-              "name": "string.quoted.phpdoc"
+              "include": "#type"
             }
           ]
         },
@@ -372,44 +305,7 @@
           "name": "meta.type.phpdoc",
           "patterns": [
             {
-              "match": "(?<![\\w$\\\\-])(?:non-empty-string|non-empty-array|non-empty-list|numeric-string|class-string|negative-int|positive-int|array-key|callable|callback|iterable|resource|boolean|integer|numeric|double|object|parent|scalar|static|string|array|false|float|mixed|never|bool|list|null|self|true|void|int)(?![\\w\\\\-])",
-              "name": "keyword.other.type.phpdoc"
-            },
-            {
-              "match": "\\$this\\b",
-              "name": "variable.language.this.phpdoc"
-            },
-            {
-              "match": "\\\\",
-              "name": "punctuation.separator.namespace.phpdoc"
-            },
-            {
-              "match": "[A-Za-z_\\x{80}-\\x{FFFF}][\\w\\x{80}-\\x{FFFF}]*(?=\\\\)",
-              "name": "entity.name.namespace.phpdoc"
-            },
-            {
-              "match": "[A-Za-z_\\x{80}-\\x{FFFF}][\\w\\x{80}-\\x{FFFF}]*",
-              "name": "entity.name.type.class.phpdoc"
-            },
-            {
-              "match": "[|&]",
-              "name": "punctuation.separator.type.phpdoc"
-            },
-            {
-              "match": "\\?",
-              "name": "keyword.operator.nullable.phpdoc"
-            },
-            {
-              "match": "[\\[\\]()<>{},:]",
-              "name": "punctuation.definition.type.phpdoc"
-            },
-            {
-              "match": "-?\\d+",
-              "name": "constant.numeric.phpdoc"
-            },
-            {
-              "match": "'[^']*'|\\\"[^\\\"]*\\\"",
-              "name": "string.quoted.phpdoc"
+              "include": "#type"
             }
           ]
         }
@@ -431,44 +327,7 @@
           "name": "meta.type.phpdoc",
           "patterns": [
             {
-              "match": "(?<![\\w$\\\\-])(?:non-empty-string|non-empty-array|non-empty-list|numeric-string|class-string|negative-int|positive-int|array-key|callable|callback|iterable|resource|boolean|integer|numeric|double|object|parent|scalar|static|string|array|false|float|mixed|never|bool|list|null|self|true|void|int)(?![\\w\\\\-])",
-              "name": "keyword.other.type.phpdoc"
-            },
-            {
-              "match": "\\$this\\b",
-              "name": "variable.language.this.phpdoc"
-            },
-            {
-              "match": "\\\\",
-              "name": "punctuation.separator.namespace.phpdoc"
-            },
-            {
-              "match": "[A-Za-z_\\x{80}-\\x{FFFF}][\\w\\x{80}-\\x{FFFF}]*(?=\\\\)",
-              "name": "entity.name.namespace.phpdoc"
-            },
-            {
-              "match": "[A-Za-z_\\x{80}-\\x{FFFF}][\\w\\x{80}-\\x{FFFF}]*",
-              "name": "entity.name.type.class.phpdoc"
-            },
-            {
-              "match": "[|&]",
-              "name": "punctuation.separator.type.phpdoc"
-            },
-            {
-              "match": "\\?",
-              "name": "keyword.operator.nullable.phpdoc"
-            },
-            {
-              "match": "[\\[\\]()<>{},:]",
-              "name": "punctuation.definition.type.phpdoc"
-            },
-            {
-              "match": "-?\\d+",
-              "name": "constant.numeric.phpdoc"
-            },
-            {
-              "match": "'[^']*'|\\\"[^\\\"]*\\\"",
-              "name": "string.quoted.phpdoc"
+              "include": "#type"
             }
           ]
         },
@@ -506,44 +365,7 @@
               "name": "meta.type.phpdoc",
               "patterns": [
                 {
-                  "match": "(?<![\\w$\\\\-])(?:non-empty-string|non-empty-array|non-empty-list|numeric-string|class-string|negative-int|positive-int|array-key|callable|callback|iterable|resource|boolean|integer|numeric|double|object|parent|scalar|static|string|array|false|float|mixed|never|bool|list|null|self|true|void|int)(?![\\w\\\\-])",
-                  "name": "keyword.other.type.phpdoc"
-                },
-                {
-                  "match": "\\$this\\b",
-                  "name": "variable.language.this.phpdoc"
-                },
-                {
-                  "match": "\\\\",
-                  "name": "punctuation.separator.namespace.phpdoc"
-                },
-                {
-                  "match": "[A-Za-z_\\x{80}-\\x{FFFF}][\\w\\x{80}-\\x{FFFF}]*(?=\\\\)",
-                  "name": "entity.name.namespace.phpdoc"
-                },
-                {
-                  "match": "[A-Za-z_\\x{80}-\\x{FFFF}][\\w\\x{80}-\\x{FFFF}]*",
-                  "name": "entity.name.type.class.phpdoc"
-                },
-                {
-                  "match": "[|&]",
-                  "name": "punctuation.separator.type.phpdoc"
-                },
-                {
-                  "match": "\\?",
-                  "name": "keyword.operator.nullable.phpdoc"
-                },
-                {
-                  "match": "[\\[\\]()<>{},:]",
-                  "name": "punctuation.definition.type.phpdoc"
-                },
-                {
-                  "match": "-?\\d+",
-                  "name": "constant.numeric.phpdoc"
-                },
-                {
-                  "match": "'[^']*'|\\\"[^\\\"]*\\\"",
-                  "name": "string.quoted.phpdoc"
+                  "include": "#type"
                 }
               ]
             }

@@ -163,7 +163,12 @@ function compileGrammar(g: any): { data: any; deps: string[]; failures: string[]
   const repository = g.repository ?? {};
   ruleId(g, repository);
   const data: any = { name: g.name, scope: g.scopeName };
+  // its injections (a template language's tags in its host language's strings)
+  const injections: Array<[string, number]> = [];
+  for (const [sel, r] of Object.entries<any>(g.injections ?? {}))
+    injections.push([sel, ruleId(r, repository)]);
   if (g.embeddedLangs?.length) data.embedded = g.embeddedLangs;
+  if (injections.length) data.injections = injections;
   data.rules = out.rules;
   data.regexes = out.regexes;
   return { data, deps: [...deps].sort(), failures };
