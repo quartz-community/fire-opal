@@ -994,17 +994,23 @@ function first(ir: IR, start: boolean, skipWs = false): First {
 }
 
 /** Characters every match has (consumed, or in a lookahead): ASCII ones that are one character's sets. */
+/** Letters, rarest first (in English text and in code). */
+const RARE = "zqxjkvbpygfwmucldrhsnioate";
+
+/**
+ * What every match has: characters (one-character strings) and sets of a few ASCII characters (a
+ * string of them, sorted) one of which it has; in lookaheads too (they look at the text from the
+ * position on, as the engine checks these).
+ */
 function must(ir: IR): Set<string> {
   switch (ir.t) {
     case "set": {
-      let n = 0;
-      let c = -1;
-      for (let k = 0; k < 128; k++)
-        if (ir.bits[k]) {
-          n++;
-          c = k;
-        }
-      return n === 1 && !ir.other ? new Set([ascii(c)]) : new Set();
+      // (U+0080 last: or any character other than ASCII)
+      let chars = "";
+      for (let k = 0; k < 128; k++) if (ir.bits[k]) chars += ascii(k);
+      return chars.length >= 1 && chars.length <= 8 && !chars.includes("\n")
+        ? new Set([chars + (ir.other ? "\x80" : "")])
+        : new Set();
     }
     case "seq": {
       const out = new Set<string>();
@@ -1013,9 +1019,17 @@ function must(ir: IR): Set<string> {
     }
     case "alt": {
       let out: Set<string> | undefined;
+      // (and one of each alternative's smallest: their union)
+      let union: string | undefined = "";
       for (const a of ir.alts) {
         const x = must(a);
         out = out ? new Set([...out].filter((c) => x.has(c))) : x;
+        const least = [...x].sort((p, q) => p.length - q.length)[0];
+        union = union === undefined || least === undefined ? undefined : union + least;
+      }
+      if (out && union) {
+        const u = [...new Set(union)].sort().join("");
+        if (u.replace("\x80", "").length <= 8) out.add(u);
       }
       return out ?? new Set();
     }
@@ -1030,6 +1044,10 @@ function must(ir: IR): Set<string> {
   }
   return new Set();
 }
+
+/** A set's rank for the engine's check: fewer characters first, then rarer ones. */
+const setRank = (c: string) =>
+  c.length * 100 + Math.min(...[...c].map((x) => Math.max(0, RARE.indexOf(x.toLowerCase()))));
 
 /** For a regex starting with a lookbehind of one character: the characters allowed before. */
 function before(ir: IR): Bits | undefined {
@@ -1564,7 +1582,7 @@ export interface JsRegex {
   firstAtStart: string;
   ws: string;
   prev: string;
-  /** ASCII characters every match has. */
+  /** ASCII characters every match has (then, each after U+0000, sets it has one of). */
   req: string;
   /** Literal text (the whole regex). */
   lit: string | undefined;
@@ -1669,10 +1687,17 @@ export function translate(src: string, keep: Set<number>, endOf?: Map<number, nu
   const fs = first(ir, true);
   const ws = first(ir, true, true);
   const pb = before(ir);
-  const req = [...must(ir)]
-    .filter((c) => c !== "\n")
-    .sort()
-    .join("");
+  const needed = [...must(ir)].filter((c) => c !== "\n").sort();
+  const exact = needed.filter((c) => c.length === 1 && c !== "\x80").join("");
+  // (sets only where no character is needed as it is, the two that check most: a check that pays
+  // where the regex would read far, as a lookahead for a word or a run of digits before a suffix)
+  const sets = exact
+    ? []
+    : needed
+        .filter((c) => c.length > 1 || c === "\x80")
+        .sort((a, b) => setRank(a) - setRank(b))
+        .slice(0, 2);
+  const req = exact + sets.map((c) => "\0" + c).join("");
   const lead = flags0.includes("B") || keeps.length ? undefined : leadOf(ir, map, flags0);
   return {
     src: js,
