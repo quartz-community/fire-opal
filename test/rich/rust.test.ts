@@ -77,6 +77,14 @@ const RICH_PIECES = [
   "V3 { x, y }",
   "else ",
   "éif",
+  "Add::add",
+  "str::parse",
+  "std::mem::",
+  "Self::",
+  "crate::m!(",
+  "pub(in crate::a) ",
+  "-> T { x }",
+  "s { a, ",
 ];
 
 supersetSuite("rust", RICH_PIECES, corpus("rust"), 10000);
@@ -172,12 +180,51 @@ describe("Rust refinements", () => {
     expect(rs("if total > 1 { x }\nlet (a, b) = t;\nmatch v { Some(x) => x, None => 0 }")).toEqual(
       [],
     );
-    expect(rs('use std::mem::swap as sw;\nlet f = a::b::c;\nprintln!("{}", x);')).toEqual([]);
+    expect(rs('use std::mem::swap as sw;\nlet f = a::b::C;\nprintln!("{}", x);')).toEqual([]);
     expect(rs('let s = "a.b: c"; // x.y: z\n/* p: q */')).toEqual([]);
   });
   it("leaves alone: names Prism split (its \\w is ASCII-only), names after digits", () => {
     expect(rs("éif(x)")).toEqual([]);
     expect(rs("m!(2b (x))")).toEqual([]);
+  });
+  it("paths' last names not called: functions by reference; macros after `crate::`", () => {
+    expect(
+      rs(
+        "let a = v.map(String::from).fold(0, Add::add);\nlet b = w.map(str::parse).map(std::mem::drop);\nlet c = (Self::helper, crate::a::b, Vec::<u8>::new, <T>::add);",
+      ),
+    ).toEqual([
+      "from:property-access",
+      "add:property-access",
+      "parse:property-access",
+      "drop:property-access",
+      "helper:property-access",
+      "b:property-access",
+      "new:property-access",
+      "add:property-access",
+    ]);
+    expect(rs("crate::bench!(x); self::m!(y); crate::a != b;")).toEqual([
+      "::bench:property",
+      "::m:property",
+    ]);
+  });
+  it("leaves alone: paths' modules, patterns' paths, `use`, visibilities", () => {
+    expect(rs("let x = a::b::C;\nstd::mem::swap(a, b);\nlet y = e::V { z };")).toEqual([]);
+    expect(rs("match x { Foo::bar => 1, _ => 2 }\nif let Foo::baz = y {}")).toEqual([]);
+    expect(rs("use a::b::c;\npub(in crate::a::b) fn f() {}")).toEqual([]);
+  });
+  it("a body after a type isn't a struct literal: `-> T { x }`, `where T: C { x }`", () => {
+    expect(params("rust", "fn f(t: &T) -> &T { t }\nfn g(x: u8) -> T where T: Copy { x }")).toBe(
+      "fn f([t]: &T) -> &T { [t] }\nfn g([x]: u8) -> T where T: Copy { [x] }",
+    );
+    expect(rs("impl T for u { x }")).toEqual(["u:class-name"]);
+  });
+  it("a lower-case struct's literal that starts with a shorthand field", () => {
+    expect(rs("*e = extents_t { x_bearing, width: 1 };")).toEqual([
+      "extents_t:class-name",
+      "width:property",
+    ]);
+    // a block: `{ x }` and `{ x, … }` can't be one after a condition
+    expect(rs("if ready { a }")).toEqual([]);
   });
   it("a method named union", () => {
     expect(rs("fn f() { h.union(&mut h2); }\nunion U { a: i32 }")).toEqual(["a:property"]);

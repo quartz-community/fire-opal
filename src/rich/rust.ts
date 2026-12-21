@@ -9,12 +9,16 @@
 //   struct S { pub x: T }   x: property;  enum E { V { x: T } }  x: property
 //   S { x: 1, ..d }         x: property (struct literals and struct patterns)
 //   let x: c_int = …, -> c_int, x as c_int, type A = c_int   c_int: class-name (lower-case types)
+//   .map(String::from), str::parse, mem::drop   from, parse, drop: property-access (a path's last
+//                           name not called: a function by reference, as JavaScript's `obj.attr`)
+//   crate::m!(…)            ::m: property (Prism's macro colour; Prism's uncoloured path, wrapped)
 //
 // Ambiguities, left plain: shorthand fields (`S { x }`: a field and a variable at once), `let`
-// and `match` bindings, paths' last names that aren't called (`a::b::c`), names in `use`
-// declarations, lower-case names in generic arguments of expressions (`f::<c_int>`), and a `{`
-// that isn't followed by `name:` (a block: Rust needs struct literals in `if`/`match` heads
-// parenthesized, and a block never starts with `name:`).
+// and `match` bindings, paths in patterns (`E::v =>`: a constant) and in `pub(in a::b)`, names in
+// `use` declarations, lower-case names in generic arguments of expressions (`f::<c_int>`), and a
+// `{` that isn't followed by `name:` or `name,` (a block: Rust needs struct literals in
+// `if`/`match` heads parenthesized, and a block never starts with `name:` or `name,`) or that ends
+// a type (`-> T { x }`, `where T: C { x }`: a body).
 //
 // One pass over the units with a stack of brackets (parameters, patterns, struct bodies, struct
 // literals, types, other), counting angle brackets (Prism's `<`/`>` are operators) where types
@@ -69,6 +73,8 @@ const enum Role {
   Literal,
   /** Anything else: call arguments, tuples, arrays, a bracket in a type. */
   Other,
+  /** `pub(in a::b)`: a module's path, left alone. */
+  Vis,
 }
 
 const enum Stmt {
@@ -313,6 +319,17 @@ function pathName(u: Unit, host: TokenStream): boolean {
   return typeof last === "string" && isIdText(last.trim()) && uncoloured(token);
 }
 
+/** Prism's path before a name: `std::mem::` (`namespace`), `crate::a::` (`module-declaration`). */
+function pathBefore(u: Unit | undefined, host: TokenStream): boolean {
+  if (u === undefined || u.kind !== TOKEN) return false;
+  if (u.type === "namespace") return true;
+  if (u.type !== "module-declaration") return false;
+  const content = tokenOf(u, host).content;
+  if (typeof content === "string") return false; // `mod name`
+  const last = content[content.length - 1];
+  return last !== undefined && typeof last !== "string" && last.type === "punctuation";
+}
+
 /** A name right after a digit (`2b`): no name of its own. */
 function afterDigit(u: Unit, host: TokenStream): boolean {
   if (u.offset === 0) return false;
@@ -445,7 +462,8 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
       continue;
     }
 
-    // ---- the end of a type
+    // ---- the end of a type (a `{` that ends one opens a body: `-> T {`, `impl T {`, `where … {`)
+    let typeEnd = false;
     if (f.type && !f.inherit) {
       const t = u.kind === ID ? "" : u.text;
       if (
@@ -465,6 +483,7 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
         f.fish = false;
         f.angle = 0;
         if (f.role === Role.Params) f.typed = false;
+        typeEnd = t === "{";
       }
     }
 
@@ -502,7 +521,9 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
     }
 
     if (u.kind === ID) {
-      if (f.role === Role.Params || f.role === Role.Pattern) {
+      if (f.role === Role.Vis) {
+        // `pub(in a::b)`: modules
+      } else if (f.role === Role.Params || f.role === Role.Pattern) {
         // a binding in a parameter's pattern; `Point { x: a }`'s field
         const field = f.struct && isPunct(next, ":");
         mark(u, field ? "property" : "parameter");
@@ -511,6 +532,17 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
         mark(u, isPunct(next, "(") ? "function" : "property-access");
       } else if ((f.role === Role.Struct || f.role === Role.Literal) && isPunct(next, ":")) {
         mark(u, "property");
+      } else if (
+        (isPunct(prev, "::") || pathBefore(prev, host)) &&
+        !using &&
+        patDepth < 0 &&
+        !isPunct(next, "::") &&
+        !isPunct(next, "(")
+      ) {
+        // `Type::method`, `str::parse`, `mem::drop` not called: a function (or a variant, a
+        // constant) by reference, as `obj.attr` (a module goes on with `::`; a pattern's
+        // `E::v` is left plain)
+        mark(u, "property-access");
       } else if (isPunct(next, "(")) {
         // a call Prism misses (a name beyond ASCII)
         mark(u, "function");
@@ -539,9 +571,9 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
       continue;
     }
 
-    // `crate::f(…)`, `super::f(…)`: a call
-    if (pathName(u, host) && isPunct(next, "(") && !using) {
-      u.cls = "function";
+    // `crate::f(…)`, `super::f(…)`: a call; `crate::m!(…)`: a macro (Prism's `macro` colour)
+    if (pathName(u, host) && !using && (isPunct(next, "(") || isOp(next, "!"))) {
+      u.cls = isPunct(next, "(") ? "function" : "property";
       prev = u;
       continue;
     }
@@ -639,10 +671,13 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
         push(Role.Other, i, true);
       } else if (f.role === Role.Enum) {
         push(Role.Other, i, true);
-      } else push(Role.Other, i);
+      } else push(isKeyword(prev, "pub") ? Role.Vis : Role.Other, i);
     } else if (isPunct(u, "{")) {
       f.fn = false;
       f.stmt = Stmt.None;
+      // (`fn f() where T: Copy { x }`: a body)
+      const header = f.where;
+      f.where = false;
       // (a pattern that didn't end before a block: a `for<'a>`, broken code)
       if (patDepth === depth && !named(prev)) patDepth = -1;
       if (f.cond !== undefined) {
@@ -662,13 +697,17 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
       } else if (f.role === Role.Enum) {
         push(Role.Struct, i);
       } else if (
+        !typeEnd &&
+        !header &&
         next?.kind === ID &&
         (isPunct(units[i + 2], ":") ||
-          (named(prev) && (isPunct(units[i + 2], ",") || isPunct(units[i + 2], "}"))))
+          ((named(prev) || prev?.kind === ID) && isPunct(units[i + 2], ",")) ||
+          (named(prev) && isPunct(units[i + 2], "}")))
       ) {
-        // `S { x: … }`: a block never starts with `name:`; `S { x, y: … }` after a type's name
-        // (a block's `{ x }` gets nothing from it: only `name:` is a field)
-        // (a lower-case struct's name: `iovec { iov_base: … }`)
+        // `S { x: … }`: a block never starts with `name:`, nor with `name,`; `S { x }` after a
+        // type's name (a block's `{ x }` gets nothing from it: only `name:` is a field); not
+        // after a type (`-> T { x }`: a body)
+        // (a lower-case struct's name: `iovec { iov_base: … }`, `iovec { iov_base, … }`)
         if (prev?.kind === ID && !isPunct(units[i - 2], ".")) mark(prev, "class-name");
         push(Role.Literal, i);
       } else {
@@ -707,6 +746,7 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
       f.matchNext = false;
       using = false;
       f.fn = false;
+      f.where = false;
       f.decl = Decl.None;
       f.stmt = Stmt.None;
     } else if (isPunct(u, ",")) {
