@@ -378,16 +378,6 @@
     "Copyright (c) Microsoft Corporation."
    ]
   },
-  "bird2": {
-   "origin": "shiki",
-   "source": "https://github.com/bird-chinese-community/BIRD-tm-language-grammar/blob/42fec06af41a569aa4c7d055ed9751603354b5e4/grammars/bird2.tmLanguage.json",
-   "repository": "https://github.com/bird-chinese-community/BIRD-tm-language-grammar",
-   "license": "MPL-2.0",
-   "licenseUrl": "https://raw.githubusercontent.com/bird-chinese-community/BIRD-tm-language-grammar/main/LICENSE",
-   "copyright": [
-    "(c) under Patent Claims infringed by Covered Software in the absence of"
-   ]
-  },
   "blade": {
    "origin": "shiki",
    "source": "https://github.com/laravel/vs-code-extension/blob/80726f64975dc935d6b925d8230cdc1ea075802a/syntaxes/blade.tmLanguage.json",
@@ -1165,16 +1155,6 @@
    "licenseUrl": "https://raw.githubusercontent.com/vshaxe/haxe-TmLanguage/master/LICENSE.md",
    "copyright": [
     "Copyright (c) 2017 vshaxe contributors"
-   ]
-  },
-  "hcl": {
-   "origin": "shiki",
-   "source": "https://github.com/hashicorp/syntax/blob/2ec7cd10c9d6134e836bf85eb0f5aa010512bff4/syntaxes/hcl.tmGrammar.json",
-   "repository": "https://github.com/hashicorp/syntax",
-   "license": "MPL-2.0",
-   "licenseUrl": "https://raw.githubusercontent.com/hashicorp/syntax/main/LICENSE",
-   "copyright": [
-    "Copyright IBM Corp. 2026"
    ]
   },
   "heex": {
@@ -2220,14 +2200,6 @@
    "licenseUrl": "https://raw.githubusercontent.com/rescript-lang/rescript-vscode/master/LICENSE.txt",
    "copyright": []
   },
-  "rhai": {
-   "origin": "shiki",
-   "source": "https://github.com/rhaiscript/vscode-rhai/blob/8dc915b5a098a042736e8e75ba2e9977d0a8018c/syntax/rhai.tmLanguage.json",
-   "repository": "https://github.com/rhaiscript/vscode-rhai",
-   "license": "MPL-2.0",
-   "licenseUrl": "https://raw.githubusercontent.com/rhaiscript/vscode-rhai/master/LICENSE",
-   "copyright": []
-  },
   "riscv": {
    "origin": "shiki",
    "source": "https://github.com/zhuanhao-wu/vscode-riscv-support/blob/2736b60e45ff2ef738d784055e136cf38d6290cd/syntaxes/riscv.tmLanguage",
@@ -2612,16 +2584,6 @@
    "licenseUrl": "https://raw.githubusercontent.com/templ-go/templ-vscode/main/LICENSE",
    "copyright": [
     "Copyright (c) 2023 Adrian Hesketh"
-   ]
-  },
-  "terraform": {
-   "origin": "shiki",
-   "source": "https://github.com/hashicorp/syntax/blob/cc2b4d4fe389f14b8a13937f4e0d7b2811b57588/syntaxes/terraform.tmGrammar.json",
-   "repository": "https://github.com/hashicorp/syntax",
-   "license": "MPL-2.0",
-   "licenseUrl": "https://raw.githubusercontent.com/hashicorp/syntax/main/LICENSE",
-   "copyright": [
-    "Copyright IBM Corp. 2026"
    ]
   },
   "tex": {

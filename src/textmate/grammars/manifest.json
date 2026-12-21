@@ -729,18 +729,6 @@
   "bytes": 9281,
   "gzip": 1708
  },
- "bird2": {
-  "scope": "source.bird2",
-  "display": "BIRD2 Configuration",
-  "aliases": [
-   "bird"
-  ],
-  "bundled": true,
-  "rules": 172,
-  "regexes": 144,
-  "bytes": 107173,
-  "gzip": 14296
- },
  "html-derivative": {
   "scope": "text.html.derivative",
   "display": "HTML (Derivative)",
@@ -2133,15 +2121,6 @@
   "regexes": 176,
   "bytes": 55592,
   "gzip": 8191
- },
- "hcl": {
-  "scope": "source.hcl",
-  "display": "HashiCorp HCL",
-  "bundled": true,
-  "rules": 76,
-  "regexes": 67,
-  "bytes": 18991,
-  "gzip": 2951
  },
  "hjson": {
   "scope": "source.hjson",
@@ -3558,15 +3537,6 @@
   "bytes": 14902,
   "gzip": 2789
  },
- "rhai": {
-  "scope": "source.rhai",
-  "display": "Rhai",
-  "bundled": true,
-  "rules": 98,
-  "regexes": 72,
-  "bytes": 23864,
-  "gzip": 3856
- },
  "riscv": {
   "scope": "source.riscv",
   "display": "RISC-V",
@@ -3959,19 +3929,6 @@
   "regexes": 76,
   "bytes": 32136,
   "gzip": 6730
- },
- "terraform": {
-  "scope": "source.hcl.terraform",
-  "display": "Terraform",
-  "aliases": [
-   "tf",
-   "tfvars"
-  ],
-  "bundled": true,
-  "rules": 80,
-  "regexes": 68,
-  "bytes": 20532,
-  "gzip": 3647
  },
  "toml": {
   "scope": "source.toml",
