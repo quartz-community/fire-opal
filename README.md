@@ -88,21 +88,29 @@ Go, Rust, Ruby, PHP and Lua; the others are unchanged in rich mode.
 
 JavaScript, TypeScript, JSX and TSX:
 
-| What                                                                | Token             | Colour            |
-| ------------------------------------------------------------------- | ----------------- | ----------------- |
-| types: after `:`, in `<…>`, unions, `as`, `satisfies`, `implements` | `class-name`      | `--code-function` |
-| keys of object literals, interfaces, type literals, classes, enums  | `property`        | `--code-property` |
-| parameters: plain, optional, defaulted, rest, destructured, arrow   | `parameter`       | `--code-property` |
-| parameters' uses: in the function, its closures, `${…}` and JSX     | `parameter`       | `--code-property` |
-| `.prop` that isn't called (TypeScript; JavaScript already has it)   | `property-access` | `--code-function` |
-| keys and constants bound to functions (`emit: async (ctx): R => …`) | `function`        | `--code-function` |
+| What                                                                   | Token             | Colour            |
+| ---------------------------------------------------------------------- | ----------------- | ----------------- |
+| types: after `:`, in `<…>`, unions, `as`, `satisfies`, `implements`    | `class-name`      | `--code-function` |
+| keys of object literals, interfaces, type literals, classes, enums     | `property`        | `--code-property` |
+| shorthand properties: `{ a, b }`, `({ a } = o)`                        | `property`        | `--code-property` |
+| parameters: plain, optional, defaulted, rest, destructured, arrow      | `parameter`       | `--code-property` |
+| parameters' uses: in the function, its closures, `${…}` and JSX        | `parameter`       | `--code-property` |
+| `.prop` that isn't called (TypeScript; JavaScript already has it)      | `property-access` | `--code-function` |
+| keys and constants bound to functions (`emit: async (ctx): R => …`)    | `function`        | `--code-function` |
+| a declared function's name as a value: `xs.map(f)`, `export default f` | `function`        | `--code-function` |
 
 A parameter's use is a name that refers to it where it is visible: in its function (and its
 defaults after it), in functions inside it unless one of their own parameters or a `let`,
 `const`, `var`, `function`, `class` or `catch (e)` hides it, and in `typeof x`, `x is T` and
-`asserts x`. Members (`a.x`), object keys and shorthand properties (`{ x }`, a property to
-TypeScript), labels and class bodies stay plain, as does a name a `for (const x …)` loop hid, up
-to the end of the block around the loop.
+`asserts x`, and in a concise arrow body up to its end (`,`, `;`, a `:` that isn't its own
+conditional's, a line that ends it). Members (`a.x`), object keys, shorthand properties
+(`{ x }`: a `property`, as TypeScript has it), labels and class bodies are no uses, nor is a name
+a `for (const x …)` loop hid, up to the end of the block around the loop; `catch (e)` is a
+variable, plain.
+A function's name is one after its declaration (`function f`, or an untyped `const f = (…) => …`:
+TypeScript goes by a type, and a function type with properties, a component's, is a variable to
+it) to the end of its block, unless a parameter or local of the same name hides it; uses before
+the declaration (hoisting) stay plain.
 
 Python:
 
