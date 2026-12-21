@@ -1,0 +1,305 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "pure",
+  "displayName": "Pure",
+  "scopeName": "source.pure",
+  "embeddedLangs": ["c", "cpp", "fortran-free-form"],
+  "comment": "Opal's own grammar for the Pure programming language (MIT, Opal contributors): // and /* */ comments, #! lines, strings with Pure's escapes, inline code %< … %> in C (the default), C++ and Fortran (embedding those grammars), numbers (hex, binary, octal, decimal, bigints with L, inf, nan), keywords (case/of/when/with/if/then/else/otherwise/end, catch/throw, declarations: def, const, let, type, interface, namespace, using, public, private, extern, fixity declarations), constants (true, false, NULL), the interpreter's commands at the start of a line, the prelude's functions, __special__ builtins, the name of a function defined by an equation at the start of a line, type tags (x::int), lambdas (\\x -> …), operator symbols and and/div/mod/not/or. Written from the Pure Manual (https://agraef.github.io/pure-docs/pure.html) and the Pure Library Manual (https://agraef.github.io/pure-docs/purelib.html), and Opal's Prism-based grammar (src/languages/pure.ts, src/languages/pure-words.ts).",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#inline"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#command"
+    },
+    {
+      "include": "#definition"
+    },
+    {
+      "include": "#keyword"
+    },
+    {
+      "include": "#typetag"
+    },
+    {
+      "include": "#builtin"
+    },
+    {
+      "include": "#special"
+    },
+    {
+      "include": "#operator"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        {
+          "begin": "/\\*",
+          "end": "\\*/",
+          "captures": {
+            "0": {
+              "name": "punctuation.definition.comment.pure"
+            }
+          },
+          "name": "comment.block.pure"
+        },
+        {
+          "match": "(//).*$",
+          "name": "comment.line.double-slash.pure",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.pure"
+            }
+          }
+        },
+        {
+          "match": "^(#!).*$",
+          "name": "comment.line.shebang.pure",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.pure"
+            }
+          }
+        }
+      ]
+    },
+    "inline": {
+      "patterns": [
+        {
+          "begin": "(%<)[ \\t]*(-\\*-[ \\t]*(?i:c\\+\\+)\\d*[ \\t]*-\\*-)",
+          "end": "%>",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.section.embedded.begin.pure"
+            },
+            "2": {
+              "name": "comment.line.mode.pure"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.end.pure"
+            }
+          },
+          "name": "meta.embedded.block.cpp",
+          "contentName": "source.cpp",
+          "patterns": [
+            {
+              "include": "source.cpp"
+            }
+          ]
+        },
+        {
+          "begin": "(%<)[ \\t]*(-\\*-[ \\t]*(?i:fortran)\\d*[ \\t]*-\\*-)",
+          "end": "%>",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.section.embedded.begin.pure"
+            },
+            "2": {
+              "name": "comment.line.mode.pure"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.end.pure"
+            }
+          },
+          "name": "meta.embedded.block.fortran",
+          "contentName": "source.fortran.free",
+          "patterns": [
+            {
+              "include": "source.fortran.free"
+            }
+          ]
+        },
+        {
+          "begin": "(%<)[ \\t]*(-\\*-[ \\t]*(?i:c)\\d*[ \\t]*-\\*-)",
+          "end": "%>",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.section.embedded.begin.pure"
+            },
+            "2": {
+              "name": "comment.line.mode.pure"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.end.pure"
+            }
+          },
+          "name": "meta.embedded.block.c",
+          "contentName": "source.c",
+          "patterns": [
+            {
+              "include": "source.c"
+            }
+          ]
+        },
+        {
+          "begin": "%<",
+          "end": "%>",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.begin.pure"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.end.pure"
+            }
+          },
+          "name": "meta.embedded.block.c",
+          "contentName": "source.c",
+          "patterns": [
+            {
+              "include": "source.c"
+            }
+          ]
+        }
+      ]
+    },
+    "string": {
+      "begin": "\"",
+      "end": "\"|(?=$)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.pure"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.pure"
+        }
+      },
+      "name": "string.quoted.double.pure",
+      "patterns": [
+        {
+          "match": "\\\\(?:0x[\\da-fA-F]+|0[0-7]*|\\d+|\\(\\d+\\)|&\\w+;|.)",
+          "name": "constant.character.escape.pure"
+        }
+      ]
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "\\b0[xX][\\da-fA-F]+L?\\b",
+          "name": "constant.numeric.hex.pure"
+        },
+        {
+          "match": "\\b0[bB][01]+L?\\b",
+          "name": "constant.numeric.binary.pure"
+        },
+        {
+          "match": "(?:\\b\\d+(?:\\.\\d+)?|(?<![\\w.])\\.\\d+)(?:[eE][-+]?\\d+)?L?\\b",
+          "name": "constant.numeric.pure"
+        },
+        {
+          "match": "\\b(?:inf|nan)\\b",
+          "name": "constant.language.numeric.pure"
+        }
+      ]
+    },
+    "command": {
+      "match": "^[ \\t]*(?:underride|override|break|clear|force|stats|trace|dump|exit|help|quit|save|show|ans|del|mem|pwd|run|bt|cd|ls)\\b(?![ \\t]*(?:=(?!=)|::))",
+      "name": "keyword.other.command.pure"
+    },
+    "definition": {
+      "match": "^(?!interface|namespace|otherwise|underride|override|postfix|private|extern|infixl|infixr|nonfix|outfix|prefix|public|break|catch|clear|const|false|force|infix|stats|throw|trace|using|NULL|case|dump|else|exit|help|quit|save|show|then|true|type|when|with|ans|def|del|end|let|mem|pwd|run|bt|cd|if|ls|of\\b)([a-z_][\\w']*)(?=(?:[^=;\\\"]|==)*=(?![=>]))",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.pure"
+        }
+      }
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "match": "\\b(?:otherwise|catch|throw|case|else|then|when|with|end|if|of)\\b",
+          "name": "keyword.control.pure"
+        },
+        {
+          "match": "\\b(?:interface|namespace|private|extern|public|const|using|type|def|let)\\b",
+          "name": "storage.type.pure"
+        },
+        {
+          "match": "\\b(?:postfix|infixl|infixr|nonfix|outfix|prefix|infix)\\b",
+          "name": "storage.modifier.fixity.pure"
+        },
+        {
+          "match": "\\b(?:false|NULL|true)\\b",
+          "name": "constant.language.pure"
+        }
+      ]
+    },
+    "typetag": {
+      "match": "(::)[ \\t]*([A-Za-z_][\\w:]*)",
+      "captures": {
+        "1": {
+          "name": "punctuation.separator.type.pure"
+        },
+        "2": {
+          "name": "entity.name.type.pure"
+        }
+      }
+    },
+    "builtin": {
+      "match": "\\b(?:complex_float_pointer|get_interface_typedef|byte_cstring_pointer|complex_float_matrix|byte_string_pointer|complex_matrix_view|double_matrix_view|add_interface_at|complex_pointer|int_matrix_view|add_typedef_at|complex_matrix|cstring_vector|double_pointer|add_fundef_at|add_interface|add_macdef_at|del_interface|double_matrix|float_pointer|get_interface|int64_pointer|short_pointer|string_vector|add_constdef|byte_cstring|byte_pointer|check_ptrtag|clear_sentry|colvectorseq|cstring_list|del_constdef|float_matrix|get_constdef|int64_matrix|pointer_cast|pointer_type|rowvectorseq|short_matrix|add_typedef|byte_matrix|byte_string|cstring_dup|del_typedef|get_pointer|get_typedef|int_pointer|make_ptrtag|pointer_tag|put_pointer|reduce_with|string_list|add_fundef|add_macdef|add_vardef|colvectorp|del_fundef|del_macdef|del_vardef|get_double|get_fundef|get_macdef|get_ptrtag|get_sentry|get_string|get_vardef|int_matrix|lasterrpos|put_double|put_string|rowvectorp|string_dup|subdiagmat|supdiagmat|blob_size|colcatmap|colvector|dropwhile|functionp|get_float|get_int64|get_short|iterwhile|put_float|put_int64|put_short|rationalp|rowcatmap|rowvector|takewhile|transpose|vectorseq|add_addr|blob_crc|clearsym|closurep|cmatrixp|complexp|dmatrixp|function|get_byte|get_long|imatrixp|inexactp|integerp|iteraten|nmatrixp|pointerp|put_byte|put_long|rational|smatrixp|uncurry3|zipwith3|bigintp|closure|cmatrix|complex|cookedp|cstring|diagmat|dmatrix|doublep|dowith3|evalcmd|get_int|globsym|imatrix|integer|iterate|lambdap|lasterr|listmap|matrixp|nmatrix|numberp|pointer|put_int|realloc|recordp|repeatn|reverse|smatrix|stringp|subdiag|subseq2|supdiag|symbolp|uncurry|vectorp|zipwith|bigint|calloc|catmap|colcat|colmap|colrev|cooked|curry3|cyclen|delete|double|dowith|exactp|filter|fixity|foldl1|foldr1|insert|lambda|malloc|matcat|matrix|member|number|packed|ptrtag|record|reduce|repeat|rlistp|rowcat|rowmap|rowrev|scanl1|scanr1|sentry|strcat|stream|stride|string|submat|subseq|substr|symbol|thunkp|tuplep|uint64|unzip3|update|ushort|vector|applp|arity|blobp|boolp|charp|chars|curry|cycle|floor|foldl|foldr|index|list2|listp|nargs|realp|redim|rlist|round|scanl|scanr|slice|split|thunk|trunc|tuple|typep|ubyte|ulong|unref|unzip|appl|blob|bool|ceil|char|cols|conj|diag|drop|eval|flip|frac|free|funp|hash|head|infp|init|intp|join|keys|last|list|nanp|null|pack|pred|real|refp|rows|same|sort|succ|tail|take|uint|vals|varp|void|zip3|abs|all|any|cat|chr|col|cst|dim|fix|fun|gcd|get|int|key|lcd|map|max|min|ord|pow|put|ref|row|sgn|str|val|var|zip|do|id|im|re)\\b",
+      "name": "support.function.pure"
+    },
+    "special": {
+      "match": "\\b__[A-Za-z]+__\\b",
+      "name": "support.function.builtin.pure"
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "\\b(?:and|div|mod|not|or)\\b",
+          "name": "keyword.operator.word.pure"
+        },
+        {
+          "match": "(?:[!#$%&'*+\\-./:<=>?@\\\\^`|~¡-¿×÷\\x{20D0}-\\x{2BFF}]|\\b_+\\b)+",
+          "name": "keyword.operator.pure"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "[;,]",
+          "name": "punctuation.separator.pure"
+        },
+        {
+          "match": "\\|",
+          "name": "punctuation.separator.guard.pure"
+        },
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.pure"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.section.brackets.pure"
+        },
+        {
+          "match": "[{}]",
+          "name": "punctuation.section.braces.pure"
+        }
+      ]
+    }
+  }
+}

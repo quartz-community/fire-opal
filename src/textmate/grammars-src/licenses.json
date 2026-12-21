@@ -214,5 +214,49 @@
       "keepalived.conf(5): https://keepalived.org/manpage.html, https://www.keepalived.org/doc/configuration_synopsis.html",
       "Opal's Prism-based grammar: src/languages/keepalived.ts (its keyword and constant lists)"
     ]
+  },
+  "mel": {
+    "source": "src/textmate/grammars-src/mel.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "Autodesk Maya MEL documentation: https://help.autodesk.com/view/MAYAUL/2025/ENU/?guid=GUID-60178D26-F5B9-4B88-9C20-8C68F9ABBE87, https://help.autodesk.com/cloudhelp/2025/ENU/Maya-Tech-Docs/Commands/index.html",
+      "Opal's Prism-based grammar: src/languages/mel.ts"
+    ]
+  },
+  "parigp": {
+    "source": "src/textmate/grammars-src/parigp.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "PARI/GP User's Guide and function reference: https://pari.math.u-bordeaux.fr/pub/pari/manuals/2.15.4/users.pdf, https://pari.math.u-bordeaux.fr/dochtml/html/",
+      "Opal's Prism-based grammar: src/languages/parigp.ts"
+    ]
+  },
+  "pure": {
+    "source": "src/textmate/grammars-src/pure.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "Pure Manual: https://agraef.github.io/pure-docs/pure.html; Pure Library Manual: https://agraef.github.io/pure-docs/purelib.html",
+      "Opal's Prism-based grammar: src/languages/pure.ts, src/languages/pure-words.ts"
+    ]
+  },
+  "concurnas": {
+    "source": "src/textmate/grammars-src/concurnas.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "Concurnas documentation: https://concurnas.com/docs/",
+      "Opal's Prism-based grammar: src/languages/concurnas.ts"
+    ]
   }
 }

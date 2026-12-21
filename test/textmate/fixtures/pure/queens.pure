@@ -1,0 +1,29 @@
+#! --nochecks
+// Test text written for Opal (MIT): equations, guards, lambdas, a C function.
+using system;
+
+/* The n queens problem. */
+queens n = search n 1 [] with
+  search n i p  = [reverse p] if i>n;
+                = cat [search n (i+1) ((i,j):p) | j = 1..n; safe (i,j) p];
+  safe (i,j) p  = ~any (check (i,j)) p;
+  check (i1,j1) (i2,j2)
+                = i1==i2 || j1==j2 || i1+j1==i2+j2 || i1-j1==i2-j2;
+end;
+
+fact n::int = if n>0 then n*fact (n-1) else 1;
+fib n = a when a, b = foldl next (0, 1) (1..n) end
+        with next (a, b) _ = b, a+b end;
+
+let xs = map (\x -> x*x) (1..10);
+const big = 4711L;
+infixl 2000 ^^ ;
+x ^^ y = 2*x div y mod 3;
+puts (str (0xff + 0b101 + 3.14e-2));
+printf "%s\n" "hello \"world\"";
+
+%< -*- C -*-
+int mysquare(int x) { return x * x; }
+%>
+
+show fact

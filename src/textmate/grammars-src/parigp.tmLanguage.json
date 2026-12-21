@@ -1,0 +1,300 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "parigp",
+  "displayName": "PARI/GP",
+  "scopeName": "source.parigp",
+  "comment": "Opal's own grammar for GP, the PARI/GP calculator language (MIT, Opal contributors): \\\\ and /* */ comments, \\-metacommands, strings with escapes, control keywords (if, for, forprime, while, until, break, next, return, iferr, …), my/local declarations, user function definitions f(x, y) = … with their parameters, closures x -> …, built-in functions, calls, member functions (.disc), numbers (with exponents, hex and binary), constants (Pi, I, Euler, oo), history references (%, %3, %#), operators. Written from the PARI/GP User's Guide (https://pari.math.u-bordeaux.fr/pub/pari/manuals/2.15.4/users.pdf, https://pari.math.u-bordeaux.fr/dochtml/html/) and Opal's Prism-based grammar (src/languages/parigp.ts).",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#metacommand"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#definition"
+    },
+    {
+      "include": "#closure"
+    },
+    {
+      "include": "#keyword"
+    },
+    {
+      "include": "#constant"
+    },
+    {
+      "include": "#builtin"
+    },
+    {
+      "include": "#call"
+    },
+    {
+      "include": "#member"
+    },
+    {
+      "include": "#history"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#operator"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        {
+          "begin": "/\\*",
+          "end": "\\*/",
+          "captures": {
+            "0": {
+              "name": "punctuation.definition.comment.parigp"
+            }
+          },
+          "name": "comment.block.parigp"
+        },
+        {
+          "match": "(\\\\\\\\).*$",
+          "name": "comment.line.double-slash.parigp",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.parigp"
+            }
+          }
+        }
+      ]
+    },
+    "metacommand": {
+      "match": "^[ \\t]*(\\\\(?:gf|gm|pb|ps|qf|um|\\#|a|b|c|d|e|g|h|l|m|o|p|q|r|s|t|u|v|w|x|y))(?=\\s|$)(.*)$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.metacommand.parigp"
+        },
+        "2": {
+          "name": "string.unquoted.argument.parigp"
+        }
+      }
+    },
+    "string": {
+      "begin": "\"",
+      "end": "\"|(?=$)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.parigp"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.parigp"
+        }
+      },
+      "name": "string.quoted.double.parigp",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.parigp"
+        }
+      ]
+    },
+    "definition": {
+      "begin": "^[ \\t]*([A-Za-z_]\\w*)[ \\t]*(\\()(?=[^()]*\\)[ \\t]*=(?!=))",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.name.function.parigp"
+        },
+        "2": {
+          "name": "punctuation.definition.parameters.begin.parigp"
+        }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.parameters.end.parigp"
+        }
+      },
+      "name": "meta.function.parigp",
+      "patterns": [
+        {
+          "match": "([A-Za-z_]\\w*)[ \\t]*(=)",
+          "captures": {
+            "1": {
+              "name": "variable.parameter.parigp"
+            },
+            "2": {
+              "name": "keyword.operator.assignment.parigp"
+            }
+          }
+        },
+        {
+          "match": "([A-Za-z_]\\w*)",
+          "name": "variable.parameter.parigp"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.parameter.parigp"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#string"
+        }
+      ]
+    },
+    "closure": {
+      "patterns": [
+        {
+          "match": "\\b([A-Za-z_]\\w*)[ \\t]*(?=->)",
+          "captures": {
+            "1": {
+              "name": "variable.parameter.parigp"
+            }
+          }
+        },
+        {
+          "begin": "\\((?=[\\w, \\t]*\\)[ \\t]*->)",
+          "end": "\\)",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.parameters.begin.parigp"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.parameters.end.parigp"
+            }
+          },
+          "patterns": [
+            {
+              "match": "[A-Za-z_]\\w*",
+              "name": "variable.parameter.parigp"
+            },
+            {
+              "match": ",",
+              "name": "punctuation.separator.parameter.parigp"
+            }
+          ]
+        }
+      ]
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "match": "\\b(?:my|local)\\b",
+          "name": "storage.modifier.parigp"
+        },
+        {
+          "match": "\\b(?:forcomposite|forsubgroup|breakpoint|dbg_down|forprime|dbg_err|forpart|forstep|dbg_up|fordiv|forell|forvec|return|break|dbg_x|iferr|until|while|next|for|if)\\b",
+          "name": "keyword.control.parigp"
+        }
+      ]
+    },
+    "constant": {
+      "match": "\\b(?:Pi|I|Euler|Catalan|oo)\\b",
+      "name": "constant.language.parigp"
+    },
+    "builtin": {
+      "match": "\\b(?:polisirreducible|polinterpolate|hammingweight|ispseudoprime|ellisoncurve|issquarefree|mattranspose|denominator|idealfactor|vectorsmall|centerlift|factorback|matinverse|newtonpoly|vecextract|znprimroot|Strprintf|addprimes|component|factorint|factormod|kronecker|nextprime|numerator|poldegree|polredabs|precision|precprime|setsearch|sizedigit|valuation|Vecsmall|bernfrac|bernreal|bigomega|binomial|charpoly|contfrac|derivnum|divisors|eulerphi|issquare|parapply|polcoeff|polcyclo|polroots|simplify|sizebyte|substpol|truncate|variable|besselj|chinese|content|default|ellinit|isprime|lngamma|matsize|moebius|pollead|primepi|prodinf|quadgen|sqrtint|vecsort|vectorv|znorder|Strchr|Vecrev|bezout|binary|bitand|bitneg|bitxor|concat|digits|divrem|elladd|ellpow|extern|factor|intnum|length|matdet|matker|matrix|nfinit|numdiv|parfor|parsum|polsym|primes|print1|printf|random|select|sumdiv|suminf|taylor|vecmax|vecmin|vecsum|vector|acosh|apply|asinh|atanh|bitor|cotan|deriv|eint1|ellap|error|floor|gamma|input|matid|omega|prime|print|round|sigma|solve|sqrtn|subst|write|znlog|acos|asin|atan|ceil|conj|core|cosh|diff|eval|fold|frac|imag|lift|norm|prod|read|real|sign|sinh|sqrt|tanh|type|zeta|Mod|Ser|Set|Str|Vec|abs|agm|arg|cos|eta|exp|gcd|int|lcm|log|max|min|sin|sqr|sum|tan)\\b(?=[ \\t]*\\()",
+      "name": "support.function.parigp"
+    },
+    "call": {
+      "match": "\\b[A-Za-z_]\\w*(?=[ \\t]*\\()",
+      "name": "entity.name.function.parigp"
+    },
+    "member": {
+      "match": "(?<=[\\w)\\]])(\\.)([A-Za-z_]\\w*)\\b",
+      "captures": {
+        "1": {
+          "name": "punctuation.accessor.parigp"
+        },
+        "2": {
+          "name": "variable.other.member.parigp"
+        }
+      }
+    },
+    "history": {
+      "match": "%(?:#|`+)|(?<![\\w)\\]])%\\d+|%(?![ \\t]*[\\w(\\[.\\\"])",
+      "name": "variable.language.history.parigp"
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "\\b0x[\\da-fA-F]+\\b",
+          "name": "constant.numeric.hex.parigp"
+        },
+        {
+          "match": "\\b0b[01]+\\b",
+          "name": "constant.numeric.binary.parigp"
+        },
+        {
+          "match": "(?:\\b\\d+(?:\\.(?!\\.)\\d*)?|(?<![\\w.])\\.\\d+)(?:[eE][-+]?\\d+)?",
+          "name": "constant.numeric.parigp"
+        }
+      ]
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "->",
+          "name": "keyword.operator.closure.parigp"
+        },
+        {
+          "match": "\\.\\.",
+          "name": "keyword.operator.range.parigp"
+        },
+        {
+          "match": "&&?|\\|\\||!(?!=)",
+          "name": "keyword.operator.logical.parigp"
+        },
+        {
+          "match": "===|==|!=|<>|<=|>=|<|>",
+          "name": "keyword.operator.comparison.parigp"
+        },
+        {
+          "match": "\\+\\+|--",
+          "name": "keyword.operator.increment.parigp"
+        },
+        {
+          "match": "(?:<<|>>|\\\\/|[-+*/%\\\\^])?=",
+          "name": "keyword.operator.assignment.parigp"
+        },
+        {
+          "match": "<<|>>|\\\\/|[-+*/%\\\\^#~']|!",
+          "name": "keyword.operator.arithmetic.parigp"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "[;,:]",
+          "name": "punctuation.separator.parigp"
+        },
+        {
+          "match": "\\|",
+          "name": "punctuation.separator.vector.parigp"
+        },
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.parigp"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.section.brackets.parigp"
+        },
+        {
+          "match": "[{}]",
+          "name": "punctuation.section.braces.parigp"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,453 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "concurnas",
+  "displayName": "Concurnas",
+  "scopeName": "source.concurnas",
+  "aliases": ["conc"],
+  "comment": "Opal's own grammar for Concurnas (MIT, Opal contributors): // and /* */ comments, strings in \"…\" and '…' with escapes and {expression} interpolation, r\"…\" regex literals, language extensions name|| … ||, def/gpudef/gpukernel functions with their names and parameters, class/trait/actor/enum/annotation declarations with their names, keywords (control flow, concurrency: sync, async, await, every, onchange, parfor, …), types, modifiers, constants, numbers (binary, hex, decimal with _ separators and suffixes), annotations, calls, word and symbol operators. Written from the Concurnas documentation (https://concurnas.com/docs/) and Opal's Prism-based grammar (src/languages/concurnas.ts).",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#regex"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#langext"
+    },
+    {
+      "include": "#function"
+    },
+    {
+      "include": "#type-declaration"
+    },
+    {
+      "include": "#keyword"
+    },
+    {
+      "include": "#annotation"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#call"
+    },
+    {
+      "include": "#operator"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        {
+          "match": "(//).*$",
+          "name": "comment.line.double-slash.concurnas",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.concurnas"
+            }
+          }
+        },
+        {
+          "begin": "/\\*",
+          "end": "\\*/",
+          "captures": {
+            "0": {
+              "name": "punctuation.definition.comment.concurnas"
+            }
+          },
+          "name": "comment.block.concurnas"
+        }
+      ]
+    },
+    "regex": {
+      "patterns": [
+        {
+          "begin": "\\br\"",
+          "end": "\"|(?=$)",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.concurnas"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.concurnas"
+            }
+          },
+          "name": "string.regexp.concurnas",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.concurnas"
+            },
+            {
+              "begin": "(?<!\\\\)\\{",
+              "end": "\\}",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.definition.template-expression.begin.concurnas"
+                }
+              },
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.definition.template-expression.end.concurnas"
+                }
+              },
+              "name": "meta.interpolation.concurnas",
+              "patterns": [
+                {
+                  "include": "$self"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "begin": "\\br'",
+          "end": "'|(?=$)",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.concurnas"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.concurnas"
+            }
+          },
+          "name": "string.regexp.concurnas",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.concurnas"
+            },
+            {
+              "begin": "(?<!\\\\)\\{",
+              "end": "\\}",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.definition.template-expression.begin.concurnas"
+                }
+              },
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.definition.template-expression.end.concurnas"
+                }
+              },
+              "name": "meta.interpolation.concurnas",
+              "patterns": [
+                {
+                  "include": "$self"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "string": {
+      "patterns": [
+        {
+          "begin": "(?:\\bs)?\"",
+          "end": "\"|(?=$)",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.concurnas"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.concurnas"
+            }
+          },
+          "name": "string.quoted.double.concurnas",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.concurnas"
+            },
+            {
+              "begin": "(?<!\\\\)\\{",
+              "end": "\\}",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.definition.template-expression.begin.concurnas"
+                }
+              },
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.definition.template-expression.end.concurnas"
+                }
+              },
+              "name": "meta.interpolation.concurnas",
+              "patterns": [
+                {
+                  "include": "$self"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "begin": "(?:\\bs)?'",
+          "end": "'|(?=$)",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.concurnas"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.concurnas"
+            }
+          },
+          "name": "string.quoted.single.concurnas",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.concurnas"
+            },
+            {
+              "begin": "(?<!\\\\)\\{",
+              "end": "\\}",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.definition.template-expression.begin.concurnas"
+                }
+              },
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.definition.template-expression.end.concurnas"
+                }
+              },
+              "name": "meta.interpolation.concurnas",
+              "patterns": [
+                {
+                  "include": "$self"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "langext": {
+      "begin": "\\b([A-Za-z_]\\w*)[ \\t]*(\\|\\|)(?=.*\\|\\||[ \\t]*$)",
+      "end": "\\|\\|",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.name.type.langext.concurnas"
+        },
+        "2": {
+          "name": "punctuation.section.embedded.begin.concurnas"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.concurnas"
+        }
+      },
+      "contentName": "string.unquoted.langext.concurnas"
+    },
+    "function": {
+      "begin": "\\b(def|gpudef|gpukernel)[ \\t]+(?:(\\d+)[ \\t]+)?([A-Za-z_]\\w*)[ \\t]*(\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.function.concurnas"
+        },
+        "2": {
+          "name": "constant.numeric.concurnas"
+        },
+        "3": {
+          "name": "entity.name.function.concurnas"
+        },
+        "4": {
+          "name": "punctuation.definition.parameters.begin.concurnas"
+        }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.parameters.end.concurnas"
+        }
+      },
+      "name": "meta.function.concurnas",
+      "patterns": [
+        {
+          "match": "(?:(?<=\\()|(?<=,))[ \\t]*(?:\\b(val|var)[ \\t]+)?([A-Za-z_]\\w*)\\b(?=[ \\t]*[A-Za-z_\\[(]|[ \\t]*[,)=]|[ \\t]*\\.\\.\\.)",
+          "captures": {
+            "1": {
+              "name": "storage.modifier.concurnas"
+            },
+            "2": {
+              "name": "variable.parameter.concurnas"
+            }
+          }
+        },
+        {
+          "match": "(?<!\\.)\\b(?:boolean|double|size_t|float|short|bool|byte|char|long|void|int)\\b",
+          "name": "storage.type.concurnas"
+        },
+        {
+          "match": "\\b[A-Za-z_]\\w*\\b",
+          "name": "entity.name.type.concurnas"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.parameter.concurnas"
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.concurnas"
+        },
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    "type-declaration": {
+      "match": "\\b(class|trait|actor|enum|annotation|typedef)[ \\t]+([A-Za-z_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.concurnas"
+        },
+        "2": {
+          "name": "entity.name.type.concurnas"
+        }
+      }
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "match": "(?<!\\.)\\b(?:false|null|true)\\b",
+          "name": "constant.language.concurnas"
+        },
+        {
+          "match": "(?<!\\.)\\b(?:super|this)\\b",
+          "name": "variable.language.concurnas"
+        },
+        {
+          "match": "(?<!\\.)\\b(?:boolean|double|size_t|float|short|bool|byte|char|long|void|int)\\b",
+          "name": "storage.type.primitive.concurnas"
+        },
+        {
+          "match": "(?<!\\.)\\b(?:annotation|gpukernel|typedef|gpudef|lambda|actor|class|trait|enum|def|val|var)\\b",
+          "name": "storage.type.concurnas"
+        },
+        {
+          "match": "(?<!\\.)\\b(?:protected|transient|abstract|constant|override|provider|package|private|provide|closed|global|inject|public|shared|local|trans|open)\\b",
+          "name": "storage.modifier.concurnas"
+        },
+        {
+          "match": "\\b(?:import|from|using)\\b",
+          "name": "keyword.control.import.concurnas"
+        },
+        {
+          "match": "(?<!\\.)\\b(?:parforsync|nodefault|unchecked|continue|onchange|changed|default|extends|finally|assert|parfor|return|single|async|await|break|catch|every|match|throw|while|also|case|elif|else|init|loop|post|sync|with|for|out|pre|try|if)\\b",
+          "name": "keyword.control.concurnas"
+        },
+        {
+          "match": "(?<!\\.)\\b(?:sizeof|isnot|band|bxor|comp|and|bor|del|mod|new|not|as|in|is|of|or)\\b(?:=)?",
+          "name": "keyword.operator.word.concurnas"
+        }
+      ]
+    },
+    "annotation": {
+      "match": "(@)(?:\\w+:)?(?:\\w+|\\[[^\\]]+\\])?",
+      "name": "storage.type.annotation.concurnas",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.annotation.concurnas"
+        }
+      }
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "(?i)\\b0b[01][01_]*L?\\b",
+          "name": "constant.numeric.binary.concurnas"
+        },
+        {
+          "match": "(?i)\\b0x(?:[\\da-f_]*\\.)?[\\da-f_p]+(?:[+-][\\da-f_]+)?\\b",
+          "name": "constant.numeric.hex.concurnas"
+        },
+        {
+          "match": "(?i)(?:\\b\\d[\\d_]*(?:\\.[\\d_]*)?|(?<![\\w.])\\.\\d[\\d_]*)(?:e[+-]?\\d[\\d_]*)?[dfls]?\\b",
+          "name": "constant.numeric.concurnas"
+        }
+      ]
+    },
+    "call": {
+      "match": "\\b[A-Za-z_]\\w*(?=[ \\t]*\\()",
+      "name": "entity.name.function.call.concurnas"
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "<==|>==|&==|&<>|<=|>=|==|<>|<|>",
+          "name": "keyword.operator.comparison.concurnas"
+        },
+        {
+          "match": "=>|->|<-",
+          "name": "keyword.operator.arrow.concurnas"
+        },
+        {
+          "match": "\\?:|\\.\\?|\\?|!",
+          "name": "keyword.operator.concurnas"
+        },
+        {
+          "match": "\\+\\+|--",
+          "name": "keyword.operator.increment.concurnas"
+        },
+        {
+          "match": "[-+*/]?=",
+          "name": "keyword.operator.assignment.concurnas"
+        },
+        {
+          "match": "[-+*/^~]",
+          "name": "keyword.operator.arithmetic.concurnas"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": ";",
+          "name": "punctuation.terminator.statement.concurnas"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.concurnas"
+        },
+        {
+          "match": "\\.",
+          "name": "punctuation.accessor.concurnas"
+        },
+        {
+          "match": ":",
+          "name": "punctuation.separator.colon.concurnas"
+        },
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.concurnas"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.section.brackets.concurnas"
+        },
+        {
+          "match": "[{}]",
+          "name": "punctuation.section.braces.concurnas"
+        }
+      ]
+    }
+  }
+}

@@ -8,10 +8,15 @@ import { Registry, tokenize, type GrammarData } from "./engine";
 import arff from "./grammars/arff";
 import asmatmel from "./grammars/asmatmel";
 import aspnet from "./grammars/aspnet";
+import c from "./grammars/c";
 import chaiscript from "./grammars/chaiscript";
+import concurnas from "./grammars/concurnas";
+import cpp from "./grammars/cpp";
+import cppMacro from "./grammars/cpp-macro";
 import csharp from "./grammars/csharp";
-import css from "./grammars/css";
 import csp from "./grammars/csp";
+import css from "./grammars/css";
+import fortran from "./grammars/fortran-free-form";
 import git from "./grammars/git";
 import hpkp from "./grammars/hpkp";
 import hsts from "./grammars/hsts";
@@ -24,7 +29,10 @@ import jexl from "./grammars/jexl";
 import jsstacktrace from "./grammars/jsstacktrace";
 import keepalived from "./grammars/keepalived";
 import latte from "./grammars/latte";
+import mel from "./grammars/mel";
+import parigp from "./grammars/parigp";
 import phpdoc from "./grammars/phpdoc";
+import pure from "./grammars/pure";
 import t4vb from "./grammars/t4-vb";
 import uri from "./grammars/uri";
 import vb from "./grammars/vb";
@@ -57,6 +65,10 @@ for (const [names, entry] of [
   [["chaiscript"], own(chaiscript)],
   [["jexl"], own(jexl)],
   [["keepalived"], own(keepalived)],
+  [["mel"], own(mel)],
+  [["parigp"], own(parigp)],
+  [["pure"], own(pure, c, cpp, cppMacro, fortran)],
+  [["concurnas", "conc"], own(concurnas)],
 ] as const)
   for (const name of names) OWN[name] = entry;
 

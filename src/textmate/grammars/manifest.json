@@ -4922,5 +4922,58 @@
   "regexes": 17,
   "bytes": 11635,
   "gzip": 3341
+ },
+ "mel": {
+  "scope": "source.mel",
+  "display": "MEL",
+  "bundled": true,
+  "own": true,
+  "rules": 40,
+  "regexes": 34,
+  "bytes": 9672,
+  "gzip": 2067
+ },
+ "parigp": {
+  "scope": "source.parigp",
+  "display": "PARI/GP",
+  "bundled": true,
+  "own": true,
+  "rules": 42,
+  "regexes": 37,
+  "bytes": 11615,
+  "gzip": 2860
+ },
+ "pure": {
+  "scope": "source.pure",
+  "display": "Pure",
+  "embedded": [
+   "c",
+   "cpp",
+   "fortran-free-form"
+  ],
+  "includes": [
+   "source.c",
+   "source.cpp",
+   "source.fortran.free"
+  ],
+  "bundled": true,
+  "own": true,
+  "rules": 36,
+  "regexes": 32,
+  "bytes": 15320,
+  "gzip": 3381
+ },
+ "concurnas": {
+  "scope": "source.concurnas",
+  "display": "Concurnas",
+  "aliases": [
+   "conc"
+  ],
+  "bundled": true,
+  "own": true,
+  "rules": 56,
+  "regexes": 46,
+  "bytes": 15697,
+  "gzip": 2781
  }
 }
