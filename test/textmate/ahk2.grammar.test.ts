@@ -1,11 +1,11 @@
 // Opal's own AutoHotkey v2 grammar (src/textmate/grammars-src/ahk2.tmLanguage.json, compiled by
 // scripts/textmate/gen-local.ts): the scopes it gives v2's syntax, and linear time on long and
 // unclosed input.
-import { performance } from "node:perf_hooks";
 import { describe, expect, it } from "vitest";
 import { Emitter } from "../../src/textmate/emit";
 import { Registry, tokenize } from "../../src/textmate/engine";
 import grammar from "../../src/textmate/grammars/ahk2";
+import { linear } from "./linear";
 
 const reg = new Registry([grammar]);
 const ROOT = "source.ahk2";
@@ -212,11 +212,6 @@ describe("ahk2 grammar", () => {
 });
 
 describe("ahk2 grammar: linear time", () => {
-  const cpu = (f: () => void) => {
-    const t = performance.now();
-    f();
-    return performance.now() - t;
-  };
   const CASES: Array<[string, string]> = [
     ["a long expression line", 'x := Foo(a, "b", [c, {d: e}]) . g.h(i) ? j : k '],
     ["unclosed brackets", "Foo(a, [b, (c "],
@@ -224,24 +219,5 @@ describe("ahk2 grammar: linear time", () => {
     ["many lines", 'F(a, b) {\n  MsgBox "x" ; y\n}\n^a::Send "z"\n::q::w\n'],
     ["unclosed strings and derefs", 'x := "a % b '],
   ];
-  for (const [what, unit] of CASES)
-    it(what, () => {
-      const run = (code: string) => tokenize(reg, ROOT, code, new Emitter(ROOT));
-      const small = unit.repeat(Math.ceil(20_000 / unit.length));
-      const large = unit.repeat(Math.ceil(80_000 / unit.length));
-      run(small);
-      let a = Infinity;
-      let b = Infinity;
-      for (let i = 0; i < 5; i++) {
-        a = Math.min(
-          a,
-          cpu(() => run(small)),
-        );
-        b = Math.min(
-          b,
-          cpu(() => run(large)),
-        );
-      }
-      expect(b / Math.max(a, 0.5), `${a.toFixed(1)} ms -> ${b.toFixed(1)} ms`).toBeLessThan(10);
-    });
+  linear((code) => tokenize(reg, ROOT, code, new Emitter(ROOT)), Object.fromEntries(CASES));
 });
