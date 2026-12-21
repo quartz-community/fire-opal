@@ -85,8 +85,8 @@ them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as 
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
 tokens: JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++,
 Objective-C, GLSL, HLSL, Arduino, Go, Rust, Ruby, PHP, Lua, Apex, Solidity, Groovy, Gradle,
-Vala, D, Crystal, Nix, HCL, SQL, Bash (and shell sessions), PowerShell, R, Julia, OCaml, F#, Nim
-and Pascal; the others are unchanged in rich mode.
+Vala, D, Crystal, Nix, HCL, SQL, Bash (and shell sessions), PowerShell, R, Julia, OCaml, F#, Nim,
+Pascal and Fortran; the others are unchanged in rich mode.
 
 JavaScript, TypeScript, JSX and TSX:
 
@@ -537,6 +537,25 @@ hides it; a routine without a body (a method's declaration, one in a unit's `int
 `forward`, `external`) has none, nor has a `with` statement (its names may be fields). Uses
 clauses, enumerations' values, variables, constants, labels and a property's accessors stay
 plain.
+
+Fortran (Prism colours no names; `a(i)` is a call or an array's element):
+
+| What                                                                                           | Token             | Colour            |
+| ---------------------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| `call s(…)`; a function of the code, an `external` or an intrinsic before `(`; units' names    | `function`        | `--code-function` |
+| `type(t)`, `class(t)`, `extends(t)`, `type is (t)`, derived types' names                       | `class-name`      | `--code-function` |
+| `a%b`, `a%f()`                                                                                 | `property-access` | `--code-function` |
+| dummy arguments and their uses (their declarations too), keyword arguments (`f(n=3)`, `len=8`) | `parameter`       | `--code-property` |
+| derived types' components                                                                      | `property`        | `--code-property` |
+
+Names compare case-insensitively. A name before `(` is a call only where the code says so: a
+function or subroutine of the block, an `external`, or an intrinsic (`sqrt`, `size`), and not
+where a declaration in its unit or a unit around it makes the name a variable (`real :: sum(3)`)
+or a `use … only:` may bring it; any other `a(i)` stays plain. A dummy argument's use is a name
+that refers to it in its unit or the procedures it contains, unless one of those declares the
+name. Fixed-form code's comment lines (`C`, `*` or any letter in the first column, which Prism
+has as code), `use`, `implicit`, `format`, `data` and `parameter` statements' names, variables,
+modules and common blocks stay plain.
 
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });

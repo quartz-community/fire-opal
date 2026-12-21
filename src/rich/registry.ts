@@ -10,6 +10,7 @@ import { arduino, c, cpp, glsl, hlsl, objectivec } from "./c";
 import { csharp } from "./csharp";
 import { dart } from "./dart";
 import type { Refiner } from "./engine";
+import { fortran } from "./fortran";
 import { fsharp } from "./fsharp";
 import { go } from "./go";
 import { hcl } from "./hcl";
@@ -74,4 +75,5 @@ export const REFINERS: Record<string, Refiner> = {
   vala,
   nim,
   pascal,
+  fortran,
 };
