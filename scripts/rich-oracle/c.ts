@@ -7,10 +7,11 @@
 // highlight query over the same tree is scored too, for comparison with an editor.
 //
 // C++ (scripts/rich-oracle/cpp.ts) uses the same labeller over tree-sitter-cpp's tree.
-import type { Tree } from "web-tree-sitter";
+import type { Node, Tree } from "web-tree-sitter";
 import fs from "node:fs";
 import { corpus } from "../../test/parity/corpus";
 import {
+  type Engine,
   labelTree,
   type Label,
   nvimHighlighter,
@@ -19,7 +20,7 @@ import {
   pinned,
   type Step,
 } from "./lib";
-import { type ScopeRules, up, withParameterUses } from "./scopes";
+import { type ScopeKind, type ScopeRules, up, withParameterUses } from "./scopes";
 
 const F = ["function"];
 const P = ["property"];
@@ -290,29 +291,111 @@ export function oracle(
       `tree-sitter/tree-sitter-${grammar}-${tag}.wasm`,
       sha256,
     );
+  return treeOracle({
+    name,
+    language,
+    wasm,
+    reference: `tree-sitter-${grammar} ${tag}'s syntax tree`,
+    nvim,
+  });
+}
+
+/** What a language that extends C or C++ changes in their oracle (scripts/rich-oracle/glsl.ts, …). */
+export interface Extension {
+  name: string;
+  /** The Opal language its files are tokenized as. */
+  language: string;
+  /** The grammar's wasm (fetched or built, pinned). */
+  wasm: () => Promise<string>;
+  reference: string;
+  /** nvim-treesitter's query; none: no editor column. */
+  nvim?: string;
+  /** The row of an identifier before C's labeller (`undefined`: C's; `null`: no row). */
+  kind?: (path: Step[]) => [string, Array<string | null>] | null | undefined;
+  /** Identifier node types besides C's. */
+  ids?: string[];
+  /** Only files tree-sitter parses whole are scored (its error recovery mislabels whole methods). */
+  clean?: boolean;
+  /** Files of the corpus in another language (HLSL and Metal in a GLSL project's tree). */
+  skip?: (file: string) => boolean;
+  /** The scope a node opens besides C's (Objective-C's methods, blocks); null: none. */
+  scope?: (node: Node) => ScopeKind | null | undefined;
+  /** Rows besides C's (at the start). */
+  rows?: string[];
+  thresholds?: Record<string, number>;
+}
+
+/** The rich tokens' lowest shares (C's, C++'s, and their dialects' unless they say otherwise). */
+export const C_THRESHOLDS: Record<string, number> = {
+  // (most misses: tree-sitter's, macros it takes for types: `API int f(`, `TEST(A, B)`;
+  // `a<b> c;`, `a *b;` stay ambiguous)
+  "type use": 0.88,
+  "field access": 0.99,
+  "field decl": 0.97,
+  "parameter decl": 0.99,
+  // (its misses: parameters the refiner doesn't declare, Prism's `generic-function` across
+  // `a < b; … operator>(`)
+  "parameter use": 0.995,
+  designator: 0.95,
+  label: 0.995,
+  "variable decl": 0.995,
+  other: 0.995,
+};
+
+/** An oracle for C, C++ or a language that extends them, from its tree-sitter grammar's tree. */
+export function treeOracle(x: Extension): OracleLanguage {
+  const { language } = x;
+  const ids = x.ids ? new Set([...IDS, ...x.ids]) : IDS;
+  const extra = x.kind;
+  const label: typeof kind = extra
+    ? (path) => {
+        const k = extra(path);
+        return k === null ? undefined : (k ?? kind(path));
+      }
+    : kind;
+  const scope = x.scope;
+  const scopes: ScopeRules = extra
+    ? {
+        ...SCOPES,
+        scope: scope
+          ? (node) => {
+              const k = scope(node);
+              return k === null ? undefined : (k ?? SCOPES.scope(node));
+            }
+          : SCOPES.scope,
+        declares: (path) => label(path)?.[0] === "variable decl",
+      }
+    : SCOPES;
   let parse: ((code: string) => Label[]) | undefined;
   return {
-    name,
-    reference: `tree-sitter-${grammar} ${tag}'s syntax tree`,
+    name: x.name,
+    reference: x.reference,
     inputs: (only) =>
       (only ?? corpus(language))
         .filter((file) => language !== "c" || !CPP.test(fs.readFileSync(file, "utf8")))
+        .filter((file) => only !== undefined || !x.skip?.(file))
         .map((file) => ({ file, language })),
     async setup() {
-      const { parser: p } = await parser(await wasm());
+      const { parser: p } = await parser(await x.wasm());
       parse = (code) => {
         const tree = p.parse(code)!;
-        const out = withParameterUses(tree, labelTree(tree, IDS, kind), SCOPES);
+        if (x.clean && tree.rootNode.hasError) {
+          tree.delete();
+          return [];
+        }
+        const out = withParameterUses(tree, labelTree(tree, ids, label), scopes);
         if (tree.rootNode.hasError) unresolved(tree, out);
         tree.delete();
         return out;
       };
     },
     labels: (code) => parse!(code),
-    async engines() {
-      return { "tree-sitter": await nvimHighlighter(await wasm(), nvim) };
+    async engines(): Promise<Record<string, Engine>> {
+      if (x.nvim === undefined) return {};
+      return { "tree-sitter": await nvimHighlighter(await x.wasm(), x.nvim) };
     },
     rows: [
+      ...(x.rows ?? []),
       "type decl",
       "typedef name",
       "type use",
@@ -334,21 +417,7 @@ export function oracle(
       "variable decl",
       "other",
     ],
-    thresholds: {
-      // (most misses: tree-sitter's, macros it takes for types: `API int f(`, `TEST(A, B)`;
-      // `a<b> c;`, `a *b;` stay ambiguous)
-      "type use": 0.88,
-      "field access": 0.99,
-      "field decl": 0.97,
-      "parameter decl": 0.99,
-      // (its misses: parameters the refiner doesn't declare, Prism's `generic-function` across
-      // `a < b; … operator>(`)
-      "parameter use": 0.995,
-      designator: 0.95,
-      label: 0.995,
-      "variable decl": 0.995,
-      other: 0.995,
-    },
+    thresholds: x.thresholds ?? C_THRESHOLDS,
   };
 }
 

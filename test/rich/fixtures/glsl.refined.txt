@@ -1,0 +1,34 @@
+layout(std140, binding = 0) uniform Camera {
+    Camera:class-name
+  mat4 view;
+    view:property
+  mat4 proj;
+    proj:property
+  vec3 eye;
+    eye:property
+  vec3 pos;
+    pos:property
+  vec3 color;
+    color:property
+  float radius;
+    radius:property
+uniform Light lights[4];
+    Light:class-name
+float attenuation(in Light l, vec3 p) {
+    Light:class-name  l:parameter  p:parameter
+  float d = length(l.pos - p);
+    l:parameter  pos:property-access  p:parameter
+  return clamp(1.0 - d / l.radius, 0.0, 1.0);
+    l:parameter  radius:property-access
+vec3 shade(vec3 n, vec3 p, out float total) {
+    n:parameter  p:parameter  total:parameter
+  total = 0.0;
+    total:parameter
+    float a = attenuation(lights[i], p);
+    p:parameter
+    c += lights[i].color * max(dot(n, normalize(lights[i].pos - p)), 0.0) * a;
+    color:property-access  n:parameter  pos:property-access  p:parameter
+    total += a;
+    total:parameter
+  outColor = vec4(c * texture(albedo, inPos.xy).rgb, 1.0);
+    xy:property-access  rgb:property-access

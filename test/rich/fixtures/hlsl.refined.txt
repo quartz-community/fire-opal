@@ -1,0 +1,30 @@
+cbuffer PerFrame : register(b0) {
+    PerFrame:class-name
+  float3 pos : POSITION;
+    pos:property
+  float2 uv : TEXCOORD0;
+    uv:property
+  float4 pos : SV_Position;
+    pos:property
+  float2 uv : TEXCOORD0;
+    uv:property
+VSOut VSMain(VSIn v, uint id : SV_VertexID) {
+    VSOut:class-name  VSIn:class-name  v:parameter  id:parameter
+  VSOut o;
+    VSOut:class-name
+  o.pos = mul(viewProj, float4(v.pos, 1.0));
+    pos:property-access  v:parameter  pos:property-access
+  o.uv = v.uv + float2(id * 0.0, time);
+    uv:property-access  v:parameter  uv:property-access  id:parameter
+float4 PSMain(VSOut i) : SV_Target {
+    VSOut:class-name  i:parameter
+  return albedo.Sample(samp, i.uv);
+    i:parameter  uv:property-access
+void CSMain(uint3 tid : SV_DispatchThreadID) {
+    tid:parameter
+  float4 p = particles[tid.x];
+    tid:parameter  x:property-access
+    p.xyz += sin(time + k);
+    xyz:property-access
+  particles[tid.x] = p;
+    tid:parameter  x:property-access
