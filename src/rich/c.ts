@@ -148,6 +148,12 @@ interface Frame {
   sure: boolean;
   /** Block: a namespace's (the top level, `namespace n {`, `extern "C" {`), no function's code. */
   ns: boolean;
+  /** Params (`sure`): names alone (unnamed parameters' types), coloured at the end unless `bad`. */
+  lone: Unit[] | undefined;
+  /** Params: a literal or an operator no declaration has (`F(x, "a")` was a call after all). */
+  bad: boolean;
+  /** Params: the name taken for the function's type (`MACRO\n f(x, "a")`: no type if `bad`). */
+  typeAt: number;
 }
 
 function frame(role: Role, close: number): Frame {
@@ -181,6 +187,9 @@ function frame(role: Role, close: number): Frame {
     templ: -1,
     sure: false,
     ns: false,
+    lone: undefined,
+    bad: false,
+    typeAt: -1,
   };
 }
 
@@ -726,6 +735,11 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         } while (popped.close !== i && stack.length > 1);
         const parent = stack[stack.length - 1]!;
         closed = popped;
+        if (popped.close === i && popped.role === Role.Params) {
+          if (!popped.bad) {
+            if (popped.lone !== undefined) for (const x of popped.lone) set(x, "class-name");
+          } else if (popped.typeAt >= 0) units[popped.typeAt]!.cls = undefined;
+        }
         if (
           popped.close === i &&
           popped.role === Role.Params &&
@@ -1013,8 +1027,10 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       (f.decl === 1 || (f.decl === 0 && f.sure)) &&
       (isText(next, ",") || i + 1 === f.close || (f.decl === 0 && isOp(next, "=")))
     ) {
-      // an unnamed parameter's type: `f(const Foo)`; C++'s `f(Foo, Bar)`, `f(Foo = {})`
-      set(u, "class-name");
+      // an unnamed parameter's type: `f(const Foo)`; C++'s `f(Foo, Bar)`, `f(Foo = {})` (at the
+      // list's end: `MACRO\n f(x, "a")` calls)
+      if (f.decl === 1) set(u, "class-name");
+      else (f.lone ??= []).push(u);
       f.decl = 2;
     }
     return i;
@@ -1485,6 +1501,9 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     let isCast = false;
     let binds = true;
     let sure = false;
+    /** C's too: a function pointer's, a prototype's (only a definition lists names alone, K&R's). */
+    let c = false;
+    let typeAt = -1;
     // (a `for`'s or a condition's head holds no function's declaration)
     const holder = (f.role === Role.Block && f.loop < 0) || f.role === Role.ClassBody;
     /** The name before the `(` is a function's, not a macro's (`F(a, b)`: anything). */
@@ -1503,6 +1522,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       f.fnParams = -1;
       binds = false;
       sure = true;
+      c = true;
     } else if (isKeyword(p, "catch")) {
       role = Role.Params;
       sure = true;
@@ -1585,6 +1605,9 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       role = Role.Params;
       f.decl = 4;
       sure = named;
+      c = isText(units[close + 1], ";");
+      // (`TEST_POINT\n log(x, "a");`: a macro, then a call)
+      if (p2 !== undefined && p2.kind === ID && p2.cls === "class-name" && p!.nl) typeAt = i - 2;
     } else if (
       f.role === Role.ClassBody &&
       isFunction(p) &&
@@ -1629,7 +1652,8 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     const fr = frame(role, close);
     fr.cast = isCast;
     fr.binds = binds;
-    fr.sure = cpp && sure;
+    fr.sure = sure && (cpp || c);
+    fr.typeAt = typeAt;
     stack.push(fr);
     f.start = false;
     return i;
@@ -1858,6 +1882,14 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     if (f.role === Role.Params) {
       if (t === ",") f.decl = 0;
       else if (t === "=" && u.type === "operator") f.decl = 3;
+      else if (
+        f.decl !== 3 &&
+        (u.type === "string" ||
+          u.type === "number" ||
+          u.type === "char" ||
+          (u.type === "operator" && !(t === "*" || t === "&" || t === "&&")))
+      )
+        f.bad = true;
       return i;
     }
     if (t === ";") {

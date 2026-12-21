@@ -198,7 +198,13 @@ describe("C refinements", () => {
     expect(c("x = c ? a : b;")).toEqual([]);
     expect(c("switch (x) { case FOO: break; default: goto out; }\nout: return;")).toEqual([]);
     expect(c("int x = 1, y; for (int i = 0; i < n; i++) total += i;")).toEqual([]);
-    expect(c("void h(Foo, Bar);\nint k(a, b) int a; int b; {}")).toEqual([]);
+    // (a prototype lists types: only a K&R definition names its parameters alone)
+    expect(c("void h(Foo, Bar);\nint k(a, b) int a; int b; {}")).toEqual([
+      "Foo:class-name",
+      "Bar:class-name",
+    ]);
+    // (a macro alone on its line, then a call)
+    expect(c('void f(void) {\n  TEST_POINT\n  log(ctx, "%d", size);\n}')).toEqual([]);
     expect(c("x = sizeof(y) + sizeof(struct S);")).toEqual([]);
   });
   it("parameters' uses: in the body, hidden by locals from their declaration to their block's end", () => {
