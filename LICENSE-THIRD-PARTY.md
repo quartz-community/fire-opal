@@ -27,3 +27,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
+
+## C# TextMate grammar
+
+`src/textmate/csharp-grammar.ts` is compiled (by `scripts/textmate/gen-grammar.ts`) from the C# TextMate grammar of [dotnet/csharp-tmLanguage](https://github.com/dotnet/csharp-tmLanguage), as Shiki distributes it (`@shikijs/langs`): its rules, with their regular expressions rewritten for JavaScript. The grammar is released under the MIT license (the same terms as above), Copyright (c) 2016 .NET Foundation.

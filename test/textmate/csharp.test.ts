@@ -72,6 +72,24 @@ describe("csharp scopes", () => {
     expect(s).toContainEqual(["n", "entity.name.variable.local.cs"]);
     expect(s).toContainEqual(["_", "variable.language.discard.cs"]);
   });
+  it("vscode-textmate's details: begin/while over empty lines, `^`, possessive spaces, a BOM", () => {
+    // Shiki doesn't tokenize an empty line: a `//` comment's while rule goes on past it
+    expect(scopes("// a\n\n/// b\n")).toContainEqual(["/ b\n", "comment.line.double-slash.cs"]);
+    // Oniguruma's `^` doesn't match at the end of the line's text: `*/` ends the doc comment
+    expect(scopes("class A {\n\t/****\n\t * T\n\t ****/\n\tint a;\n}\n")).toContainEqual([
+      "*/",
+      "comment.block.documentation.cs punctuation.definition.comment.cs",
+    ]);
+    // `using\s*+(?!\()`: a using statement, not a directive
+    expect(scopes("using (A a = new A()) { }\n")).toContainEqual([
+      "using",
+      "keyword.control.context.using.cs",
+    ]);
+    expect(scopes("\ufeffusing System;\n")).toContainEqual([
+      "using",
+      "keyword.other.directive.using.cs",
+    ]);
+  });
 });
 
 /** CPU time of `f`, in milliseconds. */
@@ -94,6 +112,16 @@ describe("csharp scopes: linear time", () => {
     interpolations: '$"{$"{',
     lambdas: "(a, b) => (c) => ",
     statements: "int x = y ? z : w; ",
+    "nested parentheses over lines": "f((a,\n",
+    "nested blocks over lines": "if (a) {\n",
+    "tuples and casts": "(a, (int)(b, ",
+    "generic calls": "F<A<B>>(x, G<",
+    "a long line of words": "public static readonly int ",
+    "unclosed strings over lines": '"a {\n@"b\n',
+    "block comments unclosed": "/* a /** b\n",
+    "switch expressions": "x switch { A a when a > 1 => ",
+    queries: "from a in b where c select ",
+    attributes: "[A(B = 1)] ",
   };
   for (const [name, unit] of Object.entries(CASES))
     it(name, () => {

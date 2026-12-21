@@ -10,7 +10,7 @@ import { go } from "./go";
 import { php } from "./php";
 import { python } from "./python";
 import { java } from "./java";
-import { csharp } from "./csharp";
+import { scanCsharp } from "./csharp";
 import { kotlinScopes } from "./kotlin";
 import { jsx, tsx, typescript } from "./typescript";
 import { json, scanJson } from "./json";
@@ -47,7 +47,7 @@ const SCOPERS: Record<string, { root: string; scoper?: Scoper; text?: TextScoper
   python: { root: "source.python", scoper: python },
   go: { root: "source.go", scoper: go },
   java: { root: "source.java", text: java },
-  csharp: { root: "source.cs", scoper: csharp },
+  csharp: { root: "source.cs", text: scanCsharp },
   kotlin: { root: "source.kotlin", text: kotlinScopes },
   typescript: { root: "source.ts", scoper: typescript },
   tsx: { root: "source.tsx", scoper: tsx },
