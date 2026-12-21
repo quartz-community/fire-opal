@@ -132,7 +132,7 @@ describe("scopes", () => {
   it("markdown, with fenced code", () => {
     const s = scopes(
       "markdown",
-      "# Title *em*\n\nSome **bold** [link](http://x).\n\n```py\nx = 1\n```\n```rust\nfn f() {}\n```\n",
+      "# Title *em*\n\nSome **bold** [link](http://x).\n\n```py\nx = 1\n```\n```lua\nlocal f = 1\n```\n",
     );
     expect(s).toContainEqual([
       "Title ",
@@ -147,9 +147,9 @@ describe("scopes", () => {
       "=",
       "markup.fenced_code.block.markdown meta.embedded.block.python keyword.operator.assignment.python",
     ]);
-    // no scoper for Rust: the code is plain, its fence the grammar's unknown one
+    // no scoper for Lua: the code is plain, its fence the grammar's unknown one
     expect(s).toContainEqual([
-      "rust",
+      "lua",
       "markup.fenced_code.block.markdown fenced_code.block.language",
     ]);
   });
