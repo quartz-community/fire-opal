@@ -85,8 +85,8 @@ them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as 
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
 tokens: JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++,
 Objective-C, GLSL, HLSL, Arduino, Go, Rust, Ruby, PHP, Lua, Apex, Solidity, Groovy, Gradle,
-Vala, D, Crystal, Nix, HCL, SQL, Bash (and shell sessions), PowerShell, R, Julia, OCaml and F#; the
-others are unchanged in rich mode.
+Vala, D, Crystal, Nix, HCL, SQL, Bash (and shell sessions), PowerShell, R, Julia, OCaml and F#; and
+GDScript, MATLAB, Tcl, Perl, Elixir and Erlang; the others are unchanged in rich mode.
 
 JavaScript, TypeScript, JSX and TSX:
 
@@ -499,6 +499,33 @@ call when it is lowercase, a type before a declared name when capitalised (`Stri
 Groovy keywords Prism leaves plain (`return`, `for`, `int`) are never calls. Crystal takes Ruby's
 refiner (Ruby's rows apply) with its types after `:` (`def f(a : Int32) : Bool`), its procs
 (`->(n : Int32) { n }`, not proc types `A -> B` or method pointers `->obj.m`) and its macros.
+
+GDScript, MATLAB, Tcl, Perl, Elixir and Erlang:
+
+| What                                                                           | Token                           | Colour            |
+| ------------------------------------------------------------------------------ | ------------------------------- | ----------------- |
+| member reads: `obj.attr` (GDScript), `s.field` (MATLAB), `map.key` (Elixir)    | `property-access`               | `--code-function` |
+| GDScript: capitalised names (`Vector2`), `x is int`, `Array[int]`              | `class-name`                    | `--code-function` |
+| Perl: `Foo::Bar->new`, `package Foo::Bar`, `isa Foo`; MATLAB: `classdef` names | `class-name`                    | `--code-function` |
+| Perl: calls (`f(…)`, `croak "x"`), builtins (`push`, `shift`), methods (`->m`) | `function`                      | `--code-function` |
+| MATLAB: `hold on`, `@numel`; Tcl: a script's commands, math functions          | `function`                      | `--code-function` |
+| Elixir: `IO.puts "x"`; Erlang: `f/2`, `fun f/1`                                | `function`                      | `--code-function` |
+| parameters and their uses (GDScript, MATLAB, Elixir); Tcl's `proc` parameters  | `parameter`                     | `--code-property` |
+| MATLAB: a `properties` block's names; Erlang: records' fields                  | `property`                      | `--code-property` |
+| Erlang: records' names (`#cart{…}`, `-record(cart, …)`), field reads           | `class-name`, `property-access` | `--code-function` |
+
+GDScript's bodies are indented lines (a lambda's on its header's line ends at `,`); a `var`, `for`
+or pattern's `var` hides a parameter to its function's end. Annotations, node paths (`$A/B`,
+`%Unique`), enum members and declared names stay plain. MATLAB's functions end at their `end`
+(or the next `function` where a file's functions have none; nested ones see their parent's
+parameters only where every function has its `end`); `a(i)` is Prism's call either way, and
+variables, outputs, `"…"` strings' words and a `...` continuation's comment stay plain. Perl's
+hash keys, labels, filehandles (`print STDERR …`), `use`'d modules, heredocs' text and data after
+`__END__` stay plain. Tcl's commands are coloured only in scripts for certain (top level, `[…]`,
+`proc`'s, `if`'s, `while`'s, `foreach`'s, `catch`'s, `namespace eval`'s bodies, …); other braces
+are data, and names with `::` or `.` stay plain. Elixir's pins, defaults' values, binaries' types
+and local calls without parentheses stay plain; a match (`x = …`), a `<-` or a `case` clause's
+head binds a name again and hides the parameter from there.
 
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });
