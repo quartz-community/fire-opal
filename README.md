@@ -85,8 +85,8 @@ them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as 
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
 tokens: JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++,
 Objective-C, GLSL, HLSL, Arduino, Go, Rust, Ruby, PHP, Lua, Apex, Solidity, Groovy, Gradle,
-Vala, D, Crystal, Nix, HCL, SQL, Bash (and shell sessions), PowerShell, R, Julia, OCaml, F# and
-Nim; the others are unchanged in rich mode.
+Vala, D, Crystal, Nix, HCL, SQL, Bash (and shell sessions), PowerShell, R, Julia, OCaml, F#, Nim
+and Pascal; the others are unchanged in rich mode.
 
 JavaScript, TypeScript, JSX and TSX:
 
@@ -518,6 +518,25 @@ refers to it there, up to a `var`, `let` or `const` of the same name (after its 
 loop's variable or `except … as e` (in their block). A command call is a name before an argument
 on its line (a name, a literal, `[`, or a prefix operator with no space after it: `echo $x`, not
 `a - 1`). Imports, pragmas (`{. … .}`), enum values and concepts' bodies stay plain.
+
+Pascal and Object Pascal (`objectpascal`; Prism colours no names, and its word operators are
+lower case only: `AND` stays plain):
+
+| What                                                                                         | Token             | Colour            |
+| -------------------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| calls (`WriteLn(x)`, `inherited Create`) and statements that are a name alone (`Randomize;`) | `function`        | `--code-function` |
+| routines' names (`procedure TFoo.Bar`: `TFoo` a `class-name`)                                | `function`        | `--code-function` |
+| types: after `:`, a type section's names and right sides, `class(TBase)`, `on E: EError`     | `class-name`      | `--code-function` |
+| `obj.Field`                                                                                  | `property-access` | `--code-function` |
+| parameters, and their uses in the routine (its declarations, body and nested routines)       | `parameter`       | `--code-property` |
+| records' and classes' fields (variant parts too), properties                                 | `property`        | `--code-property` |
+
+Names compare case-insensitively. A parameter's use is a name that refers to it from its routine's
+header to its body's `end`, unless a nested routine's parameter or declaration of the same name
+hides it; a routine without a body (a method's declaration, one in a unit's `interface`,
+`forward`, `external`) has none, nor has a `with` statement (its names may be fields). Uses
+clauses, enumerations' values, variables, constants, labels and a property's accessors stay
+plain.
 
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });

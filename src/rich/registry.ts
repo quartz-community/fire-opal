@@ -21,6 +21,7 @@ import { lua } from "./lua";
 import { nim } from "./nim";
 import { nix } from "./nix";
 import { ocaml } from "./ml";
+import { pascal } from "./pascal";
 import { php } from "./php";
 import { powershell } from "./powershell";
 import { python } from "./python";
@@ -72,4 +73,5 @@ export const REFINERS: Record<string, Refiner> = {
   solidity,
   vala,
   nim,
+  pascal,
 };
