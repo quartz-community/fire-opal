@@ -3,6 +3,7 @@
 import { apex } from "./apex";
 import { c, cpp } from "./c";
 import { csharp } from "./csharp";
+import { d } from "./d";
 import { dart } from "./dart";
 import type { Refiner } from "./engine";
 import { go } from "./go";
@@ -25,6 +26,7 @@ export const REFINERS: Record<string, Refiner> = {
   c,
   cpp,
   csharp,
+  d,
   dart,
   go,
   gradle,

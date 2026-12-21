@@ -257,6 +257,13 @@ export interface CLike {
   operatorGenerics?: boolean;
   /** `class A : B, C {`: a type's supertypes after `:` (Vala). */
   colonHeritage?: boolean;
+  /**
+   * `T f(T)(T a)`, `struct S(T) {`: a template's parameters before a function's or after a type's
+   * name are types; `this(int a)` in a class body is a constructor's (D).
+   */
+  templateParams?: boolean;
+  /** `to!string(x)`, `map!(f)`: a name before `!` is a template's instance, `function` (D). */
+  bangTemplates?: boolean;
 }
 
 /** `typeModifiers`' default: keywords in a Kotlin type. */
@@ -558,6 +565,8 @@ function complete(d: CLike): CLike {
     reservedWords: d.reservedWords,
     operatorGenerics: d.operatorGenerics,
     colonHeritage: d.colonHeritage,
+    templateParams: d.templateParams,
+    bangTemplates: d.bangTemplates,
     typeCalls: d.typeCalls,
     structArguments: d.structArguments,
   } satisfies Record<keyof CLike, unknown>;
@@ -767,6 +776,8 @@ function classify(
   let typeUntil = -1;
   /** The last infix method's name (`infix`: `1 to n`): the name after it is an operand. */
   let infixAt = -1;
+  /** The `)` of the last template's parameters (`templateParams`): a function's `(` follows. */
+  let templateEnd = -1;
 
   /** A unit that ends a type, so that a name after it is declared (`int`, `T`, `T[]`, `T...`). */
   const typeEnd = (k: number, depth = 0): boolean => {
@@ -788,6 +799,9 @@ function classify(
     if (t === d.typeTokens) return true;
     // `Future<(int, int)>` (`recordTypes`: the closing operator is flagged)
     if (t === "operator" && u.flag) return true;
+    // D's `T*`
+    if (d.templateParams === true && t === "operator" && u.text === "*")
+      return depth < 4 && typeEnd(k - 1, depth + 1);
     // `T?` (`nullable`)
     if (d.nullable && t === "operator" && u.text === "?")
       return depth < 4 && typeEnd(k - 1, depth + 1);
@@ -904,7 +918,10 @@ function classify(
 
   /** A keyword between a function's parameters and its body (`bodyKeywords`: Dart's `async`). */
   const bodyKeyword = (k: number): boolean =>
-    d.bodyKeywords !== undefined && isKeyword(units[k]) && d.bodyKeywords.has(units[k]!.text);
+    d.bodyKeywords !== undefined &&
+    ((isKeyword(units[k]) && d.bodyKeywords.has(units[k]!.text)) ||
+      // (D's `) @safe {`, `) in {`)
+      (d.templateParams === true && (units[k]?.type === d.annotation || isOp(units[k], "in"))));
 
   /** `int? x` (`nullable`): a type, `?` and a declared name (`=`, `;`, `,` or a bracket after it). */
   const nullableName = (i: number): boolean => {
@@ -1607,6 +1624,8 @@ function classify(
         !isText(units[i - 3], "."));
     const call =
       (isPunct(next, "(") && !(d.lineStatements && next!.nl)) ||
+      // D's `to!string(x)`, `map!(f)`
+      (d.bangTemplates === true && isOp(next, "!") && !spaced(next!)) ||
       (d.trailingLambdas &&
         !f.cond &&
         isPunct(next, "{") &&
@@ -1628,6 +1647,10 @@ function classify(
       isWord(u, host, "type")
     ) {
       // Dart's `extension type X(int v)`: the name follows
+    } else if (f.typeName && isOp(next, "=") && !f.alias && d.templateParams === true) {
+      // D's `enum x = 1`: a constant
+      f.typeName = false;
+      f.pending = undefined;
     } else if (f.typeName) {
       // `class X`, `class X<T>`
       cls = "class-name";
@@ -2454,6 +2477,24 @@ function classify(
     let classId = 0;
     if (close < 0) {
       role = Role.Other;
+    } else if (d.templateParams === true && i === templateEnd + 1) {
+      // D's `T f(T)(T a)`: the function's parameters after its template's
+      role = Role.Params;
+      flag = true;
+    } else if (
+      d.templateParams === true &&
+      (f.role === Role.Block || f.role === Role.ClassBody) &&
+      isName(p) &&
+      ((isPunct(units[close + 1], "(") && typeEnd(at - 1)) ||
+        (f.pending !== undefined && (p!.type === "function" || p!.cls === "class-name")))
+    ) {
+      // D's `T f(T)(…)`, `struct S(T) {`: a template's parameters
+      type = Type.Inherit;
+      if (isPunct(units[close + 1], "(")) templateEnd = close;
+    } else if (d.templateParams === true && isKeyword(p, "this") && f.role === Role.ClassBody) {
+      // D's `this(int a) {`: a constructor
+      role = Role.Params;
+      flag = true;
     } else if (typeCall(p)) {
       // `mapping(address => T)`: a type
       type = Type.Inherit;
