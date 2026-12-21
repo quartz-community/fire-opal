@@ -15,7 +15,12 @@ highlight costs a fraction of Shiki's. A rehype plugin writes the markup `@shiki
 - **Fast when cold.** No WebAssembly to start, regexes compiled only where the code needs them:
   importing the package takes about 10 ms, and a first highlight a fraction of Shiki's
   (`scripts/textmate/cold.ts --main`).
-- **Linear time.** Long lines are matched in windows, so no input makes highlighting quadratic.
+- **Linear time.** What a rule's patterns found on a line is used again further on it (as
+  Oniguruma's scanner does) and long lines are matched in windows, so highlighting time grows
+  linearly with the text, one long line included (`scripts/textmate/growth.ts` checks every
+  grammar). A grammar regex that backtracks catastrophically (PureScript's strings after `(`,
+  `ts-tags`' nested braces) stays slow on such a line, bounded by the window, where Shiki is
+  slower still.
 
 Like obsidian and quartz, opal is silica: the one that shows its colours.
 

@@ -45,11 +45,6 @@ const extra: Record<string, string[]> = {
   dax: [FIX + "/vendor/sample.dax"],
   glsl: [FIX + "/vendor/sample.glsl"],
 };
-/**
- * Growth texts left out: one-line texts of grammars over Shiki's HTML grammar, which is superlinear
- * on long lines of tags on the engine itself (an engine issue, not the grammars').
- */
-const ONE_LINE_SLOW = new Set(["etlua", "smarty"]);
 /** The corpus's name for a language, where it isn't the id. */
 const CORPUS_NAME: Record<string, string> = { ahk2: "autohotkey" };
 
@@ -272,7 +267,6 @@ for (const id of ids.length ? ids : [...local.keys()]) {
     const base = [...fixtures, ...corp].join("\n").slice(0, 4000);
     const N = 20_000;
     for (const [kind, small] of Object.entries(growthTexts(l.grammar, base, N))) {
-      if (ONE_LINE_SLOW.has(id) && (kind === "line" || kind === "nested")) continue;
       const big = growthTexts(l.grammar, base, 4 * N)[kind]!;
       const [a, b] = times(
         () => run(small),

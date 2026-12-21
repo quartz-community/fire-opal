@@ -1012,12 +1012,6 @@ describe("vendored grammars: scopes (vscode-textmate's)", () => {
     });
 });
 
-/**
- * Languages whose begin delimiters nested on one line aren't linear: those embedding Shiki's HTML
- * grammar, which is superlinear on long lines of tags on the engine itself (`a < b ` repeated).
- */
-const ONE_LINE_NESTING_SLOW = new Set(["etlua", "smarty"]);
-
 // 4x the text should take ~4x the time (test/textmate/linear.ts)
 describe("vendored grammars: linear time", () => {
   for (const [id, { opener }] of Object.entries(LANGUAGES))
@@ -1025,7 +1019,7 @@ describe("vendored grammars: linear time", () => {
       const flat = sample(id).replace(/\s+/g, " ").trim() + " ";
       linear(scopeTokenizerFor(id)!, {
         "a long line": flat,
-        ...(ONE_LINE_NESTING_SLOW.has(id) ? {} : { "nested on one line": opener }),
+        "nested on one line": opener,
         "nested over lines": opener + "\n",
         unclosed: { prefix: opener, unit: flat + "\n" },
       });

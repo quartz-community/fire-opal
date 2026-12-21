@@ -53,6 +53,14 @@ function compare(at: string[], code: string, theirs: Array<[string, string]>) {
 }
 
 describe("textmate engine: Shiki's scopes", () => {
+  it("\\K: the match starts where it is (BQN's `‿\\K_c`), as vscode-textmate scopes it", async () => {
+    const code = "a‿_b‿_c x\n";
+    const at = scopes(await registry("bqn"), "bqn", code);
+    // (Shiki: `‿_` unscoped, `b` a class, `‿` unscoped, `_c ` a 1-modifier)
+    expect(at[code.indexOf("‿_c")]).toBe("");
+    expect(at[code.indexOf("_c")]).toBe("keyword.operator.modifier1.bqn");
+    expect(at[code.indexOf("c x")]).toBe("keyword.operator.modifier1.bqn");
+  });
   it("begin/while (a quote), an embedded grammar only when loaded (a fence)", async () => {
     const code = "> quote\nstill\n\n```js\nlet a = 1\n```\n";
     compare(scopes(await registry("markdown"), "markdown", code), code, [
@@ -278,6 +286,15 @@ describe("textmate engine: linear time", () => {
     ["latex", "groups", "\\begin{x}{\\textbf{a "],
     ["shellscript", "substitutions", 'echo "$(a "${b'],
     ["php", "unclosed strings", '<?php $a = "{$b '],
+    // one long line: a rule's patterns aren't searched to the line's end again per token
+    ["html", "text with a stray <", "a < b "],
+    // a run of spaces, a run longer than any keyword, a line that isn't ASCII (captures' scans)
+    ["common-lisp", "spaces", " "],
+    ["rust", "a run of operator characters", "="],
+    ["fortran-free-form", "CJK text", "中 "],
+    // a regex of the whole line (`^…$`) at its start; a regex needing one of a few characters
+    ["plant-uml", "dots", "."],
+    ["shellsession", "no prompt", "sh"],
   ];
   for (const [name, what, unit] of CASES)
     it(`${name}: ${what}`, async () => {
