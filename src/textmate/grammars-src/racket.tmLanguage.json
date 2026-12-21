@@ -1,0 +1,1149 @@
+{
+  "name": "racket",
+  "scopeName": "source.racket",
+  "displayName": "Racket",
+  "fileTypes": ["rkt", "rktl", "rktd", "scrbl"],
+  "comment": "Opal's own Racket grammar (MIT, Opal contributors), written from The Racket Reference (https://docs.racket-lang.org/reference/, the reader: https://docs.racket-lang.org/reference/reader.html) and The Racket Guide (https://docs.racket-lang.org/guide/); word lists from the Reference's forms and functions and Opal's Prism grammars (src/languages/racket.ts, scheme-words.ts). Compiled into src/textmate/grammars/ by scripts/textmate/gen-local.ts.",
+  "patterns": [
+    {
+      "include": "#expression"
+    }
+  ],
+  "repository": {
+    "expression": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#lang"
+        },
+        {
+          "include": "#here-string"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#regexp"
+        },
+        {
+          "include": "#byte-string"
+        },
+        {
+          "include": "#character"
+        },
+        {
+          "include": "#boolean"
+        },
+        {
+          "include": "#keyword-arg"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#quoted"
+        },
+        {
+          "include": "#quote-punct"
+        },
+        {
+          "include": "#sharp-open"
+        },
+        {
+          "include": "#form-define"
+        },
+        {
+          "include": "#form-define-values"
+        },
+        {
+          "include": "#form-define-syntax"
+        },
+        {
+          "include": "#form-struct"
+        },
+        {
+          "include": "#form-struct-old"
+        },
+        {
+          "include": "#form-lambda"
+        },
+        {
+          "include": "#form-case-lambda"
+        },
+        {
+          "include": "#form-let"
+        },
+        {
+          "include": "#list"
+        },
+        {
+          "include": "#close"
+        },
+        {
+          "include": "#dot"
+        },
+        {
+          "include": "#pattern-words"
+        },
+        {
+          "include": "#special"
+        },
+        {
+          "include": "#builtin"
+        },
+        {
+          "include": "#symbol"
+        }
+      ]
+    },
+    "comment": {
+      "patterns": [
+        {
+          "name": "comment.line.semicolon.racket",
+          "match": "(;+).*$",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.racket"
+            }
+          }
+        },
+        {
+          "include": "#block-comment"
+        },
+        {
+          "name": "comment.block.datum.racket",
+          "begin": "(#;)\\s*(?=[(\\[{])",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.racket"
+            }
+          },
+          "end": "(?<=[)\\]}])",
+          "patterns": [
+            {
+              "include": "#datum-comment-list"
+            }
+          ]
+        },
+        {
+          "name": "comment.block.datum.racket",
+          "begin": "(#;)\\s*(?=#?\\\")",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.racket"
+            }
+          },
+          "end": "(?<=\\\")(?!\\G)",
+          "patterns": [
+            {
+              "begin": "#?\\\"",
+              "end": "\\\"",
+              "patterns": [
+                {
+                  "match": "\\\\."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "comment.block.datum.racket",
+          "match": "(#;)\\s*(?:#(?![;|])[^\\s()\\[\\]{}\\\";]*|[^\\s()\\[\\]{}\\\";#]+)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.racket"
+            }
+          }
+        },
+        {
+          "name": "comment.block.datum.racket",
+          "match": "#;",
+          "captures": {
+            "0": {
+              "name": "punctuation.definition.comment.racket"
+            }
+          }
+        },
+        {
+          "name": "comment.line.shebang.racket",
+          "match": "\\A#!.*$"
+        }
+      ]
+    },
+    "block-comment": {
+      "name": "comment.block.racket",
+      "begin": "#\\|",
+      "end": "\\|#",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.begin.racket"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.end.racket"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#block-comment"
+        }
+      ]
+    },
+    "datum-comment-list": {
+      "begin": "[(\\[{]",
+      "end": "[)\\]}]",
+      "patterns": [
+        {
+          "begin": "#?\\\"",
+          "end": "\\\"",
+          "patterns": [
+            {
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "match": "#\\\\."
+        },
+        {
+          "match": ";.*$"
+        },
+        {
+          "include": "#datum-comment-list"
+        }
+      ]
+    },
+    "lang": {
+      "patterns": [
+        {
+          "name": "meta.directive.lang.racket",
+          "match": "^\\s*(#lang)[ \\t]+([^\\s;]+)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.lang.racket"
+            },
+            "2": {
+              "name": "entity.name.namespace.racket"
+            }
+          }
+        },
+        {
+          "name": "meta.directive.reader.racket",
+          "match": "(#reader)\\s*([^\\s()\\[\\]{};]+)?",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.reader.racket"
+            },
+            "2": {
+              "name": "entity.name.namespace.racket"
+            }
+          }
+        },
+        {
+          "name": "keyword.control.directive.racket",
+          "match": "#c[si](?=[\\s(\\[{])"
+        }
+      ]
+    },
+    "string-escape": {
+      "patterns": [
+        {
+          "name": "constant.character.escape.racket",
+          "match": "\\\\(?:[abtnvfre\\\"'\\\\]|[0-7]{1,3}|x[0-9a-fA-F]{1,2}|u[0-9a-fA-F]{1,4}|U[0-9a-fA-F]{1,8}|\\s*$)"
+        },
+        {
+          "name": "constant.other.placeholder.racket",
+          "match": "~(?:[aAsSvVeEcCbBoOxXn%~]|\\.[0-9]*[aAsSvV]|\\s)"
+        }
+      ]
+    },
+    "string": {
+      "name": "string.quoted.double.racket",
+      "begin": "\\\"",
+      "end": "\\\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.racket"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.racket"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#string-escape"
+        }
+      ]
+    },
+    "byte-string": {
+      "name": "string.quoted.double.byte.racket",
+      "begin": "#\\\"",
+      "end": "\\\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.racket"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.racket"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#string-escape"
+        }
+      ]
+    },
+    "regexp": {
+      "name": "string.regexp.racket",
+      "begin": "#[rp]x#?\\\"",
+      "end": "\\\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.racket"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.racket"
+        }
+      },
+      "patterns": [
+        {
+          "name": "constant.character.escape.racket",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "here-string": {
+      "name": "string.unquoted.heredoc.racket",
+      "begin": "(#<<)(.+)$",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.begin.racket"
+        },
+        "2": {
+          "name": "constant.other.heredoc-delimiter.racket"
+        }
+      },
+      "end": "^(\\2)$",
+      "endCaptures": {
+        "1": {
+          "name": "constant.other.heredoc-delimiter.racket"
+        }
+      }
+    },
+    "character": {
+      "name": "constant.character.racket",
+      "match": "(#\\\\)(?:(?:nul|null|backspace|tab|newline|linefeed|vtab|page|return|space|rubout|delete|alarm|escape)(?![A-Za-z])|[uU][0-9a-fA-F]{1,6}|[0-7]{3}|[A-Za-z](?![A-Za-z])|.)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.character.racket"
+        }
+      }
+    },
+    "boolean": {
+      "name": "constant.language.boolean.racket",
+      "match": "#(?:[tT](?:rue)?|[fF](?:alse)?)(?![^\\s()\\[\\]{}\\\",'`;])"
+    },
+    "keyword-arg": {
+      "name": "constant.other.keyword.racket",
+      "match": "#:[^\\s()\\[\\]{}\\\",'`;|]*",
+      "captures": {}
+    },
+    "number": {
+      "patterns": [
+        {
+          "name": "constant.numeric.decimal.racket",
+          "match": "(?<![^\\s()\\[\\]{}\\\",'`;])(?:(?:#[eEiI])?|#[eEiI]#[dD]|#[dD](?:#[eEiI])?)(?:(?:[+-]?(?:\\d+#*(?:/\\d+#*)?|\\d+#*\\.\\d*#*|\\.\\d+#*)(?:[eEdDfFsSlLtT][+-]?\\d+)?|[+-](?:inf\\.[0ft]|nan\\.[0ft]))(?:@(?:[+-]?(?:\\d+#*(?:/\\d+#*)?|\\d+#*\\.\\d*#*|\\.\\d+#*)(?:[eEdDfFsSlLtT][+-]?\\d+)?|[+-](?:inf\\.[0ft]|nan\\.[0ft]))|[+-](?:(?:\\d+#*(?:/\\d+#*)?|\\d+#*\\.\\d*#*|\\.\\d+#*)(?:[eEdDfFsSlLtT][+-]?\\d+)?|(?:inf\\.[0ft]|nan\\.[0ft]))?i)?|[+-](?:(?:\\d+#*(?:/\\d+#*)?|\\d+#*\\.\\d*#*|\\.\\d+#*)(?:[eEdDfFsSlLtT][+-]?\\d+)?|(?:inf\\.[0ft]|nan\\.[0ft]))?i)(?![^\\s()\\[\\]{}\\\",'`;])"
+        },
+        {
+          "name": "constant.numeric.hex.racket",
+          "match": "(?<![^\\s()\\[\\]{}\\\",'`;])(?:#[eEiI]#[xX]|#[xX](?:#[eEiI])?)(?:[+-]?(?:[0-9a-fA-F]+(?:/[0-9a-fA-F]+)?|[0-9a-fA-F]*\\.[0-9a-fA-F]+)(?:[+-](?:[0-9a-fA-F]+(?:/[0-9a-fA-F]+)?|[0-9a-fA-F]*\\.[0-9a-fA-F]+)?i)?|[+-](?:[0-9a-fA-F]+(?:/[0-9a-fA-F]+)?|[0-9a-fA-F]*\\.[0-9a-fA-F]+)?i)(?![^\\s()\\[\\]{}\\\",'`;])"
+        },
+        {
+          "name": "constant.numeric.octal.racket",
+          "match": "(?<![^\\s()\\[\\]{}\\\",'`;])(?:#[eEiI]#[oO]|#[oO](?:#[eEiI])?)(?:[+-]?(?:[0-7]+(?:/[0-7]+)?|[0-7]*\\.[0-7]+)(?:[+-](?:[0-7]+(?:/[0-7]+)?|[0-7]*\\.[0-7]+)?i)?)(?![^\\s()\\[\\]{}\\\",'`;])"
+        },
+        {
+          "name": "constant.numeric.binary.racket",
+          "match": "(?<![^\\s()\\[\\]{}\\\",'`;])(?:#[eEiI]#[bB]|#[bB](?:#[eEiI])?)(?:[+-]?(?:[01]+(?:/[01]+)?|[01]*\\.[01]+)(?:[+-](?:[01]+(?:/[01]+)?|[01]*\\.[01]+)?i)?)(?![^\\s()\\[\\]{}\\\",'`;])"
+        }
+      ]
+    },
+    "dot": {
+      "name": "punctuation.separator.cons.racket",
+      "match": "(?<![^\\s()\\[\\]{}\\\",'`;])\\.(?![^\\s()\\[\\]{}\\\",'`;])"
+    },
+    "quoted": {
+      "patterns": [
+        {
+          "name": "constant.other.symbol.racket",
+          "match": "(#?['`])(?:#%|[^\\s()\\[\\]{}\\\",'`;#|]|\\|[^|]*\\|)(?:[^\\s()\\[\\]{}\\\",'`;|]|\\|[^|]*\\|)*",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.symbol.racket"
+            }
+          }
+        },
+        {
+          "name": "meta.quoted.list.racket",
+          "begin": "(['`])([(\\[{])",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.quote.racket"
+            },
+            "2": {
+              "name": "punctuation.section.list.begin.racket"
+            }
+          },
+          "end": "[)\\]}]",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.list.end.racket"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#data"
+            }
+          ]
+        }
+      ]
+    },
+    "data": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#regexp"
+        },
+        {
+          "include": "#byte-string"
+        },
+        {
+          "include": "#character"
+        },
+        {
+          "include": "#boolean"
+        },
+        {
+          "include": "#keyword-arg"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#unquote"
+        },
+        {
+          "include": "#quote-punct"
+        },
+        {
+          "begin": "#(?:hash(?:eqv?|alw)?|s|fl|fx)?[(\\[{]|[(\\[{]",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.list.begin.racket"
+            }
+          },
+          "end": "[)\\]}]",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.list.end.racket"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#data"
+            }
+          ]
+        },
+        {
+          "include": "#dot"
+        },
+        {
+          "include": "#symbol"
+        }
+      ]
+    },
+    "unquote": {
+      "patterns": [
+        {
+          "begin": "(#?,@?)([(\\[{])",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.unquote.racket"
+            },
+            "2": {
+              "name": "punctuation.section.list.begin.racket"
+            }
+          },
+          "end": "[)\\]}]",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.list.end.racket"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#list-body"
+            }
+          ]
+        },
+        {
+          "match": "(#?,@?)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.unquote.racket"
+            }
+          }
+        }
+      ]
+    },
+    "quote-punct": {
+      "name": "punctuation.definition.quote.racket",
+      "match": "#?(?:,@|[',`])|#&"
+    },
+    "sharp-open": {
+      "name": "meta.vector.racket",
+      "begin": "#(?:hash(?:eqv?|alw)?|s|fl|fx|\\d*)(?=[(\\[{])([(\\[{])",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.vector.begin.racket"
+        }
+      },
+      "end": "[)\\]}]",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.vector.end.racket"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#data"
+        }
+      ]
+    },
+    "list": {
+      "begin": "[(\\[{]",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.list.begin.racket"
+        }
+      },
+      "end": "[)\\]}]",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.racket"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#list-body"
+        }
+      ]
+    },
+    "list-body": {
+      "patterns": [
+        {
+          "include": "#call"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "call": {
+      "match": "(?<=[(])(?!(?:[+-]?[\\d.]|#))((?:#%|[^\\s()\\[\\]{}\\\",'`;#|]|\\|[^|]*\\|)(?:[^\\s()\\[\\]{}\\\",'`;|]|\\|[^|]*\\|)*)",
+      "captures": {
+        "1": {
+          "patterns": [
+            {
+              "include": "#special"
+            },
+            {
+              "include": "#builtin"
+            },
+            {
+              "name": "entity.name.function.racket",
+              "match": ".+"
+            }
+          ]
+        }
+      }
+    },
+    "close": {
+      "name": "punctuation.section.list.end.racket",
+      "match": "[)\\]}]"
+    },
+    "pattern-words": {
+      "patterns": [
+        {
+          "name": "keyword.other.ellipsis.racket",
+          "match": "(?<![^\\s()\\[\\]{}\\\",'`;])(?:\\.\\.\\.|\\.\\.\\.\\+|\\.\\.\\d+)(?![^\\s()\\[\\]{}\\\",'`;])"
+        },
+        {
+          "name": "variable.language.wildcard.racket",
+          "match": "(?<![^\\s()\\[\\]{}\\\",'`;])_(?![^\\s()\\[\\]{}\\\",'`;])"
+        }
+      ]
+    },
+    "special": {
+      "name": "keyword.control.racket",
+      "match": "(?<![^\\s()\\[\\]{}\\\",'`;])(?:with-continuation-mark|#%plain-module-begin|#%variable-reference|match-define-values|syntax-parameterize|parameterize-break|quote-syntax/prune|send/keyword-apply|#%stratified-body|#%top-interaction|super-instantiate|super-make-object|unsyntax-splicing|begin-for-syntax|match-let-values|provide/contract|unquote-splicing|all-defined-out|quasisyntax/loc|syntax-id-rules|#%module-begin|#%plain-lambda|match\\*/derived|match-lambda\\*\\*|override-final|with-handlers\\*|case/sequence|class/derived|compound-unit|inherit-field|inherit/inner|inherit/super|local-require|match-lambda\\*|parameterize\\*|syntax-parser|with-contract|with-handlers|#%expression|all-from-out|contract-out|delay/strict|delay/thread|for\\*/hashalw|for\\*/hasheqv|for\\*/product|for-template|match-define|match-lambda|match-letrec|match/values|only-meta-in|parameterize|public-final|quote-syntax|syntax-case\\*|syntax-parse|syntax-rules|with-syntax\\*|~delimit-cut|#%plain-app|combine-out|for\\*/hasheq|for\\*/stream|for\\*/vector|for/hashalw|for/hasheqv|for/product|instantiate|invoke-unit|make-object|protect-out|quasisyntax|relative-in|set!-values|struct-copy|syntax-case|with-syntax|combine-in|delay/idle|delay/name|delay/sync|except-out|for\\*/first|for\\*/foldr|for\\*/lists|for\\*/seteq|for-syntax|for/hasheq|for/stream|for/vector|init-field|interface\\*|match-let\\*|prefix-out|quasiquote|rename-out|send/apply|set-field!|struct-out|syntax/loc|#%declare|#%provide|#%require|except-in|for\\*/fold|for\\*/hash|for\\*/last|for\\*/list|for-label|for/async|for/first|for/foldr|for/lists|for/seteq|get-field|interface|match-let|prefix-in|rename-in|super-new|~describe|~optional|abstract|contract|for\\*/and|for\\*/set|for\\*/sum|for-meta|for/fold|for/hash|for/last|for/list|overment|override|unsyntax|~between|~literal|#%datum|augment|augride|for\\*/or|for/and|for/set|for/sum|inherit|module\\*|module\\+|only-in|pattern|private|provide|pubment|require|unquote|~commit|assert|begin0|case->|class\\*|export|for/or|import|match\\*|module|public|shared|submod|syntax|unless|~datum|~parse|#%app|#%top|begin|class|delay|field|inner|local|match|mixin|quote|send\\*|super|this%|~bind|~fail|~once|~peek|~post|~rest|~undo|case|cond|else|for\\*|init|lazy|link|send|set!|this|time|unit|when|~and|~not|~seq|~var|->\\*|->d|->i|and|for|new|~do|~or|->|=>|do|if|or)(?![^\\s()\\[\\]{}\\\",'`;])"
+    },
+    "builtin": {
+      "name": "support.function.racket",
+      "match": "(?<![^\\s()\\[\\]{}\\\",'`;])(?:call-with-composable-continuation|call-with-current-continuation|current-command-line-arguments|call-with-continuation-prompt|call-with-escape-continuation|current-inexact-milliseconds|make-continuation-prompt-tag|call-with-exception-handler|continuation-mark-set-first|abort-current-continuation|current-continuation-marks|exact-nonnegative-integer\\?|uncaught-exception-handler|procedure-arity-includes\\?|string->uninterned-symbol|rename-file-or-directory|string->immutable-string|symbol->immutable-string|vector->immutable-vector|call-with-output-string|exact-positive-integer\\?|make-rename-transformer|integer-sqrt/remainder|make-keyword-procedure|path-replace-extension|regexp-match-positions|syntax-local-introduce|with-input-from-string|call-with-output-file|display-lines-to-file|error-display-handler|raise-arguments-error|with-output-to-string|call-with-input-file|current-milliseconds|exn:fail:filesystem\\?|generate-temporaries|raise-argument-error|with-input-from-file|bytes->string/utf-8|current-output-port|file-name-from-path|flat-named-contract|make-base-namespace|make-immutable-hash|real->double-flonum|regexp-match-exact\\?|string->bytes/utf-8|with-output-to-file|bound-identifier=\\?|current-error-port|current-input-port|current-memory-use|exact-integer-sqrt|exn:fail:contract\\?|hash-filter-values|in-inclusive-range|in-values-sequence|open-output-string|quotient/remainder|raise-result-error|raise-syntax-error|recursive-contract|syntax-local-value|truncate-remainder|cartesian-product|close-output-port|current-directory|current-namespace|directory-exists\\?|exn:fail:network\\?|free-identifier=\\?|get-output-string|namespace-require|non-empty-string\\?|open-input-string|open-output-bytes|place-channel-get|place-channel-put|prefab-struct-key|raise-range-error|remove-duplicates|truncate-quotient|arithmetic-shift|bitwise-bit-set\\?|call-with-values|char-alphabetic\\?|char-lower-case\\?|char-upper-case\\?|char-whitespace\\?|check-duplicates|close-input-port|get-output-bytes|hash-filter-keys|make-rectangular|make-struct-type|natural-number/c|non-empty-listof|open-input-bytes|open-output-file|procedure-rename|raise-type-error|raise-user-error|string-contains\\?|string-titlecase|vector-immutable|collect-garbage|current-seconds|display-to-file|dynamic-require|floor-remainder|inclusive-range|keyword->string|open-input-file|procedure-arity|regexp-replace\\*|sequence-filter|sequence-length|string->keyword|string-downcase|string-foldcase|string-for-each|syntax-position|syntax-property|vector-for-each|call-with-port|current-thread|directory-list|exact->inexact|exact-integer\\?|exact-truncate|exn:fail:read\\?|exn:fail:user\\?|floor-quotient|in-hash-values|inexact->exact|integer-length|make-directory|make-parameter|make-semaphore|make-weak-hash|number->string|pretty-display|regexp-replace|semaphore-post|semaphore-wait|sequence->list|split-at-right|string->number|string->symbol|string-append\\*|string-prefix\\?|string-replace|string-suffix\\?|struct->vector|symbol->string|thread-receive|box-immutable|char->integer|char-downcase|char-numeric\\?|datum->syntax|equal-always\\?|exact-ceiling|flat-contract|hash-for-each|hash-has-key\\?|in-hash-pairs|inexact-real\\?|integer->char|keyword-apply|regexp-match\\*|regexp-match\\?|set-intersect|simplify-path|stream-empty\\?|string-append|string-length|string-upcase|syntax->datum|syntax-column|syntax-source|vector-append|vector-argmax|vector-argmin|vector-filter|vector-length|vector-member|write-to-file|break-thread|build-string|build-vector|byte-pregexp|bytes-append|bytes-length|combinations|current-time|dynamic-wind|empty-stream|exit-handler|file->string|file-exists\\?|flush-output|hash-ref-key|hash-remove!|hash-update!|in-directory|in-hash-keys|in-sequences|integer-sqrt|list->string|list->vector|list-prefix\\?|make-channel|make-hasheqv|output-port\\?|path->string|path-string\\?|permutations|port->string|pretty-print|pretty-write|regexp-match|regexp-quote|regexp-split|sequence-map|sequence-ref|set-subtract|stream->list|stream-first|string->list|string->path|string-copy!|string-fill!|string-len/c|string-split|sync/timeout|syntax->list|vector->list|vector-copy!|vector-count|vector-fill!|vector-sort!|write-string|add-between|bitwise-and|bitwise-ior|bitwise-not|bitwise-xor|byte-regexp|bytes->list|channel-get|channel-put|char-ready\\?|char-upcase|delete-file|denominator|dict-values|eof-object\\?|exact-floor|exact-round|exn-message|file->bytes|file->lines|file->value|hash-clear!|hash-empty\\?|hash-remove|hash-update|hash-values|identifier\\?|in-naturals|in-parallel|in-producer|index-where|input-port\\?|kill-thread|list->bytes|list-update|make-hasheq|make-string|make-vector|mutable-set|parameter/c|port->bytes|port->lines|printable/c|rationalize|read-string|set-member\\?|set-remove!|stop-before|stream-cons|stream-rest|string-ci<\\?|string-ci=\\?|string-copy|string-join|string-set!|string-trim|syntax-line|syntax-span|thread-send|thread-wait|vector-copy|vector-drop|vector-map!|vector-memq|vector-set!|vector-sort|vector-take|write-bytes|append-map|build-list|build-path|bytes-set!|close-port|drop-right|exn:break\\?|file->list|filter-map|filter-not|first-or/c|hash->list|hash-clear|hash-count|hash-set\\*!|hash-union|in-indexed|indexes-of|integer-in|make-bytes|make-polar|parameter\\?|port->list|procedure\\?|read-bytes|set-empty\\?|set-remove|split-path|stop-after|string-map|string-ref|take-right|vector-map|vector-ref|write-byte|write-char|between/c|boolean=\\?|bytes-ref|char-ci=\\?|conjugate|dict-keys|dict-set!|displayln|exn:fail\\?|format-id|hash-copy|hash-keys|hash-ref!|hash-set!|hash-set\\*|imag-part|in-stream|in-string|in-vector|infinite\\?|keyword<\\?|last-pair|list->set|list-copy|list-tail|magnitude|make-hash|make-list|negative\\?|numerator|partition|path-only|peek-char|positive\\?|rational\\?|read-byte|read-char|read-line|real-part|remainder|sequence\\?|set->list|set-count|set-mcar!|set-mcdr!|set-union|splitf-at|string<=\\?|string>=\\?|substring|truncate/|boolean\\?|complex\\?|compose1|dict-ref|dict-set|exn:fail|for-each|group-by|hash-map|hash-ref|hash-set|identity|in-bytes|in-cycle|in-lines|in-mlist|in-range|in-slice|in-value|index-of|inexact\\?|integer\\?|keyword\\?|list-ref|list-set|natural\\?|one-of/c|promise\\?|quotient|set-add!|set-box!|set-car!|set-cdr!|split-at|string<\\?|string=\\?|string>\\?|struct/c|subbytes|symbol<\\?|syntax-e|truncate|vector/c|vectorof|write-u8|append\\*|bytes<\\?|bytes=\\?|bytes>\\?|call/cc|call/ec|ceiling|char-in|compose|conjoin|disjoin|display|eprintf|false/c|fixnum\\?|flatten|flonum\\?|fprintf|hashalw|hasheqv|implies|in-dict|in-hash|in-list|in-port|inexact|newline|number\\?|peek-u8|pregexp|println|process|read-u8|real-in|regexp\\?|remove\\*|reverse|set-add|seventh|shuffle|stream\\?|string\\?|struct\\?|subset\\?|symbol\\?|symbols|syntax\\?|system\\*|thread\\?|vector\\?|writeln|andmap|append|argmax|argmin|bytes\\?|cadddr|char<\\?|char=\\?|char>\\?|cons/c|curryr|eighth|empty\\?|equal\\?|exact\\?|false\\?|filter|floor/|format|fourth|future|gensym|getenv|hash/c|hasheq|in-set|length|list/c|listof|member|modulo|mpair\\?|negate|none/c|printf|putenv|random|regexp|remove|second|seteqv|square|stream|string|system|thread|thunk\\*|values|vector|and/c|angle|any/c|apply|assoc|box/c|bytes|caddr|cdddr|char\\?|cons\\?|const|count|curry|dropf|empty|error|even\\?|exact|fifth|findf|first|floor|foldl|foldr|force|hash\\?|list\\*|list\\?|mcons|ninth|not/c|null\\?|ormap|pair\\?|path\\?|place|port\\?|print|raise|range|real\\?|remf\\*|remq\\*|remv\\*|round|seteq|sixth|sleep|takef|tenth|third|thunk|touch|unbox|void\\?|write|zero\\?|<=/c|>=/c|acos|add1|asin|assf|assq|assv|atan|box\\?|caar|cadr|cdar|cddr|cons|drop|eqv\\?|eval|exit|exn\\?|expt|hash|last|list|mcar|mcdr|memf|memq|memv|nan\\?|null|odd\\?|or/c|read|remf|remq|remv|rest|sort|sqrt|sub1|sync|take|void|</c|=/c|>/c|abs|any|box|car|cdr|cos|eof|eq\\?|exp|gcd|lcm|log|map|max|min|not|set|sgn|sin|sqr|tan|xor|<=|>=|pi|~a|~e|~r|~s|~v|\\*|\\+|-|/|<|=|>)(?![^\\s()\\[\\]{}\\\",'`;])"
+    },
+    "symbol": {
+      "patterns": [
+        {
+          "name": "variable.other.symbol.racket",
+          "match": "\\|[^|]*\\|"
+        }
+      ]
+    },
+    "params": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#keyword-arg"
+        },
+        {
+          "include": "#dot"
+        },
+        {
+          "begin": "([\\[(])\\s*((?:#%|[^\\s()\\[\\]{}\\\",'`;#|]|\\|[^|]*\\|)(?:[^\\s()\\[\\]{}\\\",'`;|]|\\|[^|]*\\|)*)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.section.list.begin.racket"
+            },
+            "2": {
+              "name": "variable.parameter.racket"
+            }
+          },
+          "end": "[)\\]}]",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.list.end.racket"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#expression"
+            }
+          ]
+        },
+        {
+          "name": "variable.parameter.racket",
+          "match": "(?:#%|[^\\s()\\[\\]{}\\\",'`;#|]|\\|[^|]*\\|)(?:[^\\s()\\[\\]{}\\\",'`;|]|\\|[^|]*\\|)*"
+        }
+      ]
+    },
+    "list-body-rest": {
+      "patterns": [
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "form-define": {
+      "name": "meta.definition.racket",
+      "begin": "(\\()\\s*(define-local-member-name|define-namespace-anchor|define-sequence-syntax|define/override-final|define/augment-final|define/public-final|define-for-syntax|define-signature|define/contract|define/overment|define/override|define/augment|define/augride|define/private|define/pubment|define-inline|define-logger|define/public|define/match|define-unit|define)(?![^\\s()\\[\\]{}\\\",'`;])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.list.begin.racket"
+        },
+        "2": {
+          "name": "storage.type.function.racket"
+        }
+      },
+      "end": "[)\\]}]",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.racket"
+        }
+      },
+      "patterns": [
+        {
+          "begin": "\\G\\s*([(\\[])\\s*((?:#%|[^\\s()\\[\\]{}\\\",'`;#|]|\\|[^|]*\\|)(?:[^\\s()\\[\\]{}\\\",'`;|]|\\|[^|]*\\|)*)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.section.list.begin.racket"
+            },
+            "2": {
+              "name": "entity.name.function.racket"
+            }
+          },
+          "end": "[)\\]}]",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.list.end.racket"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#params"
+            }
+          ]
+        },
+        {
+          "include": "#curried"
+        },
+        {
+          "match": "\\G\\s*((?:#%|[^\\s()\\[\\]{}\\\",'`;#|]|\\|[^|]*\\|)(?:[^\\s()\\[\\]{}\\\",'`;|]|\\|[^|]*\\|)*)",
+          "captures": {
+            "1": {
+              "name": "entity.name.variable.racket"
+            }
+          }
+        },
+        {
+          "include": "#list-body-rest"
+        }
+      ]
+    },
+    "curried": {
+      "begin": "\\G\\s*(\\()(?=\\s*\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.list.begin.racket"
+        }
+      },
+      "end": "[)\\]}]",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.racket"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#curried"
+        },
+        {
+          "begin": "\\G\\s*(\\()\\s*((?:#%|[^\\s()\\[\\]{}\\\",'`;#|]|\\|[^|]*\\|)(?:[^\\s()\\[\\]{}\\\",'`;|]|\\|[^|]*\\|)*)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.section.list.begin.racket"
+            },
+            "2": {
+              "name": "entity.name.function.racket"
+            }
+          },
+          "end": "[)\\]}]",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.list.end.racket"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#params"
+            }
+          ]
+        },
+        {
+          "include": "#params"
+        }
+      ]
+    },
+    "form-define-values": {
+      "name": "meta.definition.racket",
+      "begin": "(\\()\\s*(define-values-for-syntax|define-syntaxes|define-values)(?![^\\s()\\[\\]{}\\\",'`;])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.list.begin.racket"
+        },
+        "2": {
+          "name": "storage.type.function.racket"
+        }
+      },
+      "end": "[)\\]}]",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.racket"
+        }
+      },
+      "patterns": [
+        {
+          "begin": "\\G\\s*(\\()",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.section.list.begin.racket"
+            }
+          },
+          "end": "[)\\]}]",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.list.end.racket"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comment"
+            },
+            {
+              "name": "entity.name.variable.racket",
+              "match": "(?:#%|[^\\s()\\[\\]{}\\\",'`;#|]|\\|[^|]*\\|)(?:[^\\s()\\[\\]{}\\\",'`;|]|\\|[^|]*\\|)*"
+            }
+          ]
+        },
+        {
+          "include": "#list-body-rest"
+        }
+      ]
+    },
+    "form-define-syntax": {
+      "name": "meta.definition.racket",
+      "begin": "(\\()\\s*(define-rename-transformer-parameter|define-splicing-syntax-class|define-syntax-parameter|define-match-expander|define-syntax-parser|define-simple-macro|define-syntax-class|define-syntax-rule|define-syntaxes|define-syntax)(?![^\\s()\\[\\]{}\\\",'`;])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.list.begin.racket"
+        },
+        "2": {
+          "name": "storage.type.function.racket"
+        }
+      },
+      "end": "[)\\]}]",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.racket"
+        }
+      },
+      "patterns": [
+        {
+          "begin": "\\G\\s*(\\()\\s*((?:#%|[^\\s()\\[\\]{}\\\",'`;#|]|\\|[^|]*\\|)(?:[^\\s()\\[\\]{}\\\",'`;|]|\\|[^|]*\\|)*)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.section.list.begin.racket"
+            },
+            "2": {
+              "name": "entity.name.function.macro.racket"
+            }
+          },
+          "end": "[)\\]}]",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.list.end.racket"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#params"
+            }
+          ]
+        },
+        {
+          "match": "\\G\\s*((?:#%|[^\\s()\\[\\]{}\\\",'`;#|]|\\|[^|]*\\|)(?:[^\\s()\\[\\]{}\\\",'`;|]|\\|[^|]*\\|)*)",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.macro.racket"
+            }
+          }
+        },
+        {
+          "include": "#list-body-rest"
+        }
+      ]
+    },
+    "form-struct": {
+      "name": "meta.definition.struct.racket",
+      "begin": "(\\()\\s*(define-record-type|struct/contract|define-struct|struct)\\s+((?:#%|[^\\s()\\[\\]{}\\\",'`;#|]|\\|[^|]*\\|)(?:[^\\s()\\[\\]{}\\\",'`;|]|\\|[^|]*\\|)*)(?:\\s+((?:#%|[^\\s()\\[\\]{}\\\",'`;#|]|\\|[^|]*\\|)(?:[^\\s()\\[\\]{}\\\",'`;|]|\\|[^|]*\\|)*)(?=\\s*[(\\[]))?",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.list.begin.racket"
+        },
+        "2": {
+          "name": "storage.type.struct.racket"
+        },
+        "3": {
+          "name": "entity.name.type.struct.racket"
+        },
+        "4": {
+          "name": "entity.other.inherited-class.racket"
+        }
+      },
+      "end": "[)\\]}]",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.racket"
+        }
+      },
+      "patterns": [
+        {
+          "begin": "\\G\\s*([(\\[])",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.section.list.begin.racket"
+            }
+          },
+          "end": "[)\\]}]",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.list.end.racket"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comment"
+            },
+            {
+              "begin": "([\\[(])\\s*((?:#%|[^\\s()\\[\\]{}\\\",'`;#|]|\\|[^|]*\\|)(?:[^\\s()\\[\\]{}\\\",'`;|]|\\|[^|]*\\|)*)",
+              "beginCaptures": {
+                "1": {
+                  "name": "punctuation.section.list.begin.racket"
+                },
+                "2": {
+                  "name": "variable.other.member.racket"
+                }
+              },
+              "end": "[)\\]}]",
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.section.list.end.racket"
+                }
+              },
+              "patterns": [
+                {
+                  "include": "#expression"
+                }
+              ]
+            },
+            {
+              "name": "variable.other.member.racket",
+              "match": "(?:#%|[^\\s()\\[\\]{}\\\",'`;#|]|\\|[^|]*\\|)(?:[^\\s()\\[\\]{}\\\",'`;|]|\\|[^|]*\\|)*"
+            }
+          ]
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "form-struct-old": {
+      "name": "meta.definition.struct.racket",
+      "begin": "(\\()\\s*(define-record-type|struct/contract|define-struct|struct)(?=\\s*\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.list.begin.racket"
+        },
+        "2": {
+          "name": "storage.type.struct.racket"
+        }
+      },
+      "end": "[)\\]}]",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.racket"
+        }
+      },
+      "patterns": [
+        {
+          "begin": "\\G\\s*(\\()\\s*((?:#%|[^\\s()\\[\\]{}\\\",'`;#|]|\\|[^|]*\\|)(?:[^\\s()\\[\\]{}\\\",'`;|]|\\|[^|]*\\|)*)(?:\\s+((?:#%|[^\\s()\\[\\]{}\\\",'`;#|]|\\|[^|]*\\|)(?:[^\\s()\\[\\]{}\\\",'`;|]|\\|[^|]*\\|)*))?",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.section.list.begin.racket"
+            },
+            "2": {
+              "name": "entity.name.type.struct.racket"
+            },
+            "3": {
+              "name": "entity.other.inherited-class.racket"
+            }
+          },
+          "end": "[)\\]}]",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.list.end.racket"
+            }
+          }
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "form-lambda": {
+      "name": "meta.lambda.racket",
+      "begin": "(\\()\\s*(opt-lambda|lambda|λ)(?![^\\s()\\[\\]{}\\\",'`;])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.list.begin.racket"
+        },
+        "2": {
+          "name": "storage.type.function.racket"
+        }
+      },
+      "end": "[)\\]}]",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.racket"
+        }
+      },
+      "patterns": [
+        {
+          "begin": "\\G\\s*(\\()",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.section.list.begin.racket"
+            }
+          },
+          "end": "[)\\]}]",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.list.end.racket"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#params"
+            }
+          ]
+        },
+        {
+          "begin": "\\G\\s*(\\[)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.section.list.begin.racket"
+            }
+          },
+          "end": "[)\\]}]",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.list.end.racket"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#params"
+            }
+          ]
+        },
+        {
+          "match": "\\G\\s*((?:#%|[^\\s()\\[\\]{}\\\",'`;#|]|\\|[^|]*\\|)(?:[^\\s()\\[\\]{}\\\",'`;|]|\\|[^|]*\\|)*)",
+          "captures": {
+            "1": {
+              "name": "variable.parameter.racket"
+            }
+          }
+        },
+        {
+          "include": "#list-body-rest"
+        }
+      ]
+    },
+    "form-case-lambda": {
+      "name": "meta.lambda.racket",
+      "begin": "(\\()\\s*(case-lambda)(?![^\\s()\\[\\]{}\\\",'`;])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.list.begin.racket"
+        },
+        "2": {
+          "name": "storage.type.function.racket"
+        }
+      },
+      "end": "[)\\]}]",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.racket"
+        }
+      },
+      "patterns": [
+        {
+          "begin": "([\\[(])",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.section.list.begin.racket"
+            }
+          },
+          "end": "[)\\]}]",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.list.end.racket"
+            }
+          },
+          "patterns": [
+            {
+              "begin": "\\G\\s*([(\\[])",
+              "beginCaptures": {
+                "1": {
+                  "name": "punctuation.section.list.begin.racket"
+                }
+              },
+              "end": "[)\\]}]",
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.section.list.end.racket"
+                }
+              },
+              "patterns": [
+                {
+                  "include": "#params"
+                }
+              ]
+            },
+            {
+              "match": "\\G\\s*((?:#%|[^\\s()\\[\\]{}\\\",'`;#|]|\\|[^|]*\\|)(?:[^\\s()\\[\\]{}\\\",'`;|]|\\|[^|]*\\|)*)",
+              "captures": {
+                "1": {
+                  "name": "variable.parameter.racket"
+                }
+              }
+            },
+            {
+              "include": "#expression"
+            }
+          ]
+        },
+        {
+          "include": "#list-body-rest"
+        }
+      ]
+    },
+    "form-let": {
+      "name": "meta.definition.racket",
+      "begin": "(\\()\\s*(letrec-syntaxes\\+values|letrec-syntaxes|letrec-syntax|letrec-values|let-syntaxes|let\\*-values|let-struct|let-syntax|let-values|letrec\\*|let/cc|let/ec|letrec|let\\*|let)(?![^\\s()\\[\\]{}\\\",'`;])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.list.begin.racket"
+        },
+        "2": {
+          "name": "keyword.control.racket"
+        }
+      },
+      "end": "[)\\]}]",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.racket"
+        }
+      },
+      "patterns": [
+        {
+          "match": "\\G\\s*((?:#%|[^\\s()\\[\\]{}\\\",'`;#|]|\\|[^|]*\\|)(?:[^\\s()\\[\\]{}\\\",'`;|]|\\|[^|]*\\|)*)(?=\\s*[(\\[])",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.racket"
+            }
+          }
+        },
+        {
+          "include": "#list-body-rest"
+        }
+      ]
+    }
+  }
+}

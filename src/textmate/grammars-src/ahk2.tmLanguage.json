@@ -1,0 +1,998 @@
+{
+  "name": "ahk2",
+  "scopeName": "source.ahk2",
+  "displayName": "AutoHotkey v2",
+  "fileTypes": ["ahk", "ah2", "ahk2"],
+  "comment": "Opal's own AutoHotkey v2 grammar (MIT, Opal contributors), written from the AutoHotkey v2 documentation (https://www.autohotkey.com/docs/v2/: Language.htm, Scripts.htm (continuation sections), misc/EscapeChar.htm, Hotkeys.htm, Hotstrings.htm, Objects.htm, Variables.htm, lib/index.htm for the built-in functions). Compiled into src/textmate/grammars/ by scripts/textmate/gen-local.ts.",
+  "patterns": [
+    {
+      "include": "#statements"
+    }
+  ],
+  "repository": {
+    "statements": {
+      "patterns": [
+        {
+          "include": "#directive"
+        },
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#hotstring"
+        },
+        {
+          "include": "#hotkey"
+        },
+        {
+          "include": "#continuation-section"
+        },
+        {
+          "include": "#class"
+        },
+        {
+          "include": "#function-definition"
+        },
+        {
+          "include": "#meta-function-definition"
+        },
+        {
+          "include": "#property-definition"
+        },
+        {
+          "include": "#accessor"
+        },
+        {
+          "include": "#label"
+        },
+        {
+          "include": "#statement-call"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "expression": {
+      "patterns": [
+        {
+          "include": "#comment-inline"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#dereference"
+        },
+        {
+          "include": "#keyword"
+        },
+        {
+          "include": "#constant"
+        },
+        {
+          "include": "#builtin-variable"
+        },
+        {
+          "include": "#member"
+        },
+        {
+          "include": "#object-key"
+        },
+        {
+          "include": "#call"
+        },
+        {
+          "include": "#builtin-class"
+        },
+        {
+          "include": "#builtin-function"
+        },
+        {
+          "include": "#reference"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#brackets"
+        },
+        {
+          "include": "#punctuation"
+        },
+        {
+          "include": "#variable"
+        }
+      ]
+    },
+    "comment": {
+      "patterns": [
+        {
+          "name": "comment.block.ahk2",
+          "begin": "^﻿?[ \\t]*(/\\*)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.begin.ahk2"
+            }
+          },
+          "end": "(?:^[ \\t]*(\\*/)|(\\*/)[ \\t]*$)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.end.ahk2"
+            },
+            "2": {
+              "name": "punctuation.definition.comment.end.ahk2"
+            }
+          }
+        },
+        {
+          "include": "#comment-inline"
+        }
+      ]
+    },
+    "comment-inline": {
+      "name": "comment.line.semicolon.ahk2",
+      "match": "(?:^|(?<=[ \\t]))(;).*$",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.ahk2"
+        }
+      }
+    },
+    "directive": {
+      "patterns": [
+        {
+          "name": "meta.directive.hotif.ahk2",
+          "begin": "^﻿?[ \\t]*(#)(?i:(HotIf))\\b",
+          "beginCaptures": {
+            "0": {
+              "name": "keyword.control.directive.ahk2"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#expression"
+            }
+          ]
+        },
+        {
+          "name": "meta.directive.include.ahk2",
+          "match": "^﻿?[ \\t]*((#)(?i:Include(?:Again)?|DllLoad|Requires))\\b[ \\t]*((?:[^;\\s]|[ \\t]+(?!;)|(?<!\\s);)*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.ahk2"
+            },
+            "3": {
+              "name": "string.unquoted.include.ahk2"
+            }
+          }
+        },
+        {
+          "name": "meta.directive.ahk2",
+          "match": "^﻿?[ \\t]*((#)(?i:MaxThreadsPerHotkey|ClipboardTimeout|MaxThreadsBuffer|WinActivateForce|SingleInstance|SuspendExempt|HotIfTimeout|IncludeAgain|ErrorStdOut|InputLevel|MaxThreads|NoTrayIcon|Hotstring|Requires|DllLoad|Include|UseHook|HotIf|Warn))\\b[ \\t]*((?:[^;\\s]|[ \\t]+(?!;)|(?<!\\s);)*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.ahk2"
+            },
+            "3": {
+              "patterns": [
+                {
+                  "include": "#number"
+                },
+                {
+                  "include": "#constant"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "meta.directive.compiler.ahk2",
+          "match": "^﻿?[ \\t]*(;@Ahk2Exe-\\w+)[ \\t]*(.*)$",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.compiler.ahk2"
+            },
+            "2": {
+              "name": "string.unquoted.directive-argument.ahk2"
+            }
+          }
+        }
+      ]
+    },
+    "hotkey": {
+      "match": "^﻿?[ \\t]*((?:[#!^+<>*~$]*(?:[A-Za-z0-9_]+|[^\\sA-Za-z0-9_:;]|`;|;)(?:[ \\t]+&[ \\t]+[~$]?[#!^+<>*]*(?:[A-Za-z0-9_]+|[^\\sA-Za-z0-9_:;]|`;|;))?(?:[ \\t]+(?i:up))?))(::)",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.hotkey.ahk2"
+        },
+        "2": {
+          "name": "punctuation.separator.hotkey.ahk2"
+        }
+      }
+    },
+    "hotstring": {
+      "patterns": [
+        {
+          "match": "^﻿?[ \\t]*(:)([^:\\s]*[Xx][^:\\s]*)(:)((?:[^:`]|`.|:(?!:))+)(::)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.hotstring.ahk2"
+            },
+            "2": {
+              "name": "storage.modifier.hotstring.ahk2"
+            },
+            "3": {
+              "name": "punctuation.definition.hotstring.ahk2"
+            },
+            "4": {
+              "name": "entity.name.function.hotstring.ahk2"
+            },
+            "5": {
+              "name": "punctuation.separator.hotstring.ahk2"
+            }
+          }
+        },
+        {
+          "begin": "^﻿?[ \\t]*(:)([^:\\s]*)(:)((?:[^:`]|`.|:(?!:))+)(::)(?=[ \\t]*$)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.hotstring.ahk2"
+            },
+            "2": {
+              "name": "storage.modifier.hotstring.ahk2"
+            },
+            "3": {
+              "name": "punctuation.definition.hotstring.ahk2"
+            },
+            "4": {
+              "name": "entity.name.function.hotstring.ahk2"
+            },
+            "5": {
+              "name": "punctuation.separator.hotstring.ahk2"
+            }
+          },
+          "end": "^(?![ \\t]*\\()",
+          "patterns": [
+            {
+              "name": "string.unquoted.hotstring.ahk2",
+              "begin": "^﻿?[ \\t]*(\\()((?:[ \\t]+[^\\s()]+)*)[ \\t]*$",
+              "beginCaptures": {
+                "1": {
+                  "name": "punctuation.section.continuation.begin.ahk2"
+                },
+                "2": {
+                  "patterns": [
+                    {
+                      "name": "storage.modifier.continuation.ahk2",
+                      "match": "[^;\\s][^\\s]*"
+                    }
+                  ]
+                }
+              },
+              "end": "^﻿?[ \\t]*(\\))",
+              "endCaptures": {
+                "1": {
+                  "name": "punctuation.section.continuation.end.ahk2"
+                }
+              },
+              "patterns": [
+                {
+                  "include": "#escape"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "begin": "^﻿?[ \\t]*(:)([^:\\s]*)(:)((?:[^:`]|`.|:(?!:))+)(::)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.hotstring.ahk2"
+            },
+            "2": {
+              "name": "storage.modifier.hotstring.ahk2"
+            },
+            "3": {
+              "name": "punctuation.definition.hotstring.ahk2"
+            },
+            "4": {
+              "name": "entity.name.function.hotstring.ahk2"
+            },
+            "5": {
+              "name": "punctuation.separator.hotstring.ahk2"
+            }
+          },
+          "end": "$",
+          "contentName": "string.unquoted.hotstring.ahk2",
+          "patterns": [
+            {
+              "include": "#comment-inline"
+            },
+            {
+              "include": "#escape"
+            }
+          ]
+        }
+      ]
+    },
+    "label": {
+      "match": "^﻿?[ \\t]*(?!(?i:default)\\b)([A-Za-z_\\u0080-￿][\\w\\u0080-￿]*)(:)(?=[ \\t]*(?:;.*)?$)",
+      "captures": {
+        "1": {
+          "name": "entity.name.label.ahk2"
+        },
+        "2": {
+          "name": "punctuation.separator.label.ahk2"
+        }
+      }
+    },
+    "continuation-section": {
+      "name": "meta.continuation-section.ahk2",
+      "begin": "^﻿?[ \\t]*(\\()(?=[^()]*$)((?:[ \\t]+[^\\s()]+)*)[ \\t]*",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.continuation.begin.ahk2"
+        },
+        "2": {
+          "patterns": [
+            {
+              "name": "storage.modifier.continuation.ahk2",
+              "match": "[^;\\s][^\\s]*"
+            }
+          ]
+        }
+      },
+      "end": "^﻿?[ \\t]*(\\))",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.section.continuation.end.ahk2"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#statements"
+        }
+      ]
+    },
+    "escape": {
+      "name": "constant.character.escape.ahk2",
+      "match": "`."
+    },
+    "string-double": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.ahk2",
+          "begin": "(\")[ \\t]*$",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.ahk2"
+            }
+          },
+          "end": "(\")|^(?![ \\t]*\\()",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.end.ahk2"
+            }
+          },
+          "patterns": [
+            {
+              "begin": "^﻿?[ \\t]*(\\()((?:[ \\t]+[^\\s()]+)*)[ \\t]*(?:(?<=[ \\t])(;.*))?$",
+              "beginCaptures": {
+                "1": {
+                  "name": "punctuation.section.continuation.begin.ahk2"
+                },
+                "2": {
+                  "patterns": [
+                    {
+                      "name": "storage.modifier.continuation.ahk2",
+                      "match": "[^;\\s][^\\s]*"
+                    }
+                  ]
+                },
+                "3": {
+                  "name": "comment.line.semicolon.ahk2"
+                }
+              },
+              "end": "^﻿?[ \\t]*(\\))",
+              "endCaptures": {
+                "1": {
+                  "name": "punctuation.section.continuation.end.ahk2"
+                }
+              },
+              "patterns": [
+                {
+                  "include": "#escape"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.double.ahk2",
+          "begin": "\"",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.ahk2"
+            }
+          },
+          "end": "(\")|$",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.end.ahk2"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#escape"
+            }
+          ]
+        }
+      ]
+    },
+    "string-single": {
+      "patterns": [
+        {
+          "name": "string.quoted.single.ahk2",
+          "begin": "(')[ \\t]*$",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.ahk2"
+            }
+          },
+          "end": "(')|^(?![ \\t]*\\()",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.end.ahk2"
+            }
+          },
+          "patterns": [
+            {
+              "begin": "^﻿?[ \\t]*(\\()((?:[ \\t]+[^\\s()]+)*)[ \\t]*(?:(?<=[ \\t])(;.*))?$",
+              "beginCaptures": {
+                "1": {
+                  "name": "punctuation.section.continuation.begin.ahk2"
+                },
+                "2": {
+                  "patterns": [
+                    {
+                      "name": "storage.modifier.continuation.ahk2",
+                      "match": "[^;\\s][^\\s]*"
+                    }
+                  ]
+                },
+                "3": {
+                  "name": "comment.line.semicolon.ahk2"
+                }
+              },
+              "end": "^﻿?[ \\t]*(\\))",
+              "endCaptures": {
+                "1": {
+                  "name": "punctuation.section.continuation.end.ahk2"
+                }
+              },
+              "patterns": [
+                {
+                  "include": "#escape"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.ahk2",
+          "begin": "'",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.ahk2"
+            }
+          },
+          "end": "(')|$",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.end.ahk2"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#escape"
+            }
+          ]
+        }
+      ]
+    },
+    "string": {
+      "patterns": [
+        {
+          "include": "#string-double"
+        },
+        {
+          "include": "#string-single"
+        }
+      ]
+    },
+    "number": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.ahk2",
+          "match": "\\b0[xX][0-9a-fA-F]+\\b"
+        },
+        {
+          "name": "constant.numeric.decimal.ahk2",
+          "match": "(?:\\b\\d+(?:\\.\\d*)?|(?<![\\w.])\\.\\d+)(?:[eE][+-]?\\d+)?\\b"
+        }
+      ]
+    },
+    "constant": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.ahk2",
+          "match": "(?<![\\w.])(?i:true|false)\\b"
+        },
+        {
+          "name": "constant.language.unset.ahk2",
+          "match": "(?<![\\w.])(?i:unset)\\b"
+        },
+        {
+          "name": "variable.language.this.ahk2",
+          "match": "(?<![\\w.])(?i:this|super)\\b"
+        }
+      ]
+    },
+    "builtin-variable": {
+      "name": "variable.language.builtin.ahk2",
+      "match": "(?<![\\w.])(?i:A_)\\w+"
+    },
+    "dereference": {
+      "name": "meta.dereference.ahk2",
+      "begin": "%",
+      "end": "%|$",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.variable.begin.ahk2"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.variable.end.ahk2"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "match": "(?<![\\w.])(?i:(goto|break|continue))[ \\t]+([A-Za-z_\\u0080-￿][\\w\\u0080-￿]*)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.ahk2"
+            },
+            "2": {
+              "name": "entity.name.label.ahk2"
+            }
+          }
+        },
+        {
+          "match": "(?<![\\w.])(?i:(loop))[ \\t]+(?i:(files|parse|read|reg))\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.loop.ahk2"
+            },
+            "2": {
+              "name": "keyword.control.loop.ahk2"
+            }
+          }
+        },
+        {
+          "name": "keyword.control.ahk2",
+          "match": "(?<![\\w.])(?i:continue|default|finally|return|switch|break|catch|throw|until|while|case|else|goto|loop|for|try|if)\\b"
+        },
+        {
+          "name": "keyword.control.catch-as.ahk2",
+          "match": "(?<![\\w.])(?i:as)\\b(?=[ \\t]+[A-Za-z_\\u0080-￿][\\w\\u0080-￿]*)"
+        },
+        {
+          "name": "storage.modifier.ahk2",
+          "match": "(?<![\\w.])(?i:global|static|local)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.ahk2",
+          "match": "(?<![\\w.])(?i:contains|and|not|in|is|or)\\b"
+        }
+      ]
+    },
+    "call": {
+      "match": "(?<![\\w.])([A-Za-z_\\u0080-￿][\\w\\u0080-￿]*)(?=\\()",
+      "captures": {
+        "1": {
+          "patterns": [
+            {
+              "include": "#builtin-class"
+            },
+            {
+              "include": "#builtin-function"
+            },
+            {
+              "name": "entity.name.function.call.ahk2",
+              "match": ".+"
+            }
+          ]
+        }
+      }
+    },
+    "builtin-function": {
+      "name": "support.function.builtin.ahk2",
+      "match": "(?<![\\w.])(?i:SetDefaultMouseSpeed|SetStoreCapsLockMode|ControlChooseString|ControlHideDropDown|ControlShowDropDown|DetectHiddenWindows|EditGetSelectedText|ControlChooseIndex|DriveGetFileSystem|EditGetCurrentLine|FileCreateShortcut|ListViewGetContent|MonitorGetWorkArea|ProcessSetPriority|SetScrollLockState|WinGetControlsHwnd|WinMinimizeAllUndo|ControlDeleteItem|ControlGetChecked|ControlGetClassNN|ControlGetEnabled|ControlGetExStyle|ControlGetVisible|ControlSetChecked|ControlSetEnabled|ControlSetExStyle|DriveGetSpaceFree|EditGetCurrentCol|HotIfWinNotActive|MonitorGetPrimary|OnClipboardChange|SetTitleMatchMode|SoundGetInterface|SysGetIPAddresses|VarSetStrCapacity|WinActivateBottom|WinGetProcessName|WinGetProcessPath|WinGetTransparent|WinSetAlwaysOnTop|WinSetTransparent|ControlGetChoice|DetectHiddenText|DriveGetCapacity|DriveGetStatusCD|EditGetLineCount|FileRecycleEmpty|HotIfWinNotExist|InstallKeybdHook|InstallMouseHook|ObjFromPtrAddRef|ProcessGetParent|ProcessWaitClose|SetCapsLockState|StatusBarGetText|WinGetTransColor|WinSetTransColor|WinWaitNotActive|ControlFindItem|ControlGetFocus|ControlGetIndex|ControlGetItems|ControlGetStyle|ControlSendText|ControlSetStyle|FileGetShortcut|GroupDeactivate|GuiCtrlFromHwnd|MonitorGetCount|ObjOwnPropCount|SetControlDelay|SetNumLockState|WinGetClientPos|CallbackCreate|ControlAddItem|ControlGetHwnd|ControlGetText|ControlSetText|DriveGetSerial|DriveGetStatus|FileGetVersion|HotIfWinActive|MenuFromHandle|MonitorGetName|MouseClickDrag|ObjGetCapacity|ObjSetCapacity|ProcessGetName|ProcessGetPath|SoundGetVolume|SoundSetVolume|WinGetControls|WinMinimizeAll|ComObjConnect|ComObjFromPtr|ControlGetPos|DriveGetLabel|DriveSetLabel|FileGetAttrib|FileSetAttrib|GroupActivate|HotIfWinExist|ObjBindMethod|ObjHasOwnProp|PixelGetColor|SetMouseDelay|SetWorkingDir|StatusBarWait|WinGetExStyle|WinMoveBottom|WinSetEnabled|WinSetExStyle|WinWaitActive|CallbackFree|ComObjActive|ControlClick|ControlFocus|DriveGetList|DriveGetType|DriveRetract|FileEncoding|ObjPtrAddRef|ProcessClose|ProcessExist|RegCreateKey|RegDeleteKey|RegExReplace|SoundGetMute|SoundGetName|SoundSetMute|WinGetIDLast|WinGetMinMax|WinSetRegion|WinWaitClose|CaretGetPos|ComObjFlags|ComObjQuery|ComObjValue|ControlHide|ControlMove|ControlSend|ControlShow|DriveUnlock|EditGetLine|FileGetSize|FileGetTime|FileInstall|FileRecycle|FileSetTime|GetKeyState|GuiFromHwnd|ImageSearch|ListHotkeys|LoadPicture|MouseGetPos|ObjOwnProps|OutputDebug|PixelSearch|PostMessage|ProcessWait|SendMessage|SetKeyDelay|SetWinDelay|TraySetIcon|WinActivate|WinGetClass|WinGetCount|WinGetStyle|WinGetTitle|WinMaximize|WinMinimize|WinSetStyle|WinSetTitle|BlockInput|ComObjType|DriveEject|FileAppend|FileDelete|FileSelect|FormatTime|GetKeyName|GroupClose|IL_Destroy|KeyHistory|MenuSelect|MonitorGet|MouseClick|ObjFromPtr|ObjGetBase|ObjRelease|ObjSetBase|Persistent|RegExMatch|SetRegView|StrCompare|StrReplace|VerCompare|WinGetList|WinGetText|WinMoveTop|WinRestore|ComObjGet|CoordMode|DirCreate|DirDelete|DirSelect|DriveLock|EditPaste|FileExist|GetMethod|HasMethod|Hotstring|IL_Create|IniDelete|IsInteger|ListLines|MouseMove|ObjAddRef|OnMessage|RegDelete|SendEvent|SendInput|SendLevel|SoundBeep|SoundPlay|SplitPath|WinActive|WinGetPID|WinGetPos|WinRedraw|ClipWait|Critical|DateDiff|DirExist|Download|FileCopy|FileMove|FileOpen|FileRead|GetKeySC|GetKeyVK|GroupAdd|IniWrite|InputBox|IsNumber|IsObject|IsSetRef|IsXDigit|ListVars|RegWrite|SendMode|SendPlay|SendText|SetTimer|Shutdown|StrLower|StrSplit|StrTitle|StrUpper|WinClose|WinExist|WinGetID|ComCall|DateAdd|DirCopy|DirMove|DllCall|ExitApp|HasBase|HasProp|IniRead|IsAlnum|IsAlpha|IsDigit|IsFloat|IsLabel|IsLower|IsSpace|IsUpper|KeyWait|OnError|RegRead|RunWait|Suspend|ToolTip|TrayTip|WinHide|WinKill|WinMove|WinShow|WinWait|EnvGet|EnvSet|Format|Hotkey|IL_Add|IsTime|MsgBox|NumGet|NumPut|ObjPtr|OnExit|Random|Reload|StrGet|StrLen|StrPtr|StrPut|SubStr|SysGet|Thread|Click|Floor|HotIf|InStr|IsSet|LTrim|Pause|Round|RTrim|RunAs|Sleep|ACos|ASin|ATan|Ceil|Edit|Exit|Send|Sort|Sqrt|Trim|Type|Abs|Chr|Cos|Exp|Log|Max|Min|Mod|Ord|Run|Sin|Tan|Ln)\\b"
+    },
+    "builtin-class": {
+      "name": "support.class.builtin.ahk2",
+      "match": "(?<![\\w.])(?i:ZeroDivisionError|RegExMatchInfo|UnsetItemError|PropertyError|ClipboardAll|TimeoutError|ComObjArray|ComValueRef|MemberError|MemoryError|MethodError|TargetError|Enumerator|IndexError|UnsetError|ValueError|BoundFunc|ComObject|InputHook|Primitive|TypeError|ComValue|KeyError|Closure|Integer|MenuBar|OSError|Buffer|Number|Object|String|VarRef|Array|Class|Error|Float|File|Func|Menu|Any|Gui|Map)\\b"
+    },
+    "member": {
+      "patterns": [
+        {
+          "match": "(\\.)([A-Za-z_\\u0080-￿][\\w\\u0080-￿]*)(?=\\()",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.ahk2"
+            },
+            "2": {
+              "name": "entity.name.function.method.ahk2"
+            }
+          }
+        },
+        {
+          "match": "(?<=[\\w\\])}%])(\\.)([A-Za-z_\\u0080-￿][\\w\\u0080-￿]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.ahk2"
+            },
+            "2": {
+              "name": "variable.other.property.ahk2"
+            }
+          }
+        }
+      ]
+    },
+    "statement-call": {
+      "match": "^﻿?[ \\t]*(?!(?i:contains|continue|default|finally|global|return|static|switch|break|catch|class|local|throw|until|while|case|else|goto|loop|and|for|get|not|set|try|if|in|is|or)\\b)([A-Za-z_\\u0080-￿][\\w\\u0080-￿]*)(?=[ \\t]+(?!(?i:and|or|is|in|contains)\\b)[\\w\\\"'%(\\[{\\u0080-\\uffff])",
+      "captures": {
+        "1": {
+          "patterns": [
+            {
+              "include": "#keyword"
+            },
+            {
+              "include": "#builtin-class"
+            },
+            {
+              "include": "#builtin-function"
+            },
+            {
+              "include": "#builtin-variable"
+            },
+            {
+              "include": "#constant"
+            },
+            {
+              "name": "entity.name.function.call.ahk2",
+              "match": ".+"
+            }
+          ]
+        }
+      }
+    },
+    "parameters": {
+      "patterns": [
+        {
+          "include": "#comment-inline"
+        },
+        {
+          "match": "(?<![\\w])(&)?([A-Za-z_\\u0080-￿][\\w\\u0080-￿]*)(\\*|\\?)?",
+          "captures": {
+            "1": {
+              "name": "storage.modifier.reference.ahk2"
+            },
+            "2": {
+              "name": "variable.parameter.ahk2"
+            },
+            "3": {
+              "name": "keyword.operator.variadic.ahk2"
+            }
+          }
+        },
+        {
+          "name": "keyword.operator.variadic.ahk2",
+          "match": "\\*"
+        },
+        {
+          "begin": "(:=)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.assignment.ahk2"
+            }
+          },
+          "end": "(?=[,)\\]])",
+          "patterns": [
+            {
+              "include": "#expression"
+            }
+          ]
+        },
+        {
+          "name": "punctuation.separator.parameter.ahk2",
+          "match": ","
+        }
+      ]
+    },
+    "function-definition": {
+      "name": "meta.function.ahk2",
+      "begin": "^﻿?[ \\t]*(?:(?i:(static))[ \\t]+)?(?!(?i:contains|continue|default|finally|global|return|static|switch|break|catch|class|local|throw|until|while|case|else|goto|loop|and|for|get|not|set|try|if|in|is|or)\\b)(?!(?i:SetDefaultMouseSpeed|SetStoreCapsLockMode|ControlChooseString|ControlHideDropDown|ControlShowDropDown|DetectHiddenWindows|EditGetSelectedText|ControlChooseIndex|DriveGetFileSystem|EditGetCurrentLine|FileCreateShortcut|ListViewGetContent|MonitorGetWorkArea|ProcessSetPriority|SetScrollLockState|WinGetControlsHwnd|WinMinimizeAllUndo|ControlDeleteItem|ControlGetChecked|ControlGetClassNN|ControlGetEnabled|ControlGetExStyle|ControlGetVisible|ControlSetChecked|ControlSetEnabled|ControlSetExStyle|DriveGetSpaceFree|EditGetCurrentCol|HotIfWinNotActive|MonitorGetPrimary|OnClipboardChange|SetTitleMatchMode|SoundGetInterface|SysGetIPAddresses|VarSetStrCapacity|WinActivateBottom|WinGetProcessName|WinGetProcessPath|WinGetTransparent|WinSetAlwaysOnTop|WinSetTransparent|ControlGetChoice|DetectHiddenText|DriveGetCapacity|DriveGetStatusCD|EditGetLineCount|FileRecycleEmpty|HotIfWinNotExist|InstallKeybdHook|InstallMouseHook|ObjFromPtrAddRef|ProcessGetParent|ProcessWaitClose|SetCapsLockState|StatusBarGetText|WinGetTransColor|WinSetTransColor|WinWaitNotActive|ControlFindItem|ControlGetFocus|ControlGetIndex|ControlGetItems|ControlGetStyle|ControlSendText|ControlSetStyle|FileGetShortcut|GroupDeactivate|GuiCtrlFromHwnd|MonitorGetCount|ObjOwnPropCount|SetControlDelay|SetNumLockState|WinGetClientPos|CallbackCreate|ControlAddItem|ControlGetHwnd|ControlGetText|ControlSetText|DriveGetSerial|DriveGetStatus|FileGetVersion|HotIfWinActive|MenuFromHandle|MonitorGetName|MouseClickDrag|ObjGetCapacity|ObjSetCapacity|ProcessGetName|ProcessGetPath|SoundGetVolume|SoundSetVolume|WinGetControls|WinMinimizeAll|ComObjConnect|ComObjFromPtr|ControlGetPos|DriveGetLabel|DriveSetLabel|FileGetAttrib|FileSetAttrib|GroupActivate|HotIfWinExist|ObjBindMethod|ObjHasOwnProp|PixelGetColor|SetMouseDelay|SetWorkingDir|StatusBarWait|WinGetExStyle|WinMoveBottom|WinSetEnabled|WinSetExStyle|WinWaitActive|CallbackFree|ComObjActive|ControlClick|ControlFocus|DriveGetList|DriveGetType|DriveRetract|FileEncoding|ObjPtrAddRef|ProcessClose|ProcessExist|RegCreateKey|RegDeleteKey|RegExReplace|SoundGetMute|SoundGetName|SoundSetMute|WinGetIDLast|WinGetMinMax|WinSetRegion|WinWaitClose|CaretGetPos|ComObjFlags|ComObjQuery|ComObjValue|ControlHide|ControlMove|ControlSend|ControlShow|DriveUnlock|EditGetLine|FileGetSize|FileGetTime|FileInstall|FileRecycle|FileSetTime|GetKeyState|GuiFromHwnd|ImageSearch|ListHotkeys|LoadPicture|MouseGetPos|ObjOwnProps|OutputDebug|PixelSearch|PostMessage|ProcessWait|SendMessage|SetKeyDelay|SetWinDelay|TraySetIcon|WinActivate|WinGetClass|WinGetCount|WinGetStyle|WinGetTitle|WinMaximize|WinMinimize|WinSetStyle|WinSetTitle|BlockInput|ComObjType|DriveEject|FileAppend|FileDelete|FileSelect|FormatTime|GetKeyName|GroupClose|IL_Destroy|KeyHistory|MenuSelect|MonitorGet|MouseClick|ObjFromPtr|ObjGetBase|ObjRelease|ObjSetBase|Persistent|RegExMatch|SetRegView|StrCompare|StrReplace|VerCompare|WinGetList|WinGetText|WinMoveTop|WinRestore|ComObjGet|CoordMode|DirCreate|DirDelete|DirSelect|DriveLock|EditPaste|FileExist|GetMethod|HasMethod|Hotstring|IL_Create|IniDelete|IsInteger|ListLines|MouseMove|ObjAddRef|OnMessage|RegDelete|SendEvent|SendInput|SendLevel|SoundBeep|SoundPlay|SplitPath|WinActive|WinGetPID|WinGetPos|WinRedraw|ClipWait|Critical|DateDiff|DirExist|Download|FileCopy|FileMove|FileOpen|FileRead|GetKeySC|GetKeyVK|GroupAdd|IniWrite|InputBox|IsNumber|IsObject|IsSetRef|IsXDigit|ListVars|RegWrite|SendMode|SendPlay|SendText|SetTimer|Shutdown|StrLower|StrSplit|StrTitle|StrUpper|WinClose|WinExist|WinGetID|ComCall|DateAdd|DirCopy|DirMove|DllCall|ExitApp|HasBase|HasProp|IniRead|IsAlnum|IsAlpha|IsDigit|IsFloat|IsLabel|IsLower|IsSpace|IsUpper|KeyWait|OnError|RegRead|RunWait|Suspend|ToolTip|TrayTip|WinHide|WinKill|WinMove|WinShow|WinWait|EnvGet|EnvSet|Format|Hotkey|IL_Add|IsTime|MsgBox|NumGet|NumPut|ObjPtr|OnExit|Random|Reload|StrGet|StrLen|StrPtr|StrPut|SubStr|SysGet|Thread|Click|Floor|HotIf|InStr|IsSet|LTrim|Pause|Round|RTrim|RunAs|Sleep|ACos|ASin|ATan|Ceil|Edit|Exit|Send|Sort|Sqrt|Trim|Type|Abs|Chr|Cos|Exp|Log|Max|Min|Mod|Ord|Run|Sin|Tan|Ln)\\()([A-Za-z_\\u0080-￿][\\w\\u0080-￿]*)(\\()(?=(?:[^()\\\"';]|\\([^()]*\\)|\\\"[^\\\"]*\\\"|'[^']*')*\\)[ \\t]*(?:\\{|=>))",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.modifier.ahk2"
+        },
+        "2": {
+          "name": "entity.name.function.ahk2"
+        },
+        "3": {
+          "name": "punctuation.definition.parameters.begin.ahk2"
+        }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.parameters.end.ahk2"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#parameters"
+        }
+      ]
+    },
+    "meta-function-definition": {
+      "name": "meta.function.ahk2",
+      "begin": "^﻿?[ \\t]*(?:(?i:(static))[ \\t]+)?(__\\w+)(\\()(?=(?:[^()\\\"';]|\\([^()]*\\)|\\\"[^\\\"]*\\\"|'[^']*')*\\)[ \\t]*(?:\\{|=>|$|;))",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.modifier.ahk2"
+        },
+        "2": {
+          "name": "entity.name.function.ahk2"
+        },
+        "3": {
+          "name": "punctuation.definition.parameters.begin.ahk2"
+        }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.parameters.end.ahk2"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#parameters"
+        }
+      ]
+    },
+    "property-definition": {
+      "patterns": [
+        {
+          "name": "meta.property.ahk2",
+          "begin": "^﻿?[ \\t]*(?:(?i:(static))[ \\t]+)?(?!(?i:contains|continue|default|finally|global|return|static|switch|break|catch|class|local|throw|until|while|case|else|goto|loop|and|for|get|not|set|try|if|in|is|or)\\b)([A-Za-z_\\u0080-￿][\\w\\u0080-￿]*)(\\[)(?=[^\\]]*\\][ \\t]*(?:\\{|=>|$))",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.modifier.ahk2"
+            },
+            "2": {
+              "name": "entity.name.function.property.ahk2"
+            },
+            "3": {
+              "name": "punctuation.definition.parameters.begin.ahk2"
+            }
+          },
+          "end": "\\]",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.parameters.end.ahk2"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#parameters"
+            }
+          ]
+        },
+        {
+          "match": "^﻿?[ \\t]*(?:(?i:(static))[ \\t]+)?(?!(?i:contains|continue|default|finally|global|return|static|switch|break|catch|class|local|throw|until|while|case|else|goto|loop|and|for|get|not|set|try|if|in|is|or)\\b)([A-Za-z_\\u0080-￿][\\w\\u0080-￿]*)(?=[ \\t]*(?:\\{|=>))",
+          "captures": {
+            "1": {
+              "name": "storage.modifier.ahk2"
+            },
+            "2": {
+              "name": "entity.name.function.property.ahk2"
+            }
+          }
+        }
+      ]
+    },
+    "accessor": {
+      "match": "^﻿?[ \\t]*(?i:(get|set))(?=[ \\t]*(?:\\{|=>|$|;))",
+      "captures": {
+        "1": {
+          "name": "storage.type.property.ahk2"
+        }
+      }
+    },
+    "class": {
+      "match": "^﻿?[ \\t]*(?i:(class))[ \\t]+([A-Za-z_\\u0080-￿][\\w\\u0080-￿]*)(?:[ \\t]+(?i:(extends))[ \\t]+([A-Za-z_\\u0080-￿][\\w\\u0080-￿]*(?:\\.[A-Za-z_\\u0080-￿][\\w\\u0080-￿]*)*))?",
+      "captures": {
+        "1": {
+          "name": "storage.type.class.ahk2"
+        },
+        "2": {
+          "name": "entity.name.type.class.ahk2"
+        },
+        "3": {
+          "name": "storage.modifier.extends.ahk2"
+        },
+        "4": {
+          "name": "entity.other.inherited-class.ahk2"
+        }
+      }
+    },
+    "variable": {
+      "name": "variable.other.readwrite.ahk2",
+      "match": "(?<![\\w.])[A-Za-z_\\u0080-￿][\\w\\u0080-￿]*"
+    },
+    "reference": {
+      "match": "(?:(?<=[(,=\\[{])|(?<=^)|(?<=[ \\t]))(&)(?=[A-Za-z_\\u0080-￿][\\w\\u0080-￿]*)",
+      "captures": {
+        "1": {
+          "name": "storage.modifier.reference.ahk2"
+        }
+      }
+    },
+    "object-key": {
+      "match": "(?<=[{,])[ \\t]*([A-Za-z_\\u0080-￿][\\w\\u0080-￿]*)[ \\t]*(:)(?!=)",
+      "captures": {
+        "1": {
+          "name": "variable.other.property.key.ahk2"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.ahk2"
+        }
+      }
+    },
+    "operator": {
+      "patterns": [
+        {
+          "name": "storage.type.function.arrow.ahk2",
+          "match": "=>"
+        },
+        {
+          "name": "keyword.operator.assignment.ahk2",
+          "match": ":=|\\+=|-=|\\*=|//=|/=|\\.=|\\|=|&=|\\^=|>>>=|>>=|<<=|\\?\\?="
+        },
+        {
+          "name": "keyword.operator.comparison.ahk2",
+          "match": "!==|!=|==|<=|>=|~=|=|<(?!<)|>(?!>)"
+        },
+        {
+          "name": "keyword.operator.increment.ahk2",
+          "match": "\\+\\+|--"
+        },
+        {
+          "name": "keyword.operator.logical.ahk2",
+          "match": "&&|\\|\\||\\?\\?|!"
+        },
+        {
+          "name": "keyword.operator.bitwise.ahk2",
+          "match": ">>>|<<|>>|&|\\||\\^|~"
+        },
+        {
+          "name": "keyword.operator.variadic.ahk2",
+          "match": "\\*(?=[ \\t]*[)\\]])"
+        },
+        {
+          "name": "keyword.operator.arithmetic.ahk2",
+          "match": "\\*\\*|//|[+\\-*/]"
+        },
+        {
+          "name": "keyword.operator.concatenation.ahk2",
+          "match": "(?<=[ \\t])\\.(?=[ \\t])"
+        },
+        {
+          "name": "punctuation.separator.case.ahk2",
+          "match": ":(?=[ \\t]*$|[ \\t]+;)"
+        },
+        {
+          "name": "keyword.operator.ternary.ahk2",
+          "match": "\\?|:"
+        }
+      ]
+    },
+    "brackets": {
+      "patterns": [
+        {
+          "begin": "\\(",
+          "end": "\\)",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.parens.begin.ahk2"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.parens.end.ahk2"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comment"
+            },
+            {
+              "include": "#expression"
+            }
+          ]
+        },
+        {
+          "begin": "\\[",
+          "end": "\\]",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.brackets.begin.ahk2"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.brackets.end.ahk2"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comment"
+            },
+            {
+              "include": "#expression"
+            }
+          ]
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.separator.comma.ahk2",
+          "match": ","
+        },
+        {
+          "name": "punctuation.section.block.begin.ahk2",
+          "match": "\\{"
+        },
+        {
+          "name": "punctuation.section.block.end.ahk2",
+          "match": "\\}"
+        },
+        {
+          "name": "punctuation.section.parens.end.ahk2",
+          "match": "\\)"
+        },
+        {
+          "name": "punctuation.section.brackets.end.ahk2",
+          "match": "\\]"
+        }
+      ]
+    }
+  }
+}
