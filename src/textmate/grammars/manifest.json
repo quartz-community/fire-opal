@@ -4723,5 +4723,48 @@
   "regexes": 21,
   "bytes": 8343,
   "gzip": 1923
+ },
+ "git": {
+  "scope": "text.git",
+  "display": "Git",
+  "bundled": true,
+  "own": true,
+  "rules": 38,
+  "regexes": 29,
+  "bytes": 9830,
+  "gzip": 2154
+ },
+ "javastacktrace": {
+  "scope": "text.javastacktrace",
+  "display": "Java stack trace",
+  "bundled": true,
+  "own": true,
+  "rules": 24,
+  "regexes": 18,
+  "bytes": 6358,
+  "gzip": 1376
+ },
+ "jsstacktrace": {
+  "scope": "text.jsstacktrace",
+  "display": "JavaScript stack trace",
+  "bundled": true,
+  "own": true,
+  "rules": 19,
+  "regexes": 17,
+  "bytes": 6471,
+  "gzip": 1670
+ },
+ "uri": {
+  "scope": "text.uri",
+  "display": "URI",
+  "aliases": [
+   "url"
+  ],
+  "bundled": true,
+  "own": true,
+  "rules": 25,
+  "regexes": 12,
+  "bytes": 5191,
+  "gzip": 1273
  }
 }

@@ -3,7 +3,8 @@
 // src/textmate/grammars/<name>.ts for the engine, as scripts/textmate/gen-grammar.ts does for
 // Shiki's (the same module format; this file has a copy of its compile step), and updates their
 // entries in src/textmate/grammars/manifest.json. Run it after gen-grammar.ts, which writes Shiki's
-// grammar of the same name.
+// grammar of the same name. A grammar's `displayName` and `aliases` (other fence names: Prism's),
+// as in Shiki's language objects, go into its manifest entry.
 //   tsx scripts/textmate/gen-local.ts [name …]     (default: every grammar in grammars-src)
 import fs from "node:fs";
 import path from "node:path";
@@ -198,8 +199,8 @@ for (const name of names.length ? names : all) {
   const prev = manifest[name] ?? {};
   manifest[name] = {
     scope: g.scopeName,
-    ...(prev.display ? { display: prev.display } : {}),
-    ...(prev.aliases ? { aliases: prev.aliases } : {}),
+    ...((g.displayName ?? prev.display) ? { display: g.displayName ?? prev.display } : {}),
+    ...((g.aliases ?? prev.aliases) ? { aliases: g.aliases ?? prev.aliases } : {}),
     ...(g.embeddedLangs?.length ? { embedded: g.embeddedLangs } : {}),
     ...(deps.length ? { includes: deps } : {}),
     bundled: prev.bundled ?? true,

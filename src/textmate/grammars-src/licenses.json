@@ -20,5 +20,50 @@
       "nginx documentation: http://nginx.org/en/docs/ (directive index http://nginx.org/en/docs/dirindex.html, variable index http://nginx.org/en/docs/varindex.html, http://nginx.org/en/docs/syntax.html)",
       "Opal's Prism-based nginx grammar: src/languages/nginx.ts"
     ]
+  },
+  "git": {
+    "source": "src/textmate/grammars-src/git.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "Git documentation: https://git-scm.com/docs/git-log, https://git-scm.com/docs/git-diff#_generating_patch_text_with_p, https://git-scm.com/docs/diff-format, https://git-scm.com/docs/git-status",
+      "Opal's Prism-based Git grammar: src/languages/git.ts"
+    ]
+  },
+  "javastacktrace": {
+    "source": "src/textmate/grammars-src/javastacktrace.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "Java SE API documentation: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Throwable.html#printStackTrace(), https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StackTraceElement.html#toString()",
+      "Opal's Prism-based grammar: src/languages/javastacktrace.ts"
+    ]
+  },
+  "jsstacktrace": {
+    "source": "src/textmate/grammars-src/jsstacktrace.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "V8 stack trace API: https://v8.dev/docs/stack-trace-api",
+      "Node.js errors: https://nodejs.org/api/errors.html#errorstack",
+      "Opal's Prism-based grammar: src/languages/jsstacktrace.ts"
+    ]
+  },
+  "uri": {
+    "source": "src/textmate/grammars-src/uri.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "RFC 3986, Uniform Resource Identifier (URI): Generic Syntax: https://www.rfc-editor.org/rfc/rfc3986",
+      "Opal's Prism-based grammar: src/languages/uri.ts"
+    ]
   }
 }

@@ -26,6 +26,7 @@ import { segments, TOKEN } from "./segments";
 import { ruby } from "./ruby";
 import { sql } from "./sql";
 import { Theme, type Style, type TextmateTheme } from "./theme";
+import { hasOwnGrammar, ownScopeTokenizer } from "./own";
 
 export { type ScopedToken } from "./emit";
 export { Theme, type Style, type TextmateTheme, type ThemeRule, FontStyle } from "./theme";
@@ -116,7 +117,7 @@ const NAMES: Record<string, string> = {
 
 /** Languages with TextMate scopes, by any fence name. */
 export function hasScopes(name: string): boolean {
-  return Object.hasOwn(NAMES, name.toLowerCase());
+  return Object.hasOwn(NAMES, name.toLowerCase()) || hasOwnGrammar(name);
 }
 
 /**
@@ -125,7 +126,9 @@ export function hasScopes(name: string): boolean {
  */
 export function scopeTokenizerFor(name: string): ((text: string) => ScopedToken[]) | undefined {
   const id = Object.hasOwn(NAMES, name.toLowerCase()) ? NAMES[name.toLowerCase()]! : undefined;
-  if (id === undefined || !grammarFor(id)) return undefined;
+  // languages without a scoper of their own: Opal's own TextMate grammar (src/textmate/own.ts)
+  if (id === undefined) return ownScopeTokenizer(name);
+  if (!grammarFor(id)) return undefined;
   const { root, scoper, text: scopeText } = SCOPERS[id]!;
   if (scopeText)
     return (text) => {

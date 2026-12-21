@@ -1,0 +1,208 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "javastacktrace",
+  "displayName": "Java stack trace",
+  "scopeName": "text.javastacktrace",
+  "comment": "Opal's own grammar for Java stack traces (MIT, Opal contributors), as java.lang.Throwable#printStackTrace prints them: the summary line (Exception in thread \"…\", Caused by:, Suppressed:, the exception's class and message), `at` frames in StackTraceElement#toString's forms (class loader and module with version, class, method, source file and line, Native Method, Unknown Source), `... N more` and logback's `... N common frames omitted`. Written from the Java SE API documentation (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Throwable.html#printStackTrace(), https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StackTraceElement.html#toString()) and Opal's Prism-based grammar (src/languages/javastacktrace.ts).",
+  "patterns": [
+    {
+      "include": "#frame"
+    },
+    {
+      "include": "#more"
+    },
+    {
+      "include": "#summary"
+    }
+  ],
+  "repository": {
+    "summary": {
+      "begin": "^[ \\t]*(?:(Caused by|Suppressed)(:)[ \\t]+|(Exception in thread)[ \\t]+(\\\")([^\\\"\\r\\n]*)(\\\")[ \\t]+)?(?=[\\w$.]+(?::|[ \\t]*$))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.caused-by.javastacktrace"
+        },
+        "2": {
+          "name": "punctuation.separator.colon.javastacktrace"
+        },
+        "3": {
+          "name": "keyword.other.exception-in-thread.javastacktrace"
+        },
+        "4": {
+          "name": "punctuation.definition.string.begin.javastacktrace"
+        },
+        "5": {
+          "name": "string.quoted.double.thread-name.javastacktrace"
+        },
+        "6": {
+          "name": "punctuation.definition.string.end.javastacktrace"
+        }
+      },
+      "end": "$",
+      "name": "meta.summary.javastacktrace",
+      "patterns": [
+        {
+          "match": "\\G((?:[\\w$]+\\.)*)([\\w$]+)",
+          "captures": {
+            "1": {
+              "patterns": [
+                {
+                  "match": "\\.",
+                  "name": "punctuation.separator.period.javastacktrace"
+                },
+                {
+                  "match": "[\\w$]+",
+                  "name": "entity.name.namespace.javastacktrace"
+                }
+              ]
+            },
+            "2": {
+              "name": "entity.name.type.class.exception.javastacktrace"
+            }
+          }
+        },
+        {
+          "match": "(:)[ \\t]*((?:[\\w$]+\\.)*)([\\w$]+(?=:)|[\\w$]*(?:Exception|Error|Throwable)(?=[ \\t]*$))",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.colon.javastacktrace"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "match": "\\.",
+                  "name": "punctuation.separator.period.javastacktrace"
+                },
+                {
+                  "match": "[\\w$]+",
+                  "name": "entity.name.namespace.javastacktrace"
+                }
+              ]
+            },
+            "3": {
+              "name": "entity.name.type.class.exception.javastacktrace"
+            }
+          }
+        },
+        {
+          "match": "(:)[ \\t]*(.*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.colon.javastacktrace"
+            },
+            "2": {
+              "name": "string.unquoted.message.javastacktrace"
+            }
+          }
+        }
+      ]
+    },
+    "frame": {
+      "begin": "^[ \\t]*(at)[ \\t]+",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.at.javastacktrace"
+        }
+      },
+      "end": "$",
+      "name": "meta.stack-frame.javastacktrace",
+      "patterns": [
+        {
+          "include": "#source"
+        },
+        {
+          "match": "([\\w$.+-]*)(?:(@)([\\w$.+-]*))?(/)",
+          "captures": {
+            "1": {
+              "patterns": [
+                {
+                  "match": "\\.",
+                  "name": "punctuation.separator.period.javastacktrace"
+                },
+                {
+                  "match": "[^.]+",
+                  "name": "entity.name.namespace.module.javastacktrace"
+                }
+              ]
+            },
+            "2": {
+              "name": "punctuation.separator.version.javastacktrace"
+            },
+            "3": {
+              "name": "constant.numeric.version.javastacktrace"
+            },
+            "4": {
+              "name": "punctuation.separator.slash.javastacktrace"
+            }
+          }
+        },
+        {
+          "match": "(<init>|<clinit>|[\\w$]+)(?=\\()",
+          "name": "entity.name.function.method.javastacktrace"
+        },
+        {
+          "match": "[\\w$]+(?=\\.(?:<init>|<clinit>|[\\w$]+)\\()",
+          "name": "entity.name.type.class.javastacktrace"
+        },
+        {
+          "match": "[\\w$]+(?=\\.)",
+          "name": "entity.name.namespace.javastacktrace"
+        },
+        {
+          "match": "\\.",
+          "name": "punctuation.separator.period.javastacktrace"
+        }
+      ]
+    },
+    "source": {
+      "begin": "\\(",
+      "end": "\\)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.begin.javastacktrace"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.end.javastacktrace"
+        }
+      },
+      "name": "meta.source.javastacktrace",
+      "patterns": [
+        {
+          "match": "\\b(Native Method|Unknown Source)\\b",
+          "name": "keyword.other.source.javastacktrace"
+        },
+        {
+          "match": "([^():\\r\\n]+)(?:(:)(\\d+))?",
+          "captures": {
+            "1": {
+              "name": "string.unquoted.file-name.javastacktrace"
+            },
+            "2": {
+              "name": "punctuation.separator.colon.javastacktrace"
+            },
+            "3": {
+              "name": "constant.numeric.line-number.javastacktrace"
+            }
+          }
+        }
+      ]
+    },
+    "more": {
+      "match": "^[ \\t]*(\\.\\.\\.)[ \\t]+(\\d+)[ \\t]+([a-z]+(?:[ \\t]+[a-z]+)*)",
+      "name": "meta.more.javastacktrace",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.ellipsis.javastacktrace"
+        },
+        "2": {
+          "name": "constant.numeric.count.javastacktrace"
+        },
+        "3": {
+          "name": "keyword.other.more.javastacktrace"
+        }
+      }
+    }
+  }
+}
