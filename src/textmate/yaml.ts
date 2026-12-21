@@ -4,7 +4,7 @@
 // follows the grammar line by line (Prism's YAML tokens leave plain scalars untokenized), with a
 // stack for flow collections and multi-line quoted strings. Linear: every step moves forward, and
 // the lookaheads stop at the line's end.
-import type { Emitter, Scoper } from "./emit";
+import type { Emitter } from "./emit";
 
 const BLOCK = 0;
 const FLOW_SEQ = 1;
@@ -54,12 +54,6 @@ const isWs = (c: number) => c === 32 || c === 9 || c === 10 || c === 13 || c ===
 /** Characters a plain scalar can't start with (`-`, `:` and `?` can, before a non-space). */
 const INDICATORS = "-]!\"#%&'*,:>?@[`{|}";
 const FLOW = "],[{}";
-
-export const yaml: Scoper = (segs, out) => {
-  let text = "";
-  for (const s of segs) text += s.text;
-  scanYaml(text, out);
-};
 
 /** Scopes YAML `text` into `out`. */
 export function scanYaml(text: string, out: Emitter): void {

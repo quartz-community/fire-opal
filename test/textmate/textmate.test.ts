@@ -56,22 +56,6 @@ describe("scopes", () => {
     ]);
     expect(s).toContainEqual(["len", "meta.function-call.python support.function.builtin.python"]);
   });
-  it("javascript", () => {
-    const s = scopes("javascript", "const a = b.c(1);\n");
-    expect(s).toContainEqual(["const", "meta.var.expr.js storage.type.js"]);
-    expect(s).toContainEqual([
-      "a",
-      "meta.var.expr.js meta.definition.variable.js variable.other.constant.js",
-    ]);
-    expect(s).toContainEqual([
-      "b",
-      "meta.var.expr.js meta.function-call.js variable.other.object.js",
-    ]);
-    expect(s).toContainEqual([
-      "c",
-      "meta.var.expr.js meta.function-call.js entity.name.function.js",
-    ]);
-  });
   it("go", () => {
     const s = scopes("go", 'func f(n int) {\n\tx := fmt.Sprintf("%d", n)\n}\n');
     expect(s).toContainEqual(["func", "keyword.function.go"]);

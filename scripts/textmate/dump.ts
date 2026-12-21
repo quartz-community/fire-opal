@@ -1,12 +1,10 @@
-// Dev-only: Shiki's scopes next to Opal's rich tokens / textmate scopes, for a snippet or files.
-// tsx scripts/textmate/dump.ts <lang> <file | -e code | @list> [shiki | opal | tm | diff | cdiff] [grep]
+// Dev-only: Shiki's scopes next to Opal's rich-mode scopes, for a snippet or files.
+// tsx scripts/textmate/dump.ts <lang> <file | -e code | @list> [shiki | tm | diff | cdiff] [grep]
 //   cdiff: runs whose colour differs from Shiki's on THEMES (Shiki's scopes vs ours); with @list
 //   (a file of paths) over every file, keeping the runs whose scopes match the regex `grep`.
 import fs from "node:fs";
 import { loadTheme, shiki, THEMES } from "./shiki";
-import { tokenizerFor } from "../../src/index";
 import { scopeTokenizerFor, Theme } from "../../src/textmate/index";
-import { segments } from "../../src/textmate/segments";
 
 const [lang, a, b, c, d] = process.argv.slice(2) as [string, string, string?, string?, string?];
 const what = (a === "-e" ? c : b) ?? "shiki";
@@ -48,9 +46,6 @@ for (const file of files) {
       }
     }
   if (what === "shiki") for (const [t, s] of shikiTokens) console.log(JSON.stringify(t), s);
-  if (what === "opal")
-    for (const s of segments(tokenizerFor(lang, { tokens: "rich" })!(code)))
-      console.log(JSON.stringify(s.text), s.kind, s.cls.trim(), "|", s.outer);
   if (what === "tm")
     for (const t of scopeTokenizerFor(lang)!(code))
       console.log(JSON.stringify(t.content), t.scopes.split(" ").slice(1).join(" "));

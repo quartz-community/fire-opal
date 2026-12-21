@@ -2,7 +2,7 @@
 // values and arrays (each a meta scope), keys being any string where an object expects one, and the
 // grammar's `invalid.illegal` for whatever else stands there. It reads the code's text (strings may
 // span lines, as the grammar's do, where Prism's stop).
-import type { Emitter, Scoper } from "./emit";
+import type { Emitter } from "./emit";
 
 const OBJ = 0;
 const VAL = 1;
@@ -73,12 +73,6 @@ function child(parent: string, kind: number): string {
   if (c === undefined) children.set(parent, (c = META.map((m) => (parent ? parent + " " + m : m))));
   return c[kind]!;
 }
-
-export const json: Scoper = (segs, out) => {
-  let text = "";
-  for (const seg of segs) text += seg.text;
-  scanJson(text, out);
-};
 
 const NUMBER_AT = /-?(?:0|[1-9]\d*)(?:(?:\.\d+)?(?:[Ee][-+]?\d+)?)?/y;
 const isWord = (c: number) =>

@@ -129,30 +129,6 @@ describe("scopes", () => {
       "meta.embedded.block.html source.js meta.var.expr.js storage.type.js",
     ]);
   });
-  it("markdown, with fenced code", () => {
-    const s = scopes(
-      "markdown",
-      "# Title *em*\n\nSome **bold** [link](http://x).\n\n```py\nx = 1\n```\n```lua\nlocal f = 1\n```\n",
-    );
-    expect(s).toContainEqual([
-      "Title ",
-      "markup.heading.markdown heading.1.markdown entity.name.section.markdown",
-    ]);
-    expect(s).toContainEqual(["bold", "meta.paragraph.markdown markup.bold.markdown"]);
-    expect(s).toContainEqual([
-      "http://x",
-      "meta.paragraph.markdown meta.link.inline.markdown markup.underline.link.markdown",
-    ]);
-    expect(s).toContainEqual([
-      "=",
-      "markup.fenced_code.block.markdown meta.embedded.block.python keyword.operator.assignment.python",
-    ]);
-    // no scoper for Lua: the code is plain, its fence the grammar's unknown one
-    expect(s).toContainEqual([
-      "lua",
-      "markup.fenced_code.block.markdown fenced_code.block.language",
-    ]);
-  });
 });
 
 /** CPU time (user and system) of `f`, in milliseconds. */

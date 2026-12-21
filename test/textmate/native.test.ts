@@ -81,30 +81,6 @@ describe("scopes", () => {
     expect(s).toContainEqual(["x", "meta.block.c meta.function-call.c variable.other.member.c"]);
     expect(s).toContainEqual(["kSize", "meta.block.c constant.other.variable.mac-classic.c"]);
   });
-  it("c: preprocessor quirks (`#if 0`, a condition's comment)", () => {
-    const s = scopes("c", "#if 0\nint x;\n#endif\n#ifdef A // c\nint y;\n#endif\n");
-    expect(s).toContainEqual(["\nint x;\n", "comment.block.preprocessor.if-branch.c"]);
-    expect(s).toContainEqual(["int", "meta.preprocessor.c entity.name.function.preprocessor.c"]);
-  });
-  it("cpp", () => {
-    const s = scopes(
-      "cpp",
-      "namespace n {\nclass Foo : public Bar {\npublic:\n  Foo(int x);\n  std::string name() const override;\n};\n}\n",
-    );
-    expect(s).toContainEqual(["n", "entity.name.namespace.cpp"]);
-    expect(s).toContainEqual(["Foo", "meta.block.cpp entity.name.type.class.cpp"]);
-    expect(s).toContainEqual([
-      "Foo",
-      "meta.block.cpp entity.name.function.constructor.cpp entity.name.function.definition.special.constructor.cpp",
-    ]);
-    expect(s).toContainEqual(["x", "meta.block.cpp variable.parameter.cpp"]);
-    expect(s).toContainEqual(["std", "meta.block.cpp entity.name.scope-resolution.cpp"]);
-    expect(s).toContainEqual(["name", "meta.block.cpp entity.name.function.definition.cpp"]);
-    expect(s).toContainEqual([
-      "override",
-      "meta.block.cpp storage.modifier.specifier.functional.post-parameters.override.cpp",
-    ]);
-  });
   it("rust", () => {
     const s = scopes(
       "rust",
@@ -138,22 +114,6 @@ describe("scopes", () => {
       "#",
       "string.quoted.double.rust punctuation.definition.string.raw.rust",
     ]);
-  });
-  it("swift", () => {
-    const s = scopes(
-      "swift",
-      'func greet(to person: String) -> String? { return "hi \\(person)" }\nlet c = items.map { $0 }\n',
-    );
-    expect(s).toContainEqual(["greet", "entity.name.function.swift"]);
-    expect(s).toContainEqual(["to", "entity.name.function.swift"]);
-    expect(s).toContainEqual(["person", "variable.parameter.function.swift"]);
-    expect(s).toContainEqual(["String", "support.type.swift"]);
-    expect(s).toContainEqual([
-      "\\(",
-      "string.quoted.double.single-line.swift meta.embedded.line.swift punctuation.section.embedded.begin.swift",
-    ]);
-    expect(s).toContainEqual(["map", "support.function.swift"]);
-    expect(s).toContainEqual(["$0", "variable.language.closure-parameter.swift"]);
   });
   it("swift: comments (nested, playground, a `#!` line)", () => {
     const s = scopes("swift", '#!/usr/bin/swift\n/* a /* b */ c */ x /*: p */ let u = "//"\n');

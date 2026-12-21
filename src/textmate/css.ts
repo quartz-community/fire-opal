@@ -6,7 +6,7 @@
 // grammar matches line by line: lookaheads stop at the line's end. Linear: the lookaheads that
 // scan forward (`[^{]*;` and the like) use positions cached per character, and the scan only moves
 // forward.
-import type { Emitter, Scoper } from "./emit";
+import type { Emitter } from "./emit";
 import { CSS_WORDS as W } from "./css-words";
 
 const sticky = (s: string, flags = "iym") => new RegExp(s, flags);
@@ -267,12 +267,6 @@ export function scanCss(text: string, out: Emitter, before = ""): void {
   // `before`: the line's text before the CSS (in a `<style>`), which lookbehinds see
   new Scanner(before + text, out, before.length).run();
 }
-
-export const css: Scoper = (segs, out) => {
-  let text = "";
-  for (const s of segs) text += s.text;
-  scanCss(text, out);
-};
 
 class Scanner {
   private p = 0;

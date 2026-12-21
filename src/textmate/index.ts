@@ -1,166 +1,93 @@
-// The textmate mode: Opal's rich tokens, labelled with the TextMate scopes VS Code's (and Shiki's)
-// grammars give the same code, and coloured by a TextMate theme (a VS Code / Shiki theme's JSON).
-// Prototype: JavaScript, Python and Go.
+// The rich mode: Opal's tokens labelled with the TextMate scopes Shiki's grammars give the code,
+// coloured by a TextMate theme (a VS Code / Shiki theme's JSON). Languages are Shiki's grammars,
+// compiled to JavaScript (src/textmate/grammars/, run by src/textmate/engine.ts), and for Java,
+// Kotlin, JSON, CSS, YAML and Rust hand-written scanners that give the same scopes faster. A
+// language embedded in another (a Markdown fence, HTML's `<script>`) is always run by its grammar,
+// hand-written scanner or not.
 import type { Element, ElementContent } from "hast";
-import { grammarFor, tokenizerFor } from "../languages";
-import { Emitter, type ScopedToken, type Scoper } from "./emit";
-import { bash } from "./bash";
-import { javascript } from "./javascript";
-import { scanGo } from "./go";
-import { php } from "./php";
-import { scanPython } from "./python";
+import { Emitter, type ScopedToken } from "./emit";
+import { Registry, tokenize } from "./engine";
+import { ALIASES, BUNDLED, GRAMMARS, LANGS } from "./grammars/index";
 import { java } from "./java";
-import { scanCsharp } from "./csharp";
+import { scanCss } from "./css";
+import { scanJson } from "./json";
 import { kotlinScopes } from "./kotlin";
-import { jsx, tsx, typescript } from "./typescript";
-import { json, scanJson } from "./json";
-import { css, scanCss } from "./css";
-import { scanYaml, yaml } from "./yaml";
-import { html, scanHtml } from "./html";
-import { embedded, markdown, scanMarkdown } from "./markdown";
-import { c } from "./c";
-import { cpp } from "./cpp";
 import { scanRust } from "./rust";
-import { scanSwift } from "./swift";
-import { segments, TOKEN } from "./segments";
-import { ruby } from "./ruby";
-import { sql } from "./sql";
+import { scanYaml } from "./yaml";
 import { Theme, type Style, type TextmateTheme } from "./theme";
 
 export { type ScopedToken } from "./emit";
 export { Theme, type Style, type TextmateTheme, type ThemeRule, FontStyle } from "./theme";
 
-/**
- * A scoper that reads the code's text itself, for grammars that are lexical (what a name is follows
- * from the text around it): no rich tokens needed.
- */
-type TextScoper = (code: string, out: Emitter) => void;
-
-/** A scoper that only reads its segments' text, run on the code's text as one segment. */
-const fromText =
-  (scoper: Scoper): TextScoper =>
-  (code, out) =>
-    scoper([{ kind: TOKEN, text: code, type: "", cls: "", outer: "" }], out);
-
-const SCOPERS: Record<string, { root: string; scoper?: Scoper; text?: TextScoper }> = {
-  javascript: { root: "source.js", scoper: javascript },
-  python: { root: "source.python", text: scanPython },
-  go: { root: "source.go", text: scanGo },
-  java: { root: "source.java", text: java },
-  csharp: { root: "source.cs", text: scanCsharp },
-  kotlin: { root: "source.kotlin", text: kotlinScopes },
-  typescript: { root: "source.ts", scoper: typescript },
-  tsx: { root: "source.tsx", scoper: tsx },
-  jsx: { root: "source.js.jsx", scoper: jsx },
-  json: { root: "source.json", scoper: json, text: scanJson },
-  css: { root: "source.css", scoper: css, text: scanCss },
-  yaml: { root: "source.yaml", scoper: yaml, text: scanYaml },
-  markup: { root: "text.html.basic", scoper: html, text: scanHtml },
-  markdown: { root: "text.html.markdown", scoper: markdown, text: scanMarkdown },
-  c: { root: "source.c", scoper: c },
-  cpp: { root: "source.cpp", scoper: cpp },
-  rust: { root: "source.rust", text: scanRust },
-  swift: { root: "source.swift", text: scanSwift },
-  php: { root: "source.php", text: fromText(php) },
-  ruby: { root: "source.ruby", text: fromText(ruby) },
-  bash: { root: "source.shell", text: fromText(bash) },
-  sql: { root: "source.sql", text: fromText(sql) },
+/** The hand-written scanners: the code's text in, its scopes out (exactly the grammar's). */
+const HAND: Record<string, (code: string, out: Emitter) => void> = {
+  java,
+  kotlin: kotlinScopes,
+  json: scanJson,
+  css: scanCss,
+  yaml: scanYaml,
+  rust: scanRust,
 };
 
-/** Fence names (aliases included) to the scoper's language. */
-const NAMES: Record<string, string> = {
-  javascript: "javascript",
-  js: "javascript",
-  python: "python",
-  py: "python",
-  go: "go",
-  java: "java",
-  csharp: "csharp",
-  cs: "csharp",
-  "c#": "csharp",
-  kotlin: "kotlin",
-  kt: "kotlin",
-  kts: "kotlin",
-  typescript: "typescript",
-  ts: "typescript",
-  tsx: "tsx",
-  jsx: "jsx",
-  json: "json",
-  css: "css",
-  yaml: "yaml",
-  yml: "yaml",
-  markup: "markup",
-  html: "markup",
-  markdown: "markdown",
-  md: "markdown",
-  c: "c",
+/** Names Opal knows languages by besides Shiki's (Prism's, Opal's earlier ones). */
+const OTHER_NAMES: Record<string, string> = {
+  markup: "html",
   h: "c",
-  cpp: "cpp",
-  "c++": "cpp",
+  hpp: "cpp",
   cc: "cpp",
   cxx: "cpp",
-  hpp: "cpp",
-  rust: "rust",
-  rs: "rust",
-  swift: "swift",
-  php: "php",
-  ruby: "ruby",
-  rb: "ruby",
-  bash: "bash",
-  sh: "bash",
-  shell: "bash",
-  zsh: "bash",
-  shellscript: "bash",
-  sql: "sql",
 };
 
-/** Languages with TextMate scopes, by any fence name. */
-export function hasScopes(name: string): boolean {
-  return Object.hasOwn(NAMES, name.toLowerCase());
+const PUBLIC = new Set(BUNDLED);
+
+/** The grammar id of a language name (any alias, any case), if Opal has the language. */
+function idOf(name: string): string | undefined {
+  const n = name.toLowerCase();
+  if (PUBLIC.has(n)) return n;
+  if (Object.hasOwn(ALIASES, n)) return ALIASES[n];
+  if (Object.hasOwn(OTHER_NAMES, n)) return OTHER_NAMES[n];
+  return undefined;
 }
+
+/** Languages with TextMate scopes, by any name. */
+export function hasScopes(name: string): boolean {
+  return idOf(name) !== undefined;
+}
+
+// one registry for every language: as in a Shiki highlighter, a grammar's includes of other
+// languages (Markdown's fences) resolve against the languages there
+const registry = new Registry();
+const added = new Set<string>();
+/** A grammar and those it embeds (theirs first), into the registry. */
+function add(id: string): void {
+  if (added.has(id)) return;
+  added.add(id);
+  for (const e of LANGS[id]?.[1] ?? []) add(e);
+  registry.add(GRAMMARS[id]!);
+}
+for (const id of BUNDLED) add(id);
 
 /**
  * A tokenizer that gives TextMate scopes: the code's pieces, each with the scope stack Shiki's
- * grammar would give it. Undefined for languages without scopes.
+ * grammar gives it. Undefined for languages without scopes.
  */
 export function scopeTokenizerFor(name: string): ((text: string) => ScopedToken[]) | undefined {
-  const id = Object.hasOwn(NAMES, name.toLowerCase()) ? NAMES[name.toLowerCase()]! : undefined;
-  if (id === undefined || !grammarFor(id)) return undefined;
-  const { root, scoper, text: scopeText } = SCOPERS[id]!;
-  if (scopeText)
+  const id = idOf(name);
+  if (id === undefined) return undefined;
+  const root = LANGS[id]![0];
+  const hand = Object.hasOwn(HAND, id) ? HAND[id] : undefined;
+  if (hand)
     return (text) => {
       const out = new Emitter(root);
-      scopeText(text, out);
+      hand(text, out);
       return out.tokens;
     };
-  const rich = tokenizerFor(id, { tokens: "rich" })!;
   return (text) => {
     const out = new Emitter(root);
-    scoper!(segments(rich(text)), out);
+    tokenize(registry, root, text, out);
     return out.tokens;
   };
 }
-
-// Markdown's fenced code: the scoper whose root is the grammar the fence embeds, under the stack
-// the Markdown scoper gives (the content's scope instead of the grammar's root).
-const embedders = new Map<string, ((code: string, prefix: string) => ScopedToken[]) | undefined>();
-embedded.scoper = (scope) => {
-  if (embedders.has(scope)) return embedders.get(scope);
-  const id = Object.keys(SCOPERS).find((k) => SCOPERS[k]!.root === scope);
-  const rich =
-    id !== undefined && grammarFor(id) ? tokenizerFor(id, { tokens: "rich" }) : undefined;
-  const run = rich
-    ? (code: string, prefix: string) => {
-        const out = new Emitter(prefix);
-        const { scoper, text: scan } = SCOPERS[id!]!;
-        if (scan) scan(code, out);
-        else scoper!(segments(rich(code)), out);
-        return out.tokens;
-      }
-    : undefined;
-  embedders.set(scope, run);
-  return run;
-};
 
 /** A themed token: content, colour and font style (vscode-textmate's bits). */
 export interface ThemedToken extends Style {

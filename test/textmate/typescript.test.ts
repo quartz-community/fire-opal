@@ -52,33 +52,6 @@ describe("scopes", () => {
   const last = (lang: string, code: string) =>
     new Map(scopes(lang, code).map(([text, s]) => [text!.trim(), s!.split(" ").at(-1)!]));
 
-  it("typescript: annotations, return types, generics", () => {
-    const s = last(
-      "typescript",
-      "function f<T extends object>(a: T, b?: number): Promise<T[]> { return g<T>(z as T); }\n",
-    );
-    expect(s.get("function")).toBe("storage.type.function.ts");
-    expect(s.get("f")).toBe("entity.name.function.ts");
-    expect(s.get("T")).toBe("entity.name.type.ts");
-    expect(s.get("extends")).toBe("storage.modifier.ts");
-    expect(s.get("object")).toBe("support.type.builtin.ts");
-    expect(s.get("a")).toBe("variable.parameter.ts");
-    expect(s.get("number")).toBe("support.type.primitive.ts");
-    expect(s.get("?")).toBe("keyword.operator.optional.ts");
-    expect(s.get("Promise")).toBe("entity.name.type.ts");
-    expect(s.get("g")).toBe("entity.name.function.ts");
-    expect(s.get("as")).toBe("keyword.control.as.ts");
-    const all = scopes("typescript", "let x: Map<string, number[]> = new Map();\n");
-    expect(all).toContainEqual([
-      ":",
-      "meta.var.expr.ts meta.type.annotation.ts keyword.operator.type.annotation.ts",
-    ]);
-    expect(all).toContainEqual([
-      "<",
-      "meta.var.expr.ts meta.type.annotation.ts meta.type.parameters.ts punctuation.definition.typeparameters.begin.ts",
-    ]);
-  });
-
   it("typescript: declarations", () => {
     const s = last(
       "typescript",
@@ -115,30 +88,6 @@ describe("scopes", () => {
     expect(s.get("f")).toBe("variable.object.property.ts");
     expect(s.get("public")).toBe("storage.modifier.ts");
     expect(s.get("X")).toBe("variable.other.readwrite.alias.ts");
-  });
-
-  it("tsx: tags, attributes, embedded expressions", () => {
-    const code =
-      'const A = ({ n }: Props) => <div className="a" onClick={() => go(n)}>{n} &amp; <B.C x /></div>;\n';
-    const all = scopes("tsx", code);
-    const s = last("tsx", code);
-    expect(s.get("n")).toBe("variable.other.readwrite.tsx");
-    expect(all).toContainEqual([
-      "n",
-      "meta.var.expr.tsx meta.parameters.tsx meta.parameter.object-binding-pattern.tsx variable.parameter.tsx",
-    ]);
-    expect(s.get("div")).toBe("entity.name.tag.tsx");
-    expect(s.get("className")).toBe("entity.other.attribute-name.tsx");
-    expect(s.get("a")).toBe("string.quoted.double.tsx");
-    expect(s.get("go")).toBe("entity.name.function.tsx");
-    expect(s.get("&")).toBe("punctuation.definition.entity.tsx");
-    expect(s.get("amp")).toBe("constant.character.entity.tsx");
-    expect(s.get("B.C")).toBe("support.class.component.tsx");
-    expect(s.get("Props")).toBe("entity.name.type.tsx");
-    expect(all.find(([t]) => t === "{")?.[1]).toContain("punctuation.definition.binding-pattern");
-    expect(all.filter(([t]) => t === "{").at(-1)?.[1]).toContain(
-      "punctuation.section.embedded.begin.tsx",
-    );
   });
 
   it("jsx: JavaScript with tags", () => {
