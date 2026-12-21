@@ -60,15 +60,6 @@
   "bytes": 20724,
   "gzip": 3625
  },
- "ada": {
-  "scope": "source.ada",
-  "display": "Ada",
-  "bundled": true,
-  "rules": 324,
-  "regexes": 201,
-  "bytes": 73299,
-  "gzip": 8570
- },
  "asciidoc": {
   "scope": "text.asciidoc",
   "display": "AsciiDoc",
@@ -226,15 +217,6 @@
   "regexes": 125,
   "bytes": 110669,
   "gzip": 13154
- },
- "ahk2": {
-  "scope": "source.ahk2",
-  "display": "AutoHotkey2",
-  "bundled": true,
-  "rules": 253,
-  "regexes": 194,
-  "bytes": 87605,
-  "gzip": 14944
  },
  "al": {
   "scope": "source.al",
@@ -1048,21 +1030,6 @@
   "bytes": 9494,
   "gzip": 1681
  },
- "glsl": {
-  "scope": "source.glsl",
-  "display": "GLSL",
-  "embedded": [
-   "c"
-  ],
-  "includes": [
-   "source.c"
-  ],
-  "bundled": true,
-  "rules": 8,
-  "regexes": 7,
-  "bytes": 7333,
-  "gzip": 1884
- },
  "cpp-macro": {
   "scope": "source.cpp.embedded.macro",
   "embedded": [
@@ -1229,15 +1196,6 @@
   "regexes": 80,
   "bytes": 23489,
   "gzip": 3566
- },
- "dax": {
-  "scope": "source.dax",
-  "display": "DAX",
-  "bundled": true,
-  "rules": 24,
-  "regexes": 21,
-  "bytes": 8671,
-  "gzip": 2865
  },
  "desktop": {
   "scope": "source.desktop",
@@ -2101,15 +2059,6 @@
   "regexes": 19,
   "bytes": 8831,
   "gzip": 2150
- },
- "gnuplot": {
-  "scope": "source.gnuplot",
-  "display": "Gnuplot",
-  "bundled": true,
-  "rules": 96,
-  "regexes": 82,
-  "bytes": 29490,
-  "gzip": 4913
  },
  "groovy": {
   "scope": "source.groovy",
@@ -3180,21 +3129,6 @@
   "bytes": 9262,
   "gzip": 1818
  },
- "nginx": {
-  "scope": "source.nginx",
-  "display": "Nginx",
-  "embedded": [
-   "lua"
-  ],
-  "includes": [
-   "source.lua"
-  ],
-  "bundled": true,
-  "rules": 106,
-  "regexes": 102,
-  "bytes": 50166,
-  "gzip": 6406
- },
  "nim": {
   "scope": "source.nim",
   "display": "Nim",
@@ -3398,118 +3332,6 @@
   "bytes": 1957,
   "gzip": 641
  },
- "org": {
-  "scope": "source.org",
-  "display": "Org Markup",
-  "embedded": [
-   "javascript",
-   "typescript",
-   "tsx",
-   "java",
-   "python",
-   "regexp",
-   "css",
-   "lua",
-   "ini",
-   "make",
-   "perl",
-   "r",
-   "ruby",
-   "php",
-   "sql",
-   "vb",
-   "clojure",
-   "coffee",
-   "c",
-   "cpp",
-   "objective-c",
-   "diff",
-   "docker",
-   "go",
-   "groovy",
-   "less",
-   "scss",
-   "raku",
-   "rust",
-   "scala",
-   "shellscript",
-   "csharp",
-   "dart",
-   "nim",
-   "elixir",
-   "erlang",
-   "ocaml",
-   "zig",
-   "yaml",
-   "json",
-   "xml",
-   "xsl",
-   "markdown",
-   "html",
-   "git-commit",
-   "git-rebase",
-   "latex"
-  ],
-  "includes": [
-   "source.asp.vb.net",
-   "source.c",
-   "source.clojure",
-   "source.coffee",
-   "source.cpp",
-   "source.cs",
-   "source.css",
-   "source.css.less",
-   "source.css.scss",
-   "source.dart",
-   "source.diff",
-   "source.dockerfile",
-   "source.dosbatch",
-   "source.elixir",
-   "source.erlang",
-   "source.fs",
-   "source.go",
-   "source.groovy",
-   "source.ini",
-   "source.java",
-   "source.js",
-   "source.js.regexp",
-   "source.json",
-   "source.lisp",
-   "source.lua",
-   "source.makefile",
-   "source.nim",
-   "source.objc",
-   "source.ocaml",
-   "source.perl",
-   "source.perl.6",
-   "source.php",
-   "source.pug",
-   "source.python",
-   "source.r",
-   "source.regexp.python",
-   "source.ruby",
-   "source.rust",
-   "source.scala",
-   "source.shell",
-   "source.sql",
-   "source.ts",
-   "source.tsx",
-   "source.yaml",
-   "source.zig",
-   "text.git-commit",
-   "text.git-rebase",
-   "text.html.basic",
-   "text.html.markdown",
-   "text.tex.latex",
-   "text.xml",
-   "text.xml.xsl"
-  ],
-  "bundled": true,
-  "rules": 144,
-  "regexes": 77,
-  "bytes": 47796,
-  "gzip": 4235
- },
  "pascal": {
   "scope": "source.pascal",
   "display": "Pascal",
@@ -3670,15 +3492,6 @@
   "regexes": 31,
   "bytes": 31285,
   "gzip": 12140
- },
- "racket": {
-  "scope": "source.racket",
-  "display": "Racket",
-  "bundled": true,
-  "rules": 146,
-  "regexes": 68,
-  "bytes": 99416,
-  "gzip": 16077
  },
  "razor": {
   "scope": "text.aspnetcorerazor",
@@ -4128,15 +3941,6 @@
   "bytes": 5450,
   "gzip": 1218
  },
- "tcl": {
-  "scope": "source.tcl",
-  "display": "Tcl",
-  "bundled": true,
-  "rules": 26,
-  "regexes": 33,
-  "bytes": 8456,
-  "gzip": 2104
- },
  "templ": {
   "scope": "source.templ",
   "display": "Templ",
@@ -4381,15 +4185,6 @@
   "regexes": 448,
   "bytes": 183259,
   "gzip": 13730
- },
- "v": {
-  "scope": "source.v",
-  "display": "V",
-  "bundled": true,
-  "rules": 122,
-  "regexes": 79,
-  "bytes": 26673,
-  "gzip": 4616
  },
  "vala": {
   "scope": "source.vala",
@@ -4721,5 +4516,160 @@
   "regexes": 21,
   "bytes": 8519,
   "gzip": 1942
+ },
+ "ada": {
+  "scope": "source.ada",
+  "display": "Ada",
+  "bundled": true,
+  "source": "opal",
+  "rules": 115,
+  "regexes": 67,
+  "bytes": 48314,
+  "gzip": 4386
+ },
+ "ahk2": {
+  "scope": "source.ahk2",
+  "display": "AutoHotkey2",
+  "bundled": true,
+  "source": "opal",
+  "rules": 101,
+  "regexes": 80,
+  "bytes": 53985,
+  "gzip": 9878
+ },
+ "glsl": {
+  "scope": "source.glsl",
+  "display": "GLSL",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 96,
+  "regexes": 68,
+  "bytes": 46721,
+  "gzip": 9483
+ },
+ "dax": {
+  "scope": "source.dax",
+  "display": "DAX",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 57,
+  "regexes": 54,
+  "bytes": 26573,
+  "gzip": 5978
+ },
+ "gnuplot": {
+  "scope": "source.gnuplot",
+  "display": "Gnuplot",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 29,
+  "regexes": 28,
+  "bytes": 13101,
+  "gzip": 3047
+ },
+ "nginx": {
+  "scope": "source.nginx",
+  "display": "Nginx",
+  "embedded": [
+   "lua"
+  ],
+  "includes": [
+   "source.lua"
+  ],
+  "bundled": true,
+  "source": "opal",
+  "rules": 44,
+  "regexes": 35,
+  "bytes": 18381,
+  "gzip": 3318
+ },
+ "org": {
+  "scope": "source.org",
+  "display": "Org Markup",
+  "embedded": [
+   "c",
+   "cpp",
+   "css",
+   "go",
+   "java",
+   "javascript",
+   "json",
+   "julia",
+   "lean",
+   "perl",
+   "python",
+   "r",
+   "ruby",
+   "rust",
+   "shellscript",
+   "sql",
+   "typescript",
+   "yaml",
+   "html",
+   "markdown",
+   "latex",
+   "xml"
+  ],
+  "includes": [
+   "source.c",
+   "source.cpp",
+   "source.css",
+   "source.go",
+   "source.java",
+   "source.js",
+   "source.json",
+   "source.julia",
+   "source.lean4",
+   "source.lisp",
+   "source.perl",
+   "source.python",
+   "source.r",
+   "source.ruby",
+   "source.rust",
+   "source.shell",
+   "source.sql",
+   "source.ts",
+   "source.yaml",
+   "text.html.basic",
+   "text.html.markdown",
+   "text.tex.latex",
+   "text.xml"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "rules": 199,
+  "regexes": 168,
+  "bytes": 72402,
+  "gzip": 7510
+ },
+ "racket": {
+  "scope": "source.racket",
+  "display": "Racket",
+  "bundled": true,
+  "source": "opal",
+  "rules": 92,
+  "regexes": 68,
+  "bytes": 43183,
+  "gzip": 8064
+ },
+ "tcl": {
+  "scope": "source.tcl",
+  "display": "Tcl",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 24,
+  "regexes": 31,
+  "bytes": 7881,
+  "gzip": 1955
+ },
+ "v": {
+  "scope": "source.v",
+  "display": "V",
+  "bundled": true,
+  "source": "vendor",
+  "rules": 113,
+  "regexes": 79,
+  "bytes": 25494,
+  "gzip": 4527
  }
 }

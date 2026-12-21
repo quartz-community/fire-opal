@@ -5,6 +5,8 @@
 // copyright lines are only those that text has).
 //   tsx scripts/textmate/grammar-licenses.ts <unpacked tm-grammars package directory>
 //   (npm pack tm-grammars@<version Shiki's @shikijs/langs was built from>, e.g. 1.33.0 for 4.7.0)
+// Then run scripts/textmate/gen-local.ts: it merges the local grammars' licences in (and leaves
+// out the Shiki grammars Opal doesn't ship).
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";

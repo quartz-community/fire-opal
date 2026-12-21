@@ -1,216 +1,184 @@
-// Dev-only: compiles Opal's own TextMate grammars (src/textmate/grammars-src/<name>.tmLanguage.json,
-// MIT, written for Opal: see src/textmate/grammars-src/licenses.json) into
-// src/textmate/grammars/<name>.ts for the engine, as scripts/textmate/gen-grammar.ts does for
-// Shiki's (the same module format; this file has a copy of its compile step), and updates their
-// entries in src/textmate/grammars/manifest.json. Run it after gen-grammar.ts, which writes Shiki's
-// grammar of the same name.
-//   tsx scripts/textmate/gen-local.ts [name …]     (default: every grammar in grammars-src)
+// Dev-only: compiles the grammars Opal ships that aren't Shiki's into src/textmate/grammars/<id>.ts
+// (the same modules scripts/textmate/gen-grammar.ts writes from Shiki's grammars; the compilation is
+// scripts/textmate/compile.ts), updates their entries in src/textmate/grammars/manifest.json, the
+// merged src/textmate/grammars/licenses.json and LICENSE-THIRD-PARTY.md (scripts/textmate/licenses.ts),
+// and the catalogue (scripts/textmate/catalog.ts). A local grammar replaces Shiki's of the same id:
+// gen-grammar.ts skips it.
+//
+// Input (one directory per origin; the file name is Opal's id for the language, the grammar's own
+// `name` is ignored and its `scopeName` used as it is):
+//   src/textmate/grammars-src/<id>.tmLanguage.json     Opal's own grammars (MIT, written for Opal)
+//   src/textmate/grammars-vendor/<id>.tmLanguage.json  third-party grammars under permissive
+//                                                      licences, as upstream has them (plist / YAML /
+//                                                      CSON converted to JSON, nothing else changed)
+// Each directory has a licenses.json: { "<id>": record }, a record being
+//   { "license": SPDX id, "copyright": [the licence's copyright lines, as written],
+//     "repository": URL, "source": URL of the file (at the commit, for vendored ones),
+//     "commit"?: full SHA, "licenseUrl"?: URL of the licence file at the commit,
+//     "licenseText"?: path (from the repository root) of the licence's full text when it isn't a
+//     standard one (a vendored LICENSE as upstream has it), "notes"?: string, "basedOn"?: [what an
+//     own grammar was written from],
+//     "display"?: the language's name, "aliases"?: [other names] }
+// (display and aliases default to Shiki's for that id, if it has one).
+//
+// Manifest fields of a local grammar: scope, display, aliases, embedded (the ids of the grammars it
+// includes, loaded with it), includes (their scopes), bundled: true, source: "opal" | "vendor",
+// rules, regexes, bytes, gzip (untranslated: regexes that couldn't be translated).
+//   tsx scripts/textmate/gen-local.ts [id …]     (default: every local grammar)
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
-import { gzipSync } from "node:zlib";
-import { translate } from "./onig-to-js";
+import { pathToFileURL } from "node:url";
+import { writeCatalog } from "./catalog";
+import { compileGrammar, exportsOf, grammarModule, sizes } from "./compile";
+import { writeLicenses } from "./licenses";
 
-const SRC = path.join(import.meta.dirname, "../../src/textmate/grammars-src");
-const OUT = path.join(import.meta.dirname, "../../src/textmate/grammars");
+const root = path.join(import.meta.dirname, "../..");
+const OUT = path.join(root, "src/textmate/grammars");
+/** The local grammars' directories, by the manifest's `source`. */
+export const LOCAL_DIRS = {
+  opal: path.join(root, "src/textmate/grammars-src"),
+  vendor: path.join(root, "src/textmate/grammars-vendor"),
+} as const;
 
-type Cap = [number, string, string, number];
-type Ref = number | string;
+/**
+ * Shiki's grammars Opal never ships: GPL (ada, gnuplot, nginx, org, racket, v, ahk2) or without a
+ * licence (dax, glsl, tcl). Each has a local replacement.
+ */
+export const EXCLUDED = [
+  "ada",
+  "gnuplot",
+  "nginx",
+  "org",
+  "racket",
+  "v",
+  "ahk2",
+  "dax",
+  "glsl",
+  "tcl",
+];
 
-/** A grammar's rules and regexes in the engine's format (gen-grammar.ts's compileGrammar). */
-function compileGrammar(g: any): { data: any; deps: string[]; failures: string[] } {
-  const out: { rules: any[]; regexes: any[] } = { rules: [], regexes: [] };
-  const ids = new Map<any, number>();
-  const regexIds = new Map<string, number>();
-  const deps = new Set<string>();
-  const failures: string[] = [];
-
-  function regex(src: string, keep: Set<number>, endOf?: Map<number, number>) {
-    let t;
-    try {
-      t = translate(src, keep, endOf);
-    } catch (e) {
-      failures.push(`${(e as Error).message} :: ${src}`);
-      t = translate("(?!)", new Set());
-    }
-    const row = [
-      t.kw ? "" : t.src,
-      t.flags,
-      t.first,
-      t.firstAtStart,
-      t.ws,
-      t.prev,
-      t.req,
-      t.lit ?? "",
-      t.second,
-      t.kw ? JSON.stringify(t.kw) : "",
-    ];
-    while (row.length > 2 && row[row.length - 1] === "") row.pop();
-    const key = JSON.stringify(row);
-    let id = regexIds.get(key);
-    if (id === undefined) {
-      id = out.regexes.length;
-      out.regexes.push(row);
-      regexIds.set(key, id);
-    }
-    return { id, groups: t.groups };
-  }
-
-  function keepOf(caps: any, ...names: Array<string | undefined>): Set<number> {
-    const k = new Set<number>();
-    for (const [key, v] of Object.entries<any>(caps ?? {})) {
-      if (/^\d+$/.test(key)) k.add(Number(key));
-      names.push(v?.name, v?.contentName);
-    }
-    for (const n of names)
-      if (n) for (const m of n.matchAll(/\$(\d+)|\$\{(\d+):/g)) k.add(Number(m[1] ?? m[2]));
-    return k;
-  }
-  const renameGroups = (name: string | undefined, map: Map<number, number>) =>
-    (name ?? "").replace(/\$(\d+)|\$\{(\d+):/g, (_all, a, b) => {
-      const n = Number(a ?? b);
-      const js = n === 0 ? 0 : map.get(n);
-      if (js === undefined) return a !== undefined ? "$99" : "${99:";
-      return a !== undefined ? "$" + js : "${" + js + ":";
-    });
-
-  function captures(c: any, map: Map<number, number>, repo: any): Cap[] | 0 {
-    if (!c) return 0;
-    const res: Cap[] = [];
-    for (const [k, v] of Object.entries<any>(c)) {
-      if (!/^\d+$/.test(k) || !v) continue;
-      const n = Number(k);
-      const js = n === 0 ? 0 : map.get(n);
-      if (js === undefined) continue;
-      const pats = v.patterns ? ruleId(v, repo) : -1;
-      if (!v.name && !v.contentName && pats < 0) continue;
-      res.push([js, renameGroups(v.name, map), renameGroups(v.contentName, map), pats]);
-    }
-    res.sort((a, b) => a[0] - b[0]);
-    return res.length ? res : 0;
-  }
-
-  function ref(inc: string, repo: any): Ref {
-    if (inc === "$self") return 0;
-    if (inc === "$base") return "$base";
-    if (inc.startsWith("#")) {
-      const r = repo[inc.slice(1)];
-      if (!r) failures.push(`missing rule ${inc}`);
-      return r ? ruleId(r, repo) : -1;
-    }
-    const hash = inc.indexOf("#");
-    const scope = hash < 0 ? inc : inc.slice(0, hash);
-    if (scope === g.scopeName) {
-      if (hash < 0) return 0;
-      const r = g.repository?.[inc.slice(hash + 1)];
-      return r ? ruleId(r, g.repository) : -1;
-    }
-    deps.add(scope);
-    return inc;
-  }
-
-  function patterns(list: any[] | undefined, repo: any): Ref[] {
-    return (list ?? []).map((p) => (p.include ? ref(p.include, repo) : ruleId(p, repo)));
-  }
-
-  function ruleId(desc: any, repo: any): number {
-    let id = ids.get(desc);
-    if (id !== undefined) return id;
-    id = out.rules.length;
-    ids.set(desc, id);
-    out.rules.push(null);
-    if (desc.repository) repo = { ...repo, ...desc.repository };
-    if (desc.match) {
-      const re = regex(desc.match, keepOf(desc.captures, desc.name));
-      out.rules[id] = [
-        0,
-        re.id,
-        renameGroups(desc.name, re.groups),
-        captures(desc.captures, re.groups, repo),
-      ];
-    } else if (desc.begin === undefined) {
-      let pats = desc.patterns;
-      if (pats === undefined && desc.include) pats = [{ include: desc.include }];
-      out.rules[id] = [3, patterns(pats, repo)];
-    } else {
-      const isWhile = !!desc.while;
-      const tail: string = isWhile ? desc.while : desc.end || "￿";
-      const beginCaps = desc.beginCaptures || desc.captures;
-      const tailCaps = (isWhile ? desc.whileCaptures : desc.endCaptures) || desc.captures;
-      const keep = keepOf(beginCaps, desc.name, desc.contentName);
-      for (const m of tail.matchAll(/\\(\d+)/g)) keep.add(Number(m[1]));
-      const begin = regex(desc.begin, keep);
-      const beginMap = new Map(begin.groups);
-      beginMap.set(0, 0);
-      const end = regex(tail, keepOf(tailCaps), /\\\d/.test(tail) ? beginMap : undefined);
-      const row: any[] = [
-        isWhile ? 2 : 1,
-        begin.id,
-        renameGroups(desc.name, begin.groups),
-        captures(beginCaps, begin.groups, repo),
-        end.id,
-        captures(tailCaps, end.groups, repo),
-        patterns(desc.patterns, repo),
-        renameGroups(desc.contentName, begin.groups),
-        !isWhile && desc.applyEndPatternLast ? 1 : 0,
-      ];
-      while (row.length > 7 && !row[row.length - 1]) row.pop();
-      out.rules[id] = row;
-    }
-    return id;
-  }
-
-  const repository = g.repository ?? {};
-  ruleId(g, repository);
-  const data: any = { name: g.name, scope: g.scopeName };
-  if (g.embeddedLangs?.length) data.embedded = g.embeddedLangs;
-  data.rules = out.rules;
-  data.regexes = out.regexes;
-  return { data, deps: [...deps].sort(), failures };
+export interface LocalGrammar {
+  id: string;
+  origin: keyof typeof LOCAL_DIRS;
+  file: string;
+  grammar: any;
+  record: any;
 }
 
-const rawJson = (json: string) =>
-  json.replace(
-    /[^\x20-\x7e]|`|\$(?=\{)/g,
-    (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"),
+/** Every local grammar, by id (an id in both directories is an error). */
+export function localGrammars(): Map<string, LocalGrammar> {
+  const out = new Map<string, LocalGrammar>();
+  for (const [origin, dir] of Object.entries(LOCAL_DIRS) as Array<
+    [LocalGrammar["origin"], string]
+  >) {
+    if (!fs.existsSync(dir)) continue;
+    const records = readRecords(dir);
+    for (const f of fs.readdirSync(dir).sort()) {
+      if (!f.endsWith(".tmLanguage.json")) continue;
+      const id = f.slice(0, -".tmLanguage.json".length);
+      if (out.has(id)) throw new Error(`${id}: in both ${out.get(id)!.file} and ${dir}`);
+      if (!records[id]) throw new Error(`${id}: no record in ${dir}/licenses.json`);
+      const file = path.join(dir, f);
+      out.set(id, {
+        id,
+        origin,
+        file,
+        grammar: JSON.parse(fs.readFileSync(file, "utf8")),
+        record: records[id],
+      });
+    }
+  }
+  return out;
+}
+
+export function readRecords(dir: string): Record<string, any> {
+  const file = path.join(dir, "licenses.json");
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
+  const only = process.argv.slice(2);
+  const local = localGrammars();
+  const manifestFile = path.join(OUT, "manifest.json");
+  const manifest: Record<string, any> = JSON.parse(fs.readFileSync(manifestFile, "utf8"));
+  // Shiki's display names and aliases (for local grammars of the same id)
+  const require = createRequire(import.meta.url);
+  const shikiDir = path.dirname(require.resolve("shiki/package.json"));
+  const { bundledLanguagesInfo } = await import(
+    pathToFileURL(path.join(shikiDir, "dist/index.mjs")).href
   );
+  const info = new Map<string, any>(bundledLanguagesInfo.map((l: any) => [l.id, l]));
+  // repository rules other grammars include: Shiki's grammars' includes of these count too
+  const langsDir = path.resolve(
+    path.dirname(
+      createRequire(path.join(shikiDir, "package.json")).resolve("@shikijs/langs/python"),
+    ),
+    "..",
+  );
+  const shikiGrammars: any[] = [];
+  for (const f of fs.readdirSync(path.join(langsDir, "dist")))
+    if (f.endsWith(".mjs") && f !== "index.mjs")
+      shikiGrammars.push(
+        ...(await import(pathToFileURL(path.join(langsDir, "dist", f)).href)).default,
+      );
+  const exported = exportsOf([...shikiGrammars, ...[...local.values()].map((l) => l.grammar)]);
+  // scopes to ids, for the grammars a local one includes
+  const idOfScope = new Map<string, string>();
+  for (const [id, m] of Object.entries<any>(manifest))
+    if (!idOfScope.has(m.scope)) idOfScope.set(m.scope, id);
+  for (const l of local.values()) idOfScope.set(l.grammar.scopeName, l.id);
 
-const names = process.argv.slice(2);
-const all = fs
-  .readdirSync(SRC)
-  .filter((f) => f.endsWith(".tmLanguage.json"))
-  .map((f) => f.slice(0, -".tmLanguage.json".length))
-  .sort();
-const manifestFile = path.join(OUT, "manifest.json");
-const manifest: Record<string, any> = JSON.parse(fs.readFileSync(manifestFile, "utf8"));
-let failed = 0;
-for (const name of names.length ? names : all) {
-  const g = JSON.parse(fs.readFileSync(path.join(SRC, name + ".tmLanguage.json"), "utf8"));
-  const { data, deps, failures } = compileGrammar(g);
-  for (const f of failures) console.log(`${name}: ${f.slice(0, 300)}`);
-  failed += failures.length;
-  const src =
-    `// Generated by scripts/textmate/gen-local.ts from Opal's own ${name} grammar ` +
-    `(src/textmate/grammars-src/${name}.tmLanguage.json, MIT): do not edit.\n` +
-    `// ${g.scopeName}: ${data.rules.length} rules, ${data.regexes.length} regexes.\n` +
-    `import type { GrammarData } from "../engine";\n\n` +
-    `const grammar: GrammarData = JSON.parse(String.raw\`${rawJson(JSON.stringify(data))}\`);\nexport default grammar;\n`;
-  fs.writeFileSync(path.join(OUT, name + ".ts"), src);
-  const prev = manifest[name] ?? {};
-  manifest[name] = {
-    scope: g.scopeName,
-    ...(prev.display ? { display: prev.display } : {}),
-    ...(prev.aliases ? { aliases: prev.aliases } : {}),
-    ...(g.embeddedLangs?.length ? { embedded: g.embeddedLangs } : {}),
-    ...(deps.length ? { includes: deps } : {}),
-    bundled: prev.bundled ?? true,
-    own: true,
-    rules: data.rules.length,
-    regexes: data.regexes.length,
-    bytes: src.length,
-    gzip: gzipSync(src).length,
-    ...(failures.length ? { untranslated: failures.length } : {}),
-  };
-  console.log(`${name}: ${data.rules.length} rules, ${data.regexes.length} regexes`);
+  let failed = 0;
+  for (const l of local.values()) {
+    if (only.length && !only.includes(l.id)) continue;
+    const g = { ...l.grammar, name: l.id };
+    const { data, deps, failures } = compileGrammar(g, exported);
+    for (const f of failures) console.log(`  ${l.id}: ${f.slice(0, 300)}`);
+    failed += failures.length;
+    const embedded: string[] = [];
+    for (const scope of deps) {
+      const id = idOfScope.get(scope);
+      if (id === undefined)
+        console.log(`  ${l.id}: includes ${scope}, which Opal has no grammar for`);
+      else if (id !== l.id && !embedded.includes(id)) embedded.push(id);
+    }
+    if (embedded.length) data.embedded = embedded;
+    const rel = path.relative(root, l.file);
+    const src = grammarModule(
+      l.origin === "opal"
+        ? `Generated by scripts/textmate/gen-local.ts from Opal's own ${l.id} grammar (${rel}, MIT)`
+        : `Generated by scripts/textmate/gen-local.ts from ${rel} (${l.record.repository}, ${l.record.license})`,
+      g.scopeName,
+      data,
+    );
+    fs.writeFileSync(path.join(OUT, l.id + ".ts"), src);
+    const prev = manifest[l.id] ?? {};
+    const display = l.record.display ?? info.get(l.id)?.name ?? prev.display;
+    const aliases = l.record.aliases ?? info.get(l.id)?.aliases ?? prev.aliases;
+    manifest[l.id] = {
+      scope: g.scopeName,
+      ...(display ? { display } : {}),
+      ...(aliases?.length ? { aliases } : {}),
+      ...(embedded.length ? { embedded } : {}),
+      ...(deps.length ? { includes: deps } : {}),
+      bundled: true,
+      source: l.origin,
+      rules: data.rules.length,
+      regexes: data.regexes.length,
+      ...sizes(src),
+      ...(failures.length ? { untranslated: failures.length } : {}),
+    };
+    console.log(`${l.id}: ${data.rules.length} rules, ${data.regexes.length} regexes`);
+  }
+  // a local grammar that's gone: its entry goes too
+  for (const [id, m] of Object.entries<any>(manifest))
+    if ((m.source === "opal" || m.source === "vendor") && !local.has(id)) {
+      delete manifest[id];
+      fs.rmSync(path.join(OUT, id + ".ts"), { force: true });
+    }
+  fs.writeFileSync(manifestFile, JSON.stringify(manifest, null, 1) + "\n");
+  writeCatalog();
+  writeLicenses(local);
+  if (failed) process.exitCode = 1;
 }
-fs.writeFileSync(manifestFile, JSON.stringify(manifest, null, 1) + "\n");
-if (failed) process.exitCode = 1;

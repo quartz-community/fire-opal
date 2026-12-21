@@ -542,7 +542,8 @@ const theme = (
 const list = names.length
   ? names
   : Object.keys(manifest)
-      .filter((n) => manifest[n].bundled)
+      // (not Opal's own or vendored grammars: they aren't Shiki's)
+      .filter((n) => manifest[n].bundled && !manifest[n].source)
       .sort();
 
 interface Row {

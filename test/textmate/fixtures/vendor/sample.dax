@@ -1,0 +1,7 @@
+// total sales
+Total Sales = SUM ( Sales[Amount] )
+Sales LY =
+VAR LastYear = SAMEPERIODLASTYEAR ( 'Date'[Date] )
+RETURN
+    CALCULATE ( [Total Sales], LastYear, Sales[Region] = "West" ) /* filtered */
+EVALUATE FILTER ( Product, Product[Price] > 10.5 )

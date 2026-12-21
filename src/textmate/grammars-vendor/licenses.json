@@ -1,0 +1,72 @@
+{
+  "dax": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2026 Andrew Johnson"
+    ],
+    "repository": "https://github.com/andrjohns/dax-grammar",
+    "source": "https://github.com/andrjohns/dax-grammar/blob/3ff765295c346a983ec1f49212470e590854834d/syntaxes/dax.tmLanguage.json",
+    "commit": "3ff765295c346a983ec1f49212470e590854834d",
+    "licenseUrl": "https://github.com/andrjohns/dax-grammar/blob/3ff765295c346a983ec1f49212470e590854834d/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/dax.LICENSE",
+    "notes": "Replaces Shiki's DAX grammar (huyza/dax-language, no licence). GitHub Linguist uses this grammar."
+  },
+  "glsl": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2021 GeForceLegend"
+    ],
+    "repository": "https://github.com/GeForceLegend/vscode-glsl",
+    "source": "https://github.com/GeForceLegend/vscode-glsl/blob/16e454760bc76cdc5858ee9083f17d9ed23c351e/syntaxes/glsl.tmLanguage.json",
+    "commit": "16e454760bc76cdc5858ee9083f17d9ed23c351e",
+    "licenseUrl": "https://github.com/GeForceLegend/vscode-glsl/blob/16e454760bc76cdc5858ee9083f17d9ed23c351e/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/glsl.LICENSE",
+    "notes": "Replaces Shiki's GLSL grammar (polym0rph/GLSL.tmbundle, no licence). Its README credits expressions from euler0/sublime-glsl (Unlicense)."
+  },
+  "gnuplot": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright 2008 Matt Foster"
+    ],
+    "repository": "https://github.com/mattfoster/gnuplot-tmbundle",
+    "source": "https://github.com/mattfoster/gnuplot-tmbundle/blob/1950830563977a831eb127e4f92307dbf43830cb/Syntaxes/gnuplot.tmLanguage",
+    "commit": "1950830563977a831eb127e4f92307dbf43830cb",
+    "licenseUrl": "https://github.com/mattfoster/gnuplot-tmbundle/blob/1950830563977a831eb127e4f92307dbf43830cb/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/gnuplot.LICENSE",
+    "notes": "Converted from the plist to JSON. Replaces Shiki's gnuplot grammar (MarioSchwalbe/vscode-gnuplot, GPL-3.0). GitHub Linguist uses this grammar."
+  },
+  "org": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2024 John Kitchin"
+    ],
+    "repository": "https://github.com/jkitchin/scimax_vscode",
+    "source": "https://github.com/jkitchin/scimax_vscode/blob/01f1568103afc7b221b24ae0fca209d12e9fed04/syntaxes/org.tmLanguage.json",
+    "commit": "01f1568103afc7b221b24ae0fca209d12e9fed04",
+    "licenseUrl": "https://github.com/jkitchin/scimax_vscode/blob/01f1568103afc7b221b24ae0fca209d12e9fed04/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/org.LICENSE",
+    "notes": "Replaces Shiki's Org grammar (vscode-org-mode/vscode-org-mode, GPL-3.0)."
+  },
+  "tcl": {
+    "license": "LicenseRef-TextMate-bundle-grant",
+    "copyright": [],
+    "repository": "https://github.com/textmate/tcl.tmbundle",
+    "source": "https://github.com/textmate/tcl.tmbundle/blob/f06f80144c01ff1e3836cef21cbac62f8e1c5df6/Syntaxes/Tcl.plist",
+    "commit": "f06f80144c01ff1e3836cef21cbac62f8e1c5df6",
+    "licenseUrl": "https://github.com/textmate/tcl.tmbundle/blob/f06f80144c01ff1e3836cef21cbac62f8e1c5df6/README.mdown",
+    "licenseText": "src/textmate/grammars-vendor/licenses/tcl.LICENSE",
+    "notes": "Converted from the plist to JSON. The TextMate bundles' grant (README.mdown, # License): \"Permission to copy, use, modify, sell and distribute this software is granted. This software is provided \\\"as is\\\" without express or implied warranty, and with no claim as to its suitability for any purpose.\" Replaces Shiki's Tcl grammar (sleutho/tcl, no licence), which derives from this one."
+  },
+  "v": {
+    "license": "MIT",
+    "copyright": [
+      "Copyright (c) 2019 0x9ef"
+    ],
+    "repository": "https://github.com/vlang/vscode-vlang",
+    "source": "https://github.com/vlang/vscode-vlang/blob/cd91c608ea6852ec2f258a3552d27d65f665f470/syntaxes/v.tmLanguage.json",
+    "commit": "cd91c608ea6852ec2f258a3552d27d65f665f470",
+    "licenseUrl": "https://github.com/vlang/vscode-vlang/blob/cd91c608ea6852ec2f258a3552d27d65f665f470/LICENSE",
+    "licenseText": "src/textmate/grammars-vendor/licenses/v.LICENSE",
+    "notes": "The file's last MIT revision: the next commit (8cabe29) relicensed the repository to GPL-2.0-only, its README saying existing MIT files keep that licence. Shiki's grammar is a later (GPL) revision of the same file. GitHub Linguist pins this commit."
+  }
+}

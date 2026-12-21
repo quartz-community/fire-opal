@@ -1,9 +1,7 @@
 {
   "ada": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/opal",
     "source": "src/textmate/grammars-src/ada.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
@@ -14,21 +12,15 @@
   },
   "ahk2": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/opal",
     "source": "src/textmate/grammars-src/ahk2.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
-    "basedOn": [
-      "https://www.autohotkey.com/docs/v2/"
-    ]
+    "basedOn": ["https://www.autohotkey.com/docs/v2/"]
   },
   "nginx": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/opal",
     "source": "src/textmate/grammars-src/nginx.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
@@ -39,14 +31,10 @@
   },
   "racket": {
     "license": "MIT",
-    "copyright": [
-      "Copyright (c) 2026 Quartz Community (Opal contributors)"
-    ],
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
     "repository": "https://github.com/quartz-community/opal",
     "source": "src/textmate/grammars-src/racket.tmLanguage.json",
     "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
-    "basedOn": [
-      "https://docs.racket-lang.org/reference/ and https://docs.racket-lang.org/guide/"
-    ]
+    "basedOn": ["https://docs.racket-lang.org/reference/ and https://docs.racket-lang.org/guide/"]
   }
 }
