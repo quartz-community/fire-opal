@@ -5,3 +5,5 @@ CHANGELOG.md
 bench/history/
 bench/REPORT.md
 src/textmate/grammars/
+# code samples in other languages (.scd reads as SCSS to Prettier)
+test/textmate/fixtures/

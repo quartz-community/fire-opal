@@ -3,110 +3,329 @@
 // root scope and the grammars it needs (its own first, then those it includes).
 import type { GrammarData } from "../engine";
 import g_antlr4 from "./antlr4";
+import g_aql from "./aql";
 import g_armasm from "./armasm";
+import g_arturo from "./arturo";
+import g_asm6502 from "./asm6502";
 import g_autoit from "./autoit";
+import g_avisynth from "./avisynth";
+import g_avro_idl from "./avro-idl";
+import g_basic from "./basic";
+import g_bbcode from "./bbcode";
+import g_bbj from "./bbj";
+import g_bison from "./bison";
+import g_bnf from "./bnf";
+import g_bqn from "./bqn";
+import g_brainfuck from "./brainfuck";
+import g_brightscript from "./brightscript";
+import g_bro from "./bro";
+import g_c from "./c";
+import g_cfscript from "./cfscript";
+import g_cil from "./cil";
 import g_cooklang from "./cooklang";
+import g_cpp from "./cpp";
+import g_cpp_macro from "./cpp-macro";
+import g_csharp from "./csharp";
 import g_css from "./css";
+import g_dataweave from "./dataweave";
 import g_dns_zone_file from "./dns-zone-file";
 import g_dot from "./dot";
+import g_ebnf from "./ebnf";
+import g_eiffel from "./eiffel";
 import g_ejs from "./ejs";
 import g_etc from "./etc";
+import g_etlua from "./etlua";
 import g_excel_formula from "./excel-formula";
+import g_factor from "./factor";
 import g_firestore_security_rules from "./firestore-security-rules";
+import g_gap from "./gap";
 import g_gcode from "./gcode";
+import g_gedcom from "./gedcom";
+import g_glsl from "./glsl";
+import g_gml from "./gml";
 import g_go_module from "./go-module";
+import g_hoon from "./hoon";
 import g_html from "./html";
+import g_html_derivative from "./html-derivative";
+import g_icon from "./icon";
 import g_icu_message_format from "./icu-message-format";
+import g_idris from "./idris";
 import g_iecst from "./iecst";
 import g_ignore from "./ignore";
+import g_inform7 from "./inform7";
+import g_io from "./io";
+import g_j from "./j";
+import g_java from "./java";
 import g_javascript from "./javascript";
+import g_jolie from "./jolie";
 import g_jsoniq from "./jsoniq";
+import g_latex from "./latex";
+import g_lex_regexp from "./lex-regexp";
 import g_lilypond from "./lilypond";
+import g_linker_script from "./linker-script";
+import g_livescript from "./livescript";
+import g_lolcode from "./lolcode";
+import g_lua from "./lua";
+import g_magma from "./magma";
+import g_markdown from "./markdown";
+import g_maxscript from "./maxscript";
+import g_metafont from "./metafont";
+import g_metapost from "./metapost";
+import g_mizar from "./mizar";
+import g_monkey from "./monkey";
+import g_moonscript from "./moonscript";
+import g_n1ql from "./n1ql";
+import g_nand2tetris_hdl from "./nand2tetris-hdl";
+import g_neon from "./neon";
+import g_nevod from "./nevod";
+import g_openqasm from "./openqasm";
+import g_oz from "./oz";
+import g_pascaligo from "./pascaligo";
+import g_peoplecode from "./peoplecode";
 import g_plant_uml from "./plant-uml";
 import g_processing from "./processing";
 import g_promql from "./promql";
+import g_psl from "./psl";
+import g_purebasic from "./purebasic";
 import g_q from "./q";
+import g_qore from "./qore";
 import g_qsharp from "./qsharp";
+import g_r from "./r";
 import g_reason from "./reason";
 import g_regexp from "./regexp";
 import g_rego from "./rego";
 import g_renpy from "./renpy";
 import g_robotframework from "./robotframework";
+import g_shellscript from "./shellscript";
+import g_smali from "./smali";
 import g_smarty from "./smarty";
+import g_sml from "./sml";
+import g_solution_file from "./solution-file";
+import g_sqf from "./sqf";
+import g_sql from "./sql";
+import g_squirrel from "./squirrel";
+import g_stan from "./stan";
+import g_supercollider from "./supercollider";
+import g_t4_cs from "./t4-cs";
+import g_tap from "./tap";
+import g_tex from "./tex";
+import g_textile from "./textile";
+import g_tremor from "./tremor";
+import g_tt2 from "./tt2";
 import g_typescript from "./typescript";
+import g_typoscript from "./typoscript";
+import g_unrealscript from "./unrealscript";
+import g_velocity from "./velocity";
+import g_warpscript from "./warpscript";
+import g_web_idl from "./web-idl";
+import g_wren from "./wren";
 import g_xquery from "./xquery";
 import g_yaml from "./yaml";
+import g_yang from "./yang";
 
 /** Vendored languages: root scope, grammars. */
 export const VENDOR_LANGUAGES: Record<string, readonly [string, readonly GrammarData[]]> = {
   "antlr4": ["source.antlr", [g_antlr4]],
+  "aql": ["source.aql", [g_aql]],
   "armasm": ["source.armasm", [g_armasm]],
+  "arturo": ["source.arturo", [g_arturo, g_css, g_html_derivative, g_html, g_javascript, g_markdown, g_shellscript, g_sql]],
+  "asm6502": ["source.ca65", [g_asm6502]],
   "autoit": ["source.autoit", [g_autoit]],
+  "avisynth": ["source.avisynth", [g_avisynth]],
+  "avro-idl": ["source.avro", [g_avro_idl]],
+  "basic": ["source.basic", [g_basic]],
+  "bbcode": ["text.bbcode", [g_bbcode]],
+  "bbj": ["source.bbj", [g_bbj]],
+  "bison": ["source.yacc", [g_bison, g_cpp, g_cpp_macro, g_regexp, g_glsl, g_c, g_java]],
+  "bnf": ["source.bnf", [g_bnf]],
+  "bqn": ["source.bqn", [g_bqn]],
+  "brainfuck": ["source.bf", [g_brainfuck]],
+  "brightscript": ["source.brs", [g_brightscript]],
+  "bro": ["source.zeek", [g_bro]],
+  "cfscript": ["source.cfscript", [g_cfscript, g_sql]],
+  "cil": ["source.il", [g_cil]],
   "cooklang": ["source.cooklang", [g_cooklang, g_yaml]],
+  "dataweave": ["source.data-weave", [g_dataweave]],
   "dns-zone-file": ["text.zone_file", [g_dns_zone_file]],
   "dot": ["source.dot", [g_dot]],
+  "ebnf": ["source.ebnf", [g_ebnf, g_lex_regexp]],
+  "eiffel": ["source.eiffel", [g_eiffel]],
   "ejs": ["text.html.js", [g_ejs, g_html, g_javascript, g_css]],
+  "etlua": ["text.html.etlua", [g_etlua, g_html, g_javascript, g_css, g_lua, g_c]],
   "excel-formula": ["source.excel-formula", [g_excel_formula]],
+  "factor": ["source.factor", [g_factor]],
   "firestore-security-rules": ["source.firebase", [g_firestore_security_rules]],
+  "gap": ["source.gap", [g_gap]],
   "gcode": ["source.gcode", [g_gcode]],
+  "gedcom": ["source.gedcom", [g_gedcom]],
+  "gml": ["source.gml", [g_gml]],
   "go-module": ["go.mod", [g_go_module]],
+  "hoon": ["source.hoon", [g_hoon]],
+  "icon": ["source.icn", [g_icon]],
   "icu-message-format": ["source.icu", [g_icu_message_format, g_typescript]],
+  "idris": ["source.idris", [g_idris]],
   "iecst": ["source.st", [g_iecst]],
   "ignore": ["source.gitignore", [g_ignore, g_etc]],
+  "inform7": ["source.inform7", [g_inform7]],
+  "io": ["source.io", [g_io]],
+  "j": ["source.j", [g_j]],
+  "jolie": ["source.jolie", [g_jolie]],
   "lilypond": ["source.lilypond", [g_lilypond]],
+  "linker-script": ["source.c.linker", [g_linker_script, g_c]],
+  "livescript": ["source.livescript", [g_livescript]],
+  "lolcode": ["source.lolcode", [g_lolcode]],
+  "magma": ["source.magma", [g_magma]],
+  "maxscript": ["source.maxscript", [g_maxscript]],
+  "metafont": ["source.metafont", [g_metafont, g_metapost, g_latex, g_tex, g_r]],
+  "mizar": ["source.miz", [g_mizar]],
+  "monkey": ["source.monkey", [g_monkey]],
+  "moonscript": ["source.moonscript", [g_moonscript]],
+  "n1ql": ["source.n1ql", [g_n1ql]],
+  "nand2tetris-hdl": ["source.hdl", [g_nand2tetris_hdl]],
+  "neon": ["source.neon", [g_neon]],
+  "nevod": ["source.np", [g_nevod]],
+  "openqasm": ["source.openqasm", [g_openqasm]],
+  "oz": ["source.oz", [g_oz]],
+  "pascaligo": ["source.ligo", [g_pascaligo]],
+  "peoplecode": ["source.psft.peoplecode", [g_peoplecode]],
   "plant-uml": ["source.wsd", [g_plant_uml]],
   "processing": ["source.processing", [g_processing]],
   "promql": ["source.promql", [g_promql]],
+  "psl": ["source.psl", [g_psl]],
+  "purebasic": ["source.purebasic", [g_purebasic]],
   "q": ["source.q", [g_q]],
+  "qore": ["source.qore", [g_qore]],
   "qsharp": ["source.qsharp", [g_qsharp]],
   "reason": ["source.reason", [g_reason, g_javascript]],
   "rego": ["source.rego", [g_rego]],
   "renpy": ["source.renpy", [g_renpy, g_regexp]],
   "robotframework": ["source.robotframework", [g_robotframework]],
+  "smali": ["source.smali", [g_smali]],
   "smarty": ["text.html.smarty", [g_smarty, g_html, g_javascript, g_css]],
+  "sml": ["source.ml", [g_sml]],
+  "solution-file": ["source.solution", [g_solution_file]],
+  "sqf": ["source.sqf", [g_sqf]],
+  "squirrel": ["source.nut", [g_squirrel]],
+  "stan": ["source.stan", [g_stan]],
+  "supercollider": ["source.supercollider", [g_supercollider]],
+  "t4-cs": ["source.t4", [g_t4_cs, g_csharp]],
+  "tap": ["source.tap", [g_tap, g_yaml]],
+  "textile": ["text.html.textile", [g_textile, g_html, g_javascript, g_css]],
+  "tremor": ["source.tremor", [g_tremor]],
+  "tt2": ["source.tt2", [g_tt2]],
+  "typoscript": ["source.typoscript", [g_typoscript]],
+  "unrealscript": ["source.uc", [g_unrealscript, g_cpp, g_cpp_macro, g_regexp, g_glsl, g_c]],
+  "velocity": ["source.velocity", [g_velocity]],
+  "warpscript": ["source.warpscript", [g_warpscript]],
+  "web-idl": ["source.webidl", [g_web_idl]],
+  "wren": ["source.wren", [g_wren]],
   "xquery": ["source.xq", [g_xquery, g_jsoniq]],
+  "yang": ["source.yang", [g_yang]],
 };
 
 /** Fence names (lower case, aliases included) to the vendored language. */
 export const VENDOR_NAMES: Record<string, string> = {
   "antlr4": "antlr4",
+  "aql": "aql",
   "arm-asm": "armasm",
   "armasm": "armasm",
+  "art": "arturo",
+  "arturo": "arturo",
+  "asm6502": "asm6502",
   "autoit": "autoit",
+  "avdl": "avro-idl",
+  "avisynth": "avisynth",
+  "avro-idl": "avro-idl",
+  "avs": "avisynth",
+  "basic": "basic",
+  "bbcode": "bbcode",
+  "bbj": "bbj",
+  "bison": "bison",
+  "bnf": "bnf",
+  "bqn": "bqn",
+  "brainfuck": "brainfuck",
+  "brightscript": "brightscript",
+  "bro": "bro",
+  "cfc": "cfscript",
+  "cfscript": "cfscript",
+  "cil": "cil",
   "cooklang": "cooklang",
+  "dataweave": "dataweave",
   "dns-zone": "dns-zone-file",
   "dns-zone-file": "dns-zone-file",
   "dot": "dot",
+  "ebnf": "ebnf",
+  "eiffel": "eiffel",
   "ejs": "ejs",
   "eta": "ejs",
+  "etlua": "etlua",
   "excel-formula": "excel-formula",
+  "factor": "factor",
   "firestore": "firestore-security-rules",
   "firestore-security-rules": "firestore-security-rules",
   "g4": "antlr4",
+  "gamemakerlanguage": "gml",
+  "gap": "gap",
   "gcode": "gcode",
+  "gedcom": "gedcom",
   "gitignore": "ignore",
+  "gml": "gml",
   "go-mod": "go-module",
   "go-module": "go-module",
   "gomod": "go-module",
   "graphviz": "dot",
   "gv": "dot",
   "hgignore": "ignore",
+  "hoon": "hoon",
+  "icon": "icon",
   "icu": "icu-message-format",
   "icu-message-format": "icu-message-format",
+  "idr": "idris",
+  "idris": "idris",
   "iecst": "iecst",
   "ignore": "ignore",
+  "inform7": "inform7",
+  "io": "io",
+  "j": "j",
+  "jolie": "jolie",
+  "ld": "linker-script",
   "lilypond": "lilypond",
+  "linker-script": "linker-script",
+  "livescript": "livescript",
+  "lolcode": "lolcode",
   "ly": "lilypond",
+  "magma": "magma",
+  "maxscript": "maxscript",
+  "metafont": "metafont",
+  "mizar": "mizar",
+  "monkey": "monkey",
+  "moon": "moonscript",
+  "moonscript": "moonscript",
+  "n1ql": "n1ql",
+  "nand2tetris-hdl": "nand2tetris-hdl",
+  "neon": "neon",
+  "nevod": "nevod",
   "npmignore": "ignore",
+  "openqasm": "openqasm",
+  "oz": "oz",
+  "pascaligo": "pascaligo",
+  "pbfasm": "purebasic",
+  "pcode": "peoplecode",
+  "peoplecode": "peoplecode",
   "plant-uml": "plant-uml",
   "plantuml": "plant-uml",
   "processing": "processing",
   "promql": "promql",
+  "psl": "psl",
   "puml": "plant-uml",
+  "purebasic": "purebasic",
   "q": "q",
   "q#": "qsharp",
+  "qasm": "openqasm",
+  "qore": "qore",
   "qs": "qsharp",
   "qsharp": "qsharp",
+  "rbnf": "bnf",
   "reason": "reason",
   "rego": "rego",
   "renpy": "renpy",
@@ -114,9 +333,41 @@ export const VENDOR_NAMES: Record<string, string> = {
   "robot-framework": "robotframework",
   "robotframework": "robotframework",
   "rpy": "renpy",
+  "sclang": "supercollider",
+  "shortcode": "bbcode",
+  "sln": "solution-file",
+  "smali": "smali",
   "smarty": "smarty",
+  "sml": "sml",
+  "smlnj": "sml",
+  "solution-file": "solution-file",
+  "sqf": "sqf",
+  "squirrel": "squirrel",
+  "stan": "stan",
+  "standard-ml": "sml",
+  "supercollider": "supercollider",
+  "t4": "t4-cs",
+  "t4-cs": "t4-cs",
+  "tap": "tap",
+  "textile": "textile",
+  "tremor": "tremor",
+  "trickle": "tremor",
+  "troy": "tremor",
+  "tsconfig": "typoscript",
+  "tt2": "tt2",
+  "typoscript": "typoscript",
+  "uc": "unrealscript",
+  "unrealscript": "unrealscript",
+  "uscript": "unrealscript",
+  "velocity": "velocity",
+  "warpscript": "warpscript",
+  "web-idl": "web-idl",
+  "webidl": "web-idl",
+  "wren": "wren",
   "xls": "excel-formula",
   "xlsx": "excel-formula",
   "xquery": "xquery",
+  "yang": "yang",
+  "zeek": "bro",
   "zone": "dns-zone-file",
 };

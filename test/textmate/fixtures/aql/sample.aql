@@ -1,0 +1,6 @@
+// active users
+FOR u IN users
+  FILTER u.active == true AND u.age >= 18
+  SORT u.name ASC
+  LIMIT 10
+  RETURN { name: u.name, count: LENGTH(u.orders) }

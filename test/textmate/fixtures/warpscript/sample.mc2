@@ -1,0 +1,5 @@
+// fetch and average
+'my.token' 'token' STORE
+[ $token 'temperature' {} NOW 1 h ] FETCH
+[ SWAP bucketizer.mean 0 5 m 0 ] BUCKETIZE
+42 2 * 'result' STORE

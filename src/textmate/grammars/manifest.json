@@ -5146,5 +5146,959 @@
   "regexes": 40,
   "bytes": 9927,
   "gzip": 2249
+ },
+ "aql": {
+  "scope": "source.aql",
+  "display": "AQL (ArangoDB Query Language)",
+  "bundled": true,
+  "source": "vendor",
+  "license": "Apache-2.0",
+  "rules": 31,
+  "regexes": 25,
+  "bytes": 11250,
+  "gzip": 3003
+ },
+ "arturo": {
+  "scope": "source.arturo",
+  "display": "Arturo",
+  "aliases": [
+   "art"
+  ],
+  "embedded": [
+   "css",
+   "html-derivative",
+   "javascript",
+   "markdown",
+   "shellscript",
+   "sql"
+  ],
+  "includes": [
+   "source.css",
+   "source.js",
+   "source.shell",
+   "source.sql",
+   "text.html.derivative",
+   "text.html.markdown"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 37,
+  "regexes": 31,
+  "bytes": 14544,
+  "gzip": 4066
+ },
+ "asm6502": {
+  "scope": "source.ca65",
+  "display": "6502/65816 Assembly",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 40,
+  "regexes": 29,
+  "bytes": 12429,
+  "gzip": 2639
+ },
+ "avisynth": {
+  "scope": "source.avisynth",
+  "display": "AviSynth",
+  "aliases": [
+   "avs"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 20,
+  "regexes": 21,
+  "bytes": 6254,
+  "gzip": 1554
+ },
+ "avro-idl": {
+  "scope": "source.avro",
+  "display": "Avro",
+  "aliases": [
+   "avdl"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 69,
+  "regexes": 48,
+  "bytes": 13430,
+  "gzip": 2478
+ },
+ "basic": {
+  "scope": "source.basic",
+  "display": "BASIC",
+  "bundled": true,
+  "source": "vendor",
+  "license": "Apache-2.0",
+  "rules": 11,
+  "regexes": 10,
+  "bytes": 5176,
+  "gzip": 1898
+ },
+ "bbcode": {
+  "scope": "text.bbcode",
+  "display": "BBCode",
+  "aliases": [
+   "shortcode"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 11,
+  "regexes": 13,
+  "bytes": 2563,
+  "gzip": 779
+ },
+ "bbj": {
+  "scope": "source.bbj",
+  "display": "bbj",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 7,
+  "regexes": 7,
+  "bytes": 4834,
+  "gzip": 1416
+ },
+ "bison": {
+  "scope": "source.yacc",
+  "display": "Yacc/Bison",
+  "embedded": [
+   "cpp",
+   "java"
+  ],
+  "includes": [
+   "source.cpp",
+   "source.java"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "ISC",
+  "rules": 50,
+  "regexes": 49,
+  "bytes": 17496,
+  "gzip": 2841
+ },
+ "bnf": {
+  "scope": "source.bnf",
+  "display": "Backus-Naur Form",
+  "aliases": [
+   "rbnf"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "ISC",
+  "rules": 20,
+  "regexes": 24,
+  "bytes": 5661,
+  "gzip": 1268
+ },
+ "bqn": {
+  "scope": "source.bqn",
+  "display": "BQN",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 18,
+  "regexes": 10,
+  "bytes": 4628,
+  "gzip": 1230,
+  "untranslated": 2
+ },
+ "brainfuck": {
+  "scope": "source.bf",
+  "display": "Brainfuck",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 7,
+  "regexes": 6,
+  "bytes": 1513,
+  "gzip": 603
+ },
+ "brightscript": {
+  "scope": "source.brs",
+  "display": "BrightScript",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 92,
+  "regexes": 88,
+  "bytes": 36128,
+  "gzip": 6649
+ },
+ "bro": {
+  "scope": "source.zeek",
+  "display": "Zeek",
+  "aliases": [
+   "zeek"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "BSD-3-Clause",
+  "rules": 65,
+  "regexes": 65,
+  "bytes": 22334,
+  "gzip": 3307
+ },
+ "cfscript": {
+  "scope": "source.cfscript",
+  "display": "CFScript (do not use)",
+  "aliases": [
+   "cfc"
+  ],
+  "embedded": [
+   "sql"
+  ],
+  "includes": [
+   "source.sql",
+   "text.html.javadoc"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 75,
+  "regexes": 63,
+  "bytes": 46585,
+  "gzip": 7733
+ },
+ "cil": {
+  "scope": "source.il",
+  "display": "IL Assembly",
+  "bundled": true,
+  "source": "vendor",
+  "license": "Unlicense",
+  "rules": 56,
+  "regexes": 50,
+  "bytes": 24326,
+  "gzip": 3467
+ },
+ "dataweave": {
+  "scope": "source.data-weave",
+  "display": "DataWeave",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 40,
+  "regexes": 31,
+  "bytes": 9101,
+  "gzip": 1858
+ },
+ "ebnf": {
+  "scope": "source.ebnf",
+  "display": "Extended Backus-Naur Form",
+  "embedded": [
+   "lex-regexp"
+  ],
+  "includes": [
+   "source.lex.regexp"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "ISC",
+  "rules": 27,
+  "regexes": 27,
+  "bytes": 7666,
+  "gzip": 1647
+ },
+ "eiffel": {
+  "scope": "source.eiffel",
+  "display": "Eiffel",
+  "bundled": true,
+  "source": "vendor",
+  "license": "LicenseRef-TextMate-bundle-grant",
+  "rules": 16,
+  "regexes": 22,
+  "bytes": 6705,
+  "gzip": 1650,
+  "untranslated": 2
+ },
+ "etlua": {
+  "scope": "text.html.etlua",
+  "display": "HTML (Lua - etlua)",
+  "embedded": [
+   "html",
+   "lua"
+  ],
+  "includes": [
+   "source.lua",
+   "text.html.basic"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 11,
+  "regexes": 9,
+  "bytes": 3187,
+  "gzip": 859
+ },
+ "factor": {
+  "scope": "source.factor",
+  "display": "Factor",
+  "bundled": true,
+  "source": "vendor",
+  "license": "BSD-2-Clause",
+  "rules": 39,
+  "regexes": 41,
+  "bytes": 22142,
+  "gzip": 4815
+ },
+ "gap": {
+  "scope": "source.gap",
+  "display": "GAP",
+  "bundled": true,
+  "source": "vendor",
+  "license": "LicenseRef-TextMate-bundle-grant",
+  "rules": 22,
+  "regexes": 21,
+  "bytes": 215528,
+  "gzip": 47611
+ },
+ "gedcom": {
+  "scope": "source.gedcom",
+  "display": "GEDCOM",
+  "bundled": true,
+  "source": "vendor",
+  "license": "Apache-2.0",
+  "rules": 75,
+  "regexes": 35,
+  "bytes": 17771,
+  "gzip": 3140
+ },
+ "gml": {
+  "scope": "source.gml",
+  "display": "GameMaker Language",
+  "aliases": [
+   "gamemakerlanguage"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 50,
+  "regexes": 39,
+  "bytes": 12628,
+  "gzip": 2529
+ },
+ "hoon": {
+  "scope": "source.hoon",
+  "display": "hoon",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 14,
+  "regexes": 16,
+  "bytes": 3461,
+  "gzip": 1032
+ },
+ "icon": {
+  "scope": "source.icn",
+  "display": "Unicon",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 21,
+  "regexes": 18,
+  "bytes": 8008,
+  "gzip": 2105
+ },
+ "idris": {
+  "scope": "source.idris",
+  "display": "Idris",
+  "aliases": [
+   "idr"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 55,
+  "regexes": 52,
+  "bytes": 19987,
+  "gzip": 3734
+ },
+ "inform7": {
+  "scope": "source.inform7",
+  "display": "Inform 7",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 19,
+  "regexes": 11,
+  "bytes": 3497,
+  "gzip": 1002
+ },
+ "io": {
+  "scope": "source.io",
+  "display": "Io",
+  "bundled": true,
+  "source": "vendor",
+  "license": "LicenseRef-TextMate-bundle-grant",
+  "rules": 22,
+  "regexes": 23,
+  "bytes": 6780,
+  "gzip": 1680
+ },
+ "j": {
+  "scope": "source.j",
+  "display": "J",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 51,
+  "regexes": 37,
+  "bytes": 11664,
+  "gzip": 2253
+ },
+ "jolie": {
+  "scope": "source.jolie",
+  "display": "Jolie",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 16,
+  "regexes": 16,
+  "bytes": 6112,
+  "gzip": 1495
+ },
+ "lex-regexp": {
+  "scope": "source.lex.regexp",
+  "bundled": true,
+  "source": "vendor",
+  "license": "ISC",
+  "sibling": true,
+  "rules": 26,
+  "regexes": 25,
+  "bytes": 6762,
+  "gzip": 1542
+ },
+ "linker-script": {
+  "scope": "source.c.linker",
+  "display": "Linker",
+  "aliases": [
+   "ld"
+  ],
+  "embedded": [
+   "c"
+  ],
+  "includes": [
+   "source.c"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 7,
+  "regexes": 6,
+  "bytes": 3873,
+  "gzip": 1305
+ },
+ "livescript": {
+  "scope": "source.livescript",
+  "display": "LiveScript",
+  "bundled": true,
+  "source": "vendor",
+  "license": "Apache-2.0",
+  "rules": 23,
+  "regexes": 14,
+  "bytes": 4325,
+  "gzip": 1177
+ },
+ "lolcode": {
+  "scope": "source.lolcode",
+  "display": "LOLCODE",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 24,
+  "regexes": 17,
+  "bytes": 6335,
+  "gzip": 1726
+ },
+ "magma": {
+  "scope": "source.magma",
+  "display": "Magma",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 43,
+  "regexes": 45,
+  "bytes": 117038,
+  "gzip": 28361
+ },
+ "maxscript": {
+  "scope": "source.maxscript",
+  "display": "MAXScript",
+  "bundled": true,
+  "source": "vendor",
+  "license": "ISC",
+  "rules": 51,
+  "regexes": 47,
+  "bytes": 13778,
+  "gzip": 2522
+ },
+ "metafont": {
+  "scope": "source.metafont",
+  "display": "METAFONT",
+  "embedded": [
+   "metapost"
+  ],
+  "includes": [
+   "source.metapost"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 3,
+  "regexes": 2,
+  "bytes": 2327,
+  "gzip": 903
+ },
+ "metapost": {
+  "scope": "source.metapost",
+  "display": "MetaPost",
+  "embedded": [
+   "latex"
+  ],
+  "includes": [
+   "text.tex.latex"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "sibling": true,
+  "rules": 40,
+  "regexes": 34,
+  "bytes": 15648,
+  "gzip": 3672
+ },
+ "mizar": {
+  "scope": "source.miz",
+  "display": "Mizar",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 13,
+  "regexes": 6,
+  "bytes": 3943,
+  "gzip": 1256
+ },
+ "monkey": {
+  "scope": "source.monkey",
+  "display": "Monkey",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 62,
+  "regexes": 71,
+  "bytes": 26633,
+  "gzip": 4284
+ },
+ "moonscript": {
+  "scope": "source.moonscript",
+  "display": "MoonScript",
+  "aliases": [
+   "moon"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 25,
+  "regexes": 24,
+  "bytes": 8481,
+  "gzip": 2210
+ },
+ "n1ql": {
+  "scope": "source.n1ql",
+  "display": "SQL++",
+  "bundled": true,
+  "source": "vendor",
+  "license": "Apache-2.0",
+  "rules": 31,
+  "regexes": 32,
+  "bytes": 12504,
+  "gzip": 3267
+ },
+ "nand2tetris-hdl": {
+  "scope": "source.hdl",
+  "display": "HDL",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 10,
+  "regexes": 10,
+  "bytes": 2621,
+  "gzip": 797
+ },
+ "neon": {
+  "scope": "source.neon",
+  "display": "NEON",
+  "bundled": true,
+  "source": "vendor",
+  "license": "ISC",
+  "rules": 35,
+  "regexes": 36,
+  "bytes": 12794,
+  "gzip": 2284
+ },
+ "nevod": {
+  "scope": "source.np",
+  "display": "Nevod",
+  "bundled": true,
+  "source": "vendor",
+  "license": "Apache-2.0",
+  "rules": 21,
+  "regexes": 17,
+  "bytes": 9765,
+  "gzip": 1592
+ },
+ "openqasm": {
+  "scope": "source.openqasm",
+  "display": "openqasm",
+  "aliases": [
+   "qasm"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 20,
+  "regexes": 13,
+  "bytes": 3973,
+  "gzip": 1295
+ },
+ "oz": {
+  "scope": "source.oz",
+  "display": "Oz",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 15,
+  "regexes": 15,
+  "bytes": 4201,
+  "gzip": 1384
+ },
+ "pascaligo": {
+  "scope": "source.ligo",
+  "display": "ligo",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 14,
+  "regexes": 14,
+  "bytes": 4494,
+  "gzip": 1264
+ },
+ "peoplecode": {
+  "scope": "source.psft.peoplecode",
+  "display": "PeopleCode",
+  "aliases": [
+   "pcode"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 27,
+  "regexes": 23,
+  "bytes": 10985,
+  "gzip": 2811
+ },
+ "psl": {
+  "scope": "source.psl",
+  "display": "PSL",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 49,
+  "regexes": 38,
+  "bytes": 15634,
+  "gzip": 3452
+ },
+ "purebasic": {
+  "scope": "source.purebasic",
+  "aliases": [
+   "pbfasm"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 42,
+  "regexes": 30,
+  "bytes": 14054,
+  "gzip": 2786
+ },
+ "qore": {
+  "scope": "source.qore",
+  "display": "Qore",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 119,
+  "regexes": 104,
+  "bytes": 32618,
+  "gzip": 5033
+ },
+ "smali": {
+  "scope": "source.smali",
+  "display": "Smali",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 82,
+  "regexes": 85,
+  "bytes": 58253,
+  "gzip": 4580
+ },
+ "sml": {
+  "scope": "source.ml",
+  "display": "Standard ML",
+  "aliases": [
+   "smlnj",
+   "standard-ml"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "LicenseRef-TextMate-bundle-grant",
+  "rules": 28,
+  "regexes": 32,
+  "bytes": 11520,
+  "gzip": 2037
+ },
+ "solution-file": {
+  "scope": "source.solution",
+  "display": "Visual Studio Solution File",
+  "aliases": [
+   "sln"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "ISC",
+  "rules": 24,
+  "regexes": 19,
+  "bytes": 5041,
+  "gzip": 1247
+ },
+ "sqf": {
+  "scope": "source.sqf",
+  "display": "SQF",
+  "bundled": true,
+  "source": "vendor",
+  "license": "Apache-2.0",
+  "rules": 44,
+  "regexes": 49,
+  "bytes": 66854,
+  "gzip": 17044
+ },
+ "squirrel": {
+  "scope": "source.nut",
+  "display": "Squirrel",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 28,
+  "regexes": 31,
+  "bytes": 9927,
+  "gzip": 2009
+ },
+ "stan": {
+  "scope": "source.stan",
+  "display": "Stan",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 55,
+  "regexes": 47,
+  "bytes": 25657,
+  "gzip": 5727
+ },
+ "supercollider": {
+  "scope": "source.supercollider",
+  "display": "SuperCollider",
+  "aliases": [
+   "sclang"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 17,
+  "regexes": 16,
+  "bytes": 5086,
+  "gzip": 1361
+ },
+ "t4-cs": {
+  "scope": "source.t4",
+  "display": "T4 Text Template",
+  "aliases": [
+   "t4"
+  ],
+  "embedded": [
+   "csharp"
+  ],
+  "includes": [
+   "source.cs"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 6,
+  "regexes": 5,
+  "bytes": 1402,
+  "gzip": 586
+ },
+ "tap": {
+  "scope": "source.tap",
+  "display": "Tap",
+  "embedded": [
+   "yaml"
+  ],
+  "includes": [
+   "source.yaml"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 6,
+  "regexes": 6,
+  "bytes": 2000,
+  "gzip": 705
+ },
+ "textile": {
+  "scope": "text.html.textile",
+  "display": "Textile",
+  "embedded": [
+   "html"
+  ],
+  "includes": [
+   "text.html.basic"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "LicenseRef-TextMate-bundle-grant",
+  "rules": 21,
+  "regexes": 20,
+  "bytes": 8730,
+  "gzip": 1580
+ },
+ "tremor": {
+  "scope": "source.tremor",
+  "display": "Tremor",
+  "aliases": [
+   "trickle",
+   "troy"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "Apache-2.0",
+  "rules": 40,
+  "regexes": 35,
+  "bytes": 13464,
+  "gzip": 2114
+ },
+ "tt2": {
+  "scope": "source.tt2",
+  "display": "TT2",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 29,
+  "regexes": 30,
+  "bytes": 8299,
+  "gzip": 1827
+ },
+ "typoscript": {
+  "scope": "source.typoscript",
+  "display": "TypoScript",
+  "aliases": [
+   "tsconfig"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 26,
+  "regexes": 24,
+  "bytes": 6442,
+  "gzip": 1677
+ },
+ "unrealscript": {
+  "scope": "source.uc",
+  "display": "UnrealScript Syntax Definition (UC)",
+  "aliases": [
+   "uc",
+   "uscript"
+  ],
+  "embedded": [
+   "cpp"
+  ],
+  "includes": [
+   "source.cpp"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 195,
+  "regexes": 133,
+  "bytes": 50118,
+  "gzip": 6856
+ },
+ "velocity": {
+  "scope": "source.velocity",
+  "display": "Velocity",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 31,
+  "regexes": 24,
+  "bytes": 6720,
+  "gzip": 1548
+ },
+ "warpscript": {
+  "scope": "source.warpscript",
+  "display": "WarpScript",
+  "includes": [
+   "text.html.javadoc"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "Apache-2.0",
+  "rules": 119,
+  "regexes": 69,
+  "bytes": 50139,
+  "gzip": 9605
+ },
+ "web-idl": {
+  "scope": "source.webidl",
+  "display": "IDL",
+  "aliases": [
+   "webidl"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 75,
+  "regexes": 72,
+  "bytes": 31501,
+  "gzip": 5891,
+  "untranslated": 2
+ },
+ "wren": {
+  "scope": "source.wren",
+  "display": "Wren",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 44,
+  "regexes": 37,
+  "bytes": 10165,
+  "gzip": 2031
+ },
+ "yang": {
+  "scope": "source.yang",
+  "display": "YANG",
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 11,
+  "regexes": 11,
+  "bytes": 4536,
+  "gzip": 1473
  }
 }

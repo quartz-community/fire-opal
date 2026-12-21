@@ -1,0 +1,11 @@
+environ
+ vocabularies NUMBERS, XXREAL_0;
+ notations NUMBERS;
+begin
+:: a simple theorem
+theorem Th1:
+  for x being Real holds x + 0 = x;
+proof
+  let x be Real;
+  thus thesis;
+end;
