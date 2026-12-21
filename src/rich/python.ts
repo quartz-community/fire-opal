@@ -251,6 +251,41 @@ function indent(units: Unit[], i: number, host: TokenStream): number {
   return u.at === 0 ? col : -1;
 }
 
+/**
+ * A REPL's prompt starting a line (`>>> `, `... `: a doctest, an interpreter session; no Python
+ * line starts so): the index of the unit after it, or -1. Its column is the one after the
+ * prompt's space (`promptColumn`).
+ */
+function promptEnd(units: Unit[], i: number, host: TokenStream): number {
+  const u = units[i]!;
+  if (u.kind !== TOKEN) return -1;
+  let j: number;
+  if (u.type === "operator" && u.text === ">>") {
+    const g = units[i + 1];
+    if (!isOp(g, ">") || g!.at !== u.at + 1) return -1;
+    j = i + 2;
+  } else if (u.type === "punctuation" && u.text === ".") {
+    const a = units[i + 1];
+    const b = units[i + 2];
+    if (!isPunct(a, ".") || !isPunct(b, ".") || a!.at !== u.at + 1 || b!.at !== u.at + 2) return -1;
+    j = i + 3;
+  } else return -1;
+  // a space after it, and code on the line (`...` alone is Python's Ellipsis)
+  const after = host[units[j - 1]!.at + 1];
+  const w = units[j];
+  if (w === undefined || w.nl || typeof after !== "string" || after.charCodeAt(0) !== 0x20)
+    return -1;
+  return j;
+}
+
+/** The column of the unit after a prompt: the spaces after the prompt's own. */
+function promptColumn(units: Unit[], j: number, host: TokenStream): number {
+  const u = units[j]!;
+  if (u.kind === ID) return u.offset - 1;
+  const before = host[u.at - 1];
+  return typeof before === "string" ? before.length - 1 : 0;
+}
+
 function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
   const n = units.length;
   const stack: Frame[] = [frame(Role.Root, -1)];
@@ -317,6 +352,8 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
   };
   let prev: Unit | undefined;
   let prev2: Unit | undefined;
+  /** The unit after a REPL's prompt (`>>> `), which starts its line. */
+  let prompt = -1;
 
   // statement state (root frame)
   /** The statement so far is a name or a dotted name (`x`, `self.x`): a `:` annotates it. */
@@ -346,9 +383,22 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
 
     // ---- a new statement: a line in the root frame (not continued with `\`), or after `;`
     const pt = prev === undefined || prev.kind === ID ? "" : prev.text;
-    if (f === root && (i === 0 || (u.nl && pt !== "\\") || (pt === ";" && prev!.kind === TOKEN))) {
+    if (f === root && (i === 0 || u.nl) && pt !== "\\" && u.kind === TOKEN) {
+      // a REPL's prompt: the line starts after it (its units are skipped, `prev` stays)
+      const j = promptEnd(units, i, host);
+      if (j >= 0) {
+        prompt = j;
+        i = j - 1;
+        continue;
+      }
+    }
+    const startsLine = i === 0 || u.nl || i === prompt;
+    if (
+      f === root &&
+      (i === 0 || i === prompt || (u.nl && pt !== "\\") || (pt === ";" && prev!.kind === TOKEN))
+    ) {
       // the bodies a line ends, and the statement's lambdas
-      const line = i === 0 || u.nl;
+      const line = startsLine;
       if (root.lambdaMark >= 0) {
         unwind(root.lambdaMark);
         root.lambdaMark = -1;
@@ -360,7 +410,7 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
         isKeyword(u, "class") ||
         (isKeyword(u, "async") && isKeyword(next, "def"));
       if (line && (bodies.length > 0 || heading)) {
-        const col = indent(units, i, host);
+        const col = i === prompt ? promptColumn(units, i, host) : indent(units, i, host);
         endBodies(col);
         if (heading && col >= 0) header = { column: col, names: [], cls: isKeyword(u, "class") };
       }
@@ -374,8 +424,8 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
       f.type = Type.None;
       first = i;
       // the column matters in and for class bodies only
-      if ((i === 0 || u.nl) && (classes.length > 0 || pendingClass >= 0 || isKeyword(u, "class"))) {
-        column = indent(units, i, host);
+      if (startsLine && (classes.length > 0 || pendingClass >= 0 || isKeyword(u, "class"))) {
+        column = i === prompt ? promptColumn(units, i, host) : indent(units, i, host);
         if (column >= 0) {
           while (classes.length && classes[classes.length - 1]!.header >= column) classes.pop();
           if (pendingClass >= 0 && column > pendingClass)
@@ -475,7 +525,7 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
         cls = "parameter";
       } else if (i === first && inClassBody && (isOp(next, "=") || isPunct(next, ":"))) {
         cls = "property";
-      } else if (scope.size > 0 && !isText(prev, ".")) {
+      } else if (scope.size > 0 && !dotted) {
         // a parameter of the function whose code this is
         const b = scope.lookup(u, host);
         if (b !== undefined && b.param) {
@@ -498,7 +548,7 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
         else if (isOp(next, ":=")) binds(identifier(u, host));
         else if (
           f.targets &&
-          !isText(prev, ".") &&
+          !dotted &&
           !isText(next, ".") &&
           !isPunct(next, "(") &&
           !isPunct(next, "[")

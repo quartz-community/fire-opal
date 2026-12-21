@@ -68,6 +68,10 @@ const RICH_PIECES = [
   "case ",
   "a, b = ",
   "a[k] = ",
+  "\n>>> ",
+  "\n... ",
+  ">>> def f(a):",
+  "...",
 ];
 
 supersetSuite("python", RICH_PIECES, corpus("python"), 10000);
@@ -180,6 +184,7 @@ describe("Python refinements", () => {
 
 describe("Python parameter uses", () => {
   const p = (code: string) => params("python", code);
+  const py = (code: string) => refined("python", code);
   it("in the function's code, assignments included; `self` too", () => {
     expect(p("def f(a, b=1, *args, **kw):\n    a += b\n    return g(a, *args, k=kw[a])")).toBe(
       "def f([a], [b]=1, *[args], **[kw]):\n    [a] += [b]\n    return g([a], *[args], [k]=[kw][[a]])",
@@ -225,6 +230,24 @@ describe("Python parameter uses", () => {
     // two levels up; a one-line body
     expect(p("def f(a):\n    def g():\n        def h(): return a\n")).toBe(
       "def f([a]):\n    def g():\n        def h(): return [a]\n",
+    );
+  });
+  it("after an Ellipsis statement", () => {
+    expect(p("def f(q):\n    ...\n    q")).toBe("def f([q]):\n    ...\n    [q]");
+  });
+  it("in a REPL's session: `>>> ` and `... ` prompts start lines", () => {
+    // a doctest's
+    expect(p(">>> def f(x, y):\n...     return x + y\n...\n>>> f(1, 2)\n3\n>>> x")).toBe(
+      ">>> def f([x], [y]):\n...     return [x] + [y]\n...\n>>> f(1, 2)\n3\n>>> x",
+    );
+    // an interpreter's (no `...`), a class body
+    expect(p(">>> def g(a):\n\tif a: return a\n\n>>> class A:\n...     z = 1\n")).toBe(
+      ">>> def g([a]):\n\tif [a]: return [a]\n\n>>> class A:\n...     z = 1\n",
+    );
+    expect(py(">>> class A:\n...     z = 1")).toEqual(["z:property"]);
+    // not a prompt: a shift, an Ellipsis, a prompt in brackets
+    expect(p("def f(a):\n    ... \n    a >> b\n    (a,\n... a)")).toBe(
+      "def f([a]):\n    ... \n    [a] >> b\n    ([a],\n... [a])",
     );
   });
   it("leaves alone: a closure's use of a name its body binds, anywhere in it", () => {
@@ -301,6 +324,7 @@ describe("Python rich tokens: linear time", () => {
     comprehensions: "def f(a):\n    [a for a in [a for b in ",
     "lambda bodies": "lambda a: lambda b: a + b, ",
     closures: "def f(a):\n  def g():\n    a = a\n    def h():\n      a; a; a\n",
+    prompts: ">>> def f(a):\n...     a\n... \n",
     "deep closures": "def f(a):\n def g():\n  def h():\n   def i():\n    a; a = 1; a\n",
   });
 });
