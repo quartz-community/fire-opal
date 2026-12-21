@@ -15,7 +15,12 @@
 // characters before the position as its lookbehinds reach, to the line's end) is ASCII, it runs its
 // ASCII reading (no `u` flag), else its Unicode reading (only where astral characters are there, for
 // regexes whose readings are the same). A list of words (`\b(?:if|else|…)\b`) isn't a regex: the
-// word at the position is looked up.
+// word at the position is looked up. What a rule's patterns (with its end) and an injection's
+// found on a line is used again from a later position on it (Oniguruma's scanner keeps its search
+// results per line the same way): the positions between found nothing, a match further on is the
+// match, so a line isn't searched to its end again for each token (one long line stays linear);
+// only `\G`, which can match where a search starts, is tried there again. `\K` moves a match's
+// start, the match still found (and ranked) where its search started, as in Oniguruma's scanner.
 //
 // Grammars load lazily, so that languages that embed many others (Ruby's heredocs, PHP, HTML,
 // Markdown's fences) cost little when a text doesn't enter them: a grammar module holds its rules
@@ -90,8 +95,9 @@ interface Kw {
   /** Each word's alternative (the first it is in): as it is, and case-insensitive (lower case). */
   words: Map<string, number> | undefined;
   folded: Map<string, number> | undefined;
-  /** The words' lengths (bit n: some word has n characters; bit 31: 31 or more). */
+  /** The words' lengths (bit n: some word has n characters; bit 31: 31 or more), the longest. */
   lengths: number;
+  longest: number;
   /** The alternatives that are regexes of their own: alternative, regex. */
   irr: Array<[number, Re]>;
 }
@@ -236,6 +242,8 @@ class Re {
   readonly lead: Array<[number, KwGuard]> | undefined;
   /** Captures needed (the `d` flag). */
   d = false;
+  /** `\K`: the (empty) groups where the match is to start, the last that took part. */
+  readonly keep: number[] | undefined;
   /** How many characters before where it starts it can look at (Infinity: any number). */
   readonly lb: number;
   /** Its readings are the same source, and mean the same but for astral characters (no `i` flag). */
@@ -260,6 +268,11 @@ class Re {
     this.ci = flags.includes("i");
     const lb = flags.indexOf("<");
     this.lb = lb < 0 ? 0 : flags[lb + 1] === "*" ? Infinity : parseInt(flags.slice(lb + 1), 10);
+    const keep = /K([\d.]+)/.exec(flags);
+    if (keep) {
+      this.keep = keep[1]!.split(".").map(Number);
+      this.d = true;
+    }
     this.inv = !this.ci && !/[\uE000\uE005-\uE014]|\\[pP]\{|\\u\{/.test(src);
     this.first = decodeBits(first);
     this.firstAtStart = decodeBits(firstAtStart);
@@ -284,6 +297,7 @@ class Re {
         words: undefined,
         folded: undefined,
         lengths: 0,
+        longest: 0,
         irr: spec.irr.map(([k, src, first]) => [
           k,
           new Re(src, (ci ? "i" : "") + "<*", first, first),
@@ -645,6 +659,7 @@ export class Linked {
         (end.g ? "G" : "") +
           (end.a ? "A" : "") +
           (end.ci ? "i" : "") +
+          (end.keep ? "K" + end.keep.join(".") : "") +
           (end.lb === Infinity ? "<*" : "<" + end.lb),
       );
       re.d = end.d;
@@ -842,6 +857,14 @@ interface Scan {
   /** Where its last character other than ASCII is, and its last surrogate (-1: none). */
   lastNonAscii: number;
   lastSurrogate: number;
+  /**
+   * For the line a scan's text is a prefix of (captures' patterns scan the line up to the
+   * capture's end): the last character other than ASCII, and the last surrogate, before each index.
+   */
+  before: { nonAscii: Int32Array; surrogate: Int32Array } | undefined;
+  /** A run of spaces (from, to): the next character that isn't one is at `to`. */
+  wsFrom: number;
+  wsTo: number;
   /** For each ASCII character, its next index from where it was last looked up (-1: none). */
   next: Int32Array;
   /** Where that lookup was from, and the scan it was in. */
@@ -941,6 +964,7 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
     stack: Frame,
     checkWhile: boolean,
     unicode: boolean,
+    parent?: Scan,
   ): Frame {
     let s = pool[depth];
     if (!s)
@@ -951,6 +975,9 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
         unicode: false,
         lastNonAscii: -1,
         lastSurrogate: -1,
+        before: undefined,
+        wsFrom: 0,
+        wsTo: -1,
         next: new Int32Array(128),
         from: new Int32Array(128),
         stamp: new Int32Array(128),
@@ -965,7 +992,22 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
     s.unicode = unicode;
     s.lastNonAscii = -1;
     s.lastSurrogate = -1;
-    if (unicode)
+    s.before = undefined;
+    s.wsTo = -1;
+    if (unicode && parent) {
+      // a prefix of the parent's text: its own when they are in it, else looked up (in a table
+      // made once per line: a capture's scan isn't a scan of the line from its end)
+      const len = line.length;
+      if (parent.lastNonAscii < len && parent.lastSurrogate < len) {
+        s.lastNonAscii = parent.lastNonAscii;
+        s.lastSurrogate = parent.lastSurrogate;
+      } else {
+        const b = (parent.before ??= tables(parent.line));
+        s.lastNonAscii = b.nonAscii[len]!;
+        s.lastSurrogate = b.surrogate[len]!;
+      }
+      s.before = parent.before;
+    } else if (unicode)
       for (let k = line.length - 1; k >= 0; k--) {
         const c = line.charCodeAt(k);
         if (c < 128) continue;
@@ -1105,14 +1147,26 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
   }
 
   /** The bucket key at `q` (see KEYS). */
-  function keyAt(line: string, q: number): number {
+  function keyAt(scan: Scan, q: number): number {
+    const line = scan.line;
     const len = line.length;
     const c = q < len ? line.charCodeAt(q) : -1;
     const start = q === 0 ? 130 : 0;
     if (c >= 0 && c < 128 && SPACE_INDEX[c]! >= 0) {
-      let p = q + 1;
-      let d = p < len ? line.charCodeAt(p) : -1;
-      while (d >= 0 && d < 128 && SPACE_INDEX[d]! >= 0) d = ++p < len ? line.charCodeAt(p) : -1;
+      // the next character that isn't a space (the run's end, found once per run)
+      let p: number;
+      if (q >= scan.wsFrom && q < scan.wsTo) p = scan.wsTo;
+      else {
+        p = q + 1;
+        while (p < len) {
+          const d = line.charCodeAt(p);
+          if (d >= 128 || SPACE_INDEX[d]! < 0) break;
+          p++;
+        }
+        scan.wsFrom = q;
+        scan.wsTo = p;
+      }
+      const d = p < len ? line.charCodeAt(p) : -1;
       return 260 + SPACE_INDEX[c]! * 260 + start + (d < 0 ? END : d < 128 ? d : OTHER);
     }
     return start + (c < 0 ? END : c < 128 ? c : OTHER);
@@ -1173,7 +1227,8 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
         inj.rule,
         undefined,
       );
-      if (f) {
+      // (a match is rated by where it starts: past where it was looked for from with `\K`)
+      if (f && f.m.index < bestAt) {
         best = { rule: f.rule, m: f.m, priority: inj.priority };
         bestAt = f.m.index;
       }
@@ -1202,7 +1257,8 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
     end: Re | undefined,
   ): Found | undefined {
     let memo = memos[scan.depth];
-    if (!memo) memos[scan.depth] = memo = { scan: 0, end: undefined, lo: 0, hi: 0, found: undefined };
+    if (!memo)
+      memos[scan.depth] = memo = { scan: 0, end: undefined, lo: 0, hi: 0, found: undefined };
     let q = linePos;
     if (memo.scan === scan.id && memo.end === end && memo.lo < linePos && linePos <= memo.hi) {
       if (linePos < memo.hi) {
@@ -1244,7 +1300,7 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
     rule: Rule,
     end: Re | undefined,
   ): Found | undefined {
-    const key = keyAt(scan.line, q);
+    const key = keyAt(scan, q);
     const endLast = rule.endLast;
     if (end !== undefined && !endLast && fitsKey(end, key)) {
       const m = exec(end, scan, q, g, a);
@@ -1274,7 +1330,7 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
     const line = scan.line;
     for (let q = from; q <= line.length; q++) {
       if (scan.unicode && q > from && isLowSurrogateAt(line, q)) continue;
-      if (!fitsKey(re, keyAt(line, q))) continue;
+      if (!fitsKey(re, keyAt(scan, q))) continue;
       const m = exec(re, scan, q, allowG && q === from, isFirstLine && q === 0);
       if (m) return m;
     }
@@ -1353,6 +1409,21 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
           if (x) m.indices[k] = [x[0] + shift, x[1] + shift];
         }
     }
+    if (m && re.keep !== undefined) {
+      // `\K`: the match starts where the last one passed is (it was looked for from q, as
+      // Oniguruma's scanner looks for it)
+      let k = m.index;
+      for (const g of re.keep) {
+        const x = m.indices![g];
+        if (x && x[0] > k) k = x[0];
+      }
+      if (k > m.index) {
+        const e = m.index + m[0].length;
+        m[0] = line.slice(k, e);
+        m.indices![0] = [k, e];
+        m.index = k;
+      }
+    }
     return m;
   }
 
@@ -1378,12 +1449,31 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
         }
       }
       if (!ok) continue;
-      // the word: the run of the characters the guard after excludes
+      if (kw.words === undefined) {
+        kw.words = new Map();
+        kw.folded = new Map();
+        const fold = new Set(spec.fold);
+        for (let k = 0; k < spec.alts.length; k++) {
+          if (!spec.alts[k]) continue;
+          const map = spec.ci || fold.has(k) ? kw.folded : kw.words;
+          for (const w of spec.alts[k]!.split(",")) {
+            if (!map.has(w)) map.set(w, k);
+            kw.lengths |= 1 << Math.min(w.length, 31);
+            if (w.length > kw.longest) kw.longest = w.length;
+          }
+        }
+      }
+      // the word: the run of the characters the guard after excludes (no longer than the longest
+      // word: a longer run is none of them, and isn't read to its end from each position)
       let e = p;
       let ascii = true;
       const run = kw.run;
       for (;;) {
         if (e >= line.length) break;
+        if (e - p > kw.longest) {
+          ok = false;
+          break;
+        }
         const c = line.charCodeAt(e);
         if (c < 128) {
           if (run.bits[c] !== 1) break;
@@ -1396,7 +1486,7 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
         }
       }
       let alt = Infinity;
-      if (e > p) {
+      if (ok && e > p) {
         const next = codePointAt(line, e);
         for (let k = 0; k < kw.after.length; k++) {
           const g = kw.after[k]!;
@@ -1405,23 +1495,10 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
             break;
           }
         }
-        if (ok && kw.words !== undefined && !((kw.lengths >>> Math.min(e - p, 31)) & 1)) ok = false;
+        if (ok && !((kw.lengths >>> Math.min(e - p, 31)) & 1)) ok = false;
         if (ok) {
-          if (kw.words === undefined) {
-            kw.words = new Map();
-            kw.folded = new Map();
-            const fold = new Set(spec.fold);
-            for (let k = 0; k < spec.alts.length; k++) {
-              if (!spec.alts[k]) continue;
-              const map = spec.ci || fold.has(k) ? kw.folded : kw.words;
-              for (const w of spec.alts[k]!.split(",")) {
-                if (!map.has(w)) map.set(w, k);
-                kw.lengths |= 1 << Math.min(w.length, 31);
-              }
-            }
-          }
           const word = line.slice(p, e);
-          alt = kw.words.get(word) ?? Infinity;
+          alt = kw.words!.get(word) ?? Infinity;
           if (kw.folded!.size) {
             const f = kw.folded!.get(ascii ? word.toLowerCase() : foldWord(word, spec.ci === 1));
             if (f !== undefined && f < alt) alt = f;
@@ -1507,6 +1584,7 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
           clone,
           false,
           scan.unicode,
+          scan,
         );
         continue;
       }
@@ -1520,6 +1598,26 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
       produce(s, e);
     }
   }
+}
+
+/** For each index of a line: the last character other than ASCII, and surrogate, before it (-1). */
+function tables(line: string): { nonAscii: Int32Array; surrogate: Int32Array } {
+  const nonAscii = new Int32Array(line.length + 1);
+  const surrogate = new Int32Array(line.length + 1);
+  let na = -1;
+  let su = -1;
+  for (let k = 0; k < line.length; k++) {
+    nonAscii[k] = na;
+    surrogate[k] = su;
+    const c = line.charCodeAt(k);
+    if (c >= 128) {
+      na = k;
+      if (c >= 0xd800 && c <= 0xdfff) su = k;
+    }
+  }
+  nonAscii[line.length] = na;
+  surrogate[line.length] = su;
+  return { nonAscii, surrogate };
 }
 
 function isLowSurrogateAt(line: string, q: number): boolean {
