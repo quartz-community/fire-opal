@@ -141,6 +141,19 @@ interface Frame {
   body: number;
   /** A `template <int N>`'s value parameters: where they start (to the declaration's end). */
   templ: number;
+  /**
+   * Params: a declaration's for certain (C++: a name alone is an unnamed parameter's type, `f(Foo,
+   * Bar)`; not a macro's `F(a, b)` or a call `A::operator()(x)`).
+   */
+  sure: boolean;
+  /** Block: a namespace's (the top level, `namespace n {`, `extern "C" {`), no function's code. */
+  ns: boolean;
+  /** Params (`sure`): names alone (unnamed parameters' types), coloured at the end unless `bad`. */
+  lone: Unit[] | undefined;
+  /** Params: a literal or an operator no declaration has (`F(x, "a")` was a call after all). */
+  bad: boolean;
+  /** Params: the name taken for the function's type (`MACRO\n f(x, "a")`: no type if `bad`). */
+  typeAt: number;
 }
 
 function frame(role: Role, close: number): Frame {
@@ -172,6 +185,11 @@ function frame(role: Role, close: number): Frame {
     loop: -1,
     body: -1,
     templ: -1,
+    sure: false,
+    ns: false,
+    lone: undefined,
+    bad: false,
+    typeAt: -1,
   };
 }
 
@@ -285,6 +303,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
   const n = units.length;
   const cpp = d.cpp;
   const stack: Frame[] = [frame(Role.Block, -1)];
+  stack[0]!.ns = true;
   /** Type names declared in this code (`typedef … T;`, `struct S`, `class C`, `using X =`). */
   const declared = new Set<string>();
   let prev: Unit | undefined;
@@ -293,6 +312,8 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
   let closed: Frame | undefined;
   /** `templateClose`: the arguments can only be types (a keyword, `::`, `*>`, a nested `<`). */
   let evidence = false;
+  /** `templateClose`: a `,` between the arguments (`a < b, c > d;` is no expression anyone writes). */
+  let comma = false;
   scope.clear();
 
   const set = (u: Unit, cls: string): void => {
@@ -336,9 +357,10 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
    * `SCAN` units; -1 otherwise. Sets `evidence` when they can only be types. `header`: template
    * parameters (with `=` defaults).
    */
-  const templateClose = (i: number, header: boolean): number => {
+  const templateClose = (i: number, header: boolean, loose = false): number => {
     let depth = 0;
     evidence = false;
+    comma = false;
     for (let k = i; k < n && k < i + SCAN; k++) {
       const u = units[k]!;
       if (u.kind === ID) continue;
@@ -360,6 +382,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         } else if (t === "*" || t === "&" || t === "&&") {
           // `Foo*>`, `T&&,`: a type's (`a < b * c > d` multiplies)
           const after = units[k + 1];
+          if (loose && t === "*" && after !== undefined && !isPointer(after)) continue; // `N * 8`
           if (
             after === undefined ||
             !(
@@ -369,14 +392,23 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
               isText(after, ")") ||
               isPointer(after) ||
               isKeyword(after, "const") ||
+              (header && isOp(after, "=")) || // `T * = nullptr`
               (isText(after, ".") && isText(units[k + 2], "."))
             )
           )
             return -1;
           evidence = true;
-        } else if (!(header && t === "=")) return -1;
+        } else if (!(
+          (header && t === "=") ||
+          // `bitset<N / 8>` in a type's place
+          (loose && (t === "+" || t === "-" || t === "/" || t === "%"))
+        ))
+          return -1;
       } else if (type === "punctuation") {
-        if (t === ",") continue;
+        if (t === ",") {
+          if (depth === 1) comma = true;
+          continue;
+        }
         if (t === "." && isText(units[k + 1], ".") && isText(units[k + 2], ".")) {
           evidence = true;
           k += 2;
@@ -401,7 +433,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
           t === "enum"
         )
           evidence = true;
-        else return -1;
+        else if (t !== "nullptr") return -1;
       } else if (!(type === "number" || type === "boolean" || type === "constant")) return -1;
     }
     return -1;
@@ -411,10 +443,24 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
   const typeArguments = (i: number, c: number): void => {
     for (let k = i + 1; k < c; k++) {
       const u = units[k]!;
-      if (u.kind === ID && !qualifierWord(u)) {
+      if (u.kind === ID && !qualifierWord(u) && !arithmetic(units[k - 1]) && !product(k + 1)) {
         set(u, "class-name");
       }
     }
+  };
+  /** `+`, `-`, `/`, `%`, `*`: a value's operator (`bitset<N * 8>`: `N` is a value). */
+  const arithmetic = (u: Unit | undefined): boolean =>
+    u !== undefined &&
+    u.kind === TOKEN &&
+    u.type === "operator" &&
+    (u.text === "+" || u.text === "-" || u.text === "/" || u.text === "%" || u.text === "*");
+  /** A `*` at `k` that multiplies (a value follows: `N * 8`, `N * M`), or another arithmetic. */
+  const product = (k: number): boolean => {
+    const u = units[k];
+    if (!arithmetic(u)) return false;
+    if (u!.text !== "*") return true;
+    const a = units[k + 1];
+    return a !== undefined && (a.kind === ID || (a.kind === TOKEN && a.type === "number"));
   };
 
   /**
@@ -485,6 +531,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       while (k < o + 9 && isScope(units[k + 1]) && units[k + 2]?.kind === ID) k += 2;
       const next = units[k + 1];
       if (next !== undefined && next.kind === ID) return !qualifierWord(next);
+      if (cpp && isKeyword(next, "auto")) return true; // `Concept auto x`
       if (!cpp || !isOp(next, "<")) return false;
       const c = templateClose(k + 1, false);
       return c >= 0 && (units[c + 1]?.kind === ID || isPointer(units[c + 1]));
@@ -531,7 +578,8 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
    * parentheses are a cast.
    */
   const cast = (i: number, close: number): boolean => {
-    if (close - i > 12 || close <= i + 1 || !operandPlace(prev)) return false;
+    if (close - i > 12 || close <= i + 1 || !(operandPlace(prev) || isText(prev, ";")))
+      return false;
     let names = 0;
     let pointer = false;
     let keyword = false;
@@ -687,6 +735,11 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         } while (popped.close !== i && stack.length > 1);
         const parent = stack[stack.length - 1]!;
         closed = popped;
+        if (popped.close === i && popped.role === Role.Params) {
+          if (!popped.bad) {
+            if (popped.lone !== undefined) for (const x of popped.lone) set(x, "class-name");
+          } else if (popped.typeAt >= 0) units[popped.typeAt]!.cls = undefined;
+        }
         if (
           popped.close === i &&
           popped.role === Role.Params &&
@@ -734,6 +787,19 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       continue;
     }
 
+    if (
+      u.nl &&
+      justClosed?.role === Role.Call &&
+      f.decl === 0 &&
+      !f.start &&
+      (f.role === Role.Block || f.role === Role.ClassBody) &&
+      (u.kind === ID || isTypeToken(u) || isFunction(u)) &&
+      isPunct(prev, ")")
+    ) {
+      // `FOO(x)` alone on its line, a macro for a statement: the next line starts another
+      const callee = units[partner[i - 1]! - 1];
+      if (isFunction(callee) && callee!.flag && isMacro(callee!.text)) reset(f);
+    }
     let to = i;
     if (u.kind === ID) to = ident(i, u, f, next);
     else if (u.kind === TOKEN && u.type === "keyword") to = keyword(i, u, f, next);
@@ -754,8 +820,15 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
 
   /** A template's arguments after the name at `i` (when `sure`, or with `evidence`): to skip to. */
   function template(i: number, sure: boolean, after?: (u: Unit | undefined) => boolean): number {
-    const c = templateClose(i + 1, false);
-    if (c < 0 || !(sure || evidence) || (after !== undefined && !after(units[c + 1]))) return -1;
+    const c = templateClose(i + 1, false, sure);
+    // (`a < b > ::c`, `a < b > {` compare nothing anyone writes: `A<B>::c`, `A<B>{}` are a
+    // template's)
+    if (
+      c < 0 ||
+      !(sure || evidence || isScope(units[c + 1]) || isPunct(units[c + 1], "{")) ||
+      (after !== undefined && !after(units[c + 1]))
+    )
+      return -1;
     typeArguments(i + 1, c);
     return c;
   }
@@ -839,9 +912,12 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       case Role.ClassBody:
         return member(i, u, f, next);
       case Role.EnumBody:
-        if (f.start) set(u, "property");
-        f.start = false;
-        return i;
+        if (f.start) {
+          set(u, "property");
+          f.start = false;
+          return i;
+        }
+        return expression(i, u, f, next, scoped); // a value: `A = is_const<T>::value`
       case Role.Block:
         return statement(i, u, f, next, scoped);
       default:
@@ -876,7 +952,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       cpp &&
       isPunct(next, "{") &&
       // (`[n, i{0}]`: a lambda's capture)
-      !isPunct(units[f.close], "]") &&
+      !(isPunct(units[f.close], "]") && units[partner[f.close] ?? -1]?.flag === true) &&
       (scoped ||
         (operandPlace(prev) &&
           !(isPointer(prev) && (prev2?.kind === ID || isTypeToken(prev2) || isType(prev2))))) &&
@@ -887,11 +963,14 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       set(u, "class-name");
       return i;
     }
-    if (cpp && isOp(next, "<") && (scoped || known(u))) {
+    if (cpp && isOp(next, "<")) {
+      // (`A<B>::c`: a template's, see `template`)
       const c = template(
         i,
         known(u),
-        (a) => isPunct(a, "(") || isPunct(a, "{") || isScope(a) || a?.kind === ID,
+        (a) =>
+          (scoped || known(u) || isScope(a) || isPunct(a, "{")) &&
+          (isPunct(a, "(") || isPunct(a, "{") || isScope(a) || a?.kind === ID),
       );
       if (c >= 0) {
         set(u, "class-name");
@@ -914,23 +993,87 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         return c;
       }
     }
+    const ends =
+      isText(next, ",") ||
+      i + 1 === f.close ||
+      isOp(next, "=") ||
+      isPunct(next, "[") ||
+      isKeyword(next, "__attribute__");
+    if (f.decl === 1 && next?.kind === ID && !qualifierWord(next) && typed(prev)) {
+      const k = i + 2;
+      if (
+        isMacro(name(next)) &&
+        !isMacro(name(u)) &&
+        (isText(units[k], ",") || k === f.close || isOp(units[k], "=") || isPunct(units[k], "["))
+      ) {
+        // `int argc UNUSED`, `T x GUARDED_BY(m)`: the parameter, then a macro for an attribute
+        set(u, "parameter");
+        if (u.cls !== undefined) (f.names ??= []).push(name(u));
+        f.decl = 2;
+        return i;
+      }
+      // `T *RESTRICT p`, `T API *p`: a macro for a qualifier (no type after a `*`)
+      if (isPointer(prev)) return i;
+    }
     if (typeFollowsAt(i)) {
       set(u, "class-name");
       declared.add(name(u));
       f.decl = 1;
-    } else if (
-      f.decl === 1 &&
-      (isText(next, ",") ||
-        i + 1 === f.close ||
-        isOp(next, "=") ||
-        isPunct(next, "[") ||
-        isKeyword(next, "__attribute__"))
-    ) {
+    } else if (f.decl === 1 && ends && !onlySpecifiers(i)) {
       set(u, "parameter");
       if (u.cls !== undefined) (f.names ??= []).push(name(u));
       f.decl = 2;
+    } else if (
+      (f.decl === 1 || (f.decl === 0 && f.sure)) &&
+      (isText(next, ",") || i + 1 === f.close || (f.decl === 0 && isOp(next, "=")))
+    ) {
+      // an unnamed parameter's type: `f(const Foo)`; C++'s `f(Foo, Bar)`, `f(Foo = {})` (at the
+      // list's end: `MACRO\n f(x, "a")` calls)
+      if (f.decl === 1) set(u, "class-name");
+      else (f.lone ??= []).push(u);
+      f.decl = 2;
     }
     return i;
+  }
+
+  /** A type's before a declarator: a type keyword, a type, a pointer, a template's `>`. */
+  function typed(p: Unit | undefined): boolean {
+    return (
+      p !== undefined &&
+      (isType(p) ||
+        isPointer(p) ||
+        isOp(p, ">") ||
+        isOp(p, ">>") ||
+        (p.kind === ID && p.cls === "class-name"))
+    );
+  }
+
+  /** `f(int n)`, `f(a) {` at `k`: a function's name and declared parameters, or a body. */
+  function declaredFunction(k: number): boolean {
+    if (!isFunction(units[k]) || !isPunct(units[k + 1], "(")) return false;
+    const c = partner[k + 1]!;
+    return c >= 0 && (afterParams(c) || declarative(k + 1));
+  }
+
+  /** `GUARDED_BY(m)` at `k`, after a declarator: a macro for an attribute (`P_((int a))` declares). */
+  function attributeMacro(k: number): boolean {
+    const m = units[k];
+    return (
+      isFunction(m) && isMacro(m!.text) && isPunct(units[k + 1], "(") && !isPunct(units[k + 2], "(")
+    );
+  }
+
+  /** Only specifiers before the name at `i` in its parameter (`const Foo`): it is the type. */
+  function onlySpecifiers(i: number): boolean {
+    let k = i - 1;
+    while (k > i - 5) {
+      const p = units[k];
+      if (p === undefined || p.kind !== TOKEN) return false;
+      if (p.type !== "keyword") return k < i - 1 && (isText(p, ",") || isPunct(p, "("));
+      if (!d.specifiers.has(p.text) || isType(p)) return false;
+      k--;
+    }
+    return false;
   }
 
   /** What follows the name at `i` makes it a type: a name, `*`, `&`, `const`, `...` (a pack). */
@@ -945,7 +1088,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       isPointer(next) ||
       isKeyword(next, "const") ||
       isKeyword(next, "volatile") ||
-      (cpp && isKeyword(next, "operator"))
+      (cpp && (isKeyword(next, "operator") || isKeyword(next, "auto"))) // (`Concept auto x`)
     );
   }
 
@@ -968,6 +1111,18 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         set(u, "class-name");
         if (!isScope(units[c + 1])) f.decl = 1;
         return c;
+      }
+    }
+    if (f.decl === 1 && typed(prev) && (isFunction(next) || next?.kind === ID)) {
+      if (isMacro(name(u))) return i; // `void CALLBACK f(`: a calling convention
+      if (attributeMacro(i + 1)) {
+        // `int x GUARDED_BY(m);`: the field, then a macro for an attribute
+        if (f.typedef) {
+          set(u, "class-name");
+          declared.add(name(u));
+        } else set(u, "property");
+        f.decl = 2;
+        return i;
       }
     }
     if (f.decl <= 1 && typeFollowsAt(i)) {
@@ -1034,6 +1189,14 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       // the declared name (a local: plain); `int WINAPI f(`, `API T *f(`: a calling convention,
       // a macro before the type
       f.start = false;
+      if (cpp && isOp(next, "<")) {
+        // `T A<B>::f(`: the declarator's qualifier
+        const c = template(i, true, isScope);
+        if (c >= 0) {
+          set(u, "class-name");
+          return c;
+        }
+      }
       if (
         isPointer(next) &&
         prev !== undefined &&
@@ -1047,10 +1210,14 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         declared.add(name(u));
         return i;
       }
-      if (!(
-        next !== undefined &&
-        (next.kind === ID || isFunction(next) || isPointer(next) || isType(next))
-      )) {
+      if (
+        !(
+          next !== undefined &&
+          (next.kind === ID || isFunction(next) || isPointer(next) || isType(next))
+        ) ||
+        // `int x GUARDED_BY(m) = 0;`: the variable, then a macro for an attribute
+        (attributeMacro(i + 1) && !isMacro(name(u)) && typed(prev))
+      ) {
         f.decl = 2;
         f.pending = undefined;
         hide(u); // a local (`int x = …`): it hides a parameter `x`
@@ -1072,13 +1239,19 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       // `vector<int> v;` (`a < b > c;` compares); `Vec<D> v = x;`, `Vec<D> v{x}`, `A<B> &r = x`
       // declare (`(a < b > c) = x` assigns to no lvalue), and so does `Vec<D> API f(` (two names)
       const end = templateClose(i + 1, false);
+      const listed = comma;
       const c = template(
         i,
         scoped ||
           known(u) ||
           f.spec ||
           (end >= 0 &&
-            (initialized(end + 1) || (conventionBefore(end + 1) && isFunction(units[end + 2])))),
+            (initialized(end + 1) ||
+              (conventionBefore(end + 1) && isFunction(units[end + 2])) ||
+              // `auto_ptr<T> f(int n)`, `Vec<T> f(a) {`: a function's declaration
+              declaredFunction(end + 1) ||
+              // `SmallVector<T, 2> v;` (`a < b, 2 > v` compares for nothing)
+              (listed && units[end + 1]?.kind === ID))),
         (a) =>
           a !== undefined &&
           (a.kind === ID ||
@@ -1100,8 +1273,8 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       next !== undefined &&
       ((next.kind === ID && !qualifierWord(next)) ||
         isFunction(next) ||
-        // `T A::f(`: Prism's `A`
-        (isTypeToken(next) && isScope(units[i + 2])) ||
+        // `T A::f(`, `T A<B>::f(`: Prism's `A`
+        (isTypeToken(next) && (isScope(units[i + 2]) || (cpp && isOp(units[i + 2], "<")))) ||
         isKeyword(next, "const") ||
         isKeyword(next, "volatile") ||
         (cpp && isKeyword(next, "operator")))
@@ -1113,7 +1286,13 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       return i;
     }
     if (isPointer(next)) {
-      if (known(u) || f.spec || pointerDeclaration(i + 1) || pointerList(i + 1)) {
+      if (
+        known(u) ||
+        f.spec ||
+        pointerDeclaration(i + 1) ||
+        pointerList(i + 1) ||
+        pointerAlone(i + 1)
+      ) {
         set(u, "class-name");
         declared.add(name(u));
         f.decl = 1;
@@ -1197,18 +1376,15 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     if (ATTRIBUTES.has(k) && isPunct(next, "(") && partner[i + 1]! > i) {
       // `__attribute__((…))`, `alignas(…)`: no part of the declaration
       const c = partner[i + 1]!;
-      if (scope.size > 0 && (k === "static_assert" || k === "_Static_assert")) {
-        // (an assertion's condition is code: its parameters' uses)
+      if (k === "static_assert" || k === "_Static_assert") {
+        // (an assertion's condition is code: members, its parameters' uses)
         for (let m = i + 2; m < c; m++) {
           const x = units[m]!;
+          if (x.kind !== ID) continue;
           const before = units[m - 1]!;
-          if (
-            x.kind === ID &&
-            !isText(before, ".") &&
-            !isOp(before, "->") &&
-            !isScope(before) &&
-            !isPunct(units[m + 1], "(")
-          ) {
+          if ((isText(before, ".") && !isText(units[m - 2], ".")) || isOp(before, "->")) {
+            if (!isPunct(units[m + 1], "(")) set(x, "property-access");
+          } else if (scope.size > 0 && !isScope(before) && !isPunct(units[m + 1], "(")) {
             const b = scope.lookup(x, host);
             if (b !== undefined && b.param) set(x, "parameter");
           }
@@ -1223,6 +1399,16 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     }
     if (k === "operator") {
       f.start = false;
+      return i;
+    }
+    if (
+      k === "typename" &&
+      cpp &&
+      f.decl === 0 &&
+      (f.role === Role.Block || f.role === Role.ClassBody)
+    ) {
+      // `typename A<T>::type f(`: a type follows (the start is kept)
+      f.spec = true;
       return i;
     }
     if (d.specifiers.has(k)) {
@@ -1314,7 +1500,14 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     let role = Role.Other;
     let isCast = false;
     let binds = true;
-    const holder = f.role === Role.Block || f.role === Role.ClassBody;
+    let sure = false;
+    /** C's too: a function pointer's, a prototype's (only a definition lists names alone, K&R's). */
+    let c = false;
+    let typeAt = -1;
+    // (a `for`'s or a condition's head holds no function's declaration)
+    const holder = (f.role === Role.Block && f.loop < 0) || f.role === Role.ClassBody;
+    /** The name before the `(` is a function's, not a macro's (`F(a, b)`: anything). */
+    const named = p !== undefined && !isMacro(name(p));
     f.newType = false;
     f.afterParams = false;
     if (f.header) {
@@ -1328,12 +1521,28 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       role = Role.Params;
       f.fnParams = -1;
       binds = false;
+      sure = true;
+      c = true;
     } else if (isKeyword(p, "catch")) {
       role = Role.Params;
+      sure = true;
+    } else if (cpp && isKeyword(p, "requires") && isPunct(units[close + 1], "{")) {
+      // `requires (T t) { t.f(); }`: the requirement's parameters
+      role = Role.Params;
+      sure = true;
     } else if (f.role === Role.Params && p === units[partner[f.close]!] && close + 1 === f.close) {
       // `int f P_((int a))`: a prototype through a macro
       role = Role.Params;
-    } else if (isKeyword(p, "for")) {
+    } else if (
+      isKeyword(p, "for") ||
+      // C++'s `if (auto x = f(); x)`, `while (T *p = next())`, `switch (auto k = g(); k)`: a
+      // condition may declare (its names last as a `for` head's)
+      (cpp &&
+        (isKeyword(p, "if") ||
+          isKeyword(p, "while") ||
+          isKeyword(p, "switch") ||
+          (isKeyword(p, "constexpr") && isKeyword(p2, "if"))))
+    ) {
       const fr = frame(Role.Block, close);
       fr.loop = scope.mark;
       stack.push(fr);
@@ -1346,24 +1555,23 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       (isKeyword(p2, "operator") || isKeyword(units[i - 3], "operator")) &&
       !isKeyword(p, "operator")
     ) {
-      // `operator==(`, `operator bool(`, `operator()(`, `operator[](`, `operator"" _x(`
-      role = Role.Params;
-      f.decl = 4;
+      // `operator==(`, `operator bool(`, `operator()(`, `operator[](`, `operator"" _x(`: declared
+      // after a type, in a class or before a body (`A::operator()(x);` calls one)
+      if (
+        f.decl !== 3 &&
+        ((holder && f.decl === 1) || f.role === Role.ClassBody || afterParams(close))
+      ) {
+        role = Role.Params;
+        f.decl = 4;
+        sure = true;
+      } else role = Role.Call;
     } else if (cpp && isPunct(p, "]") && partner[i - 1]! >= 0 && units[partner[i - 1]!]!.flag) {
       role = Role.Params; // a lambda's
-    } else if (
-      (holder || f.role === Role.Params) &&
-      f.decl <= 1 &&
-      (f.decl === 1 ||
-        f.role === Role.Params ||
-        // `T (*f)(int)`: Prism takes `T (` for a call
-        (isFunction(p) && p!.flag && isPunct(units[close + 1], "("))) &&
-      isPointer(units[i + 1]) &&
-      (units[i + 2]?.kind === ID || isTypeToken(units[i + 2])) &&
-      i + 3 === close
-    ) {
-      // `int (*f)(int)`, `void (*cb)(int)`: a function pointer's name (Prism's `*_t` stays)
-      const id = units[i + 2]!;
+      sure = true;
+    } else if (functionPointer(i, close, f, p)) {
+      // `int (*f)(int)`, `void (*cb)(int)`, `void (WINAPI *cb)(int)`: a function pointer's name
+      // (Prism's `*_t` stays)
+      const id = units[close - 1]!;
       if (id.kind === ID) {
         if (f.role === Role.Params) {
           set(id, "parameter");
@@ -1389,11 +1597,17 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
         f.role === Role.ClassBody ||
         declarative(i) ||
         afterParams(close) ||
-        conventionBefore(i - 2))
+        conventionBefore(i - 2) ||
+        // `static bool f(Foo *p);` (a namespace's variable isn't `a * b`'s)
+        (f.ns && pointerParameter(i)))
     ) {
       // `int f(`, `Foo *f(`, `void A::f(` (C++'s `Foo x(a, b)` may be a variable)
       role = Role.Params;
       f.decl = 4;
+      sure = named;
+      c = isText(units[close + 1], ";");
+      // (`TEST_POINT\n log(x, "a");`: a macro, then a call)
+      if (p2 !== undefined && p2.kind === ID && p2.cls === "class-name" && p!.nl) typeAt = i - 2;
     } else if (
       f.role === Role.ClassBody &&
       isFunction(p) &&
@@ -1404,8 +1618,22 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       // a constructor, a destructor
       role = Role.Params;
       f.decl = 4;
+      sure = named;
     } else if (cpp && holder && isFunction(p) && p!.flag && isScope(p2) && afterParams(close)) {
       // `A::A(int x) : …`, `A::f(int x) {`
+      role = Role.Params;
+      f.decl = 4;
+      sure = true;
+    } else if (
+      holder &&
+      f.decl !== 3 &&
+      isPunct(p, ")") &&
+      partner[i - 1]! >= 0 &&
+      isFunction(units[partner[i - 1]! - 1]) &&
+      isPunct(units[close + 1], "{") &&
+      declarative(i)
+    ) {
+      // `WRAPPER(int, open)(const char *path, int flags) {`: a function a macro names
       role = Role.Params;
       f.decl = 4;
     } else if (
@@ -1424,9 +1652,79 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     const fr = frame(role, close);
     fr.cast = isCast;
     fr.binds = binds;
+    fr.sure = sure && (cpp || c);
+    fr.typeAt = typeAt;
     stack.push(fr);
     f.start = false;
     return i;
+  }
+
+  /**
+   * `(*f)` at `i` (to `close`), `(WINAPI *f)`, `(__stdcall *f)`: a function pointer's declarator,
+   * after a type, in a parameter list or before its parameters (`T (*f)(int)`: Prism takes `T (`
+   * for a call).
+   */
+  function functionPointer(i: number, close: number, f: Frame, p: Unit | undefined): boolean {
+    if (!(
+      ((f.role === Role.Block && f.loop < 0) ||
+        f.role === Role.ClassBody ||
+        f.role === Role.Params) &&
+      f.decl <= 1 &&
+      (f.decl === 1 ||
+        f.role === Role.Params ||
+        (isFunction(p) && p!.flag && isPunct(units[close + 1], "(")))
+    ))
+      return false;
+    let k = i + 1;
+    const c = units[k];
+    // a calling convention (then parameters: `(FILE *f)` declares `f`)
+    if (
+      c !== undefined &&
+      c.kind === ID &&
+      (qualifierWord(c) || isMacro(name(c))) &&
+      isPunct(units[close + 1], "(")
+    )
+      k++;
+    return (
+      isPointer(units[k]) &&
+      (units[k + 1]?.kind === ID || isTypeToken(units[k + 1])) &&
+      k + 2 === close
+    );
+  }
+
+  /** `(Foo *p, …`, `(ns::Foo &r)` at `o`: a declared parameter (`a * b` multiplies, `a *b` hardly). */
+  function pointerParameter(o: number): boolean {
+    let k = o + 1;
+    while (k < o + 9 && units[k]?.kind === ID && isScope(units[k + 1])) k += 2;
+    if (units[k]?.kind !== ID || !isPointer(units[k + 1])) return false;
+    let m = k + 1;
+    while (m < k + 4 && isPointer(units[m])) m++;
+    if (!oneSided(k + 1, m) || units[m]?.kind !== ID) return false;
+    const after = units[m + 1];
+    return isText(after, ",") || isOp(after, "=") || isPunct(after, "[") || m + 1 === partner[o];
+  }
+
+  /**
+   * The pointers from `k` to `m` (excluded) between two names touch one of them: `Foo *p`, `Foo*
+   * p` declare, as people write them (`a * b`, `a*b` multiply).
+   */
+  function oneSided(k: number, m: number): boolean {
+    const a = units[k - 1]!;
+    const b = units[m];
+    const left =
+      a.kind === ID && a.at + 1 === units[k]!.at && a.end === (host[a.at] as string).length;
+    const right =
+      b !== undefined && b.kind === ID && b.offset === 0 && b.at === units[m - 1]!.at + 1;
+    return left !== right;
+  }
+
+  /** `Foo *p;`, `Foo* p, *q;`, `Foo *a[3];`: from the `*` at `k`, a declaration (see `oneSided`). */
+  function pointerAlone(k: number): boolean {
+    let m = k;
+    while (m < k + 4 && isOp(units[m], "*")) m++;
+    if (!oneSided(k, m) || units[m]?.kind !== ID) return false;
+    const after = units[m + 1];
+    return isText(after, ";") || isText(after, ",") || isPunct(after, "[");
   }
 
   function bracket(i: number, f: Frame): number {
@@ -1480,6 +1778,9 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     else if (f.decl === 4 && prev?.kind === ID && isMacro(name(prev))) role = Role.Block; // `f(…) NOEXCEPT {`
     const fr = frame(role, close);
     if (role === Role.ClassBody) fr.name = f.head;
+    // a namespace's body, `extern "C" {`: declarations
+    else if (role === Role.Block && f.ns && (f.pending === Role.Block || prev?.type === "string"))
+      fr.ns = true;
     if (close >= 0) fr.mark = scope.mark;
     if (f.bound >= 0) {
       if (role === Role.Block && close >= 0 && !isKeyword(prev2, "extern")) {
@@ -1544,12 +1845,17 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       if (
         cpp &&
         isOp(next, "<") &&
-        f.start &&
-        f.decl === 0 &&
+        ((f.start && f.decl === 0) || f.decl === 1) &&
         (f.role === Role.Block || f.role === Role.ClassBody)
       ) {
-        // `Matrix<T>::Matrix(`, `Foo<T> x;`: Prism's class name, its arguments
-        const c = template(i, true, (a) => isScope(a) || a?.kind === ID || isPointer(a));
+        // `Matrix<T>::Matrix(`, `Foo<T> x;`: Prism's class name, its arguments (after the type,
+        // the declarator's qualifier: `T A<B>::f(`)
+        const first = f.decl === 0;
+        const c = template(
+          i,
+          true,
+          (a) => isScope(a) || (first && (a?.kind === ID || isPointer(a))),
+        );
         if (c >= 0) {
           if (!isScope(units[c + 1])) {
             f.decl = 1;
@@ -1576,6 +1882,14 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
     if (f.role === Role.Params) {
       if (t === ",") f.decl = 0;
       else if (t === "=" && u.type === "operator") f.decl = 3;
+      else if (
+        f.decl !== 3 &&
+        (u.type === "string" ||
+          u.type === "number" ||
+          u.type === "char" ||
+          (u.type === "operator" && !(t === "*" || t === "&" || t === "&&")))
+      )
+        f.bad = true;
       return i;
     }
     if (t === ";") {
@@ -1592,7 +1906,7 @@ function classify(d: Dialect, units: Unit[], partner: Int32Array, host: TokenStr
       return i;
     }
     if (u.type === "operator") {
-      if (t === "=") {
+      if (t === "=" && !isKeyword(prev, "operator")) {
         unbind(f); // `f(int x) = delete;`
         if (f.decl === 1 || f.decl === 2) f.decl = 3;
         if (f.using === 1) {

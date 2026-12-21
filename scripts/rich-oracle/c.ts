@@ -89,6 +89,9 @@ const VARIABLES = new Set([
   "catch_clause",
 ]);
 
+/** A macro's name, by convention. */
+const MACRO = /^[A-Z][A-Z0-9_]+$/;
+
 /** The row of an identifier from its path in tree-sitter-c's (or -cpp's) syntax tree. */
 export function kind(path: Step[]): [string, Array<string | null>] | undefined {
   const k = path.length - 1;
@@ -110,6 +113,8 @@ export function kind(path: Step[]): [string, Array<string | null>] | undefined {
       if (type === "class_specifier" || type === "struct_specifier" || type === "union_specifier")
         return undefined;
     }
+    // `bool a HB_UNUSED`: tree-sitter-cpp makes `a HB_UNUSED` a qualified name with a missing `::`
+    if (t === "qualified_identifier" && path[a]!.node.hasError) return undefined;
     if (
       t === "attribute_declaration" ||
       t === "attribute_specifier" ||
@@ -154,6 +159,14 @@ export function kind(path: Step[]): [string, Array<string | null>] | undefined {
     e--;
   if (path[e - 1]!.type === "call_expression" && path[e]!.field === "function") return ["call", F];
   if (p.type === "enumerator" && id.field === "name") return ["enum constant", P];
+  // `int a UNUSED`, `T *p HB_UNUSED`: tree-sitter takes the macro after the name (an attribute)
+  // for the declared name, and the name for an error (unlabelled): no row
+  if (
+    id.field === "declarator" &&
+    id.node.previousSibling?.type === "ERROR" &&
+    MACRO.test(id.node.text)
+  )
+    return undefined;
   // a declared name: up through its declarators to what declares it
   let a = k;
   let fn = false;
@@ -322,11 +335,15 @@ export function oracle(
       "other",
     ],
     thresholds: {
-      "field access": 0.95,
-      "field decl": 0.95,
-      "parameter decl": 0.98,
-      // (its misses: parameters the refiner doesn't declare, `T A<B>::f(`, macro-made functions)
-      "parameter use": 0.985,
+      // (most misses: tree-sitter's, macros it takes for types: `API int f(`, `TEST(A, B)`;
+      // `a<b> c;`, `a *b;` stay ambiguous)
+      "type use": 0.88,
+      "field access": 0.99,
+      "field decl": 0.97,
+      "parameter decl": 0.99,
+      // (its misses: parameters the refiner doesn't declare, Prism's `generic-function` across
+      // `a < b; … operator>(`)
+      "parameter use": 0.995,
       designator: 0.95,
       label: 0.995,
       "variable decl": 0.995,

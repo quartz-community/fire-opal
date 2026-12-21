@@ -98,6 +98,28 @@ const RICH_PIECES = [
   " x ",
   "{",
   "}",
+  // conditions that declare, unnamed parameters, operators, macros around declarations
+  "if (auto x = f(); x) ",
+  "while (T *p = next()) ",
+  "switch (auto k = g(); k) ",
+  "if constexpr (",
+  "void f(Foo, Bar);",
+  "A::operator()(x);",
+  "T& operator=(const T& o) ",
+  "typename A<T>::type ",
+  "is_const<T>::value",
+  "requires (T t) { t.f(); }",
+  "Concept auto x",
+  "* = nullptr>",
+  "static bool f(Foo* p);",
+  "int a UNUSED",
+  "int x GUARDED_BY(m);",
+  "void CALLBACK f(",
+  "auto_ptr<T> f(int n) ",
+  "bitset<N * 8> ",
+  "SmallVector<T, 2> v;",
+  "view<T>{ ",
+  "enum { A = B<T>::value };",
 ];
 
 supersetSuite("cpp", RICH_PIECES, corpus("cpp"), 10000);
@@ -352,7 +374,118 @@ describe("C++ refinements", () => {
       "void f(int [x]) {\n  for (auto x : xs) { x; }\n  [x];\n}",
     );
   });
+  it("parameters' uses: hidden by a condition's declarations (`if (auto x = …; x)`)", () => {
+    const p = (code: string) => params("cpp", code);
+    expect(
+      p(
+        "void f(int x, T *p, int n) {\n  if (auto x = g(); x) { use(x); }\n  while (T *p = next()) { p->a(); }\n  switch (auto n = k(); n) {}\n  x + n;\n}",
+      ),
+    ).toBe(
+      "void f(int [x], T *[p], int [n]) {\n  if (auto x = g(); x) { use(x); }\n  while (T *p = next()) { p->a(); }\n  switch (auto n = k(); n) {}\n  [x] + [n];\n}",
+    );
+    // (without braces, to the end of the block around: late, never a wrong colour)
+    expect(p("void f(int x) {\n  if (int x = 3) h(x);\n  x;\n}")).toBe(
+      "void f(int [x]) {\n  if (int x = 3) h(x);\n  x;\n}",
+    );
+    expect(p("void f(int n) {\n  if constexpr (n > 1) { use(n); }\n  while (n--) g(n);\n}")).toBe(
+      "void f(int [n]) {\n  if constexpr ([n] > 1) { use([n]); }\n  while ([n]--) g([n]);\n}",
+    );
+    // (`A::operator()(x)` calls one: `x` is a use)
+    expect(p("void f(int k) {\n  if (Cmp::operator()(k, y)) {}\n  z = A::operator()(k);\n}")).toBe(
+      "void f(int [k]) {\n  if (Cmp::operator()([k], y)) {}\n  z = A::operator()([k]);\n}",
+    );
+    expect(p("T& operator=(const T& o) { x = o.x; return *this; }")).toBe(
+      "T& operator=(const T& [o]) { x = [o].x; return *this; }",
+    );
+  });
+  it("unnamed parameters, `typename` return types, templates before `::`, concepts", () => {
+    expect(
+      cpp("class C {\n  void erase(Iter, Iter) noexcept;\n  void g(const Foo, Bar = Bar());\n};"),
+    ).toEqual(["Iter:class-name", "Iter:class-name", "Foo:class-name", "Bar:class-name"]);
+    expect(
+      cpp(
+        "template <class T>\ntypename C<T>::size_type\nC<T>::\ncount(node_pointer p) const\n{ return p; }",
+      ),
+    ).toEqual([
+      "T:class-name",
+      "size_type:class-name",
+      "T:class-name",
+      "node_pointer:class-name",
+      "p:parameter",
+      "p:parameter",
+    ]);
+    expect(cpp("v = is_const<T>::value && is_pointer<T>::value;")).toEqual([
+      "is_const:class-name",
+      "T:class-name",
+      "is_pointer:class-name",
+      "T:class-name",
+    ]);
+    expect(
+      cpp("void f(input_iterator auto first);\nconcept E = requires(T t) { t.eat(); };"),
+    ).toEqual([
+      "input_iterator:class-name",
+      "first:parameter",
+      "T:class-name",
+      "t:parameter",
+      "t:parameter",
+    ]);
+    expect(cpp("static bool init(Window* window);")).toEqual([
+      "Window:class-name",
+      "window:parameter",
+    ]);
+  });
+  it("templates before a function's name, values in a type's arguments", () => {
+    const p = (code: string) => params("cpp", code);
+    expect(p("auto_ptr< Table > make( int n ) { return n; }")).toBe(
+      "auto_ptr< Table > make( int [n] ) { return [n]; }",
+    );
+    expect(cpp("std::bitset<N * 8> f(const std::array<T, N / 2>& a);")).toEqual([
+      "std:class-name",
+      "bitset:class-name",
+      "std:class-name",
+      "array:class-name",
+      "T:class-name",
+      "a:parameter",
+    ]);
+    // (an expression: `a < b > f(a)` compares)
+    expect(p("void g(int a, int b) { x = a < b > f(a); }")).toBe(
+      "void g(int [a], int [b]) { x = [a] < [b] > f([a]); }",
+    );
+  });
+  it("templates no expression could be: argument lists, braces after, enum values; casts", () => {
+    expect(
+      cpp("void f() {\n  SmallVector<Item, 2> items;\n  return view<node>{ get() };\n}"),
+    ).toEqual(["SmallVector:class-name", "Item:class-name", "view:class-name", "node:class-name"]);
+    expect(cpp("enum { value = is_const<T>::value };\nx = t[s + uint_least32_t{ 1 }];")).toEqual([
+      "value:property",
+      "is_const:class-name",
+      "T:class-name",
+      "uint_least32_t:class-name",
+    ]);
+    expect(cpp("for (int y = 0; (std::size_t)y < n; y++) {}")).toEqual([
+      "std:class-name",
+      "size_t:class-name",
+    ]);
+    // (`a < b > c;` compares; a lambda's `[n, i{0}]` captures)
+    expect(cpp("a < b > c; auto g = [n, i{0}]() { return i; };")).toEqual([]);
+  });
+  it("macros around declarators: attributes, calling conventions", () => {
+    expect(
+      cpp("class C {\n  int a GUARDED_BY(mu);\n  static void CALLBACK OnEvent(int code) {}\n};"),
+    ).toEqual(["a:property", "code:parameter"]);
+    expect(cpp("void f(int argc UNUSED, char* RESTRICT p);")).toEqual([
+      "argc:parameter",
+      "p:parameter",
+    ]);
+    // (macros' arguments in a class: no unnamed parameters)
+    expect(cpp("class C {\n  DECLARE_X(int, y);\n  Q_DISABLE_COPY(C)\n};")).toEqual([]);
+  });
   it("leaves alone: comparisons, direct initialization, range-for, locals, namespaces", () => {
+    // (a namespace's `Foo x(a * b)`: no `Foo* p`)
+    expect(cpp("Foo x(a * b); Foo y(a, b); void f() { int n(a *b); }")).toEqual([
+      "Foo:class-name",
+      "Foo:class-name",
+    ]);
     expect(cpp("a < b > c; x = a < b && c > d; if (i < n && j > m) {}")).toEqual([]);
     expect(cpp("a < b > c == d; a & b; x & y == z;")).toEqual([]);
     expect(cpp("int x(5); Foo f(a, b); std::string t(10, 'x');")).toEqual([
@@ -380,5 +513,9 @@ describe("C++ rich tokens: linear time", () => {
     "nested lambdas": "[&](int a) { [a](int b) { a + b + ",
     "structured bindings": "void f(int a) { auto [a, b] = ",
     templates: "template <int N> struct S { int x[N]; ",
+    conditions: "void f(int a) { if (auto a = g(); a) ",
+    "chained comparisons": "a < b < ",
+    "unnamed parameters": "void f(A, ",
+    "template values": "std::bitset<N * ",
   });
 });
