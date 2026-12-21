@@ -1,4 +1,4 @@
-// The textmate mode for C, C++, Rust and Swift: scoped tokens give the code back whatever the
+// The TextMate mode for C, C++, Rust and Swift: scoped tokens give the code back whatever the
 // input, a few scopes as Shiki's grammars give them, and linear time (long inputs, deep nesting).
 // Colour parity with Shiki is measured by scripts/textmate/parity.ts.
 import fs from "node:fs";

@@ -1,4 +1,4 @@
-// The textmate mode for Kotlin: the scopes Shiki's Kotlin grammar gives the usual constructs, and
+// The TextMate mode for Kotlin: the scopes Shiki's Kotlin grammar gives the usual constructs, and
 // linear time on inputs that make its regexes scan ahead (generics, type annotations, templates).
 import { describe, expect, it } from "vitest";
 import { loadLanguages, scopeTokenizerFor } from "../../src/index";

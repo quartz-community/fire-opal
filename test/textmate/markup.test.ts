@@ -1,4 +1,4 @@
-// The textmate mode's JSON, CSS, YAML, HTML and Markdown scopers: their scoped tokens give the
+// The TextMate mode's JSON, CSS, YAML, HTML and Markdown scopers: their scoped tokens give the
 // code back whatever the input, a few constructs get the scopes Shiki's grammars give them, and
 // the time they take grows linearly (nesting, long lines, unclosed constructs). Colour parity with
 // Shiki itself is measured by scripts/textmate/parity.ts.

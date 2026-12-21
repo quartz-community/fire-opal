@@ -1,4 +1,4 @@
-// Dev-only: Shiki's scopes next to Opal's rich-mode scopes, for a snippet or files.
+// Dev-only: Shiki's scopes next to the TextMate mode's scopes, for a snippet or files.
 // tsx scripts/textmate/dump.ts <lang> <file | -e code | @list> [shiki | tm | diff | cdiff] [grep]
 //   cdiff: runs whose colour differs from Shiki's on THEMES (Shiki's scopes vs ours); with @list
 //   (a file of paths) over every file, keeping the runs whose scopes match the regex `grep`.

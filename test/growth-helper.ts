@@ -3,7 +3,7 @@
 // cases. Times are this process's CPU time, the small and large runs interleaved, best of five:
 // other processes (test files running in parallel, other jobs) then hardly affect the ratio.
 import { expect, it } from "vitest";
-import { type TokenizerOptions, tokenizerFor } from "../src/languages";
+import { tokenizerFor } from "../src/languages";
 
 /** CPU time (user and system) of `f`, in milliseconds. */
 const cpu = (f: () => unknown) => {
@@ -14,12 +14,8 @@ const cpu = (f: () => unknown) => {
 };
 
 /** One test per case: `unit` repeated to n and 4n characters (n from 16k, so the smaller takes 20 ms). */
-export function growth(
-  language: string,
-  cases: Record<string, string>,
-  options: TokenizerOptions = {},
-) {
-  const run = tokenizerFor(language, options)!;
+export function growth(language: string, cases: Record<string, string>) {
+  const run = tokenizerFor(language)!;
   for (const [name, unit] of Object.entries(cases)) {
     it(
       name,

@@ -1,4 +1,4 @@
-// The textmate mode for C#: the scopes Shiki's C# grammar gives the usual constructs, and linear
+// The TextMate mode for C#: the scopes Shiki's C# grammar gives the usual constructs, and linear
 // time on inputs that nest or run long (brackets, generics, strings, comments).
 import { describe, expect, it } from "vitest";
 import { loadLanguages, scopeTokenizerFor } from "../../src/index";

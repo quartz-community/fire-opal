@@ -1,4 +1,4 @@
-// The rich mode: Opal's tokens labelled with the TextMate scopes Shiki's grammars give the code,
+// The TextMate mode: Opal's tokens labelled with the TextMate scopes Shiki's grammars give the code,
 // coloured by a TextMate theme (a VS Code / Shiki theme's JSON). Languages are TextMate grammars
 // (Shiki's, Opal's own and vendored ones), compiled to JavaScript (src/textmate/grammars/, run by
 // src/textmate/engine.ts), and for Java, Kotlin, JSON, CSS, YAML and Rust hand-written scanners
@@ -81,7 +81,7 @@ async function load(id: string): Promise<void> {
 }
 
 /**
- * Loads languages for the rich mode (any of their names; names Opal doesn't know are left out),
+ * Loads languages for the TextMate mode (any of their names; names Opal doesn't know are left out),
  * with the languages they embed (as Shiki does: HTML's JavaScript and CSS, PHP's HTML, …). A
  * language a loaded one can embed but doesn't need (Markdown's fences) is highlighted inside it
  * once it is loaded too. Resolves to the languages' ids.

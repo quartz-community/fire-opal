@@ -1,4 +1,4 @@
-// The textmate mode for Java, C# and Kotlin: scoped tokens give the code back whatever the input,
+// The TextMate mode for Java, C# and Kotlin: scoped tokens give the code back whatever the input,
 // in linear time, and the scopes Shiki's grammars give the usual constructs.
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";

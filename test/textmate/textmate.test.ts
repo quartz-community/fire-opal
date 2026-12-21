@@ -1,4 +1,4 @@
-// The textmate mode (src/textmate): its scoped tokens give the code back whatever the input, and
+// The TextMate mode (src/textmate): its scoped tokens give the code back whatever the input, and
 // the theme resolver follows vscode-textmate's rules. Colour parity with Shiki itself is measured
 // by scripts/textmate/parity.ts (it needs Shiki, which this package doesn't depend on).
 import fs from "node:fs";

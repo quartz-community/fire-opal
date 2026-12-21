@@ -1,4 +1,4 @@
-// The textmate mode for Python and Go (the line scanner following Shiki's grammars: MagicPython and
+// The TextMate mode for Python and Go (the line scanner following Shiki's grammars: MagicPython and
 // Go's): the scopes Shiki gives some constructs that depend on the grammars' details, Oniguruma's
 // semantics where JS's differ (Unicode `\w`, `^` after the last line break), and linear time.
 import { describe, expect, it } from "vitest";

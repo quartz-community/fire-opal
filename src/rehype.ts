@@ -1,9 +1,9 @@
 import type { TokenStream } from "./core/token";
 import type { Element, ElementContent, Root, RootContent } from "hast";
-import { type TokenizerOptions, tokenizerFor } from "./languages";
+import { tokenizerFor } from "./languages";
 import { type RenderOptions, toHast } from "./render";
 
-export interface HighlightOptions extends RenderOptions, TokenizerOptions {}
+export type HighlightOptions = RenderOptions;
 
 const LANGUAGE_PREFIXES = ["language-", "lang-"];
 
@@ -45,7 +45,7 @@ export function highlightElement(
 ): boolean {
   const language = languageOf(code);
   if (!language) return false;
-  const tokenizer = tokenizerFor(language, { tokens: options.tokens });
+  const tokenizer = tokenizerFor(language);
   if (!tokenizer) return false;
   let stream: TokenStream;
   let children: ElementContent[];

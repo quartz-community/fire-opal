@@ -1,4 +1,4 @@
-// How close the textmate mode's colours come to Shiki's, per non-space character, for each
+// How close the TextMate mode's colours come to Shiki's, per non-space character, for each
 // language and theme; the biggest remaining differences by Shiki scope; and the speed of each.
 // tsx scripts/textmate/parity.ts [lang …]   (THEMES=a,b  BUDGET=chars  GAPS=n  RESOLVER=1)
 import fs from "node:fs";
@@ -6,7 +6,7 @@ import { performance } from "node:perf_hooks";
 import { corpus } from "../../test/parity/corpus";
 import { loadTheme, shiki, THEMES } from "./shiki";
 import { tokenizerFor } from "../../src/prism";
-import { scopeTokenizerFor, Theme } from "../../src/textmate/index";
+import { loadLanguages, scopeTokenizerFor, Theme } from "../../src/textmate/index";
 import { category } from "../../src/category";
 
 const langs = process.argv.slice(2).length
@@ -23,6 +23,7 @@ const EMBEDS: Record<string, string[]> = {
     ...["json", "css", "yaml", "html", "c", "cpp", "rust", "swift", "php", "ruby", "bash", "sql"],
   ],
 };
+await loadLanguages(langs);
 const hl = await shiki.createHighlighter({
   themes: THEMES,
   langs: [...new Set(langs.flatMap((l) => [l, ...(EMBEDS[l] ?? [])]))],
@@ -85,7 +86,8 @@ const timing: Record<string, any> = {};
 
 for (const lang of langs) {
   const tm = scopeTokenizerFor(lang)!;
-  const rich = tokenizerFor(lang, { tokens: "rich" })!;
+  // the Prism mode's tokens, coloured by a fitted mapping: the baseline
+  const prism = tokenizerFor(CORPUS[lang] ?? lang)!;
   ok[lang] = {};
   const all = texts(lang);
   for (const code of all) {
@@ -112,7 +114,7 @@ for (const lang of langs) {
     }
     if (pos !== code.length)
       throw new Error(`${lang}: scoped text is ${pos} chars, code ${code.length}`);
-    const cats = categories(code, rich(code));
+    const cats = categories(code, prism(code));
     for (const theme of THEMES) {
       const th = themes.get(theme)!;
       const fg = norm((hl.getTheme(theme) as any).fg);
@@ -167,7 +169,7 @@ for (const lang of langs) {
   };
   timing[lang] = {
     chars: block.length,
-    rich: time((b) => rich(b)),
+    prism: time((b) => prism(b)),
     scopes: time((b) => tm(b)),
     themed: time((b) => {
       for (const t of tm(b)) th.resolve(t.scopes);
@@ -202,7 +204,7 @@ for (const theme of THEMES) {
   }
 }
 console.log(
-  `\n## Colour parity with Shiki (non-space characters): rich + fitted → textmate resolved\n`,
+  `\n## Colour parity with Shiki (non-space characters): Prism mode + fitted → TextMate mode resolved\n`,
 );
 console.log(`| language | ${THEMES.join(" | ")} |\n|---|${THEMES.map(() => "---").join("|")}|`);
 for (const lang of langs)
@@ -225,9 +227,9 @@ for (const [k, n] of [...gaps]
   .slice(0, GAPS))
   console.log(`${((100 * n) / gapTotal).toFixed(2)}%\t${k}`);
 console.log(
-  `\n## Speed (ms, warm, median of 5)\n\n| language | chars | opal rich | textmate scopes | + theme | shiki (oniguruma) | ×rich | shiki× |\n|---|---|---|---|---|---|---|---|`,
+  `\n## Speed (ms, warm, median of 5)\n\n| language | chars | prism mode | textmate scopes | + theme | shiki (oniguruma) | ×prism | shiki× |\n|---|---|---|---|---|---|---|---|`,
 );
 for (const [l, t] of Object.entries(timing))
   console.log(
-    `| ${l} | ${t.chars} | ${t.rich.toFixed(1)} | ${t.scopes.toFixed(1)} | ${t.themed.toFixed(1)} | ${t.shiki.toFixed(1)} | ${(t.themed / t.rich).toFixed(2)} | ${(t.shiki / t.themed).toFixed(1)} |`,
+    `| ${l} | ${t.chars} | ${t.prism.toFixed(1)} | ${t.scopes.toFixed(1)} | ${t.themed.toFixed(1)} | ${t.shiki.toFixed(1)} | ${(t.themed / t.prism).toFixed(2)} | ${(t.shiki / t.themed).toFixed(1)} |`,
   );

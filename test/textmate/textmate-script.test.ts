@@ -1,4 +1,4 @@
-// The textmate mode for PHP, Ruby, shell and SQL: scoped tokens give the code back whatever the
+// The TextMate mode for PHP, Ruby, shell and SQL: scoped tokens give the code back whatever the
 // input, a few scopes as Shiki's grammars give them, the fence aliases, and linear time on inputs
 // that open constructs without closing them. Colour parity with Shiki: scripts/textmate/parity.ts.
 import fs from "node:fs";

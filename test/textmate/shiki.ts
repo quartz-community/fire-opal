@@ -1,4 +1,4 @@
-// Shiki's scopes for a snippet (the pinned devDependency, Oniguruma), to test the rich mode against.
+// Shiki's scopes for a snippet (the pinned devDependency, Oniguruma), to test the TextMate mode against.
 import { shiki } from "../../scripts/textmate/shiki";
 import { loadLanguages, scopeTokenizerFor } from "../../src/index";
 
@@ -27,7 +27,7 @@ export async function shikiScopes(
   return blankSpaces(code, at);
 }
 
-/** Each non-space character's scope stack (root first) as Opal's rich mode gives it, `langs` loaded. */
+/** Each non-space character's scope stack (root first) as the TextMate mode gives it, `langs` loaded. */
 export async function opalScopes(
   lang: string,
   code: string,

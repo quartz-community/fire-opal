@@ -1,4 +1,4 @@
-// The rich mode's scopes for snippets of the main languages: exactly Shiki's, character by
+// The TextMate mode's scopes for snippets of the main languages: exactly Shiki's, character by
 // character (scripts/textmate/check-grammars.ts measures the same on the corpus and fuzz texts).
 import { describe, expect, it } from "vitest";
 import { opalScopes, shikiScopes } from "./shiki";

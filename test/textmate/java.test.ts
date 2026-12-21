@@ -1,4 +1,4 @@
-// The textmate mode for Java: the scopes Shiki's Java grammar gives the usual constructs, and
+// The TextMate mode for Java: the scopes Shiki's Java grammar gives the usual constructs, and
 // linear time on inputs that make its lookaheads scan the line or nest its contexts deeply.
 import { describe, expect, it } from "vitest";
 import { loadLanguages, scopeTokenizerFor } from "../../src/index";

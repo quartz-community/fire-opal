@@ -1,4 +1,4 @@
-// The textmate mode's TypeScript, TSX and JSX (src/textmate/typescript.ts): their scoped tokens
+// The TextMate mode's TypeScript, TSX and JSX (src/textmate/typescript.ts): their scoped tokens
 // give the code back whatever the input, they carry the scopes Shiki's grammars give, and the
 // time they take grows linearly. Colour parity with Shiki: scripts/textmate/parity.ts.
 import fs from "node:fs";

@@ -1,4 +1,4 @@
-// Dev-only: examples of where the textmate mode's colours differ from Shiki's, with the line, Shiki's
+// Dev-only: examples of where the TextMate mode's colours differ from Shiki's, with the line, Shiki's
 // scopes and ours. tsx scripts/textmate/diff.ts <lang> [filter regex on "shiki <- ours"] [n]
 //   CODE='…' to scope a snippet instead (prints every token: ours and Shiki's).
 import fs from "node:fs";

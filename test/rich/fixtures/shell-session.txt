@@ -1,4 +1,0 @@
-$ npx quartz create --strategy=copy
-Initializing Quartz...
-$ cd my-site && npm-check-updates --upgrade
-user@host:~/site$ quartz-sync --dry-run | tee log.txt

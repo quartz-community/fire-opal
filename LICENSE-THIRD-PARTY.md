@@ -30,7 +30,7 @@ THE SOFTWARE.
 
 ## TextMate grammars
 
-The rich mode's grammars (`src/textmate/grammars/`, in the package `dist/`) are compiled from TextMate grammars: their rules, with their regular expressions rewritten for JavaScript. Each keeps its own licence:
+The TextMate mode's grammars (`src/textmate/grammars/`, in the package `dist/`) are compiled from TextMate grammars: their rules, with their regular expressions rewritten for JavaScript. Each keeps its own licence:
 
 - 276 come from the grammars Shiki distributes (`@shikijs/langs` 4.7.0; their sources and licences as tm-grammars 1.33.0 records them, corrected where it found none: `scripts/textmate/licenses-checked.json`). Shiki's GPL grammars (Ada, gnuplot, nginx, Org, Racket, V, AutoHotkey v2) and those without a licence (DAX, GLSL, Tcl) are not shipped: Opal has its own or another grammar for each.
 - 6 are third-party grammars under permissive licences (`src/textmate/grammars-vendor/`, pinned to a commit).
