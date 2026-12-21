@@ -44,7 +44,6 @@
   },
   "devDependencies": {
     "@changesets/cli": "^2.29.2",
-    "@types/hast": "^3.0.4",
     "@types/node": "^22.0.0",
     "hast-util-to-html": "^9.0.5",
     "prettier": "^3.6.2",
@@ -66,5 +65,8 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/quartz-community/fire-opal"
+  },
+  "dependencies": {
+    "@types/hast": "^3.0.4"
   }
 }
