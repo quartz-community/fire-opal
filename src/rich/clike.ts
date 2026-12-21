@@ -27,6 +27,7 @@ import {
   ID,
   identifier as nameOf,
   isWord,
+  isIdText,
   isKeyword,
   isPunct,
   isText,
@@ -1228,7 +1229,11 @@ function classify(
       const optional = d.optionalParams === true && f.role === Role.Params && f.state === 0;
       // Swift's subscripts take labelled arguments: `a[row: 1]`
       const subscript =
-        d.labelArguments === true && !optional && (callee(prev) || isKeyword(prev, "self"));
+        d.labelArguments === true &&
+        !optional &&
+        (callee(prev) ||
+          isKeyword(prev, "self") ||
+          (prev !== undefined && prev.type === d.shortArguments));
       const fr = frame(
         indexer || optional ? Role.Params : subscript ? Role.Call : Role.Other,
         close,
@@ -1343,6 +1348,16 @@ function classify(
       // `val T.x`, `fun T.f()`, `fun List<T>.f()`: the receiver's type
       cls = "class-name";
       if (isOp(next, "<")) typeUntil = Math.max(typeUntil, angleClose(units, i + 1, false));
+    } else if (
+      postfix &&
+      f.decl === 1 &&
+      d.declLists &&
+      isText(prev, ",") &&
+      (isText(next, ".") || isText(next, "?.") || isPunct(next, "("))
+    ) {
+      // Swift's `if let a, b.c(a)`: an expression after the declaration's `,`
+      f.decl = 3;
+      if (call) cls = "function";
     } else if (postfix && f.decl === 1) {
       // `val x`: a field in a class body, a local elsewhere
       if (d.patternTypes && isPunct(next, "(")) {
@@ -1387,7 +1402,12 @@ function classify(
           cls = "parameter";
           f.state = 1;
           declare(u, f, false);
-        } else if (d.argumentLabels && (next?.kind === ID || next?.type === "omit")) {
+        } else if (
+          d.argumentLabels &&
+          (next?.kind === ID ||
+            next?.type === "omit" ||
+            (next?.type === "class-name" && isText(units[i + 2], ":")))
+        ) {
           // `label name: T`: the argument label
           cls = "parameter";
         }
@@ -1507,6 +1527,19 @@ function classify(
     } else if (d.methodReferences && postfix && isText(next, "::") && capital(u)) {
       // `T::class`, `T::f` (`x::class`, `x::f` take a value's)
       cls = "class-name";
+    } else if (
+      d.patternTypes &&
+      start &&
+      f.role === Role.Block &&
+      f.close >= 0 &&
+      partner[f.close] === i - 1 &&
+      isText(next, ":") &&
+      typedLambda(i + 2) > 0
+    ) {
+      // Scala's `{ x: (A, B) => …`: a lambda's typed parameter (its type up to the arrow)
+      cls = "parameter";
+      declare(u, f, true, i);
+      typeUntil = Math.max(typeUntil, typedLambda(i + 2) - 1);
     } else if (arrowAt(i + 1) && !(start && isWord(u, host, "init"))) {
       // (C#'s `init => …` is an accessor)
       cls = "parameter";
@@ -1790,6 +1823,34 @@ function classify(
       return false;
     typeUntil = c;
     return true;
+  }
+
+  /**
+   * The arrow after a typed lambda parameter's type from `k` (Scala's `{ x: (A, B) =>`): names,
+   * types, `.`, `,`, `?`, brackets (a function type's `=>` in them), within `SCAN`; -1 otherwise
+   * (`{ x: Int }` ascribes a type).
+   */
+  function typedLambda(k: number): number {
+    let depth = 0;
+    for (let m = k; m < n && m < k + SCAN; m++) {
+      const u = units[m]!;
+      if (u.kind === ID) continue;
+      const t = u.text;
+      if (t === d.arrow && u.type === "keyword") {
+        if (depth === 0) return m > k ? m : -1;
+      } else if (t === "(" || t === "[") depth++;
+      else if (t === ")" || t === "]") {
+        if (--depth < 0) return -1;
+      } else if (!(
+        t === "." ||
+        t === "," ||
+        t === "?" ||
+        u.type === "class-name" ||
+        u.type === "builtin"
+      ))
+        return -1;
+    }
+    return -1;
   }
 
   /** `remove(`: a keyword (not a modifier or a type) and a `(`, a method's name in a class body. */
@@ -2297,6 +2358,22 @@ function classify(
 
   function other(i: number, u: Unit, f: Frame, justClosed: Frame | undefined): void {
     const t = u.text;
+    if (
+      uses &&
+      d.packagePaths === true &&
+      u.type === "namespace" &&
+      scope.size > 0 &&
+      prev?.kind === ID &&
+      isWord(prev, host, "to")
+    ) {
+      // Scala's `1 to n`: Prism's Java namespace after `to`, a name: a parameter's use
+      const t = tokenOf(u, host);
+      const c = typeof t.content === "string" ? t.content : t.content[0];
+      if (typeof c === "string" && (t.content.length === 1 || typeof t.content === "string")) {
+        const b = isIdText(c) ? scope.get(c) : undefined;
+        if (b !== undefined && b.param && visible(b.owner) && uncoloured(t)) u.cls = "parameter";
+      }
+    }
     if (d.packagePaths === true && isKeyword(prev, "package") && packageObject(u)) {
       // `package object X {`: an object's name and body
       f.pending = Role.ClassBody;

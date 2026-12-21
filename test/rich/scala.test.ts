@@ -8,6 +8,9 @@ import { params, refined, richGrowth, supersetSuite } from "./helpers";
 /** The parity pieces, and what the refiner looks at: definitions, types, lambdas, patterns. */
 const RICH_PIECES = [
   ...PIECES,
+  "1 to n",
+  "{ el: (Char, Int) => ",
+  "{ x: Int }",
   "package object P {",
   "package a.b {",
   "import a.{B => C, D}\n",
@@ -199,6 +202,14 @@ describe("Scala parameter uses", () => {
     // (an infix method's name is plain, the name after it an operand)
     expect(p("def f(n: Int, a: Int) = (1 until n) ++ (2 until a max n) ++ (0 until g(a))")).toBe(
       "def f([n]: Int, [a]: Int) = (1 until [n]) ++ (2 until [a] max [n]) ++ (0 until g([a]))",
+    );
+    // (Prism's namespace after `to`, from Java's module directives: one name, wrapped)
+    expect(p("def f(n: Int, ys: Seq[Int]) = (1 to n) ++ (0 to ys.size)")).toBe(
+      "def f([n]: Int, [ys]: Seq[Int]) = (1 to [n]) ++ (0 to ys.size)",
+    );
+    // (a brace lambda's typed parameter; `{ x: Int }` ascribes a type)
+    expect(p("def f(x: Int) = xs.map { el: (Char, Int) => el._1 + x } ++ { x: Int }")).toBe(
+      "def f([x]: Int) = xs.map { [el]: (Char, Int) => [el]._1 + [x] } ++ { x: Int }",
     );
     expect(p("def f(n: Int) = for (j <- (n + 1) until (n * 2)) yield j")).toBe(
       "def f([n]: Int) = for (j <- ([n] + 1) until ([n] * 2)) yield j",

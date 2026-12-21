@@ -162,6 +162,10 @@ describe("Swift refinements", () => {
     expect(
       sw("if let a, message.contains(a) {}\nguard let f = g(), !phrase.isEmpty else {}"),
     ).toEqual(["isEmpty:property-access"]);
+    // (a capitalised internal name: Prism's; a short argument's subscript takes labels)
+    expect(
+      sw("func f(\n  openURLContexts URLContexts: Set<U>) {}\nxs.map { $0[keyPath: p] }"),
+    ).toEqual(["openURLContexts:parameter", "map:function", "$0:parameter", "keyPath:parameter"]);
   });
 });
 
@@ -180,6 +184,10 @@ describe("Swift parameter uses", () => {
       p("var p: Int {\n  get { q }\n  set { q = newValue }\n  didSet { log(oldValue) }\n}"),
     ).toBe("var p: Int {\n  get { q }\n  set { q = [newValue] }\n  didSet { log([oldValue]) }\n}");
     expect(p("init(a: Int) { self.a = a }")).toBe("init([a]: Int) { self.a = [a] }");
+    // (after an `if let`'s `,`, an expression)
+    expect(p("func f(m: String) {\n  if let a, m.contains(a), g(m) {}\n}")).toBe(
+      "func f([m]: String) {\n  if let a, [m].contains(a), g([m]) {}\n}",
+    );
   });
   it("leaves alone: `if let`'s and `guard let`'s locals, loop and pattern variables", () => {
     expect(p("func f(x: Int?) {\n  if let x = x { use(x) }\n  use(x)\n}")).toBe(
