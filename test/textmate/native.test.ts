@@ -120,6 +120,25 @@ describe("scopes", () => {
     ]);
     expect(s).toContainEqual(["MAX_SIZE", "constant.other.caps.rust"]);
   });
+  it("rust: Shiki 4.7's grammar (numeric types, bitwise operators, C strings, nested comments)", () => {
+    const s = scopes(
+      "rust",
+      'let x: u8 = 1.5f32 as u8 ^ 2;\nlet c = c"a\\x7f"; /* a /* b */ c */ r#"q"#\n',
+    );
+    expect(s).toContainEqual(["u8", "storage.type.numeric.rust"]);
+    expect(s).toContainEqual(["f32", "constant.numeric.decimal.rust storage.type.numeric.rust"]);
+    expect(s).toContainEqual(["^", "keyword.operator.bitwise.rust"]);
+    expect(s).toContainEqual(["c", "string.quoted.double.c.rust string.quoted.c.rust"]);
+    expect(s).toContainEqual([
+      "x7f",
+      "string.quoted.double.c.rust constant.character.escape.rust constant.character.escape.bit.rust",
+    ]);
+    expect(s).toContainEqual(["/* b */", "comment.block.rust comment.block.rust"]);
+    expect(s).toContainEqual([
+      "#",
+      "string.quoted.double.rust punctuation.definition.string.raw.rust",
+    ]);
+  });
   it("swift", () => {
     const s = scopes(
       "swift",
@@ -196,6 +215,9 @@ describe("linear time", () => {
     statements: "fn f(x: Vec<u8>) -> u8 { g(x.len(), y::<T>(1)) }\n",
     "nested calls": "f(g(",
     "nested generics": "Vec<Box<",
+    "nested block comments": "/* a /** b ",
+    "strings never closed": '"{ a \\" b"',
+    "a long line": "let x = a.b(c) + d::<T>(1) * 'x' < y && z; ",
   });
   growth("swift", {
     statements: 'func f(a b: Int) -> String { return "\\(g(b))" }\n',
