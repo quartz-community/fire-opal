@@ -43,6 +43,13 @@ const KEYWORDS: Array<[ReadonlySet<string>, string]> = [
 const TYPE_KINDS = wordSet("class enum extension precedencegroup protocol struct actor");
 const CONDITIONALS = wordSet("if guard switch for while");
 
+/**
+ * `outer` and `own` meta scopes; past a few hundred characters of nesting the stack stops
+ * growing (no theme tells such depths apart, and deep nesting stays linear).
+ */
+const nest = (outer: string, own: string): string =>
+  !own ? outer : !outer ? own : outer.length > 600 ? outer : outer + " " + own;
+
 const enum F {
   /** `{ … }` in code (closures, statements' bodies). */
   Block,
@@ -109,7 +116,7 @@ export const swift: Scoper = (segs, out) => {
       kind,
       close,
       end,
-      meta: own ? (outer ? outer + " " + own : own) : outer,
+      meta: nest(outer, own),
       start: true,
       isEnum: false,
     });
@@ -134,7 +141,7 @@ export const swift: Scoper = (segs, out) => {
       out.meta = meta();
       const c = code.charCodeAt(p);
       const end = commentAt.get(p);
-      if (end !== undefined) {
+      if (end !== undefined && end <= to) {
         comment(code.slice(p, end), out);
         p = end;
         continue;
@@ -397,7 +404,7 @@ export const swift: Scoper = (segs, out) => {
     const name = w;
     const own = "meta.function-call.swift";
     const outer = meta();
-    out.meta = outer ? outer + " " + own : own;
+    out.meta = nest(outer, own);
     out.emit(name, "support.function.any-method.swift");
     out.emit(code.slice(q, nx));
     out.emit("(", "punctuation.definition.arguments.begin.swift");
@@ -747,7 +754,7 @@ export const swift: Scoper = (segs, out) => {
         types = "result";
         return emitAt(p, "->", "keyword.operator.function-result.swift");
       }
-      if (funcHead && !types && c === "<" && !frames.some((x) => x.kind === F.Params)) {
+      if (funcHead && !types && c === "<" && top()?.kind !== F.Params) {
         push(F.Generic, ">", "punctuation.separator.generic-parameter-clause.end.swift");
         return emitAt(p, c, "punctuation.separator.generic-parameter-clause.begin.swift");
       }
@@ -798,8 +805,7 @@ export const swift: Scoper = (segs, out) => {
       out.emit(name, "keyword.control.import.preprocessor.conditional.swift");
       let e = code.indexOf("\n", p);
       if (e < 0 || e > to) e = to;
-      directiveLine(p + m[0].length, e);
-      return e;
+      return directiveLine(p + m[0].length, e);
     }
     if (lineStart && name === "sourceLocation") {
       out.emit("#", "punctuation.definition.preprocessor.swift");
@@ -829,7 +835,7 @@ export const swift: Scoper = (segs, out) => {
   }
 
   /** A compiler-control directive's condition. */
-  function directiveLine(from: number, to: number): void {
+  function directiveLine(from: number, to: number): number {
     const own = "meta.preprocessor.conditional.swift";
     let p = from;
     while (p < to) {
@@ -839,6 +845,7 @@ export const swift: Scoper = (segs, out) => {
         out.meta = "";
         comment(code.slice(p, end), out);
         p = end;
+        if (p >= to) break;
         continue;
       }
       const rest = code.slice(p, to);
@@ -892,6 +899,7 @@ export const swift: Scoper = (segs, out) => {
       p++;
     }
     out.meta = meta();
+    return p;
   }
 
   // ---- strings ----
@@ -999,6 +1007,7 @@ export const swift: Scoper = (segs, out) => {
           scope = "invalid.illegal.escape-not-recognized";
         }
         if (len > 0) {
+          len = Math.min(len, to - k);
           flush(k);
           out.emit(code.slice(k, k + len), scope);
           k += len;

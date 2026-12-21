@@ -118,6 +118,13 @@ interface Frame {
   ternary: number;
 }
 
+/**
+ * `outer` and `own` meta scopes; past a few hundred characters of nesting the stack stops
+ * growing (no theme tells such depths apart, and deep nesting stays linear).
+ */
+const nest = (outer: string, own: string): string =>
+  !own ? outer : !outer ? own : outer.length > 600 ? outer : outer + " " + own;
+
 const isComment = (s: Segment) => s.type === "comment";
 const inMacro = (s: Segment) =>
   s.type === "macro" || s.outer === "macro" || s.outer.startsWith("macro ");
@@ -173,7 +180,7 @@ export const c: Scoper = (segs, out) => {
     const outer = meta();
     frames.push({
       kind,
-      meta: own ? (outer ? outer + " " + own : own) : outer,
+      meta: nest(outer, own),
       outer,
       end,
       close,
@@ -294,7 +301,7 @@ export const c: Scoper = (segs, out) => {
       );
     if (define && !frames.some((f) => f.kind === K.DCall)) {
       if (called && !NOT_CALLED.has(t) && !NOT_MACRO_CALLED.has(t)) {
-        out.meta = meta() ? meta() + " meta.function.c" : "meta.function.c";
+        out.meta = nest(meta(), "meta.function.c");
         out.emit(t, "entity.name.function.c");
         return callOpen(i, nxi, K.DCall, "meta.function.c", "punctuation.section.arguments");
       }
@@ -311,7 +318,7 @@ export const c: Scoper = (segs, out) => {
       const p = segs[j]?.text === "::" && isWord(segs[last]) ? sameLineIndex(last + 1) : -1;
       if (p >= 0 && segs[p]!.text === "(" && !NOT_CALLED.has(segs[last]!.text)) {
         const own = m === K.Block || m === K.ParensBlock ? "meta.function-call.c" : "";
-        if (own) out.meta = meta() ? meta() + " " + own : own;
+        if (own) out.meta = nest(meta(), own);
         for (let k = i; k <= last; k++) out.emit(segs[k]!.text, "entity.name.function.c");
         return callOpen(last, p, K.Call, own, "punctuation.section.arguments");
       }
@@ -322,7 +329,7 @@ export const c: Scoper = (segs, out) => {
           : "";
       if (lex) return out.emit(t, lex);
       if (m === K.Block || m === K.ParensBlock) {
-        out.meta = meta() ? meta() + " meta.function-call.c" : "meta.function-call.c";
+        out.meta = nest(meta(), "meta.function-call.c");
         const st = storageType(t);
         if (st) {
           // `int (*f)(…)`: the call's own rules see a type, then parentheses
@@ -372,12 +379,12 @@ export const c: Scoper = (segs, out) => {
     if (!inner && m !== K.Def && m !== K.DefParens && called && !NOT_DEFINED.has(t)) {
       // a function's definition (or declaration): meta.function from its name to its `)`
       const own = "meta.function.c meta.function.definition.parameters.c";
-      out.meta = meta() ? meta() + " " + own : own;
+      out.meta = nest(meta(), own);
       out.emit(t, "entity.name.function.c");
       return callOpen(i, nxi, K.Def, own, "punctuation.section.parameters");
     }
     if (adjacent && nx!.text === "[" && segs[next[nxi + 1]!]?.text !== "]") {
-      out.meta = meta() ? meta() + " meta.bracket.square.access.c" : "meta.bracket.square.access.c";
+      out.meta = nest(meta(), "meta.bracket.square.access.c");
       out.emit(t, "variable.object.c");
       out.emit("[", "punctuation.definition.begin.bracket.square.c");
       push(
@@ -399,7 +406,7 @@ export const c: Scoper = (segs, out) => {
     const outer = meta();
     frames.push({
       kind,
-      meta: own ? (outer ? outer + " " + own : own) : outer,
+      meta: nest(outer, own),
       outer,
       end: punct + ".end.bracket.round.c",
       close: ")",

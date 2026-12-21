@@ -140,13 +140,18 @@ export const rust: Scoper = (segs, out) => {
 
   /** The meta scopes of the open regions. */
   function setMeta(): void {
-    let m = "";
-    for (const g of regions) {
-      const own = REGION_META[g];
-      if (own) m = m ? m + " " + own : own;
+    // the regions' meta scopes, kept per depth (so nesting stays linear)
+    while (metas.length > regions.length) metas.pop();
+    while (metas.length < regions.length) {
+      const prev = metas.length ? metas[metas.length - 1]! : "";
+      const own = REGION_META[regions[metas.length]!];
+      metas.push(!own ? prev : !prev ? own : prev.length > 600 ? prev : prev + " " + own);
     }
-    out.meta = m;
+    out.meta = metas.length ? metas[metas.length - 1]! : "";
   }
+  const metas: string[] = [];
+  /** The end of the code being scanned: patterns don't reach past it (into a string, say). */
+  let limit = code.length;
 
   let pos = 0;
   for (let i = 0; i < segs.length; i++) {
@@ -193,6 +198,7 @@ export const rust: Scoper = (segs, out) => {
 
   /** Scopes `code[from, to)` (no comments or strings in it). */
   function scan(from: number, to: number): void {
+    limit = to;
     let p = from;
     while (p < to) {
       const c = code.charCodeAt(p);
@@ -254,8 +260,10 @@ export const rust: Scoper = (segs, out) => {
 
   function number(p: number, to: number): number {
     if (has(P.Constants)) {
+      // matched on the text up to the scanned code's end (a number never runs into a string)
+      const sub = code.slice(0, Math.min(limit, p + 120));
       DECIMAL.lastIndex = p;
-      let m = DECIMAL.exec(code);
+      let m = DECIMAL.exec(sub);
       if (m && (p === 0 || !isWordCode(code.charCodeAt(p - 1)))) {
         const base = "constant.numeric.decimal.rust";
         const scopes: string[] = new Array<string>(m[0].length).fill(base);
@@ -274,7 +282,7 @@ export const rust: Scoper = (segs, out) => {
         return p + m[0].length;
       }
       RADIX.lastIndex = p;
-      m = RADIX.exec(code);
+      m = RADIX.exec(sub);
       if (
         m &&
         m[2] !== undefined &&
@@ -312,7 +320,7 @@ export const rust: Scoper = (segs, out) => {
   }
 
   function word(p: number, to: number): number {
-    const q = wordAt(p);
+    const q = Math.min(wordAt(p), to);
     const w = code.slice(p, q);
     const after = code.charCodeAt(q);
     const r = region();
@@ -322,7 +330,7 @@ export const rust: Scoper = (segs, out) => {
       if (
         w === "macro_rules" &&
         (m = /^macro_rules!(\s+)(?:([0-9_a-z]+)|([A-Z][0-9_a-z]*))(\s+)\{/.exec(
-          code.slice(p, p + 200),
+          code.slice(p, Math.min(limit, p + 200)),
         ))
       ) {
         out.emit("macro_rules!", "entity.name.function.macro.rules.rust");
@@ -338,7 +346,7 @@ export const rust: Scoper = (segs, out) => {
       if (
         w === "mod" &&
         (m = /^mod(\s+)((?:r#(?!crate|[Ss]elf|super))?[a-z][0-9A-Z_a-z]*)/.exec(
-          code.slice(p, p + 200),
+          code.slice(p, Math.min(limit, p + 200)),
         ))
       ) {
         out.emit("mod", "storage.type.rust");
@@ -346,7 +354,10 @@ export const rust: Scoper = (segs, out) => {
         out.emit(m[2]!, "entity.name.module.rust");
         return p + m[0].length;
       }
-      if (w === "extern" && (m = /^extern(\s+)crate\b/.exec(code.slice(p, p + 100)))) {
+      if (
+        w === "extern" &&
+        (m = /^extern(\s+)crate\b/.exec(code.slice(p, Math.min(limit, p + 100))))
+      ) {
         regions.push(R.Extern);
         setMeta();
         out.emit("extern", "storage.type.rust");
@@ -374,7 +385,7 @@ export const rust: Scoper = (segs, out) => {
     if (has(P.Constants)) {
       if (/^[A-Z]{2}[0-9A-Z_]*$/.test(w)) return emitWord(w, p, "constant.other.caps.rust");
       if (w === "const") {
-        const m = /^const(\s+)([A-Z][0-9A-Z_a-z]*)\b/.exec(code.slice(p, p + 200));
+        const m = /^const(\s+)([A-Z][0-9A-Z_a-z]*)\b/.exec(code.slice(p, Math.min(limit, p + 200)));
         if (m) {
           out.emit("const", "storage.type.rust");
           out.emit(m[1]!);
@@ -392,7 +403,7 @@ export const rust: Scoper = (segs, out) => {
       if (w === "pub") return emitWord(w, p, "storage.modifier.visibility.rust");
       if (w === "fn") {
         const m = /^fn(\s+)((?:r#(?!crate|[Ss]elf|super))?[0-9A-Z_a-z]+)([(<])/.exec(
-          code.slice(p, p + 200),
+          code.slice(p, Math.min(limit, p + 200)),
         );
         if (m) {
           regions.push(R.FnDef);
@@ -416,7 +427,7 @@ export const rust: Scoper = (segs, out) => {
       }
       if (code.startsWith("::<", q)) {
         const eol = code.indexOf("\n", q);
-        if (/::<.*>\(/.test(code.slice(q, eol < 0 ? undefined : eol))) {
+        if (/::<.*>\(/.test(code.slice(q, Math.min(eol < 0 ? code.length : eol, q + 500)))) {
           regions.push(R.Call);
           setMeta();
           out.emit(w, "entity.name.function.rust");
@@ -447,7 +458,7 @@ export const rust: Scoper = (segs, out) => {
       if (w === "bool" || w === "char" || w === "str")
         return emitWord(w, p, "entity.name.type.primitive.rust");
       if (DECLARATIONS.has(w)) {
-        const m = /^\w+(\s+)(_?[A-Z][0-9A-Z_a-z]*)\b/.exec(code.slice(p, p + 200));
+        const m = /^\w+(\s+)(_?[A-Z][0-9A-Z_a-z]*)\b/.exec(code.slice(p, Math.min(limit, p + 200)));
         if (m) {
           out.emit(w, "keyword.declaration." + w + ".rust storage.type.rust");
           out.emit(m[1]!);
@@ -544,7 +555,7 @@ export const rust: Scoper = (segs, out) => {
       }
       if (c === "$") {
         METAVARIABLE.lastIndex = p;
-        const m = METAVARIABLE.exec(code);
+        const m = METAVARIABLE.exec(code.slice(0, Math.min(limit, p + 200)));
         if (m) {
           const meta = m[3] ? "meta.macro.metavariable.rust" : "meta.macro.metavariable.type.rust";
           const save = out.meta;

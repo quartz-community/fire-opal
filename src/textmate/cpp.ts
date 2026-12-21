@@ -96,6 +96,8 @@ interface Frame {
   /** Class: its name (for constructors); Params: at a parameter's type (`,` resets). */
   name: string;
   ternary: number;
+  /** Braces the grammar names `meta.block…` (namespaces, classes, statements' blocks). */
+  block: boolean;
 }
 
 const isComment = (s: Segment) => s.type === "comment";
@@ -155,8 +157,12 @@ export const cpp: Scoper = (segs, out) => {
     initializers = false;
     caseLabel = false;
   };
-  const push = (kind: K, end: string, close: string, name = "") =>
-    frames.push({ kind, end, close, name, ternary: 0 });
+  const push = (kind: K, end: string, close: string, name = "", block = false) => {
+    frames.push({ kind, end, close, name, ternary: 0, block });
+    if (block) blocks++;
+  };
+  /** Open `meta.block` braces (some themes colour variables in them). */
+  let blocks = 0;
 
   for (let i = 0; i < n; i++) {
     const s = segs[i]!;
@@ -173,6 +179,7 @@ export const cpp: Scoper = (segs, out) => {
       continue;
     }
     skipTo = -1;
+    out.meta = blocks > 0 ? "meta.block.cpp" : "";
     segment(i);
     if (skipTo > i) i = skipTo;
   }
@@ -964,7 +971,13 @@ export const cpp: Scoper = (segs, out) => {
           kind = K.Body;
         }
         out.emit(t, begin);
-        push(kind, end, "}", kind === K.Class ? pendingName : "");
+        push(
+          kind,
+          end,
+          "}",
+          kind === K.Class ? pendingName : "",
+          !(pb.startsWith("function") || pb === "lambda"),
+        );
         pendingBrace = "";
         pendingName = "";
         if (kind !== K.Init) statementStart();
@@ -1022,6 +1035,7 @@ export const cpp: Scoper = (segs, out) => {
         const f = top();
         if (!f || f.close !== t) return out.emit(t);
         frames.pop();
+        if (f.block) blocks--;
         out.emit(t, f.end);
         if (f.kind === K.Params && pendingBrace.startsWith("function")) afterParams = true;
         if (t === "}" && f.kind !== K.Init) {
@@ -1169,6 +1183,7 @@ export const cpp: Scoper = (segs, out) => {
       const f = top();
       if (f && (f.kind === K.Angle || f.kind === K.AngleDef)) {
         frames.pop();
+        if (f.block) blocks--;
         out.emit(">", f.end);
         typed = true;
       } else {
@@ -1310,8 +1325,7 @@ export const cpp: Scoper = (segs, out) => {
         return end;
       case "define":
         hash("keyword.control.directive.define.cpp");
-        defineLine(k + 1, end);
-        return end;
+        return defineLine(k + 1, end);
       case "if":
       case "ifdef":
       case "ifndef":
@@ -1322,8 +1336,7 @@ export const cpp: Scoper = (segs, out) => {
       case "else":
       case "endif":
         hash("keyword.control.directive." + name + ".cpp");
-        codeLine(k + 1, end);
-        return end;
+        return codeLine(k + 1, end);
       case "undef":
         hash("keyword.control.directive.undef.cpp");
         for (let j = k + 1; j < end; j++) {
@@ -1336,7 +1349,7 @@ export const cpp: Scoper = (segs, out) => {
         hash("keyword.control.directive.pragma.cpp");
         for (let j = k + 1; j < end; j++) {
           const s = segs[j]!;
-          if (s.type === "string") stringScopes(j);
+          if (s.type === "string") j = strAt(j);
           else if (s.type === "number") cNumber(s.text, out, ".cpp", NUMBER_RENAMES);
           else if (isWord(s) || (s.text === "-" && isWord(segs[j - 1]) && isWord(segs[j + 1])))
             out.emit(s.text, "entity.other.attribute-name.pragma.preprocessor.cpp");
@@ -1350,7 +1363,7 @@ export const cpp: Scoper = (segs, out) => {
         while (j < end && segs[j]!.kind === SPACE) out.emit(segs[j++]!.text);
         if (segs[j]?.type === "string") {
           for (; j < end; j++) {
-            if (segs[j]!.type === "string") stringScopes(j);
+            if (segs[j]!.type === "string") j = strAt(j);
             else rest(j);
           }
         } else
@@ -1365,7 +1378,7 @@ export const cpp: Scoper = (segs, out) => {
         hash("keyword.control.directive.line.cpp");
         for (let j = k + 1; j < end; j++) {
           const s = segs[j]!;
-          if (s.type === "string") stringScopes(j);
+          if (s.type === "string") j = strAt(j);
           else if (s.type === "number") cNumber(s.text, out, ".cpp", NUMBER_RENAMES);
           else rest(j);
         }
@@ -1373,6 +1386,15 @@ export const cpp: Scoper = (segs, out) => {
     }
     for (let j = i; j < end; j++) rest(j);
     return end;
+  }
+
+  /** A string inside a directive: returns the last index it took (a suffix's included). */
+  function strAt(j: number): number {
+    skipTo = -1;
+    stringScopes(j);
+    const e = skipTo > j ? skipTo : j;
+    skipTo = -1;
+    return e;
   }
 
   function rest(j: number): void {
@@ -1409,7 +1431,7 @@ export const cpp: Scoper = (segs, out) => {
           j = q;
         }
       } else if (s.type === "number") cNumber(t, out, ".cpp", NUMBER_RENAMES);
-      else if (s.type === "string" || s.type === "char") stringScopes(j);
+      else if (s.type === "string" || s.type === "char") j = strAt(j);
       else if (isWord(s))
         out.emit(
           t,
@@ -1426,11 +1448,13 @@ export const cpp: Scoper = (segs, out) => {
   }
 
   /** The rest of a directive's line as code (`#elif`'s condition, `#define`'s body). */
-  function codeLine(from: number, end: number): void {
+  /** Returns the index after what it took (past `end` when a lookahead took more). */
+  function codeLine(from: number, end: number): number {
     const saveFrames = frames.length;
     const saveDefine = define;
     define = true;
-    for (let j = from; j < end; j++) {
+    let j = from;
+    for (; j < end; j++) {
       const s = segs[j]!;
       if (s.kind === SPACE) {
         out.space(s.text);
@@ -1445,15 +1469,17 @@ export const cpp: Scoper = (segs, out) => {
         continue;
       }
       skipTo = -1;
+      out.meta = blocks > 0 ? "meta.block.cpp" : "";
       segment(j);
       if (skipTo > j) j = skipTo;
     }
     skipTo = -1;
     define = saveDefine;
-    frames.length = Math.min(frames.length, saveFrames);
+    while (frames.length > saveFrames) if (frames.pop()!.block) blocks--;
+    return Math.max(j, end);
   }
 
-  function defineLine(from: number, end: number): void {
+  function defineLine(from: number, end: number): number {
     let j = from;
     while (j < end && segs[j]!.kind === SPACE) out.emit(segs[j++]!.text);
     if (j < end && isWord(segs[j])) {
@@ -1485,8 +1511,9 @@ export const cpp: Scoper = (segs, out) => {
     const save = { stmt, typed, pendingBrace, classHead, afterParams, initializers };
     statementStart();
     pendingBrace = "";
-    codeLine(j, end);
+    const after = codeLine(j, end);
     ({ stmt, typed, pendingBrace, classHead, afterParams, initializers } = save);
+    return after;
   }
 };
 
