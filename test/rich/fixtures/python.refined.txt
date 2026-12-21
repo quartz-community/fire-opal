@@ -46,3 +46,13 @@ def walk[T](items: Iterable[T], key=lambda item, default=None: item.name) -> Ite
     Point:function  x:parameter  y:parameter
     return Point(1, 2).norm
     Point:function  norm:property-access
+def memoize(fn, size=128):
+    fn:parameter  size:parameter
+    def wrapper(*args):
+    args:parameter
+        if args not in cache:
+    args:parameter
+            cache[args] = fn(*args)
+    args:parameter  fn:function  args:parameter
+        return cache[args], size
+    args:parameter

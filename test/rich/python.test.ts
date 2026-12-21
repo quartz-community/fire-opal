@@ -57,6 +57,21 @@ const RICH_PIECES = [
   "@d(k=1)\n",
   "é",
   "éif",
+  "def g():\n        ",
+  "\n        ",
+  " as ",
+  " += ",
+  " := ",
+  "global ",
+  "nonlocal ",
+  "del ",
+  "case ",
+  "a, b = ",
+  "a[k] = ",
+  "\n>>> ",
+  "\n... ",
+  ">>> def f(a):",
+  "...",
 ];
 
 supersetSuite("python", RICH_PIECES, corpus("python"), 10000);
@@ -144,6 +159,20 @@ describe("Python refinements", () => {
     ]);
     // the class body ends with its indentation
     expect(py("class A:\n    x = 1\ny = 2\n")).toEqual(["x:property"]);
+    // a body on the header's line
+    expect(py("class A: x = 1; y: T = 2\nz = 3\nclass B:e= f(k)\nw = 1")).toEqual([
+      "x:property",
+      "y:property",
+      "T:class-name",
+      "e:property",
+      "f:function",
+    ]);
+  });
+  it("a soft keyword before a `.` is a module's name", () => {
+    expect(py("class A(case.TestCase):\n    pass\nexcept match.Skip as e: pass")).toEqual([
+      "TestCase:class-name",
+      "Skip:class-name",
+    ]);
   });
   it("exceptions", () => {
     expect(
@@ -163,6 +192,7 @@ describe("Python refinements", () => {
 
 describe("Python parameter uses", () => {
   const p = (code: string) => params("python", code);
+  const py = (code: string) => refined("python", code);
   it("in the function's code, assignments included; `self` too", () => {
     expect(p("def f(a, b=1, *args, **kw):\n    a += b\n    return g(a, *args, k=kw[a])")).toBe(
       "def f([a], [b]=1, *[args], **[kw]):\n    [a] += [b]\n    return g([a], *[args], [k]=[kw][[a]])",
@@ -184,16 +214,99 @@ describe("Python parameter uses", () => {
       "def f([a]):\n    @d([a])\n    def g([b]=[a]):\n        pass",
     );
   });
-  it("leaves alone: after the function, nested functions and classes, comprehensions' targets", () => {
+  it("in nested functions and classes (closures) that don't bind the name", () => {
+    expect(p("def f(a):\n    def g():\n        return a\n    return a")).toBe(
+      "def f([a]):\n    def g():\n        return [a]\n    return [a]",
+    );
+    expect(p("class A:\n    def m(self):\n        def inner(x):\n            self.x = x\n")).toBe(
+      "class A:\n    def m([self]):\n        def inner([x]):\n            [self].x = [x]\n",
+    );
+    // a class body sees the function around it; its methods skip the class's own names
+    expect(p("def f(a):\n    class B:\n        x = a\n    a")).toBe(
+      "def f([a]):\n    class B:\n        x = [a]\n    [a]",
+    );
+    expect(p("def f(a):\n    class B:\n        a = 1\n        def m(s):\n            a\n")).toBe(
+      "def f([a]):\n    class B:\n        a = 1\n        def m([s]):\n            [a]\n",
+    );
+    // targets that bind nothing: attributes, subscripts (their index), keyword arguments
+    expect(p("def f(a, k):\n    def g():\n        a.x = d[k] = h(k=1)\n        a, k\n")).toBe(
+      "def f([a], [k]):\n    def g():\n        [a].x = d[[k]] = h([k]=1)\n        [a], [k]\n",
+    );
+    expect(p("def f(a, k):\n    def g():\n        del a[k], a.x\n        a\n")).toBe(
+      "def f([a], [k]):\n    def g():\n        del [a][[k]], [a].x\n        [a]\n",
+    );
+    // two levels up; a one-line body
+    expect(p("def f(a):\n    def g():\n        def h(): return a\n")).toBe(
+      "def f([a]):\n    def g():\n        def h(): return [a]\n",
+    );
+  });
+  it("after an Ellipsis statement", () => {
+    expect(p("def f(q):\n    ...\n    q")).toBe("def f([q]):\n    ...\n    [q]");
+  });
+  it("in a REPL's session: `>>> ` and `... ` prompts start lines", () => {
+    // a doctest's
+    expect(p(">>> def f(x, y):\n...     return x + y\n...\n>>> f(1, 2)\n3\n>>> x")).toBe(
+      ">>> def f([x], [y]):\n...     return [x] + [y]\n...\n>>> f(1, 2)\n3\n>>> x",
+    );
+    // an interpreter's (no `...`), a class body
+    expect(p(">>> def g(a):\n\tif a: return a\n\n>>> class A:\n...     z = 1\n")).toBe(
+      ">>> def g([a]):\n\tif [a]: return [a]\n\n>>> class A:\n...     z = 1\n",
+    );
+    expect(py(">>> class A:\n...     z = 1")).toEqual(["z:property"]);
+    // not a prompt: a shift, an Ellipsis, a prompt in brackets
+    expect(p("def f(a):\n    ... \n    a >> b\n    (a,\n... a)")).toBe(
+      "def f([a]):\n    ... \n    [a] >> b\n    ([a],\n... [a])",
+    );
+  });
+  it("leaves alone: a closure's use of a name its body binds, anywhere in it", () => {
+    const binds = [
+      "a = 1",
+      "a += 1",
+      "a <<= 1",
+      "x, a = 1, 2",
+      "(x, a) = t",
+      "[x, a] = t",
+      "x = a = 1",
+      "a: int",
+      "a: int = 1",
+      "for a in t: pass",
+      "for (x, a) in t: pass",
+      "with t as a: pass",
+      "with t as (x, a): pass",
+      "try: pass\n        except E as a: pass",
+      "import a",
+      "import x as a",
+      "from x import (y,\n            a)",
+      "def a(): pass",
+      "class a: pass",
+      "global a",
+      "nonlocal a",
+      "del a",
+      "del x, (a)",
+      "(a := 1)",
+      "if t: a = 1",
+      "match t:\n            case x, a: pass",
+    ];
+    for (const b of binds) {
+      const code = `def f(a):\n    def g():\n        print(a)\n        h()\n        ${b}\n        a\n`;
+      expect(p(code).split("def g()")[1], b).not.toContain("[a]");
+    }
+    // the innermost function that binds it
+    expect(p("def f(a):\n    def g():\n        a = 1\n        def h():\n            a\n")).toBe(
+      "def f([a]):\n    def g():\n        a = 1\n        def h():\n            a\n",
+    );
+    // a class body's own name (its code doesn't see the function's)
+    expect(p("def f(a):\n    class B:\n        a = a\n")).toBe(
+      "def f([a]):\n    class B:\n        a = a\n",
+    );
+    // the nested function's own parameter, and a lambda's
+    expect(p("def f(a):\n    def g(a):\n        return lambda a: a\n")).toBe(
+      "def f([a]):\n    def g([a]):\n        return lambda [a]: [a]\n",
+    );
+  });
+  it("leaves alone: after the function, comprehensions' targets, imports, f-strings", () => {
     expect(p("def f(a):\n    pass\na = 1\nprint(a)")).toBe(
       "def f([a]):\n    pass\na = 1\nprint(a)",
-    );
-    // (a nested function may assign the name anywhere: it would be its own)
-    expect(p("def f(a):\n    def g():\n        return a\n    return a")).toBe(
-      "def f([a]):\n    def g():\n        return a\n    return [a]",
-    );
-    expect(p("def f(a):\n    class B:\n        x = a\n    a")).toBe(
-      "def f([a]):\n    class B:\n        x = a\n    [a]",
     );
     expect(p("def f(x, n):\n    return [x * n for x in range(n)], x")).toBe(
       "def f([x], [n]):\n    return [x * [n] for x in range([n])], [x]",
@@ -218,5 +331,8 @@ describe("Python rich tokens: linear time", () => {
     "nested functions": "def f(a):\n  a\n  ",
     comprehensions: "def f(a):\n    [a for a in [a for b in ",
     "lambda bodies": "lambda a: lambda b: a + b, ",
+    closures: "def f(a):\n  def g():\n    a = a\n    def h():\n      a; a; a\n",
+    prompts: ">>> def f(a):\n...     a\n... \n",
+    "deep closures": "def f(a):\n def g():\n  def h():\n   def i():\n    a; a = 1; a\n",
   });
 });

@@ -10,13 +10,16 @@
 //   f(key=value)                     key: parameter (it names the callee's parameter)
 //   class A:  name: T = 1 / name = 1 name: property (a field of the class body)
 //
+//   >>> def f(x):                    a REPL's prompts start their lines
+//
 // Prism already has `def`'s name (`function`), `class`'s name (`class-name`), decorators,
 // keywords, builtins (`int`, `str`, `len`, …), strings and f-strings: those stay as they are, and
 // nothing inside strings is refined. Import statements are left alone.
 //
 // One pass over the units with a stack of brackets (parameters, call arguments, class bases,
-// types, other). Indentation only tells which statements are directly in a class body. Every
-// lookahead is the next unit or a bracket's partner: linear.
+// types, other). Indentation tells which statements are directly in a class body, and where a
+// `def`'s or `class`'s body ends. Every lookahead is the next unit or a bracket's partner, and a
+// closure's use looks at most `NESTING` bodies up: linear.
 import type { TokenStream } from "../core/token";
 import {
   asciiIdentifiers,
@@ -92,6 +95,8 @@ interface Frame {
   lambdaMark: number;
   /** The parameters of the lambda being declared (bound at its `:`). */
   lambdaNames: string[] | undefined;
+  /** Names in it may be an assignment's targets (not in a call, a header, a subscript). */
+  targets: boolean;
 }
 
 function frame(role: Role, close: number, type = Type.None): Frame {
@@ -107,6 +112,7 @@ function frame(role: Role, close: number, type = Type.None): Frame {
     mark: 0,
     lambdaMark: -1,
     lambdaNames: undefined,
+    targets: role === Role.Root,
   };
 }
 
@@ -117,10 +123,14 @@ function frame(role: Role, close: number, type = Type.None): Frame {
 // order they come in: an assignment to a parameter (`x = x + 1`) is the parameter again, and any
 // assignment in a nested function makes the name that function's own, even after its first use.
 // So a parameter is coloured in its own function's code (and in lambdas there, which can't
-// assign), never in a nested `def` or `class` body: that would need the whole nested body read
-// first. A `def`'s or `class`'s body is the lines indented past its header (one pass: a stack of
-// bodies, popped by a line at or left of a header's column; a line whose column isn't known pops
-// them all). Lambdas' parameters are bound at their `:` and end at a `,` or `for` in their bracket,
+// assign) as it comes. In a nested `def` or `class` body (a closure's use) it is a candidate: the
+// nested bodies record what their own code binds (over-approximated: every target of an
+// assignment, annotation, `for`, `as`, `import`, `def`, `class`, `:=`, `global`, `nonlocal`,
+// `del`, `case`), and once the code is read each candidate is coloured if no body between it and
+// the function binds the name (a class body counts only for its own code, not for functions in
+// it), at most `NESTING` bodies up. A `def`'s or `class`'s body is the lines indented past its
+// header (one pass: a stack of bodies, popped by a line at or left of a header's column; a line
+// whose column isn't known pops them all). Lambdas' parameters are bound at their `:` and end at a `,` or `for` in their bracket,
 // its end, or the statement's; comprehensions' targets (`for x in`) hide parameters in their
 // bracket (found in one pass before, `comprehensions`). Defaults, annotations and decorators
 // belong to the code around the function, as in Python. f-strings are left alone.
@@ -137,6 +147,23 @@ interface Body {
   owner: number;
   /** The body around it. */
   outer: number;
+  /** Its code may use a parameter of a function around it: it records its bindings. */
+  closure: boolean;
+}
+
+/** How many bodies up a closure's use is looked for (beyond: left plain). */
+const NESTING = 16;
+
+/** Operators that assign (`=`, `+=`, …): not comparisons. */
+function assigns(t: string): boolean {
+  return (
+    t.charCodeAt(t.length - 1) === 0x3d /* = */ &&
+    t !== "==" &&
+    t !== "!=" &&
+    t !== "<=" &&
+    t !== ">=" &&
+    t !== ":="
+  );
 }
 
 /**
@@ -227,6 +254,41 @@ function indent(units: Unit[], i: number, host: TokenStream): number {
   return u.at === 0 ? col : -1;
 }
 
+/**
+ * A REPL's prompt starting a line (`>>> `, `... `: a doctest, an interpreter session; no Python
+ * line starts so): the index of the unit after it, or -1. Its column is the one after the
+ * prompt's space (`promptColumn`).
+ */
+function promptEnd(units: Unit[], i: number, host: TokenStream): number {
+  const u = units[i]!;
+  if (u.kind !== TOKEN) return -1;
+  let j: number;
+  if (u.type === "operator" && u.text === ">>") {
+    const g = units[i + 1];
+    if (!isOp(g, ">") || g!.at !== u.at + 1) return -1;
+    j = i + 2;
+  } else if (u.type === "punctuation" && u.text === ".") {
+    const a = units[i + 1];
+    const b = units[i + 2];
+    if (!isPunct(a, ".") || !isPunct(b, ".") || a!.at !== u.at + 1 || b!.at !== u.at + 2) return -1;
+    j = i + 3;
+  } else return -1;
+  // a space after it, and code on the line (`...` alone is Python's Ellipsis)
+  const after = host[units[j - 1]!.at + 1];
+  const w = units[j];
+  if (w === undefined || w.nl || typeof after !== "string" || after.charCodeAt(0) !== 0x20)
+    return -1;
+  return j;
+}
+
+/** The column of the unit after a prompt: the spaces after the prompt's own. */
+function promptColumn(units: Unit[], j: number, host: TokenStream): number {
+  const u = units[j]!;
+  if (u.kind === ID) return u.offset - 1;
+  const before = host[u.at - 1];
+  return typeof before === "string" ? before.length - 1 : 0;
+}
+
 function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
   const n = units.length;
   const stack: Frame[] = [frame(Role.Root, -1)];
@@ -239,10 +301,42 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
   /** The body the code is in (0: the module). */
   let owner = 0;
   /** A `def` or `class` header waiting for its `:`: its column, and a def's parameters. */
-  let header: { column: number; names: string[] } | undefined;
+  let header: { column: number; names: string[]; cls: boolean } | undefined;
+  // closures (bodies by id: the body around, a class body, what its code binds)
+  const outerOf: number[] = [-1];
+  const classBody: boolean[] = [false];
+  const boundIn: Array<Set<string> | undefined> = [undefined];
+  /** The body the code is in records its bindings. */
+  let recording = false;
+  /** Names (units) that an assignment in the statement would bind (recording). */
+  const pending: number[] = [];
+  /** The statement binds every name in it (`global`, `nonlocal`, `case`). */
+  let bindAll = false;
+  /** `del`: its targets are bound (as an assignment's). */
+  let deleting = false;
+  /** Between a `for` and its `in`. */
+  let forTarget = false;
+  /** `as (a, b)`: names up to here are bound. */
+  let bindUntil = -1;
+  /** Uses that may be a closure's: unit, its body, the parameter's body. */
+  const closures: number[] = [];
+  const binds = (name: string): void => {
+    let set = boundIn[owner];
+    if (set === undefined) boundIn[owner] = set = new Set();
+    set.add(name);
+  };
+  const flush = (): void => {
+    for (const at of pending) binds(identifier(units[at]!, host));
+    pending.length = 0;
+  };
   let comps: Map<number, string[]> | undefined;
   const open = (fr: Frame, at: number): void => {
     fr.mark = scope.mark;
+    // (a bracket starting a line starts a statement: `(a, b) = …`, `[a, b] = …`)
+    fr.targets =
+      (fr.role === Role.Other || fr.role === Role.Call) &&
+      stack[stack.length - 1]!.targets &&
+      (units[at]!.nl || !callee(units[at - 1]));
     stack.push(fr);
     // a comprehension's targets hide what they name (only parameters matter)
     if (scope.size === 0) return;
@@ -257,9 +351,12 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
       unwind(b.mark);
       owner = b.outer;
     }
+    recording = bodies.length > 0 && bodies[bodies.length - 1]!.closure;
   };
   let prev: Unit | undefined;
   let prev2: Unit | undefined;
+  /** The unit after a REPL's prompt (`>>> `), which starts its line. */
+  let prompt = -1;
 
   // statement state (root frame)
   /** The statement so far is a name or a dotted name (`x`, `self.x`): a `:` annotates it. */
@@ -276,6 +373,8 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
   let pendingClass = -1;
   /** The statement is directly in a class body. */
   let inClassBody = false;
+  /** A class body on its header's line (`class A: x = 1; y = 2`). */
+  let inlineClass = false;
   /** The statement's first unit. */
   let first = 0;
 
@@ -289,9 +388,22 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
 
     // ---- a new statement: a line in the root frame (not continued with `\`), or after `;`
     const pt = prev === undefined || prev.kind === ID ? "" : prev.text;
-    if (f === root && (i === 0 || (u.nl && pt !== "\\") || (pt === ";" && prev!.kind === TOKEN))) {
+    if (f === root && (i === 0 || u.nl) && pt !== "\\" && u.kind === TOKEN) {
+      // a REPL's prompt: the line starts after it (its units are skipped, `prev` stays)
+      const j = promptEnd(units, i, host);
+      if (j >= 0) {
+        prompt = j;
+        i = j - 1;
+        continue;
+      }
+    }
+    const startsLine = i === 0 || u.nl || i === prompt;
+    if (
+      f === root &&
+      (i === 0 || i === prompt || (u.nl && pt !== "\\") || (pt === ";" && prev!.kind === TOKEN))
+    ) {
       // the bodies a line ends, and the statement's lambdas
-      const line = i === 0 || u.nl;
+      const line = startsLine;
       if (root.lambdaMark >= 0) {
         unwind(root.lambdaMark);
         root.lambdaMark = -1;
@@ -302,19 +414,26 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
         isKeyword(u, "def") ||
         isKeyword(u, "class") ||
         (isKeyword(u, "async") && isKeyword(next, "def"));
+      // the line's column (-2: not needed yet)
+      let col = -2;
       if (line && (bodies.length > 0 || heading)) {
-        const col = indent(units, i, host);
+        col = i === prompt ? promptColumn(units, i, host) : indent(units, i, host);
         endBodies(col);
-        if (heading && col >= 0) header = { column: col, names: [] };
+        if (heading && col >= 0) header = { column: col, names: [], cls: isKeyword(u, "class") };
       }
       simple = true;
       importing = false;
+      pending.length = 0;
+      forTarget = false;
+      bindAll = false;
+      deleting = false;
       f.lambda = 0;
       f.type = Type.None;
       first = i;
       // the column matters in and for class bodies only
-      if ((i === 0 || u.nl) && (classes.length > 0 || pendingClass >= 0 || isKeyword(u, "class"))) {
-        column = indent(units, i, host);
+      if (startsLine && (classes.length > 0 || pendingClass >= 0 || isKeyword(u, "class"))) {
+        column =
+          col !== -2 ? col : i === prompt ? promptColumn(units, i, host) : indent(units, i, host);
         if (column >= 0) {
           while (classes.length && classes[classes.length - 1]!.header >= column) classes.pop();
           if (pendingClass >= 0 && column > pendingClass)
@@ -322,10 +441,15 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
           pendingClass = -1;
         }
       }
+      if (line) inlineClass = false;
       inClassBody =
-        column >= 0 && classes.length > 0 && classes[classes.length - 1]!.body === column;
+        inlineClass ||
+        (column >= 0 && classes.length > 0 && classes[classes.length - 1]!.body === column);
       if (isKeyword(u, "class") && column >= 0) pendingClass = column;
       if (isKeyword(u, "import") || isKeyword(u, "from")) importing = true;
+      if (isKeyword(u, "global") || isKeyword(u, "nonlocal") || isKeyword(u, "case"))
+        bindAll = true;
+      deleting = isKeyword(u, "del");
       alias = u.kind === TOKEN && u.type === "builtin" && u.text === "type" && next?.kind === ID;
     }
     // ---- the end of a type
@@ -336,7 +460,8 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
         t === ";" ||
         t === "{" ||
         (t === ":" && u.kind === TOKEN) ||
-        (u.kind === TOKEN && u.type === "keyword") ||
+        // (a soft keyword before a `.` is a name: `except case.SkipTest`)
+        (u.kind === TOKEN && u.type === "keyword" && !isText(next, ".")) ||
         (u.kind === TOKEN && u.type === "operator" && t !== "|" && t !== "*" && t !== "**") ||
         (u.kind === OTHER && t !== "\\") ||
         (u.nl && f === root && pt !== "\\");
@@ -362,6 +487,7 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
     }
 
     if (importing) {
+      if (recording && u.kind === ID) binds(identifier(u, host));
       // brackets still open and close (a parenthesized import list spans lines)
       if (u.kind === TOKEN && u.type === "punctuation" && (t === "(" || t === "[" || t === "{"))
         open(frame(Role.Other, partner[i]!), i);
@@ -409,10 +535,37 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
         cls = "parameter";
       } else if (i === first && inClassBody && (isOp(next, "=") || isPunct(next, ":"))) {
         cls = "property";
-      } else if (scope.size > 0 && !isText(prev, ".")) {
+      } else if (scope.size > 0 && !dotted) {
         // a parameter of the function whose code this is
         const b = scope.lookup(u, host);
-        if (b !== undefined && b.param && b.owner === owner) cls = "parameter";
+        if (b !== undefined && b.param) {
+          if (b.owner === owner) cls = "parameter";
+          // a closure's use: decided at the end
+          else if (recording) closures.push(i, owner, b.owner);
+        }
+      }
+      if (recording) {
+        // what the body's own code binds
+        if (
+          bindAll ||
+          forTarget ||
+          i < bindUntil ||
+          isKeyword(prev, "as") ||
+          isKeyword(prev, "def") ||
+          isKeyword(prev, "class")
+        )
+          binds(identifier(u, host));
+        else if (isOp(next, ":=")) binds(identifier(u, host));
+        else if (
+          f.targets &&
+          !dotted &&
+          !isText(next, ".") &&
+          !isPunct(next, "(") &&
+          !isPunct(next, "[")
+        ) {
+          if (deleting) binds(identifier(u, host));
+          else pending.push(i);
+        }
       }
       // (a piece of a name Prism split is no name: its class is dropped, its role kept)
       if (cls !== undefined && !glued(u, host)) u.cls = cls;
@@ -429,8 +582,31 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
       (isText(u, ".") ||
         (u.kind === TOKEN && u.type === "builtin" && (i === first || isText(prev, "."))));
 
+    if (
+      recording &&
+      u.kind === TOKEN &&
+      (u.type === "function" || u.type === "class-name") &&
+      (isKeyword(prev, "def") || isKeyword(prev, "class"))
+    )
+      binds(u.text);
+
+    // an assignment: its targets are the body's own
+    if (
+      recording &&
+      f === root &&
+      f.lambda === 0 &&
+      u.kind === TOKEN &&
+      u.type === "operator" &&
+      assigns(t)
+    )
+      flush();
+
     if (u.kind === TOKEN && u.type === "keyword") {
       const k = u.text;
+      if (k === "for") forTarget = true;
+      else if (k === "in") forTarget = false;
+      // a soft keyword as a module's name: `class A(case.TestCase)`
+      if (f.role === Role.Bases && argStart && isText(next, ".")) f.base = true;
       if (k === "for" && f.lambdaMark >= 0) {
         // a comprehension's `for` ends the lambdas before it
         unwind(f.lambdaMark);
@@ -445,6 +621,7 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
       else if (f.role === Role.Params && f.state === 0) f.state = 1;
     } else if (isPunct(u, "(")) {
       const close = partner[i]!;
+      if (recording && isKeyword(prev, "as")) bindUntil = close;
       let role = Role.Other;
       let type = Type.None;
       const header = close < 0 ? undefined : headerOf(units, partner, i);
@@ -456,6 +633,7 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
       open(frame(role, close, type), i);
     } else if (isPunct(u, "[")) {
       const close = partner[i]!;
+      if (recording && isKeyword(prev, "as")) bindUntil = close;
       if (
         close >= 0 &&
         ((prev?.type === "function" && prev.kind === TOKEN) ||
@@ -481,12 +659,36 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
         }
       } else if (f === root && header !== undefined) {
         // a `def`'s or `class`'s body: the lines indented past its header
-        bodies.push({ column: header.column, mark: scope.mark, owner: ++owners, outer: owner });
+        const around = bodies.length > 0 ? bodies[bodies.length - 1]! : undefined;
+        const closure =
+          around !== undefined && (around.closure || (!classBody[around.owner] && scope.size > 0));
+        bodies.push({
+          column: header.column,
+          mark: scope.mark,
+          owner: ++owners,
+          outer: owner,
+          closure,
+        });
+        outerOf.push(owner);
+        classBody.push(header.cls);
+        boundIn.push(undefined);
         owner = owners;
+        recording = closure;
         for (const name of header.names) bind(name, true, owner);
+        if (header.cls && next !== undefined && !next.nl) {
+          // the body on the header's line: a statement in it
+          inlineClass = inClassBody = simple = true;
+          first = i + 1;
+        }
         header = undefined;
+        pending.length = 0;
       } else if (f.role === Role.Params && f.state === 1) f.type = Type.Param;
-      else if (f === root && annotates && !inType) f.type = Type.Statement;
+      else if (f === root && annotates && !inType) {
+        f.type = Type.Statement;
+        // `x: T` makes `x` the body's own, with a value or without
+        if (recording) flush();
+      }
+      if (f === root) pending.length = 0;
     } else if (isOp(u, "-") && isOp(next, ">") && closed === Role.Params) {
       f.type = Type.Return;
       prev2 = u;
@@ -529,6 +731,22 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
     if (f.role === Role.Bases && base && isText(u, ".")) f.base = true;
     prev2 = prev;
     prev = u;
+  }
+
+  // closures' uses: a parameter if no body between binds the name
+  for (let c = 0; c < closures.length; c += 3) {
+    const u = units[closures[c]!]!;
+    const param = closures[c + 2]!;
+    const name = identifier(u, host);
+    let body = closures[c + 1]!;
+    let fromFunction = false;
+    let steps = 0;
+    while (body !== param && body > 0 && ++steps <= NESTING) {
+      if (!(classBody[body] && fromFunction) && boundIn[body]?.has(name)) break;
+      if (!classBody[body]) fromFunction = true;
+      body = outerOf[body]!;
+    }
+    if (body === param && !glued(u, host)) u.cls = "parameter";
   }
 }
 
