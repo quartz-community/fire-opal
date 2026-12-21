@@ -1,6 +1,6 @@
 {
   "name": "@quartz-community/opal",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Regex-free syntax highlighter with Obsidian's tokens: 291 languages token-for-token with Prism 1.30, a rehype plugin and Obsidian's code colours.",
   "author": "Quartz Community",
   "homepage": "https://github.com/quartz-community/opal",
