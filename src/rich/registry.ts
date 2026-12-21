@@ -9,6 +9,7 @@ import { java } from "./java";
 import { javascript, typescript } from "./js";
 import { kotlin } from "./kotlin";
 import { lua } from "./lua";
+import { ocaml } from "./ml";
 import { php } from "./php";
 import { python } from "./python";
 import { ruby } from "./ruby";
@@ -29,6 +30,7 @@ export const REFINERS: Record<string, Refiner> = {
   typescript,
   tsx: typescript,
   lua,
+  ocaml,
   php,
   python,
   ruby,
