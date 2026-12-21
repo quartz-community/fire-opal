@@ -391,6 +391,9 @@ interface Rule {
   cands: Array<Rule[] | undefined> | undefined;
   /** Another grammar's rule, included but not read yet (its kind known, and that it has patterns). */
   stub: boolean;
+  /** What its patterns (with an end) and as an injection matched on a line, per scan depth (see Memo). */
+  memo: Memo[] | undefined;
+  injMemo: Memo[] | undefined;
 }
 
 /** A grammar's regexes, shared by every base grammar that links it. */
@@ -514,6 +517,8 @@ export class Linked {
       flat: undefined,
       cands: undefined,
       stub,
+      memo: undefined,
+      injMemo: undefined,
     };
     list[id] = r;
     if (!stub) this.read(r);
@@ -830,6 +835,8 @@ interface Frame {
 /** A text being scanned (a line, or a line up to a capture's end) and its lookups. */
 interface Scan {
   id: number;
+  /** Its index in the pool (how deep in captures' patterns it is). */
+  depth: number;
   line: string;
   unicode: boolean;
   /** Where its last character other than ASCII is, and its last surrogate (-1: none). */
@@ -859,6 +866,19 @@ interface Found {
   rule: Rule | undefined;
   m: RegExpExecArray;
   priority: number;
+}
+
+/**
+ * What a rule's patterns (with an end, or none) matched in a scan: nothing at the positions
+ * between `lo` and `hi` (both left out), and `found` at `hi` (undefined: not known), with `\G` and
+ * `\A` not matching (as they don't past the position a match is looked for from).
+ */
+interface Memo {
+  scan: number;
+  end: Re | undefined;
+  lo: number;
+  hi: number;
+  found: Found | undefined;
 }
 
 /** Scopes `code` with the grammar of `scope` (added to `registry`), into `out` (its root first). */
@@ -926,6 +946,7 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
     if (!s)
       pool[depth] = s = {
         id: 0,
+        depth,
         line: "",
         unicode: false,
         lastNonAscii: -1,
@@ -1105,34 +1126,18 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
     frame: Frame,
     anchor: number,
   ): Found | undefined {
-    const line = scan.line;
-    const len = line.length;
-    const allowG = linePos === anchor;
     const rule = frame.rule;
     const end = rule.kind === Kind.BeginEnd ? frame.end : undefined;
-    const endFirst = end !== undefined && !rule.endLast;
-    const endLast = end !== undefined && rule.endLast;
-    for (let q = linePos; q <= len; q++) {
-      if (scan.unicode && q > linePos && isLowSurrogateAt(line, q)) continue;
-      const key = keyAt(line, q);
-      const g = allowG && q === linePos;
-      const a = isFirstLine && q === 0;
-      if (endFirst && fitsKey(end, key)) {
-        const m = exec(end, scan, q, g, a);
-        if (m) return { rule: undefined, m, priority: 0 };
-      }
-      const cands = linked!.candidates(rule, key);
-      for (let k = 0; k < cands.length; k++) {
-        const r = cands[k]!;
-        const m = exec(r.head!, scan, q, g, a);
-        if (m) return { rule: r, m, priority: 0 };
-      }
-      if (endLast && fitsKey(end, key)) {
-        const m = exec(end, scan, q, g, a);
-        if (m) return { rule: undefined, m, priority: 0 };
-      }
-    }
-    return undefined;
+    return firstMatch(
+      (rule.memo ??= []),
+      scan,
+      linePos,
+      scan.line.length + 1,
+      linePos === anchor,
+      isFirstLine,
+      rule,
+      end,
+    );
   }
 
   /** The injections' leftmost match, if it comes before the rule's (or with it, for `L:`). */
@@ -1158,26 +1163,103 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
     let best: Found | undefined;
     let bestAt = limit + 1;
     for (const inj of apply) {
-      for (let q = linePos; q < bestAt && q <= line.length; q++) {
-        if (scan.unicode && q > linePos && isLowSurrogateAt(line, q)) continue;
-        const cands = linked!.candidates(inj.rule, keyAt(line, q));
-        let m: RegExpExecArray | null = null;
-        let rule: Rule | undefined;
-        for (let k = 0; k < cands.length && !m; k++) {
-          m = exec(cands[k]!.head!, scan, q, allowG && q === linePos, isFirstLine && q === 0);
-          rule = cands[k];
-        }
-        if (m) {
-          best = { rule, m, priority: inj.priority };
-          bestAt = q;
-          break;
-        }
+      const f = firstMatch(
+        (inj.rule.injMemo ??= []),
+        scan,
+        linePos,
+        bestAt,
+        allowG,
+        isFirstLine,
+        inj.rule,
+        undefined,
+      );
+      if (f) {
+        best = { rule: f.rule, m: f.m, priority: inj.priority };
+        bestAt = f.m.index;
       }
       if (bestAt === linePos) break;
     }
     if (!best) return undefined;
     if (!found || bestAt < found.m.index || (best.priority === -1 && bestAt === found.m.index))
       return best;
+    return undefined;
+  }
+
+  /**
+   * The leftmost match before `limit` of a rule's patterns (and an end), from `linePos`; what it
+   * found on the line before, from further back, is used again (as Oniguruma's scanner does): the
+   * positions between found nothing, and a match found further on is the match (but where `\G`
+   * may match now).
+   */
+  function firstMatch(
+    memos: Memo[],
+    scan: Scan,
+    linePos: number,
+    limit: number,
+    allowG: boolean,
+    isFirstLine: boolean,
+    rule: Rule,
+    end: Re | undefined,
+  ): Found | undefined {
+    let memo = memos[scan.depth];
+    if (!memo) memos[scan.depth] = memo = { scan: 0, end: undefined, lo: 0, hi: 0, found: undefined };
+    let q = linePos;
+    if (memo.scan === scan.id && memo.end === end && memo.lo < linePos && linePos <= memo.hi) {
+      if (linePos < memo.hi) {
+        if (allowG) {
+          const f = matchAt(scan, linePos, true, false, rule, end);
+          if (f) return f;
+        }
+        q = memo.hi;
+        if (memo.found) return q < limit ? memo.found : undefined;
+      } else if (memo.found && !allowG) return q < limit ? memo.found : undefined;
+    } else {
+      memo.scan = scan.id;
+      memo.end = end;
+      memo.lo = memo.hi = linePos;
+      memo.found = undefined;
+    }
+    const line = scan.line;
+    for (; q < limit; q++) {
+      if (scan.unicode && q > linePos && isLowSurrogateAt(line, q)) continue;
+      const g = allowG && q === linePos;
+      const a = isFirstLine && q === 0;
+      const f = matchAt(scan, q, g, a, rule, end);
+      if (f) {
+        memo.hi = q;
+        memo.found = g || a ? undefined : f;
+        return f;
+      }
+    }
+    if (limit > memo.hi) memo.hi = limit;
+    return undefined;
+  }
+
+  /** A rule's patterns' (and an end's) match at `q`. */
+  function matchAt(
+    scan: Scan,
+    q: number,
+    g: boolean,
+    a: boolean,
+    rule: Rule,
+    end: Re | undefined,
+  ): Found | undefined {
+    const key = keyAt(scan.line, q);
+    const endLast = rule.endLast;
+    if (end !== undefined && !endLast && fitsKey(end, key)) {
+      const m = exec(end, scan, q, g, a);
+      if (m) return { rule: undefined, m, priority: 0 };
+    }
+    const cands = linked!.candidates(rule, key);
+    for (let k = 0; k < cands.length; k++) {
+      const r = cands[k]!;
+      const m = exec(r.head!, scan, q, g, a);
+      if (m) return { rule: r, m, priority: 0 };
+    }
+    if (end !== undefined && endLast && fitsKey(end, key)) {
+      const m = exec(end, scan, q, g, a);
+      if (m) return { rule: undefined, m, priority: 0 };
+    }
     return undefined;
   }
 
