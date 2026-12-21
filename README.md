@@ -221,13 +221,16 @@ Ruby:
 | ---------------------------------------------------------------------------------------------------------------- | ----------------- | ----------------- |
 | constants: `Foo::Bar`, base classes, `rescue` classes, `include` modules                                         | `class-name`      | `--code-function` |
 | calls: `f(x)`, `puts x`, `attr_reader :a`, `empty?`, `select { … }`                                              | `function`        | `--code-function` |
-| `.name`, `&.name`, `::name` (methods on a receiver; `function` with `(`)                                         | `property-access` | `--code-function` |
+| `.name`, `&.name`, `::name`, `256.times`, `$1.to_i` (methods on a receiver; `function` with `(`)                 | `property-access` | `--code-function` |
 | parameters (`def`, with or without parentheses, `def [](k)`, `def x.== o`; blocks' `\|a, b\|`; lambdas' `->(x)`) | `parameter`       | `--code-property` |
 | parameters' uses: in the method, its blocks and lambdas, and `#{…}`; a block's or lambda's in its body           | `parameter`       | `--code-property` |
+| numbered parameters in blocks (`xs.map { _1 * 2 }`)                                                              | `parameter`       | `--code-property` |
 
-A call without parentheses needs an argument on its line (`puts x`, not a bare `x`); a name that
-is a parameter in scope is the parameter, not a call (`x -1`, `x [1]`; but `x(1)`, `x y`,
-`x { … }` call). `def`, `class` and `module` see no parameters around them; a block's own
+A call without parentheses needs an argument on its line (`puts x`, `puts $1`,
+`class_eval <<-RUBY, …`, not a bare `x`, nor the ambiguous `p [x]`, `puts -x`); its `do` block is
+the name's only where no such call comes before it (`loop do`, `x = loop do`,
+`@x ||= lambda do`, `@xs << lambda do`). A name that is a parameter in scope is the parameter,
+not a call (`x -1`, `x [1]`, `Dir.chdir path do`; but `x(1)`, `x y`, `x { … }` call). `def`, `class` and `module` see no parameters around them; a block's own
 parameters hide the names they share (its locals `|x; y|` too). Other locals and hash keys stay
 plain, and `#{…}` interpolations are refined as code.
 
@@ -252,6 +255,7 @@ PHP (Prism already colours nearly every name: variables, `->property`, calls, ty
 | --------------------------------------------------------------------------- | ------------ | ----------------- |
 | the class before `::` (`Foo::bar()`, `Foo::class`; with its `::`)           | `class-name` | `--code-function` |
 | the second and later names after `implements`, types before `...$a` / `&$a` | `class-name` | `--code-function` |
+| traits a class uses (`use Logs, \Ns\Caches;` in its body)                   | `class-name` | `--code-function` |
 | named arguments (`f(name: 1)`)                                              | `parameter`  | `--code-property` |
 
 C and C++ (Prism already has calls, declared functions, `struct`/`enum`/`class` names, C's `*_t`

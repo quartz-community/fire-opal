@@ -82,6 +82,22 @@ const RICH_PIECES = [
   '"#{x}"',
   "return if ",
   "end while ",
+  // methods after numbers, commands' blocks and arguments
+  "256.times",
+  "$1.to_i",
+  "1.end",
+  "lambda do",
+  " ||= ",
+  "@xs << ",
+  " << ",
+  "<<-EOS, ",
+  "<<~X",
+  "$",
+  "$!",
+  "f path do",
+  "{ _1 ",
+  "_2",
+  '"#{_1}"',
 ];
 
 supersetSuite("ruby", RICH_PIECES, corpus("ruby"), 10000);
@@ -264,6 +280,55 @@ describe("Ruby refinements", () => {
       "x:function",
     ]);
   });
+  it("methods after a number Prism ended with its dot: `256.times`, `$1.to_i`", () => {
+    expect(rb("256.times do |i| end\nn = $1.to_i + 1.upto(3)")).toEqual([
+      "times:property-access",
+      "i:parameter",
+      "to_i:property-access",
+      "upto:function",
+    ]);
+    // (a range: `0..n`'s `n` is no method; `1.end` is a method's name, not the method's end)
+    expect(params("ruby", "r = (0..n)\ndef f(x)\n  1.end\n  x\nend")).toBe(
+      "r = (0..n)\ndef f([x])\n  1.end\n  [x]\nend",
+    );
+  });
+  it("commands: `do` after an assignment or `<<`, global variables, heredocs Prism misses", () => {
+    expect(rb("@a ||= lambda do |t| t end\n@filters << lambda do end")).toEqual([
+      "lambda:function",
+      "t:parameter",
+      "t:parameter",
+      "lambda:function",
+    ]);
+    expect(rb("check_cookie $1\nputs $!\nclass_eval <<-RUBY, __FILE__\nRUBY")).toEqual([
+      "check_cookie:function",
+      "puts:function",
+      "class_eval:function",
+    ]);
+    // (a command before: the block is its; a comparison; `buf <<FOO` may append to a local)
+    expect(rb("x = a == lambda do end\nputs a, lambda do end\nbuf <<FOO")).toEqual([
+      "puts:function",
+    ]);
+  });
+  it("parameters' uses: a command's argument before its `do`; locals before `<<-`, `$`", () => {
+    const p = (code: string) => params("ruby", code);
+    expect(p("def f(path, x)\n  Dir.chdir path do end\n  foo x do end\n  x do end\nend")).toBe(
+      "def f([path], [x])\n  Dir.chdir [path] do end\n  foo [x] do end\n  x do end\nend",
+    );
+    // (`x <<-Y` shifts the local; after a `,` the `do` may be `x`'s, in parentheses)
+    expect(p("def f(x)\n  x <<-Y\n  g(a, x do end)\nend")).toBe(
+      "def f([x])\n  [x] <<-Y\n  g(a, x do end)\nend",
+    );
+  });
+  it("numbered parameters in blocks, and in their interpolations", () => {
+    const p = (code: string) => params("ruby", code);
+    expect(p('xs.map { _1 * 2 }\nh.each do\n  puts "#{_1}: #{_2}"\nend')).toBe(
+      'xs.map { [_1] * 2 }\nh.each do\n  puts "#{[_1]}: #{[_2]}"\nend',
+    );
+    // (not outside a block, after `.`, called, or `_10`)
+    expect(p('_1\n"#{_1}"\nxs.each { o._1; _1(2); _10 }')).toBe(
+      '_1\n"#{_1}"\nxs.each { o._1; _1(2); _10 }',
+    );
+  });
   it("leaves alone: names Prism split (its \\w is ASCII-only)", () => {
     expect(rb("éif(x)")).toEqual([]);
   });
@@ -288,5 +353,7 @@ describe("Ruby rich tokens: linear time", () => {
     modifiers: "a if b\n",
     "endless methods": "def f(a) = a\n",
     interpolations: 'def f(a)\n "#{a}" ',
+    "commands' blocks": "@a ||= lambda do |x| f x do\n",
+    "heredoc arguments": "f <<-X, 1.times $1\n",
   });
 });
