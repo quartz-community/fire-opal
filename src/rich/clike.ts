@@ -1,6 +1,6 @@
-// Rich tokens for C-like languages (Java, C#, Kotlin, Swift, Dart, Scala; later C and C++): one
-// classifier, driven by a `CLike` dialect of keyword sets and switches, for what their Prism
-// grammars leave as plain text:
+// Rich tokens for C-like languages (Java, C#, Kotlin, Swift, Dart, Scala, Apex, Solidity, Groovy,
+// Gradle, Vala, D; C and C++ have c.ts): one classifier, driven by a `CLike` dialect of keyword
+// sets and switches, for what their Prism grammars leave as plain text:
 //
 //   obj.field, obj?.field            field: property-access (as JavaScript's `.x`)
 //   f (x), obj.m(x)                  f, m: function (where Prism misses one: a space, beyond ASCII)
@@ -1046,7 +1046,13 @@ function classify(
     const u = units[i]!;
     if (
       (d.commandCalls === undefined && d.operatorGenerics !== true) ||
-      !(capital(u) || (u.end - u.offset <= 7 && isWordOf(u, host, d.typeKeywords)))
+      !(
+        capital(u) ||
+        // (Gradle's `int`, `void`: words in Prism's Gradle)
+        (d.reservedWords !== undefined &&
+          u.end - u.offset <= 7 &&
+          isWordOf(u, host, d.typeKeywords))
+      )
     )
       return -1;
     // (`GLib.List<T>`: a qualified type's capitalised parts)
@@ -1859,7 +1865,11 @@ function classify(
       commandArgument(i + 1) &&
       !(gt >= 0 && !dotted) &&
       // (Gradle's `int x`: Prism's Groovy keywords are plain)
-      !(u.end - u.offset <= 7 && isWordOf(u, host, d.typeKeywords)) &&
+      !(
+        d.reservedWords !== undefined &&
+        u.end - u.offset <= 7 &&
+        isWordOf(u, host, d.typeKeywords)
+      ) &&
       !(next.kind === ID && ((capital(u) && !dotted) || isOp(units[i + 2], "=")))
     ) {
       // Groovy's `println x`, `obj.method arg`: a command call
