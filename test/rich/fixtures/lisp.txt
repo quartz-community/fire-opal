@@ -1,0 +1,62 @@
+;;; A queue, a few functions over it, and an Emacs command
+
+(defpackage :queues
+  (:use :cl)
+  (:export #:make-queue #:enqueue #:dequeue))
+
+(in-package :queues)
+
+(defstruct (queue (:constructor %make-queue))
+  (head nil :type list)
+  (tail nil :type list))
+
+(defvar *default-size* 16
+  "How many elements a new queue expects.")
+
+(defun make-queue (&key (size *default-size*) (contents '()))
+  (declare (ignore size))
+  (let ((q (%make-queue)))
+    (dolist (item contents q)
+      (enqueue q item))))
+
+(defun enqueue (queue item)
+  (let ((cell (list item)))
+    (if (queue-head queue)
+        (setf (cdr (queue-tail queue)) cell)
+        (setf (queue-head queue) cell))
+    (setf (queue-tail queue) cell)
+    item))
+
+(defmethod print-object ((q queue) stream)
+  (print-unreadable-object (q stream :type t)
+    (format stream "~{~a~^ ~}" (queue-head q))))
+
+(defun sum-squares (numbers &aux (total 0))
+  (loop for n in numbers
+        for square = (* n n)
+        do (incf total square)
+        finally (return total)))
+
+(defun classify (x)
+  (cond ((null x) :empty)
+        ((listp x) (mapcar #'(lambda (e) (classify e)) x))
+        (t (case x
+             ((#\a #\b) :letter)
+             (otherwise (type-of x))))))
+
+(defmacro with-timing ((label) &body body)
+  `(let ((start (get-internal-real-time)))
+     (multiple-value-prog1 (progn ,@body)
+       (format t "~a: ~d~%" ,label (- (get-internal-real-time) start)))))
+
+(flet ((twice (f x) (funcall f (funcall f x))))
+  (twice #'1+ 3))
+
+(handler-case (parse-integer "x")
+  (parse-error (e) (format t "bad: ~a" e)))
+
+(defun my-command (arg)
+  "Insert ARG twice."
+  (interactive "p")
+  (dotimes (i arg)
+    (insert (format "%d" i))))
