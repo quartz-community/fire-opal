@@ -40,10 +40,11 @@ async function score(oracle: OracleLanguage, args: string[]): Promise<boolean> {
   const limit = Number(option(args, "--limit") ?? 40);
   const shown: string[] = [];
   let missed = 0;
-  const scores: Record<string, Record<string, [number, number]>> = {};
+  // null prototypes: a row named like an Object.prototype key ("constructor") must count too
+  const scores: Record<string, Record<string, [number, number]>> = Object.create(null);
   // the identifiers Obsidian leaves plain: the only ones the rich mode may colour (it never
   // changes an exact token)
-  const reachable: Record<string, [number, number]> = {};
+  const reachable: Record<string, [number, number]> = Object.create(null);
   // identifiers with any colour, Obsidian's and rich
   const coloured = [0, 0];
   let total = 0;
@@ -64,7 +65,7 @@ async function score(oracle: OracleLanguage, args: string[]): Promise<boolean> {
     }
     for (const [name, run] of Object.entries(engines)) {
       const c = name === "obsidian" ? exact : name === "rich" ? rich : run(code, language);
-      const rows = (scores[name] ??= {});
+      const rows = (scores[name] ??= Object.create(null) as Record<string, [number, number]>);
       for (const l of labels) {
         const seen = new Set(c.slice(l.from, l.to));
         const colour = seen.size === 1 ? [...seen][0]! : "mixed";
