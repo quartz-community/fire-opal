@@ -673,6 +673,7 @@ class Inline {
           return true;
         }
         let m: RegExpExecArray | null;
+        if (this.nextGt(i + 1) < 0) return false;
         EMAIL.lastIndex = i;
         if ((m = EMAIL.exec(s))) return this.angleLink(m, "meta.link.email.lt-gt.markdown", "");
         INET.lastIndex = i;
@@ -807,7 +808,7 @@ class Inline {
     const { s } = this;
     const c = s[k]!;
     if (c === "<") {
-      const g = s.indexOf(">", k + 1);
+      const g = this.nextGt(k + 1);
       if (g >= 0) return g + 1;
     }
     if (c === "`") {
@@ -838,21 +839,65 @@ class Inline {
 
   /** `(?<square>[^]\[\\]|\\.|\[\g<square>*+])*+]` from `j`: the `]`'s position, or -1. */
   private squareEnd(j: number): number {
-    const { s } = this;
-    let depth = 0;
-    for (let k = j; k < s.length; k++) {
-      const c = s[k];
-      if (c === "\\") {
-        k++;
-        continue;
+    if (!this.brackets) {
+      // each `[`'s matching `]` (escapes skipped), in one pass
+      const { s } = this;
+      const m = new Int32Array(s.length).fill(-1);
+      const open: number[] = [];
+      for (let k = 0; k < s.length; k++) {
+        const c = s.charCodeAt(k);
+        if (c === 0x5c) k++;
+        else if (c === 0x5b) open.push(k);
+        else if (c === 0x5d && open.length) m[open.pop()!] = k;
       }
-      if (c === "[") depth++;
-      else if (c === "]") {
-        if (depth === 0) return k;
-        depth--;
-      }
+      this.brackets = m;
     }
-    return -1;
+    return this.brackets[j - 1] ?? -1;
+  }
+  private brackets: Int32Array | undefined;
+
+  /** Runs of a character: for each length, their starts in order (the run must qualify). */
+  private runsOf(ch: string, ok: (start: number) => boolean): Map<number, number[]> {
+    const { s } = this;
+    const runs = new Map<number, number[]>();
+    for (let j = s.indexOf(ch); j >= 0;) {
+      let e = j;
+      while (s[e] === ch) e++;
+      if (ok(j)) {
+        let l = runs.get(e - j);
+        if (!l) runs.set(e - j, (l = []));
+        l.push(j);
+      }
+      j = s.indexOf(ch, e);
+    }
+    return runs;
+  }
+
+  /** The first start in `starts` (sorted) at or after `from`, or -1. */
+  private static after(starts: number[] | undefined, from: number): number {
+    if (!starts) return -1;
+    let lo = 0;
+    let hi = starts.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (starts[mid]! < from) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo < starts.length ? starts[lo]! : -1;
+  }
+  private backticks: Map<number, number[]> | undefined;
+  private tildes: Map<number, number[]> | undefined;
+  private gt: Int32Array | undefined;
+
+  /** The next `>` from `k`, or -1. */
+  private nextGt(k: number): number {
+    if (!this.gt) {
+      const { s } = this;
+      const g = new Int32Array(s.length + 1).fill(-1);
+      for (let x = s.length - 1; x >= 0; x--) g[x] = s.charCodeAt(x) === 0x3e ? x : g[x + 1]!;
+      this.gt = g;
+    }
+    return k < this.gt.length ? this.gt[k]! : -1;
   }
 
   // ------------------------------------------------------------------------------- code, strike
@@ -868,19 +913,11 @@ class Inline {
     const { s } = this;
     let run = k;
     while (s[run] === "`") run++;
-    const len = run - k;
-    // runs of backticks after this one, by length
-    for (let n = len; n >= 1; n--) {
-      // the next run of exactly n backticks (not after another backtick) after the opening run
-      let j = run;
-      for (;;) {
-        j = s.indexOf("`", j);
-        if (j < 0) break;
-        let e = j;
-        while (s[e] === "`") e++;
-        if (e - j === n) return [n, j - (k + n), n];
-        j = e;
-      }
+    this.backticks ??= this.runsOf("`", () => true);
+    // the next run of exactly n backticks after the opening run (n from the run's length down)
+    for (let n = run - k; n >= 1; n--) {
+      const j = Inline.after(this.backticks.get(n), run);
+      if (j >= 0) return [n, j - (k + n), n];
     }
     return undefined;
   }
@@ -911,23 +948,9 @@ class Inline {
     while (s[run] === "~") run++;
     for (let n = run - i; n >= 2; n--) {
       if (n === 2 && isWordCh(s[i - 1]) && s[i + 2] === "_") continue;
-      // the closing run: exactly n tildes, not after `\` or `~`
-      let j = i + n;
-      let close = -1;
-      for (;;) {
-        j = s.indexOf("~", j);
-        if (j < 0) break;
-        let e = j;
-        while (s[e] === "~") e++;
-        if (e - j === n && s[j - 1] !== "\\" && s[j - 1] !== "~") {
-          close = j;
-          break;
-        }
-        if (e - j >= n && s[j - 1] !== "\\" && s[j - 1] !== "~") {
-          // a longer run: its first n can't close (`(?!~)`), the rest are after a tilde
-        }
-        j = e;
-      }
+      // the closing run: exactly n tildes, not after `\`
+      this.tildes ??= this.runsOf("~", (j) => s[j - 1] !== "\\");
+      const close = Inline.after(this.tildes.get(n), run);
       if (close < 0) continue;
       if (s[close - 1] === "_" && isWordCh(s[close + n])) continue;
       const meta = this.getMeta();

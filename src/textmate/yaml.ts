@@ -119,7 +119,19 @@ export function scanYaml(text: string, out: Emitter): void {
   function plainEnd(i: number, flow: boolean): number {
     const end = eol(i);
     let j = i + 1;
-    while (j < end && !plainEnds(j, flow)) j++;
+    while (j < end) {
+      const c = text.charCodeAt(j);
+      if (isBlank(c)) {
+        // a run of blanks: the scalar ends before it, or goes on after it
+        let k = j;
+        while (k < end && isBlank(text.charCodeAt(k))) k++;
+        if (plainEnds(j, flow)) return j;
+        j = k;
+        continue;
+      }
+      if (plainEnds(j, flow)) return j;
+      j++;
+    }
     return j;
   }
 

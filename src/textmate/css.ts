@@ -75,10 +75,11 @@ const MEDIA_KEYWORDS = sticky(
 const RATIO = sticky("(\\d+)(\\s*)(/)(\\s*)(\\d+)");
 const FEATURE_OPERATORS = sticky("(?<=[()\\s]|^|\\*/)(and|not|or)(?=[()\\s]|/\\*|$)");
 const SHARED_NAMES = sticky(
-  "(?:header|image|label|marquee|mask|nav|ruby|shadow|span|style|color-profile|line|text)(?!.*;|[^{]*\\}|-|:\\s+)",
+  "header|image|label|marquee|mask|nav|ruby|shadow|span|style|color-profile|line|text",
 );
-const SHARED_NAMES_2 = sticky(
-  "(?:content|font|mark|cursor|filter)(?!.*;|[^{]*\\}|-|:(?![^}]*\\{|active|any-link|checked|disabled|empty|enabled|first|(?:first|last|only)-(?:child|of-type)|focus|focus-visible|focus-within|fullscreen|host|hover|in-range|indeterminate|invalid|link|out-of-range|playing|paused|read-only|read-write|required|root|scope|target|unresolved|valid|visited)|:\\s+)",
+const SHARED_NAMES_2 = sticky("content|font|mark|cursor|filter");
+const SHARED_PSEUDO = sticky(
+  "active|any-link|checked|disabled|empty|enabled|first|(?:first|last|only)-(?:child|of-type)|focus|focus-visible|focus-within|fullscreen|host|hover|in-range|indeterminate|invalid|link|out-of-range|playing|paused|read-only|read-write|required|root|scope|target|unresolved|valid|visited",
 );
 
 interface Fn {
@@ -885,14 +886,25 @@ class Scanner {
     }
     const c = text.charCodeAt(p) | 0x20;
     if (!"hilmnrstcfp".includes(String.fromCharCode(c))) return false;
-    return !!(this.lineExec(SHARED_NAMES) || this.lineExec(SHARED_NAMES_2));
-  }
-
-  /** A sticky regex at the position, on the rest of the line only (its lookaheads stop there). */
-  private lineExec(re: RegExp): RegExpExecArray | null {
-    const eol = this.eol(this.p);
-    re.lastIndex = 0;
-    return re.exec(this.text.slice(this.p, eol));
+    const first = this.exec(SHARED_NAMES);
+    const m = first ?? this.exec(SHARED_NAMES_2);
+    if (!m) return false;
+    // (?!.*;|[^{]*}|-|:\s+), and for the second list `:` only before `{` or a pseudo-class
+    const end = p + m[0].length;
+    const eol = this.eol(end);
+    if (this.next(0x3b, end) < eol) return false;
+    if (this.next(0x7d, end) < Math.min(this.next(0x7b, end), eol)) return false;
+    const a = this.code(end);
+    if (a === 0x2d) return false;
+    if (a === 0x3a) {
+      const b = this.code(end + 1);
+      if (isSpace(b) || b === 10) return false;
+      if (!first) {
+        const brace = this.next(0x7b, end + 1) < Math.min(this.next(0x7d, end + 1), eol);
+        if (!brace && !this.exec(SHARED_PSEUDO, end + 1)) return false;
+      }
+    }
+    return true;
   }
 
   private value(f: Frame): void {

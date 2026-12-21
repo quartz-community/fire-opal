@@ -264,7 +264,8 @@ class Scanner {
         const scope = "constant.character.entity.numeric." + kind + ".html";
         this.take(1, scope + " punctuation.definition.entity.html");
         this.take(m[0].length - 2, scope);
-        this.take(1, scope + " punctuation.definition.entity.html");
+        // the grammar names its group 3, but the `;` is group 2: no punctuation scope
+        this.take(1, scope);
         return true;
       }
     }
@@ -385,34 +386,25 @@ class Scanner {
       this.take(2, "invalid.illegal.characters-not-allowed-here.html");
     const close = this.text.indexOf("-->", this.p);
     const end = close < 0 ? this.n : close;
+    // `<!-(?:-(?!>)|(?=-->))` and `--!>` inside are invalid
+    const t = this.text;
     while (this.p < end) {
-      const i = this.text.indexOf("-", this.p);
-      // `<!-(?:-(?!>)|(?=-->))` and `--!>`
-      const at = i < 0 || i >= end ? end : i;
-      if (at > this.p) {
-        const lt = this.text.lastIndexOf("<!", at - 1);
-        if (lt >= this.p && lt + 2 === at) {
-          if (lt > this.p) this.take(lt - this.p);
-          const okNext =
-            this.code(at + 1) === 0x2d
-              ? this.code(at + 2) !== 0x3e
-              : this.text.startsWith("-->", at);
-          if (okNext) {
-            this.take(
-              this.code(at + 1) === 0x2d && this.code(at + 2) !== 0x3e ? 4 : 3,
-              "invalid.illegal.characters-not-allowed-here.html",
-            );
-            continue;
-          }
-        }
-        this.take(at - this.p);
-        continue;
-      }
-      if (this.text.startsWith("--!>", this.p)) {
+      let a = t.indexOf("<!-", this.p);
+      let b = t.indexOf("--!>", this.p);
+      if (a < 0 || a >= end) a = end;
+      if (b < 0 || b >= end) b = end;
+      const at = Math.min(a, b);
+      if (at > this.p) this.take(at - this.p);
+      if (at >= end) break;
+      if (at === b) {
         this.take(4, "invalid.illegal.characters-not-allowed-here.html");
         continue;
       }
-      this.take(1);
+      if (t.charCodeAt(at + 3) === 0x2d && t.charCodeAt(at + 4) !== 0x3e)
+        this.take(4, "invalid.illegal.characters-not-allowed-here.html");
+      else if (t.startsWith("-->", at + 2))
+        this.take(3, "invalid.illegal.characters-not-allowed-here.html");
+      else this.take(1);
     }
     if (close >= 0) this.take(3, "punctuation.definition.comment.html");
     this.out.meta = meta;
@@ -949,7 +941,8 @@ class Scanner {
       if (!f.root && isWord(this.code(s))) return this.pop();
     }
     if (c === 0x2f && this.code(this.p + 1) === 0x3e && !f.root) {
-      this.out.meta = this.child(f.meta, this.endMetaOf(f));
+      // `(/>)`: the end's `$2` (the name) didn't take part
+      this.out.meta = this.child(f.meta, (f as Frame & { slashEndMeta: string }).slashEndMeta);
       this.take(2, "punctuation.definition.tag.end.html");
       return this.pop();
     }
@@ -1041,7 +1034,8 @@ class Scanner {
       root: false,
       tagMeta: mark,
       endMeta: tagBase + ".end.html",
-    } as Frame & { endMeta: string };
+      slashEndMeta: kind ? "meta.tag." + cat + "." + fam + "..end.html" : tagBase + ".end.html",
+    } as Frame & { endMeta: string; slashEndMeta: string };
     this.startTag(
       name,
       family,
