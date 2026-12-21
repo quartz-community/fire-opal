@@ -16,6 +16,7 @@ import { python } from "./python";
 import { ruby } from "./ruby";
 import { rust } from "./rust";
 import { scala } from "./scala";
+import { sql } from "./sql";
 import { swift } from "./swift";
 
 export const REFINERS: Record<string, Refiner> = {
@@ -38,5 +39,6 @@ export const REFINERS: Record<string, Refiner> = {
   ruby,
   rust,
   scala,
+  sql,
   swift,
 };

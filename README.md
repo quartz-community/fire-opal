@@ -48,10 +48,10 @@ Each `<code class="language-…">` inside a `<pre>` whose language Obsidian's Pr
 its names, case-insensitive, also `lang-…`) gets Prism's `<span class="token …">` markup; other
 blocks are left as they are, as Obsidian leaves them.
 
-| Option       | Type                     | Default      | Description                                                                                                                                                                                                                  |
-| ------------ | ------------------------ | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).                                                                                           |
-| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++, Go, Rust, Ruby, PHP, Lua, Nix and HCL. |
+| Option       | Type                     | Default      | Description                                                                                                                                                                                                                       |
+| ------------ | ------------------------ | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).                                                                                                |
+| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++, Go, Rust, Ruby, PHP, Lua, Nix, HCL and SQL. |
 
 ### Colours
 
@@ -84,7 +84,7 @@ Obsidian's tokens are the default, and stay exactly Prism's and Obsidian's (the 
 them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as plain text, in
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
 tokens: JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++,
-Go, Rust, Ruby, PHP, Lua, Nix and HCL; the others are unchanged in rich mode.
+Go, Rust, Ruby, PHP, Lua, Nix, HCL and SQL; the others are unchanged in rich mode.
 
 JavaScript, TypeScript, JSX and TSX:
 
@@ -314,6 +314,25 @@ HCL and Terraform (Prism already has block types and labels, keys before `=`, an
 The names before an access (`var`, `local`, `each`, other variables), unquoted block labels and
 the keywords Prism leaves plain (`for`, `in`, `if`) stay plain; a for expression's variables
 aren't visible in its collection (`for x in x`), and a `:` in it waits for its ternary's `?`.
+
+SQL (Prism already has keywords, in any case and of many dialects, its own list of functions,
+strings, variables and numbers):
+
+| What                                                                                 | Token             | Colour            |
+| ------------------------------------------------------------------------------------ | ----------------- | ----------------- |
+| tables: `FROM a x, b`, `JOIN`, `INSERT INTO`, `UPDATE`, `CREATE TABLE`, `REFERENCES` | `class-name`      | `--code-function` |
+| common table expressions (`WITH x AS (…)`), views, `CREATE INDEX i ON t`             | `class-name`      | `--code-function` |
+| qualified names' last parts: `t.col`, `s.t.col`                                      | `property-access` | `--code-function` |
+| calls (`upper(x)`) and table functions (`FROM generate_series(1, 9)`)                | `function`        | `--code-function` |
+| column definitions in `CREATE TABLE t (…)`                                           | `property`        | `--code-property` |
+| their types where Prism has no keyword (`VARCHAR2(20)`, `NUMBER`)                    | `class-name`      | `--code-function` |
+
+Columns without a qualifier, aliases, schemas, `t.col`'s qualifier (a table or an alias) and every
+name where a statement's dialect leaves it unclear stay plain: `SELECT … INTO v` (a variable or a
+table), `FROM` in a call's arguments (`EXTRACT(YEAR FROM d)`) or after `DISTINCT`,
+`REVOKE … FROM role`, `COPY t FROM …`, `ON DUPLICATE KEY UPDATE a`, `EXECUTE … USING x`, a table
+after a comment (Prism's `#` comment takes T-SQL's `#temp`), and a `FROM` list after a name
+Prism has as a keyword (`FROM user u, b`).
 
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });
