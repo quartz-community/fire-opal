@@ -109,6 +109,10 @@ function sound(tokenize: Tokenize, text: string): boolean {
     }
     const last = stream[stream.length - 1];
     if (last === undefined) return false;
+    // (the name alone a token, before the last line break: Erlang's atom)
+    const before = stream[stream.length - 2];
+    if (last === "\n" && before !== undefined && typeof before !== "string")
+      if (before.content === PROBE) return true;
     if (typeof last === "string") return last.includes(PROBE);
     if (!Array.isArray(last.content)) return false;
     stream = last.content as typeof stream;
