@@ -1511,7 +1511,7 @@ function classify(
           (f.role === Role.ClassBody && f.decl <= 1))) ||
         (f.role === Role.ClassBody &&
           f.decl <= 1 &&
-          (isKeyword(next, "operator") || isKeyword(next, "this"))))
+          (isKeyword(next, "operator") || isKeyword(next, "this") || keywordName(i + 1))))
     ) {
       // `T name`: a type Prism misses (it finds those with a capital letter)
       cls = "class-name";
@@ -1760,6 +1760,21 @@ function classify(
     return true;
   }
 
+  /** `remove(`: a keyword (not a modifier or a type) and a `(`, a method's name in a class body. */
+  function keywordName(k: number): boolean {
+    const u = units[k];
+    if (u === undefined || !isKeyword(u) || !isPunct(units[k + 1], "(")) return false;
+    const t = u.text;
+    return (
+      ((bits.get(t) ?? 0) & (MODIFIER | TYPE)) === 0 &&
+      t !== "this" &&
+      t !== "base" &&
+      t !== "super" &&
+      t !== "operator" &&
+      t !== "new"
+    );
+  }
+
   /** A unit after a type's keyword that makes the keyword a name (`extension,`, `extension in`). */
   function named(next: Unit): boolean {
     if (next.kind === ID) return false;
@@ -1990,8 +2005,14 @@ function classify(
     ) {
       // Dart's named constructors `A._(`, `A.named(`
       role = Role.Params;
-    } else if (!postfix && f.role === Role.ClassBody && f.decl === 1 && isName(p)) {
-      // `void f(`, `T I.f (`, `C(`: a method's or a constructor's (a type or a name, then `(`)
+    } else if (
+      !postfix &&
+      f.role === Role.ClassBody &&
+      f.decl === 1 &&
+      (isName(p) || (keywordName(at) && typeEnd(at - 1)))
+    ) {
+      // `void f(`, `T I.f (`, `C(`: a method's or a constructor's (a type or a name, then `(`);
+      // C#'s `T remove(`: a contextual keyword as a method's name
       role = Role.Params;
     } else if (
       d.accessors !== undefined &&
@@ -2025,8 +2046,10 @@ function classify(
         isKeyword(units[close + 1], "throws") ||
         (d.splitArrow === true && arrowAt(close + 1)) ||
         bodyKeyword(close + 1) ||
-        // (Dart's `external void f(int a);`)
-        (d.returnTypes === true && isText(units[close + 1], ";") && typeEnd(at - 1)))
+        // (Dart's `external void f(int a);`; C#'s `static extern bool F(int a);`)
+        (isText(units[close + 1], ";") &&
+          typeEnd(at - 1) &&
+          (d.returnTypes === true || isKeyword(units[at - 2], "extern"))))
     ) {
       // `void f(`, `public C(`
       role = Role.Params;
@@ -2034,7 +2057,9 @@ function classify(
       // `operator +(`, `operator []=(`
       role = Role.Params;
     } else if (
-      callee(p) ||
+      (callee(p) &&
+        // (C#'s extension method `F(this (T a, T b) t)`: a tuple type, no call of `this`)
+        !(d.tuples && f.role === Role.Params && f.state === 0 && isKeyword(p, "this"))) ||
       (p?.kind === TOKEN && p.type === "annotation") ||
       // Dart's `http.get(u, headers: h)`
       (d.accessors !== undefined && isKeyword(p) && d.accessors.has(p!.text))
@@ -2043,11 +2068,12 @@ function classify(
       flag = isKeyword(p2, "new") || p?.type === "constructor-invocation";
     } else if (
       d.tuples &&
-      (f.role === Role.Block || f.role === Role.ClassBody) &&
-      f.start &&
+      (((f.role === Role.Block || f.role === Role.ClassBody) && f.start) ||
+        (f.role === Role.Params && f.state === 0 && (p === undefined || !isName(p)))) &&
       isName(units[close + 1])
     ) {
-      // `(int a, string b) t`, `(int a, int b) F()`: a tuple type
+      // `(int a, string b) t`, `(int a, int b) F()`, `F((int a, T v) t, this (T a, T b) u)`: a
+      // tuple type
       flag = true;
     } else if (d.casts) {
       cast(i, close);
@@ -2071,7 +2097,7 @@ function classify(
    * Java's grammars decide (`(a) + b`, `(a) - b` are no casts).
    */
   function cast(i: number, close: number): void {
-    if (close - i > 8) return;
+    if (close - i > 16) return;
     // an operand's place: after an operator, `(`, `,`, `return` (not `if (x) y`)
     const p = prev;
     if (
@@ -2087,17 +2113,29 @@ function classify(
       )
     )
       return;
+    /** `(A<B, int>) x` (C#: Prism's operators): type arguments' depth. */
+    let angle = 0;
     for (let k = i + 1; k < close; k++) {
       const u = units[k]!;
-      if (
-        u.kind === ID
-          ? k > i + 1 && !isText(units[k - 1], ".")
-          : !(isText(u, ".") && k > i + 1 && k < close - 1 && units[k + 1]!.kind === ID) &&
-            !(isPunct(u, "[") && isPunct(units[k + 1], "]")) &&
-            !(isPunct(u, "]") && isPunct(units[k - 1], "["))
+      const b = units[k - 1]!;
+      if (u.kind === ID) {
+        if (!(k === i + 1 || isText(b, ".") || (angle > 0 && (isOp(b, "<") || isText(b, ",")))))
+          return;
+      } else if (isOp(u, "<") && b.kind === ID) angle++;
+      else if (angle > 0 && u.type === "operator" && closers(u.text) > 0) angle -= closers(u.text);
+      else if (
+        !(isText(u, ".") && k > i + 1 && k < close - 1 && units[k + 1]!.kind === ID) &&
+        !(isPunct(u, "[") && isPunct(units[k + 1], "]")) &&
+        !(isPunct(u, "]") && isPunct(b, "[")) &&
+        !(
+          angle > 0 &&
+          (isText(u, ",") || isText(u, "?") || (isKeyword(u) && d.typeKeywords.has(u.text)))
+        )
       )
         return;
+      if (angle < 0) return;
     }
+    if (angle !== 0) return;
     if (units[i + 1]!.kind !== ID && !isText(units[i + 1], ".")) return;
     const after = units[close + 1];
     if (after === undefined) return;
