@@ -1,11 +1,12 @@
 // Helpers for the tests of Opal's own TextMate grammars (src/textmate/grammars-src/, compiled by
 // scripts/textmate/gen-local.ts, loaded through the catalogue like any other grammar): a language's
 // tokens through loadLanguages and scopeTokenizerFor, the scopes of a piece of text, linear-time
-// checks.
+// checks (test/textmate/linear.ts).
 import fs from "node:fs";
 import path from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadLanguages, scopeTokenizerFor, type ScopedToken } from "../../src/textmate";
+import { linear } from "./linear";
 
 export function grammarHelpers(name: string) {
   // (the language and those it embeds, loaded before the tests run)
@@ -63,35 +64,8 @@ export function coversFixture(name: string, file: string) {
   });
 }
 
-const cpu = (f: () => unknown) => {
-  const s = process.cpuUsage();
-  f();
-  const d = process.cpuUsage(s);
-  return (d.user + d.system) / 1000;
-};
-
-/** For each case, 4 times the text takes less than 10 times as long (repeated units). */
+/** Linear time on repeated units (test/textmate/linear.ts). */
 export function linearTime(name: string, cases: Record<string, string>) {
   const { run } = grammarHelpers(name);
-  describe(`${name} grammar: linear time`, () => {
-    for (const [title, unit] of Object.entries(cases))
-      it(title, () => {
-        const small = unit.repeat(Math.ceil(20_000 / unit.length));
-        const large = unit.repeat(Math.ceil(80_000 / unit.length));
-        run(small);
-        let a = Infinity;
-        let b = Infinity;
-        for (let i = 0; i < 5; i++) {
-          a = Math.min(
-            a,
-            cpu(() => run(small)),
-          );
-          b = Math.min(
-            b,
-            cpu(() => run(large)),
-          );
-        }
-        expect(b / Math.max(a, 0.5), `${a.toFixed(1)} ms -> ${b.toFixed(1)} ms`).toBeLessThan(10);
-      });
-  });
+  describe(`${name} grammar: linear time`, () => linear(run, cases));
 }

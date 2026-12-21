@@ -52,8 +52,9 @@ export const LOCAL_DIRS = {
 } as const;
 
 /**
- * Shiki's grammars Opal never ships: GPL (ada, gnuplot, nginx, org, racket, v, ahk2) or without a
- * licence (dax, glsl, tcl). Each has a local replacement.
+ * Shiki's grammars Opal never ships: GPL (ada, gnuplot, nginx, org, racket, v, ahk2), MPL-2.0 (hcl,
+ * terraform, bird2, rhai: copyleft per file) or without a licence (dax, glsl, tcl). Each has a local
+ * replacement.
  */
 export const EXCLUDED = [
   "ada",
@@ -66,6 +67,10 @@ export const EXCLUDED = [
   "dax",
   "glsl",
   "tcl",
+  "hcl",
+  "terraform",
+  "bird2",
+  "rhai",
 ];
 
 /** Fence names of local grammars besides their records' and grammars' aliases. */

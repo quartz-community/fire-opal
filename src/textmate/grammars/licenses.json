@@ -560,13 +560,16 @@
    ]
   },
   "bird2": {
-   "origin": "shiki",
-   "source": "https://github.com/bird-chinese-community/BIRD-tm-language-grammar/blob/42fec06af41a569aa4c7d055ed9751603354b5e4/grammars/bird2.tmLanguage.json",
-   "repository": "https://github.com/bird-chinese-community/BIRD-tm-language-grammar",
-   "license": "MPL-2.0",
-   "licenseUrl": "https://raw.githubusercontent.com/bird-chinese-community/BIRD-tm-language-grammar/main/LICENSE",
+   "origin": "opal",
+   "license": "MIT",
    "copyright": [
-    "(c) under Patent Claims infringed by Covered Software in the absence of"
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/bird2.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "BIRD 2 user's guide: https://bird.network.cz/?get_doc&v=20&f=bird.html (configuration https://bird.network.cz/?get_doc&v=20&f=bird-3.html, filters https://bird.network.cz/?get_doc&v=20&f=bird-5.html, protocols https://bird.network.cz/?get_doc&v=20&f=bird-6.html)"
    ]
   },
   "bison": {
@@ -1763,13 +1766,17 @@
    ]
   },
   "hcl": {
-   "origin": "shiki",
-   "source": "https://github.com/hashicorp/syntax/blob/2ec7cd10c9d6134e836bf85eb0f5aa010512bff4/syntaxes/hcl.tmGrammar.json",
-   "repository": "https://github.com/hashicorp/syntax",
-   "license": "MPL-2.0",
-   "licenseUrl": "https://raw.githubusercontent.com/hashicorp/syntax/main/LICENSE",
+   "origin": "opal",
+   "license": "MIT",
    "copyright": [
-    "Copyright IBM Corp. 2026"
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/hcl.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "HCL native syntax specification: https://github.com/hashicorp/hcl/blob/main/hclsyntax/spec.md",
+    "Opal's Prism-based HCL grammar: src/languages/hcl.ts"
    ]
   },
   "heex": {
@@ -3617,12 +3624,17 @@
    "copyright": []
   },
   "rhai": {
-   "origin": "shiki",
-   "source": "https://github.com/rhaiscript/vscode-rhai/blob/8dc915b5a098a042736e8e75ba2e9977d0a8018c/syntax/rhai.tmLanguage.json",
-   "repository": "https://github.com/rhaiscript/vscode-rhai",
-   "license": "MPL-2.0",
-   "licenseUrl": "https://raw.githubusercontent.com/rhaiscript/vscode-rhai/master/LICENSE",
-   "copyright": []
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/rhai.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "The Rhai book: https://rhai.rs/book/ (keywords https://rhai.rs/book/appendix/keywords.html, operators https://rhai.rs/book/appendix/operators.html, literals https://rhai.rs/book/appendix/literals.html)"
+   ]
   },
   "rip": {
    "origin": "opal",
@@ -4186,13 +4198,17 @@
    ]
   },
   "terraform": {
-   "origin": "shiki",
-   "source": "https://github.com/hashicorp/syntax/blob/cc2b4d4fe389f14b8a13937f4e0d7b2811b57588/syntaxes/terraform.tmGrammar.json",
-   "repository": "https://github.com/hashicorp/syntax",
-   "license": "MPL-2.0",
-   "licenseUrl": "https://raw.githubusercontent.com/hashicorp/syntax/main/LICENSE",
+   "origin": "opal",
+   "license": "MIT",
    "copyright": [
-    "Copyright IBM Corp. 2026"
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/terraform.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Terraform language documentation: https://developer.hashicorp.com/terraform/language (block types, https://developer.hashicorp.com/terraform/language/functions, https://developer.hashicorp.com/terraform/language/expressions/references, https://developer.hashicorp.com/terraform/language/expressions/type-constraints)",
+    "Opal's own HCL grammar (source.hcl), which it includes"
    ]
   },
   "tex": {

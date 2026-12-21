@@ -736,10 +736,11 @@
    "bird"
   ],
   "bundled": true,
-  "rules": 172,
-  "regexes": 144,
-  "bytes": 107173,
-  "gzip": 14296
+  "source": "opal",
+  "rules": 59,
+  "regexes": 50,
+  "bytes": 18999,
+  "gzip": 4189
  },
  "html-derivative": {
   "scope": "text.html.derivative",
@@ -2138,10 +2139,11 @@
   "scope": "source.hcl",
   "display": "HashiCorp HCL",
   "bundled": true,
-  "rules": 76,
-  "regexes": 67,
-  "bytes": 18991,
-  "gzip": 2951
+  "source": "opal",
+  "rules": 62,
+  "regexes": 48,
+  "bytes": 16886,
+  "gzip": 2618
  },
  "hjson": {
   "scope": "source.hjson",
@@ -3562,10 +3564,11 @@
   "scope": "source.rhai",
   "display": "Rhai",
   "bundled": true,
-  "rules": 98,
-  "regexes": 72,
-  "bytes": 23864,
-  "gzip": 3856
+  "source": "opal",
+  "rules": 74,
+  "regexes": 63,
+  "bytes": 19665,
+  "gzip": 3246
  },
  "riscv": {
   "scope": "source.riscv",
@@ -3967,11 +3970,18 @@
    "tf",
    "tfvars"
   ],
+  "embedded": [
+   "hcl"
+  ],
+  "includes": [
+   "source.hcl"
+  ],
   "bundled": true,
-  "rules": 80,
-  "regexes": 68,
-  "bytes": 20532,
-  "gzip": 3647
+  "source": "opal",
+  "rules": 6,
+  "regexes": 4,
+  "bytes": 3375,
+  "gzip": 1314
  },
  "toml": {
   "scope": "source.toml",

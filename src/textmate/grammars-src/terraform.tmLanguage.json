@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "terraform",
+  "displayName": "Terraform",
+  "aliases": ["tf", "tfvars"],
+  "scopeName": "source.hcl.terraform",
+  "comment": "Opal's own Terraform grammar (MIT, Opal contributors): HCL (source.hcl, Opal's own grammar) with the Terraform language's top-level block types (https://developer.hashicorp.com/terraform/language/syntax/configuration, https://developer.hashicorp.com/terraform/language/block), built-in functions (https://developer.hashicorp.com/terraform/language/functions), named values (https://developer.hashicorp.com/terraform/language/expressions/references) and type constraints (https://developer.hashicorp.com/terraform/language/expressions/type-constraints), as injections.",
+  "fileTypes": ["tf", "tfvars"],
+  "embeddedLangs": ["hcl"],
+  "patterns": [
+    {
+      "include": "source.hcl"
+    }
+  ],
+  "injections": {
+    "L:source.hcl.terraform - comment - string - (meta.string - meta.interpolation) - (meta.heredoc - meta.interpolation)": {
+      "patterns": [
+        {
+          "match": "(?<![\\w.:-])(abs|ceil|floor|log|max|min|parseint|pow|signum|chomp|endswith|format|formatlist|indent|join|lower|regex|regexall|replace|split|startswith|strcontains|strrev|substr|templatestring|title|trim|trimprefix|trimsuffix|trimspace|upper|alltrue|anytrue|chunklist|coalesce|coalescelist|compact|concat|contains|distinct|element|flatten|index|keys|length|lookup|matchkeys|merge|one|range|reverse|setintersection|setproduct|setsubtract|setunion|slice|sort|sum|transpose|values|zipmap|base64decode|base64encode|base64gzip|csvdecode|jsondecode|jsonencode|textdecodebase64|textencodebase64|urlencode|yamldecode|yamlencode|abspath|dirname|pathexpand|basename|file|fileexists|fileset|filebase64|templatefile|formatdate|plantimestamp|timeadd|timecmp|timestamp|base64sha256|base64sha512|bcrypt|filebase64sha256|filebase64sha512|filemd5|filesha1|filesha256|filesha512|md5|rsadecrypt|sha1|sha256|sha512|uuid|uuidv5|cidrhost|cidrnetmask|cidrsubnet|cidrsubnets|can|ephemeralasnull|issensitive|nonsensitive|sensitive|tobool|tolist|tomap|tonumber|toset|tostring|try|type)(?=\\s*\\()",
+          "name": "support.function.builtin.terraform"
+        },
+        {
+          "match": "(?<![\\w.:-])(var|local|module|data|path|terraform|self|count|each)(?=\\s*\\.)",
+          "name": "variable.language.terraform"
+        },
+        {
+          "match": "(?<![\\w.-])(string|number|bool|any)(?![\\w.(-])",
+          "name": "support.type.primitive.terraform"
+        },
+        {
+          "match": "(?<![\\w.-])(list|map|set|object|tuple|optional)(?=\\s*\\()",
+          "name": "support.type.terraform"
+        }
+      ]
+    }
+  },
+  "repository": {}
+}

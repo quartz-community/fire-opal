@@ -10,6 +10,7 @@ import { Emitter } from "../../src/textmate/emit";
 import { Registry, tokenize } from "../../src/textmate/engine";
 import type { GrammarData } from "../../src/textmate/engine";
 import { LANGS, LOADERS } from "../../src/textmate/grammars/index";
+import { linear } from "./linear";
 
 const FIX = path.join(import.meta.dirname, "fixtures/vendor");
 const SAMPLES: Record<string, string> = {
@@ -52,13 +53,6 @@ function runner(id: string) {
 const scoped = (id: string, code: string) =>
   runner(id)(code).map((t) => [t.content.trim(), t.scopes.split(" ").slice(1).join(" ")]);
 
-const cpu = (f: () => unknown) => {
-  const s = process.cpuUsage();
-  f();
-  const d = process.cpuUsage(s);
-  return (d.user + d.system) / 1000;
-};
-
 describe("vendored grammars", () => {
   for (const [id, file] of Object.entries(SAMPLES)) {
     const code = fs.readFileSync(path.join(FIX, file), "utf8");
@@ -73,29 +67,16 @@ describe("vendored grammars", () => {
         ).toBe(part);
       }
     });
-    it(`${id}: linear time`, () => {
-      const run = runner(id);
-      // the sample over and over, and on one line; unclosed brackets and quotes (4 times the
-      // text: about 5 times the time, as with Shiki's grammars on the engine)
-      for (const unit of [code, code.replace(/\n/g, " "), '"(', "[{ a ", "'/*"]) {
-        const small = unit.repeat(Math.ceil(20_000 / unit.length));
-        const large = unit.repeat(Math.ceil(80_000 / unit.length));
-        run(small);
-        let a = Infinity;
-        let b = Infinity;
-        for (let i = 0; i < 5; i++) {
-          a = Math.min(
-            a,
-            cpu(() => run(small)),
-          );
-          b = Math.min(
-            b,
-            cpu(() => run(large)),
-          );
-        }
-        expect(b / Math.max(a, 0.5), `${a.toFixed(1)} ms -> ${b.toFixed(1)} ms`).toBeLessThan(12);
-      }
-    });
+    // the sample over and over, and on one line; unclosed brackets and quotes (4 times the
+    // text: about 4 times the time)
+    describe(`${id}: linear time`, () =>
+      linear(runner(id), {
+        "the sample, repeated": code,
+        "the sample on one line, repeated": code.replace(/\n/g, " "),
+        "unclosed quotes and parentheses": '"(',
+        "unclosed brackets": "[{ a ",
+        "unclosed comments and quotes": "'/*",
+      }));
   }
 });
 

@@ -9,6 +9,7 @@ import { Registry, tokenize } from "../../src/textmate/engine";
 import c from "../../src/textmate/grammars/c";
 import lua from "../../src/textmate/grammars/lua";
 import nginx from "../../src/textmate/grammars/nginx";
+import { linear } from "./linear";
 
 const reg = new Registry([c, lua, nginx]);
 const run = (code: string) => {
@@ -145,13 +146,6 @@ describe("nginx grammar: scopes", () => {
   });
 });
 
-const cpu = (f: () => unknown) => {
-  const s = process.cpuUsage();
-  f();
-  const d = process.cpuUsage(s);
-  return (d.user + d.system) / 1000;
-};
-
 describe("nginx grammar: linear time", () => {
   const CASES: Record<string, string> = {
     "a long directive": "a $b 'c' 10m ",
@@ -163,23 +157,5 @@ describe("nginx grammar: linear time", () => {
     "map entries, lines": "map $a $b {\n  ~x y;\n",
     "directives, lines": "    proxy_set_header Host $host; # c\n",
   };
-  for (const [name, unit] of Object.entries(CASES))
-    it(name, () => {
-      const small = unit.repeat(Math.ceil(20_000 / unit.length));
-      const large = unit.repeat(Math.ceil(80_000 / unit.length));
-      run(small);
-      let a = Infinity;
-      let b = Infinity;
-      for (let i = 0; i < 5; i++) {
-        a = Math.min(
-          a,
-          cpu(() => run(small)),
-        );
-        b = Math.min(
-          b,
-          cpu(() => run(large)),
-        );
-      }
-      expect(b / Math.max(a, 0.5), `${a.toFixed(1)} ms -> ${b.toFixed(1)} ms`).toBeLessThan(10);
-    });
+  linear(run, CASES);
 });

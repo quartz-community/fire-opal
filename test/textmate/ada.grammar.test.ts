@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import { Emitter } from "../../src/textmate/emit";
 import { Registry, tokenize } from "../../src/textmate/engine";
 import ada from "../../src/textmate/grammars/ada";
+import { linear } from "./linear";
 
 const reg = new Registry([ada]);
 const run = (code: string) => {
@@ -159,13 +160,6 @@ describe("ada grammar: scopes", () => {
   });
 });
 
-const cpu = (f: () => unknown) => {
-  const s = process.cpuUsage();
-  f();
-  const d = process.cpuUsage(s);
-  return (d.user + d.system) / 1000;
-};
-
 describe("ada grammar: linear time", () => {
   const CASES: Record<string, string> = {
     "a long list of names": "Alpha, ",
@@ -178,23 +172,5 @@ describe("ada grammar: linear time", () => {
     "statements, lines": "   Count := Count + 1; -- step\n",
     "keyword soup": "end if loop record is new ",
   };
-  for (const [name, unit] of Object.entries(CASES))
-    it(name, () => {
-      const small = unit.repeat(Math.ceil(20_000 / unit.length));
-      const large = unit.repeat(Math.ceil(80_000 / unit.length));
-      run(small);
-      let a = Infinity;
-      let b = Infinity;
-      for (let i = 0; i < 5; i++) {
-        a = Math.min(
-          a,
-          cpu(() => run(small)),
-        );
-        b = Math.min(
-          b,
-          cpu(() => run(large)),
-        );
-      }
-      expect(b / Math.max(a, 0.5), `${a.toFixed(1)} ms -> ${b.toFixed(1)} ms`).toBeLessThan(10);
-    });
+  linear(run, CASES);
 });

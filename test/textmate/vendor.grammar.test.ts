@@ -10,6 +10,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { hasScopes, loadLanguages, scopeTokenizerFor } from "../../src/textmate";
 import { LANGS } from "../../src/textmate/grammars/index";
+import { linear } from "./linear";
 
 const manifest: Record<string, any> = JSON.parse(
   fs.readFileSync(
@@ -1011,55 +1012,22 @@ describe("vendored grammars: scopes (vscode-textmate's)", () => {
     });
 });
 
-const cpu = (f: () => unknown) => {
-  const s = process.cpuUsage();
-  f();
-  const d = process.cpuUsage(s);
-  return (d.user + d.system) / 1000;
-};
-
 /**
  * Languages whose begin delimiters nested on one line aren't linear: those embedding Shiki's HTML
  * grammar, which is superlinear on long lines of tags on the engine itself (`a < b ` repeated).
  */
 const ONE_LINE_NESTING_SLOW = new Set(["etlua", "smarty"]);
 
-// 4× the text should take ~4× the time; quadratic is 16×, the limit 12 (GC makes runs of tens of
-// thousands of tokens noisy). Times under 1 ms are taken as 1 ms: noise at that size, not growth.
+// 4x the text should take ~4x the time (test/textmate/linear.ts)
 describe("vendored grammars: linear time", () => {
   for (const [id, { opener }] of Object.entries(LANGUAGES))
-    it(id, () => {
-      const run = scopeTokenizerFor(id)!;
+    describe(id, () => {
       const flat = sample(id).replace(/\s+/g, " ").trim() + " ";
-      const texts = (n: number): Record<string, string> => {
-        const fill = (unit: string) => unit.repeat(Math.ceil(n / unit.length)).slice(0, n);
-        return {
-          "a long line": fill(flat),
-          ...(ONE_LINE_NESTING_SLOW.has(id) ? {} : { "nested on one line": fill(opener) }),
-          "nested over lines": fill(opener + "\n"),
-          unclosed: (opener + fill(flat + "\n")).slice(0, n),
-        };
-      };
-      const small = texts(20_000);
-      const large = texts(80_000);
-      for (const kind of Object.keys(small)) {
-        run(small[kind]!);
-        let a = Infinity;
-        let b = Infinity;
-        for (let i = 0; i < 5; i++) {
-          a = Math.min(
-            a,
-            cpu(() => run(small[kind]!)),
-          );
-          b = Math.min(
-            b,
-            cpu(() => run(large[kind]!)),
-          );
-        }
-        expect(
-          b / Math.max(a, 1),
-          `${kind}: ${a.toFixed(1)} ms -> ${b.toFixed(1)} ms`,
-        ).toBeLessThan(12);
-      }
+      linear(scopeTokenizerFor(id)!, {
+        "a long line": flat,
+        ...(ONE_LINE_NESTING_SLOW.has(id) ? {} : { "nested on one line": opener }),
+        "nested over lines": opener + "\n",
+        unclosed: { prefix: opener, unit: flat + "\n" },
+      });
     });
 });
