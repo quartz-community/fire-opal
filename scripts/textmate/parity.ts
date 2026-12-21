@@ -14,7 +14,16 @@ const langs = process.argv.slice(2).length
   : ["javascript", "python", "go", "typescript", "tsx", "jsx"];
 const BUDGET = Number(process.env.BUDGET ?? 120_000);
 const GAPS = Number(process.env.GAPS ?? 25);
-const hl = await shiki.createHighlighter({ themes: THEMES, langs });
+/** Corpus ids (Prism's) where they differ from Shiki's. */
+const CORPUS: Record<string, string> = { html: "markup" };
+/** Shiki languages a language's code embeds (Markdown's fences: those Opal has scopes for). */
+const EMBEDS: Record<string, string[]> = {
+  markdown: ["javascript", "python", "go", "json", "css", "yaml", "html"],
+};
+const hl = await shiki.createHighlighter({
+  themes: THEMES,
+  langs: [...new Set(langs.flatMap((l) => [l, ...(EMBEDS[l] ?? [])]))],
+});
 const themes = new Map<string, Theme>();
 const norm = (c: string) => {
   c = c.toLowerCase();
@@ -25,7 +34,7 @@ for (const t of THEMES) themes.set(t, new Theme(await loadTheme(t)));
 function texts(lang: string): string[] {
   const out: string[] = [];
   let size = 0;
-  for (const f of corpus(lang)) {
+  for (const f of corpus(CORPUS[lang] ?? lang)) {
     let t: string;
     try {
       t = fs.readFileSync(f, "utf8");

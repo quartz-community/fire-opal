@@ -11,6 +11,11 @@ import { java } from "./java";
 import { csharp } from "./csharp";
 import { kotlinScopes } from "./kotlin";
 import { jsx, tsx, typescript } from "./typescript";
+import { json, scanJson } from "./json";
+import { css, scanCss } from "./css";
+import { scanYaml, yaml } from "./yaml";
+import { html, scanHtml } from "./html";
+import { embedded, markdown, scanMarkdown } from "./markdown";
 import { segments } from "./segments";
 import { Theme, type Style, type TextmateTheme } from "./theme";
 
@@ -33,6 +38,11 @@ const SCOPERS: Record<string, { root: string; scoper?: Scoper; text?: TextScoper
   typescript: { root: "source.ts", scoper: typescript },
   tsx: { root: "source.tsx", scoper: tsx },
   jsx: { root: "source.js.jsx", scoper: jsx },
+  json: { root: "source.json", scoper: json, text: scanJson },
+  css: { root: "source.css", scoper: css, text: scanCss },
+  yaml: { root: "source.yaml", scoper: yaml, text: scanYaml },
+  markup: { root: "text.html.basic", scoper: html, text: scanHtml },
+  markdown: { root: "text.html.markdown", scoper: markdown, text: scanMarkdown },
 };
 
 /** Fence names (aliases included) to the scoper's language. */
@@ -53,6 +63,14 @@ const NAMES: Record<string, string> = {
   ts: "typescript",
   tsx: "tsx",
   jsx: "jsx",
+  json: "json",
+  css: "css",
+  yaml: "yaml",
+  yml: "yaml",
+  markup: "markup",
+  html: "markup",
+  markdown: "markdown",
+  md: "markdown",
 };
 
 /** Languages with TextMate scopes, by any fence name. */
@@ -81,6 +99,27 @@ export function scopeTokenizerFor(name: string): ((text: string) => ScopedToken[
     return out.tokens;
   };
 }
+
+// Markdown's fenced code: the scoper whose root is the grammar the fence embeds, under the stack
+// the Markdown scoper gives (the content's scope instead of the grammar's root).
+const embedders = new Map<string, ((code: string, prefix: string) => ScopedToken[]) | undefined>();
+embedded.scoper = (scope) => {
+  if (embedders.has(scope)) return embedders.get(scope);
+  const id = Object.keys(SCOPERS).find((k) => SCOPERS[k]!.root === scope);
+  const rich =
+    id !== undefined && grammarFor(id) ? tokenizerFor(id, { tokens: "rich" }) : undefined;
+  const run = rich
+    ? (code: string, prefix: string) => {
+        const out = new Emitter(prefix);
+        const { scoper, text: scan } = SCOPERS[id!]!;
+        if (scan) scan(code, out);
+        else scoper!(segments(rich(code)), out);
+        return out.tokens;
+      }
+    : undefined;
+  embedders.set(scope, run);
+  return run;
+};
 
 /** A themed token: content, colour and font style (vscode-textmate's bits). */
 export interface ThemedToken extends Style {
