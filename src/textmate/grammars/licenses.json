@@ -247,6 +247,20 @@
     "https://github.com/textmate/applescript.tmbundle/blob/4947cad7494eba084c21cfe04689b4efce96700f/README.mdown (# License)"
    ]
   },
+  "aql": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/aql.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "ArangoDB AQL documentation: https://docs.arango.ai/arangodb/stable/aql/fundamentals/syntax/ (keywords, names, bind parameters, comments, literals), https://docs.arango.ai/arangodb/stable/aql/operators/, https://docs.arango.ai/arangodb/stable/aql/fundamentals/data-types/",
+    "Opal's Prism-based AQL grammar: src/languages/aql.ts"
+   ]
+  },
   "ara": {
    "origin": "shiki",
    "source": "https://github.com/ara-lang/highlighting/blob/ed1dbedcf03d0b67207e41fe2e11218cc925dc0d/syntaxes/ara.json",
@@ -691,6 +705,21 @@
    "licenseUrl": "https://raw.githubusercontent.com/nico-castell/desktop-file-support/main/LICENSE",
    "copyright": [
     "Copyright (c) 2021 Nicolás Castellán"
+   ]
+  },
+  "dhall": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/dhall.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "The Dhall standard's grammar: https://github.com/dhall-lang/dhall-lang/blob/master/standard/dhall.abnf",
+    "Dhall documentation: https://docs.dhall-lang.org/",
+    "Opal's Prism-based Dhall grammar: src/languages/dhall.ts"
    ]
   },
   "diff": {
@@ -1520,6 +1549,20 @@
     "Copyright (c) 2015 - present Microsoft Corporation"
    ]
   },
+  "lilypond": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/lilypond.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "LilyPond documentation (v2.24): https://lilypond.org/doc/v2.24/Documentation/notation/file-structure, https://lilypond.org/doc/v2.24/Documentation/notation/input-modes, https://lilypond.org/doc/v2.24/Documentation/learning/simple-notation, https://lilypond.org/doc/v2.24/Documentation/learning/multiple-staves, https://lilypond.org/doc/v2.24/Documentation/learning/modifying-context-properties, https://lilypond.org/doc/v2.24/Documentation/extending/lilypond-scheme-syntax, https://lilypond.org/doc/v2.24/Documentation/extending/lilypond-variables, https://lilypond.org/doc/v2.24/Documentation/internals/contexts; the structural and dynamic command words from the command index, https://lilypond.org/doc/v2.24/Documentation/notation/lilypond-command-index",
+    "Opal's Prism-based LilyPond grammar: src/languages/lilypond.ts"
+   ]
+  },
   "liquid": {
    "origin": "shiki",
    "source": "https://github.com/Shopify/liquid-tm-grammar/blob/099adcf0d4beacd078a22432eaeab08d6f1e6da5/grammars/liquid.tmLanguage.json",
@@ -1733,6 +1776,20 @@
     "copyright notice that is included in or attached to the work",
     "copyright license to reproduce, prepare Derivative Works of,",
     "(c) You must retain, in the Source form of any Derivative Works"
+   ]
+  },
+  "monkey": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/monkey.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Monkey X language reference: https://github.com/blitz-research/monkey/blob/develop/docs/monkeydoc/Programming/Language%20reference.monkeydoc and https://github.com/blitz-research/monkey/blob/develop/docs/monkeydoc/Programming/Keywords.monkeydoc",
+    "Opal's Prism-based Monkey grammar: src/languages/monkey.ts"
    ]
   },
   "moonbit": {
@@ -2500,6 +2557,20 @@
     "copyright notice and this permission notice appear in all copies."
    ]
   },
+  "stan": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/stan.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Stan Reference Manual: https://mc-stan.org/docs/reference-manual/ (expressions.html, types.html, blocks.html, statements.html, user-functions.html, comments.html, includes.html)",
+    "Opal's Prism-based Stan grammar: src/languages/stan.ts"
+   ]
+  },
   "stata": {
    "origin": "shiki",
    "source": "https://github.com/kylebarron/language-stata/blob/dd98de502bc1bf2a205f3f023afb98c7aa5b42ee/grammars/stata.json",
@@ -2939,6 +3010,20 @@
     "Copyright (c) 2019-Present WebAssembly Foundation"
    ]
   },
+  "web-idl": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/web-idl.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Web IDL Standard: https://webidl.spec.whatwg.org/ (the IDL grammar, https://webidl.spec.whatwg.org/#idl-grammar, and its source https://github.com/whatwg/webidl/blob/main/index.bs)",
+    "Opal's Prism-based Web IDL grammar: src/languages/web-idl.ts"
+   ]
+  },
   "wenyan": {
    "origin": "shiki",
    "source": "https://github.com/wenyan-lang/highlight/blob/5100e8a803978b4f5b009adac035d1f27f591760/wenyan.tmLanguage.json",
@@ -3003,6 +3088,20 @@
    "licenseUrl": "https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt",
    "copyright": [
     "Copyright (c) 2015 - present Microsoft Corporation"
+   ]
+  },
+  "xojo": {
+   "origin": "opal",
+   "license": "MIT",
+   "copyright": [
+    "Copyright (c) 2026 Quartz Community (Opal contributors)"
+   ],
+   "repository": "https://github.com/quartz-community/fire-opal",
+   "source": "src/textmate/grammars-src/xojo.tmLanguage.json",
+   "licenseUrl": "https://github.com/quartz-community/fire-opal/blob/main/LICENSE",
+   "basedOn": [
+    "Xojo documentation: https://documentation.xojo.com/getting_started/using_the_xojo_language/reserved_words.html (reserved words), data_types.html, variables_and_constants.html, controlling_code_flow.html, repeating_code.html in the same directory; https://documentation.xojo.com/api/language/commenting.html; https://documentation.xojo.com/api/language/literals/index.html; https://documentation.xojo.com/api/compiler_directives/if...endif.html; https://documentation.xojo.com/api/language/operators/index.html",
+    "Opal's Prism-based Xojo grammar: src/languages/xojo.ts"
    ]
   },
   "xsl": {

@@ -4671,5 +4671,81 @@
   "regexes": 79,
   "bytes": 25494,
   "gzip": 4527
+ },
+ "aql": {
+  "scope": "source.aql",
+  "display": "AQL",
+  "bundled": true,
+  "source": "opal",
+  "rules": 55,
+  "regexes": 45,
+  "bytes": 14140,
+  "gzip": 2576
+ },
+ "stan": {
+  "scope": "source.stan",
+  "display": "Stan",
+  "bundled": true,
+  "source": "opal",
+  "rules": 54,
+  "regexes": 45,
+  "bytes": 15800,
+  "gzip": 2968
+ },
+ "monkey": {
+  "scope": "source.monkey",
+  "display": "Monkey",
+  "bundled": true,
+  "source": "opal",
+  "rules": 55,
+  "regexes": 49,
+  "bytes": 16828,
+  "gzip": 2906
+ },
+ "xojo": {
+  "scope": "source.xojo",
+  "display": "Xojo",
+  "bundled": true,
+  "source": "opal",
+  "rules": 45,
+  "regexes": 38,
+  "bytes": 15844,
+  "gzip": 2981
+ },
+ "web-idl": {
+  "scope": "source.webidl",
+  "display": "Web IDL",
+  "aliases": [
+   "webidl"
+  ],
+  "bundled": true,
+  "source": "opal",
+  "rules": 64,
+  "regexes": 49,
+  "bytes": 23792,
+  "gzip": 3210
+ },
+ "dhall": {
+  "scope": "source.dhall",
+  "display": "Dhall",
+  "bundled": true,
+  "source": "opal",
+  "rules": 66,
+  "regexes": 55,
+  "bytes": 17946,
+  "gzip": 3132
+ },
+ "lilypond": {
+  "scope": "source.lilypond",
+  "display": "LilyPond",
+  "aliases": [
+   "ly"
+  ],
+  "bundled": true,
+  "source": "opal",
+  "rules": 65,
+  "regexes": 57,
+  "bytes": 19582,
+  "gzip": 3440
  }
 }

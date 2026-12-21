@@ -26,6 +26,13 @@ const extra: Record<string, string[]> = {
   nginx: [FIX + "/nginx/site.conf"],
   racket: [FIX + "/racket/features.rkt"],
   ahk2: [FIX + "/ahk2/features.ahk"],
+  aql: [FIX + "/aql/queries.aql"],
+  monkey: [FIX + "/monkey/game.monkey"],
+  stan: [FIX + "/stan/model.stan"],
+  "web-idl": [FIX + "/web-idl/dom.webidl"],
+  lilypond: [FIX + "/lilypond/minuet.ly"],
+  xojo: [FIX + "/xojo/Inventory.xojo_code"],
+  dhall: [FIX + "/dhall/config.dhall"],
 };
 const ids = process.argv.slice(2);
 let inexact = 0;
