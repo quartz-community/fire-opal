@@ -12,6 +12,7 @@ import { dart } from "./dart";
 import type { Refiner } from "./engine";
 import { elixir } from "./elixir";
 import { erlang } from "./erlang";
+import { fortran } from "./fortran";
 import { fsharp } from "./fsharp";
 import { gdscript } from "./gdscript";
 import { go } from "./go";
@@ -24,10 +25,12 @@ import { kotlin } from "./kotlin";
 import { lua } from "./lua";
 import { clojure, lisp, racket, scheme } from "./lisp";
 import { matlab } from "./matlab";
+import { nim } from "./nim";
 import { nix } from "./nix";
 import { odin } from "./odin";
 import { ocaml } from "./ml";
 import { perl } from "./perl";
+import { pascal } from "./pascal";
 import { php } from "./php";
 import { powershell } from "./powershell";
 import { python } from "./python";
@@ -97,4 +100,7 @@ export const REFINERS: Record<string, Refiner> = {
   tcl,
   elixir,
   erlang,
+  nim,
+  pascal,
+  fortran,
 };

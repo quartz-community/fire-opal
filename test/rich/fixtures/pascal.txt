@@ -1,0 +1,73 @@
+program Shapes;
+
+{$mode objfpc}{$H+}
+
+uses
+  SysUtils, Math;
+
+type
+  TKind = (kCircle, kSquare);
+
+  TShape = class(TObject)
+  private
+    FName: string;
+  public
+    constructor Create(const AName: string);
+    function Area: Double; virtual; abstract;
+    property Name: string read FName;
+  end;
+
+  TCircle = class(TShape)
+  private
+    FRadius: Double;
+  public
+    constructor Create(ARadius: Double);
+    function Area: Double; override;
+  end;
+
+  TPoint = record
+    X, Y: Integer;
+  end;
+
+var
+  Shapes: array[0..1] of TShape;
+  I: Integer;
+
+constructor TShape.Create(const AName: string);
+begin
+  inherited Create;
+  FName := AName;
+end;
+
+constructor TCircle.Create(ARadius: Double);
+begin
+  inherited Create('circle');
+  FRadius := ARadius;
+end;
+
+function TCircle.Area: Double;
+begin
+  Result := Pi * Sqr(FRadius);
+end;
+
+function Describe(S: TShape; Digits: Integer = 2): string;
+  function Pad(const Text: string): string;
+  begin
+    Result := '  ' + Text;
+  end;
+begin
+  Result := Pad(Format('%s: %.*f', [S.Name, Digits, S.Area]));
+end;
+
+begin
+  Shapes[0] := TCircle.Create(1.5);
+  Shapes[1] := TCircle.Create(2.0);
+  for I := Low(Shapes) to High(Shapes) do
+    WriteLn(Describe(Shapes[I], 3));
+  try
+    Randomize;
+  except
+    on E: EMathError do
+      WriteLn(E.Message);
+  end;
+end.

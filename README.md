@@ -86,6 +86,7 @@ classes Obsidian's stylesheet already colours, so themes colour them too. Langua
 tokens: JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++,
 Objective-C, GLSL, HLSL, Arduino, Go, Rust, Ruby, PHP, Lua, Apex, Solidity, Groovy, Gradle,
 Vala, D, Crystal, Nix, HCL, SQL, Bash (and shell sessions), PowerShell, R, Julia, OCaml, F#, Nim,
+Vala, D, Crystal, Nix, HCL, SQL, Bash (and shell sessions), PowerShell, R, Julia, OCaml, F#, Nim,
 Pascal, Fortran, Zig, Odin, V, Haskell, Elm, PureScript, Common Lisp (and Emacs Lisp), Clojure,
 Scheme, Racket, GDScript, MATLAB, Tcl, Perl, Elixir and Erlang; the others are unchanged in rich
 mode.
@@ -595,6 +596,63 @@ hash keys, labels, filehandles (`print STDERR …`), `use`'d modules, heredocs' 
 are data, and names with `::` or `.` stay plain. Elixir's pins, defaults' values, binaries' types
 and local calls without parentheses stay plain; a match (`x = …`), a `<-` or a `case` clause's
 head binds a name again and hides the parameter from there.
+
+Nim (Prism has its calls with brackets, `f(x)`, and colours no other names):
+
+| What                                                                                  | Token             | Colour            |
+| ------------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| types: after `:` (parameters, variables, fields, results), `seq[T]`, `is T`, `except` | `class-name`      | `--code-function` |
+| a type section's names (`P*[T] = ref object of B`: `P`, `T`, `B`)                     | `class-name`      | `--code-function` |
+| command calls (`echo x`, `inc i`, `check: …`), a routine's name without `(`           | `function`        | `--code-function` |
+| `obj.field`, `s.add x` (Prism has `obj.f(x)`)                                         | `property-access` | `--code-function` |
+| parameters (routines, lambdas, `do (x: T):`), keyword arguments (`f(key = 1)`)        | `parameter`       | `--code-property` |
+| parameters' uses in their routine's body and its closures                             | `parameter`       | `--code-property` |
+| objects' and tuples' fields (`x*, y: T`, `tuple[a, b: int]`, `Point(x: 1)`)           | `property`        | `--code-property` |
+
+A routine's body is the rest of its header's line after `=` and the lines indented past the
+header (a lambda in brackets: to its bracket's `,` or end); a parameter's use is a name that
+refers to it there, up to a `var`, `let` or `const` of the same name (after its statement), a
+loop's variable or `except … as e` (in their block). A command call is a name before an argument
+on its line (a name, a literal, `[`, or a prefix operator with no space after it: `echo $x`, not
+`a - 1`). Imports, pragmas (`{. … .}`), enum values and concepts' bodies stay plain.
+
+Pascal and Object Pascal (`objectpascal`; Prism colours no names, and its word operators are
+lower case only: `AND` stays plain):
+
+| What                                                                                         | Token             | Colour            |
+| -------------------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| calls (`WriteLn(x)`, `inherited Create`) and statements that are a name alone (`Randomize;`) | `function`        | `--code-function` |
+| routines' names (`procedure TFoo.Bar`: `TFoo` a `class-name`)                                | `function`        | `--code-function` |
+| types: after `:`, a type section's names and right sides, `class(TBase)`, `on E: EError`     | `class-name`      | `--code-function` |
+| `obj.Field`                                                                                  | `property-access` | `--code-function` |
+| parameters, and their uses in the routine (its declarations, body and nested routines)       | `parameter`       | `--code-property` |
+| records' and classes' fields (variant parts too), properties                                 | `property`        | `--code-property` |
+
+Names compare case-insensitively. A parameter's use is a name that refers to it from its routine's
+header to its body's `end`, unless a nested routine's parameter or declaration of the same name
+hides it; a routine without a body (a method's declaration, one in a unit's `interface`,
+`forward`, `external`) has none, nor has a `with` statement (its names may be fields). Uses
+clauses, enumerations' values, variables, constants, labels and a property's accessors stay
+plain.
+
+Fortran (Prism colours no names; `a(i)` is a call or an array's element):
+
+| What                                                                                             | Token             | Colour            |
+| ------------------------------------------------------------------------------------------------ | ----------------- | ----------------- |
+| `call s(…)`; a function of the code, an `external` or an intrinsic before `(`; procedures' names | `function`        | `--code-function` |
+| `type(t)`, `class(t)`, `extends(t)`, `type is (t)`, derived types' names                         | `class-name`      | `--code-function` |
+| `a%b`, `a%f()`                                                                                   | `property-access` | `--code-function` |
+| dummy arguments and their uses (their declarations too), keyword arguments (`f(n=3)`, `len=8`)   | `parameter`       | `--code-property` |
+| derived types' components                                                                        | `property`        | `--code-property` |
+
+Names compare case-insensitively. A name before `(` is a call only where the code says so: a
+function or subroutine of the block, an `external`, or an intrinsic (`sqrt`, `size`), and not
+where a declaration in its unit or a unit around it makes the name a variable (`real :: sum(3)`)
+or a `use … only:` may bring it; any other `a(i)` stays plain. A dummy argument's use is a name
+that refers to it in its unit or the procedures it contains, unless one of those declares the
+name. Fixed-form code's comment lines (`C`, `*` or any letter in the first column, which Prism
+has as code), `use`, `implicit`, `format`, `data` and `parameter` statements' names, variables,
+modules and common blocks stay plain.
 
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });
