@@ -4,6 +4,6 @@ import type { GrammarData } from "../engine";
 
 const grammar: GrammarData = {
   ...{"name":"slim-interpolated-ruby","scope":"injection.interpolated-ruby","embedded":["ruby"],"injectTo":["text.slim"],"injectionSelector":"L:source.css,L:source.js,L:text.html.markdown,L:text.html.derived.markdown","heads":{"0":3}},
-  body: String.raw`[[[3,[1]],[1,0,"meta.interpolation.slim meta.string.ruby source.ruby.embedded.slim",[[0,"punctuation.section.interpolation.begin.slim","",-1]],1,[[0,"punctuation.section.interpolation.end.slim","",-1]],["source.ruby"]]],[["(?<!\\\\)#\\{{1,2}","<1","000000008000000000000000000000000","000000008000000000000000000000000","000000008000000000000000000000000","","#{","","000000000000000000000000000000800"],["\\}{1,2}","","000000000000000000000000000000020","000000000000000000000000000000020","000000000000000000000000000000020","","}"]]]`,
+  body: String.raw`[[[3,[1]],[1,0,"meta.interpolation.slim meta.string.ruby source.ruby.embedded.slim",[[0,"punctuation.section.interpolation.begin.slim","",-1]],1,[[0,"punctuation.section.interpolation.end.slim","",-1]],["source.ruby"]]],[["#\\{{1,2}","","000000008000000000000000000000000","000000008000000000000000000000000","000000008000000000000000000000000","","#{","","000000000000000000000000000000800","","[[0,1,\"00000000000000000000000100000000\",\"\"]]"],["\\}{1,2}","","000000000000000000000000000000020","000000000000000000000000000000020","000000000000000000000000000000020","","}"]]]`,
 };
 export default grammar;

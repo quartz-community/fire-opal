@@ -817,11 +817,27 @@ function boundary(items: IR[], k: number, kind: "b" | "B"): string {
 }
 /** The set that must come first in a sequence (if one character set does). */
 function firstOf(items: IR[]): SetIR | undefined {
-  for (const x of items) return edgeOf(x, firstOf);
-  return undefined;
+  return edgeOfItems(items, firstOf);
 }
 function lastOf(items: IR[]): SetIR | undefined {
-  for (let k = items.length - 1; k >= 0; k--) return edgeOf(items[k]!, lastOf);
+  return edgeOfItems([...items].reverse(), lastOf);
+}
+/** The set at an edge of a sequence (items from that edge): past optional parts, those of each way. */
+function edgeOfItems(items: IR[], of: (items: IR[]) => SetIR | undefined): SetIR | undefined {
+  const sets: SetIR[] = [];
+  for (const x of items) {
+    const optional = x.t === "rep" && x.min === 0 && x.max > 0;
+    const e = edgeOf(optional ? x.body : x, of);
+    if (!e) return undefined;
+    sets.push(e);
+    if (!optional) {
+      if (sets.length === 1) return e;
+      const word = sets.every((s) => s.word);
+      const nonWord = sets.every((s) => s.nonWord);
+      if (!word && !nonWord) return undefined;
+      return { t: "set", bits: new Uint8Array(128), other: false, a: "", u: "", word, nonWord };
+    }
+  }
   return undefined;
 }
 /** The set at an edge of a part (alternatives: one that is a word character in each, or not in each). */
@@ -1143,6 +1159,75 @@ function reach(ir: IR): number {
       return reach(ir.body);
   }
   return 0;
+}
+
+/**
+ * A test of one character at a regex's start: 0 the one before (a lookbehind), 1 the one at the
+ * position (a lookahead) is (`neg`: isn't) in a set (ASCII characters as 32 hex digits, the Unicode
+ * reading's class for others); 2 `\b`, 3 `\B` (by Unicode's word characters).
+ */
+export type LeadGuard = [kind: 0 | 1 | 2 | 3, neg: 0 | 1, bits: string, other: string];
+
+/**
+ * The tests of one character a regex starts with, for the engine to check (a Unicode class in a
+ * lookaround costs V8 a lot to compile, in each regex it is in; the engine compiles each class
+ * once): the regex without them.
+ */
+function leadOf(
+  ir: IR,
+  map: Map<number, number>,
+  flags0: string,
+): { guards: LeadGuard[]; src: string; flags: string } | undefined {
+  const flatten = (x: IR, items: IR[] = []): IR[] => {
+    if (x.t === "seq") x.items.forEach((y) => flatten(y, items));
+    else if (x.t === "group" && x.body.t === "seq") flatten(x.body, items);
+    else items.push(x);
+    return items;
+  };
+  /** The test an item is, if it is one. */
+  const guardOf = (x: IR): LeadGuard | undefined => {
+    while (x.t === "group" && x.body.t !== "seq") x = x.body;
+    if (x.t === "assert" && (x.k === "b" || x.k === "B")) return [x.k === "b" ? 2 : 3, 0, "", ""];
+    if (x.t === "look") {
+      let body = x.body;
+      while ((body.t === "seq" && body.items.length === 1) || body.t === "group")
+        body = body.t === "seq" ? body.items[0]! : (body as { body: IR }).body;
+      if (body.t === "set")
+        return [x.behind ? 0 : 1, x.neg ? 1 : 0, hex128(body.bits), body.other ? body.u : ""];
+    }
+    return undefined;
+  };
+  const items = flatten(ir);
+  const guards: LeadGuard[] = [];
+  let i = 0;
+  for (let g; i < items.length && (g = guardOf(items[i]!)); i++) guards.push(g);
+  // then alternatives that all start with the same tests: `(?:\bif…|\belse…)` as `\b(?:if…|else…)`
+  let next = items[i];
+  while (next?.t === "group" && next.body.t === "alt") next = next.body;
+  if (next?.t === "alt") {
+    const alts = next.alts.map((a) => flatten(a));
+    let n = 0;
+    for (;;) {
+      const g = alts[0]![n] && guardOf(alts[0]![n]!);
+      const key = g && JSON.stringify(g);
+      if (!key || !alts.every((a) => a[n] && JSON.stringify(guardOf(a[n]!)) === key)) break;
+      guards.push(g);
+      n++;
+    }
+    if (n)
+      items[i] = {
+        t: "group",
+        body: { t: "alt", alts: alts.map((a) => ({ t: "seq", items: a.slice(n) })) },
+      };
+  }
+  if (!guards.length) return undefined;
+  const rest: IR = { t: "seq", items: items.slice(i) };
+  const lb = reach(rest);
+  return {
+    guards,
+    src: emit(rest, map),
+    flags: flags0 + (lb === 0 ? "" : lb === Infinity ? "<*" : "<" + lb),
+  };
 }
 
 /** A regex that is only literal text (no case folding): that text. */
@@ -1469,6 +1554,11 @@ export interface JsRegex {
   second: string;
   /** A list of words: matched by looking the word up (see Keywords). */
   kw: Keywords | undefined;
+  /**
+   * Zero-width tests at its start that look at one character, before or at the position (`\b`,
+   * `(?<![\w$])`), checked by the engine: the source and flags without them (see leadOf).
+   */
+  lead: { guards: LeadGuard[]; src: string; flags: string } | undefined;
   /** The regex, with each reading expanded (to check that it compiles). */
   test: string[];
 }
@@ -1557,9 +1647,11 @@ export function translate(src: string, keep: Set<number>, endOf?: Map<number, nu
     .filter((c) => c !== "\n")
     .sort()
     .join("");
+  const lead = flags0.includes("B") ? undefined : leadOf(ir, map, flags0);
   return {
     src: js,
     flags,
+    lead,
     groups: map,
     first: f.nullable ? "" : encodeBits(f.bits),
     firstAtStart: fs.nullable ? "" : encodeBits(fs.bits),

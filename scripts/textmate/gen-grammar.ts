@@ -97,9 +97,11 @@ function compileGrammar(g: any): { data: any; deps: string[]; failures: string[]
       t = translate("(?!)", new Set());
     }
     // (a list of words is looked up: its source isn't needed)
+    // (a list of words is looked up: its source isn't needed; tests of one character at the start
+    // are the engine's)
     const row = [
-      t.kw ? "" : t.src,
-      t.flags,
+      t.kw ? "" : t.lead ? t.lead.src : t.src,
+      t.lead && !t.kw ? t.lead.flags : t.flags,
       t.first,
       t.firstAtStart,
       t.ws,
@@ -108,6 +110,7 @@ function compileGrammar(g: any): { data: any; deps: string[]; failures: string[]
       t.lit ?? "",
       t.second,
       t.kw ? JSON.stringify(t.kw) : "",
+      t.lead && !t.kw ? JSON.stringify(t.lead.guards) : "",
     ];
     while (row.length > 2 && row[row.length - 1] === "") row.pop();
     const key = JSON.stringify(row);

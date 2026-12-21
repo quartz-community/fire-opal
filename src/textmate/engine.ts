@@ -100,6 +100,31 @@ function kwGuard([neg, bits, other]: KwGuardRow, ci: boolean): KwGuard {
   for (let k = 0; k < 128; k++) b[k] = (parseInt(bits[k >> 2]!, 16) >> (k & 3)) & 1;
   return { neg: neg === 1, bits: b, other, flags: ci ? "iu" : "u", re: undefined };
 }
+/** Unicode's word characters (as Oniguruma's `\w`). */
+const WORD_RE = /^[\p{L}\p{M}\p{N}\p{Pc}]$/u;
+const isWordCp = (c: number): boolean =>
+  c < 0
+    ? false
+    : c < 128
+      ? (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c === 95
+      : WORD_RE.test(String.fromCodePoint(c));
+
+/** Whether a regex's tests of one character at its start (Re.lead) pass at `q`. */
+function leadPasses(lead: Array<[number, KwGuard]>, line: string, q: number): boolean {
+  for (let k = 0; k < lead.length; k++) {
+    const [kind, g] = lead[k]!;
+    if (kind === 0) {
+      if (inGuard(g, codePointBefore(line, q)) === g.neg) return false;
+    } else if (kind === 1) {
+      if (inGuard(g, codePointAt(line, q)) === g.neg) return false;
+    } else {
+      const b = isWordCp(codePointBefore(line, q)) !== isWordCp(codePointAt(line, q));
+      if (b !== (kind === 2)) return false;
+    }
+  }
+  return true;
+}
+
 /** Whether a code point (-1: none, the text's start or end) is in a guard's set. */
 function inGuard(g: KwGuard, c: number): boolean {
   if (c < 0) return false;
@@ -204,6 +229,11 @@ class Re {
   readonly second: Uint8Array | undefined;
   /** A list of words, looked up (no regex). */
   readonly kw: Kw | undefined;
+  /**
+   * Tests of one character at its start, left out of its source: the one before (0) or at (1) the
+   * position in a set (or not); `\b` (2), `\B` (3).
+   */
+  readonly lead: Array<[number, KwGuard]> | undefined;
   /** Captures needed (the `d` flag). */
   d = false;
   /** How many characters before where it starts it can look at (Infinity: any number). */
@@ -223,6 +253,7 @@ class Re {
     lit?: string,
     second?: string,
     kw?: string,
+    lead?: string,
   ) {
     this.g = flags.includes("G");
     this.a = flags.includes("A");
@@ -237,6 +268,10 @@ class Re {
     this.req = req ?? "";
     this.lit = lit || undefined;
     this.second = decodeBits(second);
+    if (lead)
+      this.lead = (JSON.parse(lead) as Array<[number, 0 | 1, string, string]>).map(
+        ([kind, neg, bits, other]) => [kind, kwGuard([neg, bits, other], this.ci)],
+      );
     if (kw) {
       const spec: KwSpec = JSON.parse(kw);
       const ci = spec.ci === 1;
@@ -366,7 +401,7 @@ function regexOf(g: GrammarData, id: number): Re {
   let re = list[id];
   if (!re) {
     const r = bodyOf(g).regexes[id]!;
-    list[id] = re = new Re(r[0]!, r[1]!, r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9]);
+    list[id] = re = new Re(r[0]!, r[1]!, r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10]);
   }
   return re;
 }
@@ -1197,6 +1232,7 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
       return m;
     }
     if (re.kw !== undefined) return kwMatch(re.kw, scan, q);
+    if (re.lead !== undefined && !leadPasses(re.lead, line, q)) return null;
     // the Unicode reading where the text the regex can look at (from `lb` characters before q to
     // the end) isn't ASCII, or (if its readings mean the same there) has astral characters
     let unicode = false;
