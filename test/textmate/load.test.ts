@@ -40,4 +40,32 @@ describe("loadLanguages", () => {
     expect(isLoaded("kotlin")).toBe(true);
     expect(scopeTokenizerFor("yaml")!("a: 1\n")[0]!.scopes).toMatch(/^source\.yaml /);
   });
+  it("Prism's names and Shiki's aliases", async () => {
+    const names: Record<string, string> = {
+      apacheconf: "apache",
+      django: "jinja",
+      jinja2: "jinja",
+      fortran: "fortran-free-form",
+      gradle: "groovy",
+      nasm: "asm",
+      rest: "rst",
+      vbnet: "vb",
+      "splunk-spl": "splunk",
+      arduino: "cpp",
+      ino: "cpp",
+      editorconfig: "ini",
+      jsonp: "javascript",
+      mata: "stata",
+      mongodb: "javascript",
+      flow: "typescript",
+      n4js: "typescript",
+      opencl: "c",
+      markup: "html",
+      sh: "shellscript",
+      "c#": "csharp",
+      yml: "yaml",
+    };
+    expect(await loadLanguages(Object.keys(names))).toEqual([...new Set(Object.values(names))]);
+    for (const name of Object.keys(names)) expect(isLoaded(name)).toBe(true);
+  });
 });

@@ -28,13 +28,35 @@ const HAND: Record<string, () => Promise<Scanner>> = {
   rust: () => import("./rust").then((m) => m.scanRust),
 };
 
-/** Names Opal knows languages by besides Shiki's (Prism's, Opal's earlier ones). */
+/**
+ * Names the TextMate mode knows languages by besides Shiki's ids and aliases: Prism's (Obsidian's
+ * fence names, so that a fence gets the TextMate mode whenever there is a grammar for its
+ * language) and Opal's earlier ones. Shiki's own names win where both have one.
+ */
 const OTHER_NAMES: Record<string, string> = {
   markup: "html",
   h: "c",
   hpp: "cpp",
   cc: "cpp",
   cxx: "cpp",
+  apacheconf: "apache",
+  django: "jinja",
+  jinja2: "jinja",
+  fortran: "fortran-free-form",
+  gradle: "groovy",
+  nasm: "asm",
+  rest: "rst",
+  vbnet: "vb",
+  "splunk-spl": "splunk",
+  arduino: "cpp",
+  ino: "cpp",
+  editorconfig: "ini",
+  jsonp: "javascript",
+  mata: "stata",
+  mongodb: "javascript",
+  flow: "typescript",
+  n4js: "typescript",
+  opencl: "c",
 };
 
 const PUBLIC = new Set(BUNDLED);
