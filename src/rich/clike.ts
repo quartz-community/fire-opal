@@ -678,6 +678,8 @@ function classify(
   let closed: Frame | undefined;
   /** A generic call's type arguments (`f<T>(`) and type parameters (`fun <T>`) end here. */
   let typeUntil = -1;
+  /** The last infix method's name (`infix`: `1 to n`): the name after it is an operand. */
+  let infixAt = -1;
 
   /** A unit that ends a type, so that a name after it is declared (`int`, `T`, `T[]`, `T...`). */
   const typeEnd = (k: number, depth = 0): boolean => {
@@ -823,8 +825,10 @@ function classify(
     const t = u.type;
     if (t === "punctuation") {
       if (u.text === "]") return true;
-      // (`if (c) f(x)`: a condition's parenthesis ends no operand)
-      return u.text === ")" && partner[k]! > 0 && !isKeyword(units[partner[k]! - 1]);
+      // (`if (c) f(x)`: a condition's parenthesis ends no operand; `x <- (a) until b` does)
+      if (u.text !== ")" || partner[k]! <= 0) return false;
+      const o = units[partner[k]! - 1]!;
+      return !isKeyword(o) || o.text === "<-" || o.text === "=>" || o.text === "=";
     }
     return (
       t === "number" ||
@@ -1099,6 +1103,8 @@ function classify(
       continue;
     }
 
+    // (Scala's `package a.b {`: a package's code; `import a.{B, C}` stays an import)
+    if (f.skip && d.importGroups === true && isPunct(u, "{") && spaced(u)) f.skip = false;
     if (f.skip) {
       if (t === ";") f.skip = false;
       else if (
@@ -1388,14 +1394,22 @@ function classify(
       ) {
         cls = "class-name";
       }
-    } else if (f.label) {
+    } else if (f.label && caseGuard !== f) {
       // a case label: its pattern's names stay plain
       if (dotted) cls = call ? "function" : "property-access";
       else if (d.privateTypes && isText(next, ".") && privateType(u)) cls = "class-name";
       // (Scala's `case Some(x)`: an extractor's type)
       else if (d.patternTypes && isPunct(next, "(") && capital(u)) cls = "class-name";
-    } else if (d.infix && !dotted && !u.nl && prev === units[i - 1] && operand(i - 1)) {
-      // `xs map (f)`: an infix method's name stays plain
+    } else if (
+      d.infix &&
+      !dotted &&
+      !u.nl &&
+      prev === units[i - 1] &&
+      infixAt !== i - 1 &&
+      operand(i - 1)
+    ) {
+      // `xs map (f)`: an infix method's name stays plain (the name after it is an operand)
+      infixAt = i;
     } else if (
       d.labelArguments &&
       f.role === Role.Call &&
@@ -1810,7 +1824,8 @@ function classify(
       return;
     }
     if (f.start && (is & IMPORT) !== 0) {
-      f.skip = true;
+      // (Scala's `package object X {`: an object)
+      if (!(d.packagePaths === true && next !== undefined && packageObject(next))) f.skip = true;
       return;
     }
     if ((is & TYPE) !== 0) {
@@ -2192,8 +2207,32 @@ function classify(
     stack.push(fr);
   }
 
+  /** Whether plain space comes right before a token (`package a {`, not `import a.{`). */
+  function spaced(u: Unit): boolean {
+    const before = host[u.at - 1];
+    return (
+      typeof before === "string" &&
+      before.length > 0 &&
+      isSpaceCode(before.charCodeAt(before.length - 1))
+    );
+  }
+
+  /** Prism's `namespace` token `object` after Scala's `package`. */
+  function packageObject(u: Unit): boolean {
+    if (u.kind !== TOKEN || u.type !== "namespace") return false;
+    const c = tokenOf(u, host).content;
+    return typeof c === "string" ? c === "object" : c.length === 1 && c[0] === "object";
+  }
+
   function other(i: number, u: Unit, f: Frame, justClosed: Frame | undefined): void {
     const t = u.text;
+    if (d.packagePaths === true && isKeyword(prev, "package") && packageObject(u)) {
+      // `package object X {`: an object's name and body
+      f.pending = Role.ClassBody;
+      f.typeName = true;
+      f.start = false;
+      return;
+    }
     if (d.recordTypes === true && t === "<" && u.type === "operator" && i > typeUntil) {
       const c = recordAngle(i);
       if (c > 0) {
