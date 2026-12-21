@@ -171,6 +171,9 @@ describe("C# refinements", () => {
     expect(cs("foreach (var item in list) {} var q = from p in people select p;")).toEqual([]);
     expect(cs('using System.Linq;\nstring s = "a.b(c)"; // x.y')).toEqual([]);
   });
+  it("a constraint's `class` opens no class body", () => {
+    expect(cs("class A { void F<T>() where T : class, new() { int x = 1; } }")).toEqual([]);
+  });
   it("explicit interface members", () => {
     expect(
       cs(

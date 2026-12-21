@@ -1263,7 +1263,13 @@ function classify(
     u.flag = start;
     /** A name this declares (no use). */
     let declared = false;
-    if (f.typeName) {
+    if (
+      f.typeName &&
+      (next?.kind === ID || next?.type === "class-name" || isKeyword(next, "const")) &&
+      isWord(u, host, "type")
+    ) {
+      // Dart's `extension type X(int v)`: the name follows
+    } else if (f.typeName) {
       // `class X`, `class X<T>`
       cls = "class-name";
       f.typeName = false;
@@ -1659,6 +1665,14 @@ function classify(
     return true;
   }
 
+  /** A unit after a type's keyword that makes the keyword a name (`extension,`, `extension in`). */
+  function named(next: Unit): boolean {
+    if (next.kind === ID) return false;
+    const t = next.text;
+    if (next.type === "keyword") return t === "in" || t === "is" || t === "as";
+    return t === "," || t === ")" || t === ";" || t === "]" || t === "=" || t === ".";
+  }
+
   function keyword(i: number, u: Unit, f: Frame, next: Unit | undefined): void {
     const k = u.text;
     // (Scala's `=>` keyword: a lambda's expression body starts)
@@ -1689,6 +1703,12 @@ function classify(
     }
     // `Foo.class`, `T::class`: a class literal, no declaration
     if (k === "class" && (isText(prev, ".") || isText(prev, "::"))) return;
+    if ((is & (CLASS | TYPE_NAME | ENUM)) !== 0 && next !== undefined && named(next)) {
+      // Dart's `f(a, extension, b)`, `for (final extension in xs)`; C#'s `where T : class, new()`:
+      // a contextual keyword as a name or a constraint, no declaration
+      f.start = false;
+      return;
+    }
     if (postfix && f.role === Role.Params && f.state === 0 && isText(next, ":")) {
       // Kotlin's `data: T`, `override: T`: a keyword as a parameter's name (its type follows)
       f.state = 1;
@@ -1855,6 +1875,16 @@ function classify(
     ) {
       // Dart's `f((a, b) { … })`, `() async { … }`, `x = (v) { … }`
       role = Role.Params;
+    } else if (
+      d.thisParams &&
+      p2?.kind === ID &&
+      isName(p) &&
+      isKeyword(units[at - 2], "extension") &&
+      isWord(p2, host, "type")
+    ) {
+      // Dart's `extension type X(int v)`: its representation, a field
+      role = Role.Params;
+      binds = false;
     } else if (
       d.thisParams &&
       f.role === Role.ClassBody &&

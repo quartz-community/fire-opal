@@ -10,6 +10,9 @@ const RICH_PIECES = [
   ...PIECES,
   "class A extends B with M implements I {",
   "enum E { a, b }",
+  "extension type X(int v) ",
+  "f(a, extension, b)",
+  "for (final extension in ",
   "final int x;",
   "String? name;",
   "static const y = 1;",
@@ -251,6 +254,16 @@ describe("Dart refinements", () => {
     expect(dt("f(a < b, c > d);\nif (i < n && j > m) {}")).toEqual([]);
     expect(dt("final l = [...xs];\nfinal m = {a: 1};")).toEqual([]);
     expect(dt("switch (x) {\n  case a:\n    break;\n}")).toEqual([]);
+    // (`extension` as a name: no declaration follows)
+    expect(dt("f(a, extension, b) {\n  for (final extension in extensions) { int x; }\n}")).toEqual(
+      ["a:parameter", "b:parameter", "int:class-name"],
+    );
+  });
+  it("extension types: the representation, `type` plain", () => {
+    expect(dt("extension type Meters(int v) {}\nextension type const M._(T v) {}")).toEqual([
+      "int:class-name",
+      "v:parameter",
+    ]);
   });
 });
 
