@@ -8,6 +8,7 @@ import { params, refined, richGrowth, supersetSuite } from "./helpers";
 /** The parity pieces, and what the refiner looks at: declarations, parameters, lambdas, casts. */
 const RICH_PIECES = [
   ...PIECES,
+  "new HashMap<K, V>() { ",
   "case P p when p.x > n -> ",
   "Foo.class, ",
   "class A {",
@@ -120,6 +121,7 @@ describe("Java refinements", () => {
     ]);
     expect(java("enum E { a, b; int x; }")).toEqual(["a:property", "b:property", "x:property"]);
     expect(java("new Runnable() { int n; public void run() {} };")).toEqual(["n:property"]);
+    expect(java("new HashMap<K, V>() { long serial = 1L; };")).toEqual(["serial:property"]);
   });
   it("field access, calls Prism misses, annotation arguments, lowercase types", () => {
     expect(java("this.count = obj.field.other;")).toEqual([

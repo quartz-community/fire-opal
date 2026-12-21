@@ -2007,7 +2007,11 @@ function classify(
     let type = Type.None;
     let flag = false;
     // (Dart's `f<T>(`: the name before Prism's `generics`)
-    const generic = d.returnTypes === true && prev?.type === "generics" && isName(prev2);
+    const generic =
+      prev?.type === "generics" &&
+      isName(prev2) &&
+      // (Java's `new Iterator<T>() {`: an anonymous class's)
+      (d.returnTypes === true || isKeyword(units[i - 3], "new"));
     const p = generic ? prev2 : prev;
     const p2 = generic ? units[i - 3] : prev2;
     /** Where `p` is. */
