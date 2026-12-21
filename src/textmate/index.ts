@@ -26,6 +26,8 @@ import { segments, TOKEN } from "./segments";
 import { ruby } from "./ruby";
 import { sql } from "./sql";
 import { Theme, type Style, type TextmateTheme } from "./theme";
+import { Registry, tokenize } from "./engine";
+import { VENDOR_LANGUAGES, VENDOR_NAMES } from "./grammars/vendor";
 
 export { type ScopedToken } from "./emit";
 export { Theme, type Style, type TextmateTheme, type ThemeRule, FontStyle } from "./theme";
@@ -116,7 +118,22 @@ const NAMES: Record<string, string> = {
 
 /** Languages with TextMate scopes, by any fence name. */
 export function hasScopes(name: string): boolean {
-  return Object.hasOwn(NAMES, name.toLowerCase());
+  const n = name.toLowerCase();
+  return Object.hasOwn(NAMES, n) || Object.hasOwn(VENDOR_NAMES, n);
+}
+
+// Vendored grammars (src/textmate/grammars/vendor.ts: third-party TextMate grammars for languages Shiki
+// hasn't), run by the engine: a registry per language, made on first use.
+const vendorRegistries = new Map<string, Registry>();
+function vendorTokenizer(id: string): (text: string) => ScopedToken[] {
+  const [root, grammars] = VENDOR_LANGUAGES[id]!;
+  return (text) => {
+    let reg = vendorRegistries.get(id);
+    if (!reg) vendorRegistries.set(id, (reg = new Registry(grammars)));
+    const out = new Emitter(root);
+    tokenize(reg, root, text, out);
+    return out.tokens;
+  };
 }
 
 /**
@@ -124,7 +141,10 @@ export function hasScopes(name: string): boolean {
  * grammar would give it. Undefined for languages without scopes.
  */
 export function scopeTokenizerFor(name: string): ((text: string) => ScopedToken[]) | undefined {
-  const id = Object.hasOwn(NAMES, name.toLowerCase()) ? NAMES[name.toLowerCase()]! : undefined;
+  const lower = name.toLowerCase();
+  const id = Object.hasOwn(NAMES, lower) ? NAMES[lower]! : undefined;
+  if (id === undefined && Object.hasOwn(VENDOR_NAMES, lower))
+    return vendorTokenizer(VENDOR_NAMES[lower]!);
   if (id === undefined || !grammarFor(id)) return undefined;
   const { root, scoper, text: scopeText } = SCOPERS[id]!;
   if (scopeText)

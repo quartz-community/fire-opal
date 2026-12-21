@@ -4723,5 +4723,104 @@
   "regexes": 21,
   "bytes": 8343,
   "gzip": 1923
+ },
+ "dot": {
+  "scope": "source.dot",
+  "display": "Graphviz (DOT)",
+  "aliases": [
+   "gv",
+   "graphviz"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "LicenseRef-TextMate-bundle-grant",
+  "rules": 15,
+  "regexes": 17,
+  "bytes": 7191,
+  "gzip": 1761
+ },
+ "etc": {
+  "scope": "etc",
+  "bundled": true,
+  "source": "vendor",
+  "license": "ISC",
+  "sibling": true,
+  "rules": 28,
+  "regexes": 25,
+  "bytes": 5635,
+  "gzip": 1246
+ },
+ "ignore": {
+  "scope": "source.gitignore",
+  "display": "Ignore List",
+  "aliases": [
+   "gitignore",
+   "hgignore",
+   "npmignore"
+  ],
+  "embedded": [
+   "etc"
+  ],
+  "includes": [
+   "etc"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "ISC",
+  "rules": 34,
+  "regexes": 25,
+  "bytes": 7327,
+  "gzip": 1760
+ },
+ "plant-uml": {
+  "scope": "source.wsd",
+  "display": "Diagram",
+  "aliases": [
+   "plantuml",
+   "puml"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "MIT",
+  "rules": 62,
+  "regexes": 59,
+  "bytes": 30087,
+  "gzip": 4101
+ },
+ "promql": {
+  "scope": "source.promql",
+  "bundled": true,
+  "source": "vendor",
+  "license": "Apache-2.0",
+  "rules": 20,
+  "regexes": 19,
+  "bytes": 5181,
+  "gzip": 1576
+ },
+ "rego": {
+  "scope": "source.rego",
+  "display": "Rego",
+  "bundled": true,
+  "source": "vendor",
+  "license": "Apache-2.0",
+  "rules": 24,
+  "regexes": 20,
+  "bytes": 6669,
+  "gzip": 1643
+ },
+ "robotframework": {
+  "scope": "source.robotframework",
+  "display": "Robot Framework",
+  "aliases": [
+   "robot",
+   "robot-framework"
+  ],
+  "bundled": true,
+  "source": "vendor",
+  "license": "Apache-2.0",
+  "rules": 329,
+  "regexes": 229,
+  "bytes": 110423,
+  "gzip": 15181
  }
 }
