@@ -8,6 +8,7 @@ import { Registry, tokenize, type GrammarData } from "./engine";
 import arff from "./grammars/arff";
 import asmatmel from "./grammars/asmatmel";
 import aspnet from "./grammars/aspnet";
+import birb from "./grammars/birb";
 import c from "./grammars/c";
 import chaiscript from "./grammars/chaiscript";
 import concurnas from "./grammars/concurnas";
@@ -16,6 +17,7 @@ import cppMacro from "./grammars/cpp-macro";
 import csharp from "./grammars/csharp";
 import csp from "./grammars/csp";
 import css from "./grammars/css";
+import falseGrammar from "./grammars/false";
 import fortran from "./grammars/fortran-free-form";
 import git from "./grammars/git";
 import hpkp from "./grammars/hpkp";
@@ -35,9 +37,13 @@ import latte from "./grammars/latte";
 import mel from "./grammars/mel";
 import naniscript from "./grammars/naniscript";
 import parigp from "./grammars/parigp";
+import pcaxis from "./grammars/pcaxis";
 import phpdoc from "./grammars/phpdoc";
 import pure from "./grammars/pure";
+import rip from "./grammars/rip";
+import roboconf from "./grammars/roboconf";
 import t4vb from "./grammars/t4-vb";
+import uorazor from "./grammars/uorazor";
 import uri from "./grammars/uri";
 import vb from "./grammars/vb";
 
@@ -77,6 +83,12 @@ for (const [names, entry] of [
   [["kumir", "kum"], own(kumir)],
   [["keyman"], own(keyman)],
   [["ichigojam"], own(ichigojam)],
+  [["pcaxis", "px"], own(pcaxis)],
+  [["roboconf"], own(roboconf)],
+  [["uorazor"], own(uorazor)],
+  [["birb"], own(birb)],
+  [["rip"], own(rip)],
+  [["false"], own(falseGrammar)],
 ] as const)
   for (const name of names) OWN[name] = entry;
 

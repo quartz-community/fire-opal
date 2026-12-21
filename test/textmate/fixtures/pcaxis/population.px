@@ -1,0 +1,27 @@
+CHARSET="ANSI";
+AXIS-VERSION="2013";
+LANGUAGE="en";
+LANGUAGES="en","sv";
+CREATION-DATE="20261221 10:00";
+DECIMALS=0;
+SHOWDECIMALS=0;
+MATRIX="POP01";
+SUBJECT-CODE="BE";
+SUBJECT-AREA="Population";
+SUBJECT-AREA[sv]="Befolkning";
+TITLE="Population by region and year (test text written for Opal, MIT)";
+CONTENTS="Population";
+STUB="region";
+HEADING="year";
+VALUES("region")="North","South";
+VALUES[sv]("region")="Norr","Syd";
+VALUES("year")="2024","2025";
+TIMEVAL("year")=TLIST(A1,"2024"-"2025");
+CODES("region")="01","02";
+UNITS="number of persons";
+PRECISION("region","North")=1;
+OFFICIAL-STATISTICS=YES;
+COPYRIGHT=NO;
+DATA=
+12345 12400
+".." 9876.5;

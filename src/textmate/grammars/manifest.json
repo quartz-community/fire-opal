@@ -5021,5 +5021,68 @@
   "regexes": 17,
   "bytes": 5017,
   "gzip": 1493
+ },
+ "pcaxis": {
+  "scope": "source.pcaxis",
+  "display": "PC-Axis",
+  "aliases": [
+   "px"
+  ],
+  "bundled": true,
+  "own": true,
+  "rules": 17,
+  "regexes": 13,
+  "bytes": 4621,
+  "gzip": 1170
+ },
+ "roboconf": {
+  "scope": "source.roboconf",
+  "display": "Roboconf",
+  "bundled": true,
+  "own": true,
+  "rules": 17,
+  "regexes": 14,
+  "bytes": 4133,
+  "gzip": 1120
+ },
+ "uorazor": {
+  "scope": "source.uorazor",
+  "display": "UO Razor Script",
+  "bundled": true,
+  "own": true,
+  "rules": 25,
+  "regexes": 20,
+  "bytes": 8767,
+  "gzip": 2191
+ },
+ "birb": {
+  "scope": "source.birb",
+  "display": "Birb",
+  "bundled": true,
+  "own": true,
+  "rules": 43,
+  "regexes": 35,
+  "bytes": 10252,
+  "gzip": 1934
+ },
+ "rip": {
+  "scope": "source.rip",
+  "display": "Rip",
+  "bundled": true,
+  "own": true,
+  "rules": 33,
+  "regexes": 27,
+  "bytes": 8496,
+  "gzip": 1661
+ },
+ "false": {
+  "scope": "source.false",
+  "display": "FALSE",
+  "bundled": true,
+  "own": true,
+  "rules": 18,
+  "regexes": 17,
+  "bytes": 3659,
+  "gzip": 948
  }
 }

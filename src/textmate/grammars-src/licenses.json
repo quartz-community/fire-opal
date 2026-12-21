@@ -302,5 +302,65 @@
       "IchigoJam command reference: https://ichigojam.net/IchigoJam-en.html",
       "Opal's Prism-based grammar: src/languages/ichigojam.ts"
     ]
+  },
+  "pcaxis": {
+    "source": "src/textmate/grammars-src/pcaxis.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "PX file format specification (Statistics Sweden): https://www.scb.se/globalassets/vara-tjanster/px-programmen/px-file_format_specification_2013.pdf",
+      "Opal's Prism-based grammar: src/languages/pcaxis.ts"
+    ]
+  },
+  "roboconf": {
+    "source": "src/textmate/grammars-src/roboconf.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "Roboconf user guide: http://roboconf.github.io/en/user-guide/graph-resources.html, http://roboconf.github.io/en/user-guide/instances.html, http://roboconf.github.io/en/user-guide/roboconf-dsl.html",
+      "Opal's Prism-based grammar: src/languages/roboconf.ts"
+    ]
+  },
+  "uorazor": {
+    "source": "src/textmate/grammars-src/uorazor.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "Razor Community Edition scripting guide: https://www.razorce.com/guide/, https://www.razorce.com/guide/commands/, https://www.razorce.com/guide/expressions/",
+      "Opal's Prism-based grammar: src/languages/uorazor.ts"
+    ]
+  },
+  "birb": {
+    "source": "src/textmate/grammars-src/birb.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": ["Opal's Prism-based grammar: src/languages/birb.ts"]
+  },
+  "rip": {
+    "source": "src/textmate/grammars-src/rip.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": ["Opal's Prism-based grammar: src/languages/rip.ts"]
+  },
+  "false": {
+    "source": "src/textmate/grammars-src/false.tmLanguage.json",
+    "repository": "https://github.com/quartz-community/opal",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/quartz-community/opal/blob/main/LICENSE",
+    "copyright": ["Copyright (c) 2026 Quartz Community (Opal contributors)"],
+    "basedOn": [
+      "FALSE language reference: https://strlen.com/false-language/, https://strlen.com/files/lang/false/false.txt",
+      "Opal's Prism-based grammar: src/languages/false.ts"
+    ]
   }
 }

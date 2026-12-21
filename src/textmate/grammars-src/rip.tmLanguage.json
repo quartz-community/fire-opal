@@ -1,0 +1,227 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "rip",
+  "displayName": "Rip",
+  "scopeName": "source.rip",
+  "comment": "Opal's own grammar for Rip (MIT, Opal contributors), a Ruby-like language: # comments, `characters, strings, /regexes/, keywords (class, if/else, switch/case, try/catch/finally, raise, return, exit, => and ->), @ and System, true/false, dates, times and date-times, :symbols, numbers with a sign, punctuation, names. Written from Opal's Prism-based grammar (src/languages/rip.ts, after prism-rip.js, the language's only specification available to us).",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#char"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#regex"
+    },
+    {
+      "include": "#keyword"
+    },
+    {
+      "include": "#builtin"
+    },
+    {
+      "include": "#boolean"
+    },
+    {
+      "include": "#datetime"
+    },
+    {
+      "include": "#symbol"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#operator"
+    },
+    {
+      "include": "#punctuation"
+    },
+    {
+      "include": "#reference"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "match": "(#).*$",
+      "name": "comment.line.number-sign.rip",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.rip"
+        }
+      }
+    },
+    "char": {
+      "match": "(?<!\\w)(`)[^\\s`'\\\",.:;#/\\\\()<>\\[\\]{}](?![^\\s`'\\\",.:;#/\\\\()<>\\[\\]{}])",
+      "name": "constant.character.rip",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.character.rip"
+        }
+      }
+    },
+    "string": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "end": "\"|(?=$)",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.rip"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.rip"
+            }
+          },
+          "name": "string.quoted.double.rip",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.rip"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "end": "'|(?=$)",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.rip"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.rip"
+            }
+          },
+          "name": "string.quoted.single.rip",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.rip"
+            }
+          ]
+        }
+      ]
+    },
+    "regex": {
+      "match": "(?<!/)(/)(?!/)((?:\\[[^\\n\\r\\]]*\\]|\\\\.|[^/\\\\\\r\\n\\[])+)(/)(?=\\s*(?:$|[,.;})]))",
+      "name": "string.regexp.rip",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.string.begin.rip"
+        },
+        "2": {
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.rip"
+            }
+          ]
+        },
+        "3": {
+          "name": "punctuation.definition.string.end.rip"
+        }
+      }
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "match": "=>|->",
+          "name": "keyword.operator.arrow.rip"
+        },
+        {
+          "match": "\\bclass\\b",
+          "name": "storage.type.class.rip"
+        },
+        {
+          "match": "\\b(?:case|catch|else|exit|finally|if|raise|return|switch|try)\\b",
+          "name": "keyword.control.rip"
+        }
+      ]
+    },
+    "builtin": {
+      "match": "@|\\bSystem\\b",
+      "name": "variable.language.rip"
+    },
+    "boolean": {
+      "match": "\\b(?:true|false)\\b",
+      "name": "constant.language.boolean.rip"
+    },
+    "datetime": {
+      "match": "\\b(?:\\d{4}-\\d{2}-\\d{2}(?:T\\d{2}:\\d{2}:\\d{2})?|\\d{2}:\\d{2}:\\d{2})\\b",
+      "name": "constant.other.date.rip"
+    },
+    "symbol": {
+      "match": "(:)[^\\d\\s`'\\\",.:;#/\\\\()<>\\[\\]{}][^\\s`'\\\",.:;#/\\\\()<>\\[\\]{}]*",
+      "name": "constant.other.symbol.rip",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.symbol.rip"
+        }
+      }
+    },
+    "number": {
+      "match": "[-+]?\\b\\d+(?:\\.\\d+)?\\b",
+      "name": "constant.numeric.rip"
+    },
+    "operator": {
+      "match": "(?<![^\\s(\\[{,])[-+*%!&|^~?=]+(?=[\\s)\\]},;]|$)",
+      "name": "keyword.operator.rip"
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "\\.{2,3}",
+          "name": "keyword.operator.range.rip"
+        },
+        {
+          "match": "[`,.:;=/\\\\]",
+          "name": "punctuation.separator.rip"
+        },
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.rip"
+        },
+        {
+          "match": "[<>]",
+          "name": "punctuation.section.angle.rip"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.section.brackets.rip"
+        },
+        {
+          "match": "[{}]",
+          "name": "punctuation.section.braces.rip"
+        }
+      ]
+    },
+    "reference": {
+      "patterns": [
+        {
+          "match": "[^\\d\\s`'\\\",.:;#/\\\\()<>\\[\\]{}][^\\s`'\\\",.:;#/\\\\()<>\\[\\]{}]*(?=\\()",
+          "name": "entity.name.function.call.rip"
+        },
+        {
+          "match": "[^\\d\\s`'\\\",.:;#/\\\\()<>\\[\\]{}][^\\s`'\\\",.:;#/\\\\()<>\\[\\]{}]*(?=[ \\t]*=[ \\t]*class\\b)",
+          "name": "entity.name.type.class.rip"
+        },
+        {
+          "match": "[^\\d\\s`'\\\",.:;#/\\\\()<>\\[\\]{}][^\\s`'\\\",.:;#/\\\\()<>\\[\\]{}]*(?=[ \\t]*=[ \\t]*(?:->|lambda\\b|\\())",
+          "name": "entity.name.function.rip"
+        },
+        {
+          "match": "[^\\d\\s`'\\\",.:;#/\\\\()<>\\[\\]{}][^\\s`'\\\",.:;#/\\\\()<>\\[\\]{}]*",
+          "name": "variable.other.rip"
+        }
+      ]
+    }
+  }
+}

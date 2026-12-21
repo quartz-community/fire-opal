@@ -1,0 +1,173 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "uorazor",
+  "displayName": "UO Razor Script",
+  "scopeName": "source.uorazor",
+  "comment": "Opal's own grammar for Razor's (Ultima Online assistant) scripting language (MIT, Opal contributors): # and // comments, strings, commands (say, cast, dclick, target, wait, setvar, …), expression functions (skill, hits, findtype, count, …), layers and target keywords (backpack, righthand, self, enemy, …), control keywords (if/elseif/else/endif, while/endwhile, for/endfor, loop, break, continue, stop, replay), true/false/null, numbers, word operators (and, or, not, as, in, is, starts with, …) and symbols. Written from the Razor Community Edition scripting guide (https://www.razorce.com/guide/, https://www.razorce.com/guide/commands/, https://www.razorce.com/guide/expressions/) and Opal's Prism-based grammar (src/languages/uorazor.ts).",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#keyword"
+    },
+    {
+      "include": "#command"
+    },
+    {
+      "include": "#function"
+    },
+    {
+      "include": "#layer"
+    },
+    {
+      "include": "#constant"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#operator"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        {
+          "match": "(#).*$",
+          "name": "comment.line.number-sign.uorazor",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.uorazor"
+            }
+          }
+        },
+        {
+          "match": "(//).*$",
+          "name": "comment.line.double-slash.uorazor",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.uorazor"
+            }
+          }
+        }
+      ]
+    },
+    "string": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "end": "\"|(?=$)",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.uorazor"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.uorazor"
+            }
+          },
+          "name": "string.quoted.double.uorazor",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.uorazor"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "end": "'|(?=$)",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.uorazor"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.uorazor"
+            }
+          },
+          "name": "string.quoted.single.uorazor",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.uorazor"
+            }
+          ]
+        }
+      ]
+    },
+    "keyword": {
+      "match": "\\b(?:continue|endwhile|elseif|endfor|replay|break|endif|while|else|loop|stop|for|if)\\b",
+      "name": "keyword.control.uorazor"
+    },
+    "command": {
+      "match": "\\b(?:promptresponse|setlasttarget|waitforprompt|waitforsysmsg|waitfortarget|clearjournal|gumpresponse|menuresponse|targetrelloc|clearignore|clearsysmsg|createtimer|dressconfig|removetimer|waitforgump|waitformenu|waitforstat|createlist|dclicktype|droprelloc|lasttarget|removelist|setability|targettype|clearlist|dclickvar|gumpclose|organizer|scavenger|targetloc|useobject|alliance|clearall|getlabel|lifttype|organize|overhead|pushlist|setskill|settimer|unignore|unsetvar|useskill|wfsysmsg|poplist|restock|undress|useonce|usetype|whisper|attack|dclick|hotkey|ignore|potion|rename|script|setvar|sysmsg|target|virtue|dress|emote|guild|pause|cast|drop|lift|menu|scav|wait|walk|yell|msg|org|say|wft)\\b",
+      "name": "support.function.command.uorazor"
+    },
+    "function": {
+      "match": "\\b(?:findtypelist|insysmessage|targetexists|timerexists|diffweight|finddebuff|gumpexists|lhandempty|listexists|rhandempty|counttype|findlayer|followers|maxweight|paralyzed|diffhits|diffmana|diffstam|findbuff|findtype|humanoid|insysmsg|poisoned|position|previous|varexist|closest|counter|maxhits|maxmana|maxstam|monster|mounted|warmode|atlist|hidden|ingump|inlist|queued|random|weight|close|count|human|invul|maxhp|skill|timer|dead|find|hits|list|mana|name|next|noto|prev|rand|stam|dex|hue|int|str|hp)\\b",
+      "name": "support.function.uorazor"
+    },
+    "layer": {
+      "match": "(?i)\\b(?:onehandedsecondary|middletorso|nonfriendly|facialhair|innertorso|outertorso|innerlegs|outerlegs|righthand|backpack|bracelet|criminal|earrings|friendly|innocent|lefthand|murderer|talisman|cancel|friend|gloves|ground|clear|cloak|enemy|pants|shirt|shoes|waist|arms|blue|gray|grey|hair|head|neck|ring|self|red)\\b",
+      "name": "support.constant.layer.uorazor"
+    },
+    "constant": {
+      "match": "\\b(?:true|false|null)\\b",
+      "name": "constant.language.uorazor"
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "\\b0x[\\da-fA-F]+\\b",
+          "name": "constant.numeric.hex.uorazor"
+        },
+        {
+          "match": "(?:\\b\\d+(?:\\.\\d*)?|(?<!\\w)\\.\\d+)(?:[eE][-+]?\\d+)?",
+          "name": "constant.numeric.uorazor"
+        }
+      ]
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "(?:(?<=\\s)|^)(?:starts[ \\t]+with|ends[ \\t]+with|matches|same[ \\t]+as|b-and|b-xor|b-or|and|not|in|is|or|as)(?=\\s)",
+          "name": "keyword.operator.word.uorazor"
+        },
+        {
+          "match": "[=<>]=?|!=|\\*\\*?|//?|\\?:?|[-+~%|]",
+          "name": "keyword.operator.uorazor"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.uorazor"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.section.brackets.uorazor"
+        },
+        {
+          "match": "[{}]",
+          "name": "punctuation.section.braces.uorazor"
+        },
+        {
+          "match": "[:.,]",
+          "name": "punctuation.separator.uorazor"
+        }
+      ]
+    }
+  }
+}
