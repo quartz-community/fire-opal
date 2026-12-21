@@ -48,6 +48,12 @@ function kind(node: Node): [string, Array<string | null>] {
   }
   // `case Point(x=0)`: the class
   if (p.type === "dotted_name" && g?.type === "class_pattern") return ["class pattern", F];
+  // `case Color.RED`: a value pattern's attributes
+  if (p.type === "dotted_name" && !same(p.firstNamedChild, node))
+    for (let n: Node | null = g; n; n = n.parent) {
+      if (n.type === "case_clause") return ["attribute", ["property", "function"]];
+      if (n.type === "block" || n.type === "module") break;
+    }
   if (p.type === "keyword_argument" && same(p.childForFieldName("name"), node))
     return ["keyword argument", P];
   const params = (n: Node | null) => n?.type === "parameters" || n?.type === "lambda_parameters";
