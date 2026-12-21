@@ -85,8 +85,8 @@ them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as 
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
 tokens: JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++,
 Objective-C, GLSL, HLSL, Arduino, Go, Rust, Ruby, PHP, Lua, Apex, Solidity, Groovy, Gradle,
-Vala, D, Crystal, Nix, HCL, SQL, Bash (and shell sessions), PowerShell, R, Julia, OCaml and F#; the
-others are unchanged in rich mode.
+Vala, D, Crystal, Nix, HCL, SQL, Bash (and shell sessions), PowerShell, R, Julia, OCaml, F# and
+Nim; the others are unchanged in rich mode.
 
 JavaScript, TypeScript, JSX and TSX:
 
@@ -499,6 +499,25 @@ call when it is lowercase, a type before a declared name when capitalised (`Stri
 Groovy keywords Prism leaves plain (`return`, `for`, `int`) are never calls. Crystal takes Ruby's
 refiner (Ruby's rows apply) with its types after `:` (`def f(a : Int32) : Bool`), its procs
 (`->(n : Int32) { n }`, not proc types `A -> B` or method pointers `->obj.m`) and its macros.
+
+Nim (Prism has its calls with brackets, `f(x)`, and colours no other names):
+
+| What                                                                                  | Token             | Colour            |
+| ------------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| types: after `:` (parameters, variables, fields, results), `seq[T]`, `is T`, `except` | `class-name`      | `--code-function` |
+| a type section's names (`P*[T] = ref object of B`: `P`, `T`, `B`)                     | `class-name`      | `--code-function` |
+| command calls (`echo x`, `inc i`, `check: …`), a routine's name without `(`           | `function`        | `--code-function` |
+| `obj.field`, `s.add x` (Prism has `obj.f(x)`)                                         | `property-access` | `--code-function` |
+| parameters (routines, lambdas, `do (x: T):`), keyword arguments (`f(key = 1)`)        | `parameter`       | `--code-property` |
+| parameters' uses in their routine's body and its closures                             | `parameter`       | `--code-property` |
+| objects' and tuples' fields (`x*, y: T`, `tuple[a, b: int]`, `Point(x: 1)`)           | `property`        | `--code-property` |
+
+A routine's body is the rest of its header's line after `=` and the lines indented past the
+header (a lambda in brackets: to its bracket's `,` or end); a parameter's use is a name that
+refers to it there, up to a `var`, `let` or `const` of the same name (after its statement), a
+loop's variable or `except … as e` (in their block). A command call is a name before an argument
+on its line (a name, a literal, `[`, or a prefix operator with no space after it: `echo $x`, not
+`a - 1`). Imports, pragmas (`{. … .}`), enum values and concepts' bodies stay plain.
 
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });

@@ -18,6 +18,7 @@ import { javascript, typescript } from "./js";
 import { julia } from "./julia";
 import { kotlin } from "./kotlin";
 import { lua } from "./lua";
+import { nim } from "./nim";
 import { nix } from "./nix";
 import { ocaml } from "./ml";
 import { php } from "./php";
@@ -70,4 +71,5 @@ export const REFINERS: Record<string, Refiner> = {
   groovy,
   solidity,
   vala,
+  nim,
 };
