@@ -200,6 +200,16 @@ export interface CLike {
    * header, its properties' initializers and `init` blocks, not in its functions and lambdas (Kotlin).
    */
   initializerParameters?: boolean;
+  /**
+   * Words that start a case label's guard (`case x if a > b =>`, Swift's `case let x where x > n:`,
+   * Java's and C#'s `case Foo f when f.x > n`): an expression, whose names are uses.
+   */
+  caseGuards?: ReadonlySet<string>;
+  /**
+   * A case pattern's names are expressions (`case n:`, `case ..<n:`, `case .a(n)`) unless the
+   * label binds with `let` or `var`: then they are its variables, hiding parameters (Swift).
+   */
+  expressionPatterns?: boolean;
 }
 
 /** `typeModifiers`' default: keywords in a Kotlin type. */
@@ -483,6 +493,8 @@ function complete(d: CLike): CLike {
     initializerParameters: d.initializerParameters,
     accessorValues: d.accessorValues,
     shortArguments: d.shortArguments,
+    caseGuards: d.caseGuards,
+    expressionPatterns: d.expressionPatterns,
   } satisfies Record<keyof CLike, unknown>;
 }
 
@@ -646,6 +658,10 @@ function classify(
   let guard: Frame | undefined;
   /** The frame whose case pattern has reached its guard (Scala's `case x if a > 0 =>`): an expression. */
   let caseGuard: Frame | undefined;
+  /** The frame of the last case label, its depth in the stack, and whether it binds (`case let`). */
+  let labelFrame: Frame | undefined;
+  let labelDepth = 0;
+  let labelBinds = false;
   /** `initializerParameters`: each class's body (once open) and `fns` where it is, by its id. */
   const classBodies: Array<Frame | undefined> = [undefined];
   const classFns: number[] = [0];
@@ -998,6 +1014,7 @@ function classify(
       f.cond = false;
       f.returns = false;
       if (f.role === Role.Switch) f.label = true;
+      if (caseGuard === f) caseGuard = undefined;
       // (`if (c) a\n else b`: the expression goes on)
       if (uses && !isKeyword(u, "else")) release(f);
     }
@@ -1179,7 +1196,7 @@ function classify(
         indexer || optional ? Role.Params : subscript ? Role.Call : Role.Other,
         close,
       );
-      if (d.patternTypes) fr.label = f.label;
+      if (d.patternTypes && caseGuard !== f) fr.label = f.label;
       stack.push(fr);
       if (indexer) f.decl = 4;
       if (!(f.state === 0 && f.role === Role.Params)) f.start = false;
@@ -1207,6 +1224,19 @@ function classify(
       isWordOf(u, host, d.wordModifiers)
     )
       return; // keeps the start
+    if (
+      f.label &&
+      d.caseGuards !== undefined &&
+      caseGuard !== f &&
+      (prev?.kind === ID || isPunct(prev, ")")) &&
+      u.end - u.offset <= 5 &&
+      isWordOf(u, host, d.caseGuards)
+    ) {
+      // Java's `case Foo f when f.x > n ->`: the guard, an expression
+      caseGuard = f;
+      f.start = false;
+      return;
+    }
     let cls: string | undefined;
     const dotted =
       (isText(prev, ".") && !isText(prev2, ".")) ||
@@ -1496,7 +1526,20 @@ function classify(
         b.param = false;
       return undefined;
     }
-    if (f.label && d.expressionCases !== true && caseGuard !== f) {
+    if (d.expressionPatterns === true) {
+      if (
+        labelBinds &&
+        labelFrame !== undefined &&
+        labelFrame.label &&
+        caseGuard !== labelFrame &&
+        stack[labelDepth - 1] === labelFrame
+      ) {
+        // `case let .a(x)`, `case .a(let x), .b(x)`: the label's variables (to be sure, for the
+        // rest of the parameter's scope); without `let`, `case n:` and `case .a(n)` are uses
+        b.param = false;
+        return undefined;
+      }
+    } else if (f.label && d.expressionCases !== true && caseGuard !== f) {
       // `case int x`, `case var x`: a pattern's variable hides the parameter (to be sure, for the
       // rest of its scope)
       if (
@@ -1621,7 +1664,13 @@ function classify(
     // (Scala's `=>` keyword: a lambda's expression body starts)
     if (uses && k === d.arrow && f.bound >= 0) f.waiting = false;
     const is = bits.get(k) ?? 0;
-    if (d.patternTypes && f.label && k === "if") caseGuard = f;
+    if (f.label && d.caseGuards !== undefined && caseGuard !== f && d.caseGuards.has(k)) {
+      // `case x if …`, `case let x where …`: the guard, an expression
+      caseGuard = f;
+      f.start = false;
+      return;
+    }
+    if (f.label && (k === "let" || k === "var")) labelBinds = true;
     if (d.patternTypes && f.label && k === d.arrow) {
       // Scala's `case x: T =>`: the pattern ends
       if (caseGuard === f) caseGuard = undefined;
@@ -1711,8 +1760,13 @@ function classify(
     if (
       (is & CASE) !== 0 &&
       !(d.patternTypes && (isKeyword(next, "class") || isKeyword(next, "object")))
-    )
+    ) {
       f.label = true;
+      labelFrame = f;
+      labelDepth = stack.length;
+      labelBinds = false;
+      if (caseGuard === f) caseGuard = undefined;
+    }
     if (postfix && (is & HEADING) !== 0) {
       f.type = Type.Heading;
       f.angle = 0;
@@ -1877,8 +1931,8 @@ function classify(
     fr.types = types;
     fr.binds = role === Role.Params && binds && !types;
     fr.classId = classId;
-    // (Scala's `case Some(Foo(x))`: the pattern goes on)
-    if (d.patternTypes) fr.label = f.label;
+    // (Scala's `case Some(Foo(x))`: the pattern goes on; not in its guard)
+    if (d.patternTypes && caseGuard !== f) fr.label = f.label;
     stack.push(fr);
     if (f.role === Role.ClassBody && f.decl < 3 && !types) f.decl = 4;
     if (role === Role.Call) f.state = 1;
@@ -2048,6 +2102,7 @@ function classify(
       f.header = 0;
       f.typeName = false;
       f.label = false;
+      if (caseGuard === f) caseGuard = undefined;
       f.entries = false;
       f.cond = false;
       f.returns = false;
@@ -2066,6 +2121,7 @@ function classify(
       if (f.label && d.splitArrow && isOp(units[i + 1], ">")) {
         // Dart's `case x =>`, `x => …` in a switch expression: the pattern ends
         f.label = false;
+        if (caseGuard === f) caseGuard = undefined;
         return;
       }
       f.returns = false;
@@ -2091,6 +2147,7 @@ function classify(
     }
     if (f.label && (t === ":" || t === "->" || t === "=>")) {
       f.label = false;
+      if (caseGuard === f) caseGuard = undefined;
       return;
     }
     if (

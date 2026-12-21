@@ -8,6 +8,7 @@ import { params, refined, richGrowth, supersetSuite } from "./helpers";
 /** The parity pieces, and what the refiner looks at: declarations, parameters, lambdas, casts. */
 const RICH_PIECES = [
   ...PIECES,
+  "case P p when p.x > n -> ",
   "Foo.class, ",
   "class A {",
   "class a {",
@@ -205,6 +206,10 @@ describe("Java parameter uses", () => {
       "record P(int [x]) { int g() { return x; } }",
     );
     expect(p("switch (k) { case a -> f(a); }")).toBe("switch (k) { case a -> f(a); }");
+    // (a guard is an expression; its pattern's variable hides the parameter)
+    expect(p("void f(int n, int p) { switch (o) { case P p when p.x > n -> n; } }")).toBe(
+      "void f(int [n], int [p]) { switch (o) { case P p when p.x > [n] -> [n]; } }",
+    );
   });
 });
 

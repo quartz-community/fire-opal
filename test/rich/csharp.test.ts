@@ -8,6 +8,7 @@ import { params, refined, richGrowth, supersetSuite } from "./helpers";
 /** The parity pieces, and what the refiner looks at: members, parameters, lambdas, tuples. */
 const RICH_PIECES = [
   ...PIECES,
+  "case int x when x > n:",
   "bool I.P { get; } ",
   "class A {",
   "struct S {",
@@ -220,6 +221,13 @@ describe("C# parameter uses", () => {
     // (an accessor, not a lambda's parameter)
     expect(p("int Q { init => q = value; }")).toBe("int Q { init => q = value; }");
     expect(p("var r = x switch { 1 => a, _ => b };")).toBe("var r = x switch { 1 => a, _ => b };");
+    // (a guard is an expression; its pattern's variable hides the parameter)
+    expect(p("void F(int n, int x) { switch (o) { case int x when x > n: break; } G(x); }")).toBe(
+      "void F(int [n], int [x]) { switch (o) { case int x when x > [n]: break; } G(x); }",
+    );
+    expect(p("int F(int n) => o switch { int i when i > n => n, _ => 0 };")).toBe(
+      "int F(int [n]) => o switch { int i when i > [n] => [n], _ => 0 };",
+    );
   });
 });
 

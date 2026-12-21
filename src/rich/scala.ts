@@ -81,5 +81,6 @@ export const scala = clike({
   infix: true,
   patternTypes: true,
   parameterUses: true,
+  caseGuards: new Set(["if"]),
   classParameters: true,
 });

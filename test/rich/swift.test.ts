@@ -41,6 +41,8 @@ const RICH_PIECES = [
   "guard let y = z else {",
   "for x in xs {",
   "switch e { case .a: break\ndefault: () }",
+  "case let .b(v) where v > n:",
+  "case n, ..<g:",
   " as? T",
   " is T",
   "foo<Int>(",
@@ -191,6 +193,19 @@ describe("Swift parameter uses", () => {
     ).toBe("func f([a]: Int, [b]: E) {\n  let a = [a] + 1\n  use(a)\n  for b in bs { use(b) }\n}");
     expect(p("func f(y: Int) {\n  switch v { case .some(let y): use(y) }\n}")).toBe(
       "func f([y]: Int) {\n  switch v { case .some(let y): use(y) }\n}",
+    );
+    // (`case let` binds every name of its pattern)
+    expect(p("func f(v: Int) {\n  switch e { case let .b(v): use(v) }\n  use(v)\n}")).toBe(
+      "func f([v]: Int) {\n  switch e { case let .b(v): use(v) }\n  use(v)\n}",
+    );
+  });
+  it("case patterns without `let` are expressions; guards are", () => {
+    expect(
+      p(
+        "func f(n: Int, g: Int) {\n  switch e {\n  case n, ..<g: 1\n  case .a(n): 2\n  case let x where x > n: 3\n  case .b where xs[n] == g: 4\n  }\n}",
+      ),
+    ).toBe(
+      "func f([n]: Int, [g]: Int) {\n  switch e {\n  case [n], ..<[g]: 1\n  case .a([n]): 2\n  case let x where x > [n]: 3\n  case .b where xs[[n]] == [g]: 4\n  }\n}",
     );
   });
 });

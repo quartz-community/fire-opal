@@ -107,6 +107,8 @@ export const swift = clike({
   enumCases: true,
   conditionKeywords: new Set(["if", "guard", "while", "for", "switch", "catch"]),
   parameterUses: true,
+  caseGuards: new Set(["where"]),
+  expressionPatterns: true,
   accessorValues: true,
   shortArguments: "short-argument",
 });

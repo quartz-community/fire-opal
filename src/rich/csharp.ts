@@ -99,5 +99,6 @@ export const csharp = clike({
   tuples: true,
   casts: true,
   parameterUses: true,
+  caseGuards: new Set(["when"]),
   classParameters: true,
 });

@@ -8,6 +8,7 @@ import { params, refined, richGrowth, supersetSuite } from "./helpers";
 /** The parity pieces, and what the refiner looks at: definitions, types, lambdas, patterns. */
 const RICH_PIECES = [
   ...PIECES,
+  "case (i, j) if j == (",
   "case class P[T](x: Int, y: T = null)",
   "object O extends A with B {",
   "trait T[+A] {",
@@ -175,6 +176,10 @@ describe("Scala parameter uses", () => {
     );
     expect(p("def h(n: Int) = v match {\n  case 0 if n > 1 => n\n  case _ => 0\n}")).toBe(
       "def h([n]: Int) = v match {\n  case 0 if [n] > 1 => [n]\n  case _ => 0\n}",
+    );
+    // (brackets in a guard are its expression's, not the pattern's)
+    expect(p("def f(n: Int) = v match {\n  case (i, j) if j == (n * 2) => n\n}")).toBe(
+      "def f([n]: Int) = v match {\n  case (i, j) if j == ([n] * 2) => [n]\n}",
     );
     expect(p("class C(a: Int) extends B(a) {\n  def f = a\n}")).toBe(
       "class C([a]: Int) extends B([a]) {\n  def f = [a]\n}",
