@@ -4,6 +4,7 @@ import { c, cpp } from "./c";
 import { csharp } from "./csharp";
 import { dart } from "./dart";
 import type { Refiner } from "./engine";
+import { fsharp } from "./fsharp";
 import { go } from "./go";
 import { java } from "./java";
 import { javascript, typescript } from "./js";
@@ -22,6 +23,7 @@ export const REFINERS: Record<string, Refiner> = {
   cpp,
   csharp,
   dart,
+  fsharp,
   go,
   java,
   javascript,
