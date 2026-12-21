@@ -305,8 +305,8 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
   const boundIn: Array<Set<string> | undefined> = [undefined];
   /** The body the code is in records its bindings. */
   let recording = false;
-  /** Names that an assignment in the statement would bind (recording). */
-  const pending: string[] = [];
+  /** Names (units) that an assignment in the statement would bind (recording). */
+  const pending: number[] = [];
   /** The statement binds every name in it (`global`, `nonlocal`, `case`). */
   let bindAll = false;
   /** `del`: its targets are bound (as an assignment's). */
@@ -323,7 +323,7 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
     set.add(name);
   };
   const flush = (): void => {
-    for (const name of pending) binds(name);
+    for (const at of pending) binds(identifier(units[at]!, host));
     pending.length = 0;
   };
   let comps: Map<number, string[]> | undefined;
@@ -411,8 +411,10 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
         isKeyword(u, "def") ||
         isKeyword(u, "class") ||
         (isKeyword(u, "async") && isKeyword(next, "def"));
+      // the line's column (-2: not needed yet)
+      let col = -2;
       if (line && (bodies.length > 0 || heading)) {
-        const col = i === prompt ? promptColumn(units, i, host) : indent(units, i, host);
+        col = i === prompt ? promptColumn(units, i, host) : indent(units, i, host);
         endBodies(col);
         if (heading && col >= 0) header = { column: col, names: [], cls: isKeyword(u, "class") };
       }
@@ -427,7 +429,8 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
       first = i;
       // the column matters in and for class bodies only
       if (startsLine && (classes.length > 0 || pendingClass >= 0 || isKeyword(u, "class"))) {
-        column = i === prompt ? promptColumn(units, i, host) : indent(units, i, host);
+        column =
+          col !== -2 ? col : i === prompt ? promptColumn(units, i, host) : indent(units, i, host);
         if (column >= 0) {
           while (classes.length && classes[classes.length - 1]!.header >= column) classes.pop();
           if (pendingClass >= 0 && column > pendingClass)
@@ -558,7 +561,7 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
           !isPunct(next, "[")
         ) {
           if (deleting) binds(identifier(u, host));
-          else pending.push(identifier(u, host));
+          else pending.push(i);
         }
       }
       // (a piece of a name Prism split is no name: its class is dropped, its role kept)
