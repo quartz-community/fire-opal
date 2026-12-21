@@ -220,14 +220,14 @@ const language: OracleLanguage = {
   // mostly Prism's)
   thresholds: {
     "type use": 0.99,
-    "type argument": 0.95,
+    "type argument": 0.99,
     "getter or setter": 0.99,
     call: 0.95,
     "member access": 0.95,
     cascade: 0.95,
     "field decl": 0.99,
     "parameter decl": 0.99,
-    "parameter use": 0.98,
+    "parameter use": 0.99,
     "named argument": 0.99,
     "enum constant": 0.95,
     other: 0.99,
