@@ -38,6 +38,8 @@ const options: ts.CompilerOptions = {
   module: ts.ModuleKind.ESNext,
   moduleResolution: ts.ModuleResolutionKind.Bundler,
   jsx: ts.JsxEmit.Preserve,
+  // (JavaScript's oracle, javascript.ts, labels .js and .jsx files with it)
+  allowJs: true,
   strict: true,
   noEmit: true,
   skipLibCheck: true,
@@ -54,7 +56,8 @@ function inType(node: ts.Node): boolean {
   return false;
 }
 
-function labels(fileName: string, code: string): Label[] {
+/** The identifiers of a file (`.ts`, `.tsx`, `.js`, `.jsx`), labelled. */
+export function labels(fileName: string, code: string): Label[] {
   const host: ts.LanguageServiceHost = {
     getScriptFileNames: () => [fileName],
     getScriptVersion: () => "1",
