@@ -7,8 +7,24 @@
 // picks the earliest match.
 // Every rule looks at a bounded stretch of its line; the `<…>` groups' scans are memoized per
 // line, so each character is scanned a bounded number of times: linear.
-import { isSpace } from "../core/chars";
 import type { Emitter } from "./emit";
+
+/** `\s`: WhiteSpace and LineTerminator as ECMAScript defines them. */
+function isSpace(c: number): boolean {
+  if (c <= 0x20) return c === 0x20 || (c >= 0x09 && c <= 0x0d);
+  if (c < 0xa0) return false;
+  return (
+    c === 0xa0 ||
+    c === 0x1680 ||
+    (c >= 0x2000 && c <= 0x200a) ||
+    c === 0x2028 ||
+    c === 0x2029 ||
+    c === 0x202f ||
+    c === 0x205f ||
+    c === 0x3000 ||
+    c === 0xfeff
+  );
+}
 
 const KEYWORDS = new Map<string, string>();
 for (const [words, scope] of [

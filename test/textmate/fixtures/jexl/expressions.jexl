@@ -1,0 +1,9 @@
+user.age >= 18 && user.country in ['NL', 'BE']
+employees[.age > 30 && .department == "R&D"].name|upper
+(price * quantity) // 2 ^ 3 % 7
+order.total|currency('EUR', 2) + ' total'
+{ name: user.name, "full name": user.first + ' ' + user.last, tags: [1, 2.5, .5] }
+items[0].children|length > 0 ? 'has children' : null
+!flag || min(a, b) <= -1 && true
+"multi-line
+string" == 'it\'s'

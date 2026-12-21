@@ -1,0 +1,227 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "arff",
+  "displayName": "ARFF",
+  "scopeName": "source.arff",
+  "comment": "Opal's own grammar for Weka's Attribute-Relation File Format (MIT, Opal contributors): % comments, @relation with its name, @attribute with its name and type (numeric, integer, real, string, date with its format, relational, nominal {…} values), @end, @data with its rows (numbers, quoted and unquoted values, ? for missing values, sparse {index value} rows, {weight}s). Written from the ARFF documentation (https://waikato.github.io/weka-wiki/formats_and_processing/arff_stable/, https://waikato.github.io/weka-wiki/formats_and_processing/arff_developer/) and Opal's Prism-based grammar (src/languages/arff.ts).",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#relation"
+    },
+    {
+      "include": "#attribute"
+    },
+    {
+      "include": "#end"
+    },
+    {
+      "include": "#data"
+    },
+    {
+      "include": "#values"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "match": "(%).*$",
+      "name": "comment.line.percentage.arff",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.arff"
+        }
+      }
+    },
+    "name": {
+      "patterns": [
+        {
+          "include": "#string"
+        },
+        {
+          "match": "[^\\s{},%'\\\"]+",
+          "name": "entity.name.type.relation.arff"
+        }
+      ]
+    },
+    "relation": {
+      "match": "(?i)^[ \\t]*(@relation)\\b[ \\t]*((?:'(?:\\\\.|[^'\\\\])*'|\\\"(?:\\\\.|[^\\\"\\\\])*\\\"|[^\\s%]+))?",
+      "captures": {
+        "1": {
+          "name": "keyword.other.relation.arff"
+        },
+        "2": {
+          "name": "entity.name.type.relation.arff",
+          "patterns": [
+            {
+              "include": "#string"
+            }
+          ]
+        }
+      }
+    },
+    "end": {
+      "match": "(?i)^[ \\t]*(@end)\\b[ \\t]*([^\\s%]+)?",
+      "captures": {
+        "1": {
+          "name": "keyword.other.end.arff"
+        },
+        "2": {
+          "name": "entity.name.type.relation.arff"
+        }
+      }
+    },
+    "attribute": {
+      "begin": "(?i)^[ \\t]*(@attribute)\\b[ \\t]*((?:'(?:\\\\.|[^'\\\\])*'|\\\"(?:\\\\.|[^\\\"\\\\])*\\\"|[^\\s{%]+))?",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.attribute.arff"
+        },
+        "2": {
+          "name": "variable.other.attribute.arff",
+          "patterns": [
+            {
+              "include": "#string"
+            }
+          ]
+        }
+      },
+      "end": "$",
+      "name": "meta.attribute.arff",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "match": "(?i)\\b(numeric|integer|real|string|relational)\\b",
+          "name": "storage.type.arff"
+        },
+        {
+          "match": "(?i)\\b(date)\\b(?:[ \\t]+((?:'(?:\\\\.|[^'\\\\])*'|\\\"(?:\\\\.|[^\\\"\\\\])*\\\"|[^\\s%]+)))?",
+          "captures": {
+            "1": {
+              "name": "storage.type.arff"
+            },
+            "2": {
+              "name": "string.other.date-format.arff",
+              "patterns": [
+                {
+                  "include": "#string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "include": "#nominal"
+        }
+      ]
+    },
+    "nominal": {
+      "begin": "\\{",
+      "end": "\\}|(?=$)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.nominal.begin.arff"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.nominal.end.arff"
+        }
+      },
+      "name": "meta.nominal.arff",
+      "patterns": [
+        {
+          "include": "#string"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.arff"
+        },
+        {
+          "match": "[^\\s,{}'\\\"%]+(?:[ \\t]+[^\\s,{}'\\\"%]+)*",
+          "name": "constant.other.nominal.arff"
+        }
+      ]
+    },
+    "data": {
+      "match": "(?i)^[ \\t]*(@data)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.data.arff"
+        }
+      }
+    },
+    "string": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "end": "\"|(?=$)",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.arff"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.arff"
+            }
+          },
+          "name": "string.quoted.double.arff",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.arff"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "end": "'|(?=$)",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.arff"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.arff"
+            }
+          },
+          "name": "string.quoted.single.arff",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.arff"
+            }
+          ]
+        }
+      ]
+    },
+    "values": {
+      "patterns": [
+        {
+          "include": "#string"
+        },
+        {
+          "match": "(?<![\\w.-])[-+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][-+]?\\d+)?(?![\\w.-])",
+          "name": "constant.numeric.arff"
+        },
+        {
+          "match": "(?<![^\\s,{])\\?(?![^\\s,}])",
+          "name": "constant.language.missing.arff"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.arff"
+        },
+        {
+          "match": "[{}]",
+          "name": "punctuation.section.braces.arff"
+        }
+      ]
+    }
+  }
+}

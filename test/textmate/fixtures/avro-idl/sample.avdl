@@ -1,0 +1,11 @@
+/** A simple protocol. */
+@namespace("org.example")
+protocol Mail {
+  record Message {
+    string to;
+    union { null, string } subject = null;
+    array<long> ids;
+  }
+  enum Priority { LOW, HIGH }
+  string send(Message message) throws Error;
+}

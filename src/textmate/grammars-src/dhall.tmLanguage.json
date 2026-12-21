@@ -1,0 +1,474 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "dhall",
+  "scopeName": "source.dhall",
+  "displayName": "Dhall",
+  "fileTypes": ["dhall"],
+  "comment": "Opal's own Dhall grammar (MIT, Opal contributors), written from the Dhall standard's grammar (https://github.com/dhall-lang/dhall-lang/blob/master/standard/dhall.abnf: keywords, builtins, comments, text literals, numeric and temporal literals, operators, labels, imports) and the Dhall documentation (https://docs.dhall-lang.org/), and Opal's Prism-based grammar (src/languages/dhall.ts). Compiled into src/textmate/grammars/ by scripts/textmate/gen-local.ts.",
+  "patterns": [
+    {
+      "include": "#expression"
+    }
+  ],
+  "repository": {
+    "expression": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#text"
+        },
+        {
+          "include": "#quoted-label"
+        },
+        {
+          "include": "#url"
+        },
+        {
+          "include": "#path"
+        },
+        {
+          "include": "#env"
+        },
+        {
+          "include": "#hash"
+        },
+        {
+          "include": "#lambda"
+        },
+        {
+          "include": "#field"
+        },
+        {
+          "include": "#keyword"
+        },
+        {
+          "include": "#builtin"
+        },
+        {
+          "include": "#temporal"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#type-name"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "comment": {
+      "patterns": [
+        {
+          "match": "(--).*$",
+          "name": "comment.line.double-dash.dhall",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.dhall"
+            }
+          }
+        },
+        {
+          "include": "#block-comment"
+        },
+        {
+          "match": "\\A(#!).*$",
+          "name": "comment.line.shebang.dhall",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.dhall"
+            }
+          }
+        }
+      ]
+    },
+    "block-comment": {
+      "begin": "\\{-",
+      "end": "-\\}",
+      "name": "comment.block.dhall",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.dhall"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.dhall"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#block-comment"
+        }
+      ]
+    },
+    "text": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "end": "\"",
+          "name": "string.quoted.double.dhall",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.dhall"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.dhall"
+            }
+          },
+          "patterns": [
+            {
+              "match": "\\\\(?:[\"$\\\\/bfnrt]|u[0-9A-Fa-f]{4}|u\\{[0-9A-Fa-f]{1,6}\\})",
+              "name": "constant.character.escape.dhall"
+            },
+            {
+              "match": "\\\\.",
+              "name": "invalid.illegal.escape.dhall"
+            },
+            {
+              "begin": "\\$\\{",
+              "end": "\\}",
+              "name": "meta.embedded.interpolation.dhall",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.section.interpolation.begin.dhall"
+                }
+              },
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.section.interpolation.end.dhall"
+                }
+              },
+              "contentName": "source.dhall",
+              "patterns": [
+                {
+                  "include": "#expression"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "begin": "''",
+          "end": "''(?!'|\\$\\{)",
+          "name": "string.quoted.single.block.dhall",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.dhall"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.dhall"
+            }
+          },
+          "patterns": [
+            {
+              "match": "'''|''\\$\\{",
+              "name": "constant.character.escape.dhall"
+            },
+            {
+              "begin": "\\$\\{",
+              "end": "\\}",
+              "name": "meta.embedded.interpolation.dhall",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.section.interpolation.begin.dhall"
+                }
+              },
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.section.interpolation.end.dhall"
+                }
+              },
+              "contentName": "source.dhall",
+              "patterns": [
+                {
+                  "include": "#expression"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "quoted-label": {
+      "match": "(`)[^`]*(`)",
+      "name": "variable.other.quoted.dhall",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.variable.begin.dhall"
+        },
+        "2": {
+          "name": "punctuation.definition.variable.end.dhall"
+        }
+      }
+    },
+    "url": {
+      "match": "\\bhttps?://[\\w.:%!$&'*+;=@~/?-]+",
+      "name": "markup.underline.link.import.dhall"
+    },
+    "path": {
+      "comment": "a local import: ./a, ../a, ~/a, /a",
+      "match": "(?<![\\w)\\]}/\\\\.])(?:\\.\\.?|~)?/(?![/\\\\\\s])[\\w.@%!$&'*+=~:/-]*",
+      "name": "string.unquoted.path.import.dhall"
+    },
+    "env": {
+      "match": "\\b(env)(:)(?:([A-Za-z_]\\w*)|(\")((?:[^\"\\\\]|\\\\.)*)(\"))",
+      "captures": {
+        "1": {
+          "name": "support.function.env.dhall"
+        },
+        "2": {
+          "name": "punctuation.separator.env.dhall"
+        },
+        "3": {
+          "name": "variable.other.env.dhall"
+        },
+        "4": {
+          "name": "punctuation.definition.string.begin.dhall"
+        },
+        "5": {
+          "name": "variable.other.env.dhall"
+        },
+        "6": {
+          "name": "punctuation.definition.string.end.dhall"
+        }
+      }
+    },
+    "hash": {
+      "match": "\\b(sha256)(:)([0-9A-Fa-f]{64})\\b",
+      "captures": {
+        "1": {
+          "name": "support.function.hash.dhall"
+        },
+        "2": {
+          "name": "punctuation.separator.hash.dhall"
+        },
+        "3": {
+          "name": "constant.numeric.hash.dhall"
+        }
+      }
+    },
+    "lambda": {
+      "comment": "the bound variable of λ(x : T) and ∀(x : T)",
+      "match": "(λ|\\\\|∀|(?<![\\w/-])forall(?![\\w/-]))\\s*(\\()\\s*([A-Za-z_][\\w/-]*|`[^`]*`)",
+      "captures": {
+        "1": {
+          "patterns": [
+            {
+              "match": "λ|\\\\",
+              "name": "keyword.operator.lambda.dhall"
+            },
+            {
+              "match": ".+",
+              "name": "keyword.other.forall.dhall"
+            }
+          ]
+        },
+        "2": {
+          "name": "punctuation.section.parens.begin.dhall"
+        },
+        "3": {
+          "name": "variable.parameter.dhall"
+        }
+      }
+    },
+    "field": {
+      "comment": "a record field's label, after { or , and before : or =",
+      "match": "(?<=[{,])\\s*(?!(?<![\\w/-])(?:showConstructor|missing|assert|forall|merge|toMap|using|else|then|with|let|as|if|in)(?![\\w/-]))([A-Za-z_][\\w/-]*)(?=\\s*(?::(?!:)|=(?!=)))",
+      "captures": {
+        "1": {
+          "name": "variable.other.member.dhall"
+        }
+      }
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "match": "(?<![\\w/-])(?:showConstructor|missing|assert|forall|merge|toMap|using|else|then|with|let|as|if|in)(?![\\w/-])|∀",
+          "name": "keyword.other.dhall"
+        },
+        {
+          "match": "(?<![\\w/-])(?:else|then|if)(?![\\w/-])",
+          "name": "keyword.control.conditional.dhall"
+        }
+      ]
+    },
+    "builtin": {
+      "patterns": [
+        {
+          "match": "(?<![\\w/-])(?:Natural/toInteger|Integer/toDouble|Natural/subtract|Integer/negate|Natural/isZero|Integer/clamp|Natural/build|TimeZone/show|Integer/show|List/indexed|List/reverse|Natural/even|Natural/fold|Natural/show|Text/replace|Double/show|List/length|Natural/odd|List/build|Date/show|List/fold|List/head|List/last|Text/show|Time/show)(?![\\w/-])",
+          "name": "support.function.builtin.dhall"
+        },
+        {
+          "match": "(?<![\\w/-])(?:None|Some)(?![\\w/-])",
+          "name": "support.function.builtin.dhall"
+        },
+        {
+          "match": "(?<![\\w/-])(?:False|True)(?![\\w/-])",
+          "name": "constant.language.boolean.dhall"
+        },
+        {
+          "match": "(?<![\\w/-])-?(?:Infinity|NaN)(?![\\w/-])",
+          "name": "constant.numeric.dhall"
+        },
+        {
+          "match": "(?<![\\w/-])(?:Location|Optional|TimeZone|Integer|Natural|Double|Bytes|Bool|Date|Kind|List|Sort|Text|Time|Type)(?![\\w/-])",
+          "name": "support.type.builtin.dhall"
+        }
+      ]
+    },
+    "temporal": {
+      "patterns": [
+        {
+          "match": "\\b\\d{4}-\\d{2}-\\d{2}(?:T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})?)?\\b",
+          "name": "constant.other.date.dhall"
+        },
+        {
+          "match": "\\b\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[+-]\\d{2}:\\d{2})?",
+          "name": "constant.other.time.dhall"
+        }
+      ]
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "\\b(0x)(\")[0-9A-Fa-f]*(\")",
+          "name": "constant.other.bytes.dhall",
+          "captures": {
+            "1": {
+              "name": "storage.type.bytes.dhall"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.dhall"
+            },
+            "3": {
+              "name": "punctuation.definition.string.end.dhall"
+            }
+          }
+        },
+        {
+          "match": "(?<![\\w/-])[+-]?(?:0x[0-9A-Fa-f]+|0b[01]+|\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)\\b",
+          "name": "constant.numeric.dhall"
+        }
+      ]
+    },
+    "type-name": {
+      "match": "(?<![\\w/-])[A-Z][\\w/-]*",
+      "name": "entity.name.type.dhall"
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "->|→",
+          "name": "keyword.operator.arrow.dhall"
+        },
+        {
+          "match": "//\\\\\\\\|⩓",
+          "name": "keyword.operator.combine-types.dhall"
+        },
+        {
+          "match": "/\\\\|∧",
+          "name": "keyword.operator.combine.dhall"
+        },
+        {
+          "match": "//|⫽",
+          "name": "keyword.operator.prefer.dhall"
+        },
+        {
+          "match": "===|≡",
+          "name": "keyword.operator.equivalent.dhall"
+        },
+        {
+          "match": "==|!=",
+          "name": "keyword.operator.comparison.dhall"
+        },
+        {
+          "match": "&&|\\|\\|",
+          "name": "keyword.operator.logical.dhall"
+        },
+        {
+          "match": "\\+\\+|[+*#]",
+          "name": "keyword.operator.arithmetic.dhall"
+        },
+        {
+          "match": "::",
+          "name": "keyword.operator.completion.dhall"
+        },
+        {
+          "match": "λ|\\\\",
+          "name": "keyword.operator.lambda.dhall"
+        },
+        {
+          "match": "\\?",
+          "name": "keyword.operator.fallback.dhall"
+        },
+        {
+          "match": ":",
+          "name": "keyword.operator.type.dhall"
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.dhall"
+        },
+        {
+          "match": "\\|",
+          "name": "punctuation.separator.alternative.dhall"
+        },
+        {
+          "match": "[<>]",
+          "name": "punctuation.definition.union.dhall"
+        },
+        {
+          "match": "@",
+          "name": "keyword.operator.index.dhall"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.dhall"
+        },
+        {
+          "match": "\\.",
+          "name": "punctuation.accessor.dhall"
+        },
+        {
+          "match": "\\(",
+          "name": "punctuation.section.parens.begin.dhall"
+        },
+        {
+          "match": "\\)",
+          "name": "punctuation.section.parens.end.dhall"
+        },
+        {
+          "match": "\\{",
+          "name": "punctuation.section.braces.begin.dhall"
+        },
+        {
+          "match": "\\}",
+          "name": "punctuation.section.braces.end.dhall"
+        },
+        {
+          "match": "\\[",
+          "name": "punctuation.section.brackets.begin.dhall"
+        },
+        {
+          "match": "\\]",
+          "name": "punctuation.section.brackets.end.dhall"
+        }
+      ]
+    }
+  }
+}

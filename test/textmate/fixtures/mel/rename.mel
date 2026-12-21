@@ -1,0 +1,41 @@
+// Renames the selected transforms and keys their visibility.
+// Test text written for Opal (MIT).
+global proc string[] renameSelected(string $prefix, int $start)
+{
+    string $sel[] = `ls -selection -type transform`;
+    string $result[];
+    int $i = $start;
+    for ($node in $sel) {
+        string $name = $prefix + "_" + $i;
+        $result[size($result)] = `rename $node $name`;
+        $i++;
+    }
+    return $result;
+}
+
+/* A vector and some math */
+proc float lengthOf(vector $v)
+{
+    return sqrt($v.x * $v.x + $v.y * $v.y + $v.z * $v.z);
+}
+
+vector $up = <<0, 1.0, 0>>;
+float $len = lengthOf($up);
+if ($len >= 0.5 && $len != 2) {
+    print("length: " + $len + "\n");
+} else {
+    warning "unexpected length";
+}
+
+currentUnit -time ntsc;
+setAttr -type "string" persp.notes "camera \"main\"";
+setKeyframe -attribute "visibility" -value 0 -time 12;
+int $flags = 0x1F;
+switch ($flags) {
+    case 31:
+        select -clear;
+        break;
+    default:
+        polyCube -w 2 -h 1.5e1 -name "box";
+}
+while (true) { if (`getAttr persp.tx` > 10) break; }

@@ -1,0 +1,371 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Arturo",
+  "patterns": [
+    {
+      "include": "#shebang"
+    },
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#builtins1"
+    },
+    {
+      "include": "#builtins2"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#chars"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#safe_strings"
+    },
+    {
+      "include": "#smart_strings"
+    },
+    {
+      "include": "#code_css"
+    },
+    {
+      "include": "#code_html"
+    },
+    {
+      "include": "#code_md"
+    },
+    {
+      "include": "#code_js"
+    },
+    {
+      "include": "#code_sql"
+    },
+    {
+      "include": "#code_sh"
+    },
+    {
+      "include": "#curly_regex"
+    },
+    {
+      "include": "#curly_string"
+    },
+    {
+      "include": "#string_block"
+    },
+    {
+      "include": "#sugar"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#literals"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#attributes"
+    },
+    {
+      "include": "#labels"
+    }
+  ],
+  "repository": {
+    "shebang": {
+      "name": "comment.line.shebang.art",
+      "match": "\\A(#!).*(?=$)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.art"
+        }
+      }
+    },
+    "comments": {
+      "name": "comment.line.art",
+      "begin": ";",
+      "end": "$"
+    },
+    "builtins1": {
+      "patterns": [
+        {
+          "name": "support.function.art",
+          "match": "(?<!['\\\\])\\b(absolute|acceleration|action|all|and|angle|angularVelocity|any|area|areaDensity|ascii|attr|attribute|attributeLabel|between|binary|block|bytecode|capacitance|char|charge|color|complex|conductance|conforms|contains|currency|current|currentDensity|database|dataTransferRate|date|defined|density|dictionary|directory|disjoint|elastance|electricField|electricityPrice|empty|energy|entropy|equal|error|errorKind|even|every|exists|failed|false|file|finished|floating|force|frequency|friday|function|future|greater|greaterOrEqual|heatFlux|hidden|illuminance|in|inductance|infinite|information|inline|integer|intersect|is|jerk|key|kinematicViscosity|label|leap|length|less|lessOrEqual|literal|logical|lower|luminosity|luminousFlux|magneticFieldStrength|magneticFlux|magneticFluxDensity|mass|massFlowRate|match|method|molarConcentration|moleFlowRate|momentofInertia|momentum|monday|nand|negative|nor|not|notEqual|null|numeric|object|odd|one|or|past|path|pathLabel|pathLiteral|permeability|permittivity|pointer|positive|potential|power|prefix|pressure|prime|quantity|radiation|radiationExposure|range|rational|regex|resistance|resistivity|salary|same|saturday|send|set|snap|socket|solidAngle|some|sorted|specificVolume|speed|standalone|store|string|subset|substance|suffix|sunday|superset|superuser|surfaceTension|symbol|symbolLiteral|symlink|temperature|thermalConductivity|thermalInsulance|throws|thursday|time|today|true|tuesday|type|unit|unitless|upper|version|viscosity|volume|volumetricFlow|waveNumber|wednesday|whitespace|word|xnor|xor|zero)\\?(?!:)"
+        }
+      ]
+    },
+    "builtins2": {
+      "patterns": [
+        {
+          "name": "support.function.art",
+          "match": "(?<!['\\\\])\\b(abs|absolute|accept|acos|acosh|acsec|acsech|actan|actanh|add|after|alert|alias|allocate|alphabet|and|angle|append|arg|args|arity|arrange|array|asec|asech|asin|asinh|atan|atan2|atanh|attr|attrs|average|before|benchmark|blend|break|browse|call|callback|cancel|capitalize|case|cd|ceil|channel|chop|chunk|clamp|clear|clip|cluster|coalesce|collect|color|combine|compare|compress|config|conj|connect|constructor|continue|convert|copy|cos|cosh|couple|crc|csec|csech|ctan|ctanh|cursor|darken|dec|decode|decompress|decouple|decrypt|define|delete|denominator|desaturate|deviation|dialog|dictionary|difference|digest|digits|discard|disconnect|div|divmod|do|download|drop|dup|emit|empty|encode|encrypt|ensure|enumerate|env|escape|eval|event|execute|exit|exp|export|express|extend|extract|factorial|factors|fdiv|filter|first|flatten|floor|fold|foreign|function|gamma|gather|gcd|get|goto|grayscale|hash|hypot|if|import|in|inc|indent|index|info|input|insert|inspect|intersection|invert|is|jaro|join|keys|kurtosis|last|lcm|let|levenshtein|lighten|list|listen|ln|log|loop|lower|mail|map|match|max|maximum|median|method|methods|min|minimum|mod|module|move|mul|nand|neg|new|nor|normalize|not|now|numerator|off|on|or|outdent|pad|palette|panic|parse|path|pause|permissions|permutate|plug|pop|popup|pow|powerset|powmod|prepend|print|prints|process|product|property|query|random|range|read|receive|reciprocal|relative|release|remove|rename|render|repeat|replace|request|return|reverse|rotate|round|sample|saturate|scalar|script|sec|sech|select|send|serve|set|shl|shr|shuffle|sign|sin|sinh|size|skewness|slice|sort|sortable|specify|spin|split|sqrt|squeeze|stack|store|strip|sub|sum|switch|symbols|symlink|sys|take|tally|tan|tanh|terminal|terminate|throw|timestamp|to|transaction|translate|truncate|try|type|unclip|unescape|union|unique|units|unless|unplug|unset|unstack|until|unzip|upper|using|values|var|variance|volume|wait|webview|when|while|with|wordwrap|write|xnor|xor|zip)\\b(?!:)"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.art",
+          "match": "(?<!['\\\\])\\b(alphaParticleMass|angstromStar|any|arithmeticError|assertionError|atomicMass|avogadroConstant|bohrRadius|boltzmannConstant|classicalElectronRadius|conductanceQuantum|conversionError|databaseError|deuteronMass|electronCharge|electronMass|electronMassEnergy|epsilon|false|gravitationalConstant|hartreeEnergy|helionMass|impedanceOfVacuum|indexError|infinite|inverseConductanceQuantum|josephsonConstant|libraryError|magneticFluxQuantum|maybe|molarGasConstant|muonMass|nameError|networkError|neutronMass|null|packageError|parseError|pi|planckConstant|planckLength|planckMass|planckTemperature|planckTime|protonMass|protonMassEnergy|reducedPlanckConstant|runtimeError|rydbergConstant|speedOfLight|standardGasVolume|standardPressure|standardTemperature|syntaxError|systemError|tau|tauMass|thomsonCrossSection|tritonMass|true|typeError|uiError|vacuumPermeability|vacuumPermittivity|valueError|vmError|vonKlitzingConstant|window)\\b(?!:)"
+        }
+      ]
+    },
+    "chars": {
+      "patterns": [
+        {
+          "name": "constant.character.art",
+          "match": "'(?:(\\\\(?:x[0-9A-Fa-f]{1,2}|.))|[^'\\\\])'",
+          "captures": {
+            "1": {
+              "name": "constant.character.escape.art"
+            }
+          }
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.art",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.art",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "safe_strings": {
+      "name": "string.quoted.other.art",
+      "begin": "««",
+      "end": "»»"
+    },
+    "smart_strings": {
+      "begin": "(«)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.art"
+        }
+      },
+      "patterns": [
+        {
+          "name": "string.unquoted.art",
+          "match": "."
+        }
+      ],
+      "end": "$"
+    },
+    "code_css": {
+      "begin": "\\{!css:?",
+      "end": ":?\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.art"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.art"
+        }
+      },
+      "name": "meta.embedded.block.css",
+      "patterns": [
+        {
+          "include": "source.css"
+        }
+      ]
+    },
+    "code_html": {
+      "begin": "\\{!html:?",
+      "end": ":?\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.art"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.art"
+        }
+      },
+      "name": "meta.embedded.block.html",
+      "patterns": [
+        {
+          "include": "text.html.derivative"
+        }
+      ]
+    },
+    "code_md": {
+      "begin": "\\{!md:?",
+      "end": ":?\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.art"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.art"
+        }
+      },
+      "name": "meta.embedded.block.markdown",
+      "patterns": [
+        {
+          "include": "text.html.markdown"
+        }
+      ]
+    },
+    "code_js": {
+      "begin": "\\{!js:?",
+      "end": ":?\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.art"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.art"
+        }
+      },
+      "name": "meta.embedded.block.js",
+      "patterns": [
+        {
+          "include": "source.js"
+        }
+      ]
+    },
+    "code_sql": {
+      "begin": "\\{!sql:?",
+      "end": ":?\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.art"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.art"
+        }
+      },
+      "name": "meta.embedded.block.sql",
+      "patterns": [
+        {
+          "include": "source.sql"
+        }
+      ]
+    },
+    "code_sh": {
+      "begin": "\\{!sh:?",
+      "end": ":?\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.art"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.art"
+        }
+      },
+      "name": "meta.embedded.block.shell",
+      "patterns": [
+        {
+          "include": "source.shell"
+        }
+      ]
+    },
+    "curly_regex": {
+      "begin": "\\{/",
+      "end": "/\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.art"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.art"
+        }
+      },
+      "name": "string.regexp.art"
+    },
+    "curly_string": {
+      "begin": "\\{:?",
+      "end": ":?\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.art"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.art"
+        }
+      },
+      "name": "string.quoted.other.art"
+    },
+    "string_block": {
+      "begin": "(\\-{3,})",
+      "end": "}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.art"
+        }
+      },
+      "name": "string.unquoted.art"
+    },
+    "sugar": {
+      "patterns": [
+        {
+          "name": "keyword.control.art",
+          "match": "(->|=>|\\||\\:\\:|!|[\\-]{3,})"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.art",
+          "match": "<\\:|\\-\\:|ø|∞|@|#|\\+|<=>|=>>|<->|-->|<-->|==>|<==>|<\\||\\|\\-|\\|=|\\||\\*|\\$|\\-|\\%|\\/|[\\.]{2,}|&|!!|<:|>:|\\./|\\^|~|=|<|>|\\\\|(?<!\\w)\\?"
+        }
+      ]
+    },
+    "literals": {
+      "patterns": [
+        {
+          "name": "constant.other.symbol.art",
+          "match": "'([\\w\\_]+\\b\\??:?)"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "entity.name.type.art",
+          "match": ":([\\w\\_]+)"
+        }
+      ]
+    },
+    "attributes": {
+      "patterns": [
+        {
+          "name": "entity.other.attribute-name.art",
+          "match": "\\.([\\w\\_]+\\b\\??:?)"
+        }
+      ]
+    },
+    "labels": {
+      "patterns": [
+        {
+          "name": "variable.parameter.art",
+          "match": "([\\w\\_]+\\b\\??:)"
+        }
+      ]
+    }
+  },
+  "scopeName": "source.arturo"
+}

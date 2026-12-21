@@ -1,0 +1,10 @@
+@startuml
+' a comment
+actor User
+participant "Web Server" as WS
+User -> WS : GET /index.html
+activate WS
+WS --> User : 200 OK
+note right of WS: cached
+deactivate WS
+@enduml

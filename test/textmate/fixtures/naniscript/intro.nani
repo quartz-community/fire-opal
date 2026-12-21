@@ -1,0 +1,18 @@
+; Test text written for Opal (MIT): a short scene.
+# Start
+@back Snow
+@char Kohaku.Happy pos:0.25,-0.75 look:right
+@bgm Sanctuary loop:true volume:0.5
+Kohaku: Hello there![wait 1] It's {name}, isn't it?
+@set score=score+1;met=true
+@if score>3
+    Kohaku.Surprised: That's \{not\} what I expected. [shake Kohaku count:2]
+@else
+    The wind blows across the field.
+@endif
+@choice "Go left" goto:.Left
+@choice "Ask about {Random(\"a\", \"b\")}" set:asked=true
+@goto .Ending if:"{score} > 2"
+# Left
+@print "You went left." author:Narrator
+@stop

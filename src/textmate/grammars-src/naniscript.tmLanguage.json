@@ -1,0 +1,284 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "naniscript",
+  "displayName": "Naninovel Script",
+  "scopeName": "source.naniscript",
+  "aliases": ["nani"],
+  "comment": "Opal's own grammar for Naninovel's scenario scripts (MIT, Opal contributors): ; comment lines, # label lines, > define lines, @command lines with their command name, nameless and named parameters (name:value) and their values (numbers, booleans, quoted strings, lists, {expressions}), generic text lines with an author prefix (Author.Appearance: ), [inline commands], {expressions} and escapes; expressions hold numbers, strings, operators, function calls and variables. Prose stays unscoped. Written from the Naninovel documentation (https://naninovel.com/guide/naninovel-scripts, https://naninovel.com/guide/script-expressions, https://naninovel.com/api/) and Opal's Prism-based grammar (src/languages/naniscript.ts).",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#label"
+    },
+    {
+      "include": "#define"
+    },
+    {
+      "include": "#command"
+    },
+    {
+      "include": "#generic-text"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "match": "^[ \\t]*(;).*$",
+      "name": "comment.line.semicolon.naniscript",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.naniscript"
+        }
+      }
+    },
+    "label": {
+      "match": "^[ \\t]*(#)[ \\t]*(\\w+)[ \\t]*$",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.label.naniscript"
+        },
+        "2": {
+          "name": "entity.name.label.naniscript"
+        }
+      }
+    },
+    "define": {
+      "match": "^(>)(\\w+)?(?:[ \\t]+(\\S.*))?$",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.define.naniscript"
+        },
+        "2": {
+          "name": "entity.name.constant.define.naniscript"
+        },
+        "3": {
+          "name": "string.unquoted.define-value.naniscript"
+        }
+      }
+    },
+    "command": {
+      "begin": "^[ \\t]*(@)(\\w+)?",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.command.naniscript"
+        },
+        "2": {
+          "name": "entity.name.function.command.naniscript"
+        }
+      },
+      "end": "$",
+      "name": "meta.command.naniscript",
+      "patterns": [
+        {
+          "match": "(?<=\\s)([\\w.]+)(:)",
+          "captures": {
+            "1": {
+              "name": "variable.parameter.naniscript"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.naniscript"
+            }
+          }
+        },
+        {
+          "include": "#quoted"
+        },
+        {
+          "include": "#expression"
+        },
+        {
+          "match": "(?<![^\\s:,])-?(?:\\d+\\.?\\d*|\\.\\d+)(?=[\\s,\\]]|$)",
+          "name": "constant.numeric.naniscript"
+        },
+        {
+          "match": "(?<![^\\s:,])(?:true|false)(?=[\\s,\\]]|$)",
+          "name": "constant.language.boolean.naniscript"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.list.naniscript"
+        },
+        {
+          "match": "(?:\\\\.|[^\\s,{}\\[\\]\\\"\\\\])+",
+          "name": "string.unquoted.value.naniscript"
+        }
+      ]
+    },
+    "inline-command": {
+      "begin": "(\\[)[ \\t]*(\\w+)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.inline-command.begin.naniscript"
+        },
+        "2": {
+          "name": "entity.name.function.command.naniscript"
+        }
+      },
+      "end": "\\]|(?=$)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.inline-command.end.naniscript"
+        }
+      },
+      "name": "meta.inline-command.naniscript",
+      "patterns": [
+        {
+          "match": "(?<=\\s)([\\w.]+)(:)",
+          "captures": {
+            "1": {
+              "name": "variable.parameter.naniscript"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.naniscript"
+            }
+          }
+        },
+        {
+          "include": "#quoted"
+        },
+        {
+          "include": "#expression"
+        },
+        {
+          "match": "(?<![^\\s:,])-?(?:\\d+\\.?\\d*|\\.\\d+)(?=[\\s,\\]]|$)",
+          "name": "constant.numeric.naniscript"
+        },
+        {
+          "match": "(?<![^\\s:,])(?:true|false)(?=[\\s,\\]]|$)",
+          "name": "constant.language.boolean.naniscript"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.list.naniscript"
+        },
+        {
+          "match": "(?:\\\\.|[^\\s,{}\\[\\]\\\"\\\\])+",
+          "name": "string.unquoted.value.naniscript"
+        }
+      ]
+    },
+    "generic-text": {
+      "begin": "^[ \\t]*(?=[^#@>;\\s])(?:([\\w.]+)(?:(\\.)(\\w+))?(:)[ \\t])?",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.name.tag.author.naniscript"
+        },
+        "4": {
+          "name": "punctuation.separator.author.naniscript"
+        }
+      },
+      "end": "$",
+      "name": "meta.generic-text.naniscript",
+      "patterns": [
+        {
+          "match": "\\\\[{}\\[\\]\\\"\\\\]",
+          "name": "constant.character.escape.naniscript"
+        },
+        {
+          "include": "#expression"
+        },
+        {
+          "include": "#inline-command"
+        }
+      ]
+    },
+    "quoted": {
+      "begin": "\"",
+      "end": "\"|(?=$)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.naniscript"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.naniscript"
+        }
+      },
+      "name": "string.quoted.double.naniscript",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.naniscript"
+        },
+        {
+          "begin": "\\{",
+          "end": "\\}|(?=$)",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.interpolation.begin.naniscript"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.interpolation.end.naniscript"
+            }
+          },
+          "name": "meta.interpolation.expression.naniscript",
+          "patterns": [
+            {
+              "include": "#expression-body"
+            }
+          ]
+        }
+      ]
+    },
+    "expression": {
+      "begin": "\\{",
+      "end": "\\}|(?=$)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.interpolation.begin.naniscript"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.interpolation.end.naniscript"
+        }
+      },
+      "name": "meta.interpolation.expression.naniscript",
+      "patterns": [
+        {
+          "include": "#expression-body"
+        }
+      ]
+    },
+    "expression-body": {
+      "patterns": [
+        {
+          "match": "\\\\\"(?:[^\\\\\"]|\\\\(?!\"))*\\\\\"",
+          "name": "string.quoted.double.escaped.naniscript"
+        },
+        {
+          "match": "\"(?:\\\\.|[^\"\\\\])*\"",
+          "name": "string.quoted.double.naniscript"
+        },
+        {
+          "match": "\\b\\d+(?:\\.\\d+)?\\b|(?<!\\w)\\.\\d+\\b",
+          "name": "constant.numeric.naniscript"
+        },
+        {
+          "match": "\\b(?:true|false)\\b",
+          "name": "constant.language.boolean.naniscript"
+        },
+        {
+          "match": "\\b[A-Za-z_]\\w*(?=\\s*\\()",
+          "name": "support.function.naniscript"
+        },
+        {
+          "match": "\\b[A-Za-z_]\\w*\\b",
+          "name": "variable.other.naniscript"
+        },
+        {
+          "match": "==|!=|<=|>=|&&|\\|\\||[-+*/%<>!=?:^]",
+          "name": "keyword.operator.naniscript"
+        },
+        {
+          "match": "[(),]",
+          "name": "punctuation.separator.naniscript"
+        }
+      ]
+    }
+  }
+}

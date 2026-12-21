@@ -1,0 +1,216 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "uri",
+  "displayName": "URI",
+  "aliases": ["url"],
+  "scopeName": "text.uri",
+  "comment": "Opal's own URI grammar (MIT, Opal contributors), one URI reference per line by RFC 3986's generic syntax: scheme, authority (user info, host as a registered name, IPv4 address or IP literal, port), path, query (key=value pairs), fragment, percent-encoding. Written from RFC 3986 (https://www.rfc-editor.org/rfc/rfc3986, sections 3 and 4) and Opal's Prism-based grammar (src/languages/uri.ts).",
+  "patterns": [
+    {
+      "include": "#scheme"
+    },
+    {
+      "include": "#authority"
+    },
+    {
+      "include": "#query"
+    },
+    {
+      "include": "#fragment"
+    },
+    {
+      "include": "#path"
+    }
+  ],
+  "repository": {
+    "scheme": {
+      "match": "^[ \\t]*([A-Za-z][A-Za-z0-9+.\\-]*)(:)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.scheme.uri"
+        },
+        "2": {
+          "name": "punctuation.separator.scheme.uri"
+        }
+      }
+    },
+    "authority": {
+      "match": "(?:(?<=:)|^[ \\t]*)(//)(?:([\\w\\-.~!$&'()*+,;=%:]*)(@))?(?:(\\[)([0-9A-Fa-f:.]{2,48}|v[0-9A-Fa-f]+\\.[\\w\\-.~!$&'()*+,;=:]+)(\\])|((?:(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d))(?![\\w\\-.~!$&'()*+,;=%])|([\\w\\-.~!$&'()*+,;=%]*))(?:(:)(\\d*))?",
+      "name": "meta.authority.uri",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.authority.uri"
+        },
+        "2": {
+          "name": "variable.other.user-info.uri",
+          "patterns": [
+            {
+              "match": "(%)[0-9A-Fa-f]{2}",
+              "name": "constant.character.escape.percent-encoded.uri",
+              "captures": {
+                "1": {
+                  "name": "punctuation.definition.escape.uri"
+                }
+              }
+            },
+            {
+              "match": ":",
+              "name": "punctuation.separator.password.uri"
+            }
+          ]
+        },
+        "3": {
+          "name": "punctuation.separator.user-info.uri"
+        },
+        "4": {
+          "name": "punctuation.definition.ip-literal.begin.uri"
+        },
+        "5": {
+          "name": "constant.numeric.ip-address.ipv6.uri"
+        },
+        "6": {
+          "name": "punctuation.definition.ip-literal.end.uri"
+        },
+        "7": {
+          "name": "constant.numeric.ip-address.ipv4.uri"
+        },
+        "8": {
+          "name": "entity.name.host.uri",
+          "patterns": [
+            {
+              "match": "(%)[0-9A-Fa-f]{2}",
+              "name": "constant.character.escape.percent-encoded.uri",
+              "captures": {
+                "1": {
+                  "name": "punctuation.definition.escape.uri"
+                }
+              }
+            }
+          ]
+        },
+        "9": {
+          "name": "punctuation.separator.port.uri"
+        },
+        "10": {
+          "name": "constant.numeric.port.uri"
+        }
+      }
+    },
+    "path": {
+      "match": "[\\w\\-.~!$&'()*+,;=%:@/]+",
+      "name": "string.unquoted.path.uri",
+      "captures": {
+        "0": {
+          "patterns": [
+            {
+              "match": "(%)[0-9A-Fa-f]{2}",
+              "name": "constant.character.escape.percent-encoded.uri",
+              "captures": {
+                "1": {
+                  "name": "punctuation.definition.escape.uri"
+                }
+              }
+            },
+            {
+              "match": "/",
+              "name": "punctuation.separator.path.uri"
+            }
+          ]
+        }
+      }
+    },
+    "query": {
+      "begin": "\\?",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.query.uri"
+        }
+      },
+      "end": "(?=[#\\s])|$",
+      "name": "meta.query.uri",
+      "patterns": [
+        {
+          "match": "[&;]",
+          "name": "punctuation.separator.pair.uri"
+        },
+        {
+          "match": "([^=&;#\\s]*)(=)([^&;#\\s]*)",
+          "captures": {
+            "1": {
+              "name": "variable.parameter.key.uri",
+              "patterns": [
+                {
+                  "match": "(%)[0-9A-Fa-f]{2}",
+                  "name": "constant.character.escape.percent-encoded.uri",
+                  "captures": {
+                    "1": {
+                      "name": "punctuation.definition.escape.uri"
+                    }
+                  }
+                }
+              ]
+            },
+            "2": {
+              "name": "keyword.operator.assignment.uri"
+            },
+            "3": {
+              "name": "string.unquoted.value.uri",
+              "patterns": [
+                {
+                  "match": "(%)[0-9A-Fa-f]{2}",
+                  "name": "constant.character.escape.percent-encoded.uri",
+                  "captures": {
+                    "1": {
+                      "name": "punctuation.definition.escape.uri"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "[^=&;#\\s]+",
+          "name": "variable.parameter.key.uri",
+          "captures": {
+            "0": {
+              "patterns": [
+                {
+                  "match": "(%)[0-9A-Fa-f]{2}",
+                  "name": "constant.character.escape.percent-encoded.uri",
+                  "captures": {
+                    "1": {
+                      "name": "punctuation.definition.escape.uri"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "fragment": {
+      "match": "(#)([\\w\\-.~!$&'()*+,;=%:@/?]*)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.fragment.uri"
+        },
+        "2": {
+          "name": "entity.name.section.fragment.uri",
+          "patterns": [
+            {
+              "match": "(%)[0-9A-Fa-f]{2}",
+              "name": "constant.character.escape.percent-encoded.uri",
+              "captures": {
+                "1": {
+                  "name": "punctuation.definition.escape.uri"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

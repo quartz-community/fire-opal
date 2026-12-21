@@ -1,0 +1,9 @@
+# word count
+procedure main()
+    local line, count
+    count := 0
+    while line := read() do {
+        count +:= 1
+        write("line ", count, ": ", line)
+    }
+end

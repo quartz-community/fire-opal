@@ -1,0 +1,5 @@
+{count, plural,
+  =0 {No messages for {name}}
+  one {# message}
+  other {# messages from {sender, select, female {her} male {him} other {them}}}
+}

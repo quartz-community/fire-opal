@@ -3,11 +3,11 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadLanguages, scopeTokenizerFor } from "../../src/index";
-import { corpus } from "../parity/corpus";
-import { randomText, rng } from "../parity/fuzz";
-import { PIECES as CSHARP } from "../parity/csharp-pieces";
-import { PIECES as JAVA } from "../parity/java-pieces";
-import { PIECES as KOTLIN } from "../parity/kotlin-pieces";
+import { corpus } from "../inputs/corpus";
+import { randomText, rng } from "../inputs/fuzz";
+import { PIECES as CSHARP } from "../inputs/csharp-pieces";
+import { PIECES as JAVA } from "../inputs/java-pieces";
+import { PIECES as KOTLIN } from "../inputs/kotlin-pieces";
 
 await loadLanguages([
   "javascript",

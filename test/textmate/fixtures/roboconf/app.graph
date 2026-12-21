@@ -1,0 +1,32 @@
+# Test text written for Opal (MIT): a Roboconf graph.
+import common.graph;
+
+facet deployable {
+	installer: puppet;
+}
+
+VM {
+	installer: target;
+	children: Tomcat, MySQL;
+}
+
+Tomcat {
+	extends: deployable;
+	exports: ip, portAJP = 8009, admin-user = tomcat;
+	imports: MySQL.port, MySQL.ip (optional), lb.*;
+	data.ec2.elastic.ip: 10.0.0.1;
+}
+
+MySQL {
+	installer: script;
+	exports: ip, port = 3306;
+}
+
+instance of VM {
+	name: vm-1;
+	instance of Tomcat {
+		name: tomcat-1;
+		portAJP: 8010;
+	}
+}
+external Lb;

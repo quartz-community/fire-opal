@@ -1,0 +1,215 @@
+{
+  "name": "Backus-Naur Form",
+  "scopeName": "source.bnf",
+  "fileTypes": ["bnf"],
+  "patterns": [
+    {
+      "include": "#main"
+    }
+  ],
+  "firstLineMatch": "(?x)\n\n# Emacs modeline\n-\\*-(?i:[ \\t]*(?=[^:;\\s]+[ \\t]*-\\*-)|(?:.*?[ \\t;]|(?<=-\\*-))[ \\t]*mode[ \\t]*:[ \\t]*)\n\t(?i:bnf)\n(?=[ \\t;]|(?<![-*])-\\*-).*?-\\*-\n\n|\n\t\n# Vim modeline\n(?:(?:^|[ \\t])(?:vi|Vi(?=m))(?:m[<=>]?[0-9]+|m)?|[ \\t]ex)(?=:(?=[ \\t]*set?[ \\t][^\\r\\n:]+:)|:(?![ \\t]*set?[ \\t]))\n(?:(?:[ \\t]*:[ \\t]*|[ \\t])\\w*(?:[ \\t]*=(?:[^\\\\\\s]|\\\\.)*)?)*[ \\t:]\n(?:filetype|ft|syntax)[ \\t]*=\n\t(?i:bnf)\n(?=$|\\s|:)",
+  "repository": {
+    "main": {
+      "patterns": [
+        {
+          "include": "#rule"
+        },
+        {
+          "include": "#comment"
+        }
+      ]
+    },
+    "comment": {
+      "name": "comment.line.semicolon.bnf",
+      "begin": ";",
+      "end": "$",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.bnf"
+        }
+      }
+    },
+    "rule": {
+      "name": "meta.rule.bnf",
+      "begin": "^\\s*(?=<)",
+      "end": "(?!\\G)(?=^\\s*<)",
+      "patterns": [
+        {
+          "name": "meta.lhs.bnf",
+          "begin": "\\G<",
+          "end": ">|(?=^\\s*<)",
+          "contentName": "entity.name.rule.identifier.bnf",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.angle.bracket.begin.bnf"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.angle.bracket.end.bnf"
+            }
+          }
+        },
+        {
+          "name": "meta.rhs.bnf",
+          "begin": "::=",
+          "end": "(?=^\\s*<)",
+          "beginCaptures": {
+            "0": {
+              "name": "keyword.operator.assignment.bnf"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#rhs"
+            }
+          ]
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.logical.or.alternation.pipe.bnf",
+          "match": "\\|"
+        },
+        {
+          "name": "keyword.operator.logical.repetition.asterisk.star.bnf",
+          "match": "\\*"
+        },
+        {
+          "name": "keyword.operator.logical.repetition.question-mark.bnf",
+          "match": "\\?"
+        },
+        {
+          "name": "keyword.operator.logical.repetition.plus.bnf",
+          "match": "\\+"
+        }
+      ]
+    },
+    "rhs": {
+      "patterns": [
+        {
+          "include": "#operators"
+        },
+        {
+          "name": "meta.optional.bnf",
+          "begin": "\\[",
+          "end": "\\]",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.square.bracket.begin.bnf"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.square.bracket.end.bnf"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#rhs"
+            }
+          ]
+        },
+        {
+          "name": "meta.repetition.bnf",
+          "begin": "{",
+          "end": "}",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.curly.bracket.begin.bnf"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.curly.bracket.end.bnf"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#rhs"
+            }
+          ]
+        },
+        {
+          "name": "meta.group.bnf",
+          "begin": "\\(",
+          "end": "\\)",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.round.bracket.begin.bnf"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.round.bracket.end.bnf"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#rhs"
+            }
+          ]
+        },
+        {
+          "name": "meta.lhs.bnf",
+          "begin": "<",
+          "end": ">|(?=$)",
+          "contentName": "constant.language.term.bnf",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.angle.bracket.begin.bnf"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.angle.bracket.end.bnf"
+            }
+          }
+        },
+        {
+          "name": "string.quoted.double.bnf",
+          "begin": "\"",
+          "end": "\"",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.bnf"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.bnf"
+            }
+          }
+        },
+        {
+          "name": "string.quoted.single.bnf",
+          "begin": "'",
+          "end": "'",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.bnf"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.bnf"
+            }
+          }
+        },
+        {
+          "include": "#comment"
+        },
+        {
+          "name": "comment.ignored.empty-rule.bnf",
+          "match": "ε"
+        },
+        {
+          "name": "string.unquoted.bareword.unknown-symbol.bnf",
+          "match": "[^\\s|*+\\[\\]{}()<>\"';]+"
+        }
+      ]
+    }
+  }
+}

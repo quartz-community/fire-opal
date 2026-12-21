@@ -1,0 +1,8 @@
+# application config
+parameters:
+    debug: true
+    port: 8080
+    name: "My App"
+services:
+    - App\Model\UserRepository
+    database: Nette\Database\Connection(%dsn%, user: root)

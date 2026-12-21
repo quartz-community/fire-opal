@@ -1,0 +1,31 @@
+/**
+ * A cache of computed values, keyed by {@code K}. Entries expire after
+ * {@link #expiry() the expiry time}; see {@linkplain java.util.Map#get(Object) Map.get}.
+ *
+ * <p>Usage:
+ * <pre>{@code
+ * Cache<String, Integer> cache = new Cache<>(Duration.ofMinutes(5));
+ * int n = cache.get("key", k -> k.length());
+ * }</pre>
+ *
+ * <p>Values are compared with <code>equals(Object)</code> &amp; never with <code>==</code>.
+ *
+ * @param <K> the type of keys
+ * @param <V> the type of values
+ * @author Ada Lovelace
+ * @since 1.4
+ * @see java.util.concurrent.ConcurrentHashMap
+ * @see #put(Object, Object)
+ * @see <a href="https://example.com/cache">Cache design</a>
+ * @deprecated Use {@link org.example.cache.NewCache} instead.
+ */
+/**
+ * Returns the value for {@code key}, computing it if absent.
+ *
+ * @param key the key, not {@code null}
+ * @param loader computes the value: {@literal loader.apply(key)}
+ * @return the value {@value #DEFAULT_SIZE}
+ * @throws NullPointerException if {@code key} is {@code null}
+ * @exception java.io.UncheckedIOException if loading fails
+ * {@inheritDoc}
+ */

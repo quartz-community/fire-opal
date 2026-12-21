@@ -1,0 +1,4 @@
+<h1><%= title %></h1>
+<% for i, item in ipairs(items) do %>
+  <p class="item"><%- item.html %></p>
+<% end %>

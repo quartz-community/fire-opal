@@ -2,7 +2,7 @@ node_modules
 dist
 package-lock.json
 CHANGELOG.md
-bench/history/
-bench/REPORT.md
 src/textmate/grammars/
 src/textmate/grammars-vendor/
+# code samples in other languages (.scd reads as SCSS to Prettier)
+test/textmate/fixtures/

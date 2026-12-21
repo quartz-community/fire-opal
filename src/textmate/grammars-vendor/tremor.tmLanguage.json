@@ -1,0 +1,230 @@
+{
+  "fileTypes": ["tremor", "trickle", "troy"],
+  "name": "Tremor",
+  "patterns": [
+    {
+      "include": "#expression"
+    }
+  ],
+  "repository": {
+    "expression": {
+      "patterns": [
+        {
+          "include": "#line-comments"
+        },
+        {
+          "include": "#keywords"
+        },
+        {
+          "include": "#constants"
+        },
+        {
+          "include": "#identifiers"
+        },
+        {
+          "include": "#strings"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "match": "\\b(true|false|null)\\b",
+          "name": "constant.language.tremor"
+        },
+        {
+          "match": "\\b((0b[0-1_]*)|(0x[0-9a-fA-F_]*)|([0-9][0-9_]*(\\.[0-9][0-9_]*)?((e|E)(\\+|-)?[0-9_]+)?))\\b",
+          "name": "constant.numeric.tremor"
+        }
+      ]
+    },
+    "identifiers": {
+      "patterns": [
+        {
+          "captures": {
+            "1": {
+              "name": "support.function.name.tremor"
+            }
+          },
+          "match": "\\b([_a-z][_a-zA-Z0-9]*)\\b(\\(|\\|)"
+        },
+        {
+          "captures": {
+            "1": {
+              "name": "support.function.module.tremor"
+            },
+            "2": {
+              "name": "support.function.separator.tremor"
+            }
+          },
+          "match": "(\\b([_a-z][_a-zA-Z0-9]*)\\b(\\:\\:))+"
+        },
+        {
+          "captures": {
+            "1": {
+              "name": "object.fields.tremor"
+            }
+          },
+          "match": "\\.\\s*([_a-z][_a-zA-Z0-9]*)\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "\\b(event|state)\\b",
+          "name": "keyword.other.new.tremor"
+        },
+        {
+          "match": "\\b(select|create|define)\\b",
+          "name": "storage.statement.tremor-query"
+        },
+        {
+          "match": "\\b(operator|script|pipeline)\\b",
+          "name": "keyword.control.builtin-type.tremor-query"
+        },
+        {
+          "match": "\\b(connector|flow|pipeline)\\b",
+          "name": "keyword.control.builtin-type.tremor-deploy"
+        },
+        {
+          "match": "\\b(deploy|connect|to)\\b",
+          "name": "storage.statement.tremor-deploy"
+        },
+        {
+          "match": "\\b(from|into|with)\\b",
+          "name": "keyword.control.tremor-query"
+        },
+        {
+          "match": "\\b(group|by|args|window|stream|tumbling|sliding|where|having)\\b",
+          "name": "keyword.control.data.tremor-query"
+        },
+        {
+          "match": "\\b(set|each)\\b",
+          "name": "keyword.control.grouping.tremor-query"
+        },
+        {
+          "match": "\\b(emit|drop)\\b",
+          "name": "storage.jump.tremor-script"
+        },
+        {
+          "match": "\\b(const|let)\\b",
+          "name": "keyword.control.declaration.tremor-script"
+        },
+        {
+          "match": "\\b(for)\\b",
+          "name": "keyword.control.loop.tremor-script"
+        },
+        {
+          "match": "\\b(match|of|case|when|default|end)\\b",
+          "name": "keyword.control.tremor-script"
+        },
+        {
+          "match": "\\b(patch|insert|upsert|update|erase|move|copy|merge)\\b",
+          "name": "keyword.control.patch.tremor-script"
+        },
+        {
+          "match": "\\b(fn|intrinsic|recur)\\b",
+          "name": "keyword.control.function.tremor-script"
+        },
+        {
+          "match": "\\b(use|as|mod)\\b",
+          "name": "keyword.control.modularity.tremor-script"
+        },
+        {
+          "match": "(\\-|\\+|\\*|/(?![/*])|%)",
+          "name": "keyword.other.operator.arithmetic.tremor-script"
+        },
+        {
+          "match": "(<<|(>)?>>)",
+          "name": "keyword.other.operator.bitshift.tremor-script"
+        },
+        {
+          "match": "( \\||\\&|\\^)",
+          "name": "keyword.other.operator.bitwise.tremor-script"
+        },
+        {
+          "match": "(==|!=|<=|>=|<|>)",
+          "name": "keyword.other.operator.comparison.tremor-script"
+        },
+        {
+          "match": "\\b(not|and|or|xor|present|absent)\\b",
+          "name": "keyword.other.operator.boolean.tremor-script"
+        },
+        {
+          "match": "(\\?|=>|`|\\$)",
+          "name": "keyword.other.operator.tremor-script"
+        },
+        {
+          "match": "=",
+          "name": "keyword.other.operator.assignment.tremor-script"
+        },
+        {
+          "match": "(\\,)",
+          "name": ""
+        }
+      ]
+    },
+    "line-comments": {
+      "begin": "#",
+      "end": "\\n",
+      "name": "comment.line.hash.tremor"
+    },
+    "strings": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.tremor"
+            }
+          },
+          "end": "\"",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.tremor"
+            }
+          },
+          "name": "string.quoted.double.tremor",
+          "patterns": [
+            {
+              "match": "\\\\(?:[abfnrtv\\\\\"0#]|x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{6})",
+              "name": "constant.character.escape"
+            },
+            {
+              "match": "\\\\.",
+              "name": "string.quoted.double.tremor"
+            },
+            {
+              "include": "#interpolation"
+            }
+          ]
+        }
+      ]
+    },
+    "interpolation": {
+      "patterns": [
+        {
+          "begin": "#\\{",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.interpolation.begin.tremor"
+            }
+          },
+          "end": "\\}",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.interpolation.end.tremor"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#expression"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "scopeName": "source.tremor"
+}

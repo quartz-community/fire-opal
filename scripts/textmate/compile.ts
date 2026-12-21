@@ -61,7 +61,14 @@ export function compileGrammar(
     stats.regexes++;
     let t;
     try {
-      t = translate(src, keep, endOf);
+      try {
+        t = translate(src, keep, endOf);
+      } catch (e) {
+        // (a quantified lookaround, `(?=x)?`: Oniguruma takes it, the parser doesn't)
+        const wrapped = wrapQuantifiedLookarounds(src);
+        if (wrapped === src) throw e;
+        t = translate(wrapped, keep, endOf);
+      }
     } catch (e) {
       stats.failed++;
       failures.push(`${(e as Error).message} :: ${src}`);
@@ -243,6 +250,43 @@ export function compileGrammar(
   data.rules = out.rules;
   data.regexes = out.regexes;
   return { data, deps: [...deps].sort(), failures };
+}
+
+/**
+ * `src` with each quantified lookaround (`(?=x)?`, `(?<!x)*`, …) in a non-capturing group
+ * (`(?:(?=x))?`): the same in Oniguruma (the group adds no capture), and a regex the parser reads.
+ */
+export function wrapQuantifiedLookarounds(src: string): string {
+  const opens: number[] = [];
+  const wraps: Array<[number, number]> = [];
+  let inClass = 0;
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i];
+    if (c === "\\") i++;
+    else if (inClass) {
+      if (c === "[") inClass++;
+      else if (c === "]") inClass--;
+    } else if (c === "[") inClass = 1;
+    else if (c === "(") opens.push(i);
+    else if (c === ")") {
+      const at = opens.pop();
+      if (
+        at !== undefined &&
+        /^\(\?(=|!|<=|<!)/.test(src.slice(at, at + 4)) &&
+        /[?*+{]/.test(src[i + 1] ?? "")
+      )
+        wraps.push([at, i + 1]);
+    }
+  }
+  // (inserted from the end: nested ones keep their offsets)
+  const inserts = wraps.flatMap(([a, b]): Array<[number, string]> => [
+    [a, "(?:"],
+    [b, ")"],
+  ]);
+  let out = src;
+  for (const [at, text] of inserts.sort((x, y) => y[0] - x[0]))
+    out = out.slice(0, at) + text + out.slice(at);
+  return out;
 }
 
 /**

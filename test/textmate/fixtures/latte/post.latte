@@ -1,0 +1,29 @@
+{* The post's page *}
+{layout '@layout.latte'}
+{block content}
+<h1 n:block="title">{$post->title|upper}</h1>
+<p class="meta">{_'Published'} {$post->published|date:'j. n. Y'}</p>
+
+<div n:if="$post->tags" class="tags">
+    <a n:foreach="$post->tags as $tag" n:href="Tag:show $tag->id">{$tag->name}</a>
+</div>
+
+{if $user->isLoggedIn() && $post->author === $user->id}
+    <a href="{link Post:edit $post->id}">Edit</a>
+{elseif count($comments) > 10}
+    {var $shown = array_slice($comments, 0, 10)}
+{else}
+    {include 'comments.latte', comments: $comments, limit: 5}
+{/if}
+
+{foreach $items as $i => $item}
+    <li n:class="$iterator->odd ? odd, $item->active ? active">{$i + 1}. {$item->name ?? 'unnamed'}</li>
+{/foreach}
+
+<script>
+    var post = {$post->id};
+    var opts = { lazy: true };
+</script>
+{=Nette\Utils\Strings::truncate($post->body, 120)}
+{php $x = 1 /* } */}
+{/block}

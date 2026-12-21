@@ -4,12 +4,12 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { hasScopes, loadLanguages, scopeTokenizerFor } from "../../src/index";
-import { corpus } from "../parity/corpus";
-import { randomText, rng } from "../parity/fuzz";
-import { PIECES as BASH } from "../parity/bash-pieces";
-import { PIECES as PHP } from "../parity/php-pieces";
-import { PIECES as RUBY } from "../parity/ruby-pieces";
-import { PIECES as SQL } from "../parity/sql-pieces";
+import { corpus } from "../inputs/corpus";
+import { randomText, rng } from "../inputs/fuzz";
+import { PIECES as BASH } from "../inputs/bash-pieces";
+import { PIECES as PHP } from "../inputs/php-pieces";
+import { PIECES as RUBY } from "../inputs/ruby-pieces";
+import { PIECES as SQL } from "../inputs/sql-pieces";
 
 await loadLanguages([
   "javascript",

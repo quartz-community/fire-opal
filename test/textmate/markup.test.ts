@@ -5,13 +5,13 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadLanguages, scopeTokenizerFor } from "../../src/index";
-import { corpus } from "../parity/corpus";
-import { randomText, rng } from "../parity/fuzz";
-import { PIECES as CSS } from "../parity/css-pieces";
-import { PIECES as JSON_ } from "../parity/json-pieces";
-import { PIECES as MARKDOWN } from "../parity/markdown-pieces";
-import { PIECES as MARKUP } from "../parity/markup-pieces";
-import { PIECES as YAML } from "../parity/yaml-pieces";
+import { corpus } from "../inputs/corpus";
+import { randomText, rng } from "../inputs/fuzz";
+import { PIECES as CSS } from "../inputs/css-pieces";
+import { PIECES as JSON_ } from "../inputs/json-pieces";
+import { PIECES as MARKDOWN } from "../inputs/markdown-pieces";
+import { PIECES as MARKUP } from "../inputs/markup-pieces";
+import { PIECES as YAML } from "../inputs/yaml-pieces";
 
 await loadLanguages([
   "javascript",

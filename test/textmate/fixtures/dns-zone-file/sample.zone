@@ -1,0 +1,10 @@
+$ORIGIN example.com.
+$TTL 3600
+; zone for example.com
+@       IN  SOA ns1.example.com. admin.example.com. (
+            2026122101 ; serial
+            7200 3600 1209600 3600 )
+        IN  NS  ns1.example.com.
+        IN  MX  10 mail.example.com.
+www     IN  A   192.0.2.10
+mail    IN  AAAA 2001:db8::1

@@ -1,0 +1,8 @@
+// call graph
+digraph G {
+  rankdir=LR;
+  node [shape=box, color="#336699"];
+  main -> parse [label="calls"];
+  parse -> lex;
+  subgraph cluster_0 { a; b; }
+}

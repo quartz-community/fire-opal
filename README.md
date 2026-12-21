@@ -1,15 +1,14 @@
 # fire-opal
 
 Fire Opal is a syntax highlighter that runs TextMate grammars (VS Code's and Shiki's) in plain
-JavaScript. Its **TextMate mode** (Shiki-compatible scopes and themes) gives code the scopes Shiki
-gives it, character for character, and colours them with any VS Code / Shiki theme, without
-Oniguruma or WebAssembly. Grammars load on demand, and a first highlight costs a fraction of
-Shiki's. Its **Prism mode** gives Prism's tokens and class names instead, e.g. for Prism CSS themes
-such as Obsidian's.
+JavaScript. It gives code the scopes Shiki gives it, character for character, and colours them with
+any VS Code / Shiki theme, without Oniguruma or WebAssembly. Grammars load on demand, and a first
+highlight costs a fraction of Shiki's. A rehype plugin writes the markup `@shikijs/rehype` writes.
 
-- **Shiki's scopes, exactly.** About 290 languages: Shiki's grammars, compiled to JavaScript
-  regexes and run as vscode-textmate runs them. Each is checked against Shiki on real code and fuzz
-  input (`scripts/textmate/check-grammars.ts`).
+- **Shiki's scopes, exactly.** 390 languages (167 more names): Shiki's grammars (245), Fire Opal's
+  own (48) and vendored permissive ones (97), compiled to JavaScript regexes and run as
+  vscode-textmate runs them. Each is checked against Shiki on the same grammar, on real code and
+  fuzz input (`scripts/textmate/check-grammars.ts`, `scripts/textmate/check-local.ts`).
 - **Loads what it uses.** `await loadLanguages([...])` imports a language's grammar (and the
   languages it embeds); highlighting is synchronous after that. Importing the package loads no
   grammar.
@@ -55,30 +54,77 @@ Prism's (`apacheconf`, `django`, `vbnet`, `arduino`, …) where there is a gramm
 Java, Kotlin, JSON, CSS, YAML and Rust run hand-written scanners that give the grammar's scopes
 several times faster; embedded in another language, they run their grammar.
 
-## Prism mode
-
-`fire-opal/prism` gives code Prism 1.30.0's tokens, token for token, for every Prism language
-Obsidian has (291), with the hooks Obsidian's Prism runs: Obsidian themes' and other Prism CSS
-themes' `.token` rules apply unchanged. Its grammars are hand-written matchers, without regular
-expressions (no input sends a regex into exponential backtracking); it is synchronous and needs no
-loading.
+## Rehype plugin
 
 ```js
-import rehypePrism, { tokenizerFor, toHast } from "fire-opal/prism";
-import "fire-opal/styles.css"; // Obsidian's .token colours (its --code-* variables)
+import rehypeFireOpal from "fire-opal"; // also a named export: { rehypeFireOpal }
+import githubLight from "@shikijs/themes/github-light";
+import githubDark from "@shikijs/themes/github-dark";
 
-unified().use(remarkParse).use(remarkRehype).use(rehypePrism).use(rehypeStringify);
-const tokens = tokenizerFor("ts")("const a = 1;"); // Prism's token stream
-const hast = toHast(tokens, "ts"); // the spans Prism writes
+unified()
+  .use(remarkParse)
+  .use(remarkRehype)
+  .use(rehypeFireOpal, { themes: { light: githubLight, dark: githubDark } })
+  .use(rehypeStringify);
 ```
 
-The rehype plugin highlights each `<pre><code class="language-…">` whose language Prism knows
-(option `tokenTypes`, default `true`: a `data-token-type` per coloured token). Parity with Prism and
-speed: [AGENTS.md](AGENTS.md), [docs/performance.md](docs/performance.md).
+It highlights each `<pre><code class="language-…">` (or `lang-…`), after loading the languages the
+tree uses (the plugin is async), and writes Shiki's markup: `<pre class="shiki …" style="…"
+tabindex="0">`, a `<span class="line">` per line and a styled `<span>` per token, so CSS written for
+Shiki applies. A block whose language Fire Opal doesn't know (`text`, `dataview`) is left alone, as
+is a block without a language class.
+
+| Option              | Default                       | What it does                                                                                                                                                                   |
+| ------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `theme`             |                               | One theme (a theme's JSON or a `Theme`).                                                                                                                                       |
+| `themes`            |                               | Several, by name (`{ light, dark, … }`): the default one's colours as `color`, the others' as CSS variables (`--shiki-dark`, `--shiki-dark-bg`, `--shiki-dark-font-style`, …). |
+| `defaultColor`      | `"light"`, or the first theme | The theme written as plain `color` / `background-color`; `false`: every theme as variables only.                                                                               |
+| `cssVariablePrefix` | `"--shiki-"`                  | The variables' prefix.                                                                                                                                                         |
+| `addLanguageClass`  | `false`                       | Keep `class="language-…"` on `<code>`.                                                                                                                                         |
+| `defaultLanguage`   |                               | The language of blocks without a language class.                                                                                                                               |
+
+With several themes, switch them in CSS as with Shiki, e.g.:
+
+```css
+@media (prefers-color-scheme: dark) {
+  .shiki,
+  .shiki span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+}
+```
+
+## Themes
+
+Any VS Code / Shiki theme's JSON (`tokenColors`, or Shiki's `settings`, and `colors`):
+`@shikijs/themes` has Shiki's, and a VS Code extension's theme file works as it is. Fire Opal ships
+no themes. Colours are resolved by vscode-textmate's rules, so they are Shiki's.
+
+## Speed
+
+Against Shiki 4.7 (Oniguruma), on the same machine, 4,000 characters of real code
+(`scripts/textmate/cold.ts --main`, best of 5 fresh processes, ms):
+
+| Language   | Fire Opal: import + load + first highlight | Shiki |
+| ---------- | ------------------------------------------ | ----- |
+| JavaScript | 35                                         | 206   |
+| TypeScript | 42                                         | 235   |
+| Python     | 16                                         | 98    |
+| Rust       | 10                                         | 80    |
+| C++        | 110                                        | 356   |
+| HTML       | 46                                         | 266   |
+| Markdown   | 16                                         | 81    |
+
+Warm (the grammar's regexes compiled), Fire Opal is a median 4.2 times as fast as Shiki over its
+grammars (`scripts/textmate/check-grammars.ts`).
 
 ## License
 
-MIT. The grammars keep their own licences (MIT, Apache-2.0, BSD, ISC, MPL-2.0 and others; Shiki's
-GPL and unlicensed grammars are replaced by Fire Opal's own or other permissive ones), listed with
-their sources and texts in [LICENSE-THIRD-PARTY.md](LICENSE-THIRD-PARTY.md). The Prism mode ports
-Prism (MIT, Lea Verou).
+MIT. The grammars keep their own licences, all permissive (MIT, Apache-2.0, BSD, ISC, the
+Unlicense and the TextMate bundles' grant; Shiki's GPL, MPL-2.0 and unlicensed grammars are replaced
+by Fire Opal's own or other permissive ones), listed with their sources and texts in
+[LICENSE-THIRD-PARTY.md](LICENSE-THIRD-PARTY.md).

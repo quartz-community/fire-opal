@@ -1,0 +1,219 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "keyman",
+  "displayName": "Keyman",
+  "scopeName": "source.keyman",
+  "comment": "Opal's own grammar for Keyman's keyboard language (.kmn) (MIT, Opal contributors): c comments, strings, virtual keys ([SHIFT CTRL K_A], [T_…], [U_…], [A01], ['a']), &system stores, header statements, compile targets ($keyman:, $keymanweb:, …), the statements and functions of rules (store, any, index, outs, deadkey, context, if, set, use, …) with the store, group or deadkey they name, structural keywords (begin, group, using keys, match, nomatch, …), characters (U+0041, d67, x20, octal), $stores, + > \\ .. operators. Written from the Keyman Developer language reference (https://help.keyman.com/developer/language/reference/, https://help.keyman.com/developer/language/guide/) and Opal's Prism-based grammar (src/languages/keyman.ts).",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#virtual-key"
+    },
+    {
+      "include": "#system-store"
+    },
+    {
+      "include": "#header"
+    },
+    {
+      "include": "#target"
+    },
+    {
+      "include": "#group"
+    },
+    {
+      "include": "#function"
+    },
+    {
+      "include": "#structural"
+    },
+    {
+      "include": "#store-ref"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#operator"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "match": "(?<![\\w$&])([cC])(?: .*|$)",
+      "name": "comment.line.keyman",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.keyman"
+        }
+      }
+    },
+    "string": {
+      "patterns": [
+        {
+          "match": "(\")[^\"\\r\\n]*(\")",
+          "name": "string.quoted.double.keyman",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.keyman"
+            },
+            "2": {
+              "name": "punctuation.definition.string.end.keyman"
+            }
+          }
+        },
+        {
+          "match": "(')[^'\\r\\n]*(')",
+          "name": "string.quoted.single.keyman",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.keyman"
+            },
+            "2": {
+              "name": "punctuation.definition.string.end.keyman"
+            }
+          }
+        }
+      ]
+    },
+    "virtual-key": {
+      "match": "(?i)(\\[)\\s*((?:(?:lctrl|ncaps|rctrl|shift|caps|ctrl|lalt|ralt|alt)\\s+)*)([TKU]_[\\w?]+|[A-E]\\d\\d?|\\\"[^\\\"\\r\\n]*\\\"|'[^'\\r\\n]*')\\s*(\\])",
+      "name": "meta.virtual-key.keyman",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.virtual-key.begin.keyman"
+        },
+        "2": {
+          "name": "storage.modifier.key.keyman"
+        },
+        "3": {
+          "name": "support.constant.key.keyman"
+        },
+        "4": {
+          "name": "punctuation.definition.virtual-key.end.keyman"
+        }
+      }
+    },
+    "system-store": {
+      "match": "(&)\\w+",
+      "name": "variable.language.system-store.keyman",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.variable.keyman"
+        }
+      }
+    },
+    "header": {
+      "match": "(?i)^[ \\t]*(?:bitmaps|bitmap|caps[ \\t]+always[ \\t]+off|caps[ \\t]+on[ \\t]+only|copyright|hotkey|language|layout|message|name|shift[ \\t]+frees[ \\t]+caps|version)\\b",
+      "name": "keyword.other.header.keyman"
+    },
+    "target": {
+      "match": "(?i)(\\$)(?:keyman|keymanonly|keymanweb|kmfl|weaver)(:)",
+      "name": "entity.other.attribute-name.target.keyman",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.target.keyman"
+        },
+        "2": {
+          "name": "punctuation.separator.target.keyman"
+        }
+      }
+    },
+    "group": {
+      "match": "(?i)\\b(group)\\s*(\\()\\s*(\\w+)\\s*(\\))",
+      "captures": {
+        "1": {
+          "name": "keyword.control.group.keyman"
+        },
+        "2": {
+          "name": "punctuation.section.parens.keyman"
+        },
+        "3": {
+          "name": "entity.name.section.group.keyman"
+        },
+        "4": {
+          "name": "punctuation.section.parens.keyman"
+        }
+      }
+    },
+    "function": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(store|any|notany|index|outs|set|save|reset|if|call|use|deadkey|dk|layer|platform|baselayout)\\s*(\\()\\s*(?:(&?)([\\w ]*\\w))?",
+          "captures": {
+            "1": {
+              "name": "support.function.keyman"
+            },
+            "2": {
+              "name": "punctuation.section.parens.keyman"
+            },
+            "3": {
+              "name": "punctuation.definition.variable.keyman"
+            },
+            "4": {
+              "name": "variable.other.store.keyman"
+            }
+          }
+        },
+        {
+          "match": "(?i)\\b(?:baselayout|platform|context|deadkey|notany|return|index|layer|reset|store|beep|call|outs|save|any|nul|set|use|dk|if)\\b",
+          "name": "support.function.keyman"
+        }
+      ]
+    },
+    "structural": {
+      "match": "(?i)\\b(?:postkeystroke|newcontext|using[ \\t]+keys|readonly|nomatch|unicode|begin|group|match|ansi)\\b",
+      "name": "keyword.control.keyman"
+    },
+    "store-ref": {
+      "match": "(\\$)(\\w+)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.variable.keyman"
+        },
+        "2": {
+          "name": "variable.other.store.keyman"
+        }
+      }
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "(?i)\\bU\\+[\\da-f]+\\b",
+          "name": "constant.character.unicode.keyman"
+        },
+        {
+          "match": "(?i)\\b(?:d\\d+|x[\\da-f]+|\\d+)\\b",
+          "name": "constant.numeric.keyman"
+        }
+      ]
+    },
+    "operator": {
+      "match": "\\.\\.|[+>\\\\$]",
+      "name": "keyword.operator.keyman"
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.keyman"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.keyman"
+        },
+        {
+          "match": "!?=",
+          "name": "keyword.operator.comparison.keyman"
+        }
+      ]
+    }
+  }
+}
