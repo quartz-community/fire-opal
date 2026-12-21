@@ -44,7 +44,7 @@ The TextMate mode's grammars (`src/textmate/grammars/`, in the package `dist/`) 
 - Ada (`ada`): Opal, MIT. Copyright (c) 2026 Quartz Community (Opal contributors)
 - Agda (`agda`): [fredrik-bakke/agda-syntax-vscode](https://github.com/fredrik-bakke/agda-syntax-vscode/blob/d1271f07e723a3c61405cca7cf7af82318e6f563/package.json), MIT. Copyright (c) 2024 Fredrik Bakke
 - AutoHotkey (`ahk`): [mark-wiemer/ahkpp](https://github.com/mark-wiemer/ahkpp/blob/63c1fd4d675e9ea98f60083786afe94505bdd57b/language/ahk.tmLanguage.yaml), MIT. Copyright 2020-2026 [Mark Wiemer](https://markwiemer.com).
-- AutoHotkey2 (`ahk2`): Opal, MIT. Copyright (c) 2026 Quartz Community (Opal contributors)
+- AutoHotkey v2 (`ahk2`): Opal, MIT. Copyright (c) 2026 Quartz Community (Opal contributors)
 - AL (`al`): [microsoft/AL](https://github.com/microsoft/AL/blob/9aec85d2c7cc27dd7623e2989bd75f76ac353b06/grammar/alsyntax.tmlanguage), MIT. Copyright (c) Microsoft
 - `angular-expression`: [angular/vscode-ng-language-service](https://github.com/angular/vscode-ng-language-service/blob/39057fc2dbb37125778fb2c5c517c661f9399996/syntaxes/expression.json), MIT. Copyright (c) 2014-2016 Google, Inc. http://angular.io
 - `angular-host-object-literal`: [angular/vscode-ng-language-service](https://github.com/angular/vscode-ng-language-service/blob/3986db58b6f7d7b96560ecf9e19e97e956968f00/syntaxes/host-object-literal.json), MIT. Copyright (c) 2014-2016 Google, Inc. http://angular.io

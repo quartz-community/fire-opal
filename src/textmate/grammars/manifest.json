@@ -4529,7 +4529,7 @@
  },
  "ahk2": {
   "scope": "source.ahk2",
-  "display": "AutoHotkey2",
+  "display": "AutoHotkey v2",
   "bundled": true,
   "source": "opal",
   "rules": 101,

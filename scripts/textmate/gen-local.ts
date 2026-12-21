@@ -19,7 +19,10 @@
 //     standard one (a vendored LICENSE as upstream has it), "notes"?: string, "basedOn"?: [what an
 //     own grammar was written from],
 //     "display"?: the language's name, "aliases"?: [other names] }
-// (display and aliases default to Shiki's for that id, if it has one).
+// (display and aliases otherwise from the grammar's own `displayName` and `aliases`, else Shiki's
+// for that id, if it has one). A local grammar's injections compile as Shiki's do; its id and
+// aliases are public names of the TextMate mode, loaded lazily through the catalogue like any other
+// grammar (nothing imports a grammar module statically).
 //
 // Manifest fields of a local grammar: scope, display, aliases, embedded (the ids of the grammars it
 // includes, loaded with it), includes (their scopes), bundled: true, source: "opal" | "vendor",
@@ -154,14 +157,17 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
     );
     fs.writeFileSync(path.join(OUT, l.id + ".ts"), src);
     const prev = manifest[l.id] ?? {};
-    const display = l.record.display ?? info.get(l.id)?.name ?? prev.display;
-    const aliases = l.record.aliases ?? info.get(l.id)?.aliases ?? prev.aliases;
+    const display =
+      l.record.display ?? l.grammar.displayName ?? info.get(l.id)?.name ?? prev.display;
+    const aliases =
+      l.record.aliases ?? l.grammar.aliases ?? info.get(l.id)?.aliases ?? prev.aliases;
     manifest[l.id] = {
       scope: g.scopeName,
       ...(display ? { display } : {}),
       ...(aliases?.length ? { aliases } : {}),
       ...(embedded.length ? { embedded } : {}),
       ...(deps.length ? { includes: deps } : {}),
+      ...(g.injectTo ? { injectTo: g.injectTo } : {}),
       bundled: true,
       source: l.origin,
       rules: data.rules.length,
