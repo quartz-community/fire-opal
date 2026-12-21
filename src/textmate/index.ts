@@ -9,6 +9,7 @@ import { go } from "./go";
 import { python } from "./python";
 import { c } from "./c";
 import { cpp } from "./cpp";
+import { rust } from "./rust";
 import { segments } from "./segments";
 import { Theme, type Style, type TextmateTheme } from "./theme";
 
@@ -21,6 +22,7 @@ const SCOPERS: Record<string, { root: string; scoper: Scoper }> = {
   go: { root: "source.go", scoper: go },
   c: { root: "source.c", scoper: c },
   cpp: { root: "source.cpp", scoper: cpp },
+  rust: { root: "source.rust", scoper: rust },
 };
 
 /** Fence names (aliases included) to the scoper's language. */
@@ -37,6 +39,8 @@ const NAMES: Record<string, string> = {
   cc: "cpp",
   cxx: "cpp",
   hpp: "cpp",
+  rust: "rust",
+  rs: "rust",
 };
 
 /** Languages with TextMate scopes, by any fence name. */
