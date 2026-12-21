@@ -19,6 +19,7 @@ import { javascript, typescript } from "./js";
 import { julia } from "./julia";
 import { kotlin } from "./kotlin";
 import { lua } from "./lua";
+import { matlab } from "./matlab";
 import { nix } from "./nix";
 import { ocaml } from "./ml";
 import { perl } from "./perl";
@@ -74,4 +75,5 @@ export const REFINERS: Record<string, Refiner> = {
   vala,
   gdscript,
   perl,
+  matlab,
 };

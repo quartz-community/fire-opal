@@ -1,0 +1,36 @@
+classdef (Sealed) Account < handle
+    Account:class-name  handle:class-name
+        Owner
+    Owner:property
+        Balance = 0
+    Balance:property
+        function obj = Account(owner, balance)
+    owner:parameter  balance:parameter
+            obj.Owner = owner;
+    Owner:property-access  owner:parameter
+            obj.Balance = balance;
+    Balance:property-access  balance:parameter
+        function deposit(obj, amount)
+    obj:parameter  amount:parameter
+            if amount <= 0
+    amount:parameter
+            obj.Balance = obj.Balance + amount;
+    obj:parameter  Balance:property-access  obj:parameter  Balance:property-access  amount:parameter
+function [total, avg] = summarize(values, weights)
+    values:parameter  weights:parameter
+    total = sum(values .* weights);
+    values:parameter  weights:parameter
+    avg = total / numel(values);
+    values:parameter
+    scaled = arrayfun(@(v) v * avg, values);
+    v:parameter  v:parameter  values:parameter
+    hold on
+    hold:function
+    plot(values, scaled, 'o-');
+    values:parameter
+    s.count = numel(values);
+    count:property-access  values:parameter
+    s.names = cellfun(@num2str, num2cell(values), 'UniformOutput', false);
+    names:property-access  num2str:function  values:parameter
+    result = s.count + ... values is a comment here
+    count:property-access
