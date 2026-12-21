@@ -791,8 +791,9 @@ function classify(units: Unit[], partner: Int32Array, dialect: Dialect, host: To
           memberStart &&
           (isText(next, ",") || f.close === i + 1)
         ) {
-          // a shorthand property (`{ a, b }`): a property to TypeScript
-          u.cls = "property";
+          // a shorthand property (`{ a, b }`): a property to TypeScript, a function's name a
+          // function (as a key bound to a function is)
+          u.cls = nameUse(u) === "function" ? "function" : "property";
         } else if ((f.role === Role.ClassBody || f.role === Role.TypeBody) && memberStart) {
           const nt = next && next.kind !== ID ? next.text : "";
           if (nt === ":" || nt === "=") {

@@ -408,6 +408,11 @@ describe("function references", () => {
       fns("typescript", "function go() {} o.go; o = { go: 1 }; go: for (;;) { break go }"),
     ).toEqual([]);
     expect(fns("typescript", "function f(go) { function go() {} go }")).toEqual([]);
+    // a shorthand property's name too, as a key bound to a function is
+    expect(refined("typescript", "function go() {} o = { go, x }")).toEqual([
+      "go:function",
+      "x:property",
+    ]);
     // (a function called at once, or bound)
     expect(
       fns("javascript", "const a = function () {}(), b = function () {}.bind(o); h(a, b)"),
