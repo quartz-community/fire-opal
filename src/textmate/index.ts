@@ -7,6 +7,8 @@ import { Emitter, type ScopedToken, type Scoper } from "./emit";
 import { javascript } from "./javascript";
 import { go } from "./go";
 import { python } from "./python";
+import { c } from "./c";
+import { cpp } from "./cpp";
 import { segments } from "./segments";
 import { Theme, type Style, type TextmateTheme } from "./theme";
 
@@ -17,6 +19,8 @@ const SCOPERS: Record<string, { root: string; scoper: Scoper }> = {
   javascript: { root: "source.js", scoper: javascript },
   python: { root: "source.python", scoper: python },
   go: { root: "source.go", scoper: go },
+  c: { root: "source.c", scoper: c },
+  cpp: { root: "source.cpp", scoper: cpp },
 };
 
 /** Fence names (aliases included) to the scoper's language. */
@@ -26,6 +30,13 @@ const NAMES: Record<string, string> = {
   python: "python",
   py: "python",
   go: "go",
+  c: "c",
+  h: "c",
+  cpp: "cpp",
+  "c++": "cpp",
+  cc: "cpp",
+  cxx: "cpp",
+  hpp: "cpp",
 };
 
 /** Languages with TextMate scopes, by any fence name. */
