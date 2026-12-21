@@ -16,6 +16,10 @@ import { css, scanCss } from "./css";
 import { scanYaml, yaml } from "./yaml";
 import { html, scanHtml } from "./html";
 import { embedded, markdown, scanMarkdown } from "./markdown";
+import { c } from "./c";
+import { cpp } from "./cpp";
+import { rust } from "./rust";
+import { swift } from "./swift";
 import { segments } from "./segments";
 import { Theme, type Style, type TextmateTheme } from "./theme";
 
@@ -43,6 +47,10 @@ const SCOPERS: Record<string, { root: string; scoper?: Scoper; text?: TextScoper
   yaml: { root: "source.yaml", scoper: yaml, text: scanYaml },
   markup: { root: "text.html.basic", scoper: html, text: scanHtml },
   markdown: { root: "text.html.markdown", scoper: markdown, text: scanMarkdown },
+  c: { root: "source.c", scoper: c },
+  cpp: { root: "source.cpp", scoper: cpp },
+  rust: { root: "source.rust", scoper: rust },
+  swift: { root: "source.swift", scoper: swift },
 };
 
 /** Fence names (aliases included) to the scoper's language. */
@@ -71,6 +79,16 @@ const NAMES: Record<string, string> = {
   html: "markup",
   markdown: "markdown",
   md: "markdown",
+  c: "c",
+  h: "c",
+  cpp: "cpp",
+  "c++": "cpp",
+  cc: "cpp",
+  cxx: "cpp",
+  hpp: "cpp",
+  rust: "rust",
+  rs: "rust",
+  swift: "swift",
 };
 
 /** Languages with TextMate scopes, by any fence name. */
