@@ -1,0 +1,36 @@
+{
+ "python": {
+  "scope": "source.python",
+  "display": "Python",
+  "aliases": [
+   "py"
+  ],
+  "bundled": true,
+  "rules": 302,
+  "regexes": 216,
+  "bytes": 85270,
+  "gzip": 10297
+ },
+ "csharp": {
+  "scope": "source.cs",
+  "display": "C#",
+  "aliases": [
+   "c#",
+   "cs"
+  ],
+  "bundled": true,
+  "rules": 509,
+  "regexes": 359,
+  "bytes": 184550,
+  "gzip": 15690
+ },
+ "go": {
+  "scope": "source.go",
+  "display": "Go",
+  "bundled": true,
+  "rules": 422,
+  "regexes": 126,
+  "bytes": 79125,
+  "gzip": 8010
+ }
+}

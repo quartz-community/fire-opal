@@ -1,266 +1,662 @@
-// A TextMate grammar's rules, run as vscode-textmate (Shiki's engine) runs them, on a rule table
-// that scripts/textmate/gen-grammar.ts compiles from the grammar: line by line; at each position
-// the current rule's end first, then its patterns in order (the leftmost match wins, the first
-// pattern among those matching there); begin/end and begin/while rules on a stack; captures and
-// their patterns; `\G` (the last begin's end) and vscode-textmate's guards against rules that
-// match without advancing. Each regex is tried only where its first character can be (the
-// table's first-character sets).
+// TextMate grammars, run as vscode-textmate (Shiki's engine) runs them, on the rule tables that
+// scripts/textmate/gen-grammar.ts compiles from Shiki's grammars (src/textmate/grammars/): line by
+// line (an empty line isn't tokenized, as in Shiki); at each position the current rule's end, then its
+// patterns in order (the leftmost match wins, the first pattern among those matching there; the end
+// last for `applyEndPatternLast`), then the injections; begin/end and begin/while rules on a stack;
+// captures with their scopes or their own patterns; `\G` (where the last begin ended) and `\A`; an
+// end's back references to its begin's captures; vscode-textmate's guards against rules that match
+// without advancing. Includes resolve as vscode-textmate resolves them, against the grammars added
+// to the registry: other grammars' (`source.css`), their rules (`source.css#rule`), `$base`; a rule
+// whose patterns are all missing is left out.
+//
+// Each regex is tried only where it can match: by the character there (and, at a space, the next
+// one that isn't), the one before it, and characters the rest of the line must have. A line of
+// ASCII text runs each regex's ASCII reading (no `u` flag); any other line its Unicode reading.
 import type { Emitter } from "./emit";
 
-/** Captures: group, scope name ("" for none), pattern list (-1 for none). */
-type Caps = 0 | ReadonlyArray<readonly [number, string, number]>;
-/** A match rule: kind 0, regex, first characters (and past spaces), name, captures. */
-type MatchRow = readonly [0, string, string, string, string, Caps];
-/** A begin/end (1) or begin/while (2) rule, then: end (or while), its first characters (and past spaces), its captures, patterns, content name. */
-type BeginRow = readonly [
-  1 | 2,
-  string,
-  string,
-  string,
-  string,
-  Caps,
-  string,
-  string,
-  string,
-  Caps,
-  number,
-  string,
-];
+/** A pattern: a rule of the grammar, another grammar's (`scope`, `scope#rule`) or `$base`; -1 missing. */
+type Ref = number | string;
+/** A capture: JS group, scope name, content name, patterns (an include-only rule; -1 for none). */
+type CapRow = readonly [number, string, string, number];
+type RuleRow =
+  | readonly [0, number, string, readonly CapRow[] | 0]
+  | readonly [1 | 2, number, string, readonly CapRow[] | 0, number, readonly CapRow[] | 0, readonly Ref[], string?, number?]
+  | readonly [3, readonly Ref[]];
+/** Source, flags, first characters (away from / at a line's start), past spaces, before, characters needed, literal. */
+type RegexRow = readonly string[];
 
-export interface GrammarTable {
+/** A grammar as gen-grammar.ts writes it. */
+export interface GrammarData {
+  name: string;
   scope: string;
-  /** Word characters beyond ASCII (a class's ranges), for U+0001 in the regexes' sources. */
-  wide: string;
-  root: number;
-  lists: ReadonlyArray<ReadonlyArray<number>>;
-  rules: ReadonlyArray<MatchRow | BeginRow>;
+  injections?: ReadonlyArray<readonly [string, number]>;
+  injectTo?: readonly string[];
+  injectionSelector?: string;
+  /** Repository rules other grammars include. */
+  exports?: Readonly<Record<string, number>>;
+  rules: readonly RuleRow[];
+  regexes: readonly RegexRow[];
 }
 
-interface Regex {
-  /** The regex where `\G` (and `\A`) can match, and where they can't (or the same): built when first tried. */
-  yes: RegExp | undefined;
-  no: RegExp | undefined;
-  src: string;
-  flags: string;
-  /** A regex that is only literal text: that text (matched without a RegExp). */
-  lit: string | undefined;
-  g: boolean;
-  a: boolean;
-  /** First characters: ASCII bits, non-ASCII; undefined for any. */
-  first: Int32Array | undefined;
-  /** For a match starting with spaces, the first character past them (undefined: any). */
-  ws: Int32Array | undefined;
-  /** Characters every match has: the rest of the line must have them. */
-  req: string;
+// ------------------------------------------------------------------------------------------------
+// regexes
+
+/** Buckets: 0–127 an ASCII character, 128 any other, 129 the text's end. */
+const OTHER = 128;
+const END = 129;
+
+function decodeBits(s: string | undefined): Uint8Array | undefined {
+  if (!s) return undefined;
+  const b = new Uint8Array(130);
+  for (let k = 0; k < s.length; k++) {
+    const v = parseInt(s[k]!, 16);
+    for (let j = 0; j < 4 && k * 4 + j < 130; j++) b[k * 4 + j] = (v >> j) & 1;
+  }
+  return b;
+}
+
+class Re {
+  readonly g: boolean;
+  readonly a: boolean;
+  readonly ci: boolean;
+  first: Uint8Array | undefined;
+  firstAtStart: Uint8Array | undefined;
+  readonly ws: Uint8Array | undefined;
+  readonly prev: Uint8Array | undefined;
+  readonly req: string;
+  readonly lit: string | undefined;
+  /** Captures needed (the `d` flag). */
+  d = false;
+  /** Compiled variants: by Unicode (4), `\G` allowed (2), `\A` allowed (1). */
+  readonly v: Array<RegExp | undefined> = new Array(8);
+  constructor(
+    readonly src: string,
+    flags: string,
+    first?: string,
+    firstAtStart?: string,
+    ws?: string,
+    prev?: string,
+    req?: string,
+    lit?: string,
+  ) {
+    this.g = flags.includes("G");
+    this.a = flags.includes("A");
+    this.ci = flags.includes("i");
+    this.first = decodeBits(first);
+    this.firstAtStart = decodeBits(firstAtStart);
+    this.ws = decodeBits(ws);
+    this.prev = decodeBits(prev);
+    this.req = req ?? "";
+    this.lit = lit || undefined;
+  }
+  get(variant: number): RegExp {
+    return (this.v[variant] ??= compile(this, variant));
+  }
+}
+
+/** Regexes by flags and source: grammars repeat theirs. */
+const compiled = new Map<string, RegExp>();
+const READING = /([^]*)([^]*)/g;
+function compile(re: Re, variant: number): RegExp {
+  const unicode = variant >= 4;
+  let src = re.src.includes("")
+    ? re.src.replace(READING, unicode ? "$2" : "$1")
+    : re.src;
+  if (re.g) src = src.replace(/\\G/g, variant & 2 ? "(?:)" : "(?!)");
+  if (re.a) src = src.replace(/\\A/g, variant & 1 ? "(?<![\\s\\S])" : "(?!)");
+  const flags = "y" + (re.d ? "d" : "") + (re.ci ? "i" : "") + (unicode ? "u" : "");
+  const key = flags + "/" + src;
+  let r = compiled.get(key);
+  if (!r) compiled.set(key, (r = new RegExp(src, flags)));
+  return r;
+}
+
+/** Captured text as regex source matching it literally (both letters' cases: case-insensitive). */
+function literalSource(text: string, ci: boolean): string {
+  let s = "";
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    const ch = text[i]!;
+    if ((c >= 48 && c <= 57) || c === 95) s += ch;
+    else if ((c >= 65 && c <= 90) || (c >= 97 && c <= 122))
+      s += ci ? "[" + ch.toLowerCase() + ch.toUpperCase() + "]" : ch;
+    else s += "\\u" + c.toString(16).padStart(4, "0");
+  }
+  return s;
+}
+
+// ------------------------------------------------------------------------------------------------
+// rules, linked against the grammars loaded
+
+const enum Kind {
+  Match = 0,
+  BeginEnd = 1,
+  BeginWhile = 2,
+  IncludeOnly = 3,
+}
+
+interface Cap {
+  group: number;
+  name: string;
+  content: string;
+  rule: Rule | undefined;
 }
 
 interface Rule {
-  kind: number;
-  head: Regex;
+  kind: Kind;
+  grammar: GrammarData;
+  id: number;
+  head: Re | undefined;
   name: string;
-  caps: Caps;
-  end: Regex | undefined;
-  endCaps: Caps;
-  list: number;
+  caps: Cap[] | undefined;
+  end: Re | undefined;
+  endCaps: Cap[] | undefined;
+  endLast: boolean;
   content: string;
-  /** Captures' pseudo rules (for retokenized captures), by group. */
-  capRules: Map<number, Rule> | undefined;
+  /** An end with the begin's captures in it: resolved per begin match. */
+  endRefs: boolean;
+  refs: readonly Ref[] | undefined;
+  /** Patterns, resolved (missing ones and rules with only missing patterns left out). */
+  pats: Rule[] | undefined;
+  resolving: boolean;
+  missing: boolean;
+  /** The match / begin rules its patterns come to (include-only rules flattened). */
+  flat: Rule[] | undefined;
+  /** Per bucket key (see `keyAt`): the flat rules that can match there. */
+  cands: Array<Rule[] | undefined> | undefined;
 }
 
-interface Frame {
-  parent: Frame | undefined;
-  rule: Rule | undefined;
-  list: number;
-  /** The line and position the rule was pushed at, its `\G` anchor before it (per line). */
-  line: number;
-  enterPos: number;
-  anchorPos: number;
-  capturedEOL: boolean;
-  /** The innermost begin/while frame from this one up (itself included). */
-  lastWhile: Frame | undefined;
-  /** Scopes (space-separated, root excluded): the rule's name ones, and its content ones. */
-  name: string;
-  content: string;
+/** A grammar's regexes, shared by every base grammar that links it. */
+const regexesOf = new WeakMap<GrammarData, Array<Re | undefined>>();
+function regexOf(g: GrammarData, id: number): Re {
+  let list = regexesOf.get(g);
+  if (!list) regexesOf.set(g, (list = new Array(g.regexes.length)));
+  let re = list[id];
+  if (!re) {
+    const r = g.regexes[id]!;
+    list[id] = re = new Re(r[0]!, r[1]!, r[2], r[3], r[4], r[5], r[6], r[7]);
+  }
+  return re;
 }
 
-/** Past this many characters a scope stack stops growing (deep nesting stays linear). */
-const MAX_SCOPES = 1200;
-const push = (scopes: string, name: string): string =>
-  !name ? scopes : !scopes ? name : scopes.length > MAX_SCOPES ? scopes : scopes + " " + name;
+/** Injections: when they apply (by the scopes), priority (-1 `L:`, 1 `R:`), patterns. */
+interface Injection {
+  matches: (scopes: readonly string[]) => boolean;
+  priority: number;
+  rule: Rule;
+}
 
-function regex(src: string, first: string, ws: string, needsIndices: boolean, wide: string): Regex {
-  if (src.includes("\u0001")) src = src.replaceAll("\u0001", wide);
-  return {
-    yes: undefined,
-    no: undefined,
-    src,
-    flags: needsIndices ? "dmy" : "my",
-    lit: LITERAL.test(src) ? src.replace(/\\(.)/g, "$1") : undefined,
-    g: src.includes("\\G"),
-    a: src.includes("\\A"),
-    first: first ? decodeFirst(first) : undefined,
-    ws: ws && ws[0] !== ";" ? decodeFirst(ws) : undefined,
-    req: ws.includes(";") ? ws.slice(ws.indexOf(";") + 1) : "",
+/** The grammars a tokenizer can use: those added (and so includable). */
+export class Registry {
+  private readonly grammars = new Map<string, GrammarData>();
+  /** Scopes of the grammars injected into a scope (`injectTo`), in the order added. */
+  private readonly injectors = new Map<string, string[]>();
+  private readonly linked = new Map<string, Linked>();
+
+  constructor(grammars: Iterable<GrammarData> = []) {
+    for (const g of grammars) this.add(g);
+  }
+
+  add(g: GrammarData): void {
+    if (this.grammars.has(g.scope)) return;
+    this.grammars.set(g.scope, g);
+    for (const to of g.injectTo ?? []) {
+      let list = this.injectors.get(to);
+      if (!list) this.injectors.set(to, (list = []));
+      if (!list.includes(g.scope)) list.push(g.scope);
+    }
+    // includes resolve anew
+    this.linked.clear();
+  }
+
+  get(scope: string): GrammarData | undefined {
+    return this.grammars.get(scope);
+  }
+
+  /** Grammars injected into a scope: those for it and for each of its prefixes (Shiki's). */
+  injectionsFor(scope: string): GrammarData[] {
+    const out: GrammarData[] = [];
+    const parts = scope.split(".");
+    for (let i = 1; i <= parts.length; i++)
+      for (const s of this.injectors.get(parts.slice(0, i).join(".")) ?? []) {
+        const g = this.grammars.get(s);
+        if (g) out.push(g);
+      }
+    return out;
+  }
+
+  /** The grammar of `scope` with its includes resolved (undefined if it isn't added). */
+  linkedFor(scope: string): Linked | undefined {
+    let l = this.linked.get(scope);
+    if (!l) {
+      const g = this.grammars.get(scope);
+      if (!g) return undefined;
+      this.linked.set(scope, (l = new Linked(this, g)));
+    }
+    return l;
+  }
+}
+
+/** A base grammar with its includes resolved (per registry state). */
+export class Linked {
+  private readonly rules = new Map<GrammarData, Array<Rule | undefined>>();
+  readonly root: Rule;
+  readonly injections: Injection[] = [];
+  /** Resolved ends with back references, by rule and source. */
+  readonly ends = new Map<string, Re>();
+
+  constructor(
+    private readonly registry: Registry,
+    readonly base: GrammarData,
+  ) {
+    this.root = this.rule(base, 0);
+    const add = (selector: string, rule: Rule) => {
+      for (const m of selectors(selector)) this.injections.push({ ...m, rule });
+    };
+    for (const [sel, id] of base.injections ?? []) add(sel, this.rule(base, id));
+    for (const g of registry.injectionsFor(base.scope))
+      if (g.injectionSelector) add(g.injectionSelector, this.rule(g, 0));
+    this.injections.sort((a, b) => a.priority - b.priority);
+  }
+
+  rule(g: GrammarData, id: number): Rule {
+    let list = this.rules.get(g);
+    if (!list) this.rules.set(g, (list = new Array(g.rules.length)));
+    let r = list[id];
+    if (r) return r;
+    const row = g.rules[id]!;
+    r = {
+      kind: row[0],
+      grammar: g,
+      id,
+      head: undefined,
+      name: "",
+      caps: undefined,
+      end: undefined,
+      endCaps: undefined,
+      endLast: false,
+      content: "",
+      endRefs: false,
+      refs: undefined,
+      pats: undefined,
+      resolving: false,
+      missing: false,
+      flat: undefined,
+      cands: undefined,
+    };
+    list[id] = r;
+    if (row[0] === Kind.IncludeOnly) {
+      r.refs = row[1];
+      return r;
+    }
+    r.head = regexOf(g, row[1]);
+    r.name = row[2];
+    r.caps = this.caps(g, row[3]);
+    if (r.caps || r.name.includes("$")) r.head.d = true;
+    if (row[0] !== Kind.Match) {
+      r.end = regexOf(g, row[4]);
+      r.endCaps = this.caps(g, row[5]);
+      if (r.endCaps) r.end.d = true;
+      r.refs = row[6];
+      r.content = row[7] ?? "";
+      r.endLast = row[8] === 1;
+      r.endRefs = /[-]/.test(r.end.src);
+      if (r.content.includes("$")) r.head.d = true;
+    }
+    return r;
+  }
+
+  private caps(g: GrammarData, rows: readonly CapRow[] | 0): Cap[] | undefined {
+    if (!rows) return undefined;
+    const out: Cap[] = [];
+    for (const [group, name, content, pats] of rows) {
+      out[group] = { group, name, content, rule: pats >= 0 ? this.rule(g, pats) : undefined };
+    }
+    return out;
+  }
+
+  private resolve(g: GrammarData, ref: Ref): Rule | undefined {
+    if (typeof ref === "number") return ref < 0 ? undefined : this.rule(g, ref);
+    if (ref === "$base") return this.root;
+    const hash = ref.indexOf("#");
+    const target = this.registry.get(hash < 0 ? ref : ref.slice(0, hash));
+    if (!target) return undefined;
+    if (hash < 0) return this.rule(target, 0);
+    const id = target.exports?.[ref.slice(hash + 1)];
+    return id === undefined ? undefined : this.rule(target, id);
+  }
+
+  /** A rule's patterns (vscode-textmate's _compilePatterns). */
+  patterns(r: Rule): Rule[] {
+    if (r.pats) return r.pats;
+    const pats: Rule[] = [];
+    r.pats = pats;
+    r.resolving = true;
+    for (const ref of r.refs ?? []) {
+      const t = this.resolve(r.grammar, ref);
+      if (!t) continue;
+      if (t.kind !== Kind.Match && !t.resolving) {
+        this.patterns(t);
+        // a rule whose patterns are all missing is left out
+        if (t.missing && t.pats!.length === 0) continue;
+      }
+      pats.push(t);
+    }
+    r.missing = pats.length !== (r.refs?.length ?? 0);
+    r.resolving = false;
+    return pats;
+  }
+
+  /** The match and begin rules a rule's patterns come to, in order. */
+  flat(r: Rule): Rule[] {
+    if (r.flat) return r.flat;
+    const out: Rule[] = [];
+    const visiting = new Set<Rule>();
+    const walk = (x: Rule) => {
+      for (const p of this.patterns(x)) {
+        if (p.kind !== Kind.IncludeOnly) {
+          if (!out.includes(p)) out.push(p);
+        } else if (!visiting.has(p)) {
+          visiting.add(p);
+          walk(p);
+          visiting.delete(p);
+        }
+      }
+    };
+    walk(r);
+    return (r.flat = out);
+  }
+
+  /** The rules that can match at a bucket key. */
+  candidates(r: Rule, key: number): Rule[] {
+    const cands = (r.cands ??= new Array(KEYS));
+    let c = cands[key];
+    if (!c) {
+      c = [];
+      for (const p of this.flat(r)) if (fitsKey(p.head!, key)) c.push(p);
+      cands[key] = c;
+    }
+    return c;
+  }
+
+  /** An end with back references: the begin's captured text in it. */
+  resolveEnd(rule: Rule, m: RegExpExecArray): Re {
+    const end = rule.end!;
+    let first = "";
+    const src = end.src.replace(/[-]/g, (p, at: number) => {
+      const c = p.charCodeAt(0) - 0xe100;
+      const ci = c >= 0x40;
+      const text = m[ci ? c - 0x40 : c] ?? "";
+      if (at === 0) first = text;
+      return literalSource(text, ci);
+    });
+    const key = rule.grammar.scope + "\0" + rule.id + "\0" + src;
+    let re = this.ends.get(key);
+    if (!re) {
+      re = new Re(src, (end.g ? "G" : "") + (end.a ? "A" : "") + (end.ci ? "i" : ""));
+      re.d = end.d;
+      if (first) {
+        // it starts with that text
+        const b = new Uint8Array(130);
+        const set = (ch: string) => {
+          const k = ch.charCodeAt(0);
+          b[k < 128 ? k : OTHER] = 1;
+        };
+        set(first);
+        set(first[0]!.toLowerCase());
+        set(first[0]!.toUpperCase());
+        re.first = re.firstAtStart = b;
+      }
+      this.ends.set(key, re);
+    }
+    return re;
+  }
+}
+
+// ------------------------------------------------------------------------------------------------
+// scope selectors (vscode-textmate's matcher), for injections
+
+function selectors(selector: string): Array<{ matches: (s: readonly string[]) => boolean; priority: number }> {
+  const tokens = selector.match(/([LR]:|[\w.:][\w.:-]*|[,|\-()])/g) ?? [];
+  let i = 0;
+  let token: string | undefined = tokens[i++];
+  const next = () => (token = tokens[i++]);
+  const isIdent = (t: string | undefined) => !!t && /[\w.:]+/.test(t);
+  type M = (s: readonly string[]) => boolean;
+  const operand = (): M | undefined => {
+    if (token === "-") {
+      next();
+      const neg = operand();
+      return (s) => !!neg && !neg(s);
+    }
+    if (token === "(") {
+      next();
+      const inner = inner_();
+      if (token === ")") next();
+      return inner;
+    }
+    if (isIdent(token)) {
+      const ids: string[] = [];
+      do {
+        ids.push(token!);
+        next();
+      } while (isIdent(token));
+      return (s) => nameMatches(ids, s);
+    }
+    return undefined;
   };
-}
-
-function decodeFirst(s: string): Int32Array {
-  const parts = s.split(";")[0]!.split(",");
-  const out = new Int32Array(6);
-  for (let k = 0; k < 4; k++) out[k] = parseInt(parts[k]!, 36) | 0;
-  out[4] = Number(parts[4]);
-  out[5] = parts[5] === "^" ? 1 : 0;
+  const conjunction = (): M => {
+    const ms: M[] = [];
+    for (let m = operand(); m; m = operand()) ms.push(m);
+    return (s) => ms.every((m) => m(s));
+  };
+  const inner_ = (): M => {
+    const ms: M[] = [];
+    let m = conjunction();
+    for (;;) {
+      ms.push(m);
+      if (token === "|" || token === ",") {
+        do next();
+        while (token === "|" || token === ",");
+      } else break;
+      m = conjunction();
+    }
+    return (s) => ms.some((x) => x(s));
+  };
+  const out: Array<{ matches: M; priority: number }> = [];
+  while (token !== undefined) {
+    let priority = 0;
+    if (token.length === 2 && token[1] === ":") {
+      priority = token[0] === "R" ? 1 : token[0] === "L" ? -1 : 0;
+      next();
+    }
+    out.push({ matches: conjunction(), priority });
+    if (token !== ",") break;
+    next();
+  }
   return out;
 }
 
-/**
- * Whether a regex can start at a bucket: 0–127 an ASCII character, 128 any other, 129 the string's
- * end; 130 more at the string's start (where a regex with `^` may match whatever comes). From 260:
- * a space, tab or line break (by 130s), by the next character past spaces (390 more at the start).
- */
-function fitsRegex(re: Regex, bucket: number): boolean {
-  if (bucket < 260) return fits(re.first, bucket);
-  let b = bucket - 260;
-  const atStart = b >= 390;
-  if (atStart) b -= 390;
-  const ch = WS_CHARS[(b / 130) | 0]!;
-  if (!(atStart && re.first !== undefined && re.first[5]) && !fits(re.first, ch)) return false;
-  const next = b % 130;
-  return next === 128 || fits(re.ws, next);
+function nameMatches(ids: string[], scopes: readonly string[]): boolean {
+  if (scopes.length < ids.length) return false;
+  let last = 0;
+  return ids.every((id) => {
+    for (let i = last; i < scopes.length; i++) {
+      const s = scopes[i]!;
+      if (s === id || (s.length > id.length && s.startsWith(id) && s[id.length] === ".")) {
+        last = i + 1;
+        return true;
+      }
+    }
+    return false;
+  });
 }
-const WS_CHARS = [32, 9, 10];
 
-function fits(first: Int32Array | undefined, bucket: number): boolean {
-  if (first === undefined) return true;
-  if (bucket >= 130) {
-    if (first[5]) return true;
-    bucket -= 130;
+// ------------------------------------------------------------------------------------------------
+// where a regex can match
+
+/**
+ * Bucket keys: 0–259 a character's bucket (+130 at the text's start); from 260, a space character
+ * (by SPACE_INDEX, 260 each) and the bucket of the next character that isn't one (+130 at the start).
+ */
+const KEYS = 260 + 6 * 260;
+const SPACE_INDEX = new Int8Array(128).fill(-1);
+[9, 10, 11, 12, 13, 32].forEach((c, k) => (SPACE_INDEX[c] = k));
+const SPACE_CODES = [9, 10, 11, 12, 13, 32];
+
+function fitsKey(re: Re, key: number): boolean {
+  if (key < 260) {
+    const f = key >= 130 ? re.firstAtStart : re.first;
+    return f === undefined || f[key % 130] === 1;
   }
-  if (bucket < 128) return (first[bucket >> 5]! & (1 << (bucket & 31))) !== 0;
-  return bucket === 128 && first[4] !== 0;
+  const k = key - 260;
+  const c = SPACE_CODES[(k / 260) | 0]!;
+  const r = k % 260;
+  const f = r >= 130 ? re.firstAtStart : re.first;
+  if (f !== undefined && f[c] !== 1) return false;
+  return re.ws === undefined || re.ws[r % 130] === 1;
 }
+
+// ------------------------------------------------------------------------------------------------
+// scope stacks
+
+/** Past this many characters a scope stack stops growing (deep nesting stays linear). */
+const MAX_SCOPES = 4000;
+
+/** A scope stack (the root's included), built once per distinct stack. */
+class Scopes {
+  private kids: Map<string, Scopes> | undefined;
+  /** For injections: the scopes as a list, and which injections apply (per base grammar). */
+  private list: string[] | undefined;
+  injFor: Linked | undefined;
+  inj: Injection[] | undefined;
+  constructor(readonly s: string) {}
+  push(name: string): Scopes {
+    if (!name || this.s.length > MAX_SCOPES) return this;
+    this.kids ??= new Map();
+    let k = this.kids.get(name);
+    if (k === undefined) this.kids.set(name, (k = new Scopes(this.s + " " + name)));
+    return k;
+  }
+  names(): string[] {
+    return (this.list ??= this.s.split(" "));
+  }
+}
+const roots = new Map<string, Scopes>();
 
 /** `$1` / `${1:/downcase}` in a scope name: the captured text (leading dots dropped). */
 function substitute(name: string, line: string, m: RegExpExecArray): string {
   return name.replace(/\$(\d+)|\$\{(\d+):\/(downcase|upcase)\}/g, (_, a, b, how) => {
-    const r = m.indices![Number(a ?? b)];
+    const r = m.indices?.[Number(a ?? b)];
     if (!r) return "";
     let t = line.slice(r[0], r[1]);
     while (t.charCodeAt(0) === 0x2e) t = t.slice(1);
     return how === "downcase" ? t.toLowerCase() : how === "upcase" ? t.toUpperCase() : t;
   });
 }
+const nameOf = (name: string, line: string, m: RegExpExecArray) =>
+  name.includes("$") ? substitute(name, line, m) : name;
 
-/** A grammar, compiled on first use (each rule's regexes when the rule is first tried). */
-export class Grammar {
-  private readonly rules: Array<Rule | undefined>;
-  /** Per pattern list: per bucket, the rules that can start there. */
-  private readonly cands: Array<Array<Rule[] | undefined> | undefined>;
-  constructor(readonly table: GrammarTable) {
-    this.rules = new Array(table.rules.length);
-    this.cands = new Array(table.lists.length);
-  }
+// ------------------------------------------------------------------------------------------------
+// the tokenizer
 
-  rule(id: number): Rule {
-    let r = this.rules[id];
-    if (r) return r;
-    const row = this.table.rules[id]!;
-    const caps = row[5];
-    const dyn = row[4].includes("$");
-    const wide = this.table.wide;
-    if (row[0] === 0)
-      r = {
-        kind: 0,
-        head: regex(row[1], row[2], row[3], caps !== 0 || dyn, wide),
-        name: row[4],
-        caps,
-        end: undefined,
-        endCaps: 0,
-        list: -1,
-        content: "",
-        capRules: undefined,
-      };
-    else
-      r = {
-        kind: row[0],
-        head: regex(row[1], row[2], row[3], caps !== 0 || dyn || row[11].includes("$"), wide),
-        name: row[4],
-        caps,
-        end: regex(row[6], row[7], row[8], row[9] !== 0, wide),
-        endCaps: row[9],
-        list: row[10],
-        content: row[11],
-        capRules: undefined,
-      };
-    this.rules[id] = r;
-    return r;
-  }
-
-  candidates(list: number, bucket: number): Rule[] {
-    let byBucket = this.cands[list];
-    if (!byBucket) this.cands[list] = byBucket = new Array(1040);
-    let c = byBucket[bucket];
-    if (!c) {
-      c = [];
-      for (const id of this.table.lists[list]!) {
-        const r = this.rule(id);
-        if (fitsRegex(r.head, bucket)) c.push(r);
-      }
-      byBucket[bucket] = c;
-    }
-    return c;
-  }
+interface Frame {
+  parent: Frame | undefined;
+  rule: Rule;
+  /** Where the scan that pushed it started, the anchor (`\G`) then, on line `line` only. */
+  line: number;
+  enterPos: number;
+  anchorPos: number;
+  capturedEOL: boolean;
+  /** The end (or while) regex, its back references resolved. */
+  end: Re | undefined;
+  /** The innermost begin/while frame from this one up (itself included). */
+  lastWhile: Frame | undefined;
+  nameScopes: Scopes;
+  contentScopes: Scopes;
 }
 
-/** Scopes `code` with a grammar, as Shiki's tokenizer does, into `out` (its root is the grammar's). */
-export function runGrammar(grammar: Grammar, code: string, out: Emitter): void {
-  const saveMeta = out.meta;
-  out.meta = "";
+/** A text being scanned (a line, or a line up to a capture's end) and its lookups. */
+interface Scan {
+  id: number;
+  line: string;
+  unicode: boolean;
+  /** For each ASCII character, its next index from where it was last looked up (-1: none). */
+  next: Int32Array;
+  stamp: Int32Array;
+  /** A long line's window: its text and where it starts and ends in the line. */
+  win: string;
+  winStart: number;
+  winEnd: number;
+  winShift: number;
+}
+let scans = 0;
+let depth = 0;
+const pool: Scan[] = [];
+/** Lines longer than this are matched in windows: WINDOW_BACK before the position, WINDOW_AHEAD after. */
+const LONG_LINE = 3000;
+const WINDOW_BACK = 300;
+const WINDOW_AHEAD = 3000;
+const NON_ASCII = /[^\0-\x7f]/;
+
+interface Found {
+  rule: Rule | undefined;
+  m: RegExpExecArray;
+  priority: number;
+}
+
+/** Scopes `code` with the grammar of `scope` (added to `registry`), into `out` (its root first). */
+export function tokenize(registry: Registry, scope: string, code: string, out: Emitter): void {
+  const linked = registry.linkedFor(scope);
+  if (!linked) throw new Error("no grammar " + scope);
+  let root = roots.get(out.root);
+  if (!root) roots.set(out.root, (root = new Scopes(out.root)));
   let stack: Frame = {
     parent: undefined,
-    rule: undefined,
-    list: grammar.table.root,
+    rule: linked.root,
     line: -1,
     enterPos: -1,
     anchorPos: -1,
     capturedEOL: false,
+    end: undefined,
     lastWhile: undefined,
-    name: "",
-    content: "",
+    nameScopes: root,
+    contentScopes: root,
   };
-  // the line being scanned: its text (with "\n"), where it starts in the code, its real length
+  const injections = linked.injections;
   let lineNo = 0;
   let lineStart = 0;
+  /** How much of the line's text (with its line break) is the code's. */
   let realLen = 0;
   /** How far the code is emitted (an index in the code). */
   let emitted = 0;
+  let firstLine = true;
 
-  const produce = (scopes: string, end: number) => {
+  const produce = (scopes: Scopes, end: number) => {
     const abs = lineStart + (end < realLen ? end : realLen);
     if (abs > emitted) {
-      out.emit(code.slice(emitted, abs), scopes);
+      out.raw(code.slice(emitted, abs), scopes.s);
       emitted = abs;
     }
   };
-  const enterPos = (f: Frame) => (f.line === lineNo ? f.enterPos : -1);
-  const anchorOf = (f: Frame) => (f.line === lineNo ? f.anchorPos : -1);
 
-  for (let pos = 0; ;) {
+  for (let pos = 0; ; ) {
     const nl = code.indexOf("\n", pos);
-    const e = nl < 0 ? code.length : nl;
+    let e = nl < 0 ? code.length : nl;
+    // `\r\n` is a line break (Shiki's lines leave the `\r` out)
+    if (nl >= 0 && e > pos && code.charCodeAt(e - 1) === 13) e--;
     lineStart = pos;
-    realLen = nl < 0 ? e - pos : e - pos + 1;
-    // an empty line isn't tokenized (Shiki skips it: a begin/while rule goes on past it)
+    realLen = (nl < 0 ? code.length : nl + 1) - pos;
     if (e > pos) {
       const line = code.slice(pos, e) + "\n";
-      stack = tokenizeLine(line, lineNo === 0, 0, stack, true);
-      produce(stack.content, line.length);
-    } else produce(stack.content, realLen);
+      stack = tokenizeLine(line, firstLine, 0, stack, true, NON_ASCII.test(line));
+      firstLine = false;
+    }
+    produce(stack.contentScopes, realLen);
     if (nl < 0) break;
     pos = nl + 1;
     lineNo++;
   }
-  out.meta = saveMeta;
 
   function tokenizeLine(
     line: string,
@@ -268,10 +664,28 @@ export function runGrammar(grammar: Grammar, code: string, out: Emitter): void {
     linePos: number,
     stack: Frame,
     checkWhile: boolean,
+    unicode: boolean,
   ): Frame {
-    const scan = enter(line);
+    let s = pool[depth];
+    if (!s)
+      pool[depth] = s = {
+        id: 0,
+        line: "",
+        unicode: false,
+        next: new Int32Array(128),
+        stamp: new Int32Array(128),
+        win: "",
+        winStart: 0,
+        winEnd: 0,
+        winShift: 0,
+      };
+    depth++;
+    s.id = ++scans;
+    s.line = line;
+    s.unicode = unicode;
+    s.win = "";
     try {
-      return scanLine(line, scan, isFirstLine, linePos, stack, checkWhile);
+      return scanLine(line, s, isFirstLine, linePos, stack, checkWhile);
     } finally {
       depth--;
     }
@@ -293,15 +707,15 @@ export function runGrammar(grammar: Grammar, code: string, out: Emitter): void {
       const whiles: Frame[] = [];
       for (let f = stack.lastWhile; f; f = f.parent?.lastWhile) whiles.push(f);
       for (let w = whiles.pop(); w; w = whiles.pop()) {
-        const m = search(scan, linePos, w.rule!.end!, linePos === anchor, isFirstLine);
+        const m = search(scan, linePos, w.end!, linePos === anchor, isFirstLine);
         if (!m) {
           stack = w.parent!;
           break;
         }
-        produce(w.content, m.index);
-        captures(line, isFirstLine, w, w.rule!.endCaps, m);
+        produce(w.contentScopes, m.index);
+        captures(line, scan, isFirstLine, w, w.rule.endCaps, m);
         const end = m.index + m[0].length;
-        produce(w.content, end);
+        produce(w.contentScopes, end);
         anchor = end;
         if (end > linePos) {
           linePos = end;
@@ -310,9 +724,13 @@ export function runGrammar(grammar: Grammar, code: string, out: Emitter): void {
       }
     }
     for (;;) {
-      const found = matchRule(line, scan, isFirstLine, linePos, stack, anchor);
+      let found = matchRule(scan, isFirstLine, linePos, stack, anchor);
+      if (injections.length) {
+        const inj = matchInjections(scan, isFirstLine, linePos, stack, anchor, found);
+        if (inj) found = inj;
+      }
       if (!found) {
-        produce(stack.content, lineLength);
+        produce(stack.contentScopes, lineLength);
         return stack;
       }
       const m = found.m;
@@ -321,62 +739,57 @@ export function runGrammar(grammar: Grammar, code: string, out: Emitter): void {
       const advanced = end > linePos;
       if (found.rule === undefined) {
         // the end of the current rule
-        const rule = stack.rule!;
-        produce(stack.content, start);
-        const popped: Frame = { ...stack, content: stack.name };
-        captures(line, isFirstLine, popped, rule.endCaps, m);
-        produce(popped.content, end);
+        const rule = stack.rule;
+        produce(stack.contentScopes, start);
+        const popped: Frame = { ...stack, contentScopes: stack.nameScopes };
+        captures(line, scan, isFirstLine, popped, rule.endCaps, m);
+        produce(popped.contentScopes, end);
         stack = popped.parent!;
-        anchor = anchorOf(popped);
-        if (!advanced && enterPos(popped) === linePos) {
+        anchor = popped.line === lineNo ? popped.anchorPos : -1;
+        if (!advanced && popped.line === lineNo && popped.enterPos === linePos) {
           // pushed and popped without advancing: the rest of the line stays in it
-          produce(popped.content, lineLength);
+          produce(popped.contentScopes, lineLength);
           return popped;
         }
       } else {
         const rule = found.rule;
-        produce(stack.content, start);
+        produce(stack.contentScopes, start);
         const before = stack;
-        const name = push(
-          stack.content,
-          rule.caps !== 0 || rule.name.includes("$") ? substitute(rule.name, line, m) : rule.name,
-        );
-        stack = {
+        const nameScopes = stack.contentScopes.push(nameOf(rule.name, line, m));
+        const pushed: Frame = {
           parent: stack,
           rule,
-          list: rule.list,
           line: lineNo,
           enterPos: linePos,
           anchorPos: anchor,
           capturedEOL: end === lineLength,
-          lastWhile: undefined,
-          name,
-          content: name,
+          end: undefined,
+          lastWhile: rule.kind === Kind.BeginWhile ? undefined : before.lastWhile,
+          nameScopes,
+          contentScopes: nameScopes,
         };
-        stack.lastWhile = rule.kind === 2 ? stack : before.lastWhile;
-        if (rule.kind !== 0) {
-          captures(line, isFirstLine, stack, rule.caps, m);
-          produce(stack.content, end);
+        if (rule.kind === Kind.BeginWhile) pushed.lastWhile = pushed;
+        stack = pushed;
+        if (rule.kind !== Kind.Match) {
+          captures(line, scan, isFirstLine, pushed, rule.caps, m);
+          produce(nameScopes, end);
           anchor = end;
-          if (rule.content)
-            stack.content = push(
-              name,
-              rule.content.includes("$") ? substitute(rule.content, line, m) : rule.content,
-            );
-          if (!advanced && sameRule(before, stack)) {
+          pushed.contentScopes = nameScopes.push(nameOf(rule.content, line, m));
+          pushed.end = rule.endRefs ? linked!.resolveEnd(rule, m) : rule.end;
+          if (!advanced && sameRule(before, pushed)) {
             // the same rule again without advancing: the rest of the line as it is
             stack = before;
-            produce(stack.content, lineLength);
+            produce(stack.contentScopes, lineLength);
             return stack;
           }
         } else {
-          captures(line, isFirstLine, stack, rule.caps, m);
-          produce(stack.content, end);
+          captures(line, scan, isFirstLine, pushed, rule.caps, m);
+          produce(nameScopes, end);
           stack = before;
           if (!advanced) {
             // a match that doesn't advance: the rest of the line one rule up
             if (stack.parent) stack = stack.parent;
-            produce(stack.content, lineLength);
+            produce(stack.contentScopes, lineLength);
             return stack;
           }
         }
@@ -389,51 +802,107 @@ export function runGrammar(grammar: Grammar, code: string, out: Emitter): void {
   }
 
   function sameRule(before: Frame, pushed: Frame): boolean {
-    const at = enterPos(pushed);
-    for (let f: Frame | undefined = before; f && enterPos(f) === at; f = f.parent)
+    const at = pushed.enterPos;
+    for (let f: Frame | undefined = before; f && f.line === lineNo && f.enterPos === at; f = f.parent)
       if (f.rule === pushed.rule) return true;
     return false;
   }
 
-  /** The leftmost match from `linePos` of the frame's end, then its patterns (first in order wins). */
+  /** The bucket key at `q` (see KEYS). */
+  function keyAt(line: string, q: number): number {
+    const len = line.length;
+    const c = q < len ? line.charCodeAt(q) : -1;
+    const start = q === 0 ? 130 : 0;
+    if (c >= 0 && c < 128 && SPACE_INDEX[c]! >= 0) {
+      let p = q + 1;
+      let d = p < len ? line.charCodeAt(p) : -1;
+      while (d >= 0 && d < 128 && SPACE_INDEX[d]! >= 0) d = ++p < len ? line.charCodeAt(p) : -1;
+      return 260 + SPACE_INDEX[c]! * 260 + start + (d < 0 ? END : d < 128 ? d : OTHER);
+    }
+    return start + (c < 0 ? END : c < 128 ? c : OTHER);
+  }
+
+  /** The leftmost match from `linePos` of the frame's end and patterns (first in order wins). */
   function matchRule(
-    line: string,
     scan: Scan,
     isFirstLine: boolean,
     linePos: number,
     frame: Frame,
     anchor: number,
-  ): { rule: Rule | undefined; m: RegExpExecArray } | undefined {
+  ): Found | undefined {
+    const line = scan.line;
     const len = line.length;
     const allowG = linePos === anchor;
-    const end = frame.rule !== undefined && frame.rule.kind === 1 ? frame.rule.end : undefined;
-    // the end of the spaces at q (where the next character is)
-    let past = -1;
+    const rule = frame.rule;
+    const end = rule.kind === Kind.BeginEnd ? frame.end : undefined;
+    const endFirst = end !== undefined && !rule.endLast;
+    const endLast = end !== undefined && rule.endLast;
     for (let q = linePos; q <= len; q++) {
-      const c = q < len ? line.charCodeAt(q) : -1;
-      let bucket: number;
-      if (c === 32 || c === 9 || c === 10) {
-        if (past < q) {
-          past = q + 1;
-          for (let d = line.charCodeAt(past); past < len && (d === 32 || (d >= 9 && d <= 13));)
-            d = line.charCodeAt(++past);
-        }
-        const n = past < len ? line.charCodeAt(past) : -1;
-        bucket =
-          260 +
-          (q === 0 ? 390 : 0) +
-          (c === 32 ? 0 : c === 9 ? 130 : 260) +
-          (n < 0 ? 129 : n < 128 ? n : 128);
-      } else bucket = (c < 0 ? 129 : c < 128 ? c : 128) + (q === 0 ? 130 : 0);
-      if (end !== undefined && fitsRegex(end, bucket)) {
-        const m = exec(end, scan, q, allowG && q === linePos, isFirstLine && q === 0);
-        if (m) return { rule: undefined, m };
+      if (scan.unicode && q > linePos && isLowSurrogateAt(line, q)) continue;
+      const key = keyAt(line, q);
+      const g = allowG && q === linePos;
+      const a = isFirstLine && q === 0;
+      if (endFirst && fitsKey(end, key)) {
+        const m = exec(end, scan, q, g, a);
+        if (m) return { rule: undefined, m, priority: 0 };
       }
-      for (const r of grammar.candidates(frame.list, bucket)) {
-        const m = exec(r.head, scan, q, allowG && q === linePos, isFirstLine && q === 0);
-        if (m) return { rule: r, m };
+      const cands = linked!.candidates(rule, key);
+      for (let k = 0; k < cands.length; k++) {
+        const r = cands[k]!;
+        const m = exec(r.head!, scan, q, g, a);
+        if (m) return { rule: r, m, priority: 0 };
+      }
+      if (endLast && fitsKey(end, key)) {
+        const m = exec(end, scan, q, g, a);
+        if (m) return { rule: undefined, m, priority: 0 };
       }
     }
+    return undefined;
+  }
+
+  /** The injections' leftmost match, if it comes before the rule's (or with it, for `L:`). */
+  function matchInjections(
+    scan: Scan,
+    isFirstLine: boolean,
+    linePos: number,
+    frame: Frame,
+    anchor: number,
+    found: Found | undefined,
+  ): Found | undefined {
+    const scopes = frame.contentScopes;
+    if (scopes.injFor !== linked) {
+      scopes.injFor = linked;
+      const names = scopes.names();
+      scopes.inj = injections.filter((i) => i.matches(names));
+    }
+    const apply = scopes.inj!;
+    if (!apply.length) return undefined;
+    const line = scan.line;
+    const limit = found ? found.m.index : line.length;
+    const allowG = linePos === anchor;
+    let best: Found | undefined;
+    let bestAt = limit + 1;
+    for (const inj of apply) {
+      for (let q = linePos; q < bestAt && q <= line.length; q++) {
+        if (scan.unicode && q > linePos && isLowSurrogateAt(line, q)) continue;
+        const cands = linked!.candidates(inj.rule, keyAt(line, q));
+        let m: RegExpExecArray | null = null;
+        let rule: Rule | undefined;
+        for (let k = 0; k < cands.length && !m; k++) {
+          m = exec(cands[k]!.head!, scan, q, allowG && q === linePos, isFirstLine && q === 0);
+          rule = cands[k];
+        }
+        if (m) {
+          best = { rule, m, priority: inj.priority };
+          bestAt = q;
+          break;
+        }
+      }
+      if (bestAt === linePos) break;
+    }
+    if (!best) return undefined;
+    if (!found || bestAt < found.m.index || (best.priority === -1 && bestAt === found.m.index))
+      return best;
     return undefined;
   }
 
@@ -441,22 +910,27 @@ export function runGrammar(grammar: Grammar, code: string, out: Emitter): void {
   function search(
     scan: Scan,
     from: number,
-    re: Regex,
+    re: Re,
     allowG: boolean,
     isFirstLine: boolean,
   ): RegExpExecArray | null {
     const line = scan.line;
     for (let q = from; q <= line.length; q++) {
-      const c = q < line.length ? line.charCodeAt(q) : -1;
-      if (!fits(re.first, (c < 0 ? 129 : c < 128 ? c : 128) + (q === 0 ? 130 : 0))) continue;
+      if (scan.unicode && q > from && isLowSurrogateAt(line, q)) continue;
+      if (!fitsKey(re, keyAt(line, q))) continue;
       const m = exec(re, scan, q, allowG && q === from, isFirstLine && q === 0);
       if (m) return m;
     }
     return null;
   }
 
-  function exec(re: Regex, scan: Scan, q: number, g: boolean, a: boolean): RegExpExecArray | null {
+  function exec(re: Re, scan: Scan, q: number, g: boolean, a: boolean): RegExpExecArray | null {
     const line = scan.line;
+    if (re.prev !== undefined) {
+      if (q === 0) return null;
+      const p = line.charCodeAt(q - 1);
+      if (re.prev[p < 128 ? p : OTHER] !== 1) return null;
+    }
     if (re.req) {
       // the characters every match has: each one's next place from q, looked up once per scan
       for (let k = 0; k < re.req.length; k++) {
@@ -476,14 +950,11 @@ export function runGrammar(grammar: Grammar, code: string, out: Emitter): void {
       m.indices = [[q, q + re.lit.length]] as unknown as RegExpIndicesArray;
       return m;
     }
-    const off = (re.g && !g) || (re.a && !a);
-    const r = off
-      ? (re.no ??= compile(re, "(?!)", "(?!)"))
-      : (re.yes ??= compile(re, "", "(?<![\\s\\S])"));
+    const r = re.get((scan.unicode ? 4 : 0) | (re.g && g ? 2 : 0) | (re.a && a ? 1 : 0));
     let text = line;
     let shift = 0;
     if (line.length > LONG_LINE) {
-      // a long line: the regexes see a window of it around q (lookaheads stay bounded: linear time)
+      // a long line: the regexes see a window of it around q (lookarounds stay bounded: linear time)
       if (
         scan.win === "" ||
         q < scan.winStart + (scan.winStart > 0 ? WINDOW_BACK / 2 : 0) ||
@@ -491,11 +962,14 @@ export function runGrammar(grammar: Grammar, code: string, out: Emitter): void {
       ) {
         scan.winStart = Math.max(0, q - WINDOW_BACK);
         scan.winEnd = Math.min(line.length, q + WINDOW_AHEAD);
+        // (a character no grammar matches stands for the text cut off on either side)
+        const pre = scan.winStart > 0 ? "￿" : "";
         scan.win =
-          line.slice(scan.winStart, scan.winEnd) + (scan.winEnd < line.length ? "\uffff" : "");
+          pre + line.slice(scan.winStart, scan.winEnd) + (scan.winEnd < line.length ? "￿" : "");
+        scan.winShift = scan.winStart - pre.length;
       }
       text = scan.win;
-      shift = scan.winStart;
+      shift = scan.winShift;
     }
     r.lastIndex = q - shift;
     const m = r.exec(text);
@@ -513,138 +987,65 @@ export function runGrammar(grammar: Grammar, code: string, out: Emitter): void {
   /** A match's captures (vscode-textmate's handleCaptures): scopes, nested by range; patterns retokenize. */
   function captures(
     line: string,
+    scan: Scan,
     isFirstLine: boolean,
     frame: Frame,
-    caps: Caps,
+    caps: Cap[] | undefined,
     m: RegExpExecArray,
   ): void {
-    if (caps === 0) return;
+    if (caps === undefined) return;
     const idx = m.indices!;
     const maxEnd = m.index + m[0].length;
-    const local: Array<[string, number]> = [];
-    for (const [g, name, list] of caps) {
-      const r = idx[g];
+    const count = Math.min(caps.length, idx.length);
+    let local: Array<[Scopes, number]> | undefined;
+    for (let i = 0; i < count; i++) {
+      const cap = caps[i];
+      if (cap === undefined) continue;
+      const r = idx[i];
       if (!r || r[0] === r[1]) continue;
       if (r[0] > maxEnd) break;
-      while (local.length && local[local.length - 1]![1] <= r[0]) {
+      while (local?.length && local[local.length - 1]![1] <= r[0]) {
         const [s, e] = local.pop()!;
         produce(s, e);
       }
-      produce(local.length ? local[local.length - 1]![0] : frame.content, r[0]);
-      if (list >= 0) {
-        const scope = name ? (name.includes("$") ? substitute(name, line, m) : name) : "";
-        const scopes = push(frame.content, scope);
-        const rule = capRule(frame.rule, g, list);
+      produce(local?.length ? local[local.length - 1]![0] : frame.contentScopes, r[0]);
+      if (cap.rule) {
+        const nameScopes = frame.contentScopes.push(nameOf(cap.name, line, m));
         const clone: Frame = {
           parent: frame,
-          rule,
-          list,
+          rule: cap.rule,
           line: lineNo,
           enterPos: r[0],
           anchorPos: -1,
           capturedEOL: false,
+          end: undefined,
           lastWhile: frame.lastWhile,
-          name: scopes,
-          content: scopes,
+          nameScopes,
+          contentScopes: nameScopes.push(nameOf(cap.content, line, m)),
         };
-        tokenizeLine(line.slice(0, r[1]), isFirstLine && r[0] === 0, r[0], clone, false);
+        tokenizeLine(line.slice(0, r[1]), isFirstLine && r[0] === 0, r[0], clone, false, scan.unicode);
         continue;
       }
-      if (name) {
-        const base = local.length ? local[local.length - 1]![0] : frame.content;
-        local.push([push(base, name.includes("$") ? substitute(name, line, m) : name), r[1]]);
+      if (cap.name) {
+        const base = local?.length ? local[local.length - 1]![0] : frame.contentScopes;
+        (local ??= []).push([base.push(nameOf(cap.name, line, m)), r[1]]);
       }
     }
-    while (local.length) {
+    while (local?.length) {
       const [s, e] = local.pop()!;
       produce(s, e);
     }
   }
-
-  function capRule(owner: Rule | undefined, group: number, list: number): Rule {
-    const key = owner ?? rootCaps;
-    const map = (key.capRules ??= new Map());
-    let r = map.get(group * 4096 + list);
-    if (!r) {
-      r = { ...NO_RULE, list, capRules: undefined };
-      map.set(group * 4096 + list, r);
-    }
-    return r;
-  }
 }
 
-/** A string being scanned (a line, or a line up to a capture's end): its lookups. */
-interface Scan {
-  id: number;
-  line: string;
-  /** For each ASCII character, its next index from where it was last looked up (-1: none), and that lookup's scan. */
-  next: Int32Array;
-  stamp: Int32Array;
-  /** A long line's window: its text and where it starts and ends in the line. */
-  win: string;
-  winStart: number;
-  winEnd: number;
-}
-let scans = 0;
-let depth = 0;
-const pool: Scan[] = [];
-function enter(line: string): Scan {
-  let s = pool[depth];
-  if (!s)
-    pool[depth] = s = {
-      id: 0,
-      line: "",
-      next: new Int32Array(128),
-      stamp: new Int32Array(128),
-      win: "",
-      winStart: 0,
-      winEnd: 0,
-    };
-  depth++;
-  s.id = ++scans;
-  s.line = line;
-  s.win = "";
-  return s;
-}
-/** Lines longer than this are matched in windows: WINDOW_BACK before the position, WINDOW_AHEAD after. */
-const LONG_LINE = 2000;
-const WINDOW_BACK = 200;
-const WINDOW_AHEAD = 2000;
-
-/** A source of only escaped punctuation and plain characters (no groups, classes or operators). */
-const LITERAL = /^(?:\\[^\dA-Za-z]|[^\\()[\]{}|?*+.^$])+$/;
-/** Regexes by source and flags: rules with the same regex share it (compiled once). */
-const compiled = new Map<string, RegExp>();
-/** A regex's variant: `\G` and `\A` as given. */
-function compile(re: Regex, G: string, A: string): RegExp {
-  const src = re.g || re.a ? re.src.replace(/\\G/g, G).replace(/\\A/g, A) : re.src;
-  const key = re.flags + "/" + src;
-  let r = compiled.get(key);
-  if (!r) compiled.set(key, (r = new RegExp(src, re.flags)));
-  return r;
+function isLowSurrogateAt(line: string, q: number): boolean {
+  const c = line.charCodeAt(q);
+  if (c < 0xdc00 || c > 0xdfff) return false;
+  const p = line.charCodeAt(q - 1);
+  return p >= 0xd800 && p <= 0xdbff;
 }
 
-const NO_REGEX: Regex = {
-  yes: /(?!)/y,
-  no: /(?!)/y,
-  src: "(?!)",
-  flags: "y",
-  lit: undefined,
-  g: false,
-  a: false,
-  first: undefined,
-  ws: undefined,
-  req: "",
-};
-const NO_RULE: Rule = {
-  kind: 3,
-  head: NO_REGEX,
-  name: "",
-  caps: 0,
-  end: undefined,
-  endCaps: 0,
-  list: -1,
-  content: "",
-  capRules: undefined,
-};
-const rootCaps: Rule = { ...NO_RULE };
+/** For benchmarks: how many regexes are compiled so far. */
+export function engineStats(): { regexes: number } {
+  return { regexes: compiled.size };
+}

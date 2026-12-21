@@ -1,0 +1,491 @@
+// Dev-only: the generated grammars (src/textmate/grammars/, run by src/textmate/engine.ts) against
+// Shiki (Oniguruma) itself, grammar by grammar: the full scope stack of every non-space character on
+// (a) the Opal corpus where it has the language (test/parity/corpus.ts; its ids are Prism's) and
+// (b) fuzz input made of the grammar's own literals and random code-ish text; speed (warm, both on
+// the same texts) and, with --cold, a first highlight in a fresh process (import, regex
+// compilation, one highlight) for both.
+//   tsx scripts/textmate/check-grammars.ts [name …] [--cold] [--regex] [--diffs n] [--json file]
+//   --regex: also every translated regex against Oniguruma at every position of the texts' lines.
+//   BUDGET=chars of corpus per language (default 40000), FUZZ=fuzz texts (default 24).
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { performance } from "node:perf_hooks";
+import { pathToFileURL } from "node:url";
+import { corpus } from "../../test/parity/corpus";
+import { rng } from "../../test/parity/fuzz";
+import { Emitter } from "../../src/textmate/emit";
+import { type GrammarData, Registry, tokenize } from "../../src/textmate/engine";
+import { shiki } from "./shiki";
+import { readAs, translate } from "./onig-to-js";
+
+const args = process.argv.slice(2);
+const flag = (f: string) => args.includes(f);
+const opt = (f: string) => (args.includes(f) ? args[args.indexOf(f) + 1] : undefined);
+const DIFFS = Number(opt("--diffs") ?? 0);
+const jsonOut = opt("--json");
+const names = args.filter((a, i) => !a.startsWith("--") && !["--diffs", "--json"].includes(args[i - 1]!));
+const BUDGET = Number(process.env.BUDGET ?? 40_000);
+const FUZZ = Number(process.env.FUZZ ?? 24);
+const root = path.join(import.meta.dirname, "../..");
+const GRAMMARS = path.join(root, "src/textmate/grammars");
+const manifest: Record<string, any> = JSON.parse(
+  fs.readFileSync(path.join(GRAMMARS, "manifest.json"), "utf8"),
+);
+const langsDist = path.join(root, "node_modules/@shikijs/langs/dist");
+
+/** Corpus ids (Prism's) for Shiki's languages where they differ. */
+const PRISM: Record<string, string[]> = {
+  html: ["markup"],
+  xml: ["markup"],
+  shellscript: ["bash"],
+  "objective-c": ["objectivec"],
+  "objective-cpp": ["objectivec"],
+  vb: ["visual-basic", "vbnet"],
+  make: ["makefile"],
+  viml: ["vim"],
+  jsonc: ["json"],
+  json5: ["json5"],
+  latex: ["latex"],
+  tex: ["latex"],
+  "actionscript-3": ["actionscript"],
+  "ssh-config": [],
+  powershell: ["powershell"],
+  "git-commit": ["git"],
+  "git-rebase": ["git"],
+  "angular-ts": ["typescript"],
+  "angular-html": ["markup"],
+  vue: ["markup"],
+  svelte: ["markup"],
+  astro: ["markup"],
+  emacs: ["lisp"],
+  "common-lisp": ["lisp"],
+  dotenv: ["properties"],
+  "fortran-free-form": ["fortran"],
+  "fortran-fixed-form": ["fortran"],
+  proto: ["protobuf"],
+  bat: ["batch"],
+  ini: ["ini"],
+  "c#": ["csharp"],
+  razor: ["cshtml"],
+  zsh: ["bash"],
+  nginx: ["nginx"],
+  "wolfram": ["wolfram"],
+  "graphql": ["graphql"],
+  "llvm": ["llvm"],
+  "hlsl": ["hlsl"],
+  "wasm": ["wasm"],
+  "wgsl": ["wgsl"],
+  "rst": ["rest"],
+  "systemd": ["systemd"],
+  "apache": ["apacheconf"],
+  "ocaml": ["ocaml"],
+  "fsharp": ["fsharp"],
+  "plsql": ["plsql"],
+  "glsl": ["glsl"],
+  "lua": ["lua"],
+  "luau": ["lua"],
+  "regexp": ["regex"],
+  "riscv": [],
+  "asm": ["nasm"],
+  "mermaid": ["mermaid"],
+  "jinja": ["django"],
+  "twig": ["twig"],
+  "handlebars": ["handlebars"],
+  "erb": ["erb"],
+  "ejs": ["ejs"],
+  "liquid": ["liquid"],
+  "smalltalk": ["smalltalk"],
+  "kusto": ["kusto"],
+  "prisma": [],
+  "typst": [],
+  "terraform": ["hcl"],
+  "hcl": ["hcl"],
+  "docker": ["docker"],
+  "dockerfile": ["docker"],
+  "cmake": ["cmake"],
+  "coffee": ["coffeescript"],
+  "purescript": ["purescript"],
+  "racket": ["racket"],
+  "scheme": ["scheme"],
+  "clojure": ["clojure"],
+  "elm": ["elm"],
+  "nim": ["nim"],
+  "zig": ["zig"],
+  "v": ["v"],
+  "vala": ["vala"],
+  "d": ["d"],
+  "dart": ["dart"],
+  "crystal": ["crystal"],
+  "julia": ["julia"],
+  "r": ["r"],
+  "matlab": ["matlab"],
+  "sas": ["sas"],
+  "stata": ["stata"],
+  "abap": ["abap"],
+  "cobol": ["cobol"],
+  "ada": ["ada"],
+  "pascal": ["pascal"],
+  "prolog": ["prolog"],
+  "tcl": ["tcl"],
+  "perl": ["perl"],
+  "raku": [],
+  "haxe": ["haxe"],
+  "groovy": ["groovy"],
+  "scala": ["scala"],
+  "kotlin": ["kotlin"],
+  "java": ["java"],
+  "swift": ["swift"],
+  "rust": ["rust"],
+};
+
+// ------------------------------------------------------------------------------------------------
+// grammars
+
+const modules = new Map<string, GrammarData>();
+async function grammar(name: string): Promise<GrammarData> {
+  let g = modules.get(name);
+  if (!g) {
+    g = (await import(pathToFileURL(path.join(GRAMMARS, name + ".ts")).href)).default as GrammarData;
+    modules.set(name, g);
+  }
+  return g;
+}
+/** The grammars Shiki loads for a language: its @shikijs/langs module's (it and those it embeds). */
+async function closure(name: string): Promise<any[]> {
+  return (await import(pathToFileURL(path.join(langsDist, name + ".mjs")).href)).default;
+}
+
+// ------------------------------------------------------------------------------------------------
+// texts
+
+function corpusTexts(name: string): string[] {
+  const ids = [name, ...(PRISM[name] ?? []), ...(manifest[name]?.aliases ?? [])];
+  for (const id of ids) {
+    const out: string[] = [];
+    let size = 0;
+    for (const f of corpus(id)) {
+      let t: string;
+      try {
+        t = fs.readFileSync(f, "utf8");
+      } catch {
+        continue;
+      }
+      t = t.replace(/\r\n?/g, "\n");
+      if (t.length > 30_000 || !t.trim()) continue;
+      out.push(t);
+      size += t.length;
+      if (size > BUDGET) break;
+    }
+    if (out.length) return out;
+  }
+  return [];
+}
+
+/** Literal pieces of a grammar's regexes (keywords, punctuation, delimiters). */
+function literals(raw: any): string[] {
+  const out = new Set<string>();
+  const seen = new Set<any>();
+  const walk = (r: any) => {
+    if (!r || typeof r !== "object" || seen.has(r)) return;
+    seen.add(r);
+    for (const k of ["match", "begin", "end", "while"]) {
+      const s = r[k];
+      if (typeof s !== "string") continue;
+      const plain = s.replace(/\(\?[<!=:>ix-]*/g, " ").replace(/\\[pPk]\{[^}]*\}|\\[gk]<[^>]*>/g, " ");
+      for (const m of plain.matchAll(/(?:\\.|[^\\()[\]{}|?*+^$.\s])+/g)) {
+        const t = m[0].replace(/\\([^A-Za-z0-9])/g, "$1").replace(/\\[A-Za-z0-9]/g, "");
+        if (t && t.length <= 24) out.add(t);
+      }
+    }
+    for (const v of Object.values(r)) walk(v);
+  };
+  walk(raw);
+  return [...out];
+}
+
+const GENERIC = [
+  " ", " ", " ", "  ", "\t", "\n", "\n", "\n", "\n\n", "x", "foo", "Bar", "_a1", "123", "0x1F", "1.5e3",
+  '"', "'", "`", '"str"', "'c'", "(", ")", "{", "}", "[", "]", "<", ">", "=", ";", ",", ".", ":", "#",
+  "//", "/*", "*/", "--", "-", "+", "*", "/", "\\", "@", "$", "%", "&", "|", "!", "?", "é", "中", "😀",
+  "->", "=>", "::", "<=", "==", "\r\n",
+];
+
+function fuzzTexts(name: string, raw: any[]): string[] {
+  const lits = raw.flatMap(literals);
+  const pieces = [...GENERIC, ...GENERIC, ...lits];
+  const random = rng(name.split("").reduce((a, c) => a * 31 + c.charCodeAt(0), 7) >>> 0);
+  const out: string[] = [];
+  for (let k = 0; k < FUZZ; k++) {
+    let s = "";
+    const n = 40 + Math.floor(random() * 160);
+    for (let i = 0; i < n; i++) s += pieces[Math.floor(random() * pieces.length)];
+    out.push(s);
+  }
+  return out;
+}
+
+// ------------------------------------------------------------------------------------------------
+// comparison
+
+/** Every character's scope stack (root first, space-separated), ours. */
+function ours(reg: Registry, scope: string, code: string): string[] {
+  const out = new Emitter(scope);
+  tokenize(reg, scope, code, out);
+  const at: string[] = [];
+  for (const t of out.tokens) for (let i = 0; i < t.content.length; i++) at.push(t.scopes);
+  if (at.length !== code.length) throw new Error(`covered ${at.length} of ${code.length} characters`);
+  return at;
+}
+
+function theirs(hl: any, name: string, code: string): string[] {
+  const at: string[] = new Array(code.length).fill("");
+  const lines = hl.codeToTokensBase(code, {
+    lang: name,
+    theme: "github-dark",
+    tokenizeTimeLimit: 0,
+    includeExplanation: "scopeName",
+  });
+  // offsets: Shiki's tokens carry them (lines split at \r?\n)
+  for (const line of lines)
+    for (const tk of line) {
+      let o = tk.offset;
+      for (const e of tk.explanation ?? []) {
+        const sc = e.scopes.map((x: any) => x.scopeName).join(" ");
+        at.fill(sc, o, o + e.content.length);
+        o += e.content.length;
+      }
+    }
+  return at;
+}
+
+interface Score {
+  same: number;
+  total: number;
+  diffs: string[];
+}
+function compare(code: string, mine: string[], want: string[], s: Score): void {
+  for (let k = 0; k < code.length; k++) {
+    const c = code.charCodeAt(k);
+    if (c === 32 || c === 9 || c === 10 || c === 13) continue;
+    s.total++;
+    if (mine[k] === want[k]) s.same++;
+    else if (s.diffs.length < DIFFS) {
+      const ls = code.lastIndexOf("\n", k - 1) + 1;
+      const le = code.indexOf("\n", k);
+      const line = code.slice(ls, le < 0 ? code.length : le);
+      s.diffs.push(
+        `  ${JSON.stringify(line.slice(0, 160))} @${k - ls} ${JSON.stringify(code[k])}\n    shiki: ${want[k]}\n    ours:  ${mine[k]}`,
+      );
+    }
+  }
+}
+
+function time(f: () => void, runs = 3): number {
+  f();
+  let best = Infinity;
+  for (let i = 0; i < runs; i++) {
+    const t = performance.now();
+    f();
+    best = Math.min(best, performance.now() - t);
+  }
+  return best;
+}
+
+// ------------------------------------------------------------------------------------------------
+// regex check: each translated regex against Oniguruma, at every position of the texts' lines
+
+let onig: any;
+async function regexCheck(raw: any[], texts: string[]): Promise<{ checked: number; bad: string[] }> {
+  if (!onig) {
+    const { createOnigurumaEngine } = await import(
+      pathToFileURL(path.join(root, "node_modules/@shikijs/engine-oniguruma/dist/index.mjs")).href
+    );
+    onig = await createOnigurumaEngine(import(pathToFileURL(path.join(root, "node_modules/shiki/dist/wasm.mjs")).href));
+  }
+  const sources = new Set<string>();
+  const seen = new Set<any>();
+  const walk = (r: any) => {
+    if (!r || typeof r !== "object" || seen.has(r)) return;
+    seen.add(r);
+    for (const k of ["match", "begin", "end", "while"])
+      if (typeof r[k] === "string" && !(k !== "match" && k !== "begin" && /\\\d/.test(r[k]))) sources.add(r[k]);
+    for (const v of Object.values(r)) walk(v);
+  };
+  raw.forEach(walk);
+  const lines = [...new Set(texts.flatMap((t) => t.split("\n")))].slice(0, 400).map((l) => l + "\n");
+  const bad: string[] = [];
+  let checked = 0;
+  for (const src of sources) {
+    let t;
+    try {
+      t = translate(src, new Set(Array.from({ length: 40 }, (_, i) => i)));
+    } catch {
+      continue;
+    }
+    let scanner: any;
+    try {
+      scanner = onig.createScanner([src]);
+    } catch {
+      continue;
+    }
+    const ci = t.flags.includes("i") ? "i" : "";
+    // sticky (at the position, `\G` matching there) and searching (`\G` not matching), per reading
+    const res = [false, true].map((u) => ({
+      at: new RegExp(readAs(t.src, u), "y" + ci + (u ? "u" : "")),
+      from: new RegExp(readAs(t.src.replace(/\\G/g, "(?!)"), u), "g" + ci + (u ? "u" : "")),
+    }));
+    checked++;
+    outer: for (const line of lines) {
+      const uni = /[^\0-\x7f]/.test(line);
+      const re = res[uni ? 1 : 0]!;
+      const str = onig.createString(line);
+      for (let pos = 0; pos <= line.length; pos++) {
+        // (not inside a surrogate pair)
+        if (uni && pos > 0 && /[\udc00-\udfff]/.test(line[pos] ?? "") && /[\ud800-\udbff]/.test(line[pos - 1]!)) continue;
+        const m = scanner.findNextMatchSync(str, pos, 0);
+        re.at.lastIndex = pos;
+        let mine = re.at.exec(line);
+        if (!mine && pos < line.length) {
+          re.from.lastIndex = pos + (uni && line.codePointAt(pos)! > 0xffff ? 2 : 1);
+          mine = re.from.exec(line);
+          // (V8 tries the middle of a surrogate pair; the engine doesn't)
+          while (mine && uni && isLowSurrogate(line, mine.index)) {
+            re.from.lastIndex = mine.index + 1;
+            mine = re.from.exec(line);
+          }
+        }
+        const a = m ? `${m.captureIndices[0].start}-${m.captureIndices[0].end}` : "none";
+        const b = mine ? `${mine.index}-${mine.index + mine[0].length}` : "none";
+        if (a !== b) {
+          bad.push(`${JSON.stringify(src).slice(0, 200)} on ${JSON.stringify(line.slice(0, 80))} @${pos}: onig ${a}, ours ${b}`);
+          break outer;
+        }
+      }
+    }
+  }
+  return { checked, bad };
+}
+
+const isLowSurrogate = (s: string, i: number) =>
+  i > 0 && /[\udc00-\udfff]/.test(s[i] ?? "") && /[\ud800-\udbff]/.test(s[i - 1]!);
+
+// ------------------------------------------------------------------------------------------------
+// cold: a fresh process, a first highlight
+
+function cold(name: string, sample: string): { ours: number; oursImport: number; shiki: number; regexes: number } {
+  const file = path.join(root, ".dev-cold-sample.txt");
+  fs.writeFileSync(file, sample);
+  try {
+    const run = (script: string) =>
+      JSON.parse(
+        execFileSync("npx", ["tsx", path.join(import.meta.dirname, "cold.ts"), script, name, file], {
+          encoding: "utf8",
+          timeout: 120_000,
+          cwd: root,
+        })
+          .trim()
+          .split("\n")
+          .pop()!,
+      );
+    const best = (script: string) => {
+      const r = [run(script), run(script), run(script)];
+      return r.reduce((a, b) => (b.first + b.import < a.first + a.import ? b : a));
+    };
+    const o = best("ours");
+    const s = best("shiki");
+    return { ours: o.first, oursImport: o.import, shiki: s.first + s.import, regexes: o.regexes };
+  } finally {
+    fs.rmSync(file, { force: true });
+  }
+}
+
+// ------------------------------------------------------------------------------------------------
+
+const { createHighlighterCore } = shiki;
+const { createOnigurumaEngine } = await import(
+  pathToFileURL(path.join(root, "node_modules/@shikijs/engine-oniguruma/dist/index.mjs")).href
+);
+const engine = await createOnigurumaEngine(import(pathToFileURL(path.join(root, "node_modules/shiki/dist/wasm.mjs")).href));
+const theme = (
+  await import(pathToFileURL(path.join(root, "node_modules/@shikijs/themes/dist/github-dark.mjs")).href)
+).default;
+const list = names.length
+  ? names
+  : Object.keys(manifest)
+      .filter((n) => manifest[n].bundled)
+      .sort();
+
+interface Row {
+  name: string;
+  rules: number;
+  regexes: number;
+  corpus?: number;
+  corpusChars: number;
+  fuzz: number;
+  ours?: number;
+  shiki?: number;
+  coldOurs?: number;
+  coldImport?: number;
+  coldShiki?: number;
+  coldRegexes?: number;
+  regexChecked?: number;
+  regexBad?: number;
+  error?: string;
+}
+const rows: Row[] = [];
+for (const name of list) {
+  const row: Row = {
+    name,
+    rules: manifest[name]?.rules ?? 0,
+    regexes: manifest[name]?.regexes ?? 0,
+    corpusChars: 0,
+    fuzz: 0,
+  };
+  rows.push(row);
+  try {
+    const raw = await closure(name);
+    const hl = await createHighlighterCore({ engine, langs: [raw], themes: [theme] });
+    const reg = new Registry();
+    for (const g of raw) reg.add(await grammar(g.name));
+    const scope = raw.find((g: any) => g.name === name).scopeName;
+    const texts = corpusTexts(name);
+    const fuzz = fuzzTexts(name, raw);
+    const sc: Score = { same: 0, total: 0, diffs: [] };
+    for (const t of texts) compare(t, ours(reg, scope, t), theirs(hl, name, t), sc);
+    if (texts.length) row.corpus = sc.same / Math.max(1, sc.total);
+    row.corpusChars = texts.reduce((a, t) => a + t.length, 0);
+    const sf: Score = { same: 0, total: 0, diffs: [] };
+    for (const t of fuzz) compare(t, ours(reg, scope, t), theirs(hl, name, t), sf);
+    row.fuzz = sf.same / Math.max(1, sf.total);
+    const bench = texts.length ? texts : fuzz;
+    row.ours = time(() => bench.forEach((t) => ours(reg, scope, t)));
+    row.shiki = time(() => bench.forEach((t) => hl.codeToTokensBase(t, { lang: name, theme: "github-dark", tokenizeTimeLimit: 0 })));
+    if (flag("--regex")) {
+      const r = await regexCheck(raw, [...texts, ...fuzz]);
+      row.regexChecked = r.checked;
+      row.regexBad = r.bad.length;
+      for (const b of r.bad.slice(0, 5)) console.log("  regex: " + b);
+    }
+    if (flag("--cold")) {
+      const sample = bench.join("\n").slice(0, 4000);
+      const c = cold(name, sample);
+      row.coldOurs = c.ours;
+      row.coldImport = c.oursImport;
+      row.coldShiki = c.shiki;
+      row.coldRegexes = c.regexes;
+    }
+    hl.dispose();
+    const pct = (x?: number) => (x === undefined ? "–" : (100 * x).toFixed(2) + "%");
+    console.log(
+      `${name}: corpus ${pct(row.corpus)} (${row.corpusChars} chars), fuzz ${pct(row.fuzz)}, ${row.ours!.toFixed(1)} ms vs shiki ${row.shiki!.toFixed(1)} ms` +
+        (row.coldOurs !== undefined ? `, cold ${row.coldOurs.toFixed(1)}+${row.coldImport!.toFixed(1)} ms vs ${row.coldShiki!.toFixed(1)} ms (${row.coldRegexes} regexes)` : "") +
+        (row.regexChecked !== undefined ? `, regexes ${row.regexChecked - row.regexBad!}/${row.regexChecked} same` : ""),
+    );
+    for (const d of [...sc.diffs, ...sf.diffs]) console.log(d);
+  } catch (e) {
+    row.error = (e as Error).message;
+    console.log(`${name}: ERROR ${(e as Error).stack?.split("\n").slice(0, 3).join(" | ")}`);
+  }
+}
+if (jsonOut) fs.writeFileSync(jsonOut, JSON.stringify(rows, null, 1));
