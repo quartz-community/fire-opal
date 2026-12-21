@@ -2,7 +2,7 @@
 // name's row is what the tree says it is (a class before `::`, a named argument, a type, a call,
 // …), and the colour it should have is the one Opal gives that kind in JavaScript and Python:
 // types and calls the function colour, named arguments the property colour. Prism colours most
-// PHP names already; the rich tokens only reach classes before `::` and named arguments.
+// PHP names already; the rich tokens only reach classes before `::`, named arguments and traits.
 // nvim-treesitter's highlight query over the same tree is scored too, for comparison with an
 // editor.
 import type { Node } from "web-tree-sitter";
@@ -51,6 +51,8 @@ function kind(node: Node): [string, Array<string | null>] | undefined {
     up.type === "namespace_use_declaration"
   )
     return ["namespace", [null, "function"]];
+  // a trait a class uses (`use A, \B\C;` in its body)
+  if (up.type === "use_declaration") return ["trait use", F];
   if (SCOPED.has(up.type)) {
     const scope = up.childForFieldName("scope") ?? up.namedChild(0);
     if (same(scope, at)) return ["class before ::", F];
@@ -126,6 +128,7 @@ const language: OracleLanguage = {
   rows: [
     "type decl",
     "type use",
+    "trait use",
     "function decl",
     "call",
     "property read",
@@ -138,6 +141,7 @@ const language: OracleLanguage = {
   ],
   thresholds: {
     "type use": 0.95,
+    "trait use": 0.95,
     "class before ::": 0.95,
     "named argument": 0.95,
     // names that aren't any of these keep Obsidian's colour (none): precision
