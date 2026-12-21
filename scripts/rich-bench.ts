@@ -67,6 +67,9 @@ export const RICH_LANGUAGES = [
   "vala",
   "d",
   "crystal",
+  "haskell",
+  "elm",
+  "purescript",
 ];
 
 /** The files a language's block is made of: JSX and TSX also take JavaScript's and TypeScript's. */
@@ -101,9 +104,14 @@ function sound(tokenize: Tokenize, text: string): boolean {
       const t = stream[k]!;
       if (typeof t !== "string" && t.length > LONGEST) return false;
     }
-    const last = stream[stream.length - 1];
+    let last = stream[stream.length - 1];
     if (last === undefined) return false;
-    if (typeof last === "string") return last.includes(PROBE);
+    if (typeof last === "string" && last.includes(PROBE)) return true;
+    // (a grammar with a token for every name, Haskell's and Elm's `hvariable`: the probe's token
+    // before the line break)
+    if (typeof last === "string" && !last.trim()) last = stream[stream.length - 2];
+    if (last === undefined || typeof last === "string") return false;
+    if (last.content === PROBE) return true;
     if (!Array.isArray(last.content)) return false;
     stream = last.content as typeof stream;
   }

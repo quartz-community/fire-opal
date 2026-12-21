@@ -1,0 +1,26 @@
+type Person = { name :: String, age :: Int }
+    name:property  age:property
+type Named r = ( name :: String | r )
+    name:property
+adults :: Array Person -> Array Person
+    adults:function
+adults = filter \p -> p.age >= 18
+    adults:function  filter:function  p:parameter  p:parameter  age:property-access
+greet :: forall r. { | Named r } -> String
+    greet:function
+greet { name } = "Hello, " <> name
+    greet:function  name:parameter  name:parameter
+older :: Int -> Person -> Person
+    older:function
+older n p = p { age = p.age + n }
+    older:function  n:parameter  p:parameter  p:parameter  age:property  p:parameter  age:property-access  n:parameter
+  let people = [ { name: "Ada", age: 36 }, { name: "Tim", age: 12 } ]
+    name:property  age:property  name:property  age:property
+  log (greet { name: "world" })
+    log:function  greet:function  name:property
+  log $ show (length (adults people))
+    length:function  adults:function
+    [ first, _ ] -> log (_.name first)
+    log:function  name:property-access
+    _ -> pure unit
+    pure:function

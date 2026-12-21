@@ -17,6 +17,8 @@ Obsidian's stylesheet already colours. Languages without a refiner are unchanged
 
 More `CLike` dialects: `apex.ts`, `solidity.ts`, `groovy.ts` (Groovy, Gradle), `vala.ts`, `d.ts`;
 `ruby.ts` refines Crystal too (its own lexicon, Ruby's classifier).
+`haskell.ts` refines Haskell, Elm and PureScript (one classifier, a dialect each, that follows
+their layout: blocks by column).
 
 ## Rules
 

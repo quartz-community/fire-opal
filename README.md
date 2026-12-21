@@ -85,8 +85,8 @@ them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as 
 classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
 tokens: JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++,
 Objective-C, GLSL, HLSL, Arduino, Go, Rust, Ruby, PHP, Lua, Apex, Solidity, Groovy, Gradle,
-Vala, D, Crystal, Nix, HCL, SQL, Bash (and shell sessions), PowerShell, R, Julia, OCaml and F#; the
-others are unchanged in rich mode.
+Vala, D, Crystal, Nix, HCL, SQL, Bash (and shell sessions), PowerShell, R, Julia, OCaml, F#,
+Haskell, Elm and PureScript; the others are unchanged in rich mode.
 
 JavaScript, TypeScript, JSX and TSX:
 
@@ -289,6 +289,31 @@ attributes stay plain. An OCaml parameter's use follows `let … in`, `match`/`f
 and `M.(…)` don't hide it. An F# parameter is visible in its function's lines (the offside rule:
 the lines indented past its header, in its bracket); a `let` or a pattern that binds its name
 makes it plain for the rest of its function.
+
+Haskell, Elm and PureScript (Prism colours keywords, operators, builtins such as `map` and
+`show`, and every capitalised name: types, constructors, modules; the other names are
+uncoloured `hvariable` tokens, which the rich tokens wrap):
+
+| What                                                                                   | Token             | Colour            |
+| -------------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| functions: `f x y = …`, signatures of a function's type (`f :: a -> b`, Elm's `f : …`) | `function`        | `--code-function` |
+| values with a function's signature or a lambda (`k = \x -> …`)                         | `function`        | `--code-function` |
+| applications: the first name of a row (`f x y`, `M.lookup k m`, Elm's `f -x`)          | `function`        | `--code-function` |
+| parameters: equations' patterns, operators' operands (`x <+> y = …`), lambdas          | `parameter`       | `--code-property` |
+| parameters' uses in their equation (guards, `where`) and the functions there           | `parameter`       | `--code-property` |
+| record fields: `data P = P { a :: Int }`, `r { a = 1 }`, `{ a : Int }`, `{ a: 1 }`     | `property`        | `--code-property` |
+| PureScript's row labels (`( a :: Int \| r )`)                                          | `property`        | `--code-property` |
+| Elm's and PureScript's field reads (`r.a`, `.a`, `_.a`)                                | `property-access` | `--code-function` |
+
+The code's layout is followed: a `where`, `let`, `do` or `of` block's items start at its column,
+a line further left ends it, and a line further right goes on with its item (an application's
+argument on the next line counts). An application's function needs an argument after it (`g` in
+`f g x` is one; a name alone, `x |> g`, stays plain). Names a pattern binds (a `case`'s, `x <-`,
+`let (a, b) =`), type variables, export and import lists, kinds' annotations, punned fields
+outside a function's patterns and Haskell's `r.field` (a composition without spaces otherwise)
+stay plain. A `where`'s, a `let`'s or a list comprehension's generator's name hides a parameter
+of the same name in all of its scope, also before it; a `case`, a lambda or `x <-` from where it
+binds.
 
 PHP (Prism already colours nearly every name: variables, `->property`, calls, type hints, `new`):
 

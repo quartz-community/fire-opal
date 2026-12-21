@@ -1,0 +1,56 @@
+module Counter exposing (Model, Msg(..), init, update, view)
+
+import Html exposing (Html, button, div, text)
+import Html.Events exposing (onClick)
+
+
+type alias Model =
+    { count : Int
+    , step : Int
+    }
+
+
+type Msg
+    = Increment
+    | Decrement
+    | SetStep Int
+
+
+init : Model
+init =
+    { count = 0, step = 1 }
+
+
+update : Msg -> Model -> Model
+update msg model =
+    case msg of
+        Increment ->
+            { model | count = model.count + model.step }
+
+        Decrement ->
+            { model | count = model.count - model.step }
+
+        SetStep n ->
+            { model | step = clamp 1 10 n }
+
+
+view : Model -> Html Msg
+view model =
+    let
+        label =
+            String.fromInt model.count
+
+        steps =
+            List.map (\s -> button [ onClick (SetStep s) ] [ text (String.fromInt s) ]) (List.range 1 3)
+    in
+    div []
+        [ button [ onClick Decrement ] [ text "-" ]
+        , div [] [ text label ]
+        , button [ onClick Increment ] [ text "+" ]
+        , div [] steps
+        ]
+
+
+names : List { a | name : String } -> List String
+names =
+    List.map .name
