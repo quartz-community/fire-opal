@@ -10,6 +10,7 @@ import { python } from "./python";
 import { java } from "./java";
 import { csharp } from "./csharp";
 import { kotlinScopes } from "./kotlin";
+import { jsx, tsx, typescript } from "./typescript";
 import { segments } from "./segments";
 import { Theme, type Style, type TextmateTheme } from "./theme";
 
@@ -29,6 +30,9 @@ const SCOPERS: Record<string, { root: string; scoper?: Scoper; text?: TextScoper
   java: { root: "source.java", text: java },
   csharp: { root: "source.cs", scoper: csharp },
   kotlin: { root: "source.kotlin", text: kotlinScopes },
+  typescript: { root: "source.ts", scoper: typescript },
+  tsx: { root: "source.tsx", scoper: tsx },
+  jsx: { root: "source.js.jsx", scoper: jsx },
 };
 
 /** Fence names (aliases included) to the scoper's language. */
@@ -45,6 +49,10 @@ const NAMES: Record<string, string> = {
   kotlin: "kotlin",
   kt: "kotlin",
   kts: "kotlin",
+  typescript: "typescript",
+  ts: "typescript",
+  tsx: "tsx",
+  jsx: "jsx",
 };
 
 /** Languages with TextMate scopes, by any fence name. */

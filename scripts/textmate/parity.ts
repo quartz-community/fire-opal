@@ -9,7 +9,9 @@ import { tokenizerFor } from "../../src/index";
 import { scopeTokenizerFor, Theme } from "../../src/textmate/index";
 import { category } from "../../src/category";
 
-const langs = process.argv.slice(2).length ? process.argv.slice(2) : ["javascript", "python", "go"];
+const langs = process.argv.slice(2).length
+  ? process.argv.slice(2)
+  : ["javascript", "python", "go", "typescript", "tsx", "jsx"];
 const BUDGET = Number(process.env.BUDGET ?? 120_000);
 const GAPS = Number(process.env.GAPS ?? 25);
 const hl = await shiki.createHighlighter({ themes: THEMES, langs });

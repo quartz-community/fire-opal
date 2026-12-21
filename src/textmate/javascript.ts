@@ -154,7 +154,16 @@ export const javascript: Scoper = (segs, out) => {
     const around = metaHere();
     frames.push({
       kind,
-      meta: own ? (around ? around + " " + own : own) : around,
+      // past ~30 levels, deeper brackets keep the meta scopes around them: a stack's length
+      // (and the time to build it) would grow with the nesting
+      meta:
+        around.length > 600
+          ? (top()?.meta ?? "")
+          : own
+            ? around
+              ? around + " " + own
+              : own
+            : around,
       binding: false,
       key: kind === F.Object || kind === F.Class,
     });
