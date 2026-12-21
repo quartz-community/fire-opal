@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { corpus } from "../parity/corpus";
 import { PIECES } from "../parity/c-pieces";
-import { refined, richGrowth, supersetSuite } from "./helpers";
+import { params, refined, richGrowth, supersetSuite } from "./helpers";
 
 /** The parity pieces, and what the refiner looks at: declarations, parameters, casts, bodies. */
 const RICH_PIECES = [
@@ -60,6 +60,22 @@ const RICH_PIECES = [
   "*",
   "->",
   ":",
+  // parameters' uses: bodies, prototypes, locals hiding them, `for` heads, `#if` arms, labels
+  "int f(int x) {",
+  "int g(int x);",
+  " x ",
+  "x = x + 1;",
+  "int x = 1;",
+  "for (int x = 0; x < n; x++) ",
+  "{ int x; }",
+  "goto x;",
+  "x: ",
+  "s.x",
+  "\n#if A\n",
+  "\n#else\n",
+  "\n#endif\n",
+  "}",
+  "{",
 ];
 
 supersetSuite("c", RICH_PIECES, corpus("c"), 10000);
@@ -147,14 +163,67 @@ describe("C refinements", () => {
       "T:class-name",
     ]);
   });
+  it("pointer lists, a macro before a pointer's type", () => {
+    expect(c("GtkWidget *entry, *button;\nvoid f(void) { Node **a, *b; }")).toEqual([
+      "GtkWidget:class-name",
+      "Node:class-name",
+    ]);
+    // (the macro keeps the type colour tree-sitter gives it)
+    expect(c("__give isl_set *isl_set_copy(__keep isl_set *set);")).toEqual([
+      "__give:class-name",
+      "isl_set:class-name",
+      "__keep:class-name",
+      "isl_set:class-name",
+      "set:parameter",
+    ]);
+    expect(c("a * b, c; a * b, *c + 1;")).toEqual([]);
+  });
   it("leaves alone: products, expressions in parentheses, ternaries, labels, cases, locals", () => {
     expect(c("a * b; a & b; x = a * b;")).toEqual([]);
+    // (no references in C: `a & b = c` is no declaration)
+    expect(c("a & b = c;")).toEqual([]);
     expect(c("w = (a) - b; v = (a) * b; u = (f)(x); r = (int) q; t = (a) + (b);")).toEqual([]);
     expect(c("x = c ? a : b;")).toEqual([]);
     expect(c("switch (x) { case FOO: break; default: goto out; }\nout: return;")).toEqual([]);
     expect(c("int x = 1, y; for (int i = 0; i < n; i++) total += i;")).toEqual([]);
     expect(c("void h(Foo, Bar);\nint k(a, b) int a; int b; {}")).toEqual([]);
     expect(c("x = sizeof(y) + sizeof(struct S);")).toEqual([]);
+  });
+  it("parameters' uses: in the body, hidden by locals from their declaration to their block's end", () => {
+    const p = (code: string) => params("c", code);
+    expect(
+      p("int f(int a, char *b) {\n  int c = a + 1;\n  return a * c + sizeof(b);\n}\nint d = a;"),
+    ).toBe(
+      "int f(int [a], char *[b]) {\n  int c = [a] + 1;\n  return [a] * c + sizeof([b]);\n}\nint d = a;",
+    );
+    expect(p("void f(int a) {\n  a = a + 1;\n  if (a) { int a = 2; a++; }\n  a--;\n}")).toBe(
+      "void f(int [a]) {\n  [a] = [a] + 1;\n  if ([a]) { int a = 2; a++; }\n  [a]--;\n}",
+    );
+    // (a `for` head's names: to the end of its body's block; without braces, of the block around)
+    expect(p("void f(int i, int n) {\n  for (int i = 0; i < n; i++) { i; }\n  i;\n}")).toBe(
+      "void f(int [i], int [n]) {\n  for (int i = 0; i < [n]; i++) { i; }\n  [i];\n}",
+    );
+    expect(p("void f(int i, int n) {\n  for (int i = 0; i < n; i++) i++;\n  i;\n}")).toBe(
+      "void f(int [i], int [n]) {\n  for (int i = 0; i < [n]; i++) i++;\n  i;\n}",
+    );
+  });
+  it("parameters' uses: not after prototypes, function pointers, members, labels, `goto`", () => {
+    const p = (code: string) => params("c", code);
+    expect(p("int g(int x);\nint y = x;\nint h(int x) = 1;\nint z = x;")).toBe(
+      "int g(int [x]);\nint y = x;\nint h(int [x]) = 1;\nint z = x;",
+    );
+    expect(
+      p("void h(void (*cb)(int z), int n) {\n  cb(n);\n  z;\n  s.n = p->n;\n  goto n;\n}"),
+    ).toBe(
+      "void h(void (*[cb])(int [z]), int [n]) {\n  cb([n]);\n  z;\n  s.n = p->n;\n  goto n;\n}",
+    );
+    // (`#if` arms leave a brace without a partner: no body takes the parameters)
+    expect(p("int f(int a)\n#if X\n{\n#else\n{\n#endif\n  return a;\n}")).toBe(
+      "int f(int [a])\n#if X\n{\n#else\n{\n#endif\n  return a;\n}",
+    );
+    expect(p("#define F(a) ((a) + 1)\nint f(int a) { return F(a); }")).toBe(
+      "#define F(a) ((a) + 1)\nint f(int [a]) { return F([a]); }",
+    );
   });
   it("leaves alone: preprocessor lines, macros' arguments", () => {
     expect(c("#define MAX(a, b) ((a) > (b) ? (a) : (b))\n#include <stdio.h>")).toEqual([]);
@@ -171,6 +240,12 @@ describe("C rich tokens: linear time", () => {
     "function pointers": "int (*f)(int (*g)(",
     casts: "(T *) (T) ",
     declarations: "Foo *p = q; T x; ",
+    "pointer lists": "T *a, *",
     designators: "{ .x = { .y = ",
+    "parameter uses": "int f(int a, int b) { return a + b; }\n",
+    "unclosed bodies": "int f(int a) { a + ",
+    "hiding locals": "int f(int a) { { int a = a; ",
+    "for heads": "int f(int a) { for (int a = 0; ; ) ",
+    prototypes: "int f(int a); a ",
   });
 });

@@ -30,12 +30,11 @@ import {
 const LEXICON: Lexicon = {
   ascii: asciiIdentifiers(),
   hash: false,
-  kind: (type) =>
-    type === "php"
-      ? TokenKind.Code
-      : type === "comment" || type === "doc-comment"
-        ? TokenKind.Space
-        : TokenKind.Unit,
+  tokens: {
+    comment: TokenKind.Space,
+    "doc-comment": TokenKind.Space,
+    php: TokenKind.Code,
+  },
 };
 
 function classify(units: Unit[], _partner: Int32Array, host: TokenStream): void {

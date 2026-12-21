@@ -23,7 +23,7 @@ type Handler<T> = (event: CustomEvent<T>) => void | Promise<void>;
   get(key: K, fallback?: V): V | undefined {
     key:parameter  fallback:parameter
     return this.items.get(key) ?? fallback;
-    items:property-access
+    items:property-access  key:parameter  fallback:parameter
   *[Symbol.iterator](): Iterator<V> {
     iterator:property-access
     yield* this.items.values();
@@ -31,12 +31,14 @@ type Handler<T> = (event: CustomEvent<T>) => void | Promise<void>;
 export const emit = async ({ ctx, files: [first, ...rest] }: EmitArgs, ...extra: string[]) => {
     ctx:parameter  files:property  first:parameter  rest:parameter  EmitArgs:class-name  extra:parameter
   const options = { root: ctx.argv.directory, depth: 2, onFile: (f: FilePath) => f.length };
-    root:property  argv:property-access  directory:property-access  depth:property  f:parameter  FilePath:class-name  length:property-access
+    root:property  ctx:parameter  argv:property-access  directory:property-access  depth:property  f:parameter  FilePath:class-name  f:parameter  length:property-access
   const data = (await readFile(first, "utf8")) as string satisfies string;
-    satisfies:class-name
+    first:parameter  satisfies:class-name
   return rest.map((file, index) => ({ file, index, size: options.onFile(file) }));
-    file:parameter  index:parameter  size:property
+    rest:parameter  file:parameter  index:parameter  size:property  file:parameter
 function assertNode(node: unknown): asserts node is Element {
-    node:parameter  Element:class-name
+    node:parameter  node:parameter  Element:class-name
+  if (typeof node !== "object" || node === null) throw new TypeError(`bad ${node}`);
+    node:parameter  node:parameter  node:parameter
 label: for (const x of xs) if (x.done) break label;
     done:property-access

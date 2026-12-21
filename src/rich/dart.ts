@@ -6,6 +6,11 @@
 //   int get area => …, enum E { a, b }            area, a, b: property
 //   f(name: v), xs.forEach((x) { … }), (a) => …   name, x, a: parameter
 //   obj.field, obj?.field, obj..field = 1          field: property-access
+//   List<int>, <num>[], class A<T extends num>     int, num: class-name (in Prism's `generics`)
+//   class _A extends _B with _M implements int   _A, _B, _M, int: class-name (and `on _E`)
+//   int Function(String, int b) f                 int, String: class-name;  b, f: parameter
+//   operator []=(K k, V v), void set(K k), A._(x)  k, v, x: parameter;  get y => 1: y property
+//   int f(int a) => a + g((v) => v * a), '$a'    a, v: parameter (their uses too; not `this.x`'s)
 //
 // Prism already has types with a capital letter (`class-name`), calls and declared functions
 // (`function`), generics, metadata and string interpolations (whose code is refined as code).
@@ -19,14 +24,12 @@ export const dart = clike({
   lexicon: {
     ascii: asciiIdentifiers("$"),
     hash: false,
-    kind: (type) =>
-      type === "comment"
-        ? TokenKind.Space
-        : type === "expression"
-          ? TokenKind.Code
-          : type === "string-literal" || type === "interpolation"
-            ? TokenKind.Holder
-            : TokenKind.Unit,
+    tokens: {
+      comment: TokenKind.Space,
+      expression: TokenKind.Code,
+      "string-literal": TokenKind.Holder,
+      interpolation: TokenKind.Holder,
+    },
   },
   postfix: false,
   typeKeywords: new Set(["void", "var", "dynamic", "final", "const"]),
@@ -77,4 +80,9 @@ export const dart = clike({
   typeOperators: new Set(["as", "is", "is!"]),
   annotation: "metadata",
   accessors: new Set(["get", "set"]),
+  typeArguments: "generics",
+  heritageKeywords: new Set(["extends", "with", "implements", "on"]),
+  functionTypes: true,
+  privateTypes: true,
+  parameterUses: true,
 });

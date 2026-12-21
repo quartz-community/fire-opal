@@ -13,23 +13,25 @@ class Point(Base, mixins.Hashable, Generic[T], metaclass=ABCMeta):
     def __init__(self, x: float, y: float = 0, *args: Any, scale=1.0, **kwargs: Dict[str, Any]) -> None:
     self:parameter  x:parameter  y:parameter  args:parameter  Any:class-name  scale:parameter  kwargs:parameter  Dict:class-name  Any:class-name
         self.x = x * scale
-    x:property-access
+    self:parameter  x:property-access  x:parameter  scale:parameter
         self.label: str | None = kwargs.get("label")
-    label:property-access  get:function
+    self:parameter  label:property-access  kwargs:parameter  get:function
     def norm(self) -> float:
     self:parameter
         return math.sqrt(self.x ** 2 + self.y ** 2)
-    sqrt:function  x:property-access  y:property-access
+    sqrt:function  self:parameter  x:property-access  self:parameter  y:property-access
     async def fetch(self, session: aiohttp.ClientSession, /, *, timeout: int = 10) -> Mapping[str, Point]:
     self:parameter  session:parameter  aiohttp:class-name  ClientSession:class-name  timeout:parameter  Mapping:class-name  Point:class-name
         async with session.get(self.url, timeout=timeout) as response:
-    get:function  url:property-access  timeout:parameter
+    session:parameter  get:function  self:parameter  url:property-access  timeout:parameter  timeout:parameter
             return await response.json()
     json:function
 def walk[T](items: Iterable[T], key=lambda item, default=None: item.name) -> Iterator[T]:
-    walk:function  T:class-name  items:parameter  Iterable:class-name  T:class-name  key:parameter  item:parameter  default:parameter  name:property-access  Iterator:class-name  T:class-name
+    walk:function  T:class-name  items:parameter  Iterable:class-name  T:class-name  key:parameter  item:parameter  default:parameter  item:parameter  name:property-access  Iterator:class-name  T:class-name
     pairs = {k: v for k, v in sorted(items, key=key, reverse=True)}
-    key:parameter  reverse:parameter
+    items:parameter  key:parameter  key:parameter  reverse:parameter
+    middle = items[1:-1]
+    items:parameter
         print("many", n, file=sys.stderr, end="")
     stderr:property-access  end:parameter
         yield from os.path.walk(top)

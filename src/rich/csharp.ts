@@ -2,6 +2,7 @@
 //
 //   void F(int a, out T b, params T[] c)     a, b, c: parameter
 //   (a, b) => …, x => …, catch (E e)         a, b, x, e: parameter
+//   int F(int a) => $"{a}"; class C(int x)   a, x: parameter (their uses too)
 //   class A { int x, y = 1; T P { get; } }   x, y, P: property (fields, properties)
 //   new T { P = 1 }, enum E { A, B }         P, A, B: property
 //   (int a, string b) t                      a, b: property (a tuple's element names)
@@ -19,16 +20,14 @@ export const csharp = clike({
   lexicon: {
     ascii: asciiIdentifiers(),
     hash: false,
-    kind: (type) =>
-      type === "comment"
-        ? TokenKind.Space
-        : type === "doc-comment" || type === "preprocessor"
-          ? TokenKind.LineSpace
-          : type === "expression"
-            ? TokenKind.Code
-            : type === "interpolation-string" || type === "interpolation"
-              ? TokenKind.Holder
-              : TokenKind.Unit,
+    tokens: {
+      comment: TokenKind.Space,
+      "doc-comment": TokenKind.LineSpace,
+      preprocessor: TokenKind.LineSpace,
+      expression: TokenKind.Code,
+      "interpolation-string": TokenKind.Holder,
+      interpolation: TokenKind.Holder,
+    },
   },
   postfix: false,
   typeKeywords: new Set([
@@ -81,7 +80,7 @@ export const csharp = clike({
   classKeywords: new Set(["class", "interface", "struct", "record"]),
   enumKeywords: new Set(["enum"]),
   paramKeywords: new Set(["catch", "delegate"]),
-  headerKeywords: new Set(["record", "delegate"]),
+  headerKeywords: new Set(["record", "delegate", "class", "struct"]),
   functionKeywords: none,
   typeNameKeywords: none,
   declKeywords: none,
@@ -99,4 +98,6 @@ export const csharp = clike({
   newBody: "init",
   tuples: true,
   casts: true,
+  parameterUses: true,
+  classParameters: true,
 });

@@ -3,11 +3,13 @@
 import { describe, expect, it } from "vitest";
 import { corpus } from "../parity/corpus";
 import { PIECES } from "../parity/kotlin-pieces";
-import { refined, richGrowth, supersetSuite } from "./helpers";
+import { params, refined, richGrowth, supersetSuite } from "./helpers";
 
 /** The parity pieces, and what the refiner looks at: declarations, types, lambdas, generics. */
 const RICH_PIECES = [
   ...PIECES,
+  "data: ",
+  "::class",
   "class A",
   "data class P(val x: Int, var y: T = 1) : B(x), I {",
   "object O {",
@@ -56,6 +58,17 @@ const RICH_PIECES = [
   "->",
   "\n",
   "\n    ",
+  "a + b",
+  "it",
+  "val a = a",
+  "for (a in xs) ",
+  "when { a > b -> ",
+  "init {",
+  "constructor(a: Int) : this(a) {",
+  "fun g() = a",
+  '"$a ${a}"',
+  "xs.map { ",
+  "} ",
 ];
 
 supersetSuite("kotlin", RICH_PIECES, corpus("kotlin"), 10000);
@@ -99,6 +112,7 @@ describe("Kotlin refinements", () => {
       "Int:class-name",
       "y:parameter",
       "T:class-name",
+      "x:parameter",
       "I:class-name",
       "name:property",
       "String:class-name",
@@ -122,6 +136,8 @@ describe("Kotlin refinements", () => {
       "a:parameter",
       "b:parameter",
       "Int:class-name",
+      "a:parameter",
+      "it:parameter",
       "name:property-access",
     ]);
     expect(kt('foo(x = 1, name = "a")\nlistOf<String>()\nrun { }')).toEqual([
@@ -153,6 +169,63 @@ describe("Kotlin refinements", () => {
     // (`every { }` is a call; `answers` an infix function's name)
     expect(kt("every { x } returns y\nz answers { }")).toEqual(["every:function"]);
   });
+  it("keywords as parameters' names, class literals, receivers", () => {
+    // (`data`, `override`: keywords Prism colours; the type after them is a type)
+    expect(kt("fun f(override: PathOverride, data: Any, x: Int) = 1")).toEqual([
+      "PathOverride:class-name",
+      "Any:class-name",
+      "x:parameter",
+      "Int:class-name",
+    ]);
+    expect(kt("val c = Foo::class.java\nfun <T> T.g() = 1")).toEqual([
+      "Foo:class-name",
+      "java:property-access",
+      "T:class-name",
+      "T:class-name",
+    ]);
+  });
+});
+
+describe("Kotlin parameter uses", () => {
+  const p = (code: string) => params("kotlin", code);
+  it("in functions, expression bodies, lambdas (`it` too), templates, when conditions", () => {
+    expect(p('fun f(a: Int, b: String = "$a"): Int {\n  return a + b.length\n}')).toBe(
+      'fun f([a]: Int, [b]: String = "$[a]"): Int {\n  return [a] + [b].length\n}',
+    );
+    expect(p("fun g(x: P) = if (x.ok) x.apply { use(x) } else x\nx")).toBe(
+      "fun g([x]: P) = if ([x].ok) [x].apply { use([x]) } else [x]\nx",
+    );
+    expect(p("fun g(a: Int) = a +\n  a\na")).toBe("fun g([a]: Int) = [a] +\n  [a]\na");
+    expect(p("xs.map { v -> v * k }.filter { (k, w) -> k > w }.forEach { use(it) }")).toBe(
+      "xs.map { [v] -> [v] * k }.filter { ([k], [w]) -> [k] > [w] }.forEach { use([it]) }",
+    );
+    expect(
+      p('fun f(a: Int, n: String) = when {\n  a > 0 -> "${n.length} $n"\n  else -> a\n}'),
+    ).toBe(
+      'fun f([a]: Int, [n]: String) = when {\n  [a] > 0 -> "${[n].length} $[n]"\n  else -> [a]\n}',
+    );
+    expect(p("fun h(e: Int) { try {} catch (x: E) { log(x, e) } }")).toBe(
+      "fun h([e]: Int) { try {} catch ([x]: E) { log([x], [e]) } }",
+    );
+  });
+  it("a class's parameters: in its header, initializers and `init`, not its functions or lambdas", () => {
+    expect(
+      p(
+        'class D(ctx: Ctx, val n: Int) : View(ctx) {\n  val a = ctx.x + n\n  val b by lazy { ctx }\n  init { use(ctx, "$n") }\n  fun f() = ctx\n  val g get() = n\n  fun h(q: Int) { use(ctx, q, "$n") }\n  constructor(m: Int) : this(m, m) { use(m, n) }\n}',
+      ),
+    ).toBe(
+      'class D([ctx]: Ctx, val [n]: Int) : View([ctx]) {\n  val a = [ctx].x + [n]\n  val b by lazy { ctx }\n  init { use([ctx], "$[n]") }\n  fun f() = ctx\n  val g get() = n\n  fun h([q]: Int) { use(ctx, [q], "$n") }\n  constructor([m]: Int) : this([m], [m]) { use([m], n) }\n}',
+    );
+  });
+  it("leaves alone: hiding locals (after their declaration), loop variables, members, labels", () => {
+    expect(p("fun f(a: Int) {\n  val a = a + 1\n  use(a)\n}")).toBe(
+      "fun f([a]: Int) {\n  val a = [a] + 1\n  use(a)\n}",
+    );
+    expect(p("fun f(a: Int) {\n  for (a in xs) use(a)\n  this.a = o.a\n}\nuse(a)")).toBe(
+      "fun f([a]: Int) {\n  for (a in xs) use(a)\n  this.a = o.a\n}\nuse(a)",
+    );
+    expect(p("fun f() { use(it) }\nif (c) { it }")).toBe("fun f() { use(it) }\nif (c) { it }");
+  });
 });
 
 describe("Kotlin rich tokens: linear time", () => {
@@ -163,5 +236,8 @@ describe("Kotlin rich tokens: linear time", () => {
     lambdas: "{ a, b -> ",
     generics: "f<A<B<",
     comparisons: "a < b && ",
+    "parameter uses": "fun f(a: Int) {\n  a + a\n",
+    "lambdas in lambdas": "{ a -> f { a + it ",
+    "class parameters": "class C(a: Int) : B(a) {\n  val x = a\n",
   });
 });

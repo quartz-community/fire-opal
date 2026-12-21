@@ -175,6 +175,8 @@ const language: OracleLanguage = {
     "type use": 0.95,
     "property decl": 0.95,
     "parameter decl": 0.85,
+    // (a function-typed parameter is a function to TypeScript: its uses are "function ref")
+    "parameter use": 0.98,
   },
 };
 

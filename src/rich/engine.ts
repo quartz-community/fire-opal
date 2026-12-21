@@ -92,10 +92,34 @@ export interface Lexicon {
   /** `#name` is one identifier (JavaScript's private names). */
   hash: boolean;
   /**
-   * What a token of this type is to the units (`TokenKind`). Plain comparisons (`type ===
-   * "comment"`): this runs on every token, where a `Set` lookup costs a tenth of the refiner.
+   * What a token of these types is to the units (`TokenKind`): `{ comment: TokenKind.Space }`.
+   * Every other type is a `TokenKind.Unit`. (Data, not a function: one function per language
+   * made the engine's call to it megamorphic where several languages are refined, as in a site's
+   * build, and the units took twice as long to collect.)
    */
-  kind: (type: string) => TokenKind;
+  tokens: Readonly<Record<string, TokenKind>>;
+}
+
+/**
+ * A lexicon as the engine reads it: the same shape for every language (so that `collect`'s reads
+ * stay monomorphic however many languages are refined), the special token types in an array.
+ */
+interface Lex {
+  ascii: Uint8Array;
+  hash: boolean;
+  /** The token types that aren't `TokenKind.Unit`, and what each is. */
+  types: string[];
+  kinds: Uint8Array;
+}
+
+function lexOf(lexicon: Lexicon): Lex {
+  const types = Object.keys(lexicon.tokens).filter((t) => lexicon.tokens[t] !== TokenKind.Unit);
+  return {
+    ascii: lexicon.ascii,
+    hash: lexicon.hash,
+    types,
+    kinds: Uint8Array.from(types, (t) => lexicon.tokens[t]!),
+  };
 }
 
 /** What a token is to the units. */
@@ -160,7 +184,7 @@ function hasLineBreak(s: string): boolean {
  * no units, only the queue); comments are like spaces.
  */
 function collect(
-  lex: Lexicon,
+  lex: Lex,
   stream: TokenStream,
   count: number,
   queue: TokenStream[],
@@ -168,7 +192,9 @@ function collect(
 ): number {
   const ascii = lex.ascii;
   const hash = lex.hash;
-  const kindOf = lex.kind;
+  const types = lex.types;
+  const kinds = lex.kinds;
+  const special = types.length;
   let nl = false;
   for (let i = 0; i < stream.length; i++) {
     const item = stream[i]!;
@@ -216,7 +242,13 @@ function collect(
       continue;
     }
     const type = item.type;
-    const kind = kindOf(type);
+    let kind = TokenKind.Unit;
+    for (let t = 0; t < special; t++) {
+      if (types[t] === type) {
+        kind = kinds[t]! as TokenKind;
+        break;
+      }
+    }
     if (kind === TokenKind.Space) {
       // as a space (with its line breaks)
       if (code && typeof item.content === "string" && hasLineBreak(item.content)) nl = true;
@@ -279,7 +311,8 @@ const shared: Unit[] = [];
 const SHARED = 8192;
 
 /** A refiner from a language's lexicon and its classifier. */
-export function refiner(lex: Lexicon, classify: Classify): Refiner {
+export function refiner(lexicon: Lexicon, classify: Classify): Refiner {
+  const lex = lexOf(lexicon);
   return (stream) => {
     const queue: TokenStream[] = [stream];
     for (let s = queue.pop(); s; s = queue.pop()) {
@@ -370,6 +403,58 @@ function edge(item: string | Token, last: boolean): number {
     content = typeof x === "string" ? x : x.content;
   }
   return content.length ? content.charCodeAt(last ? content.length - 1 : 0) : -1;
+}
+
+/**
+ * Gives every name in the plain text of a token's content a class (`class-name` for the names in
+ * Prism's `generics`, `<int>`): for a token whose content is all one kind of name, so the classifier
+ * needs no units of it. In place, before `apply` (which leaves tokens' contents alone). A piece of
+ * a name Prism split (`glued`) is left alone; so are nested tokens.
+ */
+export function nameAll(content: TokenStream, ascii: Uint8Array, cls: string): void {
+  const out: TokenStream = [];
+  let changed = false;
+  for (let i = 0; i < content.length; i++) {
+    const item = content[i]!;
+    if (typeof item !== "string") {
+      out.push(item);
+      continue;
+    }
+    let from = 0;
+    let k = 0;
+    const n = item.length;
+    while (k < n) {
+      if (!idStart(ascii, item.charCodeAt(k))) {
+        k++;
+        continue;
+      }
+      const start = k;
+      k++;
+      while (k < n) {
+        const d = item.charCodeAt(k);
+        if (d < 0x80 ? (ascii[d]! & 2) !== 0 : isIdPart(d)) k++;
+        else break;
+      }
+      // (a piece of a name: a token before or after it ends or starts with a name's character)
+      if (start === 0 && i > 0) {
+        const c = edge(content[i - 1]!, true);
+        if (c >= 0 && isIdPart(c)) continue;
+      }
+      if (k === n && i + 1 < content.length) {
+        const c = edge(content[i + 1]!, false);
+        if (c >= 0 && isIdPart(c)) continue;
+      }
+      if (start > from) out.push(item.slice(from, start));
+      const name = item.slice(start, k);
+      out.push(new RefinedToken(cls, name, undefined, name));
+      from = k;
+      changed = true;
+    }
+    if (from < n) out.push(from === 0 ? item : item.slice(from));
+  }
+  if (!changed) return;
+  content.length = 0;
+  for (const x of out) content.push(x);
 }
 
 /** Whether a string is one identifier (`[_$\p{L}][$\w\p{L}]*`, roughly: Prism's `\xA0-\uFFFF`). */

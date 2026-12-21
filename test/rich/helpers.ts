@@ -48,6 +48,18 @@ export function refined(language: string, code: string): string[] {
   );
 }
 
+/** The code with its parameters (declarations and uses) in brackets: `function f([a]) { [a] }`. */
+export function params(language: string, code: string): string {
+  let out = "";
+  let from = 0;
+  for (const r of refinements(tokenizerFor(language, { tokens: "rich" })!(code))) {
+    if (r.type !== "parameter") continue;
+    out += `${code.slice(from, r.at)}[${r.text}]`;
+    from = r.at + r.text.length;
+  }
+  return out + code.slice(from);
+}
+
 /** Adjacent strings merged (a refinement's removal leaves them so). */
 function merged(stream: TokenStream): TokenStream {
   const out: TokenStream = [];

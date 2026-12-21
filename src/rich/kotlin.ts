@@ -6,6 +6,7 @@
 //     val y: List<String> = …                       y: property;  List, String: class-name
 //   x as T, x is T, f<T>()                         T: class-name;  f: function
 //   f(name = v), { a, b: T -> }                    name, a, b: parameter
+//   fun f(a: Int) = a + run { it }, "$a"           a, it: parameter (their uses too)
 //   obj.prop, obj?.prop, run { }, X::f             prop: property-access;  run, f: function
 //   enum class E { A, B }                          A, B: property
 //
@@ -20,14 +21,12 @@ export const kotlin = clike({
   lexicon: {
     ascii: asciiIdentifiers(),
     hash: false,
-    kind: (type) =>
-      type === "comment"
-        ? TokenKind.Space
-        : type === "expression"
-          ? TokenKind.Code
-          : type === "string-literal" || type === "interpolation"
-            ? TokenKind.Holder
-            : TokenKind.Unit,
+    tokens: {
+      comment: TokenKind.Space,
+      expression: TokenKind.Code,
+      "string-literal": TokenKind.Holder,
+      interpolation: TokenKind.Holder,
+    },
   },
   postfix: true,
   typeKeywords: none,
@@ -81,4 +80,8 @@ export const kotlin = clike({
   newBody: "class",
   tuples: false,
   casts: false,
+  parameterUses: true,
+  expressionCases: true,
+  implicitIt: true,
+  initializerParameters: true,
 });

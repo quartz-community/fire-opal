@@ -100,8 +100,170 @@ function kind(node: Node): [string, Array<string | null>] {
     g.parent.parent?.type === "class_definition"
   )
     return ["class field", P];
-  // any other name (a variable, a parameter's use): no colour, or the property colour
+  // a parameter's use: the property colour (as its declaration); any other name (a variable): no
+  // colour, or the property colour
+  if (resolvesToParameter(node)) return ["parameter use", P];
   return ["other", [null, "property"]];
+}
+
+// ---- Python's scopes, for the parameter uses: a name refers to the innermost function, lambda,
+// comprehension or class scope that binds it anywhere (Python's rule: an assignment anywhere in a
+// function makes the name its own), skipping class scopes from inside nested functions.
+
+const COMPREHENSIONS = new Set([
+  "list_comprehension",
+  "set_comprehension",
+  "dictionary_comprehension",
+  "generator_expression",
+]);
+const SCOPES = new Set(["function_definition", "lambda", "class_definition", ...COMPREHENSIONS]);
+/** Nodes a binding target is made of (`a, (b, *c) = …`). */
+const TARGET_PARTS = new Set([
+  "pattern_list",
+  "tuple_pattern",
+  "list_pattern",
+  "list_splat_pattern",
+  "tuple",
+  "list",
+  "expression_list",
+  "parenthesized_expression",
+  "list_splat",
+]);
+
+interface ScopeInfo {
+  params: Set<string>;
+  bound: Set<string>;
+  /** `global`/`nonlocal` names: left out (not parameters' uses). */
+  declared: Set<string>;
+}
+const scopes = new Map<number, ScopeInfo>();
+
+/** The scope a node's code is in (its innermost scope node), from the child it is in. */
+function scopeOf(node: Node): Node | undefined {
+  for (let n: Node = node, up = node.parent; up; n = up, up = up.parent) {
+    if (!SCOPES.has(up.type)) continue;
+    if (
+      up.type === "function_definition" ||
+      up.type === "lambda" ||
+      up.type === "class_definition"
+    ) {
+      if (same(up.childForFieldName("body"), n)) return up;
+      continue; // a name, a default, an annotation, a decorator, a base: the code around it
+    }
+    // a comprehension: all but its first iterable
+    const first = up.namedChildren.find((c) => c?.type === "for_in_clause");
+    if (first && same(first, n) && same(first.childForFieldName("right"), descendantOn(n, node)))
+      continue;
+    return up;
+  }
+  return undefined;
+}
+
+/** The child of `parent` on the way down to `node`. */
+function descendantOn(parent: Node, node: Node): Node | undefined {
+  let n: Node | null = node;
+  while (n && n.parent && !same(n.parent, parent)) n = n.parent;
+  return n ?? undefined;
+}
+
+/** Whether an identifier is bound where it is (an assignment's target, `for x`, `as x`, …). */
+function isBinding(node: Node): boolean {
+  const p = node.parent!;
+  if (
+    (p.type === "function_definition" || p.type === "class_definition") &&
+    same(p.childForFieldName("name"), node)
+  )
+    return true;
+  if (p.type === "named_expression" && same(p.childForFieldName("name"), node)) return true;
+  if (p.type === "aliased_import" && same(p.childForFieldName("alias"), node)) return true;
+  if (p.type === "dotted_name" && same(p.firstNamedChild, node)) {
+    const g = p.parent;
+    if (g?.type === "import_statement") return true;
+    if (g?.type === "import_from_statement" && !same(g.childForFieldName("module_name"), p))
+      return true;
+    if (g?.type === "aliased_import") return false;
+  }
+  if (p.type === "as_pattern_target") return true;
+  if (p.type === "as_pattern" && same(p.childForFieldName("alias"), node)) return true;
+  if (p.type === "except_clause" && same(p.childForFieldName("alias"), node)) return true;
+  if (p.type === "case_pattern" || p.type === "keyword_pattern") return true;
+  let t: Node = node;
+  while (t.parent && TARGET_PARTS.has(t.parent.type)) t = t.parent;
+  const up = t.parent;
+  if (!up) return false;
+  if (
+    (up.type === "assignment" ||
+      up.type === "augmented_assignment" ||
+      up.type === "for_statement" ||
+      up.type === "for_in_clause") &&
+    same(up.childForFieldName("left"), t)
+  )
+    return true;
+  if (up.type === "delete_statement") return true;
+  return false;
+}
+
+/** What a scope binds: its parameters, and every name bound in its own code. */
+function infoOf(s: Node): ScopeInfo {
+  let info = scopes.get(s.id);
+  if (info) return info;
+  info = { params: new Set(), bound: new Set(), declared: new Set() };
+  scopes.set(s.id, info);
+  const params = s.type === "class_definition" ? null : s.childForFieldName("parameters");
+  // a parameter's name: `a`, `*a`, `**a`, `a: T`, `*a: T`, `a=1`, `a: T = 1`
+  const nameOf = (c: Node | null | undefined): Node | undefined => {
+    if (!c) return undefined;
+    if (c.type === "identifier") return c;
+    if (
+      c.type === "typed_parameter" ||
+      c.type === "list_splat_pattern" ||
+      c.type === "dictionary_splat_pattern"
+    )
+      return nameOf(c.firstNamedChild);
+    return nameOf(c.childForFieldName("name"));
+  };
+  if (params)
+    for (const c of params.namedChildren) {
+      const id = nameOf(c);
+      if (id) info.params.add(id.text);
+    }
+  // its own code: the body (a comprehension: all of it), not nested scopes' own code
+  const walk = (n: Node) => {
+    for (const c of n.namedChildren) {
+      if (!c) continue;
+      if (c.type === "identifier") {
+        if (isBinding(c) && scopeOf(c)?.id === s.id) info!.bound.add(c.text);
+        continue;
+      }
+      if (c.type === "global_statement" || c.type === "nonlocal_statement") {
+        for (const x of c.namedChildren) if (x?.type === "identifier") info!.declared.add(x.text);
+        continue;
+      }
+      walk(c);
+    }
+  };
+  if (COMPREHENSIONS.has(s.type)) walk(s);
+  else {
+    const body = s.childForFieldName("body");
+    if (body) walk(body);
+    // a function's and class's name binds in the code around it (`scopeOf` sorts that out)
+  }
+  return info;
+}
+
+/** Whether a name (not a declaration) refers to a function's or lambda's parameter. */
+function resolvesToParameter(node: Node): boolean {
+  const name = node.text;
+  let fromFunction = false;
+  for (let s = scopeOf(node); s; s = scopeOf(s)) {
+    if (s.type === "class_definition" && fromFunction) continue;
+    const info = infoOf(s);
+    if (info.declared.has(name)) return false;
+    if (info.params.has(name)) return true;
+    if (info.bound.has(name)) return false;
+    if (s.type !== "class_definition") fromFunction = true;
+  }
+  return false;
 }
 
 let parse: ((code: string) => Label[]) | undefined;
@@ -114,6 +276,7 @@ const language: OracleLanguage = {
     const { parser: p } = await parser(await releaseWasm("python", TAG, SHA256));
     parse = (code) => {
       const tree = p.parse(code)!;
+      scopes.clear();
       const out: Label[] = [];
       const cursor = tree.walk();
       // every identifier (iteratively: deep trees overflow a recursion)
@@ -153,6 +316,7 @@ const language: OracleLanguage = {
     "class field",
     "parameter decl",
     "keyword argument",
+    "parameter use",
     "import",
     "in f-string",
     "class pattern",
@@ -167,6 +331,8 @@ const language: OracleLanguage = {
     "class field": 0.9,
     "parameter decl": 0.95,
     "keyword argument": 0.95,
+    // (the misses: uses in nested functions, left plain on purpose)
+    "parameter use": 0.98,
     // names that aren't any of these keep Obsidian's colour (none): precision
     other: 0.99,
   },

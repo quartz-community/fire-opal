@@ -6,6 +6,7 @@
 //   case class P[T](x: Int) extends B(x) with I {          P, T, B, I: class-name;  x: parameter
 //     val y: List[T] = …;  var z = 0                       y, z: property
 //   xs.map(x => …), (a, b) => …, f(name = v)               x, a, b, name: parameter
+//   def f(a: Int) = xs.map { x => a + x }, s"$a"           a, x: parameter (their uses too)
 //   obj.field, obj.m(x), f[T](x), x.asInstanceOf[T]       field: property-access;  m, f: function
 //   x match { case Some(v: Int) => …; case e: E => … }     Some, Int, E: class-name (patterns' types)
 //   type T = Map[K, V];  enum E { case A, B }              T, Map, K, V: class-name;  A, B: property
@@ -20,14 +21,13 @@ export const scala = clike({
   lexicon: {
     ascii: asciiIdentifiers("$"),
     hash: false,
-    kind: (type) =>
-      type === "comment" || type === "doc-comment"
-        ? TokenKind.Space
-        : type === "expression"
-          ? TokenKind.Code
-          : type === "string-interpolation" || type === "interpolation"
-            ? TokenKind.Holder
-            : TokenKind.Unit,
+    tokens: {
+      comment: TokenKind.Space,
+      "doc-comment": TokenKind.Space,
+      expression: TokenKind.Code,
+      "string-interpolation": TokenKind.Holder,
+      interpolation: TokenKind.Holder,
+    },
   },
   postfix: true,
   typeKeywords: none,
@@ -80,4 +80,6 @@ export const scala = clike({
   importGroups: true,
   infix: true,
   patternTypes: true,
+  parameterUses: true,
+  classParameters: true,
 });

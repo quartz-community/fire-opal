@@ -1,0 +1,5 @@
+---
+"@quartz-community/opal": minor
+---
+
+Rich tokens colour parameters' uses as their declarations (`parameter`, the property colour) in JavaScript, TypeScript, JSX, TSX and Python: a name that refers to a parameter of its function or of a function around it, in `${…}` template interpolations and JSX attributes and children too (TypeScript: also `typeof x`, `x is T` and `asserts x`). A scope model in the refiner follows functions, blocks, concise arrow bodies and lambdas, and the declarations that hide a parameter (`let`, `const`, `var`, `function`, `class`, `catch (e)`, destructuring, comprehension variables); members, object keys, shorthand properties, labels and class bodies stay plain. Python colours a parameter in its own function's code and its lambdas (`self` too), not in nested functions or classes, where any later assignment would make the name local. Fixed: in JavaScript and TypeScript, a name after a product's `*` (`x * f(y)`) was taken for a generator method, and `f`'s arguments for parameters.

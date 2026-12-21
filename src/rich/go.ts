@@ -32,6 +32,7 @@ import {
   asciiIdentifiers,
   glued,
   ID,
+  identifier,
   isKeyword,
   isPunct,
   isText,
@@ -41,12 +42,15 @@ import {
   TokenKind,
   type Unit,
 } from "./engine";
+import { Scope } from "./scope";
 
 const LEXICON: Lexicon = {
   ascii: asciiIdentifiers(),
   hash: false,
   // block comments can hold line breaks, which end statements
-  kind: (type) => (type === "comment" ? TokenKind.Space : TokenKind.Unit),
+  tokens: {
+    comment: TokenKind.Space,
+  },
 };
 
 const enum Role {
@@ -159,6 +163,28 @@ interface Frame {
   funcBody: boolean;
   /** Literal: its keys are a map's or an array's (plain), not fields. */
   plainKeys: boolean;
+  // ---- scopes (see "Parameter uses")
+  /** Where its bindings start (a block unwinds to it when it closes). */
+  mark: number;
+  /** The scope its statements declare in: a block's (or a case's) id. */
+  owner: number;
+  /** The names the statement declares that hide one, bound at its end, in `pendingOwner`. */
+  pending: string[] | undefined;
+  pendingOwner: number;
+  /** A `func`'s parameters, results and receiver (while `sigOpen`): bound in its body. */
+  sig: string[] | undefined;
+  sigOpen: boolean;
+  /** The signature has come to a function type (a result's): its parameters name nothing. */
+  sigType: boolean;
+  /** Params: its names go to the parent's `sig`. */
+  collect: boolean;
+  /** An `if`/`for`/`switch`/`select` statement's scope: where it starts (-1: none), its id. */
+  stmtMark: number;
+  headerOwner: number;
+  /** Block: the block of such a statement (its end may end the statement's scope). */
+  chain: boolean;
+  /** Block: where the first `case` started (-1: none); each case starts its names again. */
+  caseMark: number;
 }
 
 /** Sets a frame up for a bracket (frames are reused, like the engine's units). */
@@ -181,8 +207,37 @@ function reset(f: Frame, role: Role, close: number): Frame {
   f.caseTypes = false;
   f.funcBody = false;
   f.plainKeys = false;
+  f.mark = scope.mark;
+  f.owner = 0;
+  f.pending = undefined;
+  f.pendingOwner = 0;
+  f.sig = undefined;
+  f.sigOpen = false;
+  f.sigType = false;
+  f.collect = false;
+  f.stmtMark = -1;
+  f.headerOwner = 0;
+  f.chain = false;
+  f.caseMark = -1;
   return f;
 }
+
+// ---- Parameter uses
+//
+// A name that is a visible parameter gets `parameter`, as its declaration does: in its function's
+// body and in the function literals there. A function's parameters, results and receiver are
+// bound at its body's `{`, in the body's own scope: so `a, err := f()` there assigns the parameter
+// `err` (`:=` declares only the names its scope doesn't have yet: those are found by a lookahead
+// over the statement's first names, `a, b :=`), while in a nested block it declares a new `err`
+// that hides it. Each `{…}` block is a scope, and so is an `if`/`for`/`switch`/`select` statement
+// (its header's `x := …` lasts through its blocks and `else`s) and each `case`. A declaration
+// (`:=`, `var`, `const`) binds after its statement (`x := x`: the `x` on the right is the
+// parameter): at the next statement, a header's `;` or `{`, a case's `:`. A function type's or an
+// interface method's parameters bind nothing. Only the names that hide a visible one are bound.
+// Selectors, field keys, labels and types stay plain.
+
+/** The names in scope (reused: one classify at a time). */
+const scope = new Scope();
 
 // The frames, by depth: reused from one bracket and one stream to the next (a long file opens
 // thousands of brackets, and the garbage they would leave costs as much as reading them).
@@ -277,7 +332,28 @@ function typeParamsAt(units: Unit[], partner: Int32Array, i: number): boolean {
 function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
   const n = units.length;
   let depth = 0;
+  scope.clear();
   const root = reset(frameAt(0), Role.Block, -1);
+  let owners = 0;
+  /** A `:=`'s names end before this unit, and declare in this scope. */
+  let declEnd = -1;
+  let declOwner = 0;
+  /** No `:=` follows the names before this unit. */
+  let scanned = 0;
+  const bindPending = (f: Frame): void => {
+    if (f.pending !== undefined)
+      for (const name of f.pending) scope.bind(name, false, f.pendingOwner);
+    f.pending = undefined;
+  };
+  /** A declared name (one that hides a visible one) for the statement's end. */
+  const declare = (f: Frame, name: string, owner: number): void => {
+    if (f.pending === undefined || f.pendingOwner !== owner) {
+      bindPending(f);
+      f.pending = [];
+      f.pendingOwner = owner;
+    }
+    f.pending.push(name);
+  };
   let prev: Unit | undefined;
   let prev2: Unit | undefined;
   /** The head of a type that ended at the unit before (or at this one): a `{` next is a literal. */
@@ -291,6 +367,7 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
     const child = reset(frameAt(depth + 1), role, partner[i]!);
     child.after = after;
     child.afterHead = f.head;
+    child.owner = role === Role.Block ? ++owners : f.owner;
     // (an unpaired bracket opens nothing: it would never close)
     if (child.close > i) depth++;
     f.ty = Ty.None;
@@ -314,6 +391,17 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
         while (depth > 0) {
           const popped = frames[depth]!;
           depth--;
+          // a block's names end with it; a `var (…)` group's are its block's
+          if (popped.role === Role.Block) {
+            popped.pending = undefined;
+            scope.unwind(popped.mark);
+          } else if (popped.role === Role.Group) bindPending(popped);
+          if (popped.chain && !isKeyword(next, "else")) {
+            // the end of an `if`/`for`/`switch`/`select` statement: its header's names end
+            const parent = frames[depth]!;
+            if (parent.stmtMark >= 0) scope.unwind(parent.stmtMark);
+            parent.stmtMark = -1;
+          }
           if (popped.close === i) {
             const parent = frames[depth]!;
             if (popped.after === Ty.Typed) {
@@ -346,6 +434,13 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
     const stmtStart =
       f.lines && (f.fresh || (u.nl && endsLine(prev)) || (isPunct(prev, ";") && !f.header));
     if (stmtStart) {
+      // the last statement's declarations (and a header that had no block)
+      bindPending(f);
+      if (f.stmtMark >= 0 && !f.header) {
+        scope.unwind(f.stmtMark);
+        f.stmtMark = -1;
+      }
+      f.sigOpen = false;
       f.fresh = false;
       f.ty = Ty.None;
       f.head = Head.None;
@@ -434,7 +529,9 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
               f.ty = Ty.Map;
               consumed = true;
             } else if (isKeyword(u, "func")) {
+              // a function type: its parameters name nothing
               f.ty = Ty.Func;
+              f.sigType = true;
               consumed = true;
             } else if (isKeyword(u, "struct")) {
               f.ty = Ty.Struct;
@@ -567,6 +664,11 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
         f.ty = Ty.Spec;
       } else if (f.stmt === Stmt.Names || f.stmt === Stmt.Fields) {
         if (f.stmt === Stmt.Fields) mark(u, "property");
+        else if (scope.size > 0) {
+          // `var x = x`: a name that hides one, from the statement's end
+          const name = identifier(u, host);
+          if (scope.get(name) !== undefined) declare(f, name, f.owner);
+        }
         if (!isPunct(next, ",")) {
           f.stmt = Stmt.None;
           if (
@@ -581,6 +683,10 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
         }
       } else if (f.role === Role.Params && f.named && isParamStart(prev)) {
         mark(u, "parameter");
+        if (f.collect) {
+          const parent = frames[depth - 1]!;
+          (parent.sig ??= []).push(identifier(u, host));
+        }
         if (!isPunct(next, ",") && !isPunct(next, ")")) {
           f.ty = Ty.Start;
           f.head = Head.None;
@@ -602,6 +708,44 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
         mark(u, "property");
       } else if (call && f.role !== Role.Params && f.role !== Role.TypeParams) {
         mark(u, "function");
+      } else if (
+        scope.size > 0 &&
+        (f.role === Role.Block ||
+          f.role === Role.Other ||
+          f.role === Role.Literal ||
+          f.role === Role.Group)
+      ) {
+        // ---- a name's use (or a `:=`'s name)
+        const b = scope.lookup(u, host);
+        if (b !== undefined) {
+          if (i > declEnd && i >= scanned && f.role === Role.Block) {
+            // `a, b := …`: a name in a block followed by more names and `:=` is one of its names
+            // (a lookahead over the list, once: a list without `:=` isn't looked at again)
+            let k = i;
+            while (units[k]?.kind === ID || isBlank(units[k])) {
+              k++;
+              if (isPunct(units[k], ",")) k++;
+              else break;
+            }
+            if (isOp(units[k], ":=")) {
+              declEnd = k;
+              declOwner = f.header ? f.headerOwner : f.owner;
+            } else scanned = k;
+          }
+          if (i < declEnd) {
+            // a new name in its scope, or the one it has already (`err` again: assigned)
+            if (b.owner !== declOwner) declare(f, identifier(u, host), declOwner);
+            else if (b.param) mark(u, "parameter");
+          } else if (
+            b.param &&
+            !(stmtStart && f.role === Role.Block && isPunct(next, ":")) &&
+            !isKeyword(prev, "goto") &&
+            !isKeyword(prev, "break") &&
+            !isKeyword(prev, "continue")
+          )
+            // (not a label: `L:`, `goto L`)
+            mark(u, "parameter");
+        }
       }
       prev2 = prev;
       prev = u;
@@ -656,6 +800,9 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
         f.stmt = Stmt.TypeName;
       } else if (k === "func") {
         f.funcBody = true;
+        f.sig = undefined;
+        f.sigOpen = true;
+        f.sigType = false;
         // a declaration (`func f(`, `func (r T) m(`), or a literal (`func(x int) {`)
         f.ty =
           stmtStart && f.role === Role.Block && (f === root || !isPunct(next, "("))
@@ -676,10 +823,21 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
       } else if (k === "if" || k === "for" || k === "switch" || k === "select") {
         f.header = true;
         f.switchHeader = false;
-      } else if (k === "case" && f.typeSwitch) {
-        f.caseTypes = true;
-        f.ty = Ty.Start;
-        f.head = Head.None;
+        // (an `else if` goes on in its `if`'s scope)
+        if (f.stmtMark < 0) f.stmtMark = scope.mark;
+        f.headerOwner = ++owners;
+      } else if (k === "case" || k === "default") {
+        if (f.role === Role.Block) {
+          // each case is a scope of its own
+          if (f.caseMark < 0) f.caseMark = scope.mark;
+          else scope.unwind(f.caseMark);
+          f.owner = ++owners;
+        }
+        if (k === "case" && f.typeSwitch) {
+          f.caseTypes = true;
+          f.ty = Ty.Start;
+          f.head = Head.None;
+        }
       }
       prev2 = prev;
       prev = u;
@@ -693,7 +851,12 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
       } else if (f.funcBody) {
         f.funcBody = false;
         f.header = false;
-        push(f, Role.Block, i);
+        const body = push(f, Role.Block, i);
+        // its parameters, in its body's scope
+        if (f.sigOpen && f.sig !== undefined && body.close > i)
+          for (const name of f.sig) scope.bind(name, true, body.owner);
+        f.sig = undefined;
+        f.sigOpen = false;
       } else if (typed !== Head.None && !(f.header && typed === Head.Name) && !u.nl) {
         push(f, Role.Literal, i).plainKeys = typed === Head.Map || typed === Head.Bracket;
       } else if (prev?.kind === ID && !u.nl && !f.header && f.role !== Role.Params) {
@@ -709,9 +872,13 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
         push(f, Role.Literal, i);
       } else {
         const typeSwitch = f.switchHeader && f.header;
+        // a header's declarations, in its statement's scope
+        if (f.header) bindPending(f);
         f.header = false;
         f.switchHeader = false;
-        push(f, Role.Block, i).typeSwitch = typeSwitch;
+        const block = push(f, Role.Block, i);
+        block.typeSwitch = typeSwitch;
+        block.chain = f.stmtMark >= 0;
       }
     } else if (isPunct(u, "(")) {
       if (partner[i]! < 0) push(f, Role.Other, i);
@@ -743,6 +910,11 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
       f.funcBody = false;
     } else if (isPunct(u, ":")) {
       f.caseTypes = false;
+      // `case v := <-ch:`
+      bindPending(f);
+    } else if (isPunct(u, ";") && f.header) {
+      // `if x := f(); x > 0`
+      bindPending(f);
     } else if (
       isOp(u, "|") &&
       (f.role === Role.TypeParams || f.role === Role.Interface) &&
@@ -761,6 +933,7 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
     const c = reset(frameAt(depth + 1), Role.Params, close);
     c.after = after;
     c.named = namedList(units, partner, i, close);
+    c.collect = f.sigOpen && !f.sigType;
     depth++;
     f.ty = Ty.None;
   }

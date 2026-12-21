@@ -11,21 +11,25 @@
     public Registry(int limit, final String... names) throws IllegalArgumentException {
     limit:parameter  names:parameter
         this.limit = limit;
-    limit:property-access
+    limit:property-access  limit:parameter
         this.names = names;
-    names:property-access
+    names:property-access  names:parameter
     public <R> List<R> map(Function<? super T, R> fn, boolean skipEmpty) {
     fn:parameter  skipEmpty:parameter
+            if (skipEmpty && shape.area() == 0) continue;
+    skipEmpty:parameter
+            out.add(fn.apply(shape));
+    fn:parameter
         shapes.forEach(s -> sum += s.area());
-    s:parameter
+    s:parameter  s:parameter
         shapes.sort((a, b) -> Double.compare(a.area(), b.area()));
-    a:parameter  b:parameter
+    a:parameter  b:parameter  a:parameter  b:parameter
     public String describe(Shape shape) {
     shape:parameter
         return switch (shape.kind) {
-    kind:property-access
+    shape:parameter  kind:property-access
             case CIRCLE -> "circle of " + shape.size.radius;
-    size:property-access  radius:property-access
+    shape:parameter  size:property-access  radius:property-access
     record Point(int x, int y) {
     x:parameter  y:parameter
     enum Kind { CIRCLE, SQUARE, other }
@@ -33,7 +37,9 @@
         } catch (RuntimeException | Error e) {
     e:parameter
             System.err.println(e.getMessage());
-    err:property-access
+    err:property-access  e:parameter
+            throw e;
+    e:parameter
     private final Runnable task = new Runnable() {
     task:property
         int runs;

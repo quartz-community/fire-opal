@@ -4,6 +4,7 @@
 //   init(x: Int), subscript(i: Int) -> T       x, i: parameter
 //   f(x: 1), super.init(frame: r)              x, frame: parameter (argument labels)
 //   { a, b in }, { [weak self] (a: T) -> R in } a, b: parameter (closures)
+//   f(to b: Int) { g(b, "\(b)") }, { $0 + 1 }  b, $0: parameter (uses; newValue, oldValue too)
 //   struct S { let x: Int; var y = 1 }         x, y: property (a type's members)
 //   enum E { case a, b(Int) }                  a, b: property (enum cases)
 //   obj.prop, .red, xs.map { }, f<T>(x)        prop, red: property-access;  map, f: function
@@ -21,14 +22,11 @@ export const swift = clike({
   lexicon: {
     ascii: asciiIdentifiers(),
     hash: false,
-    kind: (type) =>
-      type === "comment"
-        ? TokenKind.Space
-        : type === "interpolation"
-          ? TokenKind.Code
-          : type === "string-literal"
-            ? TokenKind.Holder
-            : TokenKind.Unit,
+    tokens: {
+      comment: TokenKind.Space,
+      interpolation: TokenKind.Code,
+      "string-literal": TokenKind.Holder,
+    },
   },
   postfix: true,
   typeKeywords: none,
@@ -108,4 +106,7 @@ export const swift = clike({
   classModifier: true,
   enumCases: true,
   conditionKeywords: new Set(["if", "guard", "while", "for", "switch", "catch"]),
+  parameterUses: true,
+  accessorValues: true,
+  shortArguments: "short-argument",
 });

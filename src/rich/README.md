@@ -11,6 +11,7 @@ Obsidian's stylesheet already colours. Languages without a refiner are unchanged
 | `<family>.ts` | one refiner per language family: `js.ts` (JavaScript, TypeScript, JSX, TSX), `python.ts`, `go.ts`, `rust.ts`, `ruby.ts`, `php.ts`, `lua.ts` |
 | `clike.ts`    | one classifier for C-like languages, set by a `CLike` dialect: `java.ts`, `csharp.ts`, `kotlin.ts`, `swift.ts`, `dart.ts`, `scala.ts`       |
 | `c.ts`        | C and C++ (declarators, macros, templates: no `CLike` dialect), a `cpp` switch                                                              |
+| `scope.ts`    | names in scope, for parameters' uses (every refiner but PHP's: its variables are Prism tokens): bindings, a trail a scope's end unwinds     |
 | `index.ts`    | the public API (`RefinedToken`, `withoutRefinements`, `refinerFor`)                                                                         |
 
 ## Rules
@@ -35,10 +36,12 @@ Obsidian's stylesheet already colours. Languages without a refiner are unchanged
 
 - `Lexicon`: `ascii` (`asciiIdentifiers("$")`: which ASCII characters start or continue an
   identifier; beyond ASCII every non-space from U+00A0 does), `hash` (`#name` is one name), and
-  `kind(type)`: what each token type is to the units (`TokenKind.Unit`, `Space` for comments with
-  line breaks, `LineSpace` for line comments, `Code` for interpolations refined as code of their
-  own, `Holder` for tokens holding code tokens, `Skip` for their delimiters). Write `kind` with
-  plain `===` comparisons (it runs on every token).
+  `tokens`: what a token type is to the units, for the types that aren't `TokenKind.Unit`
+  (`{ comment: TokenKind.Space }`: `Space` for comments with line breaks, `LineSpace` for line
+  comments, `Code` for interpolations refined as code of their own, `Holder` for tokens holding
+  code tokens, `Skip` for their delimiters). Data, not code: the engine reads every language's
+  lexicon the same way, and a function per language would make its call megamorphic in a build
+  that refines several languages.
 - `classify(units, partner, host)`: give units a class (`unit.cls = "parameter"`). A `Unit` is
   an `ID` (an identifier in a string of the stream: `at`, `offset`, `end`), a `TOKEN` (an exact
   token: `text`, `type`; `tokenOf(u, host)` is the token) or an `OTHER` character of plain text
@@ -47,12 +50,39 @@ Obsidian's stylesheet already colours. Languages without a refiner are unchanged
   the refiner.
 - Helpers: `isPunct(u, "(")`, `isText(u, ":")` (operator or punctuation), `isKeyword(u, "def")`,
   `isWord(u, host, "satisfies")`, `identifier(u, host)`, `glued(u, host)` (a piece of a name a
-  grammar split: Prism's `\w` and `\b` are ASCII-only), `uncoloured(token)`, `isIdText(text)`.
+  grammar split: Prism's `\w` and `\b` are ASCII-only), `uncoloured(token)`, `isIdText(text)`, `nameAll(content, ascii, cls)` (every plain name in a
+  token's content, e.g. Prism's `generics`: no units needed).
+
+A parameter's uses (`parameter`, as its declaration) need scopes: a `Scope` (`scope.ts`) binds
+each parameter where its function's code starts, and the declarations that can hide one (only
+those: a name nothing visible has is never looked up), and each scope's end unwinds the trail to
+where it started, so each binding is made and undone once. Where a scope's end is unsure, end a
+parameter's scope early and a hiding declaration's late (`js.ts`: a concise arrow body ends at a
+line break that may end its statement; a `for (const x …)` head's names last to the end of the
+block around the loop; Go's `if x := …` names to the end of its `else`s; Rust's `if let` names
+likewise): both leave a name plain rather than colour it wrongly. A language whose functions see
+no names around them (Rust's `fn`) gives each binding its function as `owner` and takes only the
+current one's; Go's `:=` reuses a name its own block has (`owner`: the block) and declares the
+others. `Scope.lookup`
+doesn't slice an identifier whose length and first character no binding has.
+
+Where keywords end scopes (`ruby.ts`), each `end` closes the last construct that takes one, so
+the refiner must know which do: a modifier (`x if y`) takes none, nor does a `while … do`'s `do`.
+
+`clike.ts` does it once for its dialects (`parameterUses`, see its "Parameter uses"): a
+function's parameters wait in the frame around their `(…)` for the body (the `{` after it, or an
+expression body to the frame's `,`, `;`, end or the line that ends it), and switches add what a
+language has: `classParameters` (C#'s primary constructors), `initializerParameters` (Kotlin's
+class parameters, not in its functions: a binding's `owner` is the class), `implicitIt`,
+`accessorValues` (Swift's `newValue`), `shortArguments` (`$0`), `expressionCases` (Kotlin's
+`when` conditions). A declaration it can't scope (a loop's or a pattern's variable outside a block)
+makes the parameter plain for the rest of its scope (`binding.param = false`).
 
 The usual shape (see `python.ts`): a stack of frames, one per open bracket, each knowing what it
 holds (parameters, call arguments, a type, …); a frame is pushed at an opening bracket with
 `close = partner[i]` and popped at the unit that closes it. Keep per-unit work small: the
-refiner's budget is a fraction of the exact tokenizing.
+refiner's budget is a fraction of the exact tokenizing. Code shared by several languages (`clike.ts`, `c.ts`, the
+engine) sees every language's objects: give them one shape (`complete()` in `clike.ts`).
 
 ## Adding a language
 
@@ -69,7 +99,11 @@ Each language touches only its own files, plus one line in `registry.ts`:
    (review it).
 5. `scripts/rich-oracle/<id>.ts`: the oracle's labels from a tree-sitter grammar (a pinned
    release wasm, `releaseWasm`), rows for each kind and thresholds (`python.ts` is the model).
-   `npm run oracle:rich -- --language <id>` (`--misses "<row>"` lists misses).
+   `npm run oracle:rich -- --language <id>` (`--misses "<row>"` lists misses). Its "parameter
+   use" row comes from `scripts/rich-oracle/scopes.ts`: one scope resolver, a table per language
+   (`SCOPES` in its oracle: scopes, declarations, implicit parameters);
+   `npx tsx scripts/rich-oracle-uses/check.ts go|ruby` checks it against Go's and Ruby's own
+   resolution.
 6. The README's rich-tokens section lists the language.
 
 Measure: `npm run oracle:rich`, and the rich mode's cost over the exact tokens on a ~200 KB block

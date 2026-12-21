@@ -15,6 +15,7 @@ import {
   releaseWasm,
   type Step,
 } from "./lib";
+import { type ScopeRules, withParameterUses } from "./scopes";
 
 const TAG = "v0.26.15";
 const SHA256 = "25c4c27e5bf60ccfae0b4dc7a986b3f18de59ebfb809259583f9fb7ca348669d";
@@ -93,6 +94,68 @@ function kind(path: Step[]): [string, Array<string | null>] | undefined {
   return OTHER;
 }
 
+// ---- Scala's scopes, for the parameters' uses: functions and lambdas (their parameters), a
+// class's or trait's body (its class parameters are visible in all its members), blocks (braces
+// or indentation), `case` clauses and `for`. A local `val`/`var` is visible after its definition
+// (`val a = a`); a pattern's lowercase names bind (`case Some(x)`, `case h :: t`; not `Nil`,
+// `` `a` ``, `A.b`); a `for` enumerator's names after its value. Members (`val` in a class body)
+// aren't tracked: a parameter hides one.
+
+const FUNCTIONS = new Set(["function_definition", "function_declaration", "lambda_expression"]);
+const BLOCKS = new Set([
+  "block",
+  "indented_block",
+  "case_clause",
+  "for_expression",
+  "class_definition",
+  "trait_definition",
+  "enum_definition",
+]);
+/** Nodes a pattern is made of. */
+const PATTERNS = new Set([
+  "tuple_pattern",
+  "typed_pattern",
+  "capture_pattern",
+  "case_class_pattern",
+  "infix_pattern",
+  "alternative_pattern",
+  "repeat_pattern",
+  "named_tuple_pattern",
+  "named_pattern",
+]);
+const VALS = new Set(["val_definition", "var_definition"]);
+
+const SCOPES: ScopeRules = {
+  names: new Set(["identifier"]),
+  parameterRows: new Set(["parameter decl", "lambda parameter"]),
+  uses: { other: "parameter use" },
+  scope(node) {
+    if (FUNCTIONS.has(node.type)) return "function";
+    if (BLOCKS.has(node.type)) return "block";
+    return undefined;
+  },
+  declares(path) {
+    const id = path.at(-1)!;
+    const text = id.node.text;
+    if (text.startsWith("`") || !/^[\p{Ll}_$]/u.test(text)) return undefined;
+    // up through the pattern to what it belongs to
+    let a = path.length - 1;
+    while (a > 0 && PATTERNS.has(path[a - 1]!.type)) {
+      const f = path[a]!.field;
+      if (f === "type" || f === "operator") return undefined;
+      a--;
+    }
+    const owner = path[a - 1];
+    if (!owner) return undefined;
+    if (VALS.has(owner.type) && path[a]!.field === "pattern")
+      return path[a - 2]?.type === "template_body" ? undefined : { after: owner.node };
+    if (owner.type === "case_clause" && path[a]!.field === "pattern") return true;
+    if (owner.type === "enumerator" && owner.node.firstNamedChild?.id === path[a]!.node.id)
+      return { after: owner.node.namedChild(1) ?? owner.node };
+    return undefined;
+  },
+};
+
 let parse: ((code: string) => Label[]) | undefined;
 
 const language: OracleLanguage = {
@@ -103,7 +166,7 @@ const language: OracleLanguage = {
     const { parser: p } = await parser(await wasm());
     parse = (code) => {
       const tree = p.parse(code)!;
-      const out = labelTree(tree, IDS, kind);
+      const out = withParameterUses(tree, labelTree(tree, IDS, kind), SCOPES);
       tree.delete();
       return out;
     };
@@ -122,6 +185,7 @@ const language: OracleLanguage = {
     "member",
     "parameter decl",
     "lambda parameter",
+    "parameter use",
     "named argument",
     "enum case",
     "import",
@@ -138,6 +202,7 @@ const language: OracleLanguage = {
     member: 0.95,
     "parameter decl": 0.95,
     "lambda parameter": 0.95,
+    "parameter use": 0.98,
     "named argument": 0.95,
     other: 0.99,
   },

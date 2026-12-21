@@ -2,6 +2,7 @@
 //
 //   void f(int a, final List<T> b, T... c)   a, b, c: parameter
 //   catch (IOException | E e), (a, b) -> …   e, a, b: parameter
+//   void f(int a) { g(a); x -> a + x; }     a, x: parameter (their uses too)
 //   class A { private int x, y = 1; }        x, y: property (fields)
 //   record P(int x, int y)                   x, y: parameter
 //   obj.field, f (x)                         field: property-access;  f: function
@@ -19,8 +20,10 @@ export const java = clike({
   lexicon: {
     ascii: asciiIdentifiers("$"),
     hash: false,
-    kind: (type) =>
-      type === "comment" || type === "doc-comment" ? TokenKind.Space : TokenKind.Unit,
+    tokens: {
+      comment: TokenKind.Space,
+      "doc-comment": TokenKind.Space,
+    },
   },
   postfix: false,
   typeKeywords: new Set([
@@ -72,4 +75,6 @@ export const java = clike({
   newBody: "class",
   tuples: false,
   casts: true,
+  typeArguments: "generics",
+  parameterUses: true,
 });

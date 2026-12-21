@@ -11,6 +11,7 @@
 import type { Node } from "web-tree-sitter";
 import { corpus } from "../../test/parity/corpus";
 import { type Label, nvimHighlighter, type OracleLanguage, parser, releaseWasm } from "./lib";
+import { type ScopeRules, up, withParameterUses } from "./scopes";
 
 const TAG = "v0.23.1";
 const SHA256 = "09a96427d7c72f0613ed470cd9812223fc4a91d6a9c025c0235cc6bd59ff96f4";
@@ -77,6 +78,44 @@ function kind(node: Node): [string, Array<string | null>] {
   return ["other", [null, "property"]];
 }
 
+// ---- Ruby's scopes, for the parameters' uses: `def`, `class` and `module` see none of the names
+// around them (gates); a block or a lambda sees them all. An assignment declares a variable only if
+// no visible one has the name (`a = a + 1` assigns the parameter `a`), visible from the assignment
+// on (`x = x` is nil in Ruby: no `after`). Block-local names (`|x; y|`) are variables.
+
+const GATES = new Set(["method", "singleton_method", "class", "module", "singleton_class"]);
+const BLOCKS = new Set(["block", "do_block", "lambda"]);
+/** Nodes an assignment's targets are made of (`a, (b, *c) = …`). */
+const TARGETS = new Set([
+  "left_assignment_list",
+  "destructured_left_assignment",
+  "rest_assignment",
+]);
+
+const SCOPES: ScopeRules = {
+  names: new Set(["identifier"]),
+  parameterRows: new Set(["parameter decl", "block parameter"]),
+  uses: { other: "parameter use" },
+  scope: (node) => (GATES.has(node.type) ? "gate" : BLOCKS.has(node.type) ? "block" : undefined),
+  notParameter: (path) => path.at(-1)!.field === "locals",
+  declares(path) {
+    const id = path.at(-1)!;
+    if (id.field === "locals") return true;
+    let a = path.length - 1;
+    while (a > 0 && TARGETS.has(path[a - 1]!.type)) a--;
+    const p = path[a - 1];
+    const field = path[a]!.field;
+    if (
+      ((p?.type === "assignment" || p?.type === "operator_assignment") && field === "left") ||
+      (p?.type === "for" && field === "pattern") ||
+      (a < path.length - 1 && p?.type === "assignment")
+    )
+      return { reuse: "visible" };
+    if (up(path)!.type === "exception_variable") return { reuse: "visible" };
+    return undefined;
+  },
+};
+
 let parse: ((code: string) => Label[]) | undefined;
 
 const language: OracleLanguage = {
@@ -109,6 +148,7 @@ const language: OracleLanguage = {
         }
       }
       cursor.delete();
+      withParameterUses(tree, out, SCOPES);
       tree.delete();
       return out;
     };
@@ -127,6 +167,7 @@ const language: OracleLanguage = {
     "method",
     "parameter decl",
     "block parameter",
+    "parameter use",
     "other",
   ],
   thresholds: {
@@ -135,8 +176,10 @@ const language: OracleLanguage = {
     // (without parentheses: a name followed by an argument on its line, not a bare name)
     "command call": 0.95,
     method: 0.95,
-    "parameter decl": 0.95,
+    "parameter decl": 0.99,
     "block parameter": 0.95,
+    // (its misses: names after code Prism tokenizes differently, `'%d' % (i)` as a string)
+    "parameter use": 0.995,
     // names that aren't any of these keep Obsidian's colour (none): precision
     other: 0.99,
   },

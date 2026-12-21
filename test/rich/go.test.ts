@@ -3,12 +3,29 @@
 import { describe, expect, it } from "vitest";
 import { corpus } from "../parity/corpus";
 import { PIECES } from "../parity/go-pieces";
-import { refined, richGrowth, supersetSuite } from "./helpers";
+import { params, refined, richGrowth, supersetSuite } from "./helpers";
 
 /** The parity pieces, and what the refiner looks at: signatures, types, literals, statements. */
 const RICH_PIECES = [
   ...PIECES,
   "func ",
+  "func(x int) {",
+  "func f(x int) func(y int) {",
+  " x := x",
+  "x, err := ",
+  "err",
+  "x",
+  "if x := f(); x {",
+  "} else {",
+  "} else if ",
+  "for k, x := range x {",
+  "switch x := x.(type) {",
+  "case x := <-ch:",
+  "goto x",
+  "x:\n",
+  "var x = x\n",
+  "{\n",
+  "}\n",
   "func (s *S) ",
   "func f(",
   "func F[T any](",
@@ -226,6 +243,80 @@ describe("Go refinements", () => {
   });
 });
 
+describe("Go parameter uses", () => {
+  const p = (code: string) => params("go", code);
+  it("in the function's body and its function literals; receivers and named results too", () => {
+    expect(
+      p(
+        "func (s *S) F(a int) (n int) {\n\tn = a + s.x\n\tg := func(b int) int { return a + b }\n\treturn n\n}\na",
+      ),
+    ).toBe(
+      "func ([s] *S) F([a] int) ([n] int) {\n\t[n] = [a] + [s].x\n\tg := func([b] int) int { return [a] + [b] }\n\treturn [n]\n}\na",
+    );
+    // a result that is a function type
+    expect(p("func f(c bool) func(*C) {\n\treturn g(c)\n}")).toBe(
+      "func f([c] bool) func(*C) {\n\treturn g([c])\n}",
+    );
+  });
+  it("`:=` reuses a name its scope has (the body's top level), and shadows one in a nested block", () => {
+    expect(p("func f(err error) {\n\tx, err := g()\n\treturn err\n}")).toBe(
+      "func f([err] error) {\n\tx, [err] := g()\n\treturn [err]\n}",
+    );
+    expect(
+      p("func f(err error) {\n\t{\n\t\tx, err := g()\n\t\treturn err\n\t}\n\treturn err\n}"),
+    ).toBe("func f([err] error) {\n\t{\n\t\tx, err := g()\n\t\treturn err\n\t}\n\treturn [err]\n}");
+    // the right side is still the parameter
+    expect(p("func f(x int) {\n\tif true {\n\t\tx := x + 1\n\t\tg(x)\n\t}\n}")).toBe(
+      "func f([x] int) {\n\tif true {\n\t\tx := [x] + 1\n\t\tg(x)\n\t}\n}",
+    );
+    expect(p("func f(x int) {\n\tfunc() {\n\t\tvar x = x\n\t\tg(x)\n\t}()\n\tg(x)\n}")).toBe(
+      "func f([x] int) {\n\tfunc() {\n\t\tvar x = [x]\n\t\tg(x)\n\t}()\n\tg([x])\n}",
+    );
+  });
+  it("headers and cases are scopes: `if x := …` through its `else`s, `for`, `switch`, each `case`", () => {
+    expect(
+      p("func f(x int) {\n\tif x := g(x); x > 0 {\n\t\th(x)\n\t} else {\n\t\th(x)\n\t}\n\th(x)\n}"),
+    ).toBe(
+      "func f([x] int) {\n\tif x := g([x]); x > 0 {\n\t\th(x)\n\t} else {\n\t\th(x)\n\t}\n\th([x])\n}",
+    );
+    expect(
+      p("func f(xs []int, i int) {\n\tfor i, x := range xs {\n\t\th(i, x)\n\t}\n\th(i)\n}"),
+    ).toBe(
+      "func f([xs] []int, [i] int) {\n\tfor i, x := range [xs] {\n\t\th(i, x)\n\t}\n\th([i])\n}",
+    );
+    expect(
+      p("func f(v any) {\n\tswitch v := v.(type) {\n\tcase int:\n\t\th(v)\n\t}\n\th(v)\n}"),
+    ).toBe(
+      "func f([v] any) {\n\tswitch v := [v].(type) {\n\tcase int:\n\t\th(v)\n\t}\n\th([v])\n}",
+    );
+    expect(
+      p(
+        "func f(v int, ch chan int) {\n\tselect {\n\tcase v := <-ch:\n\t\th(v)\n\tdefault:\n\t\th(v)\n\t}\n}",
+      ),
+    ).toBe(
+      "func f([v] int, [ch] chan int) {\n\tselect {\n\tcase v := <-[ch]:\n\t\th(v)\n\tdefault:\n\t\th([v])\n\t}\n}",
+    );
+    expect(
+      p(
+        "func f(a int) {\n\tswitch {\n\tcase a > 0:\n\t\ta := 1\n\t\th(a)\n\tcase a < 0:\n\t\th(a)\n\t}\n}",
+      ),
+    ).toBe(
+      "func f([a] int) {\n\tswitch {\n\tcase [a] > 0:\n\t\ta := 1\n\t\th(a)\n\tcase [a] < 0:\n\t\th([a])\n\t}\n}",
+    );
+  });
+  it("leaves alone: function types' and interface methods' parameters, fields, keys, labels", () => {
+    expect(p("func f(cb func(x int), x int) {\n\tvar g func(y int)\n\th(x, y)\n}")).toBe(
+      "func f([cb] func([x] int), [x] int) {\n\tvar g func([y] int)\n\th([x], y)\n}",
+    );
+    expect(p("type I interface {\n\tRead(p []byte) int\n}\nfunc f() { g(p) }")).toBe(
+      "type I interface {\n\tRead([p] []byte) int\n}\nfunc f() { g(p) }",
+    );
+    expect(p("func f(x, X int) {\n\tg(T{X: x}, s.x)\nx:\n\tgoto x\n}")).toBe(
+      "func f([x], [X] int) {\n\tg(T{X: [x]}, s.x)\nx:\n\tgoto x\n}",
+    );
+  });
+});
+
 describe("Go rich tokens: linear time", () => {
   richGrowth("go", {
     "nested parentheses": "f(a, (b, ",
@@ -236,5 +327,10 @@ describe("Go rich tokens: linear time", () => {
     structs: "type S struct {\n\tA, B int\n\tio.Reader\n}\n",
     selectors: "a.b.c(",
     "type parameters": "func F[T any, ",
+    "parameter uses": "func f(a, b int) {\n\ta, c := a + b\n",
+    "nested blocks": "if x := a; x {\n",
+    "else chains": "if a {\n} else ",
+    cases: "case a:\n\tb := a\n",
+    "long declarations": "a, ",
   });
 });

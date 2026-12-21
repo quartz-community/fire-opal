@@ -93,8 +93,16 @@ JavaScript, TypeScript, JSX and TSX:
 | types: after `:`, in `<…>`, unions, `as`, `satisfies`, `implements` | `class-name`      | `--code-function` |
 | keys of object literals, interfaces, type literals, classes, enums  | `property`        | `--code-property` |
 | parameters: plain, optional, defaulted, rest, destructured, arrow   | `parameter`       | `--code-property` |
+| parameters' uses: in the function, its closures, `${…}` and JSX     | `parameter`       | `--code-property` |
 | `.prop` that isn't called (TypeScript; JavaScript already has it)   | `property-access` | `--code-function` |
 | keys and constants bound to functions (`emit: async (ctx): R => …`) | `function`        | `--code-function` |
+
+A parameter's use is a name that refers to it where it is visible: in its function (and its
+defaults after it), in functions inside it unless one of their own parameters or a `let`,
+`const`, `var`, `function`, `class` or `catch (e)` hides it, and in `typeof x`, `x is T` and
+`asserts x`. Members (`a.x`), object keys and shorthand properties (`{ x }`, a property to
+TypeScript), labels and class bodies stay plain, as does a name a `for (const x …)` loop hid, up
+to the end of the block around the loop.
 
 Python:
 
@@ -105,44 +113,69 @@ Python:
 | calls: `f(x)`, `obj.m(x)`, `Foo(x)`                                            | `function`        | `--code-function` |
 | `.attr` that isn't called                                                      | `property-access` | `--code-function` |
 | parameters (`def`, `lambda`; defaults, `*args`, `**kwargs`), keyword arguments | `parameter`       | `--code-property` |
+| parameters' uses (`self` too) in their function's code and its lambdas         | `parameter`       | `--code-property` |
 | fields of a class body (`name: str = ""`, `count = 0`)                         | `property`        | `--code-property` |
 
 Import statements, strings and f-strings are left alone; a name Prism already colours (a
-builtin such as `int` or `len`, a keyword, a decorator) stays as it is.
+builtin such as `int` or `len`, a keyword, a decorator) stays as it is. A parameter's use in a
+nested `def` or `class` stays plain (any assignment in the nested function, even after the use,
+would make the name its own), as does a comprehension's variable of the same name.
 
 Java, C# and Kotlin (Prism already has Java's and C#'s types; Kotlin's are the refiner's):
 
-| What                                                                               | Token             | Colour            |
-| ---------------------------------------------------------------------------------- | ----------------- | ----------------- |
-| Kotlin's types: after `:`, in `<…>`, `as`/`is`, receivers, supertypes, class names | `class-name`      | `--code-function` |
-| types Prism misses: lowercase (`foo bar;`), casts (`(T) x`), `T operator +`        | `class-name`      | `--code-function` |
-| parameters: methods, constructors, records, lambdas, `catch`, C#'s `out`/`params`  | `parameter`       | `--code-property` |
-| named arguments: Kotlin's `f(name = v)`, Java's annotations `@A(name = v)`         | `parameter`       | `--code-property` |
-| fields, C#'s properties and events, Kotlin's `val`/`var` in a class body           | `property`        | `--code-property` |
-| enum members, C#'s object initializers (`new T { P = 1 }`) and tuple element names | `property`        | `--code-property` |
-| `.field`, `?.field` that isn't called                                              | `property-access` | `--code-function` |
-| calls Prism misses: `f (x)`, Kotlin's `f<T>()` and `run { }`                       | `function`        | `--code-function` |
+| What                                                                                  | Token             | Colour            |
+| ------------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| Kotlin's types: after `:`, in `<…>`, `as`/`is`, receivers, supertypes, class names    | `class-name`      | `--code-function` |
+| types Prism misses: lowercase (`foo bar;`), casts (`(T) x`), `T operator +`           | `class-name`      | `--code-function` |
+| Java's type arguments Prism leaves plain (`Map<foo, OUT>`)                            | `class-name`      | `--code-function` |
+| parameters: methods, constructors, records, lambdas, `catch`, C#'s `out`/`params`     | `parameter`       | `--code-property` |
+| parameters' uses in their function's, lambda's or `catch` block's code, Kotlin's `it` | `parameter`       | `--code-property` |
+| named arguments: Kotlin's `f(name = v)`, Java's annotations `@A(name = v)`            | `parameter`       | `--code-property` |
+| fields, C#'s properties and events, Kotlin's `val`/`var` in a class body              | `property`        | `--code-property` |
+| enum members, C#'s object initializers (`new T { P = 1 }`) and tuple element names    | `property`        | `--code-property` |
+| `.field`, `?.field` that isn't called                                                 | `property-access` | `--code-function` |
+| calls Prism misses: `f (x)`, Kotlin's `f<T>()` and `run { }`                          | `function`        | `--code-function` |
 
 Local variables, labels, case patterns and comparisons (`a < b && c > d`) stay plain; Kotlin's
-string templates and C#'s interpolated strings are refined as code.
+string templates and C#'s interpolated strings are refined as code. A parameter's use is a name
+that refers to it in its function's code, lambdas, local functions, local or anonymous classes,
+string templates and interpolations included (Kotlin: `it` in a lambda without parameters, and
+`when` conditions). A C# class's or struct's primary constructor parameter is used in the whole
+body (a record's members use its properties: plain); a Kotlin class's parameter in its header,
+property initializers and `init` blocks (its functions use its properties). Members (`a.x`),
+labels (`x:`, `break x`), Java's and C#'s case patterns, C#'s `value` (Prism's keyword) and a
+declaration that hides the name stay plain: a local class's field, a C# lambda's local, Kotlin's
+`val x = x` (after it) and `for (x in xs)`. An expression body ends with its argument or statement
+(Kotlin: with a line that ends it).
 
 Swift, Dart and Scala (Prism has Swift's and Dart's capitalised types and calls; Scala's types and
 calls are the refiner's):
 
-| What                                                                                  | Token             | Colour            |
-| ------------------------------------------------------------------------------------- | ----------------- | ----------------- |
-| Scala's types: after `:`, in `[…]`, `new T`, `extends`/`with`, `type X =`, patterns   | `class-name`      | `--code-function` |
-| Dart's lowercase types (`int x`, `double f(`, `x as int`)                             | `class-name`      | `--code-function` |
-| parameters, Swift's argument labels (`_ a`, `to b`), closure and lambda parameters    | `parameter`       | `--code-property` |
-| Dart's named, optional and field parameters (`{required int a, this.x}`)              | `parameter`       | `--code-property` |
-| labelled and named arguments: `f(name: v)` (Swift, Dart), `f(name = v)` (Scala)       | `parameter`       | `--code-property` |
-| members: `let`/`var` in a Swift type, Dart's fields and getters, `val`/`var` in Scala | `property`        | `--code-property` |
-| enum cases (`case a, b`) and Dart's enum values                                       | `property`        | `--code-property` |
-| `.field`, `?.field`, Swift's `.member`, Dart's cascades (`..field`) not called        | `property-access` | `--code-function` |
-| calls Prism misses: trailing closures (`xs.map { }`), `f<T>()`, all of Scala's calls  | `function`        | `--code-function` |
+| What                                                                                    | Token             | Colour            |
+| --------------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| Scala's types: after `:`, in `[…]`, `new T`, `extends`/`with`, `type X =`, patterns     | `class-name`      | `--code-function` |
+| Dart's lowercase and private types (`int x`, `x as int`, `List<int>`, `extends _Base`)  | `class-name`      | `--code-function` |
+| Dart's function types: `int Function(String, int b)` (`String`, `int`; `b` a parameter) | `class-name`      | `--code-function` |
+| parameters, Swift's argument labels (`_ a`, `to b`), closure and lambda parameters      | `parameter`       | `--code-property` |
+| Dart's named, optional and field parameters (`{required int a, this.x}`)                | `parameter`       | `--code-property` |
+| parameters' uses in their function's and closures' code (Dart)                          | `parameter`       | `--code-property` |
+| labelled and named arguments: `f(name: v)` (Swift, Dart), `f(name = v)` (Scala)         | `parameter`       | `--code-property` |
+| members: `let`/`var` in a Swift type, Dart's fields and getters, `val`/`var` in Scala   | `property`        | `--code-property` |
+| enum cases (`case a, b`) and Dart's enum values                                         | `property`        | `--code-property` |
+| `.field`, `?.field`, Swift's `.member`, Dart's cascades (`..field`) not called          | `property-access` | `--code-function` |
+| calls Prism misses: trailing closures (`xs.map { }`), `f<T>()`, all of Scala's calls    | `function`        | `--code-function` |
 
 Swift's conditions (`if x {`, `for x in xs {`) call no trailing closure; Scala's infix calls
 (`xs map f`) and packages (`java.util`) stay plain, as do imports and case patterns' bindings.
+A Dart, Swift or Scala parameter's use is a name that refers to it in its function's code: arrow
+bodies, closures, lambdas, interpolations, Dart's constructors' initializer lists and Scala's case
+guards included, Swift's `$0`, `newValue` and `oldValue`, and a Scala class's parameters in its
+whole body; a Swift parameter's argument label (`from` in `from start: Int`) is no name in its
+code. Scala's `= …` bodies end with the line that ends them (an indentation-only body's later lines
+stay plain). A field parameter (`this.x`) names
+the field in the body, as an initializer's `x = …` does: plain; so is the name after a local, a
+loop variable or a pattern's variable of the same name hides it (Swift: `if let x = x` in its
+block, `guard let x = x` after it; Scala: `case x =>`, `x <- xs`).
 
 Go:
 
@@ -151,44 +184,64 @@ Go:
 | types: in signatures, fields, `var`/`const`/`type`, `[]T`, `map[K]V`, `chan T`, `pkg.T` | `class-name`      | `--code-function` |
 | type parameters and constraints (`[T any]`), type assertions, type switch cases         | `class-name`      | `--code-function` |
 | parameters, results and receivers (grouped `a, b int`, variadic `...T`)                 | `parameter`       | `--code-property` |
+| parameters', results' and receivers' uses in the function's body and its closures       | `parameter`       | `--code-property` |
 | struct fields, and the keys of composite literals (`Point{X: 1}`)                       | `property`        | `--code-property` |
 | `.field` that isn't called                                                              | `property-access` | `--code-function` |
 
 Map keys, array indexes, labels, imports, strings and struct tags are left alone; a package or
-variable before `.` in an expression stays plain.
+variable before `.` in an expression stays plain. A parameter's use follows Go's scopes: `:=`
+in the function body's top level reuses a parameter (`x, err := f()` assigns `err`), in a nested
+block, an `if`/`for`/`switch` header or a `case` it declares a new name that hides it (after its
+statement: in `x := x + 1` the right side is the parameter), as do `var` and `const`. A function
+type's or an interface method's parameters name nothing.
 
 Rust (Prism already colours capitalised names, calls, paths, macros and lifetimes):
 
 | What                                                                                 | Token                    | Colour            |
 | ------------------------------------------------------------------------------------ | ------------------------ | ----------------- |
 | parameters of functions and closures, in patterns (`mut x`, `(a, b)`, `S { x, y }`)  | `parameter`              | `--code-property` |
+| parameters' uses in their function, its closures and macros' arguments (`f!(x)`)     | `parameter`              | `--code-property` |
 | struct, union and variant fields; struct literal and struct pattern fields (`x: 1`)  | `property`               | `--code-property` |
 | `.field` that isn't called                                                           | `property-access`        | `--code-function` |
 | lower-case types (`c_int`): after `:` and `->`, in aliases, casts, turbofish, `impl` | `class-name`             | `--code-function` |
 | the last name of a `crate::`/`super::`/`self::` path: a type, or a call              | `class-name`, `function` | `--code-function` |
 
 `use` declarations, `let` and `match` bindings and shorthand fields (`S { x }`) are left alone.
+A `fn` sees only its own parameters (not an outer `fn`'s); a closure sees those around it. A
+`let` hides a parameter after its statement (`let x = x.trim();`: the right side is the
+parameter), `if let`/`while let` in their blocks, a `match` arm's pattern in its guard and value,
+a `for` pattern in its body. Format strings stay as they are.
 
 Ruby:
 
-| What                                                                                  | Token             | Colour            |
-| ------------------------------------------------------------------------------------- | ----------------- | ----------------- |
-| constants: `Foo::Bar`, base classes, `rescue` classes, `include` modules              | `class-name`      | `--code-function` |
-| calls: `f(x)`, `puts x`, `attr_reader :a`, `empty?`, `select { … }`                   | `function`        | `--code-function` |
-| `.name`, `&.name`, `::name` (methods on a receiver; `function` with `(`)              | `property-access` | `--code-function` |
-| parameters (`def`, with or without parentheses; blocks' `\|a, b\|`; lambdas' `->(x)`) | `parameter`       | `--code-property` |
+| What                                                                                                             | Token             | Colour            |
+| ---------------------------------------------------------------------------------------------------------------- | ----------------- | ----------------- |
+| constants: `Foo::Bar`, base classes, `rescue` classes, `include` modules                                         | `class-name`      | `--code-function` |
+| calls: `f(x)`, `puts x`, `attr_reader :a`, `empty?`, `select { … }`                                              | `function`        | `--code-function` |
+| `.name`, `&.name`, `::name` (methods on a receiver; `function` with `(`)                                         | `property-access` | `--code-function` |
+| parameters (`def`, with or without parentheses, `def [](k)`, `def x.== o`; blocks' `\|a, b\|`; lambdas' `->(x)`) | `parameter`       | `--code-property` |
+| parameters' uses: in the method, its blocks and lambdas, and `#{…}`; a block's or lambda's in its body           | `parameter`       | `--code-property` |
 
-A call without parentheses needs an argument on its line (`puts x`, not a bare `x`); locals and
-hash keys stay plain, and `#{…}` interpolations are refined as code.
+A call without parentheses needs an argument on its line (`puts x`, not a bare `x`); a name that
+is a parameter in scope is the parameter, not a call (`x -1`, `x [1]`; but `x(1)`, `x y`,
+`x { … }` call). `def`, `class` and `module` see no parameters around them; a block's own
+parameters hide the names they share (its locals `|x; y|` too). Other locals and hash keys stay
+plain, and `#{…}` interpolations are refined as code.
 
 Lua (Prism already colours calls with parentheses or a table, `f(x)`, `t:m{…}`):
 
 | What                                                          | Token             | Colour            |
 | ------------------------------------------------------------- | ----------------- | ----------------- |
 | parameters (`function f(a, b)`, `local function`, `obj:m(x)`) | `parameter`       | `--code-property` |
+| parameters' uses (`self` in `function a:m()` too)             | `parameter`       | `--code-property` |
 | `.field` reads                                                | `property-access` | `--code-function` |
 | calls with a string argument (`require "x"`, `obj:m [[s]]`)   | `function`        | `--code-function` |
 | field names in table constructors (`{ key = v }`)             | `property`        | `--code-property` |
+
+A parameter's use is a name that refers to it in its function or in a function inside it, up to
+a `local` of the same name (after its statement: in `local x = x or d` the right side is still
+the parameter), a `for` variable or a `local function`, to the end of their block. A plain
+`x = …` assigns the parameter. Fields, labels and `goto`'s target stay plain.
 
 PHP (Prism already colours nearly every name: variables, `->property`, calls, type hints, `new`):
 
@@ -201,24 +254,34 @@ PHP (Prism already colours nearly every name: variables, `->property`, calls, ty
 C and C++ (Prism already has calls, declared functions, `struct`/`enum`/`class` names, C's `*_t`
 types and C++'s base classes):
 
-| What                                                                                    | Token             | Colour            |
-| --------------------------------------------------------------------------------------- | ----------------- | ----------------- |
-| types where only a type can be: `Foo x;`, `Foo *p = …;`, parameters, members, `typedef` | `class-name`      | `--code-function` |
-| casts' and `sizeof`'s types: `(Foo *) p`, `(Foo) x`, `sizeof(Foo *)`                    | `class-name`      | `--code-function` |
-| parameters: definitions, prototypes, function pointers (`void (*cb)(int)`)              | `parameter`       | `--code-property` |
-| struct and union fields (bit fields too), enum constants, designators (`{ .x = 1 }`)    | `property`        | `--code-property` |
-| `.x`, `->x` that isn't called                                                           | `property-access` | `--code-function` |
-| C++: scopes (`std::`), template arguments, `using X = T`, `-> T`, `new T`               | `class-name`      | `--code-function` |
-| C++: lambdas', operators', constructors' and templates' (`int N`) parameters            | `parameter`       | `--code-property` |
-| C++: class members (after `public:` too), brace member initializers (`: x_{v}`)         | `property`        | `--code-property` |
+| What                                                                                                   | Token             | Colour            |
+| ------------------------------------------------------------------------------------------------------ | ----------------- | ----------------- |
+| types where only a type can be: `Foo x;`, `Foo *p = …;`, `Foo *a, *b;`, parameters, members, `typedef` | `class-name`      | `--code-function` |
+| casts' and `sizeof`'s types: `(Foo *) p`, `(Foo) x`, `sizeof(Foo *)`                                   | `class-name`      | `--code-function` |
+| parameters: definitions, prototypes, function pointers (`void (*cb)(int)`)                             | `parameter`       | `--code-property` |
+| parameters' uses in the body (C++: member initializers, lambdas, captures, `catch`)                    | `parameter`       | `--code-property` |
+| struct and union fields (bit fields too), enum constants, designators (`{ .x = 1 }`)                   | `property`        | `--code-property` |
+| `.x`, `->x` that isn't called                                                                          | `property-access` | `--code-function` |
+| C++: scopes (`std::`), template arguments, `using X = T`, `-> T`, `new T`                              | `class-name`      | `--code-function` |
+| C++: declarations with an initializer: `Vec<T> v = x;`, `Vec<T> v{x}`, `Foo &r = x;`                   | `class-name`      | `--code-function` |
+| C++: values made with braces: `return Foo{1}`, `throw E{…}`, `f(T{})`                                  | `class-name`      | `--code-function` |
+| C++: lambdas', operators', constructors' and templates' (`int N`) parameters                           | `parameter`       | `--code-property` |
+| C++: class members (after `public:` too), brace member initializers (`: x_{v}`)                        | `property`        | `--code-property` |
 
 What C leaves ambiguous stays plain: `a * b;`, `a & b;` and C++'s `a < b > c;` (a declaration or
-an expression), C++'s `Foo x(a, b)` (a variable's initializer or a function's parameters),
+an expression; with `= x` after them, only a declaration), C++'s `Foo x(a, b)` (a variable's initializer or a function's parameters),
 `(a) - b`, `(a) * b`, `(f)(x)` (a cast or an expression), unnamed parameters (`f(Foo, Bar)`),
 unless the name is a known type: declared in the same code block (`typedef`, `struct`, used as a
 type, a template's parameter) or a standard one (`FILE`, `std::string`, `std::vector`). Locals,
 labels, `case` labels, namespaces' names, macros' arguments and preprocessor lines stay plain;
-Prism's `function` for member initializers `: x(1)` stays.
+Prism's `function` for member initializers `: x(1)` stays. Macros standing for keywords keep the declarations around
+them: a namespace's (`NS_START {`), a calling convention (`T API f(`), `f() NOEXCEPT {`.
+A parameter's use needs the function's body: a prototype's and a function pointer's parameters
+(`void (*cb)(int x)`) have none, nor does a body whose `{` an `#if` arm leaves unpaired. A local
+of the same name hides it to the end of its block (a `for (int x …)` head's, C++'s range-for and
+`auto [a, b]` names to the end of the loop's body); C++'s template value parameters (`int N`) are
+visible in their declaration. Members (`s.x`, `S::x`), labels, `goto`'s target and macros' bodies
+stay plain.
 
 ```js
 const tokenize = tokenizerFor("ts", { tokens: "rich" });
@@ -231,16 +294,18 @@ In JavaScript and TypeScript, capitalised names outside types (a class used as a
 namespace) stay as Obsidian has them.
 They are found in one linear pass over the tokens with a stack of brackets (parameters, object
 literal, class or interface body, type). What they add to the exact tokens' time, warm, on a
-~200 KB block of each language (`npx tsx scripts/rich-bench.ts`; the most where the exact
-tokenizing is fastest, 7–15 ms for C, Dart, Python, Lua and Scala against 43–64 ms for
-JavaScript and TypeScript):
+~200 KB block of each language (`npx tsx scripts/rich-bench.ts`, parameters' uses included; the
+most where the exact tokenizing is fastest, 7–13 ms for C, Python, Lua, Dart, Go, Ruby and Swift
+against 49–64 ms for JavaScript and TypeScript, so a few milliseconds per 200 KB either way):
 
-| Rich tokens add | Languages                                                          |
-| --------------- | ------------------------------------------------------------------ |
-| under 10%       | JavaScript 5%, JSX 5%, TSX 7%, Java 7%, Kotlin 8%, Ruby 9%, PHP 2% |
-| 10–20%          | TypeScript 12%, C# 10%, Swift 17%, C++ 17%, Rust 17%               |
-| 20–30%          | Python 22%, Go 22%, Lua 26%                                        |
-| 30–45%          | C 33%, Dart 34%, Scala 41%                                         |
+| Rich tokens add | Languages                                                                  |
+| --------------- | -------------------------------------------------------------------------- |
+| under 10%       | TypeScript 7%, TSX 8%, PHP 2%                                              |
+| 10–20%          | JavaScript 13%, JSX 10%, Java 10%, C# 14%, Kotlin 11%, Scala 15%, Rust 18% |
+| 20–30%          | Ruby 24%, C++ 25%, Go 30%, Swift 30%                                       |
+| 30–45%          | Lua 34%, Python 38%, Dart 39%, C 42%                                       |
+
+All 18 languages in one process, as in a site build (`--mixed`): 20%.
 
 ## Speed
 

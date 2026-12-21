@@ -7,6 +7,7 @@
 // highlight query over the same tree is scored too, for comparison with an editor.
 //
 // C++ (scripts/rich-oracle/cpp.ts) uses the same labeller over tree-sitter-cpp's tree.
+import type { Tree } from "web-tree-sitter";
 import fs from "node:fs";
 import { corpus } from "../../test/parity/corpus";
 import {
@@ -18,6 +19,7 @@ import {
   pinned,
   type Step,
 } from "./lib";
+import { type ScopeRules, up, withParameterUses } from "./scopes";
 
 const F = ["function"];
 const P = ["property"];
@@ -190,6 +192,73 @@ export function kind(path: Step[]): [string, Array<string | null>] | undefined {
   return ["other", PLAIN];
 }
 
+// ---- C's and C++'s scopes, for the parameters' uses: a function's definition and a lambda (their
+// parameters), blocks, loops, `if`/`switch` (C++'s init statements), `catch`. A prototype's, a
+// function pointer's or a function type's parameter list is a scope of its own: its names name
+// nothing. A variable (the labeller's "variable decl") is visible from its declarator on (C's
+// rule: `int x = x;` is the new `x`). A qualified name (`S::x`) is a member, not a variable.
+
+const FUNCTIONS = new Set(["function_definition", "lambda_expression", "requires_expression"]);
+const BLOCKS = new Set([
+  "compound_statement",
+  "for_statement",
+  "for_range_loop",
+  "if_statement",
+  "while_statement",
+  "switch_statement",
+  "catch_clause",
+]);
+/** Declarators a definition's function declarator may be inside (`int *f(int a)`). */
+const AROUND = new Set([
+  "pointer_declarator",
+  "reference_declarator",
+  "parenthesized_declarator",
+  "attributed_declarator",
+]);
+
+/** Whether a parameter list is a function definition's or a lambda's (their scope has it). */
+function ownParameters(list: import("web-tree-sitter").Node): boolean {
+  const d = list.parent;
+  if (d?.type === "abstract_function_declarator") return d.parent?.type === "lambda_expression";
+  if (d?.type !== "function_declarator")
+    return list.parent?.type === "catch_clause" || list.parent?.type === "requires_expression";
+  let n = d;
+  while (n.parent && AROUND.has(n.parent.type)) n = n.parent;
+  return n.parent?.type === "function_definition";
+}
+
+export const SCOPES: ScopeRules = {
+  names: new Set(["identifier"]),
+  parameterRows: new Set(["parameter decl"]),
+  uses: { other: "parameter use" },
+  scope(node) {
+    if (FUNCTIONS.has(node.type)) return "function";
+    if (BLOCKS.has(node.type)) return "block";
+    if (node.type === "parameter_list" && !ownParameters(node)) return "block";
+    return undefined;
+  },
+  declares: (path) => kind(path)?.[0] === "variable decl",
+  ignore: (path) => up(path)!.type === "qualified_identifier",
+};
+
+/**
+ * In a file tree-sitter can't parse whole, the resolver leaves the names in an error alone (a
+ * parameter declared there binds nothing), and a declaration around an error may hold a function
+ * whose parameters it takes for a function type's (`M(…) T f(int a) {`: `f(int a)` a parameter of
+ * `M`'s): an "other" name that a name in an error or a parameter has is undecided (row
+ * "unresolved": no colour or the parameter's).
+ */
+function unresolved(tree: Tree, labels: Label[]): void {
+  const code = tree.rootNode.text;
+  const names = new Set<string>();
+  for (const e of tree.rootNode.descendantsOfType("ERROR"))
+    for (const id of e?.descendantsOfType("identifier") ?? []) if (id) names.add(id.text);
+  for (const l of labels) if (l.row === "parameter decl") names.add(code.slice(l.from, l.to));
+  for (const l of labels)
+    if (l.row === "other" && names.has(code.slice(l.from, l.to)))
+      [l.row, l.expect] = ["unresolved", [null, "property"]];
+}
+
 /** C++ in a C file (headers): tree-sitter-c can't label it. */
 const CPP = /::|\btemplate\s*<|\bnamespace\s|\bclass\s+\w+\s*[:{]/;
 
@@ -220,7 +289,8 @@ export function oracle(
       const { parser: p } = await parser(await wasm());
       parse = (code) => {
         const tree = p.parse(code)!;
-        const out = labelTree(tree, IDS, kind);
+        const out = withParameterUses(tree, labelTree(tree, IDS, kind), SCOPES);
+        if (tree.rootNode.hasError) unresolved(tree, out);
         tree.delete();
         return out;
       };
@@ -244,6 +314,8 @@ export function oracle(
       "enum constant",
       "member init",
       "parameter decl",
+      "parameter use",
+      "unresolved",
       "other member",
       "label",
       "variable decl",
@@ -252,7 +324,9 @@ export function oracle(
     thresholds: {
       "field access": 0.95,
       "field decl": 0.95,
-      "parameter decl": 0.95,
+      "parameter decl": 0.98,
+      // (its misses: parameters the refiner doesn't declare, `T A<B>::f(`, macro-made functions)
+      "parameter use": 0.985,
       designator: 0.95,
       label: 0.995,
       "variable decl": 0.995,
