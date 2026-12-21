@@ -7,22 +7,33 @@ import { Emitter, type ScopedToken, type Scoper } from "./emit";
 import { javascript } from "./javascript";
 import { go } from "./go";
 import { python } from "./python";
-import { json } from "./json";
-import { css } from "./css";
-import { yaml } from "./yaml";
+import { json, scanJson } from "./json";
+import { css, scanCss } from "./css";
+import { scanYaml, yaml } from "./yaml";
+import { html, scanHtml } from "./html";
+import { embedded, markdown, scanMarkdown } from "./markdown";
 import { segments } from "./segments";
 import { Theme, type Style, type TextmateTheme } from "./theme";
 
 export { type ScopedToken } from "./emit";
 export { Theme, type Style, type TextmateTheme, type ThemeRule, FontStyle } from "./theme";
 
-const SCOPERS: Record<string, { root: string; scoper: Scoper }> = {
+/**
+ * The scopers, by language. `text`: a scoper that follows the grammar on the code's text alone (the
+ * rich tokens it would read are skipped).
+ */
+const SCOPERS: Record<
+  string,
+  { root: string; scoper: Scoper; text?: (text: string, out: Emitter) => void }
+> = {
   javascript: { root: "source.js", scoper: javascript },
   python: { root: "source.python", scoper: python },
   go: { root: "source.go", scoper: go },
-  json: { root: "source.json", scoper: json },
-  css: { root: "source.css", scoper: css },
-  yaml: { root: "source.yaml", scoper: yaml },
+  json: { root: "source.json", scoper: json, text: scanJson },
+  css: { root: "source.css", scoper: css, text: scanCss },
+  yaml: { root: "source.yaml", scoper: yaml, text: scanYaml },
+  markup: { root: "text.html.basic", scoper: html, text: scanHtml },
+  markdown: { root: "text.html.markdown", scoper: markdown, text: scanMarkdown },
 };
 
 /** Fence names (aliases included) to the scoper's language. */
@@ -36,6 +47,10 @@ const NAMES: Record<string, string> = {
   css: "css",
   yaml: "yaml",
   yml: "yaml",
+  markup: "markup",
+  html: "markup",
+  markdown: "markdown",
+  md: "markdown",
 };
 
 /** Languages with TextMate scopes, by any fence name. */
@@ -51,13 +66,35 @@ export function scopeTokenizerFor(name: string): ((text: string) => ScopedToken[
   const id = Object.hasOwn(NAMES, name.toLowerCase()) ? NAMES[name.toLowerCase()]! : undefined;
   if (id === undefined || !grammarFor(id)) return undefined;
   const rich = tokenizerFor(id, { tokens: "rich" })!;
-  const { root, scoper } = SCOPERS[id]!;
+  const { root, scoper, text: scan } = SCOPERS[id]!;
   return (text) => {
     const out = new Emitter(root);
-    scoper(segments(rich(text)), out);
+    if (scan) scan(text, out);
+    else scoper(segments(rich(text)), out);
     return out.tokens;
   };
 }
+
+// Markdown's fenced code: the scoper whose root is the grammar the fence embeds, under the stack
+// the Markdown scoper gives (the content's scope instead of the grammar's root).
+const embedders = new Map<string, ((code: string, prefix: string) => ScopedToken[]) | undefined>();
+embedded.scoper = (scope) => {
+  if (embedders.has(scope)) return embedders.get(scope);
+  const id = Object.keys(SCOPERS).find((k) => SCOPERS[k]!.root === scope);
+  const rich =
+    id !== undefined && grammarFor(id) ? tokenizerFor(id, { tokens: "rich" }) : undefined;
+  const run = rich
+    ? (code: string, prefix: string) => {
+        const out = new Emitter(prefix);
+        const { scoper, text: scan } = SCOPERS[id!]!;
+        if (scan) scan(code, out);
+        else scoper(segments(rich(code)), out);
+        return out.tokens;
+      }
+    : undefined;
+  embedders.set(scope, run);
+  return run;
+};
 
 /** A themed token: content, colour and font style (vscode-textmate's bits). */
 export interface ThemedToken extends Style {
