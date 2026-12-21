@@ -1,0 +1,18 @@
+-module(shop).
+-export([new/0, add/3, total/1]).
+
+-record(item, {name :: binary(), price = 0 :: non_neg_integer()}).
+-record(cart, {items = [] :: [#item{}], total = 0}).
+
+new() -> #cart{}.
+
+add(#cart{items = Items, total = Total} = Cart, Name, Price) ->
+    Item = #item{name = Name, price = Price},
+    Cart#cart{items = [Item | Items], total = Total + Item#item.price}.
+
+total(Cart) ->
+    Prices = lists:map(fun price/1, Cart#cart.items),
+    lists:foldl(fun erlang:'+'/2, 0, Prices).
+
+price(#item{price = P}) -> P;
+price(_) -> 0.

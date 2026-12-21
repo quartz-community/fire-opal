@@ -11,6 +11,7 @@ import { csharp } from "./csharp";
 import { dart } from "./dart";
 import type { Refiner } from "./engine";
 import { elixir } from "./elixir";
+import { erlang } from "./erlang";
 import { fsharp } from "./fsharp";
 import { gdscript } from "./gdscript";
 import { go } from "./go";
@@ -80,4 +81,5 @@ export const REFINERS: Record<string, Refiner> = {
   matlab,
   tcl,
   elixir,
+  erlang,
 };
