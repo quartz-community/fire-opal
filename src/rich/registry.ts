@@ -7,6 +7,7 @@ import type { Refiner } from "./engine";
 import { go } from "./go";
 import { java } from "./java";
 import { javascript, typescript } from "./js";
+import { julia } from "./julia";
 import { kotlin } from "./kotlin";
 import { lua } from "./lua";
 import { php } from "./php";
@@ -29,6 +30,7 @@ export const REFINERS: Record<string, Refiner> = {
   kotlin,
   typescript,
   tsx: typescript,
+  julia,
   lua,
   php,
   python,

@@ -203,20 +203,20 @@ function classify(units: Unit[], partner: Int32Array, host: TokenStream): void {
       fns.pop();
       scope.unwind(fn.mark);
     }
-    if (pending.length > 0) {
-      for (let k = pending.length - 1; k >= 0; k--) {
-        const p = pending[k]!;
-        if (fns.length < p.fns) pending.splice(k, 1);
-        else if (
-          fns.length === p.fns &&
-          (stack.length < p.depth ||
-            (stack.length === p.depth &&
-              (isPunct(u, ",") || isPunct(u, ";") || (u.nl && !continues(prev)))))
-        ) {
-          scope.bind(p.name, false, p.owner);
-          pending.splice(k, 1);
-        }
-      }
+    // (the latest first: they end in the order they were made, so the loop stops at the first
+    // that goes on)
+    while (pending.length > 0) {
+      const p = pending[pending.length - 1]!;
+      if (fns.length < p.fns) pending.pop();
+      else if (
+        fns.length === p.fns &&
+        (stack.length < p.depth ||
+          (stack.length === p.depth &&
+            (isPunct(u, ",") || isPunct(u, ";") || (u.nl && !continues(prev)))))
+      ) {
+        scope.bind(p.name, false, p.owner);
+        pending.pop();
+      } else break;
     }
     if (u.nl) tick = false;
 
