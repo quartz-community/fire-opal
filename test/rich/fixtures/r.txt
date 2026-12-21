@@ -1,0 +1,40 @@
+# Summarise a data frame by group
+library(dplyr)
+
+summarise_by <- function(data, group, value, na.rm = TRUE, ...) {
+  stopifnot(is.data.frame(data))
+  out <- data %>%
+    dplyr::group_by(.data[[group]]) %>%
+    summarise(mean = mean(.data[[value]], na.rm = na.rm), n = n(), ...)
+  attr(out, "source") <- deparse(substitute(data))
+  out
+}
+
+scale01 <- \(x) (x - min(x)) / (max(x) - min(x))
+
+counter <- function(start = 0) {
+  count <- start
+  function(by = 1) {
+    count <<- count + by
+    invisible(count)
+  }
+}
+
+fit <- lm(mpg ~ wt + hp, data = mtcars)
+coefs <- summary(fit)$coefficients
+setClass("Point", representation(x = "numeric", y = "numeric"))
+p <- new("Point", x = 1, y = 2)
+p@x + p@y
+
+for (i in seq_len(10)) {
+  if (i %% 2 == 0) next
+  cat(sprintf("%d\n", i))
+}
+
+results <- vapply(names(cfg$sources), function(name) {
+  src <- cfg$sources[[name]]
+  nchar(src$path)
+}, integer(1))
+
+`my var` <- 3
+x[order(x, decreasing = TRUE)]

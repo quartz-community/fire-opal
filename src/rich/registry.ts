@@ -11,6 +11,7 @@ import { kotlin } from "./kotlin";
 import { lua } from "./lua";
 import { php } from "./php";
 import { python } from "./python";
+import { r } from "./r";
 import { ruby } from "./ruby";
 import { rust } from "./rust";
 import { scala } from "./scala";
@@ -31,6 +32,7 @@ export const REFINERS: Record<string, Refiner> = {
   lua,
   php,
   python,
+  r,
   ruby,
   rust,
   scala,

@@ -47363,5 +47363,66 @@
       "sha": "ec3e892a5d6eecb79d6014e549cc7981261c61dd",
       "paths": ["db_wilayah_to_db_daerah.sql"]
     }
+  ],
+  "r": [
+    {
+      "repo": "tidyverse/dplyr",
+      "sha": "819c99f7284b3a413b391c60bea49ae7bfb8bafc",
+      "paths": [
+        "R/utils-tidy-eval.R",
+        "R/tbl.R",
+        "R/if-else.R",
+        "R/select.R",
+        "R/lead-lag.R",
+        "R/progress.R",
+        "R/group-map.R",
+        "R/group-by.R",
+        "R/filter.R"
+      ]
+    },
+    {
+      "repo": "r-lib/rlang",
+      "sha": "b4a2a057ea67613cc13cdbaed9eb0c421400e96a",
+      "paths": [
+        "R/dots-info.R",
+        "R/type-check-number.R",
+        "R/parse.R",
+        "R/formula.R",
+        "R/attr.R",
+        "R/session.R",
+        "R/cnd.R",
+        "R/env.R"
+      ]
+    },
+    {
+      "repo": "tidyverse/ggplot2",
+      "sha": "58993d85fff07dcd5683647cf1575ab4b0ceb6f4",
+      "paths": [
+        "R/backports.R",
+        "R/geom-pointrange.R",
+        "R/stat-function.R",
+        "R/annotation-raster.R",
+        "R/geom-function.R",
+        "R/scale-alpha.R",
+        "R/layer-sf.R",
+        "R/stat-summary-2d.R",
+        "R/stat-ellipse.R",
+        "R/geom-segment.R"
+      ]
+    },
+    {
+      "repo": "r-lib/testthat",
+      "sha": "8c88dba2a89883c29509278c277057cdad2a50c8",
+      "paths": [
+        "R/expect-silent.R",
+        "R/snapshot-reporter-parallel.R",
+        "R/srcrefs.R",
+        "R/reporter-slow.R",
+        "R/expect-no-condition.R",
+        "R/old-school.R",
+        "R/snapshot-manage.R",
+        "R/test-that.R"
+      ]
+    }
   ]
 }
