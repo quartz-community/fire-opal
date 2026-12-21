@@ -1,0 +1,6 @@
+$ npx quartz create --strategy=copy
+    npx:function
+$ cd my-site && npm-check-updates --upgrade
+    npm-check-updates:function
+user@host:~/site$ quartz-sync --dry-run | tee log.txt
+    quartz-sync:function  --dry-run:parameter
