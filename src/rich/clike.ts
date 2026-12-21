@@ -308,6 +308,8 @@ interface Frame {
   binds: boolean;
   /** `val x = x`, `if let a = a, b = b`: locals that hide parameters from the statement's end. */
   hide: string[] | null;
+  /** Dart's initialising formals (`A(this.x) : y = x`): parameters in the initializer list only. */
+  inits: string[] | null;
   /** A function's body or a lambda (`initializerParameters`: a class's parameters aren't seen in it). */
   fn: boolean;
   /** `initializerParameters`: the class whose parameters it binds (its header) or waits with (0 none). */
@@ -371,6 +373,7 @@ function frame(role: Role, close: number, type = Type.None): Frame {
     waiting: false,
     binds: role === Role.Params,
     hide: null,
+    inits: null,
     fn: false,
     classId: 0,
   };
@@ -965,11 +968,18 @@ function classify(
     }
     f.waiting = false;
     f.classId = 0;
+    f.inits = null;
     if (f.hide !== null) {
       for (const name of f.hide) scope.bind(name, false, 0);
       f.hide = null;
     }
     if (guard === f) guard = undefined;
+  };
+  /** A constructor's body starts: its initialising formals are its fields there (`this.x`). */
+  const initsEnd = (f: Frame): void => {
+    if (f.inits === null) return;
+    for (const name of f.inits) scope.bind(name, false, 0);
+    f.inits = null;
   };
   /** Hands the parameters visible now to the code streams inside a token. */
   const handOver = (t: Token): void => {
@@ -1078,12 +1088,14 @@ function classify(
             ) {
               // Dart's `{required int a}`, `[int b]`, Kotlin's `{ (a, b) ->`: the list's own;
               // Scala's `{ (a, b) =>`: the block's
+              if (popped.inits !== null) (around.inits ??= []).push(...popped.inits);
             } else if (popped.close === i && popped.role === Role.Params && popped.binds) {
               // a function's or a lambda's parameters: they wait for its body
               if (popped.bound >= 0) scope.unwind(popped.bound);
               if (around.bound < 0) around.bound = popped.mark;
               around.waiting = true;
               around.classId = popped.classId;
+              around.inits = popped.inits;
             } else scope.unwind(popped.mark);
           }
         } while (popped.close !== i && stack.length > 1);
@@ -1345,9 +1357,13 @@ function classify(
       dotted &&
       (isKeyword(prev2, "this") || isKeyword(prev2, "super"))
     ) {
-      // `A(this.x)`: a parameter that initialises a field
+      // `A(this.x)`: a parameter that initialises a field (visible in the initializer list)
       cls = "parameter";
       f.state = 1;
+      if (uses && !glued(u, host) && isKeyword(prev2, "this")) {
+        declare(u, f, false);
+        (f.inits ??= []).push(nameOf(u, host));
+      }
     } else if (f.role === Role.Params && f.state === 0 && !dotted) {
       if (postfix) {
         if (
@@ -2204,6 +2220,7 @@ function classify(
       fr.mark = f.bound;
       f.bound = -1;
       f.waiting = false;
+      initsEnd(f);
       if (f.classId !== 0) {
         if (role === Role.ClassBody) classBodies[f.classId] = fr;
       } else fr.fn = true;
@@ -2290,8 +2307,10 @@ function classify(
         t === d.arrow ||
         // (`fun f() = x`; Dart's `=>` is `=` `>`, its `A(x) : y = x {` an initializer list)
         (t === "=" && (postfix || (d.splitArrow === true && isOp(units[i + 1], ">"))))
-      )
+      ) {
         f.waiting = false;
+        initsEnd(f);
+      }
     }
     if (t === ";") {
       f.start = true;

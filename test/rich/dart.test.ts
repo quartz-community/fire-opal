@@ -309,9 +309,12 @@ describe("Dart parameter uses", () => {
     );
   });
   it("leaves alone: field parameters, initialized fields, hiding locals and patterns, members", () => {
-    // (`this.x` is the field in the body)
-    expect(p("class A {\n  A(this.x, int x2) : y = x2 {\n    print(x);\n  }\n}")).toBe(
-      "class A {\n  A(this.[x], int [x2]) : y = [x2] {\n    print(x);\n  }\n}",
+    // (`this.x` is a parameter in the initializer list, the field in the body)
+    expect(p("class A {\n  A(this.x, {this.z}) : y = x + z {\n    print(x);\n  }\n}")).toBe(
+      "class A {\n  A(this.[x], {this.[z]}) : y = [x] + [z] {\n    print(x);\n  }\n}",
+    );
+    expect(p("class A {\n  A(this.x) : y = x;\n  f() => x;\n}")).toBe(
+      "class A {\n  A(this.[x]) : y = [x];\n  f() => x;\n}",
     );
     expect(p("class A {\n  A(int x) : x = x;\n}")).toBe("class A {\n  A(int [x]) : x = [x];\n}");
     expect(p("void f(int a) {\n  if (c) {\n    var a = 1;\n    g(a);\n  }\n  g(a);\n}")).toBe(
