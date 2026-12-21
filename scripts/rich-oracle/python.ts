@@ -342,11 +342,12 @@ const language: OracleLanguage = {
     exception: 0.95,
     call: 0.95,
     attribute: 0.95,
-    "class field": 0.9,
+    "class field": 0.97,
     "parameter decl": 0.95,
     "keyword argument": 0.95,
-    // (the misses: uses in nested functions, left plain on purpose)
-    "parameter use": 0.98,
+    "parameter use": 0.995,
+    // (closures: plain where the nested body binds the name, anywhere in it)
+    "parameter use in a nested function": 0.95,
     // names that aren't any of these keep Obsidian's colour (none): precision
     other: 0.99,
   },

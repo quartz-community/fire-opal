@@ -113,13 +113,16 @@ Python:
 | calls: `f(x)`, `obj.m(x)`, `Foo(x)`                                            | `function`        | `--code-function` |
 | `.attr` that isn't called                                                      | `property-access` | `--code-function` |
 | parameters (`def`, `lambda`; defaults, `*args`, `**kwargs`), keyword arguments | `parameter`       | `--code-property` |
-| parameters' uses (`self` too) in their function's code and its lambdas         | `parameter`       | `--code-property` |
+| parameters' uses (`self` too) in their function's code, lambdas and closures   | `parameter`       | `--code-property` |
 | fields of a class body (`name: str = ""`, `count = 0`)                         | `property`        | `--code-property` |
 
 Import statements, strings and f-strings are left alone; a name Prism already colours (a
 builtin such as `int` or `len`, a keyword, a decorator) stays as it is. A parameter's use in a
-nested `def` or `class` stays plain (any assignment in the nested function, even after the use,
-would make the name its own), as does a comprehension's variable of the same name.
+nested `def` or `class` (a closure) is one unless that body binds the name anywhere, even after
+the use: an assignment's, annotation's, `for`'s, `as`'s or `del`'s target, an import, a `def`,
+`class`, `:=`, `global`, `nonlocal` or `case` (a class body's names count only for its own code,
+not for its methods); a comprehension's variable of the same name stays plain. A REPL session's
+prompts (`>>> `, `... `) start their lines, so a `def` typed at a prompt has its parameters' uses.
 
 Java, C# and Kotlin (Prism already has Java's and C#'s types; Kotlin's are the refiner's):
 

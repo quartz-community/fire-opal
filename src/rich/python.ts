@@ -10,13 +10,16 @@
 //   f(key=value)                     key: parameter (it names the callee's parameter)
 //   class A:  name: T = 1 / name = 1 name: property (a field of the class body)
 //
+//   >>> def f(x):                    a REPL's prompts start their lines
+//
 // Prism already has `def`'s name (`function`), `class`'s name (`class-name`), decorators,
 // keywords, builtins (`int`, `str`, `len`, …), strings and f-strings: those stay as they are, and
 // nothing inside strings is refined. Import statements are left alone.
 //
 // One pass over the units with a stack of brackets (parameters, call arguments, class bases,
-// types, other). Indentation only tells which statements are directly in a class body. Every
-// lookahead is the next unit or a bracket's partner: linear.
+// types, other). Indentation tells which statements are directly in a class body, and where a
+// `def`'s or `class`'s body ends. Every lookahead is the next unit or a bracket's partner, and a
+// closure's use looks at most `NESTING` bodies up: linear.
 import type { TokenStream } from "../core/token";
 import {
   asciiIdentifiers,
