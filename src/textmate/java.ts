@@ -42,7 +42,8 @@ const enum C {
   EnumConst,
   EnumConstBody,
   Record,
-  RecordIdent,
+  RecordHeader,
+  RecordParams,
   RecordBody,
   Method,
   MethodIdent,
@@ -447,6 +448,7 @@ export function java(code: string, out: Emitter): void {
         }
         break;
       case C.CtorIdent:
+      case C.RecordHeader:
         if (t === "{" && k === K.Op) {
           pop();
           return true;
@@ -646,6 +648,8 @@ export function java(code: string, out: Emitter): void {
         }
         return plain(i);
       case C.Record:
+        return record(i);
+      case C.RecordHeader:
         return recordHeader(i);
       case C.Method:
         return method(i);
@@ -772,7 +776,7 @@ export function java(code: string, out: Emitter): void {
         }
         return code_(i);
       default:
-        // FieldInit, Block, Paren, Call, TryRes, bodies, RecordIdent, ArrayInit
+        // FieldInit, Block, Paren, Call, TryRes, bodies, RecordParams, ArrayInit
         return code_(i);
     }
   }
@@ -1339,47 +1343,46 @@ export function java(code: string, out: Emitter): void {
     return plain(i);
   }
 
-  function recordHeader(i: number): number {
+  /** A record: its modifiers, `(record)\s+([$\w]+)` (the header), its body. */
+  function record(i: number): number {
     const l = L[i]!;
     const m = modifier(i);
     if (m) return m;
-    if (l.k === K.Op && l.text === "<") return generics(i);
     if (l.k === K.Id && l.text === "record") {
-      // (record)\s+([$\w]+)(<[$\w]+>)?(\()
       const name = nx[i]!;
-      let j = name + 1;
-      let gen = false;
-      if (at(j) === "<" && L[j + 1]?.k === K.Id && at(j + 2) === ">") {
-        gen = true;
-        j += 3;
-      }
-      if (at(j) === "(" && !nxBreak[i]) {
-        push(
-          C.RecordIdent,
-          "meta.record.identifier.java",
-          ")",
-          "punctuation.definition.parameters.end.bracket.round.java",
-        );
+      if (!nxBreak[i] && name > i + 1 && (L[name]!.k === K.Id || L[name]!.k === K.Num)) {
+        push(C.RecordHeader, "meta.record.header.java");
         emit(i, "storage.modifier.java");
         for (let k = i + 1; k < name; k++) out.space(L[k]!.text);
         emit(name, "entity.name.type.record.java");
-        if (gen) {
-          out.emit("<", "punctuation.bracket.angle.java");
-          emit(name + 2, "storage.type.generic.java");
-          out.emit(">", "punctuation.bracket.angle.java");
-        }
-        emit(j, "punctuation.definition.parameters.begin.bracket.round.java");
-        return j + 1;
+        return name + 1;
       }
-    }
-    if (l.k === K.Id && l.text === "implements" && L[i + 1]?.k === K.Ws) {
-      push(C.Inherit, "meta.definition.class.implemented.interfaces.java", "", "", 5);
-      emit(i, "storage.modifier.implements.java");
-      return i + 1;
     }
     if (l.k === K.Op && l.text === "{") {
       push(C.RecordBody, "meta.record.body.java");
       emit(i, "punctuation.section.class.begin.bracket.curly.java");
+      return i + 1;
+    }
+    return plain(i);
+  }
+
+  /** A record's header, to `{`: generics, the parameters, `implements`. */
+  function recordHeader(i: number): number {
+    const l = L[i]!;
+    if (l.k === K.Op && l.text === "<") return generics(i);
+    if (l.k === K.Op && l.text === "(") {
+      push(
+        C.RecordParams,
+        "meta.record.parameters.java",
+        ")",
+        "punctuation.definition.parameters.end.bracket.round.java",
+      );
+      emit(i, "punctuation.definition.parameters.begin.bracket.round.java");
+      return i + 1;
+    }
+    if (l.k === K.Id && l.text === "implements" && L[i + 1]?.k === K.Ws) {
+      push(C.Inherit, "meta.definition.class.implemented.interfaces.java", "", "", 5);
+      emit(i, "storage.modifier.implements.java");
       return i + 1;
     }
     return plain(i);
