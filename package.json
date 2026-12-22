@@ -1,6 +1,6 @@
 {
   "name": "fire-opal",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "description": "Fast TextMate-grammar syntax highlighter: Shiki's scopes and themes in plain JavaScript (no WebAssembly), grammars loaded on demand, with a rehype plugin.",
   "author": "Quartz Community",
   "homepage": "https://github.com/quartz-community/fire-opal",
