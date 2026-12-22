@@ -289,3 +289,63 @@ describe("colours against Shiki", () => {
       hl.dispose();
     });
 });
+
+describe("themes as Shiki normalises them", () => {
+  const code = 'const o = { k: [1, "s"] }; // c\nfunction f(a) { return a?.b; }';
+  const themes: Array<[string, () => any]> = [
+    [
+      "a dark theme without editor colours",
+      () => ({
+        name: "no-editor-dark",
+        type: "dark",
+        tokenColors: [{ scope: "keyword, storage", settings: { foreground: "#ff0000" } }],
+      }),
+    ],
+    [
+      "a theme without editor colours or type",
+      () => ({
+        name: "no-editor",
+        tokenColors: [{ scope: "string", settings: { foreground: "#00ff00" } }],
+      }),
+    ],
+    [
+      "a light theme without editor colours, a global rule, a colour that isn't hex",
+      () => ({
+        name: "no-editor-light",
+        type: "light",
+        tokenColors: [
+          { settings: { foreground: "#111111" } },
+          { scope: "keyword, storage", settings: { foreground: "var(--k)" } },
+          { scope: "string", settings: { foreground: "#xyz" } },
+        ],
+      }),
+    ],
+    ["Shiki's css-variables theme", () => shiki.createCssVariablesTheme()],
+  ];
+  for (const [label, make] of themes)
+    it(`${label}: Shiki's editor colours and token colours`, async () => {
+      const hl = await shiki.createHighlighter({ themes: [make()], langs: ["typescript"] });
+      const name = make().name;
+      const theirs = hl.codeToTokensBase(code, { lang: "typescript", theme: name });
+      const want: string[] = [];
+      for (const line of theirs)
+        for (const t of line)
+          for (const ch of t.content) if (!/\s/.test(ch)) want.push(norm(t.color?.toLowerCase())!);
+      await loadLanguages(["typescript"]);
+      const got: string[] = [];
+      for (const t of highlightWithTheme(code, "typescript", make())!)
+        for (const ch of t.content) if (!/\s/.test(ch)) got.push(t.color.toLowerCase());
+      expect(got).toEqual(want);
+      const theme = new Theme(make());
+      const { fg, bg } = hl.getTheme(name);
+      const replace = (c: string) => hl.getTheme(name).colorReplacements?.[c] ?? c;
+      expect([theme.foreground, theme.background]).toEqual(
+        [replace(fg), replace(bg)].map((c) => (c.startsWith("#") ? c.toLowerCase() : c)),
+      );
+      // and through the rehype plugin, every character's colour as in Shiki's codeToHast
+      const hast = hl.codeToHast(code, { lang: "typescript", theme: name }).children[0] as Element;
+      const tree = await run(root(pre(["language-ts"], code)), { theme: make() });
+      expect(colours(tree.children[0] as Element, ["color"])).toEqual(colours(hast, ["color"]));
+      hl.dispose();
+    });
+});

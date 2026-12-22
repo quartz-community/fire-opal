@@ -20,6 +20,7 @@ export interface TextmateTheme {
 }
 
 export interface ThemeRule {
+  name?: string;
   scope?: string | string[];
   settings: { foreground?: string; background?: string; fontStyle?: string };
 }
@@ -36,7 +37,10 @@ export const enum FontStyle {
 
 /** What a theme gives a scope stack. */
 export interface Style {
-  /** `#rrggbb` (or `#rrggbbaa`), as the theme writes it, lower case. */
+  /**
+   * `#rrggbb` (or `#rrggbbaa`, `#rgb`), as the theme writes it, lower case (`#rrggbbff` as
+   * `#rrggbb`); a colour that isn't hex (`var(--k)`, Shiki's css-variables theme) as written.
+   */
   color: string;
   fontStyle: number;
 }
@@ -155,6 +159,22 @@ function normalColor(c: string): string {
 
 const HEX = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 
+/**
+ * A rule's colour, "" for none: hex colours if valid (vscode-textmate's check), anything else as
+ * written (Shiki swaps such colours for placeholders around vscode-textmate and back).
+ */
+function colorOf(c: unknown): string {
+  if (typeof c !== "string" || c === "") return "";
+  if (!c.startsWith("#")) return c;
+  return HEX.test(c) ? normalColor(c) : "";
+}
+
+/** Shiki's editor colours for a theme that sets none (`normalizeTheme`), by `type`. */
+const FALLBACK = {
+  light: { fg: "#333333", bg: "#fffffe" },
+  dark: { fg: "#bbbbbb", bg: "#1e1e1e" },
+};
+
 function fontStyleOf(s: string | undefined): number {
   if (typeof s !== "string") return FontStyle.NotSet;
   let f = FontStyle.None;
@@ -200,14 +220,29 @@ export class Theme {
   private trieSize = 0;
 
   constructor(theme: TextmateTheme) {
-    const raw = theme.settings ?? theme.tokenColors ?? [];
+    let raw = theme.settings ?? theme.tokenColors ?? [];
+    // the editor colours as Shiki's `normalizeTheme` takes them: `fg` / `bg`, else the first rule
+    // without a name or scope, else `editor.foreground` / `editor.background`, else by `type`
+    let { fg: editorFg, bg: editorBg } = theme;
+    if (!editorFg || !editorBg) {
+      const global = raw.find((s) => s && !s.name && !s.scope)?.settings;
+      if (global?.foreground) editorFg = global.foreground;
+      if (global?.background) editorBg = global.background;
+      editorFg ||= theme.colors?.["editor.foreground"];
+      editorBg ||= theme.colors?.["editor.background"];
+      const fallback = theme.type === "light" ? FALLBACK.light : FALLBACK.dark;
+      editorFg ||= fallback.fg;
+      editorBg ||= fallback.bg;
+    }
+    // and as the default rule unless the theme starts with one (as Shiki does)
+    if (!(raw[0] && raw[0].settings && !raw[0].scope))
+      raw = [{ settings: { foreground: editorFg, background: editorBg } }, ...raw];
     const parsed: Array<{
       scope: string;
       parents: string[] | null;
       index: number;
       fontStyle: number;
       fg: string;
-      bg: string;
     }> = [];
     raw.forEach((entry, index) => {
       if (!entry || !entry.settings) return;
@@ -218,7 +253,6 @@ export class Theme {
             ? entry.scope
             : [""];
       const fg = entry.settings.foreground;
-      const bg = entry.settings.background;
       for (const s of scopes) {
         const segments = s.trim().split(" ");
         const scope = segments[segments.length - 1]!;
@@ -228,8 +262,7 @@ export class Theme {
           parents,
           index,
           fontStyle: fontStyleOf(entry.settings.fontStyle),
-          fg: typeof fg === "string" && HEX.test(fg) ? normalColor(fg) : "",
-          bg: typeof bg === "string" && HEX.test(bg) ? normalColor(bg) : "",
+          fg: colorOf(fg),
         });
       }
     });
@@ -241,17 +274,16 @@ export class Theme {
         : cmpParents(a.parents, b.parents) || a.index - b.index,
     );
     let fontStyle = FontStyle.None;
-    let fg = normalColor(theme.fg ?? theme.colors?.["editor.foreground"] ?? "#000000");
-    let bg = normalColor(theme.bg ?? theme.colors?.["editor.background"] ?? "#ffffff");
+    // vscode-textmate's default colour, then the rules without a scope
+    let fg = "#000000";
     let i = 0;
     for (; i < parsed.length && parsed[i]!.scope === ""; i++) {
       const d = parsed[i]!;
       if (d.fontStyle !== FontStyle.NotSet) fontStyle = d.fontStyle;
       if (d.fg) fg = d.fg;
-      if (d.bg) bg = d.bg;
     }
-    this.foreground = fg;
-    this.background = bg;
+    this.foreground = colorOf(editorFg) || editorFg;
+    this.background = colorOf(editorBg) || editorBg;
     this.defaults = { color: fg, fontStyle };
     this.clearTrie();
     this.root = new Node(
