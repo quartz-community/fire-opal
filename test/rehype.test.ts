@@ -271,7 +271,8 @@ describe("colours against Shiki", () => {
     it(`${label}: the colour of every character is Shiki's`, async () => {
       const names = "theme" in options ? [options.theme] : Object.values(options.themes);
       const hl = await shiki.createHighlighter({ themes: names, langs: ["typescript"] });
-      const theirs = hl.codeToHast(code, { lang: "typescript", ...options }).children[0] as Element;
+      const theirs = hl.codeToHast(code, { lang: "typescript", ...options, tokenizeTimeLimit: 0 })
+        .children[0] as Element;
       const json = async (n: string) => loadTheme(n);
       const ours: RehypeFireOpalOptions =
         "theme" in options
@@ -326,7 +327,11 @@ describe("themes as Shiki normalises them", () => {
     it(`${label}: Shiki's editor colours and token colours`, async () => {
       const hl = await shiki.createHighlighter({ themes: [make()], langs: ["typescript"] });
       const name = make().name;
-      const theirs = hl.codeToTokensBase(code, { lang: "typescript", theme: name });
+      const theirs = hl.codeToTokensBase(code, {
+        lang: "typescript",
+        theme: name,
+        tokenizeTimeLimit: 0,
+      });
       const want: string[] = [];
       for (const line of theirs)
         for (const t of line)
@@ -343,7 +348,8 @@ describe("themes as Shiki normalises them", () => {
         [replace(fg), replace(bg)].map((c) => (c.startsWith("#") ? c.toLowerCase() : c)),
       );
       // and through the rehype plugin, every character's colour as in Shiki's codeToHast
-      const hast = hl.codeToHast(code, { lang: "typescript", theme: name }).children[0] as Element;
+      const hast = hl.codeToHast(code, { lang: "typescript", theme: name, tokenizeTimeLimit: 0 })
+        .children[0] as Element;
       const tree = await run(root(pre(["language-ts"], code)), { theme: make() });
       expect(colours(tree.children[0] as Element, ["color"])).toEqual(colours(hast, ["color"]));
       hl.dispose();
@@ -398,7 +404,8 @@ describe("markup against Shiki's codeToHast", () => {
         "theme" in options ? [options.theme] : Object.values(options.themes as object)
       ).filter(Boolean) as string[];
       const hl = await shiki.createHighlighter({ themes: names, langs: ["typescript"] });
-      const theirs = hl.codeToHast(code, { lang: "typescript", ...options }).children[0] as Element;
+      const theirs = hl.codeToHast(code, { lang: "typescript", ...options, tokenizeTimeLimit: 0 })
+        .children[0] as Element;
       const load = async (n: string | undefined) => (n ? loadTheme(n) : undefined);
       const ours: RehypeFireOpalOptions =
         "theme" in options
