@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/quartz-community/fire-opal/main/logo.svg" width="96" height="96" alt=""></p>
+
 # fire-opal
 
 Fire Opal is a syntax highlighter that runs TextMate grammars (VS Code's and Shiki's) in plain

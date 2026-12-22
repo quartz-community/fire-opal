@@ -1,5 +1,9 @@
 # Third-party notices
 
+## Logo
+
+Fire Opal's logo (`logo.svg`) is the "Gem stone" emoji (U+1F48E) from Mozilla's [FirefoxOS Emoji](https://github.com/mozilla/fxemoji) (commit `270af34`), © 2015 Mozilla Foundation, licensed under the [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/legalcode). Changes: the fixed size and an icon library's class attribute were removed. The logo is not part of the npm package.
+
 ## Prism
 
 Some of Fire Opal's own grammars (`src/textmate/grammars-src/`) were written with reference to Prism's language definitions, as Opal's former Prism mode reproduced them (its `src/languages/`, since removed). Prism is released under the MIT license:
