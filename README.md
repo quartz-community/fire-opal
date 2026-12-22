@@ -205,6 +205,17 @@ Any VS Code / Shiki theme's JSON (`tokenColors`, or Shiki's `settings`, and `col
 `@shikijs/themes` has Shiki's, and a VS Code extension's theme file works as it is. Fire Opal ships
 no themes. Colours are resolved by vscode-textmate's rules, so they are Shiki's.
 
+## Runtimes
+
+Node 22 and later (CI runs the tests on 22, 24 and 26), Bun, Deno and browsers. CI also runs a
+smoke test on Bun, Deno and Chrome (`npm run test:runtimes`, after `npm run build`), which must
+give Node's output byte for byte. The engine needs regex lookbehind, Unicode property escapes,
+the `d` flag and `Object.hasOwn`: Chrome / Edge 90, Firefox 88, Safari 16.4 and later.
+
+In a browser bundle, each grammar is a chunk of its own, imported by `loadLanguages` (a dynamic
+`import()`): with code splitting (esbuild's `splitting`, Vite, Rollup, webpack) only the
+languages a page loads are downloaded.
+
 ## Speed
 
 Against Shiki 4.7 (Oniguruma), on the same machine, 4,000 characters of real code

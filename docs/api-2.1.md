@@ -190,12 +190,19 @@ This is the groundwork for a Shiki-compatible facade (2.2 or later). 2.1 doesn't
 
 ## Runtimes
 
-- CI runs the tests on Node 20 and 22, plus a smoke test (load, highlight, `codeToHtml`) on Bun,
-  Deno and Chromium (Playwright, bundled by esbuild).
-- `engines.node` goes down to the oldest version that passes. The engine needs Unicode property
-  escapes (`\p{…}`) and `Object.hasOwn`, so Node 18 is probably the floor.
-- The README documents bundling: grammars are separate chunks, so a bundler only emits the ones
-  loaded, given `splitting` or a dynamic-import-aware bundler.
+- **Node: 22, 24 and 26**, the full suite on each (a CI matrix). The draft said Node 20 and 22, then
+  lowering `engines` to the oldest version that passes; but Node 20 reached its end of life on
+  2026-04-30 (Node 18 before it), so `engines` stays `>=22`, Node's supported lines.
+- **Bun, Deno and Chrome**: `scripts/runtimes/check.mjs` runs one smoke test (every output, a
+  highlighter, a Markdown fence, a long line, code that exercises the regex features the engine
+  relies on) against the build and fails unless each runtime gives Node's output byte for byte.
+  Chrome gets it bundled by esbuild (the grammar chunks as chunks), served locally; the page
+  posts its result back, so no Playwright. A CI job of its own (`runtimes`).
+- What the engine needs of a runtime: regex lookbehind, Unicode property escapes and the `d` flag
+  (match indices), and `Object.hasOwn`, so browsers from Chrome / Edge 90, Firefox 88 and
+  Safari 16.4 (lookbehind). Only Chrome is tested.
+- The README documents bundling: grammars are separate chunks, so a bundler emits them as chunks
+  (loaded on demand), given code splitting or a dynamic-import-aware bundler.
 
 ## Not in 2.1, and why
 
@@ -234,7 +241,8 @@ This is the groundwork for a Shiki-compatible facade (2.2 or later). 2.1 doesn't
    what each pulls in. Done: `core` and `rehype`, then `markdown-it` with step 6; no `hast` or
    `html` entries (see Entries).
 6. The markdown-it adapter. Done: @shikijs/markdown-it's shape, tested against it.
-7. The runtime CI matrix and `engines`.
+7. The runtime CI matrix and `engines`. Done: Node 22, 24 and 26; Bun, Deno and Chrome by
+   `scripts/runtimes/check.mjs`; `engines` stays `>=22` (see Runtimes).
 8. README (a section per consumer), then a changeset (minor) and release.
 
 ## Decisions
