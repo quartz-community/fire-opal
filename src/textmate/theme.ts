@@ -3,7 +3,10 @@
 // each scope of the stack, outermost first, the most specific rule that matches it and whose parent
 // scopes match its ancestors sets the colour and font style (a rule that sets neither keeps the
 // parent's). A rule for `a.b` also matches `a.b.c`; a more specific scope beats more parent scopes.
-// Resolutions are cached per distinct stack.
+// Resolutions are cached, in bounded memory: per scope, in a trie of the stacks seen (a scope's style
+// depends only on the scopes up to it, as in vscode-textmate's scope stacks), and per stack string
+// for stacks of up to `CACHE_STACK` characters (one lookup for the common case). Both start over
+// when full.
 
 /** A TextMate / VS Code / Shiki theme: its `tokenColors` (or Shiki's `settings`) and `colors`. */
 export interface TextmateTheme {
@@ -164,6 +167,27 @@ function fontStyleOf(s: string | undefined): number {
   return f;
 }
 
+/** Stacks the string cache holds (then it starts over). */
+const CACHE_SIZE = 16384;
+/** Longer stacks aren't in the string cache (real code's are a few hundred characters at most). */
+const CACHE_STACK = 512;
+/** Stacks the trie holds (then it starts over). */
+const TRIE_SIZE = 32768;
+/** Scopes the rules cache holds (then it starts over). */
+const SCOPE_CACHE_SIZE = 4096;
+
+/** A stack in the trie: its style, and the stacks one scope longer by that scope. */
+interface StackNode {
+  style: Style;
+  children: Map<string, StackNode> | undefined;
+}
+
+/**
+ * A copy of a scope name that doesn't keep the stack it was cut from alive (V8 keeps a substring
+ * of 13 characters or more as a view of its string).
+ */
+const own = (s: string): string => (s.length < 13 ? s : (" " + s).slice(1));
+
 /** A theme, compiled: `resolve(stack)` gives a space-separated scope stack's style. */
 export class Theme {
   readonly foreground: string;
@@ -172,6 +196,8 @@ export class Theme {
   private readonly defaults: Style;
   private readonly cache = new Map<string, Style>();
   private readonly byScope = new Map<string, Rule[]>();
+  private trie!: StackNode;
+  private trieSize = 0;
 
   constructor(theme: TextmateTheme) {
     const raw = theme.settings ?? theme.tokenColors ?? [];
@@ -227,6 +253,7 @@ export class Theme {
     this.foreground = fg;
     this.background = bg;
     this.defaults = { color: fg, fontStyle };
+    this.clearTrie();
     this.root = new Node(
       { depth: 0, parents: [], fontStyle: FontStyle.NotSet, foreground: "" },
       [],
@@ -251,7 +278,8 @@ export class Theme {
       rest = dot === -1 ? "" : rest.slice(dot + 1);
     }
     rules = [...node.withParents, node.main].sort(bySpecificity);
-    this.byScope.set(scope, rules);
+    if (this.byScope.size >= SCOPE_CACHE_SIZE) this.byScope.clear();
+    this.byScope.set(own(scope), rules);
     return rules;
   }
 
@@ -259,19 +287,87 @@ export class Theme {
   resolve(stack: string): Style {
     let style = this.cache.get(stack);
     if (style) return style;
-    const path = stack.split(" ");
-    let color = this.defaults.color;
-    let fontStyle = this.defaults.fontStyle;
-    for (let i = 0; i < path.length; i++) {
-      const rule = this.rulesFor(path[i]!).find((r) => parentsMatch(path, i, r.parents));
-      if (!rule) continue;
-      if (rule.fontStyle !== FontStyle.NotSet) fontStyle = rule.fontStyle;
-      if (rule.foreground) color = rule.foreground;
+    style = this.compute(stack);
+    if (stack.length <= CACHE_STACK) {
+      if (this.cache.size >= CACHE_SIZE) this.cache.clear();
+      this.cache.set(stack, style);
     }
-    style = { color, fontStyle };
-    this.cache.set(stack, style);
     return style;
   }
+
+  // The last stack computed: its scopes, where each ends in it, and its trie node after each. The
+  // next stack usually starts with most of it (a scope more or fewer, a sibling), so that only its
+  // last few scopes are looked up: deep stacks cost little more than shallow ones.
+  private last = "";
+  private readonly path: string[] = [];
+  private readonly ends: number[] = [];
+  private readonly nodes: StackNode[] = [];
+
+  private clearTrie(): void {
+    this.trie = { style: this.defaults, children: undefined };
+    this.trieSize = 0;
+    this.last = "";
+    this.path.length = this.ends.length = this.nodes.length = 0;
+  }
+
+  private compute(stack: string): Style {
+    if (this.trieSize >= TRIE_SIZE) this.clearTrie();
+    const { last, path, ends, nodes } = this;
+    // how many of the last stack's scopes this one starts with: tried at this stack's last few
+    // scope boundaries, where the last stack has one too
+    let k = 0;
+    for (let b = stack.length, tries = 0; b > 0 && tries < 4; tries++) {
+      const n = countTo(ends, b);
+      if (
+        n > 0 &&
+        (b === last.length ? last : last.slice(0, b)) ===
+          (b === stack.length ? stack : stack.slice(0, b))
+      ) {
+        k = n;
+        break;
+      }
+      b = stack.lastIndexOf(" ", b - 1);
+    }
+    path.length = ends.length = nodes.length = k;
+    this.last = stack;
+    let node = k > 0 ? nodes[k - 1]! : this.trie;
+    for (let from = k > 0 ? ends[k - 1]! + 1 : 0; from <= stack.length;) {
+      let end = stack.indexOf(" ", from);
+      if (end === -1) end = stack.length;
+      const i = path.length;
+      const scope = stack.slice(from, end);
+      path.push(scope);
+      ends.push(end);
+      let child = node.children?.get(scope);
+      if (child === undefined) {
+        let { color, fontStyle } = node.style;
+        const rule = this.rulesFor(scope).find((r) => parentsMatch(path, i, r.parents));
+        if (rule) {
+          if (rule.fontStyle !== FontStyle.NotSet) fontStyle = rule.fontStyle;
+          if (rule.foreground) color = rule.foreground;
+        }
+        child = { style: { color, fontStyle }, children: undefined };
+        (node.children ??= new Map()).set(own(scope), child);
+        this.trieSize++;
+      }
+      nodes.push(child);
+      node = child;
+      from = end + 1;
+    }
+    return node.style;
+  }
+}
+
+/** How many of `ends` (ascending) are up to `b`, if one of them is `b`; else 0. */
+function countTo(ends: readonly number[], b: number): number {
+  let lo = 0;
+  let hi = ends.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (ends[mid]! < b) lo = mid + 1;
+    else hi = mid;
+  }
+  return ends[lo] === b ? lo + 1 : 0;
 }
 
 function cmpParents(a: string[] | null, b: string[] | null): number {
