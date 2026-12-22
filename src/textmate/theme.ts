@@ -26,14 +26,15 @@ export interface ThemeRule {
 }
 
 /** Font styles, as bits (vscode-textmate's): italic 1, bold 2, underline 4, strikethrough 8. */
-export const enum FontStyle {
-  NotSet = -1,
-  None = 0,
-  Italic = 1,
-  Bold = 2,
-  Underline = 4,
-  Strikethrough = 8,
-}
+export const FontStyle = {
+  NotSet: -1,
+  None: 0,
+  Italic: 1,
+  Bold: 2,
+  Underline: 4,
+  Strikethrough: 8,
+} as const;
+export type FontStyle = (typeof FontStyle)[keyof typeof FontStyle];
 
 /** What a theme gives a scope stack. */
 export interface Style {
@@ -177,7 +178,7 @@ const FALLBACK = {
 
 function fontStyleOf(s: string | undefined): number {
   if (typeof s !== "string") return FontStyle.NotSet;
-  let f = FontStyle.None;
+  let f: number = FontStyle.None;
   for (const part of s.split(" ")) {
     if (part === "italic") f |= FontStyle.Italic;
     else if (part === "bold") f |= FontStyle.Bold;
@@ -273,7 +274,7 @@ export class Theme {
           : 1
         : cmpParents(a.parents, b.parents) || a.index - b.index,
     );
-    let fontStyle = FontStyle.None;
+    let fontStyle: number = FontStyle.None;
     // vscode-textmate's default colour, then the rules without a scope
     let fg = "#000000";
     let i = 0;
