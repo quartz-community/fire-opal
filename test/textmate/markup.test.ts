@@ -6,6 +6,7 @@ import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadLanguages, scopeTokenizerFor } from "../../src/index";
 import { corpus } from "../inputs/corpus";
+import { linear } from "./linear";
 import { randomText, rng } from "../inputs/fuzz";
 import { PIECES as CSS } from "../inputs/css-pieces";
 import { PIECES as JSON_ } from "../inputs/json-pieces";
@@ -156,42 +157,13 @@ describe("scopes", () => {
   });
 });
 
-/** CPU time (user and system) of `f`, in milliseconds. */
-const cpu = (f: () => unknown) => {
-  const s = process.cpuUsage();
-  f();
-  const d = process.cpuUsage(s);
-  return (d.user + d.system) / 1000;
-};
-
-/**
- * Linear growth: `unit` repeated to n and 4n characters (n from 16k, until the smaller takes 20 ms)
- * takes under 10x the time (quadratic would be ~16x).
- */
+/** Linear growth of `lang` on each case's unit repeated (see ./linear). */
 function growth(lang: string, cases: Record<string, string>) {
-  const run = scopeTokenizerFor(lang)!;
-  for (const [name, unit] of Object.entries(cases)) {
-    it(`${lang}: ${name}`, () => {
-      // the best of three runs, so that a collection in one doesn't decide the ratio
-      const time = (text: string) =>
-        Math.min(
-          cpu(() => run(text)),
-          cpu(() => run(text)),
-          cpu(() => run(text)),
-        );
-      let size = 16_000;
-      let small = unit.repeat(Math.ceil(size / unit.length));
-      run(small);
-      while (time(small) < 20 && size < 1_000_000) {
-        size *= 4;
-        small = unit.repeat(Math.ceil(size / unit.length));
-      }
-      const large = unit.repeat(Math.ceil((size * 4) / unit.length));
-      const a = time(small);
-      const b = time(large);
-      expect(b / Math.max(a, 0.5), `${a.toFixed(1)} ms -> ${b.toFixed(1)} ms`).toBeLessThan(10);
-    }, 180_000);
-  }
+  // the shared helper: CPU time, best of five, re-measured at 4x the size when over the limit
+  linear(
+    scopeTokenizerFor(lang)!,
+    Object.fromEntries(Object.entries(cases).map(([name, unit]) => [`${lang}: ${name}`, unit])),
+  );
 }
 
 describe("linear time", () => {
