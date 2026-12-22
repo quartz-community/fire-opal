@@ -84,12 +84,12 @@ describe("rehype plugin", () => {
     );
   });
 
-  it("writes Shiki's markup: two themes, the others' colours and font styles as variables", async () => {
+  it("writes Shiki's markup: two themes, the others' colours and every theme's font styles as variables", async () => {
     const themes = { light: LIGHT, dark: DARK };
     expect(await html('<pre><code class="language-js">let a; // c</code></pre>', { themes })).toBe(
-      '<pre class="shiki shiki-themes tiny-light tiny-dark" style="background-color:#ffffff;color:#000000;--shiki-dark:#dddddd;--shiki-dark-bg:#111111" tabindex="0"><code>' +
-        '<span class="line"><span style="color:#0000ff;--shiki-dark:#569cd6;--shiki-dark-font-weight:bold">let</span> a; ' +
-        '<span style="color:#008000;font-style:italic;--shiki-dark:#6a9955;--shiki-dark-font-style:inherit">// c</span></span>' +
+      '<pre class="shiki shiki-themes tiny-light tiny-dark" style="background-color:#ffffff;--shiki-dark-bg:#111111;color:#000000;--shiki-dark:#dddddd" tabindex="0"><code>' +
+        '<span class="line"><span style="color:#0000ff;--shiki-light-font-weight:inherit;--shiki-dark:#569cd6;--shiki-dark-font-weight:bold">let</span> a; ' +
+        '<span style="color:#008000;--shiki-light-font-style:italic;--shiki-dark:#6a9955;--shiki-dark-font-style:inherit">// c</span></span>' +
         "</code></pre>",
     );
     expect(
@@ -99,8 +99,8 @@ describe("rehype plugin", () => {
         cssVariablePrefix: "--c-",
       }),
     ).toBe(
-      '<pre class="shiki shiki-themes tiny-dark tiny-light" style="background-color:#111111;color:#dddddd;--c-light:#000000;--c-light-bg:#ffffff" tabindex="0"><code>' +
-        '<span class="line"><span style="color:#569cd6;font-weight:bold;--c-light:#0000ff;--c-light-font-weight:inherit">let</span> a</span>' +
+      '<pre class="shiki shiki-themes tiny-dark tiny-light" style="background-color:#111111;--c-light-bg:#ffffff;color:#dddddd;--c-light:#000000" tabindex="0"><code>' +
+        '<span class="line"><span style="color:#569cd6;--c-dark-font-weight:bold;--c-light:#0000ff;--c-light-font-weight:inherit">let</span> a</span>' +
         "</code></pre>",
     );
     expect(
@@ -109,8 +109,8 @@ describe("rehype plugin", () => {
         defaultColor: false,
       }),
     ).toBe(
-      '<pre class="shiki shiki-themes tiny-light tiny-dark" style="--shiki-light:#000000;--shiki-light-bg:#ffffff;--shiki-dark:#dddddd;--shiki-dark-bg:#111111" tabindex="0"><code>' +
-        '<span class="line"><span style="--shiki-light:#0000ff;--shiki-dark:#569cd6;--shiki-light-font-weight:inherit;--shiki-dark-font-weight:bold">let</span> a</span>' +
+      '<pre class="shiki shiki-themes tiny-light tiny-dark" style="--shiki-light:#000000;--shiki-dark:#dddddd;--shiki-light-bg:#ffffff;--shiki-dark-bg:#111111" tabindex="0"><code>' +
+        '<span class="line"><span style="--shiki-light:#0000ff;--shiki-light-font-weight:inherit;--shiki-dark:#569cd6;--shiki-dark-font-weight:bold">let</span> a</span>' +
         "</code></pre>",
     );
   });
@@ -348,4 +348,90 @@ describe("themes as Shiki normalises them", () => {
       expect(colours(tree.children[0] as Element, ["color"])).toEqual(colours(hast, ["color"]));
       hl.dispose();
     });
+});
+
+/** Each non-space character's style properties (inherited from the <pre>), sorted, lower case. */
+function styles(tree: Element): string[] {
+  const out: string[] = [];
+  const walk = (nodes: readonly ElementContent[], inherited: Map<string, string>) => {
+    for (const n of nodes) {
+      if (n.type === "text") {
+        const s = [...inherited]
+          .map(([k, v]) => `${k}:${norm(v)}`)
+          .sort()
+          .join(";");
+        for (const ch of n.value) if (!/\s/.test(ch)) out.push(s);
+      } else if (n.type === "element") {
+        const own = styleMap(n.properties.style);
+        walk(n.children, new Map([...inherited, ...own]));
+      }
+    }
+  };
+  walk(tree.children, styleMap(tree.properties.style));
+  return out;
+}
+
+describe("markup against Shiki's codeToHast", () => {
+  const code = "// a comment\r\nclass A extends B { static x = `t${1}`; }\r\nconst o = /re/g;";
+  const cases: Array<[string, Record<string, unknown>]> = [
+    ["one theme", { theme: "dracula" }],
+    ["two themes", { themes: { light: "github-light", dark: "dracula" } }],
+    [
+      "the dark theme as default",
+      { themes: { light: "github-light", dark: "dracula" }, defaultColor: "dark" },
+    ],
+    ["no default colour", { themes: { light: "one-light", dark: "dracula" }, defaultColor: false }],
+    [
+      "light-dark()",
+      { themes: { light: "github-light", dark: "dracula" }, defaultColor: "light-dark()" },
+    ],
+    [
+      "light-dark() with one theme",
+      { themes: { light: "one-light" }, defaultColor: "light-dark()" },
+    ],
+    ["a theme given as undefined", { themes: { light: "github-light", dark: undefined } }],
+    ["three themes", { themes: { light: "one-light", dark: "dracula", dim: "nord" } }],
+  ];
+  for (const [label, options] of cases)
+    it(`${label}: the <pre>'s style, the lines, every character's style`, async () => {
+      const names = (
+        "theme" in options ? [options.theme] : Object.values(options.themes as object)
+      ).filter(Boolean) as string[];
+      const hl = await shiki.createHighlighter({ themes: names, langs: ["typescript"] });
+      const theirs = hl.codeToHast(code, { lang: "typescript", ...options }).children[0] as Element;
+      const load = async (n: string | undefined) => (n ? loadTheme(n) : undefined);
+      const ours: RehypeFireOpalOptions =
+        "theme" in options
+          ? { theme: await load(options.theme as string) }
+          : {
+              themes: Object.fromEntries(
+                await Promise.all(
+                  Object.entries(options.themes as object).map(async ([k, n]) => [
+                    k,
+                    await load(n),
+                  ]),
+                ),
+              ),
+              ...("defaultColor" in options
+                ? { defaultColor: options.defaultColor as string | false }
+                : {}),
+            };
+      const tree = (await run(root(pre(["language-ts"], code)), ours)).children[0] as Element;
+      // (fire-opal writes `#rrggbbff` as `#rrggbb`)
+      const preStyle = (e: Element) =>
+        [...styleMap(e.properties.style)].map(([k, v]) => `${k}:${norm(v)}`).join(";");
+      expect(preStyle(tree)).toBe(preStyle(theirs));
+      expect(tree.properties.className).toEqual(String(theirs.properties.class).split(" "));
+      const codeOf = (e: Element) => e.children[0] as Element;
+      expect(text(codeOf(tree).children)).toBe(text(codeOf(theirs).children));
+      expect(styles(tree)).toEqual(styles(theirs));
+      hl.dispose();
+    });
+
+  it("a defaultColor that names no theme is an error, as in Shiki", () => {
+    expect(() => rehypeFireOpal({ themes: { light: LIGHT }, defaultColor: "dim" })).toThrow(/dim/);
+    expect(() =>
+      rehypeFireOpal({ themes: { light: LIGHT, dim: DARK }, defaultColor: "light-dark()" }),
+    ).toThrow(/light-dark/);
+  });
 });

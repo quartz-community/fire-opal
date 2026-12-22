@@ -84,18 +84,23 @@ tabindex="0">`, a `<span class="line">` per line and a styled `<span>` per token
 Shiki applies. A block whose language Fire Opal doesn't know (`text`, `dataview`) is left alone, as
 is a block without a language class.
 
-| Option              | Default                       | What it does                                                                                                                                                                   |
-| ------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `theme`             |                               | One theme (a theme's JSON or a `Theme`).                                                                                                                                       |
-| `themes`            |                               | Several, by name (`{ light, dark, … }`): the default one's colours as `color`, the others' as CSS variables (`--shiki-dark`, `--shiki-dark-bg`, `--shiki-dark-font-style`, …). |
-| `defaultColor`      | `"light"`, or the first theme | The theme written as plain `color` / `background-color`; `false`: every theme as variables only.                                                                               |
-| `cssVariablePrefix` | `"--shiki-"`                  | The variables' prefix.                                                                                                                                                         |
-| `addLanguageClass`  | `false`                       | Keep `class="language-…"` on `<code>`.                                                                                                                                         |
-| `defaultLanguage`   |                               | The language of blocks without a language class.                                                                                                                               |
+| Option              | Default                       | What it does                                                                                                                                                                                                                                                                                                            |
+| ------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `theme`             |                               | One theme (a theme's JSON or a `Theme`).                                                                                                                                                                                                                                                                                |
+| `themes`            |                               | Several, by name (`{ light, dark, … }`): the default one's colours as `color`, the others' as CSS variables (`--shiki-dark`, `--shiki-dark-bg`, …); every theme's font styles as variables (`--shiki-light-font-style`, `--shiki-dark-font-weight`, …), as Shiki writes them. A theme given as `undefined` is left out. |
+| `defaultColor`      | `"light"`, or the first theme | The theme written as plain `color` / `background-color`; `"light-dark()"`: CSS's `light-dark()` of the `light` and `dark` themes; `false`: every theme as variables only.                                                                                                                                               |
+| `cssVariablePrefix` | `"--shiki-"`                  | The variables' prefix.                                                                                                                                                                                                                                                                                                  |
+| `addLanguageClass`  | `false`                       | Keep `class="language-…"` on `<code>`.                                                                                                                                                                                                                                                                                  |
+| `defaultLanguage`   |                               | The language of blocks without a language class.                                                                                                                                                                                                                                                                        |
 
 With several themes, switch them in CSS as with Shiki, e.g.:
 
 ```css
+.shiki span {
+  font-style: var(--shiki-light-font-style);
+  font-weight: var(--shiki-light-font-weight);
+  text-decoration: var(--shiki-light-text-decoration);
+}
 @media (prefers-color-scheme: dark) {
   .shiki,
   .shiki span {
@@ -107,6 +112,11 @@ With several themes, switch them in CSS as with Shiki, e.g.:
   }
 }
 ```
+
+The markup differs from Shiki's `codeToHast` only where it doesn't show: text in the theme's
+default colour (and no font style) is plain text, not a `<span>`; spaces stay in the token they
+follow (Shiki moves them to the next one); token colours are lower case, and `#rrggbbff` is
+written `#rrggbb`.
 
 ## Themes
 
