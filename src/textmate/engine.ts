@@ -11,7 +11,9 @@
 //
 // Each regex is tried only where it can match: by the character there (and, at a space, the next
 // one that isn't), the one before it, the one after it, and characters (or one of a few) the rest
-// of the line must have; a regex is compiled when first tried. Where the text a regex can look at (from as many
+// of the line must have (in a long line's window, the rest of the window: a set with the line break
+// in it is checked there too, the window that ends before the line not having it); a regex is
+// compiled when first tried. Where the text a regex can look at (from as many
 // characters before the position as its lookbehinds reach, to the line's end) is ASCII, it runs its
 // ASCII reading (no `u` flag), else its Unicode reading (only where astral characters are there, for
 // regexes whose readings are the same). A list of words (`\b(?:if|else|…)\b`) isn't a regex: the
@@ -19,8 +21,10 @@
 // found on a line is used again from a later position on it (Oniguruma's scanner keeps its search
 // results per line the same way): the positions between found nothing, a match further on is the
 // match, so a line isn't searched to its end again for each token (one long line stays linear);
-// only `\G`, which can match where a search starts, is tried there again. `\K` moves a match's
-// start, the match still found (and ranked) where its search started, as in Oniguruma's scanner.
+// only `\G`, which can match where a search starts, is tried there again. Which injections apply
+// to a scope stack is worked out from its parent's (deep nesting stays linear). `\K` moves a
+// match's start, the match still found (and ranked) where its search started, as in Oniguruma's
+// scanner.
 //
 // Grammars load lazily, so that languages that embed many others (Ruby's heredocs, PHP, HTML,
 // Markdown's fences) cost little when a text doesn't enter them: a grammar module holds its rules
@@ -35,8 +39,9 @@
 // Where it isn't Shiki: lines over LONG_LINE characters are matched in windows (lookarounds see
 // WINDOW_BACK / WINDOW_AHEAD characters around the position: linear time; at the line's start the
 // whole line, where a `^…$` regex would fail on a window by every split); scope stacks stop growing
-// past MAX_SCOPES characters; a regex Oniguruma gives up on (its backtracking limit) still matches
-// here; what scripts/textmate/onig-to-js.ts lists for the regexes.
+// past MAX_SCOPES characters (and are dropped between calls past KEPT_SCOPES in all); a regex
+// Oniguruma gives up on (its backtracking limit) still matches here; what
+// scripts/textmate/onig-to-js.ts lists for the regexes.
 import type { Emitter } from "./emit";
 
 /** A pattern: a rule of the grammar, another grammar's (`scope`, `scope#rule`) or `$base`; -1 missing. */
@@ -107,14 +112,17 @@ function kwGuard([neg, bits, other]: KwGuardRow, ci: boolean): KwGuard {
   for (let k = 0; k < 128; k++) b[k] = (parseInt(bits[k >> 2]!, 16) >> (k & 3)) & 1;
   return { neg: neg === 1, bits: b, other, flags: ci ? "iu" : "u", re: undefined };
 }
-/** Unicode's word characters (as Oniguruma's `\w`). */
-const WORD_RE = /^[\p{L}\p{M}\p{N}\p{Pc}]$/u;
+/**
+ * Oniguruma's word characters (`\w`; scripts/textmate/onig-to-js.ts's WORD_U), compiled when first
+ * needed (a literal is checked when the module loads: Alphabetic's set costs the import ~0.2 ms).
+ */
+let wordRe: RegExp | undefined;
 const isWordCp = (c: number): boolean =>
   c < 0
     ? false
     : c < 128
       ? (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c === 95
-      : WORD_RE.test(String.fromCodePoint(c));
+      : (wordRe ??= new RegExp("^" + W + "$", "u")).test(String.fromCodePoint(c));
 
 /** Whether a regex's tests of one character at its start (Re.lead) pass at `q`. */
 function leadPasses(lead: Array<[number, KwGuard]>, line: string, q: number): boolean {
@@ -232,6 +240,8 @@ class Re {
   readonly prev: Uint8Array | undefined;
   readonly req: string;
   readonly reqSets: string[];
+  /** A set with a line break in it, one of which a match has (checked in a long line's windows). */
+  readonly nl: string | undefined;
   readonly lit: string | undefined;
   /** The characters a match's second character can be. */
   readonly second: Uint8Array | undefined;
@@ -242,7 +252,7 @@ class Re {
    * position in a set (or not); `\b` (2), `\B` (3).
    */
   readonly lead: Array<[number, KwGuard]> | undefined;
-  /** Captures needed (the `d` flag). */
+  /** Captures needed (the `d` flag): set with `indices()`. */
   d = false;
   /** `\K`: the (empty) groups where the match is to start, the last that took part. */
   readonly keep: number[] | undefined;
@@ -252,6 +262,8 @@ class Re {
   readonly inv: boolean;
   /** Compiled variants: by Unicode (4), `\G` allowed (2), `\A` allowed (1). */
   readonly v: Array<RegExp | undefined> = new Array(8);
+  /** An end with a begin's captured text in it: compiled for itself (not kept in `compiled`). */
+  local = false;
   constructor(
     readonly src: string,
     flags: string,
@@ -280,8 +292,11 @@ class Re {
     this.firstAtStart = decodeBits(firstAtStart);
     this.ws = decodeBits(ws);
     this.prev = decodeBits(prev);
-    // (then, each after U+0000, sets of characters it has one of)
-    const parts = (req ?? "").split("\0");
+    // (then, each after U+0000, sets of characters it has one of; after U+E200, one with a line
+    // break in it)
+    const [need, nl] = (req ?? "").split("\uE200");
+    this.nl = nl || undefined;
+    const parts = need!.split("\0");
     this.req = parts[0]!;
     this.reqSets = parts.slice(1);
     this.lit = lit || undefined;
@@ -313,12 +328,21 @@ class Re {
   get(variant: number): RegExp {
     return (this.v[variant] ??= compile(this, variant));
   }
+  /**
+   * Captures' indices are needed: the variants compiled without them are dropped (a rule that
+   * needs them can be read after its regex, shared with one that doesn't, has run).
+   */
+  indices(): void {
+    if (this.d) return;
+    this.d = true;
+    this.v.fill(undefined);
+  }
 }
 
 /** Regexes by flags and source: grammars repeat theirs. */
 const compiled = new Map<string, RegExp>();
 const READING = /\uE000([^\uE001]*)\uE001([^\uE002]*)\uE002/g;
-const W = "[\\p{L}\\p{M}\\p{N}\\p{Pc}]";
+const W = "[\\p{Alpha}\\p{M}\\p{Nd}\\p{Pc}\\xB2\\xB3\\xB9\\xBC-\\xBE]";
 /** Common pairs of readings, U+E005 on (as scripts/textmate/onig-to-js.ts writes them). */
 const READINGS: ReadonlyArray<readonly [string, string]> = [
   ["\\b", `(?:(?<=${W})(?!${W})|(?<!${W})(?=${W}))`],
@@ -332,7 +356,7 @@ const READINGS: ReadonlyArray<readonly [string, string]> = [
   ["\\B", `(?!(?!${W}))`],
   ["\\B", `(?!(?=${W}))`],
   ["\\w", W],
-  ["\\W", "[^\\p{L}\\p{M}\\p{N}\\p{Pc}]"],
+  ["\\W", "[^\\p{Alpha}\\p{M}\\p{Nd}\\p{Pc}\\xB2\\xB3\\xB9\\xBC-\\xBE]"],
   ["\\s", "\\p{White_Space}"],
   ["\\S", "\\P{White_Space}"],
   ["\\d", "\\p{Nd}"],
@@ -349,6 +373,7 @@ function compile(re: Re, variant: number): RegExp {
   if (re.g) src = src.replace(/\uE003/g, variant & 2 ? "(?:)" : "\\uffff");
   if (re.a) src = src.replace(/\uE004/g, variant & 1 ? "(?<![\\s\\S])" : "\\uffff");
   const flags = "y" + (re.d ? "d" : "") + (re.ci ? "i" : "") + (unicode ? "u" : "");
+  if (re.local) return new RegExp(src, flags);
   const key = flags + "/" + src;
   let r = compiled.get(key);
   if (!r) compiled.set(key, (r = new RegExp(src, flags)));
@@ -496,7 +521,7 @@ export class Linked {
   readonly injections: Injection[] = [];
   /** The scope paths (`a b c`) the injections' selectors test the scopes with. */
   readonly paths: string[][] = [];
-  /** Resolved ends with back references, by rule and source. */
+  /** Resolved ends with back references, by rule and source (the last ENDS_KEPT used). */
   readonly ends = new Map<string, Re>();
 
   constructor(
@@ -561,16 +586,16 @@ export class Linked {
     r.head = regexOf(g, row[1]);
     r.name = row[2];
     r.caps = this.caps(g, row[3]);
-    if (r.caps || r.name.includes("$")) r.head.d = true;
+    if (r.caps || r.name.includes("$")) r.head.indices();
     if (row[0] !== Kind.Match) {
       r.end = regexOf(g, row[4]);
       r.endCaps = this.caps(g, row[5]);
-      if (r.endCaps) r.end.d = true;
+      if (r.endCaps) r.end.indices();
       r.refs = row[6];
       r.content = row[7] ?? "";
       r.endLast = row[8] === 1;
       r.endRefs = /[\uE100-\uE1FF]/.test(r.end.src);
-      if (r.content.includes("$")) r.head.d = true;
+      if (r.content.includes("$")) r.head.indices();
     }
   }
 
@@ -663,7 +688,12 @@ export class Linked {
     });
     const key = rule.grammar.scope + "\0" + rule.id + "\0" + src;
     let re = this.ends.get(key);
-    if (!re) {
+    if (re) {
+      // (the last used, last)
+      this.ends.delete(key);
+      this.ends.set(key, re);
+      if (end.d) re.indices();
+    } else {
       re = new Re(
         src,
         (end.g ? "G" : "") +
@@ -673,8 +703,9 @@ export class Linked {
           (end.lb === Infinity ? "<*" : "<" + end.lb),
       );
       re.d = end.d;
-      if (first) {
-        // it starts with that text
+      re.local = true;
+      if (first && startsEvery(src)) {
+        // it starts with that text (every alternative of it)
         const b = new Uint8Array(130);
         const set = (ch: string) => {
           const k = ch.charCodeAt(0);
@@ -686,9 +717,34 @@ export class Linked {
         re.first = re.firstAtStart = b;
       }
       this.ends.set(key, re);
+      if (this.ends.size > ENDS_KEPT) this.ends.delete(this.ends.keys().next().value!);
     }
     return re;
   }
+}
+
+/** How many resolved ends a grammar keeps (each distinct heredoc delimiter is one). */
+const ENDS_KEPT = 256;
+
+/**
+ * Whether a source's first item (its first character, a back reference's text) starts every match:
+ * no `|` outside groups, and no quantifier after it.
+ */
+function startsEvery(src: string): boolean {
+  // (its first item: `\uXXXX`, `[aA]` case-insensitive, or a character)
+  const first = /^(?:\\u[0-9a-f]{4}|\[[^\]]*\]|.)/su.exec(src)![0].length;
+  if (/[?*{+]/.test(src[first] ?? "")) return false;
+  let depth = 0;
+  for (let k = 0; k < src.length; k++) {
+    const c = src[k];
+    if (c === "\\") k++;
+    else if (c === "[") {
+      for (k++; k < src.length && src[k] !== "]"; k++) if (src[k] === "\\") k++;
+    } else if (c === "(") depth++;
+    else if (c === ")") depth--;
+    else if (c === "|" && depth === 0) return false;
+  }
+  return true;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -814,18 +870,19 @@ function fitsKey(re: Re, key: number): boolean {
 /** Past this many characters a scope stack stops growing (deep nesting stays linear). */
 const MAX_SCOPES = 32_000;
 
-/** A scope stack (the root's included), built once per distinct stack. */
 /**
- * Stacks longer than this many characters are kept for one tokenize call only (deep nesting in one
- * text doesn't stay in memory for the next).
+ * The stacks are kept from one tokenize call to the next (built once, with what they cache) up to
+ * this many characters in all: past it, a call ends by dropping them all (deep or many distinct
+ * stacks don't stay in memory: a long-running process stays bounded; a 200k-character text in
+ * each of the 17 main languages builds about 11M).
  */
-const KEPT_SCOPES = 4_000;
-/** Which tokenize call it is (deep stacks of an earlier one are dropped). */
-let generation = 0;
+const KEPT_SCOPES = 16_000_000;
+/** The characters of the stacks built since they were last dropped. */
+let scopeChars = 0;
 
+/** A scope stack (the root's included), built once per distinct stack. */
 class Scopes {
   private kids: Map<string, Scopes> | undefined;
-  private gen = 0;
   /**
    * For injections (per base grammar): how far each of its scope paths has matched this stack
    * (see advancePaths), and which injections apply.
@@ -842,13 +899,12 @@ class Scopes {
   ) {}
   push(name: string): Scopes {
     if (!name || this.s.length > MAX_SCOPES) return this;
-    if (this.s.length > KEPT_SCOPES && this.gen !== generation) {
-      this.gen = generation;
-      this.kids = undefined;
-    }
     this.kids ??= new Map();
     let k = this.kids.get(name);
-    if (k === undefined) this.kids.set(name, (k = new Scopes(this.s + " " + name, this, name)));
+    if (k === undefined) {
+      this.kids.set(name, (k = new Scopes(this.s + " " + name, this, name)));
+      scopeChars += k.s.length;
+    }
     return k;
   }
   /** The injections of a base grammar that apply to this stack. */
@@ -877,6 +933,11 @@ class Scopes {
   }
 }
 const roots = new Map<string, Scopes>();
+function dropScopes(): void {
+  if (scopeChars <= KEPT_SCOPES) return;
+  roots.clear();
+  scopeChars = 0;
+}
 
 /** `$1` / `${1:/downcase}` in a scope name: the captured text (leading dots dropped). */
 function substitute(name: string, line: string, m: RegExpExecArray): string {
@@ -971,7 +1032,7 @@ interface Memo {
 export function tokenize(registry: Registry, scope: string, code: string, out: Emitter): void {
   const linked = registry.linkedFor(scope);
   if (!linked) throw new Error("no grammar " + scope);
-  generation++;
+  dropScopes();
   let root = roots.get(out.root);
   if (!root) roots.set(out.root, (root = new Scopes(out.root)));
   let stack: Frame = {
@@ -1020,6 +1081,7 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
     pos = nl + 1;
     lineNo++;
   }
+  dropScopes();
 
   function tokenizeLine(
     line: string,
@@ -1440,6 +1502,8 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
         if (!found) return null;
       }
     }
+    // (a long line's window: what it needs must be in it)
+    if (line.length > LONG_LINE && q > 0 && !inWindowNeeds(re, scan, q)) return null;
     if (re.lit !== undefined) {
       if (!line.startsWith(re.lit, q)) return null;
       const m = [re.lit] as unknown as RegExpExecArray;
@@ -1461,11 +1525,7 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
       // a long line: the regexes see a window of it around q (lookarounds stay bounded: linear time);
       // at its start, all of it (a regex of the whole line, `^…$`, would fail on a window by every
       // way its repeats can split the window, often catastrophically; it is tried once per line)
-      if (
-        scan.win === "" ||
-        q < scan.winStart + (scan.winStart > 0 ? WINDOW_BACK / 2 : 0) ||
-        (q + WINDOW_AHEAD / 2 > scan.winEnd && scan.winEnd < line.length)
-      ) {
+      if (movesWindow(scan, q)) {
         scan.winStart = Math.max(0, q - WINDOW_BACK);
         scan.winEnd = Math.min(line.length, q + WINDOW_AHEAD);
         // (a noncharacter stands for the text cut off on either side)
@@ -1505,6 +1565,42 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
       }
     }
     return m;
+  }
+
+  /**
+   * Whether what a regex needs (exec's checks, and a set with the line break in it) is in the
+   * window it sees at q (0 < q) on a long line. A window that ends before the line hasn't its line
+   * break: a regex that needs it (or one of the others in its set, none there) would read to the
+   * window's end and fail, from each position (as Oniguruma's search from the first fails for all).
+   */
+  function inWindowNeeds(re: Re, scan: Scan, q: number): boolean {
+    // (a literal and a list of words are matched on the line)
+    if (re.lit !== undefined || re.kw !== undefined) return true;
+    const end = windowEndAt(scan, q);
+    if (end >= scan.line.length) return true;
+    for (let k = 0; k < re.req.length; k++)
+      if (!inWindow(scan, re.req.charCodeAt(k), q, end)) return false;
+    for (let k = 0; k < re.reqSets.length; k++)
+      if (!hasOneOf(scan, re.reqSets[k]!, q, end)) return false;
+    return re.nl === undefined || hasOneOf(scan, re.nl, q, end);
+  }
+
+  /** Whether an ASCII character is in the scan's text from q to `end`. */
+  function inWindow(scan: Scan, c: number, q: number, end: number): boolean {
+    const at = nextAt(scan, c, q);
+    return at >= 0 && at < end;
+  }
+
+  /**
+   * Whether one of a set's characters is in the text from q to `end` (U+0080: maybe, if any
+   * character from q isn't ASCII).
+   */
+  function hasOneOf(scan: Scan, set: string, q: number, end: number): boolean {
+    for (let j = 0; j < set.length; j++) {
+      const c = set.charCodeAt(j);
+      if (c === 0x80 ? scan.lastNonAscii >= q : inWindow(scan, c, q, end)) return true;
+    }
+    return false;
   }
 
   /** An ASCII character's next index from q (-1: none), looked up once per scan. */
@@ -1712,6 +1808,20 @@ function tables(line: string): { nonAscii: Int32Array; surrogate: Int32Array } {
   return { nonAscii, surrogate };
 }
 
+/** Whether a long line's window is moved for a regex tried at q (0 < q: see exec). */
+function movesWindow(scan: Scan, q: number): boolean {
+  return (
+    scan.win === "" ||
+    q < scan.winStart + (scan.winStart > 0 ? WINDOW_BACK / 2 : 0) ||
+    (q + WINDOW_AHEAD / 2 > scan.winEnd && scan.winEnd < scan.line.length)
+  );
+}
+
+/** Where the window a regex tried at q sees ends (as exec moves it: the scan isn't changed). */
+function windowEndAt(scan: Scan, q: number): number {
+  return movesWindow(scan, q) ? Math.min(scan.line.length, q + WINDOW_AHEAD) : scan.winEnd;
+}
+
 function isLowSurrogateAt(line: string, q: number): boolean {
   const c = line.charCodeAt(q);
   if (c < 0xdc00 || c > 0xdfff) return false;
@@ -1735,6 +1845,6 @@ export function precompile(g: GrammarData): void {
 }
 
 /** For benchmarks: how many regexes are compiled so far. */
-export function engineStats(): { regexes: number } {
-  return { regexes: compiled.size };
+export function engineStats(): { regexes: number; scopeChars: number } {
+  return { regexes: compiled.size, scopeChars };
 }

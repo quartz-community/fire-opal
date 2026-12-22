@@ -88,7 +88,12 @@ interface Ctx {
 // ------------------------------------------------------------------------------------------------
 // character sets
 
-const WORD_U = "\\p{L}\\p{M}\\p{N}\\p{Pc}";
+/**
+ * Oniguruma's word characters (`\w`, `\b`): Alphabetic, marks, decimal digits, connector punctuation
+ * and, from its Latin-1 table, superscripts and vulgar fractions (² ³ ¹ ¼ ½ ¾). Checked against
+ * vscode-oniguruma at every code point: the same, but for those Oniguruma's Unicode doesn't have yet.
+ */
+const WORD_U = "\\p{Alpha}\\p{M}\\p{Nd}\\p{Pc}\\xB2\\xB3\\xB9\\xBC-\\xBE";
 const SPACE_U = "\\p{White_Space}";
 /** POSIX brackets as Oniguruma reads them in Unicode (Oniguruma 6.9.9): class contents. */
 const POSIX_U: Record<string, string> = {
@@ -1002,19 +1007,20 @@ const RARE = "zqxjkvbpygfwmucldrhsnioate";
  * string of them, sorted) one of which it has; in lookaheads too (they look at the text from the
  * position on, as the engine checks these).
  */
-function must(ir: IR): Set<string> {
+function must(ir: IR, nl = false): Set<string> {
   switch (ir.t) {
     case "set": {
-      // (U+0080 last: or any character other than ASCII)
+      // (U+0080 last: or any character other than ASCII; a line break only for `nl`: every line
+      // has one)
       let chars = "";
       for (let k = 0; k < 128; k++) if (ir.bits[k]) chars += ascii(k);
-      return chars.length >= 1 && chars.length <= 8 && !chars.includes("\n")
+      return chars.length >= 1 && chars.length <= 8 && (nl || !chars.includes("\n"))
         ? new Set([chars + (ir.other ? "\x80" : "")])
         : new Set();
     }
     case "seq": {
       const out = new Set<string>();
-      for (const x of ir.items) for (const c of must(x)) out.add(c);
+      for (const x of ir.items) for (const c of must(x, nl)) out.add(c);
       return out;
     }
     case "alt": {
@@ -1022,7 +1028,7 @@ function must(ir: IR): Set<string> {
       // (and one of each alternative's smallest: their union)
       let union: string | undefined = "";
       for (const a of ir.alts) {
-        const x = must(a);
+        const x = must(a, nl);
         out = out ? new Set([...out].filter((c) => x.has(c))) : x;
         const least = [...x].sort((p, q) => p.length - q.length)[0];
         union = union === undefined || least === undefined ? undefined : union + least;
@@ -1036,11 +1042,11 @@ function must(ir: IR): Set<string> {
     case "cap":
     case "group":
     case "atomic":
-      return must(ir.body);
+      return must(ir.body, nl);
     case "rep":
-      return ir.min > 0 ? must(ir.body) : new Set();
+      return ir.min > 0 ? must(ir.body, nl) : new Set();
     case "look":
-      return !ir.behind && !ir.neg ? must(ir.body) : new Set();
+      return !ir.behind && !ir.neg ? must(ir.body, nl) : new Set();
   }
   return new Set();
 }
@@ -1582,7 +1588,10 @@ export interface JsRegex {
   firstAtStart: string;
   ws: string;
   prev: string;
-  /** ASCII characters every match has (then, each after U+0000, sets it has one of). */
+  /**
+   * ASCII characters every match has (then, each after U+0000, sets it has one of; then, after
+   * U+E200, a set with a line break in it that it has one of).
+   */
   req: string;
   /** Literal text (the whole regex). */
   lit: string | undefined;
@@ -1697,7 +1706,13 @@ export function translate(src: string, keep: Set<number>, endOf?: Map<number, nu
         .filter((c) => c.length > 1 || c === "\x80")
         .sort((a, b) => setRank(a) - setRank(b))
         .slice(0, 2);
-  const req = exact + sets.map((c) => "\0" + c).join("");
+  // and a set with a line break in it (the line's own at its end) one of which it has: a long line's
+  // window that ends before the line does has none, and the engine skips the regex where the window
+  // has none of the others either (it would read to the window's end and fail, from each position)
+  const nl = [...must(ir, true)]
+    .filter((c) => c.includes("\n"))
+    .sort((a, b) => setRank(a) - setRank(b))[0];
+  const req = exact + sets.map((c) => "\0" + c).join("") + (nl ? "\uE200" + nl : "");
   const lead = flags0.includes("B") || keeps.length ? undefined : leadOf(ir, map, flags0);
   return {
     src: js,

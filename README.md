@@ -22,9 +22,8 @@ highlight costs a fraction of Shiki's. A rehype plugin writes the markup `@shiki
   linearly with the text, one long line included (`scripts/textmate/growth.ts` checks every
   grammar). Grammar regexes that backtrack catastrophically (PureScript's strings after `(`) are
   replaced by equivalent ones, the same matches and captures (`scripts/textmate/regex-patches.ts`;
-  `LICENSE-THIRD-PARTY.md` lists the grammars changed). Deeply nested braces in `ts-tags` stay
-  slow (its injections are matched against each deeper scope stack), bounded by the stack's
-  limit, where Shiki is slower still.
+  `LICENSE-THIRD-PARTY.md` lists the grammars changed). Which injections apply to a scope stack
+  is worked out from its parent's, so deep nesting under injections (`ts-tags`) stays linear too.
 
 Like obsidian and quartz, opal is silica: the one that shows its colours.
 

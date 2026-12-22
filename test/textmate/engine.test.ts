@@ -6,7 +6,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { Emitter } from "../../src/textmate/emit";
-import { type GrammarData, Registry, tokenize } from "../../src/textmate/engine";
+import {
+  engineStats,
+  type GrammarData,
+  precompile,
+  Registry,
+  tokenize,
+} from "../../src/textmate/engine";
+import { shiki } from "../../scripts/textmate/shiki";
+import { linear } from "./linear";
 
 const dir = path.join(import.meta.dirname, "../../src/textmate/grammars");
 const manifest: Record<string, { scope: string; embedded?: string[] }> = JSON.parse(
@@ -318,4 +326,175 @@ describe("textmate engine: linear time", () => {
       }
       expect(b / Math.max(a, 0.5), `${a.toFixed(1)} ms -> ${b.toFixed(1)} ms`).toBeLessThan(10);
     });
+});
+
+/** A grammar of rule and regex rows, as gen-grammar.ts writes them (regexes: translated sources). */
+function synthetic(rules: unknown[], regexes: string[][]): GrammarData {
+  return { name: "t", scope: "source.t", body: JSON.stringify([rules, regexes]) };
+}
+/** Each token's text and its scopes (the root left out). */
+function tokens(reg: Registry, code: string): Array<[string, string]> {
+  const out = new Emitter("source.t");
+  tokenize(reg, "source.t", code, out);
+  return out.tokens.map((t) => [t.content, t.scopes.split(" ").slice(1).join(" ")]);
+}
+
+describe("textmate engine: as Oniguruma, on edge cases", () => {
+  it("captures' indices when a rule that needs them is read after its regex ran without", () => {
+    // (rule 1 matches `x+` without captures, rule 3 the same regex with one: compiled first without)
+    const g = synthetic(
+      [
+        [3, [1, 2]],
+        [0, 0, "a", 0],
+        [1, 1, "b", 0, 2, 0, [3]],
+        [0, 0, "", [[0, "c", "", -1]]],
+      ],
+      [
+        ["x+", ""],
+        ["\\[", ""],
+        ["\\]", ""],
+      ],
+    );
+    precompile(g);
+    const reg = new Registry([g]);
+    expect(tokens(reg, "xx [xx]")).toEqual([
+      ["xx", "a"],
+      [" ", ""],
+      ["[", "b"],
+      ["xx", "b c"],
+      ["]", "b"],
+    ]);
+  });
+
+  it("an end with a back reference in one of its alternatives only (`\\1x|y`)", () => {
+    // begin `(a)`, end `\1x|y`: `y` ends it although it doesn't start with the captured `a`
+    const g = synthetic(
+      [
+        [3, [1]],
+        [1, 0, "b", 0, 1, 0, []],
+      ],
+      [
+        ["(a)", ""],
+        ["\uE101x|y", ""],
+      ],
+    );
+    const reg = new Registry([g]);
+    expect(tokens(reg, "a b y z")).toEqual([
+      ["a b y", "b"],
+      [" z", ""],
+    ]);
+  });
+
+  it("word characters as Oniguruma's: ² ½ ⓐ are, ① isn't", () => {
+    // `\bx` (U+E005: `\b` in both readings)
+    const g = synthetic(
+      [
+        [3, [1]],
+        [0, 0, "k", 0],
+      ],
+      [["\uE005x", "<1"]],
+    );
+    const reg = new Registry([g]);
+    const at = tokens(reg, "①x ⓐx ²x ½x _x");
+    expect(at.filter(([, s]) => s === "k").length, JSON.stringify(at)).toBe(1);
+    expect(at[0]).toEqual(["①", ""]);
+    expect(at[1]).toEqual(["x", "k"]);
+  });
+});
+
+describe("textmate engine: memory stays bounded across calls", () => {
+  it("scope stacks: many distinct deeply nested texts", async () => {
+    const reg = await registry("clojure");
+    for (let k = 0; k < 30; k++) {
+      const d = 400 + k * 37;
+      const code = "(".repeat(d) + "x" + k + " " + ")".repeat(d) + "\n" + "[{".repeat(d);
+      tokenize(reg, "source.clojure", code, new Emitter("source.clojure"));
+      expect(engineStats().scopeChars).toBeLessThanOrEqual(16_000_000);
+    }
+  });
+
+  it("ends with back references: many distinct heredoc delimiters", async () => {
+    const reg = await registry("shellscript");
+    const scope = manifest.shellscript!.scope;
+    const run = (i: number) => {
+      const out = new Emitter(scope);
+      tokenize(reg, scope, `cat <<EOF_${i}\nhello\nEOF_${i}\nx\n`, out);
+      return out.tokens;
+    };
+    run(0);
+    const before = engineStats().regexes;
+    for (let i = 0; i < 3000; i++) run(i);
+    expect(engineStats().regexes - before).toBeLessThan(100);
+    const linked = reg.linkedFor(scope)!;
+    expect(linked.ends.size).toBeLessThanOrEqual(256);
+    // (still ends there)
+    expect(run(7).find((t) => t.content === "x")!.scopes).not.toContain("heredoc");
+  });
+});
+
+const LINEAR_CASES: Record<string, Record<string, string>> = {
+  "ts-tags": { "{{ nested": "{{", "{ nested": "{" },
+  clojure: { "(* nested": "(*" },
+  slim: { "a long line of text": "a b " },
+};
+const linearRegs = await Promise.all(
+  Object.keys(LINEAR_CASES).map(async (n) => [n, await registry(n)] as const),
+);
+
+/** CPU time of `f`, best of five, in milliseconds. */
+function best(f: () => unknown): number {
+  f();
+  let t = Infinity;
+  for (let i = 0; i < 5; i++) t = Math.min(t, cpu(f));
+  return t;
+}
+
+describe("textmate engine: injections under deep nesting, long lines' windows", () => {
+  it("ts-tags: which injections apply is found per scope stack from its parent's (not per stack's depth)", async () => {
+    // (TypeScript alone: with ts-tags' grammars loaded, their injections apply to it too)
+    const reg = await registry("ts-tags");
+    const plain = await registry("typescript");
+    const code = "{{".repeat(2000);
+    const run = (r: Registry, name: string) => () => {
+      const scope = manifest[name]!.scope;
+      tokenize(r, scope, code, new Emitter(scope));
+    };
+    // (it was ~250x TypeScript's time: each new stack tested every injection against all its scopes)
+    const ours = best(run(reg, "ts-tags"));
+    const ts = best(run(plain, "typescript"));
+    expect(ours, `${ours.toFixed(1)} ms, TypeScript ${ts.toFixed(1)} ms`).toBeLessThan(
+      20 * ts + 10,
+    );
+    // an injection deep in the nesting still applies (a tagged template's HTML)
+    const deep = "{".repeat(600) + " html`<b>x</b>`";
+    const at = scopes(reg, "ts-tags", deep);
+    expect(at[deep.indexOf("<b>") + 1]).toContain("entity.name.tag");
+  });
+
+  for (const [name, unit] of [
+    ["clojure", "(*"],
+    ["slim", "a b "],
+  ] as const)
+    it(`${name} ${JSON.stringify(unit)}: a regex that needs the line break isn't run where the window ends before it`, async () => {
+      const reg = await registry(name);
+      const scope = manifest[name]!.scope;
+      const code = unit.repeat(32_000);
+      const ours = best(() => tokenize(reg, scope, code, new Emitter(scope)));
+      const hl = await shiki.createHighlighter({ themes: ["github-dark"], langs: [name] });
+      const theirs = best(() =>
+        hl.codeToTokensBase(code, { lang: name, theme: "github-dark", tokenizeTimeLimit: 0 }),
+      );
+      hl.dispose();
+      // (it was ~20x Shiki's time: the regex read to the window's end from each position)
+      expect(ours, `${ours.toFixed(1)} ms, Shiki ${theirs.toFixed(1)} ms`).toBeLessThan(
+        8 * theirs + 5,
+      );
+    });
+
+  describe("linear time", () => {
+    for (const [name, reg] of linearRegs) {
+      const scope = manifest[name]!.scope;
+      linear((code) => tokenize(reg, scope, code, new Emitter(scope)), LINEAR_CASES[name]!);
+    }
+  });
 });
