@@ -68,4 +68,5 @@ export function htmlRenderer(styles: ThemeStyles) {
 // double-quoted attribute values `\0`, `"`, `&`, `'` and `` ` ``
 const ref = (c: string) => `&#x${c.charCodeAt(0).toString(16).toUpperCase()};`;
 const text = (s: string) => (/[&<]/.test(s) ? s.replace(/[&<]/g, ref) : s);
-const attribute = (s: string) => (/[\0"&'`]/.test(s) ? s.replace(/[\0"&'`]/g, ref) : s);
+/** An attribute value, double-quoted (also the markdown-it plugin's). */
+export const attribute = (s: string) => (/[\0"&'`]/.test(s) ? s.replace(/[\0"&'`]/g, ref) : s);

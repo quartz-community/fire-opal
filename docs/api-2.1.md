@@ -30,12 +30,12 @@ two rules:
 
 ## Entries
 
-| Entry                   | What                                                                                                       | Run-time imports          |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------- |
-| `fire-opal`             | as in 2.0, plus all of `core` (default export: the rehype plugin)                                          | none                      |
-| `fire-opal/core`        | languages, themes, scopes, the token functions, `codeToHast`, `codeToHtml`, `createHighlighter`; no plugin | none                      |
-| `fire-opal/rehype`      | `rehypeFireOpal` (also the default export)                                                                 | none                      |
-| `fire-opal/markdown-it` | `markdownItFireOpal`: a markdown-it plugin (step 6; markdown-it is never imported at run time)             | none; markdown-it's types |
+| Entry                   | What                                                                                                       | Run-time imports |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------- |
+| `fire-opal`             | as in 2.0, plus all of `core` (default export: the rehype plugin)                                          | none             |
+| `fire-opal/core`        | languages, themes, scopes, the token functions, `codeToHast`, `codeToHtml`, `createHighlighter`; no plugin | none             |
+| `fire-opal/rehype`      | `rehypeFireOpal` (also the default export)                                                                 | none             |
+| `fire-opal/markdown-it` | `markdownItFireOpal` (default), `fromHighlighter`, `setupMarkdownIt`: @shikijs/markdown-it's plugin        | none             |
 
 - One build: modules shared by entries are shared chunks, so every entry uses one set of loaded
   languages (`loadLanguages` from `core` loads them for the plugin from `rehype` too), and `.`'s
@@ -111,23 +111,35 @@ which both outputs and the plugin use.
 
 ## Adapters
 
-**markdown-it.** Its `highlight(code, lang)` hook is synchronous, which suits Fire Opal: loading is
-async, highlighting is not.
+**markdown-it** (`fire-opal/markdown-it`): @shikijs/markdown-it's plugin, its names, options and
+markup.
 
 ```ts
 import MarkdownIt from "markdown-it";
-import { markdownItFireOpal } from "fire-opal/markdown-it";
+import markdownItFireOpal, { fromHighlighter } from "fire-opal/markdown-it";
 
-const md = MarkdownIt();
-await markdownItFireOpal(md, { langs: ["ts", "py"], themes: { light, dark } });
+const md = MarkdownIt().use(
+  await markdownItFireOpal({ langs: ["ts", "py"], themes: { light, dark } }),
+);
 md.render(source);
+// or with a highlighter of yours: md.use(fromHighlighter(hl, { theme: "nord" }))
 ```
 
-- The plugin loads `langs` up front.
-- A fence in a language that isn't loaded falls back to markdown-it's default output. In
-  development it warns, naming the language to add.
-- `langs: "all"` loads every grammar. That costs an import per grammar, so it's for build tools
-  that don't know their languages in advance.
+- An earlier draft had `await markdownItFireOpal(md, options)`, falling back to markdown-it's own
+  output for a language that isn't loaded, with a warning. Shiki's plugin is
+  `md.use(await plugin(options))`, and a fence in a language that isn't loaded throws unless
+  `fallbackLanguage` is set; 2.1 does as Shiki does (same name, same meaning).
+- `langs` defaults to every language, as Shiki's (about 2 s to load them all).
+- `<code>` gets the fence's classes, `language-<lang>` and its other attributes (markdown-it-attrs
+  and the like), as Shiki's plugin writes them.
+- markdown-it's instance is typed by what the plugin uses, so markdown-it 14 (with
+  `@types/markdown-it`) and 15 both fit, and it is never imported. It is an optional peer
+  dependency (`>=14`).
+- Not supported (they throw): `transformers`, `parseMetaString` (it only feeds transformers),
+  `langAlias`; markdown-it-async.
+- Tested against @shikijs/markdown-it: the document but for the code blocks byte for byte, and each
+  block where it shows (the `<pre>`'s classes and colours, `<code>`'s attributes, the text and
+  every character's style), on Markdown files and a document of edge cases.
 
 marked (`marked-highlight` takes a sync or async function), Eleventy and Astro need no adapter of
 their own: `codeToHtml` is one call there. The README shows each in a few lines rather than
@@ -219,9 +231,9 @@ This is the groundwork for a Shiki-compatible facade (2.2 or later). 2.1 doesn't
 4. `createHighlighter` (a registry per instance; the module-level functions on a default
    instance), plus the check that the engine's module state can be shared. Done.
 5. Entries in `package.json` and `tsup.config.ts`. A test imports each built entry and checks
-   what each pulls in. Done: `core` and `rehype` (`markdown-it` comes with step 6); no `hast` or
+   what each pulls in. Done: `core` and `rehype`, then `markdown-it` with step 6; no `hast` or
    `html` entries (see Entries).
-6. The markdown-it adapter.
+6. The markdown-it adapter. Done: @shikijs/markdown-it's shape, tested against it.
 7. The runtime CI matrix and `engines`.
 8. README (a section per consumer), then a changeset (minor) and release.
 

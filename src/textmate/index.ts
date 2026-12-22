@@ -87,6 +87,11 @@ const OTHER_NAMES: Record<string, string> = {
 
 const PUBLIC = new Set(BUNDLED);
 
+/** Every language's id (those only embedded by others left out), as Shiki's `bundledLanguages`. */
+export function allLanguages(): string[] {
+  return [...BUNDLED];
+}
+
 /** The grammar id of a language name (any alias, any case), if Opal has the language. */
 function idOf(name: string): string | undefined {
   const n = name.toLowerCase();

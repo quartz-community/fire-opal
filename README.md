@@ -36,8 +36,9 @@ npm install fire-opal
 ## Usage
 
 Entries: `fire-opal` (everything; its default export is the rehype plugin), `fire-opal/core`
-(everything but the rehype plugin) and `fire-opal/rehype` (the plugin). They share their modules,
-so languages loaded through one are loaded for all.
+(everything but the plugins), `fire-opal/rehype` (the rehype plugin) and `fire-opal/markdown-it`
+(the markdown-it plugin). They share their modules, so languages loaded through one are loaded for
+all.
 
 ```js
 import { compileTheme, highlightWithTheme, loadLanguages, themedHast } from "fire-opal";
@@ -168,6 +169,35 @@ The markup differs from Shiki's `codeToHast` only where it doesn't show: text in
 default colour (and no font style) is plain text, not a `<span>`; spaces stay in the token they
 follow (Shiki moves them to the next one); token colours are lower case, and `#rrggbbff` is
 written `#rrggbb`.
+
+## markdown-it plugin
+
+`fire-opal/markdown-it` is @shikijs/markdown-it's plugin with Fire Opal, the same options and
+markup (Shiki's `<pre>`, the fence's `language-…` class and attributes on `<code>`):
+
+```ts
+import MarkdownIt from "markdown-it";
+import markdownItFireOpal from "fire-opal/markdown-it";
+import githubLight from "@shikijs/themes/github-light";
+import githubDark from "@shikijs/themes/github-dark";
+
+const md = MarkdownIt().use(
+  await markdownItFireOpal({
+    langs: ["ts", "python"], // default: every language (about 2 s to load them all)
+    themes: { light: githubLight, dark: githubDark },
+    fallbackLanguage: "text",
+  }),
+);
+md.render(source);
+```
+
+- Options: the theme options, `langs`, `defaultLanguage` (a fence without a language, default
+  `"text"`), `fallbackLanguage` and `trimEndingNewline` (default true). Others of Shiki's
+  (`transformers`, `parseMetaString`, …) throw.
+- As in Shiki, a fence in a language that isn't loaded **throws** unless `fallbackLanguage` is set.
+- `fromHighlighter(highlighter, options)` and `setupMarkdownIt(md, highlighter, options)` take a
+  highlighter of yours (`createHighlighter`), whose themes are then given by name.
+- markdown-it 14 and 15. It is an optional peer dependency: the plugin never imports it.
 
 ## Themes
 

@@ -7,7 +7,12 @@ import { describe, expect, it } from "vitest";
 
 const root = path.join(import.meta.dirname, "..");
 const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
-const ENTRIES: Record<string, string> = { ".": "index", "./core": "core", "./rehype": "rehype" };
+const ENTRIES: Record<string, string> = {
+  ".": "index",
+  "./core": "core",
+  "./rehype": "rehype",
+  "./markdown-it": "markdown-it",
+};
 
 const built = (entry: string) => {
   const file = path.join(root, "dist", ENTRIES[entry] + ".js");
@@ -56,6 +61,12 @@ describe("entries", () => {
     expect(Object.keys(rehype).sort()).toEqual(["default", "rehypeFireOpal"]);
     expect(rehype.default).toBe(index.default);
     expect(rehype.rehypeFireOpal).toBe(rehype.default);
+    const markdownIt = await load("./markdown-it");
+    expect(Object.keys(markdownIt).sort()).toEqual([
+      "default",
+      "fromHighlighter",
+      "setupMarkdownIt",
+    ]);
     // 2.0's exports, all still there
     for (const k of [
       "compileTheme",
@@ -106,7 +117,7 @@ describe("entries", () => {
     expect(core.codeToHtml("local x = 1", { lang: "lua", theme })).toContain('class="line"');
   });
 
-  it("import no package at run time, and core not the rehype plugin", () => {
+  it("import no package at run time (markdown-it neither), and core no adapter", () => {
     const graphs = Object.fromEntries(
       Object.entries(ENTRIES).map(([e]) => [e, staticGraph(built(e))]),
     );
@@ -119,6 +130,8 @@ describe("entries", () => {
     // what the rehype entry adds to core: the plugin's chunk (and the entry itself)
     expect(plugin.length).toBeGreaterThan(0);
     for (const f of graphs["./core"]!)
-      expect(fs.readFileSync(f, "utf8"), path.basename(f)).not.toMatch(/rehypeFireOpal/);
+      expect(fs.readFileSync(f, "utf8"), path.basename(f)).not.toMatch(
+        /rehypeFireOpal|setupMarkdownIt/,
+      );
   });
 });
