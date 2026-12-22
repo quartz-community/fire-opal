@@ -9,7 +9,7 @@ import {
   themeStyles,
   type ThemeStyles,
 } from "./style";
-import { type ScopedToken, scopeTokenizerFor } from "./textmate/index";
+import { styledLines } from "./lines";
 import { languageOf } from "./tokens";
 
 export interface CodeToHastOptions extends ThemeOptions {
@@ -38,56 +38,28 @@ export function codeToHast(code: string, options: CodeToHastOptions): Root {
  * A highlighter for a set of themes: code in, `<pre>` out. `language`: a loaded language's name
  * (lowercase), or undefined for plain text; `languageClass`: write `language-<name>` on `<code>`.
  */
-export function hastRenderer({ themes, tokenStyle, preStyle, className }: ThemeStyles) {
+export function hastRenderer(styles: ThemeStyles) {
+  const { preStyle, className } = styles;
   return (code: string, language: string | undefined, languageClass: boolean): Element => {
-    // Shiki's lines end at `\r?\n`, and leave the `\r` out
-    code = code.replace(/\r\n/g, "\n");
-    const tokens: Iterable<ScopedToken> =
-      language === undefined ? [] : scopeTokenizerFor(language)!(code);
-    // the pieces of the code with their style attribute, neighbours of the same style merged
-    const pieces: Array<{ content: string; style: string | undefined }> =
-      language === undefined ? [{ content: code, style: undefined }] : [];
-    for (const tok of tokens) {
-      const style = tokenStyle(themes.map((t) => t.resolve(tok.scopes)));
-      const last = pieces[pieces.length - 1];
-      if (last && last.style === style) last.content += tok.content;
-      else pieces.push({ content: tok.content, style });
-    }
-
     // one `<span class="line">` per line, joined by line breaks
-    const lines: Element[] = [];
-    let line: ElementContent[] = [];
-    const endLine = () => {
-      lines.push({
+    const children: ElementContent[] = [];
+    styledLines(code, language, styles).forEach((pieces, i) => {
+      if (i > 0) children.push({ type: "text", value: "\n" });
+      children.push({
         type: "element",
         tagName: "span",
         properties: { className: ["line"] },
-        children: line,
-      });
-      line = [];
-    };
-    for (const { content, style } of pieces) {
-      const parts = content.split("\n");
-      parts.forEach((part, i) => {
-        if (i > 0) endLine();
-        if (!part) return;
-        line.push(
+        children: pieces.map(({ content, style }) =>
           style === undefined
-            ? { type: "text", value: part }
+            ? { type: "text", value: content }
             : {
                 type: "element",
                 tagName: "span",
                 properties: { style },
-                children: [{ type: "text", value: part }],
+                children: [{ type: "text", value: content }],
               },
-        );
+        ),
       });
-    }
-    endLine();
-    const children: ElementContent[] = [];
-    lines.forEach((l, i) => {
-      if (i > 0) children.push({ type: "text", value: "\n" });
-      children.push(l);
     });
     return {
       type: "element",

@@ -198,7 +198,8 @@ This is the groundwork for a Shiki-compatible facade (2.2 or later). 2.1 doesn't
 2. `codeToTokens`, `codeToTokensBase`, `codeToTokensWithThemes` (lines, `offset`, `htmlStyle`,
    variants, `includeExplanation: "scopeName"`), tested against Shiki's on the corpus. Done; also
    applies a theme's `colorReplacements`.
-3. `codeToHtml`, tested against `hast-util-to-html`.
+3. `codeToHtml`, tested against `hast-util-to-html`. Done: byte for byte on the corpus (288
+   languages and plain text, 6 theme configurations), about 1.6× as fast as `toHtml(codeToHast(…))`.
 4. `createHighlighter` (a registry per instance; the module-level functions on a default
    instance), plus the check that the engine's module state can be shared.
 5. Entries (`core`, `hast`, `html`, `rehype`, `markdown-it`) in `package.json` and
