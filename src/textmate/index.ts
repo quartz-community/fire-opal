@@ -1,9 +1,7 @@
 // The TextMate mode: Opal's tokens labelled with the TextMate scopes Shiki's grammars give the code,
 // coloured by a TextMate theme (a VS Code / Shiki theme's JSON). Languages are TextMate grammars
 // (Shiki's, Opal's own and vendored ones), compiled to JavaScript (src/textmate/grammars/, run by
-// src/textmate/engine.ts), and for Java, Kotlin, JSON, CSS, YAML and Rust hand-written scanners
-// that give the same scopes faster (on ASCII text; the grammar runs on other text). A language
-// embedded in another (a Markdown fence, HTML's `<script>`) is always run by its grammar.
+// src/textmate/engine.ts).
 //
 // Grammars load on demand: `await loadLanguages([...])` imports each language's module (a chunk of
 // its own), and those of the languages it embeds; tokenizing is synchronous after that.
@@ -15,18 +13,6 @@ import { Theme, type Style, type TextmateTheme } from "./theme";
 
 export { type ScopedToken } from "./emit";
 export { Theme, type Style, type TextmateTheme, type ThemeRule, FontStyle } from "./theme";
-
-type Scanner = (code: string, out: Emitter) => void;
-
-/** The hand-written scanners: the code's text in, its scopes out (exactly the grammar's). */
-const HAND: Record<string, () => Promise<Scanner>> = {
-  java: () => import("./java").then((m) => m.java),
-  kotlin: () => import("./kotlin").then((m) => m.kotlinScopes),
-  json: () => import("./json").then((m) => m.scanJson),
-  css: () => import("./css").then((m) => m.scanCss),
-  yaml: () => import("./yaml").then((m) => m.scanYaml),
-  rust: () => import("./rust").then((m) => m.scanRust),
-};
 
 /**
  * Names the TextMate mode knows languages by besides Shiki's ids and aliases: Prism's (Obsidian's
@@ -163,7 +149,6 @@ export function fenceLanguages(host: string, info: string): string[] {
 const registry = new Registry();
 /** Languages whose grammars (and those they embed) are in the registry. */
 const loaded = new Set<string>();
-const scanners = new Map<string, Scanner>();
 const loading = new Map<string, Promise<void>>();
 
 /** A language's grammar and those it embeds, theirs first. */
@@ -176,14 +161,12 @@ function closure(id: string, out: string[] = []): string[] {
 
 async function load(id: string): Promise<void> {
   const ids = closure(id).reverse();
-  const [grammars, scanner] = await Promise.all([
+  const [grammars] = await Promise.all([
     Promise.all(ids.map((i) => LOADERS[i]!().then((m): GrammarData => m.default))),
-    Object.hasOwn(HAND, id) ? HAND[id]!() : undefined,
     !fenceData && ids.some((i) => FENCE_HOSTS.has(i)) ? loadFences() : undefined,
   ]);
   for (const g of grammars) registry.add(g);
   for (const i of ids) loaded.add(i);
-  if (scanner) scanners.set(id, scanner);
 }
 
 /**
@@ -200,7 +183,7 @@ export async function loadLanguages(names: Iterable<string>): Promise<string[]> 
   }
   await Promise.all(
     ids.map((id) => {
-      if (loaded.has(id) && (!Object.hasOwn(HAND, id) || scanners.has(id))) return;
+      if (loaded.has(id)) return;
       let p = loading.get(id);
       if (!p) {
         loading.set(id, (p = load(id)));
@@ -215,7 +198,7 @@ export async function loadLanguages(names: Iterable<string>): Promise<string[]> 
 /** Whether a language is loaded (any of its names). */
 export function isLoaded(name: string): boolean {
   const id = idOf(name);
-  return id !== undefined && loaded.has(id) && (!Object.hasOwn(HAND, id) || scanners.has(id));
+  return id !== undefined && loaded.has(id);
 }
 
 /** The language's id, if it is known; an error if it isn't loaded. */
@@ -237,74 +220,11 @@ export function scopeTokenizerFor(name: string): ((text: string) => ScopedToken[
   const id = loadedId(name);
   if (id === undefined) return undefined;
   const root = LANGS[id]![0];
-  const scan = scanners.get(id);
-  const grammar = (text: string) => {
+  return (text) => {
     const out = new Emitter(root);
     tokenize(registry, root, text, out);
     return out.tokens;
   };
-  if (!scan) return grammar;
-  return (text) => {
-    // The scanners give the grammar's scopes on ASCII text. Other characters (from U+0080), where
-    // Oniguruma's Unicode words and boundaries decide, are left to the grammar, unless they are
-    // all inside comments and quoted strings, where the scanners read them as the grammar does
-    // (test/textmate/hand-vs-grammar.test.ts); so is a lone `\r`. Shiki's lines end at `\r?\n`,
-    // without the `\r`: the scanners see `\n` line ends only.
-    if (!OTHER_TEXT.test(text)) return scanned(scan, text, new Emitter(root));
-    if (LONE_CR.test(text)) return grammar(text);
-    const tokens = scanned(scan, text, new Emitter(root));
-    return tokens.every((t) => ASCII.test(t.content) || QUOTED.test(t.scopes))
-      ? tokens
-      : grammar(text);
-  };
-}
-
-/** Text the hand-written scanners may not read as the grammar does. */
-const OTHER_TEXT = /[^\0-\x7f]|\r(?!\n)/;
-const LONE_CR = /\r(?!\n)/;
-const ASCII = /^[\0-\x7f]*$/;
-/** A comment or a quoted string (not YAML's plain scalars, `string.unquoted`) innermost. */
-const QUOTED = / (?:comment|string\.(?!unquoted))[^ ]*$/;
-
-/** A scanner's tokens for `text`, its `\r\n` line ends read as `\n`. */
-function scanned(scan: Scanner, text: string, out: Emitter): ScopedToken[] {
-  if (!text.includes("\r")) {
-    scan(text, out);
-    return out.tokens;
-  }
-  scan(text.replace(/\r\n/g, "\n"), out);
-  return withCarriageReturns(out.tokens, text);
-}
-
-/**
- * Tokens of `text` with its `\r\n` line ends as `\n`, given back their `\r`s: each in the token
- * of the line break after it.
- */
-function withCarriageReturns(tokens: ScopedToken[], text: string): ScopedToken[] {
-  let at = 0;
-  for (const t of tokens) {
-    if (!t.content.includes("\n")) {
-      at += t.content.length;
-      continue;
-    }
-    let content = "";
-    let from = 0;
-    for (let nl = t.content.indexOf("\n"); nl !== -1; nl = t.content.indexOf("\n", from)) {
-      content += t.content.slice(from, nl);
-      at += nl - from;
-      if (text.charCodeAt(at) === 13) {
-        content += "\r";
-        at++;
-      }
-      content += "\n";
-      at++;
-      from = nl + 1;
-    }
-    content += t.content.slice(from);
-    at += t.content.length - from;
-    t.content = content;
-  }
-  return tokens;
 }
 
 /** A themed token: content, colour and font style (vscode-textmate's bits). */

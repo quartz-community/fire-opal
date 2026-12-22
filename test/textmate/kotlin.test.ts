@@ -2,8 +2,7 @@
 // linear time on inputs that make its regexes scan ahead (generics, type annotations, templates).
 import { describe, expect, it } from "vitest";
 import { loadLanguages, scopeTokenizerFor } from "../../src/index";
-import { Emitter } from "../../src/textmate/emit";
-import { kotlinScopes } from "../../src/textmate/kotlin";
+import { linear } from "./linear";
 
 await loadLanguages([
   "javascript",
@@ -84,16 +83,7 @@ describe("kotlin scopes", () => {
   });
 });
 
-/** CPU time of `f`, in milliseconds. */
-const cpu = (f: () => unknown) => {
-  const s = process.cpuUsage();
-  f();
-  const d = process.cpuUsage(s);
-  return (d.user + d.system) / 1000;
-};
-
 describe("kotlin scopes: linear time", () => {
-  const run = (text: string) => kotlinScopes(text, new Emitter("source.kotlin"));
   const CASES: Record<string, string> = {
     "unclosed generics": "f<a, b<c ",
     "closed generics, no call": "a < b > c ",
@@ -106,23 +96,5 @@ describe("kotlin scopes: linear time", () => {
     numbers: "1.2e3uL.",
     "long names": "abcdefghijklmnop",
   };
-  for (const [name, unit] of Object.entries(CASES))
-    it(name, () => {
-      const small = unit.repeat(Math.ceil(40_000 / unit.length));
-      const large = unit.repeat(Math.ceil(160_000 / unit.length));
-      run(small);
-      let a = Infinity;
-      let b = Infinity;
-      for (let i = 0; i < 5; i++) {
-        a = Math.min(
-          a,
-          cpu(() => run(small)),
-        );
-        b = Math.min(
-          b,
-          cpu(() => run(large)),
-        );
-      }
-      expect(b / Math.max(a, 0.5), `${a.toFixed(1)} ms -> ${b.toFixed(1)} ms`).toBeLessThan(10);
-    });
+  linear(scopeTokenizerFor("kotlin")!, CASES);
 });

@@ -27,19 +27,14 @@ describe("loadLanguages", () => {
     expect(a).toEqual(["python", "html"]);
     expect(b).toEqual(["python"]);
     expect(isLoaded("python")).toBe(true);
-    // HTML embeds JavaScript and CSS; CSS's hand-written scanner, though, loads only with CSS
+    // HTML embeds JavaScript and CSS: both are loaded with it
     expect(isLoaded("javascript")).toBe(true);
-    expect(isLoaded("css")).toBe(false);
+    expect(isLoaded("css")).toBe(true);
     const code = "<p>a</p>\n<script>let x = 1;</script>\n<style>a { color: red }</style>\n";
     const tokens = scopeTokenizerFor("html")!(code);
     expect(tokens.map((t) => t.content).join("")).toBe(code);
     expect(tokens.some((t) => t.scopes.includes("source.css"))).toBe(true);
     expect(tokens.some((t) => t.scopes.includes("source.js"))).toBe(true);
-  });
-  it("hand-written scanners load with their grammar", async () => {
-    await loadLanguages(["kt", "yml"]);
-    expect(isLoaded("kotlin")).toBe(true);
-    expect(scopeTokenizerFor("yaml")!("a: 1\n")[0]!.scopes).toMatch(/^source\.yaml /);
   });
   it("Prism's names and Shiki's aliases", async () => {
     const names: Record<string, string> = {

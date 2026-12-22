@@ -60,9 +60,15 @@ const hast = themedHast(tokens, theme); // <span style="color:…"> per token, a
 A language embedded in another (a Markdown fence, `<script>` in HTML) is highlighted inside it once
 it is loaded, as in a Shiki highlighter with those languages. Names are Shiki's ids and aliases, and
 Prism's (`apacheconf`, `django`, `vbnet`, `arduino`, …) where there is a grammar for the language.
-Java, Kotlin, JSON, CSS, YAML and Rust run hand-written scanners that give the grammar's scopes
-faster on ASCII text (`\r\n` line ends included); text with other characters, and those languages
-embedded in another, run their grammar.
+
+Where the scopes can differ from Shiki's: Oniguruma gives up a search past its backtracking limit,
+and Shiki then leaves the rest of that line unscoped, while Fire Opal's regexes still match there.
+Real code doesn't reach the limit, but random text can: two of Shiki's grammars are exact on the
+corpus and not on all fuzz input, CSS (94% of its fuzz characters: a selector's lookahead over a
+long run of letters without spaces or punctuation, `darkturquoisesinfeConvolveMatrix…`) and
+GDScript (96%: a long run of names and symbols). Lines over 3,000 characters are matched in windows
+(a regex sees 300 characters back and 3,000 ahead), so a construct that a regex only recognises by
+looking further than that can be scoped differently there.
 
 ## Rehype plugin
 
@@ -134,7 +140,7 @@ Against Shiki 4.7 (Oniguruma), on the same machine, 4,000 characters of real cod
 | JavaScript | 35                                         | 206   |
 | TypeScript | 42                                         | 235   |
 | Python     | 16                                         | 98    |
-| Rust       | 10                                         | 80    |
+| Rust       | 12                                         | 80    |
 | C++        | 110                                        | 356   |
 | HTML       | 46                                         | 266   |
 | Markdown   | 16                                         | 81    |

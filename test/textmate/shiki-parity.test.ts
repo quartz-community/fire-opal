@@ -1,5 +1,5 @@
-// The TextMate mode's scopes for snippets of the main languages: exactly Shiki's, character by
-// character (scripts/textmate/check-grammars.ts measures the same on the corpus and fuzz texts).
+// The TextMate mode's scopes for snippets of the main languages (with `\r\n` line ends and
+// non-ASCII letters too): exactly Shiki's, character by character (scripts/textmate/check-grammars.ts measures the same on the corpus and fuzz texts).
 import { describe, expect, it } from "vitest";
 import { opalScopes, shikiScopes } from "./shiki";
 
@@ -41,6 +41,37 @@ const SNIPPETS: Array<[lang: string, code: string, embeds?: string[]]> = [
   ["bash", 'for f in *.txt; do echo "$f"; done\n'],
   ["sql", "SELECT a, COUNT(*) FROM t WHERE b = 'x' GROUP BY a;\n"],
   ["csharp", "public class A { public int X { get; set; } }\n"],
+  [
+    "java",
+    "public class A<T> extends B {\n  /** @param x the {@link A#b(int)} */\n  @Override int f(String[] x) { return new C<>(x).g(0x1FL, 'c'); }\n}\n",
+  ],
+  [
+    "kotlin",
+    'fun <T> List<T>.f(a: Map<String, Int>): Unit {\n  val s = "a $x ${y.f()}"\n}\n@Test fun t() {} // c\n',
+  ],
+  ["json", '{"a": [1, true, null, "x\\n"], "b": {"c": -1.5e3}} // c\n'],
+  [
+    "css",
+    "@media (max-width: 6px) {\n  .a:hover > b::after { color: red !important; margin: calc(1px + 2%) }\n}\n",
+  ],
+  ["yaml", "key: plain value # c\nn: 1.5\nlist: [a, {b: c}]\nrun: |\n  echo\n- &a !!str x\n"],
+  [
+    "rust",
+    'fn f<T: Clone>(x: &mut T) -> Option<T> {\n    let s = r#"a"#;\n    println!("{}", x);\n    None\n}\n',
+  ],
+  // `\r\n` line ends, and non-ASCII letters (Oniguruma's Unicode words and boundaries)
+  [
+    "java",
+    "public class Ölfeld { int größe; }\r\nrecord Größe(int ä) {}\r\n😀new B(); x😀instanceof Y\r\n",
+  ],
+  ["kotlin", "fun größe(ä: Int) = ä\r\nval 𝒶𝒷 = 𝒶 + 1 // 𝒸\r\n😀fun x() {} é class Y\r\n"],
+  ["json", '{\r\n  "ä": "ö", "😀": [1, 2],\r\n  "a": tru😀e\r\n}\r\n'],
+  ["css", "😀a { color: red }\r\né.b { margin: 0 }\r\n.größe, #ä { x: y }\r\n"],
+  ["yaml", "# c\r\ngröße: v\r\nl: |\r\n  text\r\n  more\r\nm: >-\r\n  folded\r\n😀: x # c\r\n"],
+  [
+    "rust",
+    'fn größe(ä: i32) -> i32 { ä }\r\n😀fn x() {} émacro_rules! m { () => {} }\r\nlet s = "a\\\r\n  b";\r\n',
+  ],
 ];
 
 describe("scopes are Shiki's", () => {

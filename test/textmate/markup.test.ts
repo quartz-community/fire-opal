@@ -1,4 +1,4 @@
-// The TextMate mode's JSON, CSS, YAML, HTML and Markdown scopers: their scoped tokens give the
+// The TextMate mode's JSON, CSS, YAML, HTML and Markdown grammars: their scoped tokens give the
 // code back whatever the input, a few constructs get the scopes Shiki's grammars give them, and
 // the time they take grows linearly (nesting, long lines, unclosed constructs). Colour parity with
 // Shiki itself is measured by scripts/textmate/parity.ts.
@@ -130,7 +130,7 @@ describe("scopes", () => {
       "b",
       "meta.flow-sequence.yaml meta.flow-mapping.yaml meta.flow-pair.key.yaml string.unquoted.plain.in.yaml entity.name.tag.yaml",
     ]);
-    expect(s).toContainEqual(["  echo", "string.unquoted.block.yaml"]);
+    expect(s).toContainEqual(["  echo\n", "string.unquoted.block.yaml"]);
   });
   it("html, with its CSS and JavaScript", () => {
     const s = scopes(
