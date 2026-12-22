@@ -10,7 +10,6 @@
 import type { Element, ElementContent } from "hast";
 import { Emitter, type ScopedToken } from "./emit";
 import { type GrammarData, Registry, tokenize } from "./engine";
-import { FENCES } from "./grammars/fences";
 import { ALIASES, BUNDLED, LANGS, LOADERS } from "./grammars/index";
 import { Theme, type Style, type TextmateTheme } from "./theme";
 
@@ -116,33 +115,41 @@ export function hasScopes(name: string): boolean {
   return idOf(name) !== undefined;
 }
 
-/** FENCES by host and fence name, built on first use. */
-let fences: Map<string, Map<string, string[]>> | undefined;
+/** The hosts of grammars/fences.ts (scripts/textmate/gen-fences.ts's HOSTS). */
+const FENCE_HOSTS = new Set(["markdown", "mdx", "mdc", "asciidoc"]);
+/** grammars/fences.ts by host and fence name: loaded with the first host. */
+let fenceTable: Map<string, Map<string, string[]>> | undefined;
+
+async function loadFences(): Promise<void> {
+  const { FENCES } = await import("./grammars/fences");
+  const table = new Map<string, Map<string, string[]>>();
+  for (const [host, byLanguage] of Object.entries(FENCES)) {
+    const names = new Map<string, string[]>();
+    for (const [languages, list] of Object.entries(byLanguage))
+      for (const name of list.split(" ")) names.set(name, languages.split("+"));
+    table.set(host, names);
+  }
+  fenceTable = table;
+}
 
 /**
  * The languages a host language's grammar embeds in a code block whose info string is `info`
  * (```` ```py title="x" ````: its first word, any case), as the host's own fence rules decide:
  * Markdown, MDX, MDC and AsciiDoc (```` ``` ```` fences, AsciiDoc's `[source,py]` too), by any of
- * their names. Language ids, to load (`loadLanguages`) so that the block is highlighted; [] for a
- * name the host's grammar doesn't embed, or another host. The host's names can differ from Fire
- * Opal's: Markdown's `rpy` is Python (Fire Opal's `rpy` is Ren'Py), its `pl` Perl.
+ * their names, once the host is loaded. Language ids, to load (`loadLanguages`) so that the block
+ * is highlighted; [] for a name the host's grammar doesn't embed, or another host. The host's
+ * names can differ from Fire Opal's: Markdown's `rpy` is Python (Fire Opal's `rpy` is Ren'Py),
+ * its `pl` Perl.
  */
 export function fenceLanguages(host: string, info: string): string[] {
-  if (!fences) {
-    fences = new Map();
-    for (const [h, byLanguage] of Object.entries(FENCES)) {
-      const names = new Map<string, string[]>();
-      for (const [languages, list] of Object.entries(byLanguage))
-        for (const name of list.split(" ")) names.set(name, languages.split("+"));
-      fences.set(h, names);
-    }
-  }
   const id = idOf(host);
+  if (id === undefined || !FENCE_HOSTS.has(id)) return [];
+  loadedId(host);
   const word = info
     .trim()
     .split(/[\s,:?{]/, 1)[0]!
     .toLowerCase();
-  return [...((id !== undefined && fences.get(id)?.get(word)) || [])];
+  return [...(fenceTable!.get(id)?.get(word) ?? [])];
 }
 
 // one registry for every language loaded: as in a Shiki highlighter, a grammar's includes of other
@@ -166,6 +173,7 @@ async function load(id: string): Promise<void> {
   const [grammars, scanner] = await Promise.all([
     Promise.all(ids.map((i) => LOADERS[i]!().then((m): GrammarData => m.default))),
     Object.hasOwn(HAND, id) ? HAND[id]!() : undefined,
+    !fenceTable && ids.some((i) => FENCE_HOSTS.has(i)) ? loadFences() : undefined,
   ]);
   for (const g of grammars) registry.add(g);
   for (const i of ids) loaded.add(i);

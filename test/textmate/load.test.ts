@@ -105,7 +105,9 @@ describe("loadLanguages", () => {
 });
 
 describe("fenceLanguages", () => {
-  it("the languages a host's fence rules embed, by the host's names", () => {
+  it("the languages a host's fence rules embed, by the host's names", async () => {
+    expect(() => fenceLanguages("mdc", "py")).toThrow(/loadLanguages/);
+    await loadLanguages(["markdown", "mdx", "asciidoc"]);
     expect(fenceLanguages("markdown", "rpy")).toEqual(["python"]);
     expect(fenceLanguages("md", "pl")).toEqual(["perl"]);
     expect(fenceLanguages("markdown", "PY title=x")).toEqual(["python"]);
