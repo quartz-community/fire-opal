@@ -1,7 +1,10 @@
 # Real code to compare on
 
-Every language's suite compares our tokens with Prism's on random input and on real files
-(`corpus(id)` in `test/parity/corpus.ts`). The real files come from four sources;
+The exactness checks compare Fire Opal's scopes with Shiki's on real files
+(`scripts/textmate/check-grammars.ts`, `check-local.ts` and the tests in `test/textmate/`, through
+`corpus(id)` in `test/inputs/corpus.ts`). Languages are named by Prism's ids (the corpus was gathered
+for Opal's former Prism mode); `check-grammars.ts` maps Shiki's names to them. The real files come
+from four sources;
 `npx tsx scripts/fetch-corpus.ts [ids…]` fetches all of them into the git-ignored `.corpus/`
 (CI does too). Nothing of them is committed: only where they come from, at pinned commits.
 

@@ -1,0 +1,18 @@
+Exception in thread "main" java.lang.IllegalStateException: Could not load config: app.yaml
+	at com.example.config.Loader.load(Loader.java:42)
+	at com.example.config.Loader.<init>(Loader.java:17)
+	at com.example.App$Runner.run(App.java:88)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+	at com.foo.loader/foo@9.0/com.foo.Main.run(Main.java:101)
+	at app//org.acme.Lib.test(Unknown Source)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	Suppressed: java.io.UncheckedIOException: close failed
+		at com.example.config.Loader.close(Loader.java:60)
+		... 3 more
+Caused by: java.io.FileNotFoundException: app.yaml (No such file or directory)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:157)
+	... 4 more
+Caused by: HighLevelException: MidLevelException: LowLevelException
+	... 12 common frames omitted
+java.lang.NullPointerException

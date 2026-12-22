@@ -1,0 +1,338 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "latte",
+  "displayName": "Latte",
+  "scopeName": "text.html.latte",
+  "comment": "Opal's own grammar for Latte templates (MIT, Opal contributors), over HTML (text.html.basic): comments {* *}, tags ({if …}, {/if}, {foreach … as …}, {block}, {include}, {var}, {=…}, {_…}, {$var|filter:arg}, {php …}) and n:attributes (n:if=\"…\", n:href) with Latte's PHP-like expressions inside (variables, properties, method and function calls, strings, numbers, operators, filters, keywords), also in HTML attribute values, <script> and <style> (by injection), as Latte reads `{` followed by a non-space. Written from Latte's documentation (https://latte.nette.org/en/syntax, https://latte.nette.org/en/tags, https://latte.nette.org/en/filters) and Opal's Prism-based grammar (src/languages/latte.ts).",
+  "embeddedLangs": ["html"],
+  "patterns": [
+    {
+      "include": "text.html.basic"
+    }
+  ],
+  "injections": {
+    "L:text.html.latte - (meta.embedded.latte | comment.block.latte)": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#tag"
+        }
+      ]
+    },
+    "L:text.html.latte meta.tag - (meta.embedded.latte | comment.block.latte | string | meta.attribute.n-attribute.latte)": {
+      "patterns": [
+        {
+          "include": "#n-attribute"
+        }
+      ]
+    }
+  },
+  "repository": {
+    "expression": {
+      "patterns": [
+        {
+          "begin": "/\\*",
+          "end": "\\*/",
+          "captures": {
+            "0": {
+              "name": "punctuation.definition.comment.latte"
+            }
+          },
+          "name": "comment.block.latte"
+        },
+        {
+          "begin": "\"",
+          "end": "\"",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.latte"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.latte"
+            }
+          },
+          "name": "string.quoted.double.latte",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.latte"
+            },
+            {
+              "match": "\\$[A-Za-z_]\\w*",
+              "name": "variable.other.latte"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "end": "'",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.latte"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.latte"
+            }
+          },
+          "name": "string.quoted.single.latte",
+          "patterns": [
+            {
+              "match": "\\\\[\\\\']",
+              "name": "constant.character.escape.latte"
+            }
+          ]
+        },
+        {
+          "match": "(\\$)this\\b",
+          "name": "variable.language.this.latte",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.latte"
+            }
+          }
+        },
+        {
+          "match": "(\\$)[A-Za-z_\\x{80}-\\x{FFFF}][\\w\\x{80}-\\x{FFFF}]*",
+          "name": "variable.other.latte",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.latte"
+            }
+          }
+        },
+        {
+          "match": "(\\??->)\\s*([A-Za-z_]\\w*)(?=\\s*\\()",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.class.latte"
+            },
+            "2": {
+              "name": "entity.name.function.method.latte"
+            }
+          }
+        },
+        {
+          "match": "(\\??->)\\s*([A-Za-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.class.latte"
+            },
+            "2": {
+              "name": "variable.other.property.latte"
+            }
+          }
+        },
+        {
+          "match": "(::)\\s*([A-Za-z_]\\w*)(?=\\s*\\()",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.class.latte"
+            },
+            "2": {
+              "name": "entity.name.function.method.latte"
+            }
+          }
+        },
+        {
+          "match": "(::)\\s*(\\$?[A-Za-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.class.latte"
+            },
+            "2": {
+              "name": "constant.other.class.latte"
+            }
+          }
+        },
+        {
+          "match": "(?<!\\|)(\\|)(?!\\|)\\s*([A-Za-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.filter.latte"
+            },
+            "2": {
+              "name": "support.function.filter.latte"
+            }
+          }
+        },
+        {
+          "match": "(?i)\\b(true|false|null)\\b",
+          "name": "constant.language.latte"
+        },
+        {
+          "match": "\\b(instanceof|default|matches|clone|else|with|and|new|not|use|xor|as|fn|if|in|or)\\b",
+          "name": "keyword.operator.word.latte"
+        },
+        {
+          "match": "\\b(?:0[xX][0-9A-Fa-f_]+|0[bB][01_]+|\\d[\\d_]*(?:\\.\\d[\\d_]*)?(?:[eE][+-]?\\d+)?)\\b",
+          "name": "constant.numeric.latte"
+        },
+        {
+          "match": "\\\\?(?:[A-Za-z_]\\w*\\\\)+[A-Za-z_]\\w*|[A-Z]\\w*(?=\\s*::)",
+          "name": "entity.name.type.class.latte"
+        },
+        {
+          "match": "\\b([A-Za-z_]\\w*)(?=\\s*\\()",
+          "name": "entity.name.function.latte"
+        },
+        {
+          "match": "\\b[A-Z][A-Z0-9_]+\\b(?!:)",
+          "name": "constant.other.latte"
+        },
+        {
+          "match": "(?<![\\w$\\\\])(?::?[A-Z]\\w*:)+(?:[a-z]\\w*!?|\\*)?(?![\\w:])|(?<![\\w$\\\\])(?:[a-z]\\w*):(?:[a-z]\\w*)!?(?![\\w:])",
+          "name": "string.unquoted.link.latte"
+        },
+        {
+          "match": "\\b([A-Za-z_][\\w-]*)(?=\\s*:(?!:))",
+          "name": "variable.parameter.named.latte"
+        },
+        {
+          "match": "(?<![\\w$\\\\>:])[A-Za-z_][\\w.-]*(?![\\w(\\\\:])",
+          "name": "string.unquoted.latte"
+        },
+        {
+          "match": "=>|\\?\\?=?|\\?:|===?|!==?|<=>|<=|>=|&&|\\|\\||\\*\\*|\\.\\.\\.|[-+*/%.]=?|[<>!?:=]",
+          "name": "keyword.operator.latte"
+        },
+        {
+          "match": "[\\[\\]()]",
+          "name": "punctuation.section.brackets.latte"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.latte"
+        },
+        {
+          "match": ";",
+          "name": "punctuation.terminator.latte"
+        }
+      ]
+    },
+    "comment": {
+      "begin": "\\{\\*",
+      "end": "\\*\\}",
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.comment.latte"
+        }
+      },
+      "name": "comment.block.latte"
+    },
+    "tag": {
+      "begin": "(\\{)(?=[^\\s'\\\"{}*])(?:(/)?(?:([=_])|([A-Za-z_][\\w:.-]*)\\b(?!\\()))?",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.embedded.begin.latte"
+        },
+        "2": {
+          "name": "punctuation.definition.tag.end-tag.latte"
+        },
+        "3": {
+          "name": "keyword.control.tag.latte"
+        },
+        "4": {
+          "name": "keyword.control.tag.latte"
+        }
+      },
+      "end": "(/)?(\\})",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.self-closing.latte"
+        },
+        "2": {
+          "name": "punctuation.section.embedded.end.latte"
+        }
+      },
+      "name": "meta.embedded.latte",
+      "patterns": [
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "n-attribute": {
+      "patterns": [
+        {
+          "begin": "\\b(n:[\\w-]+)\\s*(=)\\s*(\\\")",
+          "beginCaptures": {
+            "1": {
+              "name": "entity.other.attribute-name.n-attribute.latte"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.latte"
+            },
+            "3": {
+              "name": "punctuation.definition.string.begin.latte"
+            }
+          },
+          "end": "\"",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.latte"
+            }
+          },
+          "name": "meta.attribute.n-attribute.latte",
+          "contentName": "meta.embedded.latte",
+          "patterns": [
+            {
+              "include": "#expression"
+            }
+          ]
+        },
+        {
+          "begin": "\\b(n:[\\w-]+)\\s*(=)\\s*(')",
+          "beginCaptures": {
+            "1": {
+              "name": "entity.other.attribute-name.n-attribute.latte"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.latte"
+            },
+            "3": {
+              "name": "punctuation.definition.string.begin.latte"
+            }
+          },
+          "end": "'",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.latte"
+            }
+          },
+          "name": "meta.attribute.n-attribute.latte",
+          "contentName": "meta.embedded.latte",
+          "patterns": [
+            {
+              "include": "#expression"
+            }
+          ]
+        },
+        {
+          "match": "\\b(n:[\\w-]+)(?:\\s*(=)\\s*([^\\s'\\\">=]+))?",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.n-attribute.latte"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.latte"
+            },
+            "3": {
+              "name": "meta.embedded.latte",
+              "patterns": [
+                {
+                  "include": "#expression"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+module example {
+  namespace "urn:example";
+  prefix ex;
+  // a container
+  container system {
+    leaf hostname {
+      type string;
+      description "The host name.";
+    }
+    leaf mtu { type uint16 { range "68..9000"; } }
+  }
+}

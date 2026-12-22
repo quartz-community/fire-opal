@@ -1,0 +1,378 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "git",
+  "displayName": "Git",
+  "scopeName": "text.git",
+  "comment": "Opal's own grammar for Git's output and commit messages (MIT, Opal contributors): shell command lines running git, `commit <hash>` headers with their Author/Date fields, unified diffs (git diff --git headers, index lines, file headers, @@ hunk ranges, added and removed lines), `#` comments of commit message templates and git status, strings. Written from Git's documentation (https://git-scm.com/docs/git-log, https://git-scm.com/docs/git-diff#_generating_patch_text_with_p, https://git-scm.com/docs/diff-format, https://git-scm.com/docs/git-status) and Opal's Prism-based grammar (src/languages/git.ts).",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#commit"
+    },
+    {
+      "include": "#header"
+    },
+    {
+      "include": "#command"
+    },
+    {
+      "include": "#diff-header"
+    },
+    {
+      "include": "#file-header"
+    },
+    {
+      "include": "#range"
+    },
+    {
+      "include": "#inserted"
+    },
+    {
+      "include": "#deleted"
+    },
+    {
+      "include": "#status"
+    },
+    {
+      "include": "#string"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "match": "^(#).*$",
+      "name": "comment.line.number-sign.git",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.git"
+        }
+      }
+    },
+    "commit": {
+      "match": "^(commit)[ \\t]+([0-9a-fA-F]{7,64})\\b(?:[ \\t]+(\\()([^)\\r\\n]*)(\\)))?",
+      "name": "meta.commit.header.git",
+      "captures": {
+        "1": {
+          "name": "keyword.other.commit.git"
+        },
+        "2": {
+          "name": "constant.other.hash.commit.git"
+        },
+        "3": {
+          "name": "punctuation.section.parens.begin.git"
+        },
+        "4": {
+          "patterns": [
+            {
+              "match": "(HEAD)(?:[ \\t]+(->))?",
+              "captures": {
+                "1": {
+                  "name": "constant.language.head.git"
+                },
+                "2": {
+                  "name": "keyword.operator.arrow.git"
+                }
+              }
+            },
+            {
+              "match": "(tag)(:)",
+              "captures": {
+                "1": {
+                  "name": "storage.type.tag.git"
+                },
+                "2": {
+                  "name": "punctuation.separator.git"
+                }
+              }
+            },
+            {
+              "match": ",",
+              "name": "punctuation.separator.comma.git"
+            },
+            {
+              "match": "[^\\s,]+",
+              "name": "entity.name.tag.ref.git"
+            }
+          ]
+        },
+        "5": {
+          "name": "punctuation.section.parens.end.git"
+        }
+      }
+    },
+    "header": {
+      "match": "^(Author|AuthorDate|Commit|CommitDate|Date|Merge|Reflog|Reflog message)(:)[ \\t]*(.*)$",
+      "name": "meta.header.git",
+      "captures": {
+        "1": {
+          "name": "keyword.other.header.git"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.git"
+        },
+        "3": {
+          "patterns": [
+            {
+              "include": "#email"
+            },
+            {
+              "include": "#hash"
+            }
+          ]
+        }
+      }
+    },
+    "email": {
+      "match": "(<)([^<>\\s]*)(>)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.email.begin.git"
+        },
+        "2": {
+          "name": "string.other.email.git"
+        },
+        "3": {
+          "name": "punctuation.definition.email.end.git"
+        }
+      }
+    },
+    "hash": {
+      "match": "\\b[0-9a-f]{7,64}\\b",
+      "name": "constant.other.hash.git"
+    },
+    "command": {
+      "begin": "^(?=.*?\\$[ \\t]+git\\b)(?:([^$\\r\\n]*?)[ \\t]*)?(\\$)[ \\t]+(git)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "meta.prompt.git"
+        },
+        "2": {
+          "name": "punctuation.definition.prompt.git"
+        },
+        "3": {
+          "name": "support.function.command.git"
+        }
+      },
+      "end": "$",
+      "name": "meta.command.git",
+      "patterns": [
+        {
+          "match": "\\G[ \\t]+([a-z][\\w-]*)",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.subcommand.git"
+            }
+          }
+        },
+        {
+          "match": "(?<=\\s)(--?)([A-Za-z0-9][\\w-]*)",
+          "name": "variable.parameter.option.git",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.option.git"
+            }
+          }
+        },
+        {
+          "match": "(?<=\\s)--(?=\\s|$)",
+          "name": "punctuation.separator.end-of-options.git"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "match": "[|;&]|&&|\\|\\|",
+          "name": "keyword.operator.shell.git"
+        }
+      ]
+    },
+    "diff-header": {
+      "patterns": [
+        {
+          "match": "^(diff)[ \\t]+(--git|--cc|--combined)\\b(.*)$",
+          "name": "meta.diff.header.git",
+          "captures": {
+            "1": {
+              "name": "keyword.other.diff.git"
+            },
+            "2": {
+              "name": "variable.parameter.option.git"
+            },
+            "3": {
+              "name": "string.unquoted.path.git"
+            }
+          }
+        },
+        {
+          "match": "^(index)[ \\t]+([0-9a-fA-F]+(?:,[0-9a-fA-F]+)*)(\\.\\.)([0-9a-fA-F]+)(?:[ \\t]+([0-7]{6}))?[ \\t]*$",
+          "name": "meta.diff.index.git",
+          "captures": {
+            "1": {
+              "name": "keyword.other.index.git"
+            },
+            "2": {
+              "name": "constant.other.hash.git"
+            },
+            "3": {
+              "name": "punctuation.separator.range.git"
+            },
+            "4": {
+              "name": "constant.other.hash.git"
+            },
+            "5": {
+              "name": "constant.numeric.mode.git"
+            }
+          }
+        },
+        {
+          "match": "^(old mode|new mode|deleted file mode|new file mode|similarity index|dissimilarity index|copy from|copy to|rename from|rename to|Binary files)\\b(.*)$",
+          "name": "meta.diff.header.extended.git",
+          "captures": {
+            "1": {
+              "name": "keyword.other.extended-header.git"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "match": "\\b[0-7]{6}\\b|\\b\\d+%",
+                  "name": "constant.numeric.git"
+                },
+                {
+                  "match": "(?<=from|to)[ \\t]+(.+)",
+                  "captures": {
+                    "1": {
+                      "name": "string.unquoted.path.git"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "file-header": {
+      "patterns": [
+        {
+          "match": "^((?:---|–––))(?:[ \\t]+(.*))?$",
+          "name": "meta.diff.header.from-file.git",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.from-file.git"
+            },
+            "2": {
+              "name": "markup.deleted.path.git"
+            }
+          }
+        },
+        {
+          "match": "^(\\+\\+\\+)(?:[ \\t]+(.*))?$",
+          "name": "meta.diff.header.to-file.git",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.to-file.git"
+            },
+            "2": {
+              "name": "markup.inserted.path.git"
+            }
+          }
+        }
+      ]
+    },
+    "range": {
+      "match": "^(@@+)[ \\t]+([-+]\\d+(?:,\\d+)?(?:[ \\t]+[-+]\\d+(?:,\\d+)?)*)[ \\t]+(@@+)(?:[ \\t]*(.*))?$",
+      "captures": {
+        "1": {
+          "name": "meta.diff.range.unified.git"
+        },
+        "2": {
+          "name": "meta.diff.range.unified.git"
+        },
+        "3": {
+          "name": "meta.diff.range.unified.git"
+        },
+        "4": {
+          "name": "entity.name.section.function.git"
+        }
+      }
+    },
+    "inserted": {
+      "match": "^(\\+).*$",
+      "name": "markup.inserted.git",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.inserted.git"
+        }
+      }
+    },
+    "deleted": {
+      "match": "^([-–]).*$",
+      "name": "markup.deleted.git",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.deleted.git"
+        }
+      }
+    },
+    "status": {
+      "match": "^\\t(modified|new file|deleted|renamed|copied|typechange|both modified|both added|both deleted|added by us|added by them|deleted by us|deleted by them|unmerged)(:)[ \\t]+(.*)$",
+      "name": "meta.status.git",
+      "captures": {
+        "1": {
+          "name": "keyword.other.status.git"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.git"
+        },
+        "3": {
+          "name": "string.unquoted.path.git"
+        }
+      }
+    },
+    "string": {
+      "patterns": [
+        {
+          "match": "(\")((?:\\\\.|[^\"\\\\\\r\\n])*)(\")",
+          "name": "string.quoted.double.git",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.git"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "match": "\\\\.",
+                  "name": "constant.character.escape.git"
+                }
+              ]
+            },
+            "3": {
+              "name": "punctuation.definition.string.end.git"
+            }
+          }
+        },
+        {
+          "match": "(?<![\\w'])(')((?:\\\\.|[^'\\\\\\r\\n])*)(')(?!\\w)",
+          "name": "string.quoted.single.git",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.git"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "match": "\\\\.",
+                  "name": "constant.character.escape.git"
+                }
+              ]
+            },
+            "3": {
+              "name": "punctuation.definition.string.end.git"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,303 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "birb",
+  "displayName": "Birb",
+  "scopeName": "source.birb",
+  "comment": "Opal's own grammar for Birb (MIT, Opal contributors), a C-like language with bird-themed keywords: // and /* */ comments, strings (\"…\", '…', r\"…\" raw), class declarations, types (capitalised names, a type before a declared name), keywords (control flow; class, enum, var, void; const, final, static, noSeeb; grab and nest; follows; new), true/false, <metadata>, function declarations and calls, numbers, operators (including ~/), variables. Written from Opal's Prism-based grammar (src/languages/birb.ts, after prism-birb.js, the language's only specification available to us).",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#class"
+    },
+    {
+      "include": "#keyword"
+    },
+    {
+      "include": "#metadata"
+    },
+    {
+      "include": "#type"
+    },
+    {
+      "include": "#function"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#operator"
+    },
+    {
+      "include": "#punctuation"
+    },
+    {
+      "include": "#variable"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        {
+          "begin": "/\\*",
+          "end": "\\*/",
+          "captures": {
+            "0": {
+              "name": "punctuation.definition.comment.birb"
+            }
+          },
+          "name": "comment.block.birb"
+        },
+        {
+          "match": "(//).*$",
+          "name": "comment.line.double-slash.birb",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.birb"
+            }
+          }
+        }
+      ]
+    },
+    "string": {
+      "patterns": [
+        {
+          "begin": "r(\\\")",
+          "end": "\"",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.birb"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.birb"
+            }
+          },
+          "name": "string.quoted.double.raw.birb"
+        },
+        {
+          "begin": "r(')",
+          "end": "'",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.birb"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.birb"
+            }
+          },
+          "name": "string.quoted.single.raw.birb"
+        },
+        {
+          "begin": "\"",
+          "end": "\"",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.birb"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.birb"
+            }
+          },
+          "name": "string.quoted.double.birb",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.birb"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "end": "'",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.birb"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.birb"
+            }
+          },
+          "name": "string.quoted.single.birb",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.birb"
+            }
+          ]
+        }
+      ]
+    },
+    "class": {
+      "match": "\\b(class|enum)[ \\t]+([A-Za-z_]\\w*)(?:[ \\t]+(follows)[ \\t]+([A-Za-z_]\\w*))?",
+      "captures": {
+        "1": {
+          "name": "storage.type.birb"
+        },
+        "2": {
+          "name": "entity.name.type.class.birb"
+        },
+        "3": {
+          "name": "storage.modifier.extends.birb"
+        },
+        "4": {
+          "name": "entity.other.inherited-class.birb"
+        }
+      }
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "match": "\\b(?:default|assert|return|switch|break|throw|while|case|else|next|for|if)\\b",
+          "name": "keyword.control.birb"
+        },
+        {
+          "match": "\\b(?:class|enum|var|void)\\b",
+          "name": "storage.type.birb"
+        },
+        {
+          "match": "\\b(?:const|final|static|noSeeb)\\b",
+          "name": "storage.modifier.birb"
+        },
+        {
+          "match": "\\b(?:grab|nest)\\b",
+          "name": "keyword.control.import.birb"
+        },
+        {
+          "match": "\\bfollows\\b",
+          "name": "storage.modifier.extends.birb"
+        },
+        {
+          "match": "\\b(new)[ \\t]+([A-Za-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.new.birb"
+            },
+            "2": {
+              "name": "entity.name.type.birb"
+            }
+          }
+        },
+        {
+          "match": "\\bnew\\b",
+          "name": "keyword.operator.new.birb"
+        },
+        {
+          "match": "\\b(?:true|false)\\b",
+          "name": "constant.language.boolean.birb"
+        }
+      ]
+    },
+    "metadata": {
+      "match": "(<)\\w+(>)",
+      "name": "storage.type.annotation.birb",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.annotation.begin.birb"
+        },
+        "2": {
+          "name": "punctuation.definition.annotation.end.birb"
+        }
+      }
+    },
+    "type": {
+      "patterns": [
+        {
+          "match": "\\b(?!(?:var|void)\\b)([A-Za-z_]\\w*)(?=[ \\t]+[A-Za-z_]\\w*[ \\t]*[;,=()])",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.birb"
+            }
+          }
+        },
+        {
+          "match": "\\b[A-Z](?:[\\d_]*[a-zA-Z]\\w*)?\\b(?![ \\t]*\\()",
+          "name": "entity.name.type.birb"
+        }
+      ]
+    },
+    "function": {
+      "match": "\\b[A-Za-z_]\\w*(?=[ \\t]*\\()",
+      "name": "entity.name.function.birb"
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "\\b0[xX][\\da-fA-F]+\\b",
+          "name": "constant.numeric.hex.birb"
+        },
+        {
+          "match": "(?:\\b\\d+(?:\\.\\d*)?|(?<!\\w)\\.\\d+)(?:[eE][-+]?\\d+)?",
+          "name": "constant.numeric.birb"
+        }
+      ]
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "\\+\\+|--",
+          "name": "keyword.operator.increment.birb"
+        },
+        {
+          "match": "&&|\\|\\||!(?!=)",
+          "name": "keyword.operator.logical.birb"
+        },
+        {
+          "match": "==|!=|<=|>=|<|>",
+          "name": "keyword.operator.comparison.birb"
+        },
+        {
+          "match": "(?:<<|>>|~/|[-+*/%&^|])?=",
+          "name": "keyword.operator.assignment.birb"
+        },
+        {
+          "match": "<<|>>|~/|[-+*/%&^|~]|\\?|:",
+          "name": "keyword.operator.birb"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": ";",
+          "name": "punctuation.terminator.statement.birb"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.birb"
+        },
+        {
+          "match": "\\.",
+          "name": "punctuation.accessor.birb"
+        },
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.birb"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.section.brackets.birb"
+        },
+        {
+          "match": "[{}]",
+          "name": "punctuation.section.braces.birb"
+        }
+      ]
+    },
+    "variable": {
+      "match": "\\b[a-z_]\\w*\\b",
+      "name": "variable.other.birb"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+## a page
+#set($title = "Users")
+<h1>$title</h1>
+#foreach($user in $users)
+  <p>${user.name}: #if($user.active)active#else inactive#end</p>
+#end
+#* block
+   comment *#

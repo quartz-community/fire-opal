@@ -1,0 +1,6 @@
+// patterns
+@namespace Basic {
+  @pattern #Url = {"http", "https"} + "://" + Domain;
+  @pattern Domain = Word + [1+ "." + Word];
+}
+@search Basic.*;

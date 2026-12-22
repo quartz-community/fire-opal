@@ -1,7 +1,6 @@
 # Real C# files on this machine (zlib's DotZLib, mono's source libs, gettext, nixpkgs' dotnet tests,
 # node-gyp, rainbow-delimiters' samples): each distinct by content.
 /nix/store/6crizgqnh1vmm7ax82y4as6p5f3pcp13-nodejs-slim-24.18.0-npm/lib/node_modules/npm/node_modules/node-gyp/lib/Find-VisualStudio.cs
-/nix/store/6mna3iwwdxyf4y8gs3zrqdbacp9rny6w-vim-9.1.1833/share/vim/vim91/tutor/tutor1.cs
 /nix/store/82cpk7d25dmbfv8akqwdbp2ap8i32v90-nvim-treesitter-context-f3061339/test/lang/test.cs
 /nix/store/93d27xwd7pmgxwbs88b4ghnyzxv2l7wc-nixos-25.05.811874.daf6dc47aa4b/nixos/pkgs/build-support/dotnet/dotnetenv/Wrapper/Wrapper/Properties/AssemblyInfo.cs
 /nix/store/93d27xwd7pmgxwbs88b4ghnyzxv2l7wc-nixos-25.05.811874.daf6dc47aa4b/nixos/pkgs/test/dotnet/project-references/application/Application.cs

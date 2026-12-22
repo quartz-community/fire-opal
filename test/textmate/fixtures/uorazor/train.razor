@@ -1,0 +1,24 @@
+# Test text written for Opal (MIT): train anatomy, restock bandages.
+// a second kind of comment
+setvar "my_training_target"
+while skill "anatomy" < 100 and not dead
+    useskill "anatomy"
+    wft 500
+    target "my_training_target"
+    wait 2000
+    if hits < maxhits / 2
+        say 'heal me'
+        dclicktype 'bandage' backpack
+    elseif findtype "dagger" backpack as weapon
+        lift weapon 1
+        drop self righthand
+    else
+        overhead "ok" 0x44
+    endif
+endwhile
+for 3
+    msg "hello"
+endfor
+if name starts with "Bob" or count "bandage" >= 10
+    stop
+endif

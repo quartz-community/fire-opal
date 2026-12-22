@@ -1,0 +1,202 @@
+// The TextMate mode's JSON, CSS, YAML, HTML and Markdown grammars: their scoped tokens give the
+// code back whatever the input, a few constructs get the scopes Shiki's grammars give them, and
+// the time they take grows linearly (nesting, long lines, unclosed constructs). Colour parity with
+// Shiki itself is measured by scripts/textmate/parity.ts.
+import fs from "node:fs";
+import { describe, expect, it } from "vitest";
+import { loadLanguages, scopeTokenizerFor } from "../../src/index";
+import { corpus } from "../inputs/corpus";
+import { linear } from "./linear";
+import { randomText, rng } from "../inputs/fuzz";
+import { PIECES as CSS } from "../inputs/css-pieces";
+import { PIECES as JSON_ } from "../inputs/json-pieces";
+import { PIECES as MARKDOWN } from "../inputs/markdown-pieces";
+import { PIECES as MARKUP } from "../inputs/markup-pieces";
+import { PIECES as YAML } from "../inputs/yaml-pieces";
+
+await loadLanguages([
+  "javascript",
+  "typescript",
+  "tsx",
+  "jsx",
+  "python",
+  "go",
+  "java",
+  "kotlin",
+  "csharp",
+  "json",
+  "css",
+  "yaml",
+  "html",
+  "markdown",
+  "c",
+  "cpp",
+  "rust",
+  "swift",
+  "php",
+  "ruby",
+  "bash",
+  "sql",
+]);
+
+const LANGUAGES: Array<[string, readonly string[]]> = [
+  ["json", JSON_],
+  ["css", CSS],
+  ["yaml", YAML],
+  ["markup", MARKUP],
+  ["markdown", MARKDOWN],
+];
+
+describe("scoped tokens give the code back", () => {
+  for (const [lang, pieces] of LANGUAGES) {
+    const tokenize = scopeTokenizerFor(lang)!;
+    it(`${lang}: random code`, () => {
+      const random = rng(11);
+      for (let k = 0; k < 2000; k++) {
+        const code = randomText(random, pieces, 40);
+        expect(
+          tokenize(code)
+            .map((t) => t.content)
+            .join(""),
+        ).toBe(code);
+      }
+    });
+    it(`${lang}: real files, and their prefixes`, () => {
+      for (const file of corpus(lang).slice(0, 40)) {
+        const code = fs.readFileSync(file, "utf8");
+        for (const cut of [code.length, Math.floor(code.length / 3), Math.floor(code.length / 7)]) {
+          const part = code.slice(0, cut);
+          expect(
+            tokenize(part)
+              .map((t) => t.content)
+              .join(""),
+          ).toBe(part);
+        }
+      }
+    });
+  }
+});
+
+describe("scopes", () => {
+  const scopes = (lang: string, code: string) =>
+    scopeTokenizerFor(lang)!(code).map((t) => [t.content, t.scopes.split(" ").slice(1).join(" ")]);
+  it("json", () => {
+    const s = scopes("json", '{"a": [1, true, "x\\n"]}');
+    expect(s).toContainEqual([
+      "a",
+      "meta.structure.dictionary.json string.json support.type.property-name.json",
+    ]);
+    expect(s).toContainEqual([
+      "1",
+      "meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.array.json constant.numeric.json",
+    ]);
+    expect(s).toContainEqual([
+      "\\n",
+      "meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.array.json string.quoted.double.json constant.character.escape.json",
+    ]);
+  });
+  it("css", () => {
+    const s = scopes(
+      "css",
+      "@media (max-width: 6px) {\n  .a:hover > b { color: red !important; }\n}\n",
+    );
+    expect(s).toContainEqual([
+      "max-width",
+      "meta.at-rule.media.header.css support.type.property-name.media.css",
+    ]);
+    expect(s).toContainEqual([
+      "a",
+      "meta.at-rule.media.body.css meta.selector.css entity.other.attribute-name.class.css",
+    ]);
+    expect(s).toContainEqual([
+      "hover",
+      "meta.at-rule.media.body.css meta.selector.css entity.other.attribute-name.pseudo-class.css",
+    ]);
+    expect(s).toContainEqual([
+      "color",
+      "meta.at-rule.media.body.css meta.property-list.css meta.property-name.css support.type.property-name.css",
+    ]);
+    expect(s).toContainEqual([
+      "red",
+      "meta.at-rule.media.body.css meta.property-list.css meta.property-value.css support.constant.color.w3c-standard-color-name.css",
+    ]);
+  });
+  it("yaml", () => {
+    const s = scopes("yaml", "key: plain value # c\nn: 1.5\nlist: [a, {b: c}]\nrun: |\n  echo\n");
+    expect(s).toContainEqual(["key", "string.unquoted.plain.out.yaml entity.name.tag.yaml"]);
+    expect(s).toContainEqual(["plain value", "string.unquoted.plain.out.yaml"]);
+    expect(s).toContainEqual(["1.5", "constant.numeric.float.yaml"]);
+    expect(s).toContainEqual([
+      "b",
+      "meta.flow-sequence.yaml meta.flow-mapping.yaml meta.flow-pair.key.yaml string.unquoted.plain.in.yaml entity.name.tag.yaml",
+    ]);
+    expect(s).toContainEqual(["  echo\n", "string.unquoted.block.yaml"]);
+  });
+  it("html, with its CSS and JavaScript", () => {
+    const s = scopes(
+      "html",
+      '<div class="a" onclick="go(1)"><style>p { color: red }</style><script>let x = 1;</script></div>',
+    );
+    expect(s).toContainEqual(["div", "meta.tag.structure.div.start.html entity.name.tag.html"]);
+    expect(s).toContainEqual([
+      "class",
+      "meta.tag.structure.div.start.html meta.attribute.class.html entity.other.attribute-name.html",
+    ]);
+    expect(s).toContainEqual([
+      "go",
+      "meta.tag.structure.div.start.html meta.attribute.event-handler.click.html meta.embedded.line.js string.quoted.double.html source.js meta.function-call.js entity.name.function.js",
+    ]);
+    expect(s).toContainEqual([
+      "color",
+      "meta.embedded.block.html source.css meta.property-list.css meta.property-name.css support.type.property-name.css",
+    ]);
+    expect(s).toContainEqual([
+      "let",
+      "meta.embedded.block.html source.js meta.var.expr.js storage.type.js",
+    ]);
+  });
+});
+
+/** Linear growth of `lang` on each case's unit repeated (see ./linear). */
+function growth(lang: string, cases: Record<string, string>) {
+  // the shared helper: CPU time, best of five, re-measured at 4x the size when over the limit
+  linear(
+    scopeTokenizerFor(lang)!,
+    Object.fromEntries(Object.entries(cases).map(([name, unit]) => [`${lang}: ${name}`, unit])),
+  );
+}
+
+describe("linear time", () => {
+  growth("json", { nesting: "[{", "long line": '{"a": [1, "b", null], ', unclosed: '"a\\' });
+  growth("css", {
+    nesting: "a{",
+    "long line": ".a:hover > b, #c[d=e] { color: red; margin: calc(1px + 2%) } ",
+    selectors: "span a;b} ",
+    functions: "x: min(f(",
+    "at-rules": "@media (a) { @supports (b) { ",
+  });
+  growth("yaml", {
+    nesting: "[{a: ",
+    "long line": "k: v w x # c ",
+    blanks: "a    ",
+    "block scalars": "a: |\n  b\n",
+  });
+  growth("markup", {
+    nesting: "<div><span>",
+    svg: "<svg><g><path d='x'>",
+    "unclosed tags": "<a b=c ",
+    attributes: 'x="1" y=2 onclick="f(1)" ',
+    comments: "<!-- - <!- --!> ",
+  });
+  growth("markdown", {
+    quotes: "> ",
+    "list nesting": "- a\n  ",
+    emphasis: "**a *b _c ",
+    brackets: "[a [b ",
+    "code spans": "`a ``b ```c ",
+    strikethrough: "~~a ~~~b ",
+    "angle brackets": "**x <a <http://b ",
+    links: "[a](b (c) ",
+    fences: "```js\nlet a = 1;\n",
+  });
+});

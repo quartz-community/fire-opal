@@ -1,0 +1,256 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "asmatmel",
+  "displayName": "AVR Assembly (Atmel)",
+  "scopeName": "source.asm.avr",
+  "comment": "Opal's own grammar for Microchip (Atmel) AVR assembly (MIT, Opal contributors): ; and C comments, labels, instructions of the AVR instruction set, assembler directives (.include, .def, .equ, .org, .db, .macro, …) and C preprocessor directives, registers (r0–r31, X/Y/Z and their halves), I/O register names (PORTx, DDRx, PINx, PDn, …), numbers (decimal, $/0x hex, 0b/% binary, 0 octal), strings and characters, built-in functions (LOW, HIGH, …), operators. Written from Microchip's AVR Assembler user guide (https://ww1.microchip.com/downloads/en/DeviceDoc/40001917A.pdf) and AVR Instruction Set Manual (https://ww1.microchip.com/downloads/en/DeviceDoc/AVR-InstructionSet-Manual-DS40002198.pdf) and Opal's Prism-based grammar (src/languages/asmatmel.ts).",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#label"
+    },
+    {
+      "include": "#directive"
+    },
+    {
+      "include": "#preprocessor"
+    },
+    {
+      "include": "#instruction"
+    },
+    {
+      "include": "#function"
+    },
+    {
+      "include": "#register"
+    },
+    {
+      "include": "#io-register"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#symbol"
+    },
+    {
+      "include": "#operator"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        {
+          "match": "(;).*$",
+          "name": "comment.line.semicolon.asmatmel",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.asmatmel"
+            }
+          }
+        },
+        {
+          "match": "(//).*$",
+          "name": "comment.line.double-slash.asmatmel",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.asmatmel"
+            }
+          }
+        },
+        {
+          "begin": "/\\*",
+          "end": "\\*/",
+          "captures": {
+            "0": {
+              "name": "punctuation.definition.comment.asmatmel"
+            }
+          },
+          "name": "comment.block.asmatmel"
+        }
+      ]
+    },
+    "string": {
+      "patterns": [
+        {
+          "match": "(\")((?:\\\\.|[^\"\\\\\\r\\n])*)(\")",
+          "name": "string.quoted.double.asmatmel",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.asmatmel"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "match": "\\\\.",
+                  "name": "constant.character.escape.asmatmel"
+                }
+              ]
+            },
+            "3": {
+              "name": "punctuation.definition.string.end.asmatmel"
+            }
+          }
+        },
+        {
+          "match": "(')((?:\\\\.|[^'\\\\\\r\\n])*)(')",
+          "name": "string.quoted.single.asmatmel",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.asmatmel"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "match": "\\\\.",
+                  "name": "constant.character.escape.asmatmel"
+                }
+              ]
+            },
+            "3": {
+              "name": "punctuation.definition.string.end.asmatmel"
+            }
+          }
+        },
+        {
+          "match": "(`)[^`\\r\\n]*(`)",
+          "name": "string.quoted.other.asmatmel",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.string.begin.asmatmel"
+            },
+            "2": {
+              "name": "punctuation.definition.string.end.asmatmel"
+            }
+          }
+        }
+      ]
+    },
+    "label": {
+      "match": "^[ \\t]*([A-Za-z_.][\\w.]*)(:)",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.label.asmatmel"
+        },
+        "2": {
+          "name": "punctuation.separator.label.asmatmel"
+        }
+      }
+    },
+    "directive": {
+      "match": "(?i)(\\.)(?:(INCLUDEPATH|NOOVERLAP|CSEGSIZE|ENDMACRO|INCLUDE|LISTMAC|MESSAGE|OVERLAP|WARNING|DEVICE|IFNDEF|NOLIST|PRAGMA|ENDIF|ERROR|IFDEF|MACRO|UNDEF|BYTE|CSEG|DSEG|ELIF|ELSE|ENDM|ESEG|EXIT|LIST|DEF|EQU|ORG|SET|DB|DD|DQ|DW|IF)|([A-Za-z_]\\w*))\\b(?:(?<=(?i:def|equ|set|macro))[ \\t]+([A-Za-z_]\\w*))?",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.directive.asmatmel"
+        },
+        "2": {
+          "name": "keyword.control.directive.asmatmel"
+        },
+        "3": {
+          "name": "keyword.control.directive.unknown.asmatmel"
+        },
+        "4": {
+          "name": "entity.name.constant.asmatmel"
+        }
+      }
+    },
+    "preprocessor": {
+      "match": "^[ \\t]*(#)[ \\t]*(include|message|warning|define|ifndef|pragma|endif|error|ifdef|undef|elif|else|if)\\b(?:[ \\t]+(<[^>\\r\\n]*>))?",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.directive.asmatmel"
+        },
+        "2": {
+          "name": "keyword.control.directive.asmatmel"
+        },
+        "3": {
+          "name": "string.quoted.other.lt-gt.include.asmatmel"
+        }
+      }
+    },
+    "instruction": {
+      "match": "(?i)\\b(?:EICALL|FMULSU|BREAK|EIJMP|FMULS|ICALL|MULSU|RCALL|SLEEP|ADIW|ANDI|BCLR|BRBC|BRBS|BRCC|BRCS|BREQ|BRGE|BRHC|BRHS|BRID|BRIE|BRLO|BRLT|BRMI|BRNE|BRPL|BRSH|BRTC|BRTS|BRVC|BRVS|BSET|CALL|CPSE|ELPM|FMUL|IJMP|MOVW|MULS|PUSH|RETI|RJMP|SBCI|SBIC|SBIS|SBIW|SBRC|SBRS|SUBI|SWAP|ADC|ADD|AND|ASR|BLD|BST|CBI|CBR|CLC|CLH|CLI|CLN|CLR|CLS|CLT|CLV|CLZ|COM|CPC|CPI|DEC|DES|EOR|INC|JMP|LAC|LAS|LAT|LDD|LDI|LDS|LPM|LSL|LSR|MOV|MUL|NEG|NOP|ORI|OUT|POP|RET|ROL|ROR|SBC|SBI|SBR|SEC|SEH|SEI|SEN|SER|SES|SET|SEV|SEZ|SPM|STD|STS|SUB|TST|WDR|XCH|CP|IN|LD|OR|ST)\\b",
+      "name": "keyword.other.instruction.asmatmel"
+    },
+    "function": {
+      "match": "(?i)\\b(?:DEFINED|STRLEN|BYTE2|BYTE3|BYTE4|EXP2|FRAC|HIGH|HWRD|LOG2|LWRD|PAGE|ABS|INT|LOW|Q15|Q7)(?=\\s*\\()",
+      "name": "support.function.asmatmel"
+    },
+    "register": {
+      "patterns": [
+        {
+          "match": "(?i)\\br(?:[12]?\\d|3[01])\\b",
+          "name": "variable.language.register.asmatmel"
+        },
+        {
+          "match": "(?i)\\b(?:[XYZ][HL]?|SREG|SPH|SPL|RAMPX|RAMPY|RAMPZ|RAMPD|EIND)\\b",
+          "name": "variable.language.register.asmatmel"
+        },
+        {
+          "match": "\\b[acznvshtixy]\\b",
+          "name": "variable.language.register.flag.asmatmel"
+        }
+      ]
+    },
+    "io-register": {
+      "match": "\\b(?:PORT[A-Z]\\d?|DDR[A-Z]|PIN[A-Z]|DD[A-Z]\\d{1,2}|P[A-Z]\\d{1,2}|PIN[A-Z]\\d{1,2})\\b",
+      "name": "support.constant.io-register.asmatmel"
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "(?i)#?(?:\\$|0x)[\\da-f]+\\b",
+          "name": "constant.numeric.hex.asmatmel"
+        },
+        {
+          "match": "(?i)#?(?:%|0b)[01]+\\b",
+          "name": "constant.numeric.binary.asmatmel"
+        },
+        {
+          "match": "#?\\b\\d+\\b",
+          "name": "constant.numeric.decimal.asmatmel"
+        }
+      ]
+    },
+    "operator": {
+      "match": ">>=?|<<=?|&&|\\|\\||[-+*/%^&|!=<>?~]=?",
+      "name": "keyword.operator.asmatmel"
+    },
+    "symbol": {
+      "patterns": [
+        {
+          "match": "@\\d+\\b",
+          "name": "variable.parameter.macro.asmatmel"
+        },
+        {
+          "match": "\\b[A-Z_][A-Z0-9_]{2,}\\b",
+          "name": "variable.other.constant.asmatmel"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.asmatmel"
+        },
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.asmatmel"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.section.brackets.asmatmel"
+        }
+      ]
+    }
+  }
+}

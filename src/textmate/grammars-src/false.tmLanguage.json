@@ -1,0 +1,128 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "false",
+  "displayName": "FALSE",
+  "scopeName": "source.false",
+  "comment": "Opal's own grammar for FALSE, Wouter van Oortmerssen's stack language (MIT, Opal contributors): { } comments, \"…\" strings (printed), 'c character codes, numbers, n` assembler codes, variables a–z, [ ] lambdas, and the operators by role: stack ($ % \\ @ ø), arithmetic (+ - * / _), comparison (= >), logic (& | ~), store and fetch (: ;), control (! ? #), I/O (. , ^ ß), and the non-standard extensions ( ) < B D O ®. Written from the FALSE language reference (https://strlen.com/false-language/, https://strlen.com/files/lang/false/false.txt) and Opal's Prism-based grammar (src/languages/false.ts).",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#char"
+    },
+    {
+      "include": "#assembler"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#operator"
+    },
+    {
+      "include": "#lambda"
+    },
+    {
+      "include": "#variable"
+    },
+    {
+      "include": "#nonstandard"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "begin": "\\{",
+      "end": "\\}",
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.comment.false"
+        }
+      },
+      "name": "comment.block.false"
+    },
+    "string": {
+      "begin": "\"",
+      "end": "\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.false"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.false"
+        }
+      },
+      "name": "string.quoted.double.false"
+    },
+    "char": {
+      "match": "(')(?:\\r\\n?|[\\s\\S])",
+      "name": "constant.character.false",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.character.false"
+        }
+      }
+    },
+    "assembler": {
+      "match": "\\d+`",
+      "name": "constant.numeric.assembler.false"
+    },
+    "number": {
+      "match": "\\d+",
+      "name": "constant.numeric.false"
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "[$%\\\\@ø]",
+          "name": "keyword.operator.stack.false"
+        },
+        {
+          "match": "[-+*/_]",
+          "name": "keyword.operator.arithmetic.false"
+        },
+        {
+          "match": "[=>]",
+          "name": "keyword.operator.comparison.false"
+        },
+        {
+          "match": "[&|~]",
+          "name": "keyword.operator.logical.false"
+        },
+        {
+          "match": "[:;]",
+          "name": "keyword.operator.assignment.false"
+        },
+        {
+          "match": "[!?#]",
+          "name": "keyword.control.false"
+        },
+        {
+          "match": "[.,^ß]",
+          "name": "support.function.io.false"
+        },
+        {
+          "match": "[`']",
+          "name": "keyword.operator.false"
+        }
+      ]
+    },
+    "lambda": {
+      "match": "[\\[\\]]",
+      "name": "punctuation.section.lambda.false"
+    },
+    "variable": {
+      "match": "[a-z]",
+      "name": "variable.other.false"
+    },
+    "nonstandard": {
+      "match": "[()<BDO®]",
+      "name": "keyword.other.nonstandard.false"
+    }
+  }
+}

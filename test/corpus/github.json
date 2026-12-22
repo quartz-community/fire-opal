@@ -46497,11 +46497,6 @@
       ]
     },
     {
-      "repo": "ripienaar/free-for-dev",
-      "sha": "4647479d54c89eddb615bfbb56d1a82347e9fe77",
-      "paths": ["index.html"]
-    },
-    {
       "repo": "cathrynlavery/diagram-design",
       "sha": "f2013f5efdaedc65706aaf4fecedce7687c1223e",
       "paths": [
@@ -46515,17 +46510,6 @@
         "skills/diagram-design/assets/example-ridgeline-dark.html",
         "skills/diagram-design/assets/example-slopegraph-full.html",
         "skills/diagram-design/assets/example-tree-block-decomposition.html"
-      ]
-    },
-    {
-      "repo": "eternity4719/HowToLiveBetter",
-      "sha": "2e42ee1ff7cc41a76794dea07e78f6efb6226cc4",
-      "paths": [
-        "index.html",
-        "selfcheck.html",
-        "tools/ad-mcyyy-side.html",
-        "tools/ad-mcyyy.html",
-        "tools/og.html"
       ]
     },
     {
@@ -46556,57 +46540,6 @@
         "react-rust-postgres/frontend/public/index.html",
         "vuejs/vuejs/index.html",
         "wasmedge-mysql-nginx/frontend/index.html"
-      ]
-    },
-    {
-      "repo": "QSCTech/zju-icicles",
-      "sha": "ed653c62efb2f8e2803ba30103b73131fd88628b",
-      "paths": [
-        "Database and Software Techonolgy/Database/course notes.html",
-        "大计基A_23.1.6/计算机技术基础/题库/大计基题库/模拟题/模拟题1/模拟题1单选_files/stuheadtop.htm",
-        "大计基A_23.1.6/计算机技术基础/题库/大计基题库/模拟题/模拟题1/模拟题1选择性填空.htm",
-        "大计基A_23.1.6/计算机技术基础/题库/大计基题库/模拟题/模拟题2/模拟题2单选.htm",
-        "大计基A_23.1.6/计算机技术基础/题库/大计基题库/模拟题/模拟题2/模拟题2连线.htm",
-        "大计基A_23.1.6/计算机技术基础/题库/大计基题库/模拟题/模拟题3/模拟题3判断.htm",
-        "大计基A_23.1.6/计算机技术基础/题库/大计基题库/模拟题/模拟题3/模拟题3填空.htm",
-        "大计基A_23.1.6/计算机技术基础/题库/大计基题库/模拟题/模拟题3/模拟题3选择性填空.htm",
-        "汇编与接口/首山雄(x86)/实验资料/接口实验/参考代码/实验九/EX9/device_usage_statistics.html",
-        "汇编与接口/首山雄(x86)/实验资料/接口实验/参考代码/实验六/EX6/ex6_summary.html"
-      ]
-    },
-    {
-      "repo": "ToolJet/ToolJet",
-      "sha": "d661f5eac75b7dfae2c3c559fbe90b03c6b60bdc",
-      "paths": [
-        "check-pull-error.html",
-        "frontend/assets/custom-components/shell.html",
-        "frontend/assets/libs/pyodide-0.23.2/console.html",
-        "frontend/assets/libs/pyodide-0.23.2/module_test.html",
-        "frontend/assets/libs/pyodide-0.23.2/test.html",
-        "frontend/src/AppBuilder/Widgets/CustomComponent/iframe.html",
-        "packs/shadcn/demo/index.html",
-        "server/src/assets/email-templates/comment-mention.html"
-      ]
-    },
-    {
-      "repo": "fengdu78/Coursera-ML-AndrewNg-Notes",
-      "sha": "46f765895369212bd4d83c82d4afb51de3dd886c",
-      "paths": ["README.html", "index.html", "week10.html", "week6.html"]
-    },
-    {
-      "repo": "PKUanonym/REKCARC-TSC-UHT",
-      "sha": "a2183887ae7e634adcb67fbaeb466d18cdb2a24e",
-      "paths": [
-        "大一小学期/Week_2-Socket/exam/2016/index.html",
-        "大一小学期/Week_3-Python/exam/2017/1/qtnetwork/qnetworkdiskcache-members.html",
-        "大一小学期/Week_3-Python/exam/2017/1/qtnetwork/qtnetwork-download-main-cpp.html",
-        "大一小学期/Week_3-Python/exam/2017/1/qtnetwork/qtnetwork-network-chat-server-h.html",
-        "大一小学期/Week_3-Python/exam/2017/1/qtscript/qscriptcontextinfo-members.html",
-        "大一小学期/Week_3-Python/exam/2017/1/qtscript/qtscript-script-defaultprototypes-prototypes-cpp.html",
-        "大一小学期/Week_3-Python/exam/2017/1/qtsql/qtsql-drilldown-drilldown-qrc.html",
-        "大一小学期/Week_3-Python/exam/2017/1/qtwebsockets/qmaskgenerator.html",
-        "大一小学期/Week_3-Python/exam/2017/1/qtxml/qdomcharacterdata-members.html",
-        "大一小学期/Week_3-Python/exam/2017/1/qtxml/qxmlattributes.html"
       ]
     },
     {
@@ -46654,22 +46587,6 @@
   ],
   "css": [
     {
-      "repo": "animate-css/animate.css",
-      "sha": "3f8ab233dbbd9d2fe577528d2296382954be3d1a",
-      "paths": [
-        "animate.compat.css",
-        "source/attention_seekers/headShake.css",
-        "source/attention_seekers/wobble.css",
-        "source/bouncing_entrances/bounceInDown.css",
-        "source/fading_entrances/fadeInBottomLeft.css",
-        "source/fading_entrances/fadeInUp.css",
-        "source/fading_exits/fadeOutRightBig.css",
-        "source/lightspeed/lightSpeedInLeft.css",
-        "source/rotating_exits/rotateOutDownLeft.css",
-        "source/sliding_exits/slideOutRight.css"
-      ]
-    },
-    {
       "repo": "Nutlope/hallmark",
       "sha": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
       "paths": [
@@ -46707,11 +46624,6 @@
       ]
     },
     {
-      "repo": "isocpp/CppCoreGuidelines",
-      "sha": "5baf9fe252d034e8363217efc6e12c2215f2a442",
-      "paths": ["public/css/custom.css", "public/css/hyde.css", "public/css/poole.css"]
-    },
-    {
       "repo": "bradtraversy/50projects50days",
       "sha": "c92b0bc3a87fc95d44b89552b7b6a2eeb36ca481",
       "paths": [
@@ -46726,48 +46638,6 @@
         "random-image-generator/style.css",
         "split-landing-page/style.css"
       ]
-    },
-    {
-      "repo": "hehonghui/awesome-english-ebooks",
-      "sha": "18a3dc926f320ac8025c9f456a0359e6d357697c",
-      "paths": ["calibre_img.css"]
-    },
-    {
-      "repo": "FreeCodeCampChina/freecodecamp.cn",
-      "sha": "b09a3a0dec1fa0b0620601a705ff2e9b97564f97",
-      "paths": [
-        "client/less/lib/font-awesome-4.3.0/css/font-awesome.css",
-        "client/less/lib/font-awesome-4.3.0/css/font-awesome.min.css",
-        "client/less/lib/ionicons/ionicons.min.css",
-        "public/css/Vimeo.css",
-        "public/css/lato.css",
-        "public/css/ubuntu.css",
-        "server/views/resources/test.css"
-      ]
-    },
-    {
-      "repo": "houshanren/hangzhou_house_knowledge",
-      "sha": "4d078b02541d01545632f1606e87602eeddb32d3",
-      "paths": ["styles/site.css"]
-    },
-    {
-      "repo": "zhishile/codex-auth-helper",
-      "sha": "6325382a90c57bd48f7c5cd657de079ae36c7c55",
-      "paths": [
-        "extension/popup/popup.css",
-        "landing-page/style-green.css",
-        "landing-page/style.css"
-      ]
-    },
-    {
-      "repo": "adobe-fonts/source-code-pro",
-      "sha": "803b7e23ec97ae58b6232ea76519a76d428ba268",
-      "paths": ["source-code-pro.css", "source-code-variable.css"]
-    },
-    {
-      "repo": "uvdesk/community-skeleton",
-      "sha": "df893adaf7bd478af66f1d335af2dca8e26e7a31",
-      "paths": ["public/css/reset.css", "public/css/wizard.css"]
     },
     {
       "repo": "dhg/Skeleton",
@@ -46799,74 +46669,9 @@
       "paths": ["1.css"]
     },
     {
-      "repo": "indico/indico-checkin",
-      "sha": "911fe869689444cd49625ffbb038d57387c62ac5",
-      "paths": ["www/css/bootstrap.css", "www/css/index.css", "www/css/spin.css"]
-    },
-    {
       "repo": "Kalabasa/portabl.ink",
       "sha": "d7594615f5d48e0803ee58bc831cae69b6d5cea9",
       "paths": ["v.css"]
-    },
-    {
-      "repo": "Shanisoni/the_deep_green-e-Solutions",
-      "sha": "11f07ee333b3cc06797bee73c656afd9de87082f",
-      "paths": ["a.css"]
-    },
-    {
-      "repo": "preseed/IGNORE---startups",
-      "sha": "cb9954abb973cb772dcf15a99aef78a33fd4475e",
-      "paths": [
-        "hoppar/css/bootstrap.css",
-        "hoppar/css/bootstrap.min.css",
-        "hoppar/css/main.css",
-        "hoppar/css/reset.css",
-        "hoppar/css/style.css",
-        "paper-collapse.min.css",
-        "s.css",
-        "sm.css"
-      ]
-    },
-    {
-      "repo": "arpitbbhayani/experiments_with_html_css",
-      "sha": "619bce787cb6803f253ffbcea74fc47247733e16",
-      "paths": ["1.css", "2.css", "3.css", "4.css", "5.css", "default.css", "master.css"]
-    },
-    {
-      "repo": "Srutiverma123/GAMINATOR-MISCRITS-using-UNITY-2D-3D",
-      "sha": "24eebc86639c04be47ec55015aa9bd07e7dfe5d3",
-      "paths": [
-        "Miscrits/TemplateData/style.css",
-        "RuleBook/TemplateData/style.css",
-        "dd.css",
-        "dd1.css",
-        "home.css",
-        "home1.css",
-        "j.css",
-        "mycss.css",
-        "mystyle.css",
-        "n.css"
-      ]
-    },
-    {
-      "repo": "anonoz/takeurtime",
-      "sha": "90376bef60c0fd10f52497279a8ba1cd9c1fd760",
-      "paths": ["c.css"]
-    },
-    {
-      "repo": "Sheraff/alfred-workflow-mockup",
-      "sha": "186ac80553c7331a8adb1414f6821e7726a17354",
-      "paths": ["s.css"]
-    },
-    {
-      "repo": "AtsushiM/Facebook-WallSearch",
-      "sha": "32584224385ff9ab09e2de875270ee1b8dafab68",
-      "paths": ["m.css", "mobile.css", "t.css", "w.css", "wall.css"]
-    },
-    {
-      "repo": "KazanExpress/small-flexgrid",
-      "sha": "7b2891cdaa2eaee90db7e162c844354ad1c707fc",
-      "paths": [".css", "min.css", "prefixed.css", "prefixed.min.css"]
     },
     {
       "repo": "j5v/xetune",
@@ -46874,97 +46679,12 @@
       "paths": ["1.css"]
     },
     {
-      "repo": "GDSSecurity/mimegusta",
-      "sha": "cdd528a2f369205f6d5d6d80aed94476236331b7",
-      "paths": ["a.css"]
-    },
-    {
-      "repo": "kifle23/starter-microverse",
-      "sha": "3c8d0b5e3143bc3c3e0799bb10ba543df4590dcf",
-      "paths": ["A.css"]
-    },
-    {
-      "repo": "RimoChan/unvqlo",
-      "sha": "d4c0a4e5acdc0bce8df074f52005da75d1685786",
-      "paths": ["1.css"]
-    },
-    {
-      "repo": "gaiius/aplikasi-surat-undang-dengan-php-mysql-gratis",
-      "sha": "d6eb03d862356fbf70adafdeefc4a2add2191fc5",
-      "paths": ["bootstrap.min.css", "t.css"]
-    },
-    {
-      "repo": "qiraxyz/Hospital-Web-Template",
-      "sha": "467c048cefde0a6b26d819c8a891f289d4027810",
-      "paths": ["news.css", "s.css", "style.css"]
-    },
-    {
       "repo": "mgsloan/css-overlap",
       "sha": "f75a4a182d6e21cda6cd8e34b81e19d726fba221",
       "paths": ["a.css", "b.css"]
-    },
-    {
-      "repo": "MdSagorMunshi/OPEN_SOURCE",
-      "sha": "2773023972d6bed1e659f4d63eb7c1456661d5a8",
-      "paths": [
-        "Prem.cpython-39.css",
-        "RESYAH16.css",
-        "Resyah161.css",
-        "Riski.css",
-        "prexe.css",
-        "prib1.css",
-        "run_enc.css"
-      ]
-    },
-    {
-      "repo": "metchegaray33/frameworkprogramacion",
-      "sha": "e57eed1f46937831140ca42ef6a0efe9959e29ed",
-      "paths": [
-        ".css",
-        "css/admRecursos.css",
-        "css/asociarNuevoRecurso.css",
-        "css/ayuda.css",
-        "css/contacto.css",
-        "css/imgVisualiarModal.css",
-        "css/index.css",
-        "css/jquery-ui.min.css",
-        "css/jquery-ui.structure.min.css",
-        "css/misCursos.css"
-      ]
-    },
-    {
-      "repo": "bmonreal/bmonreal.github.io",
-      "sha": "5b9cea9204d56091d99e99aeb311ff98b3d5a94e",
-      "paths": ["RealTime1987A/styles.css", "inspire.css", "main.css", "puzzle.css"]
-    },
-    {
-      "repo": "harrelfe/rflow",
-      "sha": "32c7889029215527564288d3474544c59e453cea",
-      "paths": ["h.css", "mermaidf.css"]
-    },
-    {
-      "repo": "joseph-allen/CSS-Brown-Bag",
-      "sha": "a3407289a10a476c4fbb823c3f266e21d0c3f73a",
-      "paths": ["1.css", "3.css"]
     }
   ],
   "json": [
-    {
-      "repo": "Fyrd/caniuse",
-      "sha": "096e0595f07d74a6f646c5ec6131e1cfa3e7df07",
-      "paths": [
-        "features-json/aac.json",
-        "features-json/css-cascade-layers.json",
-        "features-json/css-rebeccapurple.json",
-        "features-json/es6-module-dynamic-import.json",
-        "features-json/input-selection.json",
-        "features-json/path2d.json",
-        "features-json/text-decoration.json",
-        "features-json/xhr2.json",
-        "region-usage-json/GI.json",
-        "region-usage-json/NP.json"
-      ]
-    },
     {
       "repo": "mdn/browser-compat-data",
       "sha": "6b48d28d56f477bcf406bfed1079612775ab721c",
@@ -46979,22 +46699,6 @@
         "html/elements/model.json",
         "javascript/operators/assignment.json",
         "webassembly/instructions/floor.json"
-      ]
-    },
-    {
-      "repo": "libredirect/browser_extension",
-      "sha": "284f5c7118c40a88a1949eb100965c6ae8ae068a",
-      "paths": [
-        ".vscode/launch.json",
-        "src/_locales/bs/messages.json",
-        "src/_locales/eo/messages.json",
-        "src/_locales/fil/messages.json",
-        "src/_locales/hr/messages.json",
-        "src/_locales/ja/messages.json",
-        "src/_locales/nb_NO/messages.json",
-        "src/_locales/pt_BR/messages.json",
-        "src/_locales/sv/messages.json",
-        "src/_locales/vi/messages.json"
       ]
     },
     {
@@ -47043,22 +46747,6 @@
         "fixtures/robe/robin-300e-wash.json",
         "fixtures/stairville/mh-100.json",
         "plugins/qlcplus_4.12.2/plugin.json"
-      ]
-    },
-    {
-      "repo": "osmlab/editor-layer-index",
-      "sha": "9a5953617a17ac08a75837aea5c352e51ed07e53",
-      "paths": [
-        "package.json",
-        "sources/europe/be/SPW_OrthoPhoto2020.geojson",
-        "sources/europe/de/MetropoleRuhrLuftbilder(10cm).geojson",
-        "sources/europe/fr/Toulouse-Orthophotoplan2015.geojson",
-        "sources/europe/ie/os1ed_6inch_longford.geojson",
-        "sources/europe/pl/Geoportal2OrthophotomapHighQuality(aerialimage)_WMS.geojson",
-        "sources/north-america/ca/osmim-imagicode-LC80360072014245LGN00.geojson",
-        "sources/north-america/us/fl/Lee_Ortho_2023.geojson",
-        "sources/north-america/us/oh/Delaware_OH_2022.geojson",
-        "sources/oceania/au/nsw/NSW_SS_Floods_Nov_2021_Condobolin_Flood_2021_11_13cm_P3.geojson"
       ]
     },
     {
@@ -47121,22 +46809,6 @@
       ]
     },
     {
-      "repo": "didoesdigital/steno-dictionaries",
-      "sha": "67266c9f36798376962ad5075ca9d5f4f0716b15",
-      "paths": [
-        "dictionaries/abbreviations.json",
-        "dictionaries/condensed-strokes-fingerspelled.json",
-        "dictionaries/data-viz.json",
-        "dictionaries/dict-en-AU-with-extra-stroke.json",
-        "dictionaries/git.json",
-        "dictionaries/markdown.json",
-        "dictionaries/numbers.json",
-        "dictionaries/punctuation-unspaced.json",
-        "dictionaries/ruby.json",
-        "dictionaries/symbols-currency.json"
-      ]
-    },
-    {
       "repo": "Blockception/Minecraft-bedrock-json-schemas",
       "sha": "4dda46902dea6c2c3fe35b861d4cd48d9bb47e11",
       "paths": [
@@ -47150,17 +46822,6 @@
         "source/resource/textures/ui_texture_definition.json",
         "source/resource/ui/elements/properties/render_game_behind.json",
         "test/files/correct/data_bp/feature_rules/scatter_feature_placement.json"
-      ]
-    },
-    {
-      "repo": "timurkanaz/Russia_geojson_OSM",
-      "sha": "5af46d6dab9a502713611846892e4185f157dab7",
-      "paths": [
-        "GeoJson's/Cities/Казань_Kazan.geojson",
-        "GeoJson's/Cities/Севастополь_Sevastopol.geojson",
-        "GeoJson's/Regions/SKFO/Республика Ингушетия_Ingushetia Republic.geojson",
-        "GeoJson's/Regions/SKFO/Республика Северная Осетия-Алания_North Osetia Republic.geojson",
-        "GeoJson's/Regions/YUFO/Республика Адыгея (Адыгея)_Adygea Republic.geojson"
       ]
     }
   ],
@@ -47362,6 +47023,221 @@
       "repo": "cahyadsn/daerah",
       "sha": "ec3e892a5d6eecb79d6014e549cc7981261c61dd",
       "paths": ["db_wilayah_to_db_daerah.sql"]
+    }
+  ],
+  "r": [
+    {
+      "repo": "tidyverse/dplyr",
+      "sha": "819c99f7284b3a413b391c60bea49ae7bfb8bafc",
+      "paths": [
+        "R/utils-tidy-eval.R",
+        "R/tbl.R",
+        "R/if-else.R",
+        "R/select.R",
+        "R/lead-lag.R",
+        "R/progress.R",
+        "R/group-map.R",
+        "R/group-by.R",
+        "R/filter.R"
+      ]
+    },
+    {
+      "repo": "r-lib/rlang",
+      "sha": "b4a2a057ea67613cc13cdbaed9eb0c421400e96a",
+      "paths": [
+        "R/dots-info.R",
+        "R/type-check-number.R",
+        "R/parse.R",
+        "R/formula.R",
+        "R/attr.R",
+        "R/session.R",
+        "R/cnd.R",
+        "R/env.R"
+      ]
+    },
+    {
+      "repo": "tidyverse/ggplot2",
+      "sha": "58993d85fff07dcd5683647cf1575ab4b0ceb6f4",
+      "paths": [
+        "R/backports.R",
+        "R/geom-pointrange.R",
+        "R/stat-function.R",
+        "R/annotation-raster.R",
+        "R/geom-function.R",
+        "R/scale-alpha.R",
+        "R/layer-sf.R",
+        "R/stat-summary-2d.R",
+        "R/stat-ellipse.R",
+        "R/geom-segment.R"
+      ]
+    },
+    {
+      "repo": "r-lib/testthat",
+      "sha": "8c88dba2a89883c29509278c277057cdad2a50c8",
+      "paths": [
+        "R/expect-silent.R",
+        "R/snapshot-reporter-parallel.R",
+        "R/srcrefs.R",
+        "R/reporter-slow.R",
+        "R/expect-no-condition.R",
+        "R/old-school.R",
+        "R/snapshot-manage.R",
+        "R/test-that.R"
+      ]
+    }
+  ],
+  "typescript": [
+    {
+      "repo": "colinhacks/zod",
+      "sha": "a68a1aee7b3b4c189bac19680dd6f0a1ac9e9e9f",
+      "paths": [
+        "packages/zod/src/v4/classic/compat.ts",
+        "packages/zod/src/v4/classic/deep-partial.ts",
+        "packages/zod/src/v4/classic/errors.ts",
+        "packages/zod/src/v4/classic/parse.ts",
+        "packages/zod/src/v4/core/core.ts",
+        "packages/zod/src/v4/core/errors.ts",
+        "packages/zod/src/v4/core/parse.ts",
+        "packages/zod/src/v4/core/registries.ts",
+        "packages/zod/src/v4/core/standard-schema.ts",
+        "packages/zod/src/v4/core/json-schema.ts",
+        "packages/zod/src/v4/core/memoizer.ts"
+      ]
+    },
+    {
+      "repo": "nestjs/nest",
+      "sha": "4e115d6fcd8bf742a38488be06172f7efd478c3f",
+      "paths": [
+        "packages/common/decorators/core/controller.decorator.ts",
+        "packages/common/decorators/http/request-mapping.decorator.ts",
+        "packages/common/exceptions/http.exception.ts",
+        "packages/core/injector/container.ts",
+        "packages/core/injector/instance-loader.ts",
+        "packages/core/injector/instance-wrapper.ts",
+        "packages/core/injector/module-ref.ts",
+        "packages/core/injector/module.ts",
+        "packages/core/router/legacy-route-converter.ts"
+      ]
+    },
+    {
+      "repo": "pmndrs/zustand",
+      "sha": "e76346b36c1e29e4de747996748fda3b22cda6d9",
+      "paths": [
+        "src/middleware/devtools.ts",
+        "src/middleware/immer.ts",
+        "src/middleware/persist.ts",
+        "src/middleware/redux.ts",
+        "src/middleware/subscribeWithSelector.ts",
+        "src/react.ts",
+        "src/traditional.ts",
+        "src/vanilla.ts",
+        "src/vanilla/shallow.ts"
+      ]
+    }
+  ],
+  "tsx": [
+    {
+      "repo": "shadcn-ui/ui",
+      "sha": "b37b8de86abf8da35698ac8a0249118959330ed6",
+      "paths": [
+        "apps/v4/registry/new-york-v4/ui/alert-dialog.tsx",
+        "apps/v4/registry/new-york-v4/ui/avatar.tsx",
+        "apps/v4/registry/new-york-v4/ui/calendar.tsx",
+        "apps/v4/registry/new-york-v4/ui/carousel.tsx",
+        "apps/v4/registry/new-york-v4/ui/chart.tsx",
+        "apps/v4/registry/new-york-v4/ui/combobox.tsx",
+        "apps/v4/registry/new-york-v4/ui/command.tsx",
+        "apps/v4/registry/new-york-v4/ui/context-menu.tsx",
+        "apps/v4/registry/new-york-v4/ui/dialog.tsx",
+        "apps/v4/registry/new-york-v4/ui/drawer.tsx",
+        "apps/v4/registry/new-york-v4/ui/dropdown-menu.tsx",
+        "apps/v4/registry/new-york-v4/ui/field.tsx",
+        "apps/v4/registry/new-york-v4/ui/form.tsx",
+        "apps/v4/registry/new-york-v4/ui/input-group.tsx",
+        "apps/v4/registry/new-york-v4/ui/item.tsx",
+        "apps/v4/registry/new-york-v4/ui/menubar.tsx",
+        "apps/v4/registry/new-york-v4/ui/navigation-menu.tsx",
+        "apps/v4/registry/new-york-v4/ui/pagination.tsx",
+        "apps/v4/registry/new-york-v4/ui/select.tsx",
+        "apps/v4/registry/new-york-v4/ui/sheet.tsx",
+        "apps/v4/registry/new-york-v4/ui/sidebar.tsx",
+        "apps/v4/registry/new-york-v4/ui/tabs.tsx"
+      ]
+    },
+    {
+      "repo": "excalidraw/excalidraw",
+      "sha": "9743fa54f920249a594305c9306e8204b6dbeaf7",
+      "paths": [
+        "packages/excalidraw/components/ContextMenu.tsx",
+        "packages/excalidraw/components/CursorHint.tsx",
+        "packages/excalidraw/components/DefaultSidebar.tsx",
+        "packages/excalidraw/components/Dialog.tsx",
+        "packages/excalidraw/components/ElementLinkDialog.tsx",
+        "packages/excalidraw/components/EyeDropper.tsx",
+        "packages/excalidraw/components/FileDropOverlay.tsx",
+        "packages/excalidraw/components/FilledButton.tsx",
+        "packages/excalidraw/components/HelpDialog.tsx",
+        "packages/excalidraw/components/HintViewer.tsx",
+        "packages/excalidraw/components/IconButton.tsx",
+        "packages/excalidraw/components/IconPicker.tsx",
+        "packages/excalidraw/components/ImageExportDialog.tsx",
+        "packages/excalidraw/components/JSONExportDialog.tsx",
+        "packages/excalidraw/components/LibraryMenu.tsx",
+        "packages/excalidraw/components/LibraryMenuHeaderContent.tsx",
+        "packages/excalidraw/components/LibraryMenuItems.tsx",
+        "packages/excalidraw/components/LibraryUnit.tsx",
+        "packages/excalidraw/components/MobileMenu.tsx",
+        "packages/excalidraw/components/MobileToolbar.tsx"
+      ]
+    }
+  ],
+  "jsx": [
+    {
+      "repo": "facebook/react",
+      "sha": "b8346a23d1f3d2d9343c87efcae3bd9421cd3047",
+      "paths": [
+        "fixtures/art/VectorWidget.js",
+        "fixtures/concurrent/time-slicing/src/Charts.js",
+        "fixtures/concurrent/time-slicing/src/Clock.js",
+        "fixtures/concurrent/time-slicing/src/index.js",
+        "fixtures/dom/src/components/Header.js",
+        "fixtures/dom/src/components/TestCase.js",
+        "fixtures/dom/src/components/fixtures/error-handling/index.js",
+        "fixtures/dom/src/components/fixtures/form-actions/index.js",
+        "fixtures/dom/src/components/fixtures/fragment-refs/EventDispatchCase.js",
+        "fixtures/dom/src/components/fixtures/fragment-refs/ScrollIntoViewCase.js",
+        "fixtures/dom/src/components/fixtures/home.js",
+        "fixtures/dom/src/components/fixtures/number-inputs/index.js",
+        "fixtures/dom/src/components/fixtures/selects/index.js",
+        "fixtures/dom/src/components/fixtures/suspense/index.js",
+        "fixtures/dom/src/components/fixtures/text-inputs/index.js",
+        "fixtures/fiber-debugger/src/App.js",
+        "fixtures/fiber-debugger/src/Fibers.js",
+        "fixtures/fizz/src/BigComponent.js"
+      ]
+    },
+    {
+      "repo": "mui/material-ui",
+      "sha": "6d0b8d0f2f8817fb6f02bb69c76dd8ade017357c",
+      "paths": [
+        "docs/data/material/getting-started/templates/blog/components/AppAppBar.js",
+        "docs/data/material/getting-started/templates/blog/components/Footer.js",
+        "docs/data/material/getting-started/templates/blog/components/Latest.js",
+        "docs/data/material/getting-started/templates/checkout/components/AddressForm.js",
+        "docs/data/material/getting-started/templates/checkout/components/PaymentForm.js",
+        "docs/data/material/getting-started/templates/checkout/components/Review.js",
+        "docs/data/material/getting-started/templates/dashboard/components/ChartUserByCountry.js",
+        "docs/data/material/getting-started/templates/dashboard/components/CustomizedTreeView.js",
+        "docs/data/material/getting-started/templates/dashboard/components/MainGrid.js",
+        "docs/data/material/getting-started/templates/dashboard/components/SelectContent.js",
+        "docs/data/material/getting-started/templates/dashboard/components/SessionsChart.js",
+        "docs/data/material/getting-started/templates/dashboard/components/StatCard.js",
+        "docs/data/material/getting-started/templates/marketing-page/components/FAQ.js",
+        "docs/data/material/getting-started/templates/marketing-page/components/Features.js",
+        "docs/data/material/getting-started/templates/marketing-page/components/Hero.js",
+        "docs/data/material/getting-started/templates/marketing-page/components/Pricing.js",
+        "docs/data/material/getting-started/templates/marketing-page/components/Testimonials.js"
+      ]
     }
   ]
 }

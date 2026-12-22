@@ -1,0 +1,6 @@
+/* hotels in France */
+SELECT h.name, h.city, ARRAY_LENGTH(h.reviews) AS reviews
+FROM `travel-sample` AS h
+WHERE h.type = "hotel" AND h.country = 'France'
+ORDER BY reviews DESC
+LIMIT 5;

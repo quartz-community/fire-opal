@@ -1,0 +1,23 @@
+<#@ template debug="false" hostspecific="true" language="VB" #>
+<#@ assembly name="System.Core" #>
+<#@ import namespace="System.Linq" #>
+<#@ output extension=".vb" #>
+' Generated code: do not edit.
+Namespace Generated
+<#
+    Dim names As String() = {"Customer", "Order", "Product"}
+    For Each name As String In names ' one class per name
+#>
+    Public Partial Class <#= name #>
+        Public Property Id As Integer
+        Public Property Created As Date = #1/1/2026#
+    End Class
+<#
+    Next
+#>
+End Namespace
+<#+
+    Private Function Plural(ByVal word As String) As String
+        Return word & "s"
+    End Function
+#>

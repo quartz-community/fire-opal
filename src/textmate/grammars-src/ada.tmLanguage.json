@@ -1,0 +1,935 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "ada",
+  "scopeName": "source.ada",
+  "comment": "Opal's own Ada grammar (MIT, Opal contributors), written from the Ada 2022 Reference Manual (http://www.ada-auth.org/standards/22rm/html/RM-TOC.html: 2.3 identifiers, 2.4 numeric literals, 2.5 character literals, 2.6 string literals, 2.7 comments, 2.8 pragmas, 2.9 reserved words, 4.1.4 attributes, 6.1 subprogram declarations, 13.1.1 aspect specifications) and Opal's Prism-based grammar (src/languages/ada.ts). Case-insensitive.",
+  "fileTypes": ["adb", "ads", "ada"],
+  "patterns": [
+    {
+      "include": "#statements"
+    }
+  ],
+  "repository": {
+    "statements": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#character"
+        },
+        {
+          "include": "#context-clause"
+        },
+        {
+          "include": "#use-clause"
+        },
+        {
+          "include": "#pragma"
+        },
+        {
+          "include": "#instantiation"
+        },
+        {
+          "include": "#subprogram"
+        },
+        {
+          "include": "#package"
+        },
+        {
+          "include": "#task-protected"
+        },
+        {
+          "include": "#type-declaration"
+        },
+        {
+          "include": "#end"
+        },
+        {
+          "include": "#label"
+        },
+        {
+          "include": "#block-name"
+        },
+        {
+          "include": "#exit-goto"
+        },
+        {
+          "include": "#raise"
+        },
+        {
+          "include": "#aspect"
+        },
+        {
+          "include": "#object-declaration"
+        },
+        {
+          "include": "#call-statement"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "expression": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#character"
+        },
+        {
+          "include": "#attribute"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#type-mark"
+        },
+        {
+          "include": "#range-type"
+        },
+        {
+          "include": "#keywords"
+        },
+        {
+          "include": "#call"
+        },
+        {
+          "include": "#parens"
+        },
+        {
+          "include": "#brackets"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "comment": {
+      "match": "(--).*$",
+      "name": "comment.line.double-dash.ada",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.ada"
+        }
+      }
+    },
+    "string": {
+      "begin": "\"",
+      "end": "\"(?!\")|$",
+      "name": "string.quoted.double.ada",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.ada"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.ada"
+        }
+      },
+      "patterns": [
+        {
+          "match": "\"\"",
+          "name": "constant.character.escape.ada"
+        }
+      ]
+    },
+    "character": {
+      "match": "(?<![\\w)\\]])(')[^\\n](')",
+      "name": "string.quoted.single.ada",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.string.begin.ada"
+        },
+        "2": {
+          "name": "punctuation.definition.string.end.ada"
+        }
+      }
+    },
+    "attribute": {
+      "patterns": [
+        {
+          "match": "(?<=[\\w)\\]])(')([^\\W\\d_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.attribute.ada"
+            },
+            "2": {
+              "name": "entity.other.attribute-name.ada"
+            }
+          }
+        },
+        {
+          "match": "(?<=[\\w)\\]])'(?=\\s*[(\\[])",
+          "name": "punctuation.separator.qualified-expression.ada"
+        }
+      ]
+    },
+    "context-clause": {
+      "match": "(?i)^\\s*(?:(limited)\\s+)?(?:(private)\\s+)?(with)\\s+((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*(?:\\s*\\.\\s*[^\\W\\d_]\\w*)*(?:\\s*,\\s*(?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*(?:\\s*\\.\\s*[^\\W\\d_]\\w*)*)*)\\s*(;)",
+      "captures": {
+        "1": {
+          "name": "storage.modifier.ada"
+        },
+        "2": {
+          "name": "storage.modifier.ada"
+        },
+        "3": {
+          "name": "keyword.control.import.ada"
+        },
+        "4": {
+          "patterns": [
+            {
+              "include": "#namespace-names"
+            }
+          ]
+        },
+        "5": {
+          "name": "punctuation.terminator.ada"
+        }
+      }
+    },
+    "use-clause": {
+      "match": "(?i)\\b(use)\\s+(?:(all)\\s+)?(?:(type)\\s+)?((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*(?:\\s*\\.\\s*[^\\W\\d_]\\w*)*(?:\\s*,\\s*(?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*(?:\\s*\\.\\s*[^\\W\\d_]\\w*)*)*)\\s*(;)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.import.ada"
+        },
+        "2": {
+          "name": "keyword.other.ada"
+        },
+        "3": {
+          "name": "storage.type.ada"
+        },
+        "4": {
+          "patterns": [
+            {
+              "include": "#namespace-names"
+            }
+          ]
+        },
+        "5": {
+          "name": "punctuation.terminator.ada"
+        }
+      }
+    },
+    "namespace-names": {
+      "patterns": [
+        {
+          "match": "[^\\W\\d_]\\w*",
+          "name": "entity.name.namespace.ada"
+        },
+        {
+          "match": "\\.",
+          "name": "punctuation.accessor.ada"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.ada"
+        }
+      ]
+    },
+    "pragma": {
+      "match": "(?i)\\b(pragma)\\s+([^\\W\\d_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.pragma.ada"
+        },
+        "2": {
+          "name": "support.function.pragma.ada"
+        }
+      }
+    },
+    "subprogram": {
+      "begin": "(?i)\\b(?:(overriding|not\\s+overriding)\\s+)?(procedure|function|entry|accept)\\s+((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*(?:\\s*\\.\\s*[^\\W\\d_]\\w*)*|\"[^\"\\n]*\")",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.modifier.ada"
+        },
+        "2": {
+          "name": "storage.type.function.ada"
+        },
+        "3": {
+          "name": "entity.name.function.ada"
+        }
+      },
+      "end": "(?i)(?=\\b(?:is|renames|with|do)\\b|;)",
+      "name": "meta.function.ada",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#parameters"
+        },
+        {
+          "include": "#return-type"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "instantiation": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(procedure|function)\\s+((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*(?:\\s*\\.\\s*[^\\W\\d_]\\w*)*|\"[^\"\\n]*\")\\s+(is)\\s+(new)\\s+((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*(?:\\s*\\.\\s*[^\\W\\d_]\\w*)*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.function.ada"
+            },
+            "2": {
+              "name": "entity.name.function.ada"
+            },
+            "3": {
+              "name": "keyword.other.ada"
+            },
+            "4": {
+              "name": "keyword.other.ada"
+            },
+            "5": {
+              "patterns": [
+                {
+                  "match": "[^\\W\\d_]\\w*(?=\\s*\\.)",
+                  "name": "entity.name.namespace.ada"
+                },
+                {
+                  "match": "[^\\W\\d_]\\w*",
+                  "name": "entity.name.function.ada"
+                },
+                {
+                  "include": "#accessor"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "(?i)\\b(package)\\s+((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*(?:\\s*\\.\\s*[^\\W\\d_]\\w*)*)\\s+(is)\\s+(new)\\s+((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*(?:\\s*\\.\\s*[^\\W\\d_]\\w*)*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.package.ada"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#namespace-names"
+                }
+              ]
+            },
+            "3": {
+              "name": "keyword.other.ada"
+            },
+            "4": {
+              "name": "keyword.other.ada"
+            },
+            "5": {
+              "patterns": [
+                {
+                  "include": "#namespace-names"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "parameters": {
+      "begin": "\\(",
+      "end": "\\)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.parameters.begin.ada"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.parameters.end.ada"
+        }
+      },
+      "name": "meta.parameters.ada",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#parameter-declaration"
+        },
+        {
+          "match": ";",
+          "name": "punctuation.separator.parameter.ada"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "parameter-declaration": {
+      "match": "(?i)(?:^|(?<=[(;]))\\s*((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*(?:\\s*,\\s*(?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*)*)\\s*(:)(?!=)\\s*((?:(?:in|out|aliased|access|constant|all|protected|not\\s+null)\\s+)*)((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*(?:\\s*\\.\\s*[^\\W\\d_]\\w*)*(?:'(?:class|base))?)?",
+      "captures": {
+        "1": {
+          "patterns": [
+            {
+              "match": "[^\\W\\d_]\\w*",
+              "name": "variable.parameter.ada"
+            },
+            {
+              "match": ",",
+              "name": "punctuation.separator.ada"
+            }
+          ]
+        },
+        "2": {
+          "name": "punctuation.separator.colon.ada"
+        },
+        "3": {
+          "patterns": [
+            {
+              "include": "#modifiers"
+            }
+          ]
+        },
+        "4": {
+          "patterns": [
+            {
+              "include": "#type-name"
+            }
+          ]
+        }
+      }
+    },
+    "return-type": {
+      "match": "(?i)\\b(return)\\s+((?:(?:not\\s+null|access|constant|all)\\s+)*)((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*(?:\\s*\\.\\s*[^\\W\\d_]\\w*)*(?:'(?:class|base))?)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.ada"
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "#modifiers"
+            }
+          ]
+        },
+        "3": {
+          "patterns": [
+            {
+              "include": "#type-name"
+            }
+          ]
+        }
+      }
+    },
+    "modifiers": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(?:in|out|aliased|access|constant|all|protected|not|null)\\b",
+          "name": "storage.modifier.ada"
+        }
+      ]
+    },
+    "type-name": {
+      "patterns": [
+        {
+          "match": "(?i)(')(class|base)\\b",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.attribute.ada"
+            },
+            "2": {
+              "name": "entity.other.attribute-name.ada"
+            }
+          }
+        },
+        {
+          "match": "[^\\W\\d_]\\w*",
+          "name": "entity.name.type.ada"
+        },
+        {
+          "match": "\\.",
+          "name": "punctuation.accessor.ada"
+        }
+      ]
+    },
+    "package": {
+      "match": "(?i)\\b(package)\\s+(?:(body)\\s+)?((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*(?:\\s*\\.\\s*[^\\W\\d_]\\w*)*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.package.ada"
+        },
+        "2": {
+          "name": "storage.type.package.ada"
+        },
+        "3": {
+          "patterns": [
+            {
+              "include": "#namespace-names"
+            }
+          ]
+        }
+      }
+    },
+    "task-protected": {
+      "match": "(?i)\\b(task|protected)\\s+(?:(type|body)\\s+)?((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.ada"
+        },
+        "2": {
+          "name": "storage.type.ada"
+        },
+        "3": {
+          "name": "entity.name.type.ada"
+        }
+      }
+    },
+    "type-declaration": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(subtype)\\s+((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*)\\s+(is)\\s+((?:not\\s+null\\s+)?)((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*(?:\\s*\\.\\s*[^\\W\\d_]\\w*)*(?:'(?:class|base))?)",
+          "captures": {
+            "1": {
+              "name": "storage.type.ada"
+            },
+            "2": {
+              "name": "entity.name.type.ada"
+            },
+            "3": {
+              "name": "keyword.other.ada"
+            },
+            "4": {
+              "patterns": [
+                {
+                  "include": "#modifiers"
+                }
+              ]
+            },
+            "5": {
+              "patterns": [
+                {
+                  "include": "#type-name"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "(?i)\\b(type|subtype)\\s+((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.ada"
+            },
+            "2": {
+              "name": "entity.name.type.ada"
+            }
+          }
+        }
+      ]
+    },
+    "raise": {
+      "match": "(?i)\\b(raise)\\s+((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*(?:\\s*\\.\\s*[^\\W\\d_]\\w*)*)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.ada"
+        },
+        "2": {
+          "patterns": [
+            {
+              "match": "[^\\W\\d_]\\w*",
+              "name": "entity.name.type.exception.ada"
+            },
+            {
+              "include": "#accessor"
+            }
+          ]
+        }
+      }
+    },
+    "end": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(end)\\s+(loop)\\s+((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*)(?=\\s*;)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.ada"
+            },
+            "2": {
+              "name": "keyword.control.ada"
+            },
+            "3": {
+              "name": "entity.name.label.ada"
+            }
+          }
+        },
+        {
+          "match": "(?i)\\b(end)\\b(?:\\s+(if|loop|case|record|select|return)\\b)?(?:\\s+((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*(?:\\s*\\.\\s*[^\\W\\d_]\\w*)*|\"[^\"\\n]*\"))?(?=\\s*;)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.ada"
+            },
+            "2": {
+              "name": "keyword.control.ada"
+            },
+            "3": {
+              "patterns": [
+                {
+                  "include": "#unit-name"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "unit-name": {
+      "patterns": [
+        {
+          "match": "[^\\W\\d_]\\w*|\"[^\"\\n]*\"",
+          "name": "entity.name.function.ada"
+        },
+        {
+          "match": "\\.",
+          "name": "punctuation.accessor.ada"
+        }
+      ]
+    },
+    "label": {
+      "match": "(<<)\\s*([^\\W\\d_]\\w*)\\s*(>>)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.label.begin.ada"
+        },
+        "2": {
+          "name": "entity.name.label.ada"
+        },
+        "3": {
+          "name": "punctuation.definition.label.end.ada"
+        }
+      }
+    },
+    "block-name": {
+      "match": "(?i)^\\s*((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*)\\s*(:)(?=\\s*(?:loop|for|while|declare|begin|parallel)\\b)",
+      "captures": {
+        "1": {
+          "name": "entity.name.label.ada"
+        },
+        "2": {
+          "name": "punctuation.separator.colon.ada"
+        }
+      }
+    },
+    "exit-goto": {
+      "match": "(?i)\\b(exit|goto)\\s+((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.ada"
+        },
+        "2": {
+          "name": "entity.name.label.ada"
+        }
+      }
+    },
+    "aspect": {
+      "match": "(?i)\\b(with)\\s+((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*)(?=\\s*(?:=>|,|;|$))",
+      "captures": {
+        "1": {
+          "name": "keyword.other.ada"
+        },
+        "2": {
+          "name": "entity.other.attribute-name.aspect.ada"
+        }
+      }
+    },
+    "object-declaration": {
+      "match": "(?i)(?:^|(?<=[(;]))\\s*((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*(?:\\s*,\\s*(?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*)*)\\s*(:)(?!=)\\s*((?:(?:aliased|constant|access|all|not\\s+null|in|out)\\s+)*)((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*(?:\\s*\\.\\s*[^\\W\\d_]\\w*)*(?:'(?:class|base))?)?",
+      "captures": {
+        "1": {
+          "patterns": [
+            {
+              "match": "[^\\W\\d_]\\w*",
+              "name": "variable.other.declaration.ada"
+            },
+            {
+              "match": ",",
+              "name": "punctuation.separator.ada"
+            }
+          ]
+        },
+        "2": {
+          "name": "punctuation.separator.colon.ada"
+        },
+        "3": {
+          "patterns": [
+            {
+              "include": "#modifiers"
+            }
+          ]
+        },
+        "4": {
+          "patterns": [
+            {
+              "include": "#type-name"
+            }
+          ]
+        }
+      }
+    },
+    "type-mark": {
+      "match": "(?i)\\b(of|new|access)\\s+((?:(?:all|constant|not\\s+null|protected)\\s+)*)((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*(?:\\s*\\.\\s*[^\\W\\d_]\\w*)*(?:'(?:class|base))?)",
+      "captures": {
+        "1": {
+          "patterns": [
+            {
+              "include": "#keywords"
+            }
+          ]
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "#modifiers"
+            }
+          ]
+        },
+        "3": {
+          "patterns": [
+            {
+              "include": "#type-name"
+            }
+          ]
+        }
+      }
+    },
+    "range-type": {
+      "match": "(?i)(?<![\\w.'])((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*(?:\\s*\\.\\s*[^\\W\\d_]\\w*)*(?:'(?:class|base))?)(?=\\s+range\\b)",
+      "captures": {
+        "1": {
+          "patterns": [
+            {
+              "include": "#type-name"
+            }
+          ]
+        }
+      }
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "\\b\\d(?:_?\\d)*(#)[0-9A-Fa-f](?:_?[0-9A-Fa-f])*(?:\\.[0-9A-Fa-f](?:_?[0-9A-Fa-f])*)?(#)(?:[eE][+-]?\\d(?:_?\\d)*)?",
+          "name": "constant.numeric.based.ada",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.base.ada"
+            },
+            "2": {
+              "name": "punctuation.separator.base.ada"
+            }
+          }
+        },
+        {
+          "match": "\\b\\d(?:_?\\d)*\\.\\d(?:_?\\d)*(?:[eE][+-]?\\d(?:_?\\d)*)?\\b",
+          "name": "constant.numeric.float.decimal.ada"
+        },
+        {
+          "match": "\\b\\d(?:_?\\d)*(?:[eE]\\+?\\d(?:_?\\d)*)?\\b",
+          "name": "constant.numeric.integer.decimal.ada"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(?:true|false)\\b",
+          "name": "constant.language.boolean.ada"
+        },
+        {
+          "match": "(?i)\\b(?:null)\\b",
+          "name": "constant.language.null.ada"
+        },
+        {
+          "match": "(?i)\\b(?:if|then|else|elsif|case|when|loop|while|for|exit|return|goto|raise|select|accept|delay|abort|requeue|terminate|do|begin|end|declare|reverse|until|exception|parallel)\\b",
+          "name": "keyword.control.ada"
+        },
+        {
+          "match": "(?i)\\b(?:and|or|xor|not)\\b",
+          "name": "keyword.operator.logical.ada"
+        },
+        {
+          "match": "(?i)\\b(?:abs|mod|rem)\\b",
+          "name": "keyword.operator.arithmetic.ada"
+        },
+        {
+          "match": "(?i)\\b(?:procedure|function|package|type|subtype|task|protected|entry|record|array|interface|generic|body)\\b",
+          "name": "storage.type.ada"
+        },
+        {
+          "match": "(?i)\\b(?:abstract|aliased|constant|limited|private|tagged|synchronized|overriding|access|out)\\b",
+          "name": "storage.modifier.ada"
+        },
+        {
+          "match": "(?i)\\b(?:is|new|of|renames|separate|use|with|others|at|digits|delta|range|all|some|in|pragma)\\b",
+          "name": "keyword.other.ada"
+        }
+      ]
+    },
+    "named-association": {
+      "match": "(?i)(?<![\\w.'])((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*)(?=\\s*=>)",
+      "captures": {
+        "1": {
+          "name": "variable.parameter.ada"
+        }
+      }
+    },
+    "call-statement": {
+      "match": "(?i)^\\s*(?:((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*(?:\\s*\\.\\s*[^\\W\\d_]\\w*)*)(\\.))?((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*)\\s*(?=;|$)",
+      "captures": {
+        "1": {
+          "patterns": [
+            {
+              "include": "#accessor"
+            }
+          ]
+        },
+        "2": {
+          "name": "punctuation.accessor.ada"
+        },
+        "3": {
+          "name": "entity.name.function.call.ada"
+        }
+      }
+    },
+    "accessor": {
+      "match": "\\.",
+      "name": "punctuation.accessor.ada"
+    },
+    "call": {
+      "match": "(?i)(?<![\\w'])((?!(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\\b)[^\\W\\d_]\\w*)(?=\\s*\\()",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.call.ada"
+        }
+      }
+    },
+    "parens": {
+      "begin": "\\(",
+      "end": "\\)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.begin.ada"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.end.ada"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#parameter-declaration"
+        },
+        {
+          "include": "#named-association"
+        },
+        {
+          "include": "#statements"
+        }
+      ]
+    },
+    "brackets": {
+      "begin": "\\[",
+      "end": "\\]",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.brackets.begin.ada"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.brackets.end.ada"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#statements"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "match": ":=",
+          "name": "keyword.operator.assignment.ada"
+        },
+        {
+          "match": "=>",
+          "name": "keyword.operator.arrow.ada"
+        },
+        {
+          "match": "\\.\\.",
+          "name": "keyword.operator.range.ada"
+        },
+        {
+          "match": "<>",
+          "name": "keyword.operator.box.ada"
+        },
+        {
+          "match": "<<|>>",
+          "name": "punctuation.definition.label.ada"
+        },
+        {
+          "match": "/=|<=|>=|=|<|>",
+          "name": "keyword.operator.comparison.ada"
+        },
+        {
+          "match": "\\*\\*|[*/+-]",
+          "name": "keyword.operator.arithmetic.ada"
+        },
+        {
+          "match": "&",
+          "name": "keyword.operator.concatenation.ada"
+        },
+        {
+          "match": "\\|",
+          "name": "keyword.operator.alternative.ada"
+        },
+        {
+          "match": "@",
+          "name": "variable.language.target-name.ada"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": ";",
+          "name": "punctuation.terminator.ada"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.ada"
+        },
+        {
+          "match": ":",
+          "name": "punctuation.separator.colon.ada"
+        },
+        {
+          "match": "\\.",
+          "name": "punctuation.accessor.ada"
+        }
+      ]
+    }
+  }
+}

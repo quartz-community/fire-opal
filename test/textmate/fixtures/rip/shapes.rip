@@ -1,0 +1,26 @@
+# Test text written for Opal (MIT): classes, lambdas, literals.
+System.require('rip/io')
+
+Shape = class {
+  area = -> { 0 }
+}
+
+Circle = class (Shape) {
+  @.initialize = -> (radius) {
+    @.radius = radius
+  }
+  area = -> { 3.14159 * @.radius * @.radius }
+}
+
+c = Circle.new(2)
+answer = if (c.area() > 10) { :big } else { :small }
+first = `a
+name = "circle \"one\""
+pattern = /fo[o](?=bar)/
+started = 2015-08-30T17:43:21
+range = 1..10
+switch (answer) {
+  case (:big) { System.puts('big') }
+  else { raise 'unknown' }
+}
+try { exit -1 } catch (e) { return false } finally { true }

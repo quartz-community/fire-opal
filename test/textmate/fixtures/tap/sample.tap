@@ -1,0 +1,9 @@
+TAP version 13
+1..3
+ok 1 - parses input
+not ok 2 - handles errors
+  ---
+  message: 'expected 1, got 2'
+  ...
+ok 3 - skipped test # SKIP no network
+# tests 3

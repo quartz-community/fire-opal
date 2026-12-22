@@ -1,0 +1,25 @@
+/**
+ * Stores and loads users.
+ *
+ * @package App\Repository
+ * @author  Ada Lovelace <ada@example.org>
+ * @license https://opensource.org/licenses/MIT MIT
+ * @property-read int $count the number of users
+ * @method static self create(array $options = [])
+ * @template T of \App\Model\User
+ * @mixin \Illuminate\Database\Eloquent\Builder
+ */
+/**
+ * Finds a user by id.
+ *
+ * @param int|string        $id      the user's id
+ * @param ?array<int, string> $fields  the fields to load, or null
+ * @param bool              ...$flags options
+ * @param callable(int): bool $filter a filter
+ * @return \App\Model\User|null the user, or null
+ * @throws \RuntimeException if the database is down
+ * @var list<User> $users
+ * @see UserRepository::findAll() {@see https://docs.phpdoc.org}
+ * @deprecated 2.0 use {@link find()} instead
+ * @psalm-return non-empty-list<User>
+ */

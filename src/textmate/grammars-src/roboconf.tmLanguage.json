@@ -1,0 +1,132 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "roboconf",
+  "displayName": "Roboconf",
+  "scopeName": "source.roboconf",
+  "comment": "Opal's own grammar for Roboconf's graph, instances and import files (MIT, Opal contributors): # comments, component and facet declarations (Name {, facet Name {), instance of Name {, import and external, properties (installer:, children:, exports:, imports:, …) with their values, variables (name = value), (optional) imports, .* wildcards, punctuation. Written from the Roboconf user guide (http://roboconf.github.io/en/user-guide/graph-resources.html, http://roboconf.github.io/en/user-guide/instances.html, http://roboconf.github.io/en/user-guide/roboconf-dsl.html) and Opal's Prism-based grammar (src/languages/roboconf.ts).",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#declaration"
+    },
+    {
+      "include": "#keyword"
+    },
+    {
+      "include": "#property"
+    },
+    {
+      "include": "#value"
+    },
+    {
+      "include": "#optional"
+    },
+    {
+      "include": "#wildcard"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "match": "(#).*$",
+      "name": "comment.line.number-sign.roboconf",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.roboconf"
+        }
+      }
+    },
+    "declaration": {
+      "patterns": [
+        {
+          "match": "\\b(facet)[ \\t]+([\\w-]+)(?=[ \\t]*\\{)",
+          "captures": {
+            "1": {
+              "name": "storage.type.facet.roboconf"
+            },
+            "2": {
+              "name": "entity.name.type.facet.roboconf"
+            }
+          }
+        },
+        {
+          "match": "\\b(instance[ \\t]+of)[ \\t]+([\\w-]+)(?=[ \\t]*\\{)",
+          "captures": {
+            "1": {
+              "name": "storage.type.instance.roboconf"
+            },
+            "2": {
+              "name": "entity.name.type.component.roboconf"
+            }
+          }
+        },
+        {
+          "match": "[\\w-]+(?=[ \\t]*\\{)",
+          "name": "entity.name.type.component.roboconf"
+        }
+      ]
+    },
+    "keyword": {
+      "match": "\\b(?:external|import)\\b",
+      "name": "keyword.control.import.roboconf"
+    },
+    "property": {
+      "match": "([\\w.-]+)[ \\t]*(:)",
+      "captures": {
+        "1": {
+          "name": "support.type.property-name.roboconf"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.roboconf"
+        }
+      }
+    },
+    "value": {
+      "match": "(=)[ \\t]*([^,;\\s][^,;]*)",
+      "captures": {
+        "1": {
+          "name": "keyword.operator.assignment.roboconf"
+        },
+        "2": {
+          "name": "string.unquoted.value.roboconf"
+        }
+      }
+    },
+    "optional": {
+      "match": "\\(optional\\)",
+      "name": "storage.modifier.optional.roboconf"
+    },
+    "wildcard": {
+      "match": "(?<=\\.)\\*",
+      "name": "keyword.operator.wildcard.roboconf"
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "[{}]",
+          "name": "punctuation.section.block.roboconf"
+        },
+        {
+          "match": ";",
+          "name": "punctuation.terminator.roboconf"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.roboconf"
+        },
+        {
+          "match": "\\.",
+          "name": "punctuation.accessor.roboconf"
+        },
+        {
+          "match": "[:=]",
+          "name": "punctuation.separator.roboconf"
+        }
+      ]
+    }
+  }
+}

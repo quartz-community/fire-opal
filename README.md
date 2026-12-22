@@ -1,320 +1,156 @@
-# @quartz-community/opal
+<p align="center"><img src="https://raw.githubusercontent.com/quartz-community/fire-opal/main/logo.svg" width="96" height="96" alt=""></p>
 
-Opal is a syntax highlighter that gives code the tokens Obsidian gives it. Obsidian's reading view
-highlights with Prism 1.30.0; Opal reproduces Prism's tokens, token for token, for every Prism
-language Obsidian has (291 languages, 395 names with their aliases), without a single regular
-expression. Obsidian themes' `.token` rules apply unchanged.
+# fire-opal
+
+Fire Opal is a syntax highlighter that runs TextMate grammars (VS Code's and Shiki's) in plain
+JavaScript. It gives code the scopes Shiki gives it, character for character, and colours them with
+any VS Code / Shiki theme, without Oniguruma or WebAssembly. Grammars load on demand, and a first
+highlight costs a fraction of Shiki's. A rehype plugin writes the markup `@shikijs/rehype` writes.
+
+- **Shiki's scopes, exactly.** 390 languages (167 more names): Shiki's grammars (245), Fire Opal's
+  own (48) and vendored permissive ones (97), compiled to JavaScript regexes and run as
+  vscode-textmate runs them. Each is checked against Shiki on the same grammar, on real code and
+  fuzz input (`scripts/textmate/check-grammars.ts`, `scripts/textmate/check-local.ts`).
+- **Loads what it uses.** `await loadLanguages([...])` imports a language's grammar (and the
+  languages it embeds); highlighting is synchronous after that. Importing the package loads no
+  grammar.
+- **Fast when cold.** No WebAssembly to start, regexes compiled only where the code needs them:
+  importing the package takes about 10 ms, and a first highlight a fraction of Shiki's
+  (`scripts/textmate/cold.ts --main`).
+- **Linear time.** What a rule's patterns found on a line is used again further on it (as
+  Oniguruma's scanner does) and long lines are matched in windows, so highlighting time grows
+  linearly with the text, one long line included (`scripts/textmate/growth.ts` checks every
+  grammar). Grammar regexes that backtrack catastrophically (PureScript's strings after `(`) are
+  replaced by equivalent ones, the same matches and captures (`scripts/textmate/regex-patches.ts`;
+  `LICENSE-THIRD-PARTY.md` lists the grammars changed). Which injections apply to a scope stack
+  is worked out from its parent's, so deep nesting under injections (`ts-tags`) stays linear too.
 
 Like obsidian and quartz, opal is silica: the one that shows its colours.
-
-- **The same tokens as Obsidian.** Every language is checked against Prism itself, on Prism's
-  own test fixtures and on real code (RosettaCode, GitHub repositories): more than 10,000 tests.
-- **No regular expressions.** Each grammar's patterns are hand-written matchers, so a pathological
-  input can't send a regex into exponential backtracking, and most inputs on which Prism is
-  quadratic stay linear here (the exceptions are listed in [AGENTS.md](AGENTS.md)).
-- **For Markdown pipelines.** A rehype plugin highlights every `<pre><code class="language-…">`,
-  and a stylesheet colours the tokens with Obsidian's `--code-*` variables.
-- **Synchronous, and loads what it uses.** Each language is loaded the first time a code block
-  needs it.
 
 ## Installation
 
 ```bash
-npm install @quartz-community/opal
+npm install fire-opal
 ```
 
 ## Usage
 
-### As a rehype plugin
-
-````js
-import { unified } from "unified";
-import remarkParse from "remark-parse";
-import remarkRehype from "remark-rehype";
-import rehypeStringify from "rehype-stringify";
-import rehypeOpal from "@quartz-community/opal";
-
-const html = String(
-  await unified()
-    .use(remarkParse)
-    .use(remarkRehype)
-    .use(rehypeOpal)
-    .use(rehypeStringify)
-    .process("```python\nprint('hello')\n```"),
-);
-````
-
-Each `<code class="language-…">` inside a `<pre>` whose language Obsidian's Prism knows (by any of
-its names, case-insensitive, also `lang-…`) gets Prism's `<span class="token …">` markup; other
-blocks are left as they are, as Obsidian leaves them.
-
-| Option       | Type                     | Default      | Description                                                                                                                                                                                                        |
-| ------------ | ------------------------ | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `tokenTypes` | `boolean`                | `true`       | Add `data-token-type` to each token Obsidian colours: which of its `--code-*` colours it gets (`keyword`, `string`, `comment`, …).                                                                                 |
-| `tokens`     | `"obsidian"` \| `"rich"` | `"obsidian"` | `"obsidian"`: Obsidian's tokens, exactly. `"rich"`: those plus [rich tokens](#rich-tokens) in JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++, Go, Rust, Ruby, PHP and Lua. |
-
-### Colours
-
 ```js
-import "@quartz-community/opal/styles.css";
+import { compileTheme, highlightWithTheme, loadLanguages, themedHast } from "fire-opal";
+import githubDark from "@shikijs/themes/github-dark"; // any VS Code / Shiki theme's JSON
+
+await loadLanguages(["ts", "python"]); // any of a language's names
+
+const theme = compileTheme(githubDark);
+const tokens = highlightWithTheme("const a: number = 1;", "ts", theme);
+// [{ content: "const", color: "#f97583", fontStyle: 0 }, …]
+const hast = themedHast(tokens, theme); // <span style="color:…"> per token, as hast
 ```
 
-The stylesheet is Obsidian's: its `.token` rules for Prism's classes, coloured with its `--code-*`
-variables, which default to Obsidian's own light and dark colours (dark mode on
-`:root[saved-theme="dark"]`, as Quartz sets it). Every rule is inside `:where()`, so a theme's
-rules and variables win.
+| Function                                | What it does                                                                                                                                                                                                                                            |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `loadLanguages(names)`                  | Loads languages by any name (unknown names are skipped), with the languages they embed; resolves to their ids. Loading a language again costs nothing.                                                                                                  |
+| `hasScopes(name)` / `isLoaded(name)`    | Whether Fire Opal has the language / has loaded it.                                                                                                                                                                                                     |
+| `fenceLanguages(host, info)`            | The languages Markdown's, MDX's, MDC's or AsciiDoc's grammar embeds for a code block's info string (` ```py `, `[source,py]`), by the host's own fence rules (Markdown's `rpy` is Python), once the host is loaded: load them to highlight such blocks. |
+| `scopeTokenizerFor(name)`               | `(code) => [{ content, scopes }]`, the TextMate scope stack of each piece. Undefined for an unknown language; throws for one not loaded yet.                                                                                                            |
+| `compileTheme(theme)`                   | A theme (`{ settings / tokenColors, colors }`) compiled once (cached per object).                                                                                                                                                                       |
+| `highlightWithTheme(code, name, theme)` | Tokens with their colour and font style (vscode-textmate's bits: 1 italic, 2 bold, 4 underline, 8 strikethrough), neighbours of the same style merged.                                                                                                  |
+| `themedHast(tokens, theme)`             | The tokens as hast spans (text in the theme's foreground colour stays plain).                                                                                                                                                                           |
 
-### Tokens
+A language embedded in another (a Markdown fence, `<script>` in HTML) is highlighted inside it once
+it is loaded, as in a Shiki highlighter with those languages. Names are Shiki's ids and aliases, and
+Prism's (`apacheconf`, `django`, `vbnet`, `arduino`, …) where there is a grammar for the language.
 
-```js
-import { tokenizerFor, toHast } from "@quartz-community/opal";
+Where the scopes can differ from Shiki's: Oniguruma gives up a search past its backtracking limit,
+and Shiki then leaves the rest of that line unscoped, while Fire Opal's regexes still match there.
+Real code doesn't reach the limit, but random text can: two of Shiki's grammars are exact on the
+corpus and not on all fuzz input, CSS (94% of its fuzz characters: a selector's lookahead over a
+long run of letters without spaces or punctuation, `darkturquoisesinfeConvolveMatrix…`) and
+GDScript (96%: a long run of names and symbols). Lines over 3,000 characters are matched in windows
+(a regex sees 300 characters back and 3,000 ahead), so a construct that a regex only recognises by
+looking further than that can be scoped differently there.
 
-const tokenize = tokenizerFor("ts"); // undefined for a language Obsidian doesn't highlight
-const tokens = tokenize("const a: number = 1;"); // Prism's token stream, after its hooks
-const hast = toHast(tokens, "ts"); // the spans Prism writes, as hast
-```
-
-`tokenizerFor(name)` gives what `Prism.highlight` tokenizes, with the hooks Obsidian's Prism runs
-for that language; `tokenize(text, grammar)` runs a grammar alone, and `grammarFor(name)` and
-`languages` give the grammars by name.
-
-## Rich tokens
-
-Obsidian's tokens are the default, and stay exactly Prism's and Obsidian's (the parity tests hold
-them to that). With `tokens: "rich"`, Opal adds tokens for what Prism leaves as plain text, in
-classes Obsidian's stylesheet already colours, so themes colour them too. Languages with rich
-tokens: JavaScript, TypeScript, JSX, TSX, Python, Java, C#, Kotlin, Swift, Dart, Scala, C, C++,
-Go, Rust, Ruby, PHP and Lua; the others are unchanged in rich mode.
-
-JavaScript, TypeScript, JSX and TSX:
-
-| What                                                                | Token             | Colour            |
-| ------------------------------------------------------------------- | ----------------- | ----------------- |
-| types: after `:`, in `<…>`, unions, `as`, `satisfies`, `implements` | `class-name`      | `--code-function` |
-| keys of object literals, interfaces, type literals, classes, enums  | `property`        | `--code-property` |
-| parameters: plain, optional, defaulted, rest, destructured, arrow   | `parameter`       | `--code-property` |
-| parameters' uses: in the function, its closures, `${…}` and JSX     | `parameter`       | `--code-property` |
-| `.prop` that isn't called (TypeScript; JavaScript already has it)   | `property-access` | `--code-function` |
-| keys and constants bound to functions (`emit: async (ctx): R => …`) | `function`        | `--code-function` |
-
-A parameter's use is a name that refers to it where it is visible: in its function (and its
-defaults after it), in functions inside it unless one of their own parameters or a `let`,
-`const`, `var`, `function`, `class` or `catch (e)` hides it, and in `typeof x`, `x is T` and
-`asserts x`. Members (`a.x`), object keys and shorthand properties (`{ x }`, a property to
-TypeScript), labels and class bodies stay plain, as does a name a `for (const x …)` loop hid, up
-to the end of the block around the loop.
-
-Python:
-
-| What                                                                           | Token             | Colour            |
-| ------------------------------------------------------------------------------ | ----------------- | ----------------- |
-| type hints: after `:` and `->`, in `[…]`, unions, `type X = …`, base classes   | `class-name`      | `--code-function` |
-| exceptions in `except` clauses                                                 | `class-name`      | `--code-function` |
-| calls: `f(x)`, `obj.m(x)`, `Foo(x)`                                            | `function`        | `--code-function` |
-| `.attr` that isn't called                                                      | `property-access` | `--code-function` |
-| parameters (`def`, `lambda`; defaults, `*args`, `**kwargs`), keyword arguments | `parameter`       | `--code-property` |
-| parameters' uses (`self` too) in their function's code and its lambdas         | `parameter`       | `--code-property` |
-| fields of a class body (`name: str = ""`, `count = 0`)                         | `property`        | `--code-property` |
-
-Import statements, strings and f-strings are left alone; a name Prism already colours (a
-builtin such as `int` or `len`, a keyword, a decorator) stays as it is. A parameter's use in a
-nested `def` or `class` stays plain (any assignment in the nested function, even after the use,
-would make the name its own), as does a comprehension's variable of the same name.
-
-Java, C# and Kotlin (Prism already has Java's and C#'s types; Kotlin's are the refiner's):
-
-| What                                                                                  | Token             | Colour            |
-| ------------------------------------------------------------------------------------- | ----------------- | ----------------- |
-| Kotlin's types: after `:`, in `<…>`, `as`/`is`, receivers, supertypes, class names    | `class-name`      | `--code-function` |
-| types Prism misses: lowercase (`foo bar;`), casts (`(T) x`), `T operator +`           | `class-name`      | `--code-function` |
-| Java's type arguments Prism leaves plain (`Map<foo, OUT>`)                            | `class-name`      | `--code-function` |
-| parameters: methods, constructors, records, lambdas, `catch`, C#'s `out`/`params`     | `parameter`       | `--code-property` |
-| parameters' uses in their function's, lambda's or `catch` block's code, Kotlin's `it` | `parameter`       | `--code-property` |
-| named arguments: Kotlin's `f(name = v)`, Java's annotations `@A(name = v)`            | `parameter`       | `--code-property` |
-| fields, C#'s properties and events, Kotlin's `val`/`var` in a class body              | `property`        | `--code-property` |
-| enum members, C#'s object initializers (`new T { P = 1 }`) and tuple element names    | `property`        | `--code-property` |
-| `.field`, `?.field` that isn't called                                                 | `property-access` | `--code-function` |
-| calls Prism misses: `f (x)`, Kotlin's `f<T>()` and `run { }`                          | `function`        | `--code-function` |
-
-Local variables, labels, case patterns and comparisons (`a < b && c > d`) stay plain; Kotlin's
-string templates and C#'s interpolated strings are refined as code. A parameter's use is a name
-that refers to it in its function's code, lambdas, local functions, local or anonymous classes,
-string templates and interpolations included (Kotlin: `it` in a lambda without parameters, and
-`when` conditions). A C# class's or struct's primary constructor parameter is used in the whole
-body (a record's members use its properties: plain); a Kotlin class's parameter in its header,
-property initializers and `init` blocks (its functions use its properties). Members (`a.x`),
-labels (`x:`, `break x`), Java's and C#'s case patterns, C#'s `value` (Prism's keyword) and a
-declaration that hides the name stay plain: a local class's field, a C# lambda's local, Kotlin's
-`val x = x` (after it) and `for (x in xs)`. An expression body ends with its argument or statement
-(Kotlin: with a line that ends it).
-
-Swift, Dart and Scala (Prism has Swift's and Dart's capitalised types and calls; Scala's types and
-calls are the refiner's):
-
-| What                                                                                    | Token             | Colour            |
-| --------------------------------------------------------------------------------------- | ----------------- | ----------------- |
-| Scala's types: after `:`, in `[…]`, `new T`, `extends`/`with`, `type X =`, patterns     | `class-name`      | `--code-function` |
-| Dart's lowercase and private types (`int x`, `x as int`, `List<int>`, `extends _Base`)  | `class-name`      | `--code-function` |
-| Dart's function types: `int Function(String, int b)` (`String`, `int`; `b` a parameter) | `class-name`      | `--code-function` |
-| parameters, Swift's argument labels (`_ a`, `to b`), closure and lambda parameters      | `parameter`       | `--code-property` |
-| Dart's named, optional and field parameters (`{required int a, this.x}`)                | `parameter`       | `--code-property` |
-| parameters' uses in their function's and closures' code (Dart)                          | `parameter`       | `--code-property` |
-| labelled and named arguments: `f(name: v)` (Swift, Dart), `f(name = v)` (Scala)         | `parameter`       | `--code-property` |
-| members: `let`/`var` in a Swift type, Dart's fields and getters, `val`/`var` in Scala   | `property`        | `--code-property` |
-| enum cases (`case a, b`) and Dart's enum values                                         | `property`        | `--code-property` |
-| `.field`, `?.field`, Swift's `.member`, Dart's cascades (`..field`) not called          | `property-access` | `--code-function` |
-| calls Prism misses: trailing closures (`xs.map { }`), `f<T>()`, all of Scala's calls    | `function`        | `--code-function` |
-
-Swift's conditions (`if x {`, `for x in xs {`) call no trailing closure; Scala's infix calls
-(`xs map f`) and packages (`java.util`) stay plain, as do imports and case patterns' bindings.
-A Dart, Swift or Scala parameter's use is a name that refers to it in its function's code: arrow
-bodies, closures, lambdas, interpolations, Dart's constructors' initializer lists and Scala's case
-guards included, Swift's `$0`, `newValue` and `oldValue`, and a Scala class's parameters in its
-whole body; a Swift parameter's argument label (`from` in `from start: Int`) is no name in its
-code. Scala's `= …` bodies end with the line that ends them (an indentation-only body's later lines
-stay plain). A field parameter (`this.x`) names
-the field in the body, as an initializer's `x = …` does: plain; so is the name after a local, a
-loop variable or a pattern's variable of the same name hides it (Swift: `if let x = x` in its
-block, `guard let x = x` after it; Scala: `case x =>`, `x <- xs`).
-
-Go:
-
-| What                                                                                    | Token             | Colour            |
-| --------------------------------------------------------------------------------------- | ----------------- | ----------------- |
-| types: in signatures, fields, `var`/`const`/`type`, `[]T`, `map[K]V`, `chan T`, `pkg.T` | `class-name`      | `--code-function` |
-| type parameters and constraints (`[T any]`), type assertions, type switch cases         | `class-name`      | `--code-function` |
-| parameters, results and receivers (grouped `a, b int`, variadic `...T`)                 | `parameter`       | `--code-property` |
-| parameters', results' and receivers' uses in the function's body and its closures       | `parameter`       | `--code-property` |
-| struct fields, and the keys of composite literals (`Point{X: 1}`)                       | `property`        | `--code-property` |
-| `.field` that isn't called                                                              | `property-access` | `--code-function` |
-
-Map keys, array indexes, labels, imports, strings and struct tags are left alone; a package or
-variable before `.` in an expression stays plain. A parameter's use follows Go's scopes: `:=`
-in the function body's top level reuses a parameter (`x, err := f()` assigns `err`), in a nested
-block, an `if`/`for`/`switch` header or a `case` it declares a new name that hides it (after its
-statement: in `x := x + 1` the right side is the parameter), as do `var` and `const`. A function
-type's or an interface method's parameters name nothing.
-
-Rust (Prism already colours capitalised names, calls, paths, macros and lifetimes):
-
-| What                                                                                 | Token                    | Colour            |
-| ------------------------------------------------------------------------------------ | ------------------------ | ----------------- |
-| parameters of functions and closures, in patterns (`mut x`, `(a, b)`, `S { x, y }`)  | `parameter`              | `--code-property` |
-| parameters' uses in their function, its closures and macros' arguments (`f!(x)`)     | `parameter`              | `--code-property` |
-| struct, union and variant fields; struct literal and struct pattern fields (`x: 1`)  | `property`               | `--code-property` |
-| `.field` that isn't called                                                           | `property-access`        | `--code-function` |
-| lower-case types (`c_int`): after `:` and `->`, in aliases, casts, turbofish, `impl` | `class-name`             | `--code-function` |
-| the last name of a `crate::`/`super::`/`self::` path: a type, or a call              | `class-name`, `function` | `--code-function` |
-
-`use` declarations, `let` and `match` bindings and shorthand fields (`S { x }`) are left alone.
-A `fn` sees only its own parameters (not an outer `fn`'s); a closure sees those around it. A
-`let` hides a parameter after its statement (`let x = x.trim();`: the right side is the
-parameter), `if let`/`while let` in their blocks, a `match` arm's pattern in its guard and value,
-a `for` pattern in its body. Format strings stay as they are.
-
-Ruby:
-
-| What                                                                                                             | Token             | Colour            |
-| ---------------------------------------------------------------------------------------------------------------- | ----------------- | ----------------- |
-| constants: `Foo::Bar`, base classes, `rescue` classes, `include` modules                                         | `class-name`      | `--code-function` |
-| calls: `f(x)`, `puts x`, `attr_reader :a`, `empty?`, `select { … }`                                              | `function`        | `--code-function` |
-| `.name`, `&.name`, `::name` (methods on a receiver; `function` with `(`)                                         | `property-access` | `--code-function` |
-| parameters (`def`, with or without parentheses, `def [](k)`, `def x.== o`; blocks' `\|a, b\|`; lambdas' `->(x)`) | `parameter`       | `--code-property` |
-| parameters' uses: in the method, its blocks and lambdas, and `#{…}`; a block's or lambda's in its body           | `parameter`       | `--code-property` |
-
-A call without parentheses needs an argument on its line (`puts x`, not a bare `x`); a name that
-is a parameter in scope is the parameter, not a call (`x -1`, `x [1]`; but `x(1)`, `x y`,
-`x { … }` call). `def`, `class` and `module` see no parameters around them; a block's own
-parameters hide the names they share (its locals `|x; y|` too). Other locals and hash keys stay
-plain, and `#{…}` interpolations are refined as code.
-
-Lua (Prism already colours calls with parentheses or a table, `f(x)`, `t:m{…}`):
-
-| What                                                          | Token             | Colour            |
-| ------------------------------------------------------------- | ----------------- | ----------------- |
-| parameters (`function f(a, b)`, `local function`, `obj:m(x)`) | `parameter`       | `--code-property` |
-| parameters' uses (`self` in `function a:m()` too)             | `parameter`       | `--code-property` |
-| `.field` reads                                                | `property-access` | `--code-function` |
-| calls with a string argument (`require "x"`, `obj:m [[s]]`)   | `function`        | `--code-function` |
-| field names in table constructors (`{ key = v }`)             | `property`        | `--code-property` |
-
-A parameter's use is a name that refers to it in its function or in a function inside it, up to
-a `local` of the same name (after its statement: in `local x = x or d` the right side is still
-the parameter), a `for` variable or a `local function`, to the end of their block. A plain
-`x = …` assigns the parameter. Fields, labels and `goto`'s target stay plain.
-
-PHP (Prism already colours nearly every name: variables, `->property`, calls, type hints, `new`):
-
-| What                                                                        | Token        | Colour            |
-| --------------------------------------------------------------------------- | ------------ | ----------------- |
-| the class before `::` (`Foo::bar()`, `Foo::class`; with its `::`)           | `class-name` | `--code-function` |
-| the second and later names after `implements`, types before `...$a` / `&$a` | `class-name` | `--code-function` |
-| named arguments (`f(name: 1)`)                                              | `parameter`  | `--code-property` |
-
-C and C++ (Prism already has calls, declared functions, `struct`/`enum`/`class` names, C's `*_t`
-types and C++'s base classes):
-
-| What                                                                                                   | Token             | Colour            |
-| ------------------------------------------------------------------------------------------------------ | ----------------- | ----------------- |
-| types where only a type can be: `Foo x;`, `Foo *p = …;`, `Foo *a, *b;`, parameters, members, `typedef` | `class-name`      | `--code-function` |
-| casts' and `sizeof`'s types: `(Foo *) p`, `(Foo) x`, `sizeof(Foo *)`                                   | `class-name`      | `--code-function` |
-| parameters: definitions, prototypes, function pointers (`void (*cb)(int)`)                             | `parameter`       | `--code-property` |
-| parameters' uses in the body (C++: member initializers, lambdas, captures, `catch`)                    | `parameter`       | `--code-property` |
-| struct and union fields (bit fields too), enum constants, designators (`{ .x = 1 }`)                   | `property`        | `--code-property` |
-| `.x`, `->x` that isn't called                                                                          | `property-access` | `--code-function` |
-| C++: scopes (`std::`), template arguments, `using X = T`, `-> T`, `new T`                              | `class-name`      | `--code-function` |
-| C++: declarations with an initializer: `Vec<T> v = x;`, `Vec<T> v{x}`, `Foo &r = x;`                   | `class-name`      | `--code-function` |
-| C++: values made with braces: `return Foo{1}`, `throw E{…}`, `f(T{})`                                  | `class-name`      | `--code-function` |
-| C++: lambdas', operators', constructors' and templates' (`int N`) parameters                           | `parameter`       | `--code-property` |
-| C++: class members (after `public:` too), brace member initializers (`: x_{v}`)                        | `property`        | `--code-property` |
-
-What C leaves ambiguous stays plain: `a * b;`, `a & b;` and C++'s `a < b > c;` (a declaration or
-an expression; with `= x` after them, only a declaration), C++'s `Foo x(a, b)` (a variable's initializer or a function's parameters),
-`(a) - b`, `(a) * b`, `(f)(x)` (a cast or an expression), unnamed parameters (`f(Foo, Bar)`),
-unless the name is a known type: declared in the same code block (`typedef`, `struct`, used as a
-type, a template's parameter) or a standard one (`FILE`, `std::string`, `std::vector`). Locals,
-labels, `case` labels, namespaces' names, macros' arguments and preprocessor lines stay plain;
-Prism's `function` for member initializers `: x(1)` stays. Macros standing for keywords keep the declarations around
-them: a namespace's (`NS_START {`), a calling convention (`T API f(`), `f() NOEXCEPT {`.
-A parameter's use needs the function's body: a prototype's and a function pointer's parameters
-(`void (*cb)(int x)`) have none, nor does a body whose `{` an `#if` arm leaves unpaired. A local
-of the same name hides it to the end of its block (a `for (int x …)` head's, C++'s range-for and
-`auto [a, b]` names to the end of the loop's body); C++'s template value parameters (`int N`) are
-visible in their declaration. Members (`s.x`, `S::x`), labels, `goto`'s target and macros' bodies
-stay plain.
+## Rehype plugin
 
 ```js
-const tokenize = tokenizerFor("ts", { tokens: "rich" });
+import rehypeFireOpal from "fire-opal"; // also a named export: { rehypeFireOpal }
+import githubLight from "@shikijs/themes/github-light";
+import githubDark from "@shikijs/themes/github-dark";
+
+unified()
+  .use(remarkParse)
+  .use(remarkRehype)
+  .use(rehypeFireOpal, { themes: { light: githubLight, dark: githubDark } })
+  .use(rehypeStringify);
 ```
 
-The rich tokens never change one of Obsidian's: they only split plain text, or wrap a token
-Obsidian leaves uncoloured (TSX's `maybe-class-name` in a type, PHP's `Foo::`). Removing them
-(`withoutRefinements`) gives Obsidian's tokens back, which the tests check on every test input.
-In JavaScript and TypeScript, capitalised names outside types (a class used as a value, a
-namespace) stay as Obsidian has them.
-They are found in one linear pass over the tokens with a stack of brackets (parameters, object
-literal, class or interface body, type). What they add to the exact tokens' time, warm, on a
-~200 KB block of each language (`npx tsx scripts/rich-bench.ts`, parameters' uses included; the
-most where the exact tokenizing is fastest, 7–13 ms for C, Python, Lua, Dart, Go, Ruby and Swift
-against 49–64 ms for JavaScript and TypeScript, so a few milliseconds per 200 KB either way):
+It highlights each `<pre><code class="language-…">` (or `lang-…`), after loading the languages the
+tree uses (the plugin is async), and writes Shiki's markup: `<pre class="shiki …" style="…"
+tabindex="0">`, a `<span class="line">` per line and a styled `<span>` per token, so CSS written for
+Shiki applies. A block whose language Fire Opal doesn't know (`text`, `dataview`) is left alone, as
+is a block without a language class.
 
-| Rich tokens add | Languages                                                                  |
-| --------------- | -------------------------------------------------------------------------- |
-| under 10%       | TypeScript 7%, TSX 8%, PHP 2%                                              |
-| 10–20%          | JavaScript 13%, JSX 10%, Java 10%, C# 14%, Kotlin 11%, Scala 15%, Rust 18% |
-| 20–30%          | Ruby 24%, C++ 25%, Go 30%, Swift 30%                                       |
-| 30–45%          | Lua 34%, Python 38%, Dart 39%, C 42%                                       |
+| Option              | Default                       | What it does                                                                                                                                                                                                                                                                                                            |
+| ------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `theme`             |                               | One theme (a theme's JSON or a `Theme`).                                                                                                                                                                                                                                                                                |
+| `themes`            |                               | Several, by name (`{ light, dark, … }`): the default one's colours as `color`, the others' as CSS variables (`--shiki-dark`, `--shiki-dark-bg`, …); every theme's font styles as variables (`--shiki-light-font-style`, `--shiki-dark-font-weight`, …), as Shiki writes them. A theme given as `undefined` is left out. |
+| `defaultColor`      | `"light"`, or the first theme | The theme written as plain `color` / `background-color`; `"light-dark()"`: CSS's `light-dark()` of the `light` and `dark` themes; `false`: every theme as variables only.                                                                                                                                               |
+| `cssVariablePrefix` | `"--shiki-"`                  | The variables' prefix.                                                                                                                                                                                                                                                                                                  |
+| `addLanguageClass`  | `false`                       | Keep `class="language-…"` on `<code>`.                                                                                                                                                                                                                                                                                  |
+| `defaultLanguage`   |                               | The language of blocks without a language class.                                                                                                                                                                                                                                                                        |
 
-All 18 languages in one process, as in a site build (`--mixed`): 20%.
+With several themes, switch them in CSS as with Shiki, e.g.:
+
+```css
+.shiki span {
+  font-style: var(--shiki-light-font-style);
+  font-weight: var(--shiki-light-font-weight);
+  text-decoration: var(--shiki-light-text-decoration);
+}
+@media (prefers-color-scheme: dark) {
+  .shiki,
+  .shiki span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+}
+```
+
+The markup differs from Shiki's `codeToHast` only where it doesn't show: text in the theme's
+default colour (and no font style) is plain text, not a `<span>`; spaces stay in the token they
+follow (Shiki moves them to the next one); token colours are lower case, and `#rrggbbff` is
+written `#rrggbb`.
+
+## Themes
+
+Any VS Code / Shiki theme's JSON (`tokenColors`, or Shiki's `settings`, and `colors`):
+`@shikijs/themes` has Shiki's, and a VS Code extension's theme file works as it is. Fire Opal ships
+no themes. Colours are resolved by vscode-textmate's rules, so they are Shiki's.
 
 ## Speed
 
-Measured against Prism with Obsidian's components (see
-[docs/performance.md](docs/performance.md) and [bench/REPORT.md](bench/REPORT.md)): on the first
-pass over a site's code blocks Opal takes about as long as Prism; on large files, once warm, a
-median of about 1.3x Prism's time, where Prism relies on the regex engine built into V8.
+Against Shiki 4.7 (Oniguruma), on the same machine, 4,000 characters of real code
+(`scripts/textmate/cold.ts --main`, best of 5 fresh processes, ms):
+
+| Language   | Fire Opal: import + load + first highlight | Shiki |
+| ---------- | ------------------------------------------ | ----- |
+| JavaScript | 35                                         | 206   |
+| TypeScript | 42                                         | 235   |
+| Python     | 16                                         | 98    |
+| Rust       | 12                                         | 80    |
+| C++        | 110                                        | 356   |
+| HTML       | 46                                         | 266   |
+| Markdown   | 16                                         | 81    |
+
+Warm (the grammar's regexes compiled), Fire Opal is a median 4.2 times as fast as Shiki over its
+grammars (`scripts/textmate/check-grammars.ts`).
 
 ## License
 
-MIT. The tokenizer is a port of Prism's, and the grammars reproduce Prism's language definitions
-(MIT, Lea Verou): see [LICENSE-THIRD-PARTY.md](LICENSE-THIRD-PARTY.md).
+MIT. The grammars keep their own licences, all permissive (MIT, Apache-2.0, BSD, ISC, the
+Unlicense and the TextMate bundles' grant; Shiki's GPL, MPL-2.0 and unlicensed grammars are replaced
+by Fire Opal's own or other permissive ones), listed with their sources and texts in
+[LICENSE-THIRD-PARTY.md](LICENSE-THIRD-PARTY.md).

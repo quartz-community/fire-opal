@@ -1,0 +1,72 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "hsts",
+  "displayName": "HTTP Strict-Transport-Security",
+  "scopeName": "source.hsts",
+  "comment": "Opal's own grammar for Strict-Transport-Security header values (MIT, Opal contributors): directives (max-age with its value in seconds, includeSubDomains, preload, extension directives), quoted values, the header name if present, `;`. Written from RFC 6797 section 6.1 (https://www.rfc-editor.org/rfc/rfc6797#section-6.1), MDN's Strict-Transport-Security reference (https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security, for preload) and Opal's Prism-based grammar (src/languages/hsts.ts).",
+  "patterns": [
+    {
+      "include": "#header"
+    },
+    {
+      "include": "#directive"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "header": {
+      "match": "^[ \\t]*(Strict-Transport-Security)[ \\t]*(:)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.header-name.hsts"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.hsts"
+        }
+      }
+    },
+    "directive": {
+      "match": "(?i)(?<=^|[\\s;:])(?:(includeSubDomains|max-age|preload)|([A-Za-z0-9!#$%&'*+.^_`|~-]+))[ \\t]*(?:(=)[ \\t]*(?:(\\\")([^\\\"]*)(\\\")|([^\\s;\\\"]*)))?",
+      "captures": {
+        "1": {
+          "name": "support.type.property-name.directive.hsts"
+        },
+        "2": {
+          "name": "entity.other.attribute-name.directive.hsts"
+        },
+        "3": {
+          "name": "keyword.operator.assignment.hsts"
+        },
+        "4": {
+          "name": "punctuation.definition.string.begin.hsts"
+        },
+        "5": {
+          "name": "string.quoted.double.hsts",
+          "patterns": [
+            {
+              "match": "(?<![\\w.])\\d+(?![\\w.])",
+              "name": "constant.numeric.hsts"
+            }
+          ]
+        },
+        "6": {
+          "name": "punctuation.definition.string.end.hsts"
+        },
+        "7": {
+          "patterns": [
+            {
+              "match": "(?<![\\w.])\\d+(?![\\w.])",
+              "name": "constant.numeric.hsts"
+            }
+          ]
+        }
+      }
+    },
+    "punctuation": {
+      "match": ";",
+      "name": "punctuation.terminator.directive.hsts"
+    }
+  }
+}

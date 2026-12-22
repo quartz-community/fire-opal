@@ -1,10 +1,20 @@
-export type { Grammar, Match, Matcher, Pattern } from "./core/grammar";
-export { Token, type TokenStream } from "./core/token";
-export { tokenize } from "./core/tokenize";
-export { type Category, category } from "./category";
-export { grammarFor, languages, tokenizerFor, type TokenizerOptions } from "./languages";
-export { RefinedToken, type TokenStyle, withoutRefinements } from "./rich/index";
-export { type RenderOptions, toHast } from "./render";
-export { default as rehypeHighlight, highlightElement, type HighlightOptions } from "./rehype";
-export { default } from "./rehype";
-export { lexJsStage1, tokenizeJs } from "./fast/javascript";
+// Fire Opal: TextMate grammars (Shiki's scopes, exactly) run in JavaScript, coloured by VS Code /
+// Shiki themes; grammars load on demand (`loadLanguages`). The default export is the rehype plugin.
+export {
+  compileTheme,
+  fenceLanguages,
+  FontStyle,
+  hasScopes,
+  highlightWithTheme,
+  isLoaded,
+  loadLanguages,
+  type ScopedToken,
+  scopeTokenizerFor,
+  type Style,
+  type TextmateTheme,
+  Theme,
+  type ThemedToken,
+  themedHast,
+  type ThemeRule,
+} from "./textmate/index";
+export { default, rehypeFireOpal, type RehypeFireOpalOptions } from "./rehype";

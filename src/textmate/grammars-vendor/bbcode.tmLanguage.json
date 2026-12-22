@@ -1,0 +1,103 @@
+{
+  "scopeName": "text.bbcode",
+  "name": "BBCode",
+  "patterns": [
+    {
+      "include": "#body"
+    }
+  ],
+  "repository": {
+    "body": {
+      "patterns": [
+        {
+          "include": "#syn"
+        },
+        {
+          "include": "#url"
+        },
+        {
+          "include": "#bullet"
+        },
+        {
+          "include": "#bold"
+        },
+        {
+          "include": "#italic"
+        },
+        {
+          "include": "#strikethrough"
+        },
+        {
+          "include": "#underline"
+        }
+      ]
+    },
+    "syn": {
+      "name": "entity.name.type.bbcode",
+      "match": "\\[/?b\\]|\\[/?i\\]|\\[/?s\\]|\\[/?u\\]|/?url=?|\\[\\/?color(=#......)?\\]|\\[/?spoiler\\]|\\[/?list=?1?\\]|\\[/?quote\\]|\\[/?code\\]|\\[/?img\\]|\\[/?size=?.?\\]"
+    },
+    "url": {
+      "patterns": [
+        {
+          "include": "#url-title"
+        },
+        {
+          "include": "#url-link"
+        }
+      ]
+    },
+    "url-link": {
+      "name": "string.quoted.double.bbcode",
+      "match": "(?<=\\[url=)[^\\]]+"
+    },
+    "url-title": {
+      "name": "entity.name.function.bbcode",
+      "begin": "(?<=\\[url=[^\\]]+\\])[^\\[]+",
+      "end": "(?=\\[/url)?"
+    },
+    "bullet": {
+      "name": "variable.other.static.bbcode",
+      "match": "\\[\\*\\]"
+    },
+    "bold": {
+      "name": "markup.bold.bbcode",
+      "begin": "(?<=\\[b\\])",
+      "end": "(?=\\[/b\\])",
+      "patterns": [
+        {
+          "include": "#syn"
+        }
+      ]
+    },
+    "italic": {
+      "name": "markup.italic.bbcode",
+      "begin": "(?<=\\[i\\])",
+      "end": "(?=\\[/i\\])",
+      "patterns": [
+        {
+          "include": "#syn"
+        }
+      ]
+    },
+    "strikethrough": {
+      "name": "markup.strikethrough.bbcode",
+      "begin": "(?<=\\[s\\])",
+      "end": "(?=\\[/s\\])",
+      "patterns": [
+        {
+          "include": "#syn"
+        }
+      ]
+    },
+    "underline": {
+      "name": "markup.underline.bbcode",
+      "begin": "(?<=\\[u\\])",
+      "end": "(?=\\[/u\\])",
+      "patterns": [
+        {
+          "include": "#syn"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "jexl",
+  "displayName": "Jexl",
+  "scopeName": "source.jexl",
+  "comment": "Opal's own grammar for Jexl, the JavaScript Expression Language (MIT, Opal contributors): strings (single or double quoted, escapes, across lines), numbers, booleans, null, the in operator, transforms (|name(args)), function calls, identifiers and member access (with filter expressions [.field > 1] and relative .names), object literal keys, operators (// floor division, ^ power, ?:). Written from Jexl's documentation (https://github.com/TomFrost/Jexl#readme) and Opal's Prism-based grammar (src/languages/jexl.ts).",
+  "patterns": [
+    {
+      "include": "#expression"
+    }
+  ],
+  "repository": {
+    "expression": {
+      "patterns": [
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#object"
+        },
+        {
+          "include": "#transform"
+        },
+        {
+          "include": "#function"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#constant"
+        },
+        {
+          "include": "#member"
+        },
+        {
+          "include": "#identifier"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "string": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "end": "\"",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.jexl"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.jexl"
+            }
+          },
+          "name": "string.quoted.double.jexl",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.jexl"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "end": "'",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.jexl"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.jexl"
+            }
+          },
+          "name": "string.quoted.single.jexl",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.jexl"
+            }
+          ]
+        }
+      ]
+    },
+    "object": {
+      "begin": "\\{",
+      "end": "\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.dictionary.begin.jexl"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.dictionary.end.jexl"
+        }
+      },
+      "name": "meta.object.jexl",
+      "patterns": [
+        {
+          "match": "([A-Za-z_$\\x{C0}-\\x{D6}\\x{D8}-\\x{F6}\\x{F8}-\\x{2FF}\\x{370}-\\x{1FFF}\\x{2C00}-\\x{D7FF}\\x{F900}-\\x{FFFF}][\\w$\\x{C0}-\\x{D6}\\x{D8}-\\x{F6}\\x{F8}-\\x{2FF}\\x{370}-\\x{1FFF}\\x{2C00}-\\x{D7FF}\\x{F900}-\\x{FFFF}]*)\\s*(?=:)",
+          "name": "variable.other.property.key.jexl"
+        },
+        {
+          "match": "(\\\"(?:\\\\.|[^\\\"\\\\])*\\\"|'(?:\\\\.|[^'\\\\])*')\\s*(?=:)",
+          "name": "string.quoted.key.jexl"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "transform": {
+      "match": "(\\|)\\s*([A-Za-z_$\\x{C0}-\\x{D6}\\x{D8}-\\x{F6}\\x{F8}-\\x{2FF}\\x{370}-\\x{1FFF}\\x{2C00}-\\x{D7FF}\\x{F900}-\\x{FFFF}][\\w$\\x{C0}-\\x{D6}\\x{D8}-\\x{F6}\\x{F8}-\\x{2FF}\\x{370}-\\x{1FFF}\\x{2C00}-\\x{D7FF}\\x{F900}-\\x{FFFF}]*)",
+      "captures": {
+        "1": {
+          "name": "keyword.operator.transform.jexl"
+        },
+        "2": {
+          "name": "support.function.transform.jexl"
+        }
+      }
+    },
+    "function": {
+      "match": "[A-Za-z_$\\x{C0}-\\x{D6}\\x{D8}-\\x{F6}\\x{F8}-\\x{2FF}\\x{370}-\\x{1FFF}\\x{2C00}-\\x{D7FF}\\x{F900}-\\x{FFFF}][\\w$\\x{C0}-\\x{D6}\\x{D8}-\\x{F6}\\x{F8}-\\x{2FF}\\x{370}-\\x{1FFF}\\x{2C00}-\\x{D7FF}\\x{F900}-\\x{FFFF}]*(?=\\s*\\()",
+      "name": "entity.name.function.jexl"
+    },
+    "number": {
+      "match": "(?<![\\w$.])(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?![\\w$])",
+      "name": "constant.numeric.jexl"
+    },
+    "constant": {
+      "patterns": [
+        {
+          "match": "\\b(?:true|false)\\b",
+          "name": "constant.language.boolean.jexl"
+        },
+        {
+          "match": "\\bnull\\b",
+          "name": "constant.language.null.jexl"
+        },
+        {
+          "match": "\\bin\\b",
+          "name": "keyword.operator.in.jexl"
+        }
+      ]
+    },
+    "member": {
+      "match": "(\\.)\\s*([A-Za-z_$\\x{C0}-\\x{D6}\\x{D8}-\\x{F6}\\x{F8}-\\x{2FF}\\x{370}-\\x{1FFF}\\x{2C00}-\\x{D7FF}\\x{F900}-\\x{FFFF}][\\w$\\x{C0}-\\x{D6}\\x{D8}-\\x{F6}\\x{F8}-\\x{2FF}\\x{370}-\\x{1FFF}\\x{2C00}-\\x{D7FF}\\x{F900}-\\x{FFFF}]*)",
+      "captures": {
+        "1": {
+          "name": "punctuation.accessor.jexl"
+        },
+        "2": {
+          "name": "variable.other.property.jexl"
+        }
+      }
+    },
+    "identifier": {
+      "match": "[A-Za-z_$\\x{C0}-\\x{D6}\\x{D8}-\\x{F6}\\x{F8}-\\x{2FF}\\x{370}-\\x{1FFF}\\x{2C00}-\\x{D7FF}\\x{F900}-\\x{FFFF}][\\w$\\x{C0}-\\x{D6}\\x{D8}-\\x{F6}\\x{F8}-\\x{2FF}\\x{370}-\\x{1FFF}\\x{2C00}-\\x{D7FF}\\x{F900}-\\x{FFFF}]*",
+      "name": "variable.other.jexl"
+    },
+    "operator": {
+      "match": "//|==|!=|<=|>=|&&|\\|\\||[<>!+\\-*/%^?:]",
+      "name": "keyword.operator.jexl"
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.jexl"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.section.brackets.jexl"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.jexl"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+c Test text written for Opal (MIT): a small keyboard.
+store(&VERSION) '10.0'
+store(&NAME) 'Sample Keyboard'
+store(&TARGETS) 'any'
+store(&LAYOUTFILE) 'sample.keyman-touch-layout'
+begin Unicode > use(main)
+
+store(vowels) 'aeiou'
+store(accented) 'áéíóú'
+store(digits) '0' .. '9'
+
+group(main) using keys
+
+c Rules: context + key > output
+any(vowels) + "'" > index(accented, 1)
++ [SHIFT K_A] > U+00C4
++ [CTRL ALT K_E] > 'é' c a trailing comment
+'n' + '~' > d241
++ [K_BKQUOTE] > deadkey(grave)
+deadkey(grave) + any(vowels) > index(accented, 2) beep
+if(&platform = 'touch') + [T_new_1] > 'x' layer('numeric')
+$keymanweb: + [K_ENTER] > context
+nomatch > use(fallback)
+
+group(fallback)
+match > outs(digits)

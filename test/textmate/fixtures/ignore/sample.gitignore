@@ -1,0 +1,7 @@
+# build output
+/dist/
+node_modules/
+*.log
+!keep.log
+**/tmp/**
+.env.*

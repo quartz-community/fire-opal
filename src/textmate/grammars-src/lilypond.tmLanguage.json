@@ -1,0 +1,556 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "lilypond",
+  "scopeName": "source.lilypond",
+  "displayName": "LilyPond",
+  "aliases": ["ly"],
+  "fileTypes": ["ly", "ily"],
+  "comment": "Opal's own LilyPond grammar (MIT, Opal contributors), written from LilyPond's documentation (https://lilypond.org/doc/v2.24/Documentation/notation/file-structure, .../notation/input-modes, .../learning/simple-notation, .../learning/multiple-staves, .../learning/modifying-context-properties, .../extending/lilypond-scheme-syntax, .../extending/lilypond-variables, .../internals/contexts; the command words from .../notation/lilypond-command-index) and Opal's Prism-based grammar (src/languages/lilypond.ts). Embedded Scheme (# and $) is highlighted by a small Scheme subset of its own. Compiled into src/textmate/grammars/ by scripts/textmate/gen-local.ts.",
+  "patterns": [
+    {
+      "include": "#music"
+    }
+  ],
+  "repository": {
+    "music": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#scheme-embed"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#new-context"
+        },
+        {
+          "include": "#command"
+        },
+        {
+          "include": "#assignment"
+        },
+        {
+          "include": "#property-assignment"
+        },
+        {
+          "include": "#context-path"
+        },
+        {
+          "include": "#note"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "comment": {
+      "patterns": [
+        {
+          "begin": "%\\{",
+          "end": "%\\}",
+          "name": "comment.block.lilypond",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.lilypond"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.lilypond"
+            }
+          }
+        },
+        {
+          "match": "(%).*$",
+          "name": "comment.line.percentage.lilypond",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.lilypond"
+            }
+          }
+        }
+      ]
+    },
+    "string": {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.lilypond",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.lilypond"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.lilypond"
+        }
+      },
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.lilypond"
+        }
+      ]
+    },
+    "scheme-embed": {
+      "comment": "# or $ (and #@, $@) then one Scheme expression",
+      "patterns": [
+        {
+          "begin": "(?<![^\\s=(<{\\[])([#$]@?)(')?(\\()",
+          "end": "\\)",
+          "name": "meta.embedded.scheme.lilypond",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.scheme.lilypond"
+            },
+            "2": {
+              "name": "keyword.operator.quote.scheme.lilypond"
+            },
+            "3": {
+              "name": "punctuation.section.parens.begin.scheme.lilypond"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.parens.end.scheme.lilypond"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#scheme-head"
+            },
+            {
+              "include": "#scheme"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![^\\s=(<{\\[])([#$])(?=\")",
+          "end": "(?<=\")",
+          "name": "meta.embedded.scheme.lilypond",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.scheme.lilypond"
+            }
+          },
+          "patterns": [
+            {
+              "begin": "\"",
+              "end": "\"",
+              "name": "string.quoted.double.scheme.lilypond",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.definition.string.begin.lilypond"
+                }
+              },
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.definition.string.end.lilypond"
+                }
+              },
+              "patterns": [
+                {
+                  "match": "\\\\.",
+                  "name": "constant.character.escape.scheme.lilypond"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "match": "(?<![^\\s=(<{\\[])([#$])(#(?:t|f|true|false))(?![\\w-])",
+          "name": "meta.embedded.scheme.lilypond",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.scheme.lilypond"
+            },
+            "2": {
+              "name": "constant.language.boolean.scheme.lilypond"
+            }
+          }
+        },
+        {
+          "match": "(?<![^\\s=(<{\\[])([#$])(#x[0-9A-Fa-f]+|[-+]?\\d+(?:[./]\\d+)?)(?![^\\s()\\[\\]{}\"';`,#])",
+          "name": "meta.embedded.scheme.lilypond",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.scheme.lilypond"
+            },
+            "2": {
+              "name": "constant.numeric.scheme.lilypond"
+            }
+          }
+        },
+        {
+          "match": "(?<![^\\s=(<{\\[])([#$])([`'])([^\\s()\\[\\]{}\"';`,#]+)",
+          "name": "meta.embedded.scheme.lilypond",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.scheme.lilypond"
+            },
+            "2": {
+              "name": "keyword.operator.quote.scheme.lilypond"
+            },
+            "3": {
+              "name": "constant.other.symbol.scheme.lilypond"
+            }
+          }
+        },
+        {
+          "match": "(?<![^\\s=(<{\\[])([#$])([^\\s()\\[\\]{}\"';`,#]+)",
+          "name": "meta.embedded.scheme.lilypond",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.scheme.lilypond"
+            },
+            "2": {
+              "name": "variable.other.scheme.lilypond"
+            }
+          }
+        }
+      ]
+    },
+    "scheme-head": {
+      "comment": "the first item of a list: a special form or the function called",
+      "patterns": [
+        {
+          "match": "(?<=\\()\\s*(define-markup-list-command|define-scheme-function|define-music-function|define-event-function|define-markup-command|define-void-function|define-public|define-syntax|quasiquote|make-music|unquote|define|lambda|letrec|unless|let\\*|begin|set\\!|quote|cond|case|else|when|let|and|if|or|do)(?![^\\s()\\[\\]{}\"';`,#])",
+          "captures": {
+            "1": {
+              "name": "keyword.control.scheme.lilypond"
+            }
+          }
+        },
+        {
+          "match": "(?<=\\()\\s*([^\\s()\\[\\]{}\"';`,#\\d.+-][^\\s()\\[\\]{}\"';`,#]*|[+\\-*/<>=]+(?![^\\s()\\[\\]{}\"';`,#]))",
+          "captures": {
+            "1": {
+              "name": "support.function.scheme.lilypond"
+            }
+          }
+        }
+      ]
+    },
+    "scheme": {
+      "patterns": [
+        {
+          "match": "(;).*$",
+          "name": "comment.line.semicolon.scheme.lilypond",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.scheme.lilypond"
+            }
+          }
+        },
+        {
+          "begin": "#!",
+          "end": "!#",
+          "name": "comment.block.scheme.lilypond"
+        },
+        {
+          "begin": "#\\|",
+          "end": "\\|#",
+          "name": "comment.block.scheme.lilypond"
+        },
+        {
+          "begin": "#\\{",
+          "end": "#\\}",
+          "name": "meta.embedded.lilypond.lilypond",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.begin.scheme.lilypond"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.end.scheme.lilypond"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#music"
+            }
+          ]
+        },
+        {
+          "begin": "\"",
+          "end": "\"",
+          "name": "string.quoted.double.scheme.lilypond",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.lilypond"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.lilypond"
+            }
+          },
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.scheme.lilypond"
+            }
+          ]
+        },
+        {
+          "match": "#(?:t|f|true|false)(?![\\w-])",
+          "name": "constant.language.boolean.scheme.lilypond"
+        },
+        {
+          "match": "#\\\\(?:[A-Za-z]+|.)",
+          "name": "constant.character.scheme.lilypond"
+        },
+        {
+          "match": "#x[0-9A-Fa-f]+",
+          "name": "constant.numeric.scheme.lilypond"
+        },
+        {
+          "begin": "([`']|,@?)?(#?\\()",
+          "end": "\\)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.quote.scheme.lilypond"
+            },
+            "2": {
+              "name": "punctuation.section.parens.begin.scheme.lilypond"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.parens.end.scheme.lilypond"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#scheme-head"
+            },
+            {
+              "include": "#scheme"
+            }
+          ]
+        },
+        {
+          "match": "([`']|,@?)([^\\s()\\[\\]{}\"';`,#]+)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.quote.scheme.lilypond"
+            },
+            "2": {
+              "name": "constant.other.symbol.scheme.lilypond"
+            }
+          }
+        },
+        {
+          "match": "(?<![^\\s()\\[\\]{}\"';`,#])[-+]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:/\\d+)?(?:e[-+]?\\d+)?(?![^\\s()\\[\\]{}\"';`,#])",
+          "name": "constant.numeric.scheme.lilypond"
+        },
+        {
+          "match": "(?<=\\s)\\.(?=\\s)",
+          "name": "punctuation.separator.pair.scheme.lilypond"
+        },
+        {
+          "match": "\\$|#",
+          "name": "punctuation.definition.scheme.lilypond"
+        }
+      ]
+    },
+    "new-context": {
+      "match": "(\\\\)(new|context|change)\\s+([A-Za-z]+)(?![\\w-])",
+      "captures": {
+        "1": {
+          "name": "keyword.control.lilypond punctuation.definition.keyword.lilypond"
+        },
+        "2": {
+          "name": "keyword.control.lilypond"
+        },
+        "3": {
+          "name": "entity.name.type.context.lilypond"
+        }
+      }
+    },
+    "command": {
+      "patterns": [
+        {
+          "match": "(\\\\)((?:sourcefileline|sourcefilename|removeWithTag|defaultchild|alternative|appendToTag|keepWithTag|figuremode|markuplist|addlyrics|chordmode|lyricmode|pushToTag|transpose|absolute|bookpart|consists|drummode|lyricsto|notemode|override|relative|accepts|context|figures|include|partial|version|change|chords|denies|header|layout|lyrics|markup|remove|repeat|revert|tuplet|alias|drums|fixed|grace|paper|score|tempo|times|tweak|unset|book|clef|mark|midi|once|time|with|bar|key|new|set|tag)(?![\\w-]))",
+          "name": "keyword.control.lilypond",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.keyword.lilypond"
+            }
+          }
+        },
+        {
+          "match": "(\\\\)((?:decresc|cresc|fffff|ppppp|ffff|pppp|dim|fff|ppp|rfz|sff|sfp|sfz|spp|ff|fp|mf|mp|pp|sf|f|p)(?![\\w-]))",
+          "name": "keyword.other.dynamic.lilypond",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.keyword.lilypond"
+            }
+          }
+        },
+        {
+          "match": "(\\\\)((?:mixolydian|phrygian|aeolian|locrian|dorian|ionian|lydian|major|minor)(?![\\w-]))",
+          "name": "support.constant.mode.lilypond",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.keyword.lilypond"
+            }
+          }
+        },
+        {
+          "match": "(\\\\)[A-Za-z](?:[\\w-]*[A-Za-z0-9])?",
+          "name": "support.function.lilypond",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.keyword.lilypond"
+            }
+          }
+        },
+        {
+          "match": "\\\\[()\\[\\]<>!\\\\]",
+          "name": "keyword.operator.lilypond"
+        }
+      ]
+    },
+    "assignment": {
+      "match": "^\\s*([A-Za-z][A-Za-z_-]*)\\s*(=)(?!=)",
+      "captures": {
+        "1": {
+          "name": "entity.name.variable.lilypond"
+        },
+        "2": {
+          "name": "keyword.operator.assignment.lilypond"
+        }
+      }
+    },
+    "property-assignment": {
+      "match": "(?<![\\w\\\\.-])([a-z][A-Za-z-]*[A-Za-z])\\s*(?==(?!=))",
+      "captures": {
+        "1": {
+          "name": "variable.other.property.lilypond"
+        }
+      }
+    },
+    "context-path": {
+      "patterns": [
+        {
+          "match": "\\b([A-Z][A-Za-z]*)(\\.)(?=[A-Za-z])",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.lilypond"
+            },
+            "2": {
+              "name": "punctuation.accessor.lilypond"
+            }
+          }
+        },
+        {
+          "match": "(?<=[A-Za-z]\\.)([A-Z][A-Za-z]*)(?:(\\.)(?=[a-z]))?",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.lilypond"
+            },
+            "2": {
+              "name": "punctuation.accessor.lilypond"
+            }
+          }
+        },
+        {
+          "match": "(?<=[A-Za-z]\\.)([a-z][\\w-]*[a-z0-9]|[a-z])",
+          "captures": {
+            "1": {
+              "name": "variable.other.property.lilypond"
+            }
+          }
+        }
+      ]
+    },
+    "note": {
+      "comment": "a note (Dutch names with is/es), rest r R, skip s, chord repeat q",
+      "match": "(?<![\\w\\\\-])([a-h](?:isis|eses|is|es|ih|eh|s)?|[rRsq])(?=[\\s',\\d~()\\[\\]<>^_.!?\\-=}|*\\\\]|$)",
+      "captures": {
+        "1": {
+          "name": "constant.other.note.lilypond"
+        }
+      }
+    },
+    "number": {
+      "match": "(?<!\\d)\\d+(?:\\.\\d+|/\\d+)?",
+      "name": "constant.numeric.lilypond"
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "<<|>>",
+          "name": "punctuation.section.simultaneous.lilypond"
+        },
+        {
+          "match": "--|__",
+          "name": "keyword.operator.lyric.lilypond"
+        },
+        {
+          "match": "[-_^](?:[.>^_+!-]|(?=\\d))|[_^]",
+          "name": "keyword.operator.articulation.lilypond"
+        },
+        {
+          "match": "'+|,+",
+          "name": "keyword.operator.octave.lilypond"
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.lilypond"
+        },
+        {
+          "match": "\\|",
+          "name": "keyword.operator.bar-check.lilypond"
+        },
+        {
+          "match": "~",
+          "name": "keyword.operator.tie.lilypond"
+        },
+        {
+          "match": "\\*",
+          "name": "keyword.operator.duration-scale.lilypond"
+        },
+        {
+          "match": "[.!?]",
+          "name": "punctuation.definition.duration.lilypond"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "\\{",
+          "name": "punctuation.section.braces.begin.lilypond"
+        },
+        {
+          "match": "\\}",
+          "name": "punctuation.section.braces.end.lilypond"
+        },
+        {
+          "match": "[()]",
+          "name": "punctuation.definition.slur.lilypond"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.definition.beam.lilypond"
+        },
+        {
+          "match": "[<>]",
+          "name": "punctuation.definition.chord.lilypond"
+        }
+      ]
+    }
+  }
+}

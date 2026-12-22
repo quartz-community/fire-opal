@@ -1,0 +1,436 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "aspnet",
+  "displayName": "ASP.NET",
+  "scopeName": "text.html.aspnet",
+  "comment": "Opal's own grammar for ASP.NET Web Forms pages (MIT, Opal contributors), over HTML (text.html.basic) with C# (source.cs): server-side comments <%-- --%>, directives <%@ Page … %> with their attributes, code render blocks <% %>, expressions <%= %>, <%: %>, data binding <%# %>, expression builders <%$ %> (also inside HTML attribute values, by injection), server controls (<asp:Button runat=\"server\" />), <script runat=\"server\"> with C# class members. Written from Microsoft's ASP.NET Web Forms documentation (https://learn.microsoft.com/en-us/previous-versions/aspnet/fy30at8h(v=vs.100) ASP.NET Web Page Syntax, https://learn.microsoft.com/en-us/previous-versions/aspnet/xz702w3e(v=vs.100) directives, https://learn.microsoft.com/en-us/previous-versions/aspnet/ms178135(v=vs.100) code render blocks) and Opal's Prism-based grammar (src/languages/aspnet.ts).",
+  "embeddedLangs": ["html", "csharp"],
+  "patterns": [
+    {
+      "include": "text.html.basic"
+    }
+  ],
+  "injections": {
+    "L:text.html.aspnet - (comment.block.aspnet | meta.embedded.block.cs | meta.embedded.line.cs | meta.directive.aspnet)": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#directive"
+        },
+        {
+          "include": "#server-script"
+        },
+        {
+          "include": "#code-block"
+        },
+        {
+          "include": "#server-control"
+        }
+      ]
+    }
+  },
+  "repository": {
+    "comment": {
+      "begin": "<%--",
+      "end": "--%>",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.begin.aspnet"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.end.aspnet"
+        }
+      },
+      "name": "comment.block.aspnet"
+    },
+    "directive": {
+      "begin": "(<%)\\s*(@)\\s*(?:(?i:(PreviousPageType|Application|OutputCache|Implements|MasterType|WebHandler|WebService|Reference|Assembly|Register|Control|Import|Master|Page))\\b)?",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.embedded.begin.aspnet"
+        },
+        "2": {
+          "name": "punctuation.definition.directive.aspnet"
+        },
+        "3": {
+          "name": "keyword.other.directive.aspnet"
+        }
+      },
+      "end": "%>",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.embedded.end.aspnet"
+        }
+      },
+      "name": "meta.directive.aspnet",
+      "patterns": [
+        {
+          "match": "[A-Za-z_][\\w:.-]*",
+          "name": "entity.other.attribute-name.aspnet"
+        },
+        {
+          "match": "=",
+          "name": "punctuation.separator.key-value.aspnet"
+        },
+        {
+          "begin": "\"",
+          "end": "\"",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.aspnet"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.aspnet"
+            }
+          },
+          "name": "string.quoted.double.aspnet",
+          "patterns": [
+            {
+              "include": "#code-block"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "end": "'",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.aspnet"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.aspnet"
+            }
+          },
+          "name": "string.quoted.single.aspnet",
+          "patterns": [
+            {
+              "include": "#code-block"
+            }
+          ]
+        }
+      ]
+    },
+    "code-block": {
+      "patterns": [
+        {
+          "begin": "(<%)(=|:|#:?|\\$)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.section.embedded.begin.aspnet"
+            },
+            "2": {
+              "name": "keyword.operator.output.aspnet"
+            }
+          },
+          "end": "%>",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.end.aspnet"
+            }
+          },
+          "contentName": "meta.embedded.line.cs",
+          "patterns": [
+            {
+              "include": "#cs-comment"
+            },
+            {
+              "match": "(?<=\\$)\\s*(\\w+)\\s*(:)",
+              "captures": {
+                "1": {
+                  "name": "support.class.expression-builder.aspnet"
+                },
+                "2": {
+                  "name": "punctuation.separator.aspnet"
+                }
+              }
+            },
+            {
+              "include": "source.cs#expression"
+            }
+          ]
+        },
+        {
+          "begin": "<%(?!@|--)",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.begin.aspnet"
+            }
+          },
+          "end": "%>",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.end.aspnet"
+            }
+          },
+          "contentName": "meta.embedded.block.cs",
+          "patterns": [
+            {
+              "include": "#cs-comment"
+            },
+            {
+              "match": "\\b(foreach)\\s*(\\()\\s*(?:(var)|([\\w.]+(?:<[\\w.,\\s]*>)?(?:\\[\\])*\\??))\\s+(\\w+)\\s+(in)\\b",
+              "captures": {
+                "1": {
+                  "name": "keyword.control.loop.foreach.cs"
+                },
+                "2": {
+                  "name": "punctuation.parenthesis.open.cs"
+                },
+                "3": {
+                  "name": "storage.type.var.cs"
+                },
+                "4": {
+                  "name": "entity.name.type.cs"
+                },
+                "5": {
+                  "name": "entity.name.variable.local.cs"
+                },
+                "6": {
+                  "name": "keyword.control.loop.in.cs"
+                }
+              }
+            },
+            {
+              "match": "\\b(continue|default|finally|foreach|return|switch|break|catch|throw|using|while|yield|case|else|goto|lock|when|for|try|do|if|in)\\b",
+              "name": "keyword.control.flow.cs"
+            },
+            {
+              "match": "\\)",
+              "name": "punctuation.parenthesis.close.cs"
+            },
+            {
+              "match": "\\{",
+              "name": "punctuation.curlybrace.open.cs"
+            },
+            {
+              "match": "\\}",
+              "name": "punctuation.curlybrace.close.cs"
+            },
+            {
+              "include": "source.cs#local-variable-declaration"
+            },
+            {
+              "include": "source.cs#expression"
+            },
+            {
+              "include": "source.cs#punctuation-semicolon"
+            },
+            {
+              "include": "source.cs#punctuation-comma"
+            }
+          ]
+        }
+      ]
+    },
+    "cs-comment": {
+      "patterns": [
+        {
+          "match": "(//).*?(?=%>|$)",
+          "name": "comment.line.double-slash.cs",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.cs"
+            }
+          }
+        },
+        {
+          "begin": "/\\*",
+          "end": "\\*/",
+          "captures": {
+            "0": {
+              "name": "punctuation.definition.comment.cs"
+            }
+          },
+          "name": "comment.block.cs"
+        }
+      ]
+    },
+    "server-script": {
+      "begin": "(?i)(<)(script)\\b(?=[^>]*\\brunat\\s*=\\s*['\\\"]?server\\b)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.html"
+        },
+        "2": {
+          "name": "entity.name.tag.html"
+        }
+      },
+      "end": "(?i)(</)(script)\\s*(>)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.html"
+        },
+        "2": {
+          "name": "entity.name.tag.html"
+        },
+        "3": {
+          "name": "punctuation.definition.tag.end.html"
+        }
+      },
+      "name": "meta.tag.script.server.aspnet",
+      "patterns": [
+        {
+          "begin": "\\G",
+          "end": ">",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.tag.end.html"
+            }
+          },
+          "patterns": [
+            {
+              "match": "[A-Za-z_][\\w:.-]*",
+              "name": "entity.other.attribute-name.aspnet"
+            },
+            {
+              "match": "=",
+              "name": "punctuation.separator.key-value.aspnet"
+            },
+            {
+              "begin": "\"",
+              "end": "\"",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.definition.string.begin.aspnet"
+                }
+              },
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.definition.string.end.aspnet"
+                }
+              },
+              "name": "string.quoted.double.aspnet",
+              "patterns": [
+                {
+                  "include": "#code-block"
+                }
+              ]
+            },
+            {
+              "begin": "'",
+              "end": "'",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.definition.string.begin.aspnet"
+                }
+              },
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.definition.string.end.aspnet"
+                }
+              },
+              "name": "string.quoted.single.aspnet",
+              "patterns": [
+                {
+                  "include": "#code-block"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "begin": "(?<=>)",
+          "end": "(?i)(?=</script\\s*>)",
+          "contentName": "meta.embedded.block.cs",
+          "patterns": [
+            {
+              "include": "#cs-comment"
+            },
+            {
+              "include": "source.cs#class-or-struct-members"
+            },
+            {
+              "include": "source.cs"
+            }
+          ]
+        }
+      ]
+    },
+    "server-control": {
+      "begin": "(</?)([A-Za-z]\\w*)(:)([A-Za-z][\\w.]*)(?=[\\s/>])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.tag.begin.aspnet"
+        },
+        "2": {
+          "name": "entity.name.tag.namespace.aspnet"
+        },
+        "3": {
+          "name": "punctuation.separator.namespace.aspnet"
+        },
+        "4": {
+          "name": "entity.name.tag.server-control.aspnet"
+        }
+      },
+      "end": "/?>",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.end.aspnet"
+        }
+      },
+      "name": "meta.tag.server-control.aspnet",
+      "patterns": [
+        {
+          "match": "(?i)\\brunat\\b",
+          "name": "entity.other.attribute-name.runat.aspnet"
+        },
+        {
+          "match": "[A-Za-z_][\\w:.-]*",
+          "name": "entity.other.attribute-name.aspnet"
+        },
+        {
+          "match": "=",
+          "name": "punctuation.separator.key-value.aspnet"
+        },
+        {
+          "begin": "\"",
+          "end": "\"",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.aspnet"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.aspnet"
+            }
+          },
+          "name": "string.quoted.double.aspnet",
+          "patterns": [
+            {
+              "include": "#code-block"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "end": "'",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.aspnet"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.aspnet"
+            }
+          },
+          "name": "string.quoted.single.aspnet",
+          "patterns": [
+            {
+              "include": "#code-block"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

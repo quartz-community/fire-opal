@@ -1,0 +1,19 @@
+% 1. Title: Weather data, written for Opal's tests
+%
+@RELATION weather
+
+@ATTRIBUTE outlook {sunny, overcast, rainy}
+@ATTRIBUTE temperature NUMERIC
+@ATTRIBUTE humidity real
+@ATTRIBUTE 'wind speed' INTEGER
+@ATTRIBUTE windy {TRUE, FALSE}
+@ATTRIBUTE note string
+@ATTRIBUTE observed DATE "yyyy-MM-dd HH:mm:ss"
+@ATTRIBUTE play {yes, no}
+
+@DATA
+sunny,85,85,12,FALSE,'hot, dry',"2026-07-01 12:00:00",no
+overcast,83,86.5,?,FALSE,"it's \"cloudy\"","2026-07-02 09:30:00",yes
+rainy,-1.5e1,96,4,?,?,?,yes
+{0 rainy, 3 7, 7 yes}, {0.75}
+% end of data

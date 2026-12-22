@@ -1,0 +1,163 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "jsstacktrace",
+  "displayName": "JavaScript stack trace",
+  "scopeName": "text.jsstacktrace",
+  "comment": "Opal's own grammar for JavaScript stack traces (MIT, Opal contributors) in V8's format (Node.js, Chrome, Deno, Bun): the error line (name and message), `at` frames (async, new, the function or method with [as alias], the location in parentheses or bare: file or URL, line and column, eval origins, <anonymous>), frames in node_modules or Node.js internals dimmed as comments (as Prism's not-my-code). Written from V8's stack trace API documentation (https://v8.dev/docs/stack-trace-api) and Node.js's errors documentation (https://nodejs.org/api/errors.html#errorstack), and Opal's Prism-based grammar (src/languages/jsstacktrace.ts).",
+  "patterns": [
+    {
+      "include": "#not-my-code"
+    },
+    {
+      "include": "#frame"
+    },
+    {
+      "include": "#error"
+    }
+  ],
+  "repository": {
+    "error": {
+      "patterns": [
+        {
+          "match": "^(?:(Uncaught)[ \\t]+)?((?:[A-Z][\\w$]*)?(?:Error|Exception)|[A-Z][\\w$]*(?=: ))(?:[ \\t]+(\\[)([\\w$]+)(\\]))?(:)(.*)$",
+          "name": "meta.error.jsstacktrace",
+          "captures": {
+            "1": {
+              "name": "keyword.other.uncaught.jsstacktrace"
+            },
+            "2": {
+              "name": "entity.name.type.class.error.jsstacktrace"
+            },
+            "3": {
+              "name": "punctuation.definition.code.begin.jsstacktrace"
+            },
+            "4": {
+              "name": "constant.other.error-code.jsstacktrace"
+            },
+            "5": {
+              "name": "punctuation.definition.code.end.jsstacktrace"
+            },
+            "6": {
+              "name": "punctuation.separator.colon.jsstacktrace"
+            },
+            "7": {
+              "name": "string.unquoted.message.jsstacktrace"
+            }
+          }
+        },
+        {
+          "match": "^\\S.*$",
+          "name": "string.unquoted.message.jsstacktrace"
+        }
+      ]
+    },
+    "not-my-code": {
+      "match": "^([ \\t]+)(at)([ \\t]+)((?:node\\.js|<unknown>|.*(?:node_modules|\\((?:node:)?internal/|\\(node:|\\(<anonymous>\\)|\\(<unknown>|<anonymous>$|\\(node\\.js)).*)$",
+      "captures": {
+        "2": {
+          "name": "comment.line.frame.keyword.jsstacktrace"
+        },
+        "4": {
+          "name": "comment.line.frame.not-my-code.jsstacktrace"
+        }
+      }
+    },
+    "frame": {
+      "begin": "^[ \\t]+(at)[ \\t]+",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.at.jsstacktrace"
+        }
+      },
+      "end": "$",
+      "name": "meta.stack-frame.jsstacktrace",
+      "patterns": [
+        {
+          "match": "(?<=at[ \\t]|async[ \\t]|new[ \\t])[ \\t]*([_$A-Za-z\\x{A0}-\\x{FFFF}<][.$\\w\\x{A0}-\\x{FFFF}<>]*)(?=[ \\t]+(?:\\[as[ \\t][^\\]]*\\][ \\t]+)?\\(|[ \\t]*$)",
+          "captures": {
+            "1": {
+              "patterns": [
+                {
+                  "match": "\\.",
+                  "name": "punctuation.separator.period.jsstacktrace"
+                },
+                {
+                  "match": "<anonymous>",
+                  "name": "variable.language.anonymous.jsstacktrace"
+                },
+                {
+                  "match": "[^.]+",
+                  "name": "entity.name.function.jsstacktrace"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "(\\[)(?:(as)[ \\t]+)?([_$A-Za-z\\x{A0}-\\x{FFFF}][$\\w\\x{A0}-\\x{FFFF}]*)(\\])",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.alias.begin.jsstacktrace"
+            },
+            "2": {
+              "name": "keyword.other.as.jsstacktrace"
+            },
+            "3": {
+              "name": "variable.other.alias.jsstacktrace"
+            },
+            "4": {
+              "name": "punctuation.definition.alias.end.jsstacktrace"
+            }
+          }
+        },
+        {
+          "include": "#location"
+        },
+        {
+          "match": "\\(",
+          "name": "punctuation.section.parens.begin.jsstacktrace"
+        },
+        {
+          "match": "\\)",
+          "name": "punctuation.section.parens.end.jsstacktrace"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.jsstacktrace"
+        },
+        {
+          "match": "\\b(eval at|at|new|async)\\b",
+          "name": "keyword.other.jsstacktrace"
+        },
+        {
+          "match": "<anonymous>|<unknown>|native",
+          "name": "variable.language.anonymous.jsstacktrace"
+        },
+        {
+          "match": "\\bindex[ \\t]+\\d+\\b",
+          "name": "constant.numeric.index.jsstacktrace"
+        }
+      ]
+    },
+    "location": {
+      "match": "(?<=^|[\\s(])((?:[A-Za-z][\\w+.-]*:(?=/)|[A-Za-z]:(?=[\\\\/]))?(?:[^():\\r\\n]|:(?!\\d+(?::\\d+)?(?:\\)|[ \\t]*$)))*)(:)(\\d+)(?:(:)(\\d+))?(?=\\)|[ \\t]*$)",
+      "captures": {
+        "1": {
+          "name": "string.unquoted.file-name.jsstacktrace"
+        },
+        "2": {
+          "name": "punctuation.separator.colon.jsstacktrace"
+        },
+        "3": {
+          "name": "constant.numeric.line-number.jsstacktrace"
+        },
+        "4": {
+          "name": "punctuation.separator.colon.jsstacktrace"
+        },
+        "5": {
+          "name": "constant.numeric.column-number.jsstacktrace"
+        }
+      }
+    }
+  }
+}

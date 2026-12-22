@@ -1,0 +1,28 @@
+#+TITLE: Notes
+#+AUTHOR: Someone
+* TODO Heading one                                              :work:urgent:
+  SCHEDULED: <2026-12-21 Mon 10:00>
+  :PROPERTIES:
+  :ID:       1234
+  :END:
+Some *bold*, /italic/, =verbatim=, ~code~ and +strike+ text with a [[https://example.com][link]].
+** DONE Sub heading
+- item one
+- [X] checked item
+  1. nested numbered
+| Name | Value |
+|------+-------|
+| a    |     1 |
+#+BEGIN_SRC python :results output
+def f(x):
+    return x * 2
+print(f(21))
+#+END_SRC
+#+begin_quote
+A quote.
+#+end_quote
+: fixed width line
+# a comment
+\begin{equation}
+E = mc^2
+\end{equation}
