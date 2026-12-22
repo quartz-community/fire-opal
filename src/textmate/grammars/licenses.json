@@ -3467,6 +3467,9 @@
    "checked": "2026-12-21",
    "evidence": [
     "https://github.com/nwolverson/vscode-language-purescript/blob/b7641936190d6d8eb346660284dab3a5d1cc636f/LICENSE.md"
+   ],
+   "modifications": [
+    "rule repository/string_double_colon_parens/patterns/0's match regex rewritten to match the same, without catastrophic backtracking (a string with `::` in parentheses: Shiki takes seconds on a line of nested `\"(`)"
    ]
   },
   "python": {
@@ -3903,6 +3906,9 @@
    "licenseUrl": "https://raw.githubusercontent.com/borama/vscode-ruby-slim/main/LICENSE",
    "copyright": [
     "Copyright (c) 2023 Matouš Borák"
+   ],
+   "modifications": [
+    "rule repository/inline-text/patterns/2's match regex rewritten to match the same, reading each text one way (inline text: faster on long lines)"
    ]
   },
   "slim-interpolated-ruby": {

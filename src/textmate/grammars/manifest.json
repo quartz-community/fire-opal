@@ -3436,8 +3436,8 @@
   "bundled": true,
   "rules": 130,
   "regexes": 79,
-  "bytes": 34315,
-  "gzip": 4240
+  "bytes": 35166,
+  "gzip": 4368
  },
  "qml": {
   "scope": "source.qml",
@@ -3693,8 +3693,8 @@
   "bundled": true,
   "rules": 54,
   "regexes": 65,
-  "bytes": 18544,
-  "gzip": 2938
+  "bytes": 18609,
+  "gzip": 2965
  },
  "smalltalk": {
   "scope": "source.smalltalk.gnu",
