@@ -428,9 +428,12 @@ function regexOf(g: GrammarData, id: number): Re {
   return re;
 }
 
-/** Injections: when they apply (by the scopes), priority (-1 `L:`, 1 `R:`), patterns. */
+/**
+ * Injections: when they apply (by how far each of the grammar's scope paths has matched the scopes,
+ * see Scopes.paths), priority (-1 `L:`, 1 `R:`), patterns.
+ */
 interface Injection {
-  matches: (scopes: readonly string[]) => boolean;
+  matches: (paths: Int32Array) => boolean;
   priority: number;
   rule: Rule;
 }
@@ -491,6 +494,8 @@ export class Linked {
   private readonly rules = new Map<GrammarData, Array<Rule | undefined>>();
   readonly root: Rule;
   readonly injections: Injection[] = [];
+  /** The scope paths (`a b c`) the injections' selectors test the scopes with. */
+  readonly paths: string[][] = [];
   /** Resolved ends with back references, by rule and source. */
   readonly ends = new Map<string, Re>();
 
@@ -500,7 +505,7 @@ export class Linked {
   ) {
     this.root = this.rule(base, 0);
     const add = (selector: string, rule: Rule) => {
-      for (const m of selectors(selector)) this.injections.push({ ...m, rule });
+      for (const m of selectors(selector, this.paths)) this.injections.push({ ...m, rule });
     };
     for (const [sel, id] of base.injections ?? []) add(sel, this.rule(base, id));
     for (const g of registry.injectionsFor(base.scope))
@@ -691,13 +696,14 @@ export class Linked {
 
 function selectors(
   selector: string,
-): Array<{ matches: (s: readonly string[]) => boolean; priority: number }> {
+  paths: string[][],
+): Array<{ matches: (s: Int32Array) => boolean; priority: number }> {
   const tokens = selector.match(/([LR]:|[\w.:][\w.:-]*|[,|\-()])/g) ?? [];
   let i = 0;
   let token: string | undefined = tokens[i++];
   const next = () => (token = tokens[i++]);
   const isIdent = (t: string | undefined) => !!t && /[\w.:]+/.test(t);
-  type M = (s: readonly string[]) => boolean;
+  type M = (s: Int32Array) => boolean;
   const operand = (): M | undefined => {
     if (token === "-") {
       next();
@@ -717,7 +723,10 @@ function selectors(
         ids.push(token!);
         next();
       } while (isIdent(token));
-      return (s) => nameMatches(ids, s);
+      // (a path matches when all of it has: see Scopes.paths)
+      const k = paths.push(ids) - 1;
+      const n = ids.length;
+      return (s) => s[k] === n;
     }
     return undefined;
   };
@@ -753,19 +762,25 @@ function selectors(
   return out;
 }
 
-function nameMatches(ids: string[], scopes: readonly string[]): boolean {
-  if (scopes.length < ids.length) return false;
-  let last = 0;
-  return ids.every((id) => {
-    for (let i = last; i < scopes.length; i++) {
-      const s = scopes[i]!;
-      if (s === id || (s.length > id.length && s.startsWith(id) && s[id.length] === ".")) {
-        last = i + 1;
-        return true;
-      }
+/** Whether a scope is `id` or in it (`id.…`). */
+const scopeIn = (s: string, id: string): boolean =>
+  s === id || (s.length > id.length && s.startsWith(id) && s[id.length] === ".");
+
+/**
+ * How far each path has matched a scope stack: vscode-textmate's nameMatcher finds a path's
+ * identifiers in the stack in order, each at the first scope from the last one's on, and that
+ * greedy search goes on from where the parent stack's left off. So a stack's counts are its
+ * parent's, moved on by the scopes it adds (each stack's once: deep nesting stays linear).
+ */
+function advancePaths(from: Int32Array | undefined, names: string, paths: string[][]): Int32Array {
+  const st = from ? from.slice() : new Int32Array(paths.length);
+  for (const name of names.split(" "))
+    for (let k = 0; k < paths.length; k++) {
+      const ids = paths[k]!;
+      const at = st[k]!;
+      if (at < ids.length && scopeIn(name, ids[at]!)) st[k] = at + 1;
     }
-    return false;
-  });
+  return st;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -811,11 +826,20 @@ let generation = 0;
 class Scopes {
   private kids: Map<string, Scopes> | undefined;
   private gen = 0;
-  /** For injections: the scopes as a list, and which injections apply (per base grammar). */
-  private list: string[] | undefined;
+  /**
+   * For injections (per base grammar): how far each of its scope paths has matched this stack
+   * (see advancePaths), and which injections apply.
+   */
+  pathsFor: Linked | undefined;
+  paths: Int32Array | undefined;
   injFor: Linked | undefined;
   inj: Injection[] | undefined;
-  constructor(readonly s: string) {}
+  /** `parent`: the stack it was pushed on (undefined: a root); `added`: the name pushed. */
+  constructor(
+    readonly s: string,
+    readonly parent?: Scopes,
+    readonly added: string = s,
+  ) {}
   push(name: string): Scopes {
     if (!name || this.s.length > MAX_SCOPES) return this;
     if (this.s.length > KEPT_SCOPES && this.gen !== generation) {
@@ -824,11 +848,32 @@ class Scopes {
     }
     this.kids ??= new Map();
     let k = this.kids.get(name);
-    if (k === undefined) this.kids.set(name, (k = new Scopes(this.s + " " + name)));
+    if (k === undefined) this.kids.set(name, (k = new Scopes(this.s + " " + name, this, name)));
     return k;
   }
-  names(): string[] {
-    return (this.list ??= this.s.split(" "));
+  /** The injections of a base grammar that apply to this stack. */
+  injections(linked: Linked): Injection[] {
+    if (this.injFor !== linked) {
+      const st = this.pathsOf(linked);
+      this.inj = linked.injections.filter((i) => i.matches(st));
+      this.injFor = linked;
+    }
+    return this.inj!;
+  }
+  private pathsOf(linked: Linked): Int32Array {
+    if (this.pathsFor === linked) return this.paths!;
+    // from the nearest stack below with its counts (no recursion: stacks can be deep)
+    const chain: Scopes[] = [];
+    let n: Scopes | undefined = this;
+    for (; n && n.pathsFor !== linked; n = n.parent) chain.push(n);
+    let st = n?.paths;
+    for (let k = chain.length - 1; k >= 0; k--) {
+      const c = chain[k]!;
+      st = advancePaths(st, c.added, linked.paths);
+      c.paths = st;
+      c.pathsFor = linked;
+    }
+    return st!;
   }
 }
 const roots = new Map<string, Scopes>();
@@ -1222,13 +1267,7 @@ export function tokenize(registry: Registry, scope: string, code: string, out: E
     anchor: number,
     found: Found | undefined,
   ): Found | undefined {
-    const scopes = frame.contentScopes;
-    if (scopes.injFor !== linked) {
-      scopes.injFor = linked;
-      const names = scopes.names();
-      scopes.inj = injections.filter((i) => i.matches(names));
-    }
-    const apply = scopes.inj!;
+    const apply = frame.contentScopes.injections(linked!);
     if (!apply.length) return undefined;
     const line = scan.line;
     const limit = found ? found.m.index : line.length;
