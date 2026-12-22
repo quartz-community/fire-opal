@@ -2,6 +2,7 @@
 // embed; tokenizing an unloaded language is an error, an unknown one undefined.
 import { describe, expect, it } from "vitest";
 import {
+  fenceLanguages,
   hasScopes,
   highlightWithTheme,
   isLoaded,
@@ -100,5 +101,36 @@ describe("loadLanguages", () => {
     };
     expect(await loadLanguages(Object.keys(names))).toEqual([...new Set(Object.values(names))]);
     for (const name of Object.keys(names)) expect(isLoaded(name)).toBe(true);
+  });
+});
+
+describe("fenceLanguages", () => {
+  it("the languages a host's fence rules embed, by the host's names", () => {
+    expect(fenceLanguages("markdown", "rpy")).toEqual(["python"]);
+    expect(fenceLanguages("md", "pl")).toEqual(["perl"]);
+    expect(fenceLanguages("markdown", "PY title=x")).toEqual(["python"]);
+    expect(fenceLanguages("markdown", "py{.x}")).toEqual(["python"]);
+    expect(fenceLanguages("markdown", "php")).toEqual(["html", "php"]);
+    expect(fenceLanguages("markdown", "patch")).toEqual(["diff"]);
+    expect(fenceLanguages("markdown", "nix")).toEqual(["nix"]);
+    expect(fenceLanguages("mdx", "golang")).toEqual(["go"]);
+    expect(fenceLanguages("asciidoc", "haskell")).toEqual(["haskell"]);
+    expect(fenceLanguages("markdown", "no-such-language")).toEqual([]);
+    expect(fenceLanguages("markdown", "")).toEqual([]);
+    expect(fenceLanguages("python", "js")).toEqual([]);
+  });
+  it("loading them highlights the fence as the host's grammar does", async () => {
+    for (const [name, code, suffix] of [
+      ["rpy", "x = 1", ".python"],
+      ["pl", "my $x = 1;", ".perl"],
+      ["es6", "let x = 1;", ".js"],
+    ] as const) {
+      await loadLanguages(["markdown", ...fenceLanguages("markdown", name)]);
+      const tokens = scopeTokenizerFor("markdown")!("```" + name + "\n" + code + "\n```\n");
+      const own = tokens.some((t) =>
+        t.scopes.split(" ").some((s) => s.endsWith(suffix) && !s.startsWith("meta.embedded")),
+      );
+      expect(own, name).toBe(true);
+    }
   });
 });

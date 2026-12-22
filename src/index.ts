@@ -2,6 +2,7 @@
 // Shiki themes; grammars load on demand (`loadLanguages`). The default export is the rehype plugin.
 export {
   compileTheme,
+  fenceLanguages,
   FontStyle,
   hasScopes,
   highlightWithTheme,

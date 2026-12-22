@@ -27,6 +27,8 @@ plain JavaScript: the same scopes as Shiki for every character, coloured by VS C
 - `npx tsx scripts/textmate/gen-local.ts`: the grammars in `grammars-src/` and `grammars-vendor/`,
   replacing Shiki's of the same id; also writes `licenses.json` and LICENSE-THIRD-PARTY.md
   (`licenses.ts`).
+- `npx tsx scripts/textmate/gen-fences.ts`: `grammars/fences.ts`, the languages Markdown's, MDX's, MDC's
+  and AsciiDoc's fence rules embed per info string (`fenceLanguages`); run after the two above.
 
 ## Checks
 
