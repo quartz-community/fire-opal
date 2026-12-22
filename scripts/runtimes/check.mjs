@@ -126,11 +126,30 @@ async function inChromium(exe) {
       clearTimeout(timer);
     }
   } finally {
-    child?.removeAllListeners("exit");
-    child?.kill();
+    if (child) {
+      child.removeAllListeners("exit");
+      // wait for Chrome to exit (it writes to its profile until then), then remove its files
+      const exited =
+        child.exitCode !== null || child.signalCode !== null
+          ? Promise.resolve()
+          : new Promise((r) => child.once("exit", r));
+      child.kill();
+      const kill = setTimeout(() => child.kill("SIGKILL"), 10_000);
+      await exited;
+      clearTimeout(kill);
+    }
     server?.close();
-    fs.rmSync(dir, { recursive: true, force: true });
-    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 3 });
+    removeQuietly(dir);
+    removeQuietly(profile);
+  }
+}
+
+/** Removes a temporary directory; one left behind is no failure of the check. */
+function removeQuietly(dir) {
+  try {
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  } catch (e) {
+    console.warn(`(couldn't remove ${dir}: ${e.code ?? e})`);
   }
 }
 
