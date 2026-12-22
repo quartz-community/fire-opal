@@ -3,8 +3,8 @@
 // `<span class="line">` per line, a span per token; with several themes, the others' colours as
 // CSS variables `--shiki-<name>`), so Shiki's CSS applies unchanged.
 import type { Element, ElementContent, Parent, Root } from "hast";
-import { hasScopes, loadLanguages, scopeTokenizerFor } from "./textmate/index";
-import { Theme, type TextmateTheme } from "./textmate/theme";
+import { compileTheme, hasScopes, loadLanguages, scopeTokenizerFor } from "./textmate/index";
+import { Theme, type Style, type TextmateTheme } from "./textmate/theme";
 
 export interface RehypeFireOpalOptions {
   /** One theme (a VS Code / Shiki theme's JSON, or a compiled `Theme`). */
@@ -13,10 +13,11 @@ export interface RehypeFireOpalOptions {
    * Several themes by name (`{ light, dark, … }`): the default one's colours as `color`, the
    * others' as CSS variables (`--shiki-dark`, `--shiki-dark-bg`, …).
    */
-  themes?: Record<string, TextmateTheme | Theme>;
+  themes?: Record<string, TextmateTheme | Theme | undefined | null>;
   /**
    * With `themes`: the theme whose colours are written as `color` / `background-color`
-   * (default `"light"` if there is one, else the first); `false`: every theme as variables only.
+   * (default `"light"` if there is one, else the first); `"light-dark()"`: CSS's `light-dark()` of
+   * the `light` and `dark` themes; `false`: every theme as variables only.
    */
   defaultColor?: string | false;
   /** The prefix of the themes' CSS variables. Default `"--shiki-"`. */
@@ -88,76 +89,94 @@ function collect(parent: Parent, defaultLanguage: string | undefined, out: Block
   });
 }
 
-const FONT = [
-  ["font-style", 1, "italic"],
-  ["font-weight", 2, "bold"],
-] as const;
+/** A style as Shiki's `getTokenStyleObject` writes it: CSS properties in its order. */
+function styleObject(s: Style): Map<string, string> {
+  const m = new Map<string, string>();
+  if (s.color) m.set("color", s.color);
+  const f = s.fontStyle;
+  if (f > 0) {
+    if (f & 1) m.set("font-style", "italic");
+    if (f & 2) m.set("font-weight", "bold");
+    const d = [f & 4 ? "underline" : "", f & 8 ? "line-through" : ""].filter(Boolean).join(" ");
+    if (d) m.set("text-decoration", d);
+  }
+  return m;
+}
 
-function decoration(fontStyle: number): string | undefined {
-  if (fontStyle <= 0 || !(fontStyle & 12)) return undefined;
-  return [fontStyle & 4 ? "underline" : "", fontStyle & 8 ? "line-through" : ""]
-    .filter(Boolean)
-    .join(" ");
+interface Themes {
+  /** In Shiki's order: the default theme first. */
+  themes: Named[];
+  /** `theme` (one theme, plain colours) or `themes` (CSS variables). */
+  multi: boolean;
+  /** With `themes`: the default colour (a theme's key or `light-dark()`); false: none. */
+  defaultColor: string | false;
 }
 
 /**
- * A highlighter for a set of themes: code in, `<pre>` out. `first` is the theme written as plain
- * `color` (undefined: every theme as variables).
+ * A highlighter for a set of themes: code in, `<pre>` out, styles as Shiki's `codeToHast` writes
+ * them (`flatTokenVariants`, `mapThemeColors`).
  */
-function blockRenderer(themes: Named[], first: Named | undefined, prefix: string) {
-  const vars = themes.filter((t) => t !== first);
-  const variable = (t: Named, suffix = "") => `${prefix}${t.key}${suffix}`;
+function blockRenderer({ themes, multi, defaultColor }: Themes, prefix: string) {
+  const lightDark = multi && defaultColor === "light-dark()" && themes.length > 1;
+  const light = themes.findIndex((t) => t.key === "light");
+  const dark = themes.findIndex((t) => t.key === "dark");
+  if (lightDark && (light === -1 || dark === -1))
+    throw new Error('fire-opal: defaultColor "light-dark()" needs a `light` and a `dark` theme');
+  const variable = (t: Named, key: string) =>
+    prefix + t.key + (key === "color" ? "" : key === "background-color" ? "-bg" : "-" + key);
 
   /** A token's style attribute; undefined for text in every theme's foreground. */
-  function tokenStyle(styles: Array<{ color: string; fontStyle: number }>): string | undefined {
+  function tokenStyle(styles: Style[]): string | undefined {
     if (styles.every((s, i) => s.color === themes[i]!.theme.foreground && s.fontStyle <= 0))
       return undefined;
+    const objects = styles.map(styleObject);
+    if (!multi) return [...objects[0]!].map(([k, v]) => `${k}:${v}`).join(";");
+    const keys: string[] = [];
+    for (const o of objects) for (const k of o.keys()) if (!keys.includes(k)) keys.push(k);
     const parts: string[] = [];
-    const at = (t: Named) => styles[themes.indexOf(t)]!;
-    if (first) {
-      const s = at(first);
-      parts.push(`color:${s.color}`);
-      for (const [prop, bit, value] of FONT)
-        if (s.fontStyle > 0 && s.fontStyle & bit) parts.push(`${prop}:${value}`);
-      const d = decoration(s.fontStyle);
-      if (d) parts.push(`text-decoration:${d}`);
-    }
-    for (const t of vars) parts.push(`${variable(t)}:${at(t).color}`);
-    // a font property any theme sets: the variable themes' values (or `inherit`)
-    for (const [prop, bit, value] of FONT)
-      if (styles.some((s) => s.fontStyle > 0 && s.fontStyle & bit))
-        for (const t of vars) {
-          const f = at(t).fontStyle;
-          parts.push(`${variable(t, "-" + prop)}:${f > 0 && f & bit ? value : "inherit"}`);
-        }
-    if (styles.some((s) => decoration(s.fontStyle)))
-      for (const t of vars)
-        parts.push(
-          `${variable(t, "-text-decoration")}:${decoration(at(t).fontStyle) ?? "inherit"}`,
-        );
+    objects.forEach((o, idx) => {
+      for (const key of keys) {
+        const value = o.get(key) ?? "inherit";
+        if (idx === 0 && defaultColor !== false && key === "color") {
+          if (lightDark) {
+            const l = objects[light]!.get(key) ?? "inherit";
+            const d = objects[dark]!.get(key) ?? "inherit";
+            parts.push(`${key}:light-dark(${l}, ${d})`, `${variable(themes[idx]!, key)}:${value}`);
+          } else parts.push(`${key}:${value}`);
+        } else parts.push(`${variable(themes[idx]!, key)}:${value}`);
+      }
+    });
     return parts.join(";");
   }
 
   function preStyle(): string {
-    const parts: string[] = [];
-    if (first)
-      parts.push(`background-color:${first.theme.background}`, `color:${first.theme.foreground}`);
-    for (const t of vars)
-      parts.push(
-        `${variable(t)}:${t.theme.foreground}`,
-        `${variable(t, "-bg")}:${t.theme.background}`,
-      );
-    return parts.join(";");
+    if (!multi)
+      return `background-color:${themes[0]!.theme.background};color:${themes[0]!.theme.foreground}`;
+    const colors = (prop: "foreground" | "background") =>
+      themes
+        .map((t, idx) => {
+          const value = t.theme[prop] || "inherit";
+          const cssVar = `${prefix}${t.key}${prop === "background" ? "-bg" : ""}:${value}`;
+          if (idx > 0 || defaultColor === false) return cssVar;
+          if (!lightDark) return value;
+          return `light-dark(${themes[light]!.theme[prop] || "inherit"}, ${themes[dark]!.theme[prop] || "inherit"});${cssVar}`;
+        })
+        .join(";");
+    const fg = colors("foreground");
+    const bg = colors("background");
+    return defaultColor === false ? `${fg};${bg}` : `background-color:${bg};color:${fg}`;
   }
 
   const className = [
     "shiki",
-    ...(themes.length > 1 ? ["shiki-themes"] : []),
+    ...(multi ? ["shiki-themes"] : []),
     ...themes.flatMap((t) => (t.name ? [t.name] : [])),
   ];
 
   /** `language`: a loaded language's name (lowercase). */
   return (code: string, language: string, languageClass: boolean): Element => {
+    // Shiki's lines end at `\r?\n`, and leave the `\r` out
+    code = code.replace(/\r\n/g, "\n");
     // the pieces of the code with their style attribute, neighbours of the same style merged
     const pieces: Array<{ content: string; style: string | undefined }> = [];
     for (const tok of scopeTokenizerFor(language)!(code)) {
@@ -218,29 +237,34 @@ function blockRenderer(themes: Named[], first: Named | undefined, prefix: string
   };
 }
 
-function themesOf(options: RehypeFireOpalOptions): { themes: Named[]; first: Named | undefined } {
+function themesOf(options: RehypeFireOpalOptions): Themes {
   const named = (key: string, t: TextmateTheme | Theme): Named => ({
     key,
     name: t instanceof Theme ? undefined : t.name,
-    theme: t instanceof Theme ? t : new Theme(t),
+    theme: compileTheme(t),
   });
-  if (options.themes && Object.keys(options.themes).length) {
-    const themes = Object.entries(options.themes).map(([k, t]) => named(k, t));
+  // as Shiki: themes given as undefined (or null) are left out
+  const entries = Object.entries(options.themes ?? {}).filter(([, t]) => t);
+  if (entries.length) {
+    let themes = entries.map(([k, t]) => named(k, t!));
     const wanted = options.defaultColor;
-    const first =
-      wanted === false
-        ? undefined
-        : (themes.find((t) => t.key === (wanted ?? "light")) ??
-          (wanted === undefined ? themes[0] : undefined));
-    if (wanted && !first)
-      throw new Error(`fire-opal: defaultColor "${wanted}" is not one of the themes`);
+    let defaultColor: string | false;
+    if (wanted === false) defaultColor = false;
+    else if (wanted === "light-dark()") defaultColor = wanted;
+    else if (wanted === undefined)
+      // Shiki's default is `light` (an error without one); here the first theme then
+      defaultColor = themes.some((t) => t.key === "light") ? "light" : themes[0]!.key;
+    else if (themes.some((t) => t.key === wanted)) defaultColor = wanted;
+    else throw new Error(`fire-opal: defaultColor "${wanted}" is not one of the themes`);
     // the default theme first: its colours are the plain ones
-    return { themes: first ? [first, ...themes.filter((t) => t !== first)] : themes, first };
+    if (defaultColor !== false && defaultColor !== "light-dark()") {
+      const first = themes.find((t) => t.key === defaultColor)!;
+      themes = [first, ...themes.filter((t) => t !== first)];
+    }
+    return { themes, multi: true, defaultColor };
   }
-  if (options.theme) {
-    const t = named("default", options.theme);
-    return { themes: [t], first: t };
-  }
+  if (options.theme)
+    return { themes: [named("default", options.theme)], multi: false, defaultColor: "default" };
   throw new Error("fire-opal: rehypeFireOpal needs a `theme` or `themes`");
 }
 
@@ -251,8 +275,7 @@ function themesOf(options: RehypeFireOpalOptions): { themes: Named[]; first: Nam
  * (unless `defaultLanguage`).
  */
 export default function rehypeFireOpal(options: RehypeFireOpalOptions) {
-  const { themes, first } = themesOf(options);
-  const render = blockRenderer(themes, first, options.cssVariablePrefix ?? "--shiki-");
+  const render = blockRenderer(themesOf(options), options.cssVariablePrefix ?? "--shiki-");
   const languageClass = options.addLanguageClass ?? false;
   return async (tree: Root): Promise<void> => {
     const blocks: Block[] = [];

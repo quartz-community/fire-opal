@@ -33,6 +33,9 @@ const SNIPPETS: Array<[lang: string, code: string, embeds?: string[]]> = [
     "html",
     '<div class="a">\n<script>let x = 1;</script>\n<style>a { color: red }</style>\n</div>\n',
   ],
+  // a one-line `<script>` whose last statement has no `;`: VS Code's grammar (and Shiki) read
+  // `</script>&amp;</div` as a JS regex, so the script doesn't end there
+  ["html", "<div><script>let a = 1</script>&amp;</div>\n<script>let b = 1;</script> t\n"],
   ["php", '<?php\nfunction f($a) { return "x{$a}"; }\n'],
   ["ruby", 'def f(a)\n  puts "#{a}"\nend\n'],
   ["bash", 'for f in *.txt; do echo "$f"; done\n'],

@@ -2,8 +2,8 @@
 // coloured by a TextMate theme (a VS Code / Shiki theme's JSON). Languages are TextMate grammars
 // (Shiki's, Opal's own and vendored ones), compiled to JavaScript (src/textmate/grammars/, run by
 // src/textmate/engine.ts), and for Java, Kotlin, JSON, CSS, YAML and Rust hand-written scanners
-// that give the same scopes faster. A language embedded in another (a Markdown fence, HTML's
-// `<script>`) is always run by its grammar, hand-written scanner or not.
+// that give the same scopes faster (on ASCII text; the grammar runs on other text). A language
+// embedded in another (a Markdown fence, HTML's `<script>`) is always run by its grammar.
 //
 // Grammars load on demand: `await loadLanguages([...])` imports each language's module (a chunk of
 // its own), and those of the languages it embeds; tokenizing is synchronous after that.
@@ -56,7 +56,47 @@ const OTHER_NAMES: Record<string, string> = {
   mongodb: "javascript",
   flow: "typescript",
   n4js: "typescript",
+  n4jsd: "typescript",
   opencl: "c",
+  // Prism's markup names for XML documents
+  svg: "xml",
+  mathml: "xml",
+  ssml: "xml",
+  atom: "xml",
+  rss: "xml",
+  // Prism's other names (its components.json, 1.30)
+  autohotkey: "ahk",
+  gawk: "awk",
+  oscript: "bsl",
+  dotnet: "csharp",
+  cilkc: "c",
+  "cilk-c": "c",
+  cilkcpp: "cpp",
+  "cilk-cpp": "cpp",
+  cilk: "cpp",
+  gettext: "po",
+  gni: "gn",
+  mustache: "handlebars",
+  jsdoc: "javascript",
+  webmanifest: "json",
+  context: "latex",
+  emacs: "emacs-lisp",
+  objectivec: "objective-c",
+  objectpascal: "pascal",
+  pq: "powerquery",
+  mscript: "powerquery",
+  purs: "purescript",
+  rkt: "racket",
+  cshtml: "razor",
+  "shell-session": "shellsession",
+  "sh-session": "shellsession",
+  sol: "solidity",
+  rq: "sparql",
+  trig: "turtle",
+  "visual-basic": "vb",
+  vba: "vb",
+  mathematica: "wolfram",
+  nb: "wolfram",
 };
 
 const PUBLIC = new Set(BUNDLED);
@@ -73,6 +113,49 @@ function idOf(name: string): string | undefined {
 /** Languages with TextMate scopes, by any name (loaded or not). */
 export function hasScopes(name: string): boolean {
   return idOf(name) !== undefined;
+}
+
+/** The hosts of grammars/fences.ts (scripts/textmate/gen-fences.ts's HOSTS). */
+const FENCE_HOSTS = new Set(["markdown", "mdx", "mdc", "asciidoc"]);
+/** grammars/fences.ts: loaded with the first host. */
+let fenceData: Record<string, Record<string, string>> | undefined;
+/** It by host and fence name, built on first use. */
+let fenceTable: Map<string, Map<string, string[]>> | undefined;
+
+async function loadFences(): Promise<void> {
+  fenceData = (await import("./grammars/fences")).FENCES;
+}
+
+function fences(): Map<string, Map<string, string[]>> {
+  if (fenceTable) return fenceTable;
+  fenceTable = new Map();
+  for (const [host, byLanguage] of Object.entries(fenceData!)) {
+    const names = new Map<string, string[]>();
+    for (const [languages, list] of Object.entries(byLanguage))
+      for (const name of list.split(" ")) names.set(name, languages.split("+"));
+    fenceTable.set(host, names);
+  }
+  return fenceTable;
+}
+
+/**
+ * The languages a host language's grammar embeds in a code block whose info string is `info`
+ * (```` ```py title="x" ````: its first word, any case), as the host's own fence rules decide:
+ * Markdown, MDX, MDC and AsciiDoc (```` ``` ```` fences, AsciiDoc's `[source,py]` too), by any of
+ * their names, once the host is loaded. Language ids, to load (`loadLanguages`) so that the block
+ * is highlighted; [] for a name the host's grammar doesn't embed, or another host. The host's
+ * names can differ from Fire Opal's: Markdown's `rpy` is Python (Fire Opal's `rpy` is Ren'Py),
+ * its `pl` Perl.
+ */
+export function fenceLanguages(host: string, info: string): string[] {
+  const id = idOf(host);
+  if (id === undefined || !FENCE_HOSTS.has(id)) return [];
+  loadedId(host);
+  const word = info
+    .trim()
+    .split(/[\s,:?{]/, 1)[0]!
+    .toLowerCase();
+  return [...(fences().get(id)?.get(word) ?? [])];
 }
 
 // one registry for every language loaded: as in a Shiki highlighter, a grammar's includes of other
@@ -96,6 +179,7 @@ async function load(id: string): Promise<void> {
   const [grammars, scanner] = await Promise.all([
     Promise.all(ids.map((i) => LOADERS[i]!().then((m): GrammarData => m.default))),
     Object.hasOwn(HAND, id) ? HAND[id]!() : undefined,
+    !fenceData && ids.some((i) => FENCE_HOSTS.has(i)) ? loadFences() : undefined,
   ]);
   for (const g of grammars) registry.add(g);
   for (const i of ids) loaded.add(i);
@@ -154,17 +238,73 @@ export function scopeTokenizerFor(name: string): ((text: string) => ScopedToken[
   if (id === undefined) return undefined;
   const root = LANGS[id]![0];
   const scan = scanners.get(id);
-  if (scan)
-    return (text) => {
-      const out = new Emitter(root);
-      scan(text, out);
-      return out.tokens;
-    };
-  return (text) => {
+  const grammar = (text: string) => {
     const out = new Emitter(root);
     tokenize(registry, root, text, out);
     return out.tokens;
   };
+  if (!scan) return grammar;
+  return (text) => {
+    // The scanners give the grammar's scopes on ASCII text. Other characters (from U+0080), where
+    // Oniguruma's Unicode words and boundaries decide, are left to the grammar, unless they are
+    // all inside comments and quoted strings, where the scanners read them as the grammar does
+    // (test/textmate/hand-vs-grammar.test.ts); so is a lone `\r`. Shiki's lines end at `\r?\n`,
+    // without the `\r`: the scanners see `\n` line ends only.
+    if (!OTHER_TEXT.test(text)) return scanned(scan, text, new Emitter(root));
+    if (LONE_CR.test(text)) return grammar(text);
+    const tokens = scanned(scan, text, new Emitter(root));
+    return tokens.every((t) => ASCII.test(t.content) || QUOTED.test(t.scopes))
+      ? tokens
+      : grammar(text);
+  };
+}
+
+/** Text the hand-written scanners may not read as the grammar does. */
+const OTHER_TEXT = /[^\0-\x7f]|\r(?!\n)/;
+const LONE_CR = /\r(?!\n)/;
+const ASCII = /^[\0-\x7f]*$/;
+/** A comment or a quoted string (not YAML's plain scalars, `string.unquoted`) innermost. */
+const QUOTED = / (?:comment|string\.(?!unquoted))[^ ]*$/;
+
+/** A scanner's tokens for `text`, its `\r\n` line ends read as `\n`. */
+function scanned(scan: Scanner, text: string, out: Emitter): ScopedToken[] {
+  if (!text.includes("\r")) {
+    scan(text, out);
+    return out.tokens;
+  }
+  scan(text.replace(/\r\n/g, "\n"), out);
+  return withCarriageReturns(out.tokens, text);
+}
+
+/**
+ * Tokens of `text` with its `\r\n` line ends as `\n`, given back their `\r`s: each in the token
+ * of the line break after it.
+ */
+function withCarriageReturns(tokens: ScopedToken[], text: string): ScopedToken[] {
+  let at = 0;
+  for (const t of tokens) {
+    if (!t.content.includes("\n")) {
+      at += t.content.length;
+      continue;
+    }
+    let content = "";
+    let from = 0;
+    for (let nl = t.content.indexOf("\n"); nl !== -1; nl = t.content.indexOf("\n", from)) {
+      content += t.content.slice(from, nl);
+      at += nl - from;
+      if (text.charCodeAt(at) === 13) {
+        content += "\r";
+        at++;
+      }
+      content += "\n";
+      at++;
+      from = nl + 1;
+    }
+    content += t.content.slice(from);
+    at += t.content.length - from;
+    t.content = content;
+  }
+  return tokens;
 }
 
 /** A themed token: content, colour and font style (vscode-textmate's bits). */

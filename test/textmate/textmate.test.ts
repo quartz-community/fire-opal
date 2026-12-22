@@ -121,6 +121,34 @@ describe("theme resolver (vscode-textmate's rules)", () => {
     expect(r("meta.a.x meta.b.x string.quoted.x").color).toBe("#00aa00");
     expect(r("comment.line.x").color).toBe("#888888");
   });
+  it("caches in bounded memory, with the same styles", () => {
+    // a long-lived theme against a fresh one per stack: deep stacks, siblings, many distinct ones
+    const make = () =>
+      new Theme({
+        fg: "#111111",
+        tokenColors: [
+          { scope: "keyword", settings: { foreground: "#aa0000" } },
+          { scope: "meta.a > string", settings: { foreground: "#00cc00" } },
+          { scope: "meta.function string", settings: { foreground: "#00bb00", fontStyle: "bold" } },
+        ],
+      });
+    const kept = make();
+    const random = rng(7);
+    const scopes = ["meta.a.x", "meta.b.x", "meta.function.x", "string.q.x", "keyword.k.x"];
+    const stack: string[] = ["source.x"];
+    for (let i = 0; i < 40_000; i++) {
+      const roll = random();
+      if (roll < 0.45 && stack.length > 1) stack.pop();
+      else if (roll < 0.5) stack.push(`meta.unique${i}.x`);
+      else stack.push(scopes[Math.floor(random() * scopes.length)]!);
+      const s = stack.join(" ");
+      if (i % 23 === 0) expect(kept.resolve(s), s).toEqual(make().resolve(s));
+      else kept.resolve(s);
+    }
+    const internals = kept as unknown as Record<string, Map<unknown, unknown> | number>;
+    expect((internals.cache as Map<unknown, unknown>).size).toBeLessThanOrEqual(16384);
+    expect(internals.trieSize as number).toBeLessThanOrEqual(32768);
+  });
   it("colours a whole snippet", () => {
     const tokens = highlightWithTheme("if x: pass  # c", "python", theme)!;
     expect(tokens.map((t) => t.content).join("")).toBe("if x: pass  # c");

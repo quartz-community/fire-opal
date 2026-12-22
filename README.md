@@ -47,20 +47,22 @@ const tokens = highlightWithTheme("const a: number = 1;", "ts", theme);
 const hast = themedHast(tokens, theme); // <span style="color:…"> per token, as hast
 ```
 
-| Function                                | What it does                                                                                                                                           |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `loadLanguages(names)`                  | Loads languages by any name (unknown names are skipped), with the languages they embed; resolves to their ids. Loading a language again costs nothing. |
-| `hasScopes(name)` / `isLoaded(name)`    | Whether Fire Opal has the language / has loaded it.                                                                                                    |
-| `scopeTokenizerFor(name)`               | `(code) => [{ content, scopes }]`, the TextMate scope stack of each piece. Undefined for an unknown language; throws for one not loaded yet.           |
-| `compileTheme(theme)`                   | A theme (`{ settings / tokenColors, colors }`) compiled once (cached per object).                                                                      |
-| `highlightWithTheme(code, name, theme)` | Tokens with their colour and font style (vscode-textmate's bits: 1 italic, 2 bold, 4 underline, 8 strikethrough), neighbours of the same style merged. |
-| `themedHast(tokens, theme)`             | The tokens as hast spans (text in the theme's foreground colour stays plain).                                                                          |
+| Function                                | What it does                                                                                                                                                                                                                                            |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `loadLanguages(names)`                  | Loads languages by any name (unknown names are skipped), with the languages they embed; resolves to their ids. Loading a language again costs nothing.                                                                                                  |
+| `hasScopes(name)` / `isLoaded(name)`    | Whether Fire Opal has the language / has loaded it.                                                                                                                                                                                                     |
+| `fenceLanguages(host, info)`            | The languages Markdown's, MDX's, MDC's or AsciiDoc's grammar embeds for a code block's info string (` ```py `, `[source,py]`), by the host's own fence rules (Markdown's `rpy` is Python), once the host is loaded: load them to highlight such blocks. |
+| `scopeTokenizerFor(name)`               | `(code) => [{ content, scopes }]`, the TextMate scope stack of each piece. Undefined for an unknown language; throws for one not loaded yet.                                                                                                            |
+| `compileTheme(theme)`                   | A theme (`{ settings / tokenColors, colors }`) compiled once (cached per object).                                                                                                                                                                       |
+| `highlightWithTheme(code, name, theme)` | Tokens with their colour and font style (vscode-textmate's bits: 1 italic, 2 bold, 4 underline, 8 strikethrough), neighbours of the same style merged.                                                                                                  |
+| `themedHast(tokens, theme)`             | The tokens as hast spans (text in the theme's foreground colour stays plain).                                                                                                                                                                           |
 
 A language embedded in another (a Markdown fence, `<script>` in HTML) is highlighted inside it once
 it is loaded, as in a Shiki highlighter with those languages. Names are Shiki's ids and aliases, and
 Prism's (`apacheconf`, `django`, `vbnet`, `arduino`, …) where there is a grammar for the language.
 Java, Kotlin, JSON, CSS, YAML and Rust run hand-written scanners that give the grammar's scopes
-several times faster; embedded in another language, they run their grammar.
+faster on ASCII text (`\r\n` line ends included); text with other characters, and those languages
+embedded in another, run their grammar.
 
 ## Rehype plugin
 
@@ -82,18 +84,23 @@ tabindex="0">`, a `<span class="line">` per line and a styled `<span>` per token
 Shiki applies. A block whose language Fire Opal doesn't know (`text`, `dataview`) is left alone, as
 is a block without a language class.
 
-| Option              | Default                       | What it does                                                                                                                                                                   |
-| ------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `theme`             |                               | One theme (a theme's JSON or a `Theme`).                                                                                                                                       |
-| `themes`            |                               | Several, by name (`{ light, dark, … }`): the default one's colours as `color`, the others' as CSS variables (`--shiki-dark`, `--shiki-dark-bg`, `--shiki-dark-font-style`, …). |
-| `defaultColor`      | `"light"`, or the first theme | The theme written as plain `color` / `background-color`; `false`: every theme as variables only.                                                                               |
-| `cssVariablePrefix` | `"--shiki-"`                  | The variables' prefix.                                                                                                                                                         |
-| `addLanguageClass`  | `false`                       | Keep `class="language-…"` on `<code>`.                                                                                                                                         |
-| `defaultLanguage`   |                               | The language of blocks without a language class.                                                                                                                               |
+| Option              | Default                       | What it does                                                                                                                                                                                                                                                                                                            |
+| ------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `theme`             |                               | One theme (a theme's JSON or a `Theme`).                                                                                                                                                                                                                                                                                |
+| `themes`            |                               | Several, by name (`{ light, dark, … }`): the default one's colours as `color`, the others' as CSS variables (`--shiki-dark`, `--shiki-dark-bg`, …); every theme's font styles as variables (`--shiki-light-font-style`, `--shiki-dark-font-weight`, …), as Shiki writes them. A theme given as `undefined` is left out. |
+| `defaultColor`      | `"light"`, or the first theme | The theme written as plain `color` / `background-color`; `"light-dark()"`: CSS's `light-dark()` of the `light` and `dark` themes; `false`: every theme as variables only.                                                                                                                                               |
+| `cssVariablePrefix` | `"--shiki-"`                  | The variables' prefix.                                                                                                                                                                                                                                                                                                  |
+| `addLanguageClass`  | `false`                       | Keep `class="language-…"` on `<code>`.                                                                                                                                                                                                                                                                                  |
+| `defaultLanguage`   |                               | The language of blocks without a language class.                                                                                                                                                                                                                                                                        |
 
 With several themes, switch them in CSS as with Shiki, e.g.:
 
 ```css
+.shiki span {
+  font-style: var(--shiki-light-font-style);
+  font-weight: var(--shiki-light-font-weight);
+  text-decoration: var(--shiki-light-text-decoration);
+}
 @media (prefers-color-scheme: dark) {
   .shiki,
   .shiki span {
@@ -105,6 +112,11 @@ With several themes, switch them in CSS as with Shiki, e.g.:
   }
 }
 ```
+
+The markup differs from Shiki's `codeToHast` only where it doesn't show: text in the theme's
+default colour (and no font style) is plain text, not a `<span>`; spaces stay in the token they
+follow (Shiki moves them to the next one); token colours are lower case, and `#rrggbbff` is
+written `#rrggbb`.
 
 ## Themes
 
