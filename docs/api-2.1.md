@@ -1,0 +1,200 @@
+# Fire Opal 2.1: an API for any consumer (proposal)
+
+Status: draft, December 2026. Nothing here is built yet.
+
+## Why
+
+Fire Opal 2.0's engine doesn't depend on rehype, but its package looks as if it did:
+
+- One entry (`.`) holds the engine, the hast helpers and the rehype plugin, and `@types/hast` is a
+  dependency.
+- Tokens come as one flat list (`highlightWithTheme`). Most renderers want lines, as Shiki gives
+  them (`codeToTokens`: `ThemedToken[][]`).
+- There is no HTML string output. markdown-it, marked, Eleventy, Astro and server code want a
+  string; today they need `hast-util-to-html` and the rehype plugin's markup rules.
+- The multi-theme output (`--shiki-dark` variables, `defaultColor`, `light-dark()`) exists only
+  inside the rehype plugin (`blockRenderer` in `src/rehype.ts`), so no other output can use it.
+- One module-level registry. A consumer can't keep two sets of languages apart (tests, workers,
+  two sites in one process), and later features (custom grammars) need somewhere to load into.
+
+The goal is to support any consumer without costing the current ones anything. That comes down to
+two rules:
+
+1. **Layers, paid for on import.** The engine is at the bottom, then tokens, then outputs (hast,
+   HTML, …), then adapters (rehype, markdown-it, …). Each output and adapter is its own entry, and
+   none of them changes the engine. A consumer loads only the layers it imports, and grammar chunks
+   stay as they are.
+2. **Additive only.** `import … from "fire-opal"` keeps every 2.0 export with the same behaviour,
+   and the rehype plugin's output stays byte-for-byte the same. Quartz and syntax-highlighting
+   change nothing.
+
+## Entries
+
+| Entry                   | What                                                                                     | Depends on (types)         |
+| ----------------------- | ---------------------------------------------------------------------------------------- | -------------------------- |
+| `fire-opal`             | as in 2.0, plus everything below except the adapters (default export: the rehype plugin) | hast                       |
+| `fire-opal/core`        | languages, themes, scopes, `codeToTokens`, `createHighlighter`                           | none                       |
+| `fire-opal/hast`        | `codeToHast`, `themedHast`                                                               | hast                       |
+| `fire-opal/html`        | `codeToHtml`: a string, with the same markup as `codeToHast` (no `hast-util-to-html`)    | none                       |
+| `fire-opal/rehype`      | `rehypeFireOpal` (also the default export)                                               | hast                       |
+| `fire-opal/markdown-it` | `markdownItFireOpal`: a markdown-it plugin (markdown-it is never imported at runtime)    | markdown-it, optional peer |
+
+`@types/hast` stays a dependency, because 2.0's `.` types refer to it. `fire-opal/core` and
+`fire-opal/html` types never refer to it.
+
+## Tokens per line: `codeToTokens`
+
+Shiki's names and shapes, with the subset of options Fire Opal supports:
+
+```ts
+import { codeToTokens, loadLanguages } from "fire-opal/core";
+import githubLight from "@shikijs/themes/github-light";
+import githubDark from "@shikijs/themes/github-dark";
+
+await loadLanguages(["ts"]);
+
+// one theme
+const { tokens, fg, bg } = codeToTokens("const a = 1;", { lang: "ts", theme: githubLight });
+// tokens: ThemedToken[][] (lines of { content, offset, color, fontStyle })
+
+// several themes: each token's styles per theme
+const r = codeToTokens(code, { lang: "ts", themes: { light: githubLight, dark: githubDark } });
+// r.tokens: ThemedTokenWithVariants[][] ({ content, offset, variants: { light: Style, dark: Style } })
+```
+
+- `ThemedToken` gains `offset` (the token's start in the code, as in Shiki). Fire Opal always sets
+  `color` and `fontStyle`, which Shiki leaves optional, so code written for Shiki's tokens reads
+  them unchanged.
+- `scopes: true` adds each token's scope stack (`scopes: string[]`, outermost first). This is
+  Fire Opal's form of Shiki's `includeExplanation: "scopeName"`, and theme tools want it.
+- Lines split at `\r?\n` without the break, and neighbours with the same styles merge, as in Shiki.
+- `highlightWithTheme` (flat tokens) stays.
+
+## Outputs
+
+`codeToHast(code, options)` and `codeToHtml(code, options)` take `lang` plus the theme options the
+rehype plugin has today: `theme` | `themes`, `defaultColor` (including `"light-dark()"` and
+`false`), `cssVariablePrefix`, `addLanguageClass`. They produce `@shikijs/rehype`'s markup
+(`pre.shiki`, `span.line`). The plugin's `blockRenderer` and `themesOf` move to a shared module,
+which both outputs and the plugin use.
+
+- `codeToHtml` writes the string directly. A test checks it against
+  `hast-util-to-html(codeToHast(…))` on the corpus.
+- The rehype plugin calls `codeToHast`. Its output is checked byte-for-byte against 2.0's on the
+  corpus before the refactor lands.
+- **ANSI** (`fire-opal/ansi`, for CLIs and terminals) is the next output after these, in 2.2. It
+  reads the same tokens per line.
+
+## Adapters
+
+**markdown-it.** Its `highlight(code, lang)` hook is synchronous, which suits Fire Opal: loading is
+async, highlighting is not.
+
+```ts
+import MarkdownIt from "markdown-it";
+import { markdownItFireOpal } from "fire-opal/markdown-it";
+
+const md = MarkdownIt();
+await markdownItFireOpal(md, { langs: ["ts", "py"], themes: { light, dark } });
+md.render(source);
+```
+
+- The plugin loads `langs` up front.
+- A fence in a language that isn't loaded falls back to markdown-it's default output. In
+  development it warns, naming the language to add.
+- `langs: "all"` loads every grammar. That costs an import per grammar, so it's for build tools
+  that don't know their languages in advance.
+
+marked (`marked-highlight` takes a sync or async function), Eleventy and Astro need no adapter of
+their own: `codeToHtml` is one call there. The README shows each in a few lines rather than
+shipping a package for it.
+
+## Highlighter instances: `createHighlighter`
+
+```ts
+import { createHighlighter } from "fire-opal/core";
+
+const hl = await createHighlighter({ langs: ["ts", "md"], themes: { light, dark } });
+hl.codeToTokens(code, { lang: "ts" }); // themes default to the highlighter's
+hl.codeToHtml(code, { lang: "md" });
+await hl.loadLanguages(["py"]);
+hl.loadedLanguages(); // ["ts", "md", "py", …the embedded ones]
+```
+
+- Each highlighter has its own `Registry`, and a grammar's includes resolve against that
+  highlighter's languages (as in Shiki). The module-level functions in 2.0 become a default
+  instance.
+- Grammar data (the modules, and their bodies once parsed) and the compiled-regex cache stay shared
+  between instances. They are immutable once built, so a second highlighter costs only its linked
+  grammars.
+- Whether everything the engine keeps at module level is safe to share (`roots`, the scan pool) is
+  to be checked during implementation. Highlighting is synchronous, so instances never interleave
+  within one thread.
+- Themes are compiled per theme object (`compileTheme`'s cache), as now.
+
+## Names: same name, same meaning
+
+`createHighlighter`, `codeToTokens`, `codeToHast` and `codeToHtml` are Shiki's names on purpose.
+An option Fire Opal accepts behaves as in Shiki. An option of Shiki's it doesn't support
+(`transformers`, `decorations`, `grammarState`, `tokenizeMaxLineLength`, …) **throws**, naming the
+option, rather than being ignored. Wrong colours with no error would be the worse failure.
+syntax-highlighting keeps its own warn-and-ignore for user config.
+
+This is the groundwork for a Shiki-compatible facade (2.2 or later). 2.1 doesn't promise one.
+
+## Runtimes
+
+- CI runs the tests on Node 20 and 22, plus a smoke test (load, highlight, `codeToHtml`) on Bun,
+  Deno and Chromium (Playwright, bundled by esbuild).
+- `engines.node` goes down to the oldest version that passes. The engine needs Unicode property
+  escapes (`\p{…}`) and `Object.hasOwn`, so Node 18 is probably the floor.
+- The README documents bundling: grammars are separate chunks, so a bundler only emits the ones
+  loaded, given `splitting` or a dynamic-import-aware bundler.
+
+## Not in 2.1, and why
+
+| Feature                                                  | Why later                                                                                                                                                                                                                                                                                                                                                              |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Custom grammars** (`fire-opal/compile`)                | It means shipping the build-time compiler: `onig-to-js.ts` (1,700 lines), `oniguruma-parser` and `regex-patches.ts`. Exactness is only known by checking against vscode-textmate, which Fire Opal does at build time for its own grammars. Shipping it as a CLI (`.tmLanguage.json` → module) avoids the runtime cost. Needs `createHighlighter` first.                |
+| **Line state for editors** (`tokenizeLine(line, state)`) | `tokenize` already runs line by line with a `Frame` stack as its state. Editors (CodeMirror 6, Monaco, and so Obsidian) need it exposed, comparable (to stop re-tokenizing once the state matches) and immutable, and `dropScopes` interning has to survive between calls. This is an engine change with a speed risk, so it should be measured before it is promised. |
+| **Shiki transformers / decorations**                     | They are hast hooks with Shiki's internals (`this.tokens`, `this.options`, …) in reach. They can be supported only by copying those internals. Decide after the facade has users.                                                                                                                                                                                      |
+| **Themes and grammars bundled as data**                  | Fire Opal ships no themes (`@shikijs/themes` has them). That stays: it keeps the package to grammars.                                                                                                                                                                                                                                                                  |
+
+## Cost to current consumers
+
+- **Quartz / syntax-highlighting.** No change. The `.` exports stay, and the plugin's output is
+  checked byte-for-byte against 2.0.
+- **Speed.** The rehype path gains a step (tokens per line, then hast) where it built hast
+  directly. Gate: `scripts/textmate/cold.ts --main` and the warm benchmark no more than 2% slower,
+  otherwise `codeToHast` keeps the direct path.
+- **Size.** Measure each entry's own chunk (grammar chunks are unchanged). The target is
+  `fire-opal/core` without any hast or markup code.
+- **Maintenance.** Every output is tested against a reference: Shiki's `codeToTokens` and
+  `codeToHast`, `hast-util-to-html`, and markdown-it's own rendering for the adapter. An adapter's
+  framework is an optional peer dependency, types only.
+
+## Work, in order (each a PR)
+
+1. Move `blockRenderer` / `themesOf` to a shared module. Add `codeToHast`, and have the rehype
+   plugin use it (byte-for-byte check, speed gate).
+2. `codeToTokens` (lines, `offset`, variants, `scopes`), tested against Shiki's `codeToTokens` on
+   the corpus.
+3. `codeToHtml`, tested against `hast-util-to-html`.
+4. `createHighlighter` (a registry per instance; the module-level functions on a default
+   instance), plus the check that the engine's module state can be shared.
+5. Entries (`core`, `hast`, `html`, `rehype`, `markdown-it`) in `package.json` and
+   `tsup.config.ts`. A test imports each built entry and checks that `core` pulls in no hast or
+   markup code.
+6. The markdown-it adapter.
+7. The runtime CI matrix and `engines`.
+8. README (a section per consumer), then a changeset (minor) and release.
+
+## Decisions
+
+- Unsupported options **throw**, naming the option (December 2026).
+- `fire-opal/markdown-it` ships in 2.1.
+
+## Open questions
+
+- Which comes next after 2.1: the Shiki facade (adoption), line state (editors and Obsidian) or
+  custom grammars? Each is a 2.x minor on top of `createHighlighter`.

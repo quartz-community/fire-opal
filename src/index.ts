@@ -17,4 +17,6 @@ export {
   themedHast,
   type ThemeRule,
 } from "./textmate/index";
+export { codeToHast, type CodeToHastOptions } from "./hast";
 export { default, rehypeFireOpal, type RehypeFireOpalOptions } from "./rehype";
+export { type ThemeOptions } from "./style";
