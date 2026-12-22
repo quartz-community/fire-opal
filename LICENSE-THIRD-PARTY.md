@@ -2,7 +2,7 @@
 
 ## Logo
 
-Fire Opal's logo (`logo.svg`) is the "Gem stone" emoji (U+1F48E) from Mozilla's [FirefoxOS Emoji](https://github.com/mozilla/fxemoji) (commit `270af34`), © 2015 Mozilla Foundation, licensed under the [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/legalcode). Changes: the fixed size and an icon library's class attribute were removed. The logo is not part of the npm package.
+Fire Opal's logo (`logo.svg`) is the "Gem stone" emoji (U+1F48E) from Mozilla's [FirefoxOS Emoji](https://github.com/mozilla/fxemoji) (commit `270af34`), © 2015 Mozilla Foundation, licensed under the [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/legalcode). Changes: recoloured from the original blue to orange tones (a fire opal), and the fixed size and an icon library's class attribute removed. The logo is not part of the npm package.
 
 ## Prism
 
