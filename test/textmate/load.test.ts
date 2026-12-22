@@ -110,6 +110,9 @@ describe("fenceLanguages", () => {
     await loadLanguages(["markdown", "mdx", "asciidoc"]);
     expect(fenceLanguages("markdown", "rpy")).toEqual(["python"]);
     expect(fenceLanguages("md", "pl")).toEqual(["perl"]);
+    // a fence of the host itself (its contents are Markdown again, fences and all)
+    expect(fenceLanguages("markdown", "md")).toEqual(["markdown"]);
+    expect(fenceLanguages("markdown", "Markdown")).toEqual(["markdown"]);
     expect(fenceLanguages("markdown", "PY title=x")).toEqual(["python"]);
     expect(fenceLanguages("markdown", "py{.x}")).toEqual(["python"]);
     expect(fenceLanguages("markdown", "php")).toEqual(["html", "php"]);

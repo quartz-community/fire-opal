@@ -56,8 +56,11 @@ function included(rule: any, self: string, out: string[] = []): string[] {
   for (const p of rule.patterns ?? []) {
     const inc: string | undefined = p.include;
     if (inc && !inc.startsWith("#") && !inc.startsWith("$")) {
-      const id = byScope.get(inc.split("#")[0]!);
-      const language = id && id !== self ? owner(id) : undefined;
+      const [scope, name] = inc.split("#");
+      const id = byScope.get(scope!);
+      // the host itself only as a whole grammar (Markdown's ```` ```md ```` fence embeds Markdown);
+      // a rule of its own (MDC's include of Markdown's inline rules) is no embedded language
+      const language = id && (id !== self || name === undefined) ? owner(id) : undefined;
       if (language && !out.includes(language)) out.push(language);
     }
     included(p, self, out);
