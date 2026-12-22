@@ -35,6 +35,10 @@ npm install fire-opal
 
 ## Usage
 
+Entries: `fire-opal` (everything; its default export is the rehype plugin), `fire-opal/core`
+(everything but the rehype plugin) and `fire-opal/rehype` (the plugin). They share their modules,
+so languages loaded through one are loaded for all.
+
 ```js
 import { compileTheme, highlightWithTheme, loadLanguages, themedHast } from "fire-opal";
 import githubDark from "@shikijs/themes/github-dark"; // any VS Code / Shiki theme's JSON

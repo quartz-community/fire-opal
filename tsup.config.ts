@@ -1,7 +1,9 @@
 import { defineConfig } from "tsup";
 
 export default defineConfig({
-  entry: { index: "src/index.ts" },
+  // the package's entries (package.json "exports"): one build, so their shared modules are shared
+  // chunks and every entry uses one set of loaded languages
+  entry: { index: "src/index.ts", core: "src/core.ts", rehype: "src/rehype.ts" },
   format: ["esm"],
   dts: true,
   sourcemap: true,

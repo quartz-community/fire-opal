@@ -1,6 +1,6 @@
 # Fire Opal 2.1: an API for any consumer (proposal)
 
-Status: draft, December 2026. Nothing here is built yet.
+Status: in progress, December 2026 (see Work, in order).
 
 ## Why
 
@@ -30,17 +30,23 @@ two rules:
 
 ## Entries
 
-| Entry                   | What                                                                                     | Depends on (types)         |
-| ----------------------- | ---------------------------------------------------------------------------------------- | -------------------------- |
-| `fire-opal`             | as in 2.0, plus everything below except the adapters (default export: the rehype plugin) | hast                       |
-| `fire-opal/core`        | languages, themes, scopes, `codeToTokens`, `createHighlighter`                           | none                       |
-| `fire-opal/hast`        | `codeToHast`, `themedHast`                                                               | hast                       |
-| `fire-opal/html`        | `codeToHtml`: a string, with the same markup as `codeToHast` (no `hast-util-to-html`)    | none                       |
-| `fire-opal/rehype`      | `rehypeFireOpal` (also the default export)                                               | hast                       |
-| `fire-opal/markdown-it` | `markdownItFireOpal`: a markdown-it plugin (markdown-it is never imported at runtime)    | markdown-it, optional peer |
+| Entry                   | What                                                                                                       | Run-time imports          |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `fire-opal`             | as in 2.0, plus all of `core` (default export: the rehype plugin)                                          | none                      |
+| `fire-opal/core`        | languages, themes, scopes, the token functions, `codeToHast`, `codeToHtml`, `createHighlighter`; no plugin | none                      |
+| `fire-opal/rehype`      | `rehypeFireOpal` (also the default export)                                                                 | none                      |
+| `fire-opal/markdown-it` | `markdownItFireOpal`: a markdown-it plugin (step 6; markdown-it is never imported at run time)             | none; markdown-it's types |
 
-`@types/hast` stays a dependency, because 2.0's `.` types refer to it. `fire-opal/core` and
-`fire-opal/html` types never refer to it.
+- One build: modules shared by entries are shared chunks, so every entry uses one set of loaded
+  languages (`loadLanguages` from `core` loads them for the plugin from `rehype` too), and `.`'s
+  functions are `core`'s.
+- **No `fire-opal/hast` or `fire-opal/html`** (an earlier draft had them). A highlighter has Shiki's
+  `codeToHast` and `codeToHtml`, so `core` has the markup code anyway; and that code is small: of
+  2.1's 125 KB of non-grammar code, the rehype plugin is a 2 KB chunk, the tokens, HTML and
+  highlighter code a 9 KB one, the engine the rest. Entries for 5% of the code weren't worth
+  their upkeep, and bundlers drop the functions a consumer doesn't import (ESM) anyway. Adapters,
+  which bring a framework's types or conventions, are what get entries.
+- `@types/hast` stays a dependency: `core`'s types refer to it (`codeToHast`'s `Root`).
 
 ## Tokens per line: `codeToTokens`
 
@@ -212,11 +218,9 @@ This is the groundwork for a Shiki-compatible facade (2.2 or later). 2.1 doesn't
    languages and plain text, 6 theme configurations), about 1.6× as fast as `toHtml(codeToHast(…))`.
 4. `createHighlighter` (a registry per instance; the module-level functions on a default
    instance), plus the check that the engine's module state can be shared. Done.
-5. Entries (`core`, `hast`, `html`, `rehype`, `markdown-it`) in `package.json` and
-   `tsup.config.ts`. A test imports each built entry and checks what each pulls in. To decide
-   here: a highlighter has Shiki's `codeToHast` and `codeToHtml`, so `createHighlighter` in
-   `core` brings the markup code (about 150 lines, no runtime dependency) and hast's types into
-   `core`.
+5. Entries in `package.json` and `tsup.config.ts`. A test imports each built entry and checks
+   what each pulls in. Done: `core` and `rehype` (`markdown-it` comes with step 6); no `hast` or
+   `html` entries (see Entries).
 6. The markdown-it adapter.
 7. The runtime CI matrix and `engines`.
 8. README (a section per consumer), then a changeset (minor) and release.
@@ -225,6 +229,7 @@ This is the groundwork for a Shiki-compatible facade (2.2 or later). 2.1 doesn't
 
 - Unsupported options **throw**, naming the option (December 2026).
 - `fire-opal/markdown-it` ships in 2.1.
+- `createHighlighter` is in `core` with all its methods; no separate `hast` / `html` entries.
 
 ## Open questions
 
