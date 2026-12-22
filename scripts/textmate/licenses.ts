@@ -14,6 +14,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { type LocalGrammar, localGrammars } from "./gen-local";
+import { REGEX_PATCHES } from "./regex-patches";
 
 const root = path.join(import.meta.dirname, "../..");
 const GRAMMARS = path.join(root, "src/textmate/grammars");
@@ -40,9 +41,15 @@ export function writeLicenses(local: ReadonlyMap<string, LocalGrammar>): void {
     if (!r || r.origin === "opal" || r.origin === "vendor")
       throw new Error(`${id}: no licence record (scripts/textmate/grammar-licenses.ts)`);
     const c = checked.grammars[id];
+    // (what Opal changed in it: the regexes it patches, scripts/textmate/regex-patches.ts)
+    const { modifications: _m, ...kept } = r;
+    const changes = REGEX_PATCHES.filter((p) => p.grammar === id).map(
+      (p) => `rule ${p.rule}'s ${p.key} regex rewritten to match the same, ${p.reason}`,
+    );
     out[id] = {
-      ...r,
+      ...kept,
       origin: "shiki",
+      ...(changes.length ? { modifications: changes } : {}),
       ...(c
         ? {
             license: c.license,
@@ -138,12 +145,12 @@ The TextMate mode's grammars (\`src/textmate/grammars/\`, in the package \`dist/
     ]
       .map((l: string) => md(l.replace(/\s+/g, " ")))
       .join("; ");
-    // (what Opal changed in a vendored grammar, besides converting it to JSON)
+    // (what Opal changed in a vendored grammar, besides converting it to JSON, or in Shiki's)
     const changes = (r.modifications ?? []).filter((m: string) => !m.startsWith("Converted from"));
     const used = r.sibling
       ? ` Included by ${r.usedBy.map((u: string) => `\`${u}\``).join(", ")}.`
       : "";
-    s += `- ${name}: ${src}, ${r.license}${copyright ? `. ${copyright}` : ""}.${used}${changes.length ? ` Changed: ${md(changes.join("; "))}` : ""}\n`;
+    s += `- ${name}: ${src}, ${r.license}${copyright ? `. ${copyright}` : ""}.${used}${changes.length ? ` Changed: ${md(changes.join("; "))}${/[.)]$/.test(changes[changes.length - 1]) ? "" : "."}` : ""}\n`;
   }
   s += `\n### Licence texts\n\nEach grammar's copyright lines are in the list above; the texts are the licences' own.\n`;
   const used = [...new Set(ids.map((id) => records[id].license as string))].sort();
