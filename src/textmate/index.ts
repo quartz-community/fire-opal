@@ -117,19 +117,25 @@ export function hasScopes(name: string): boolean {
 
 /** The hosts of grammars/fences.ts (scripts/textmate/gen-fences.ts's HOSTS). */
 const FENCE_HOSTS = new Set(["markdown", "mdx", "mdc", "asciidoc"]);
-/** grammars/fences.ts by host and fence name: loaded with the first host. */
+/** grammars/fences.ts: loaded with the first host. */
+let fenceData: Record<string, Record<string, string>> | undefined;
+/** It by host and fence name, built on first use. */
 let fenceTable: Map<string, Map<string, string[]>> | undefined;
 
 async function loadFences(): Promise<void> {
-  const { FENCES } = await import("./grammars/fences");
-  const table = new Map<string, Map<string, string[]>>();
-  for (const [host, byLanguage] of Object.entries(FENCES)) {
+  fenceData = (await import("./grammars/fences")).FENCES;
+}
+
+function fences(): Map<string, Map<string, string[]>> {
+  if (fenceTable) return fenceTable;
+  fenceTable = new Map();
+  for (const [host, byLanguage] of Object.entries(fenceData!)) {
     const names = new Map<string, string[]>();
     for (const [languages, list] of Object.entries(byLanguage))
       for (const name of list.split(" ")) names.set(name, languages.split("+"));
-    table.set(host, names);
+    fenceTable.set(host, names);
   }
-  fenceTable = table;
+  return fenceTable;
 }
 
 /**
@@ -149,7 +155,7 @@ export function fenceLanguages(host: string, info: string): string[] {
     .trim()
     .split(/[\s,:?{]/, 1)[0]!
     .toLowerCase();
-  return [...(fenceTable!.get(id)?.get(word) ?? [])];
+  return [...(fences().get(id)?.get(word) ?? [])];
 }
 
 // one registry for every language loaded: as in a Shiki highlighter, a grammar's includes of other
@@ -173,7 +179,7 @@ async function load(id: string): Promise<void> {
   const [grammars, scanner] = await Promise.all([
     Promise.all(ids.map((i) => LOADERS[i]!().then((m): GrammarData => m.default))),
     Object.hasOwn(HAND, id) ? HAND[id]!() : undefined,
-    !fenceTable && ids.some((i) => FENCE_HOSTS.has(i)) ? loadFences() : undefined,
+    !fenceData && ids.some((i) => FENCE_HOSTS.has(i)) ? loadFences() : undefined,
   ]);
   for (const g of grammars) registry.add(g);
   for (const i of ids) loaded.add(i);
@@ -239,23 +245,36 @@ export function scopeTokenizerFor(name: string): ((text: string) => ScopedToken[
   };
   if (!scan) return grammar;
   return (text) => {
-    // the scanners give the grammar's scopes for ASCII text; the grammar runs on other text (a
-    // character from U+0080, where Oniguruma's Unicode words and boundaries matter, or a lone
-    // `\r`): few files, and the grammar is at most a few times slower
-    if (OTHER_TEXT.test(text)) return grammar(text);
-    const out = new Emitter(root);
-    // Shiki's lines end at `\r?\n`, without the `\r`: the scanners see `\n` line ends only
-    if (!text.includes("\r")) {
-      scan(text, out);
-      return out.tokens;
-    }
-    scan(text.replace(/\r\n/g, "\n"), out);
-    return withCarriageReturns(out.tokens, text);
+    // The scanners give the grammar's scopes on ASCII text. Other characters (from U+0080), where
+    // Oniguruma's Unicode words and boundaries decide, are left to the grammar, unless they are
+    // all inside comments and quoted strings, where the scanners read them as the grammar does
+    // (test/textmate/hand-vs-grammar.test.ts); so is a lone `\r`. Shiki's lines end at `\r?\n`,
+    // without the `\r`: the scanners see `\n` line ends only.
+    if (!OTHER_TEXT.test(text)) return scanned(scan, text, new Emitter(root));
+    if (LONE_CR.test(text)) return grammar(text);
+    const tokens = scanned(scan, text, new Emitter(root));
+    return tokens.every((t) => ASCII.test(t.content) || QUOTED.test(t.scopes))
+      ? tokens
+      : grammar(text);
   };
 }
 
-/** Text the hand-written scanners leave to the grammar. */
+/** Text the hand-written scanners may not read as the grammar does. */
 const OTHER_TEXT = /[^\0-\x7f]|\r(?!\n)/;
+const LONE_CR = /\r(?!\n)/;
+const ASCII = /^[\0-\x7f]*$/;
+/** A comment or a quoted string (not YAML's plain scalars, `string.unquoted`) innermost. */
+const QUOTED = / (?:comment|string\.(?!unquoted))[^ ]*$/;
+
+/** A scanner's tokens for `text`, its `\r\n` line ends read as `\n`. */
+function scanned(scan: Scanner, text: string, out: Emitter): ScopedToken[] {
+  if (!text.includes("\r")) {
+    scan(text, out);
+    return out.tokens;
+  }
+  scan(text.replace(/\r\n/g, "\n"), out);
+  return withCarriageReturns(out.tokens, text);
+}
 
 /**
  * Tokens of `text` with its `\r\n` line ends as `\n`, given back their `\r`s: each in the token

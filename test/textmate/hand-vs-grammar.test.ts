@@ -1,11 +1,12 @@
 // The hand-written scanners (Java, Kotlin, JSON, CSS, YAML, Rust) against the engine running the
 // same language's generated grammar (exact against Shiki: scripts/textmate/check-grammars.ts), on
 // the inputs of test/inputs/hand-inputs.ts: every non-space character must get the grammar's
-// scope stack. Text with non-ASCII characters runs the grammar (src/textmate/index.ts), so those
-// variants check that path; `\r\n` variants check the scanners. Random code from the fuzz pieces
-// only for Kotlin and JSON: on it Java, CSS, YAML and Rust's scanners still differ from their
-// grammars at times (ASCII constructs no real file has: Java's `0x1.+`, CSS's `|` namespace
-// prefixes, YAML's `%` directives after a key, Rust's `br"…"`).
+// scope stack. Text with non-ASCII characters outside comments and quoted strings runs the
+// grammar (src/textmate/index.ts); the variants with non-ASCII characters check that the scanners
+// read them right inside comments and strings, the `\r\n` variants their line ends. Random code
+// from the fuzz pieces only for Kotlin and JSON: on it Java, CSS, YAML and Rust's scanners still
+// differ from their grammars at times (ASCII constructs no real file has: Java's `0x1.+`, CSS's
+// `|` namespace prefixes, YAML's `%` directives after a key, Rust's `br"…"`).
 import { describe, expect, it } from "vitest";
 import { Emitter } from "../../src/textmate/emit";
 import { Registry, tokenize, type GrammarData } from "../../src/textmate/engine";
