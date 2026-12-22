@@ -61,7 +61,8 @@ A language embedded in another (a Markdown fence, `<script>` in HTML) is highlig
 it is loaded, as in a Shiki highlighter with those languages. Names are Shiki's ids and aliases, and
 Prism's (`apacheconf`, `django`, `vbnet`, `arduino`, …) where there is a grammar for the language.
 Java, Kotlin, JSON, CSS, YAML and Rust run hand-written scanners that give the grammar's scopes
-several times faster; embedded in another language, they run their grammar.
+faster on ASCII text (`\r\n` line ends included); text with other characters, and those languages
+embedded in another, run their grammar.
 
 ## Rehype plugin
 

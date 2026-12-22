@@ -2,8 +2,8 @@
 // coloured by a TextMate theme (a VS Code / Shiki theme's JSON). Languages are TextMate grammars
 // (Shiki's, Opal's own and vendored ones), compiled to JavaScript (src/textmate/grammars/, run by
 // src/textmate/engine.ts), and for Java, Kotlin, JSON, CSS, YAML and Rust hand-written scanners
-// that give the same scopes faster. A language embedded in another (a Markdown fence, HTML's
-// `<script>`) is always run by its grammar, hand-written scanner or not.
+// that give the same scopes faster (on ASCII text; the grammar runs on other text). A language
+// embedded in another (a Markdown fence, HTML's `<script>`) is always run by its grammar.
 //
 // Grammars load on demand: `await loadLanguages([...])` imports each language's module (a chunk of
 // its own), and those of the languages it embeds; tokenizing is synchronous after that.
@@ -154,17 +154,60 @@ export function scopeTokenizerFor(name: string): ((text: string) => ScopedToken[
   if (id === undefined) return undefined;
   const root = LANGS[id]![0];
   const scan = scanners.get(id);
-  if (scan)
-    return (text) => {
-      const out = new Emitter(root);
-      scan(text, out);
-      return out.tokens;
-    };
-  return (text) => {
+  const grammar = (text: string) => {
     const out = new Emitter(root);
     tokenize(registry, root, text, out);
     return out.tokens;
   };
+  if (!scan) return grammar;
+  return (text) => {
+    // the scanners give the grammar's scopes for ASCII text; the grammar runs on other text (a
+    // character from U+0080, where Oniguruma's Unicode words and boundaries matter, or a lone
+    // `\r`): few files, and the grammar is at most a few times slower
+    if (OTHER_TEXT.test(text)) return grammar(text);
+    const out = new Emitter(root);
+    // Shiki's lines end at `\r?\n`, without the `\r`: the scanners see `\n` line ends only
+    if (!text.includes("\r")) {
+      scan(text, out);
+      return out.tokens;
+    }
+    scan(text.replace(/\r\n/g, "\n"), out);
+    return withCarriageReturns(out.tokens, text);
+  };
+}
+
+/** Text the hand-written scanners leave to the grammar. */
+const OTHER_TEXT = /[^\0-\x7f]|\r(?!\n)/;
+
+/**
+ * Tokens of `text` with its `\r\n` line ends as `\n`, given back their `\r`s: each in the token
+ * of the line break after it.
+ */
+function withCarriageReturns(tokens: ScopedToken[], text: string): ScopedToken[] {
+  let at = 0;
+  for (const t of tokens) {
+    if (!t.content.includes("\n")) {
+      at += t.content.length;
+      continue;
+    }
+    let content = "";
+    let from = 0;
+    for (let nl = t.content.indexOf("\n"); nl !== -1; nl = t.content.indexOf("\n", from)) {
+      content += t.content.slice(from, nl);
+      at += nl - from;
+      if (text.charCodeAt(at) === 13) {
+        content += "\r";
+        at++;
+      }
+      content += "\n";
+      at++;
+      from = nl + 1;
+    }
+    content += t.content.slice(from);
+    at += t.content.length - from;
+    t.content = content;
+  }
+  return tokens;
 }
 
 /** A themed token: content, colour and font style (vscode-textmate's bits). */
