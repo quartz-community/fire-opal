@@ -7,12 +7,13 @@ import {
   THEME_OPTIONS,
   type ThemeOptions,
   themeStyles,
+  type ThemeInput,
   type ThemeStyles,
 } from "./style";
+import { type Context, defaultContext, type Tokenize, tokenizerOf } from "./context";
 import { styledLines } from "./lines";
-import { languageOf } from "./tokens";
 
-export interface CodeToHastOptions extends ThemeOptions {
+export interface CodeToHastOptions<T = ThemeInput> extends ThemeOptions<T> {
   /**
    * The code's language (any of its names). It must be loaded (`loadLanguages`). Default `"text"`:
    * plain text, as are `"plaintext"`, `"txt"` and `"plain"`.
@@ -28,22 +29,30 @@ const CODE_TO_HAST_OPTIONS = ["lang", ...THEME_OPTIONS] as const;
  * (Shiki's `transformers`, …).
  */
 export function codeToHast(code: string, options: CodeToHastOptions): Root {
+  return codeToHastIn(defaultContext, code, options);
+}
+
+export function codeToHastIn(
+  ctx: Context,
+  code: string,
+  options: CodeToHastOptions<ThemeInput | string>,
+): Root {
   checkOptions(options, CODE_TO_HAST_OPTIONS, "codeToHast");
-  const language = languageOf(options.lang);
-  const pre = hastRenderer(themeStyles(options, "codeToHast"))(code, language, false);
+  const tokenize = tokenizerOf(options.lang, ctx);
+  const pre = hastRenderer(themeStyles(options, "codeToHast", ctx.byName))(code, tokenize);
   return { type: "root", children: [pre] };
 }
 
 /**
- * A highlighter for a set of themes: code in, `<pre>` out. `language`: a loaded language's name
- * (lowercase), or undefined for plain text; `languageClass`: write `language-<name>` on `<code>`.
+ * A highlighter for a set of themes: code in, `<pre>` out. `tokenize`: the language's tokenizer, or
+ * undefined for plain text; `languageClass`: a name to write as `language-<name>` on `<code>`.
  */
 export function hastRenderer(styles: ThemeStyles) {
   const { preStyle, className } = styles;
-  return (code: string, language: string | undefined, languageClass: boolean): Element => {
+  return (code: string, tokenize: Tokenize | undefined, languageClass?: string): Element => {
     // one `<span class="line">` per line, joined by line breaks
     const children: ElementContent[] = [];
-    styledLines(code, language, styles).forEach((pieces, i) => {
+    styledLines(code, tokenize, styles).forEach((pieces, i) => {
       if (i > 0) children.push({ type: "text", value: "\n" });
       children.push({
         type: "element",
@@ -69,7 +78,7 @@ export function hastRenderer(styles: ThemeStyles) {
         {
           type: "element",
           tagName: "code",
-          properties: languageClass && language ? { className: [`language-${language}`] } : {},
+          properties: languageClass ? { className: [`language-${languageClass}`] } : {},
           children,
         },
       ],

@@ -132,23 +132,33 @@ shipping a package for it.
 ```ts
 import { createHighlighter } from "fire-opal/core";
 
-const hl = await createHighlighter({ langs: ["ts", "md"], themes: { light, dark } });
-hl.codeToTokens(code, { lang: "ts" }); // themes default to the highlighter's
-hl.codeToHtml(code, { lang: "md" });
-await hl.loadLanguages(["py"]);
-hl.loadedLanguages(); // ["ts", "md", "py", …the embedded ones]
+const hl = await createHighlighter({
+  langs: ["ts", "md"],
+  themes: [githubLight, () => import("@shikijs/themes/github-dark")],
+});
+hl.codeToHtml(code, { lang: "ts", themes: { light: "github-light", dark: "github-dark" } });
+await hl.loadLanguage("py");
+hl.getLoadedLanguages(); // ["ts", "md", "py", …the embedded ones, and their other names]
 ```
 
+- Shiki's shape: `themes` are themes to **load** (their JSON, or functions that import it), and the
+  instance's functions take them by name. (An earlier draft had `themes: { light, dark }` as
+  defaults for every call; in Shiki `themes` means the themes to load, so that would have given the
+  name another meaning.) Members: the five code-to-… functions, `loadLanguage(...langs)`,
+  `loadTheme(...themes)`, `getLoadedLanguages()`, `getLoadedThemes()`, `getTheme(name)`,
+  `dispose()` / `Symbol.dispose`.
 - Each highlighter has its own `Registry`, and a grammar's includes resolve against that
-  highlighter's languages (as in Shiki). The module-level functions in 2.0 become a default
-  instance.
-- Grammar data (the modules, and their bodies once parsed) and the compiled-regex cache stay shared
-  between instances. They are immutable once built, so a second highlighter costs only its linked
-  grammars.
-- Whether everything the engine keeps at module level is safe to share (`roots`, the scan pool) is
-  to be checked during implementation. Highlighting is synchronous, so instances never interleave
-  within one thread.
-- Themes are compiled per theme object (`compileTheme`'s cache), as now.
+  highlighter's languages (as in Shiki). The module-level functions use a default set of languages,
+  apart from every highlighter's.
+- An unknown language name throws (Shiki's `createHighlighter` throws too); so do a grammar given as
+  JSON (custom languages, not in 2.1), a theme given by name to load (Fire Opal ships no themes)
+  and Shiki's other options (`engine`, `langAlias`, `warnings`).
+- Shared between instances: grammar data, compiled regexes and fence tables, which never change once
+  built. The engine's module-level state was checked: the scope-stack cache (`roots`) tags its
+  per-grammar caches with the `Linked` (registry-specific) grammar they were computed for, so it is
+  correct across instances; the scan pool is used only within one synchronous `tokenize`. Two
+  instances used block by block are about 5% slower than one (the tagged caches are recomputed).
+- Themes are compiled per theme object (`compileTheme`'s cache), as before.
 
 ## Names: same name, same meaning
 
@@ -201,10 +211,12 @@ This is the groundwork for a Shiki-compatible facade (2.2 or later). 2.1 doesn't
 3. `codeToHtml`, tested against `hast-util-to-html`. Done: byte for byte on the corpus (288
    languages and plain text, 6 theme configurations), about 1.6× as fast as `toHtml(codeToHast(…))`.
 4. `createHighlighter` (a registry per instance; the module-level functions on a default
-   instance), plus the check that the engine's module state can be shared.
+   instance), plus the check that the engine's module state can be shared. Done.
 5. Entries (`core`, `hast`, `html`, `rehype`, `markdown-it`) in `package.json` and
-   `tsup.config.ts`. A test imports each built entry and checks that `core` pulls in no hast or
-   markup code.
+   `tsup.config.ts`. A test imports each built entry and checks what each pulls in. To decide
+   here: a highlighter has Shiki's `codeToHast` and `codeToHtml`, so `createHighlighter` in
+   `core` brings the markup code (about 150 lines, no runtime dependency) and hast's types into
+   `core`.
 6. The markdown-it adapter.
 7. The runtime CI matrix and `engines`.
 8. README (a section per consumer), then a changeset (minor) and release.

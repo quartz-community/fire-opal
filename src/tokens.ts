@@ -9,8 +9,9 @@ import {
   themeStyles,
   type ThemeStyles,
 } from "./style";
-import { hasScopes, scopeTokenizerFor } from "./textmate/index";
-import type { Style, TextmateTheme, Theme } from "./textmate/theme";
+import { type Context, defaultContext, type Tokenize, tokenizerOf } from "./context";
+import type { Style, Theme } from "./textmate/theme";
+import type { ThemeInput } from "./style";
 
 /** A piece of a token and its TextMate scopes (Shiki's `includeExplanation: "scopeName"`). */
 export interface TokenExplanation {
@@ -70,35 +71,17 @@ interface TokenOptions {
   includeExplanation?: false | "scopeName";
 }
 
-export interface CodeToTokensBaseOptions extends TokenOptions {
-  theme: TextmateTheme | Theme;
+export interface CodeToTokensBaseOptions<T = ThemeInput> extends TokenOptions {
+  theme: T;
 }
 
-export interface CodeToTokensWithThemesOptions extends TokenOptions {
-  themes: Record<string, TextmateTheme | Theme | undefined | null>;
+export interface CodeToTokensWithThemesOptions<T = ThemeInput> extends TokenOptions {
+  themes: Record<string, T | undefined | null>;
 }
 
-export interface CodeToTokensOptions extends TokenOptions, ThemeOptions {}
+export interface CodeToTokensOptions<T = ThemeInput> extends TokenOptions, ThemeOptions<T> {}
 
 const TOKEN_OPTIONS = ["lang", "includeExplanation"] as const;
-
-/** Shiki's plain-text languages: the code split into lines, not tokenized. */
-const PLAIN = new Set(["text", "plaintext", "txt", "plain"]);
-
-/** Whether `lang` is one of Shiki's plain-text languages (or none). */
-function isPlainLanguage(lang: string | undefined): boolean {
-  return !lang || PLAIN.has(lang.toLowerCase());
-}
-
-/**
- * Checks a language for the code-to-… functions: undefined for plain text; throws for a language
- * Fire Opal doesn't have (and `scopeTokenizerFor` for one that isn't loaded).
- */
-export function languageOf(lang: string | undefined): string | undefined {
-  if (isPlainLanguage(lang)) return undefined;
-  if (!hasScopes(lang!)) throw new Error(`fire-opal: no language "${lang}"`);
-  return lang;
-}
 
 function explainOf(options: TokenOptions, who: string): boolean {
   const e = options.includeExplanation;
@@ -132,22 +115,22 @@ function lineRanges(code: string): Array<[number, number]> {
 }
 
 /**
- * `code`'s runs per line, styled by `themes`. Plain text (`language` undefined): one run per line,
+ * `code`'s runs per line, styled by `themes`. Plain text (`tokenize` undefined): one run per line,
  * empty lines too (as Shiki's plain text); else empty lines have none (as its tokenizer).
  */
 function runs(
   code: string,
-  language: string | undefined,
+  tokenize: Tokenize | undefined,
   themes: readonly Theme[],
   explain: boolean,
 ): Run[][] {
   const lines = lineRanges(code);
-  if (language === undefined)
+  if (tokenize === undefined)
     return lines.map(([s, e]) => [{ content: code.slice(s, e), offset: s, styles: null }]);
   const out: Run[][] = lines.map(() => []);
   let li = 0;
   let pos = 0;
-  for (const tok of scopeTokenizerFor(language)!(code)) {
+  for (const tok of tokenize(code)) {
     let a = pos;
     const b = (pos += tok.content.length);
     let styles: Style[] | undefined;
@@ -200,10 +183,18 @@ function base(run: Run): TokenBase {
  * Fire Opal doesn't have or hasn't loaded, and for an option it doesn't support.
  */
 export function codeToTokensBase(code: string, options: CodeToTokensBaseOptions): LineToken[][] {
+  return codeToTokensBaseIn(defaultContext, code, options);
+}
+
+export function codeToTokensBaseIn(
+  ctx: Context,
+  code: string,
+  options: CodeToTokensBaseOptions<ThemeInput | string>,
+): LineToken[][] {
   checkOptions(options, [...TOKEN_OPTIONS, "theme"], "codeToTokensBase");
   const explain = explainOf(options, "codeToTokensBase");
-  const { themes } = themeStyles({ theme: options.theme }, "codeToTokensBase");
-  return runs(code, languageOf(options.lang), themes, explain).map((line) =>
+  const { themes } = themeStyles({ theme: options.theme }, "codeToTokensBase", ctx.byName);
+  return runs(code, tokenizerOf(options.lang, ctx), themes, explain).map((line) =>
     line.map((r) => (r.styles ? { ...base(r), ...stylesOf(r.styles[0]!) } : base(r))),
   );
 }
@@ -216,6 +207,14 @@ export function codeToTokensWithThemes(
   code: string,
   options: CodeToTokensWithThemesOptions,
 ): LineTokenWithVariants[][] {
+  return codeToTokensWithThemesIn(defaultContext, code, options);
+}
+
+export function codeToTokensWithThemesIn(
+  ctx: Context,
+  code: string,
+  options: CodeToTokensWithThemesOptions<ThemeInput | string>,
+): LineTokenWithVariants[][] {
   checkOptions(options, [...TOKEN_OPTIONS, "themes"], "codeToTokensWithThemes");
   const explain = explainOf(options, "codeToTokensWithThemes");
   // in the order given (Shiki's `codeToTokensWithThemes` doesn't put a default theme first)
@@ -224,8 +223,9 @@ export function codeToTokensWithThemes(
   const { themes, keys } = themeStyles(
     { themes: Object.fromEntries(entries), defaultColor: false },
     "codeToTokensWithThemes",
+    ctx.byName,
   );
-  return runs(code, languageOf(options.lang), themes, explain).map((line) =>
+  return runs(code, tokenizerOf(options.lang, ctx), themes, explain).map((line) =>
     line.map((r) => ({
       ...base(r),
       variants: Object.fromEntries(keys.map((k, i) => [k, r.styles ? stylesOf(r.styles[i]!) : {}])),
@@ -239,10 +239,18 @@ export function codeToTokensWithThemes(
  * as CSS variables). Throws as `codeToTokensBase`.
  */
 export function codeToTokens(code: string, options: CodeToTokensOptions): TokensResult {
+  return codeToTokensIn(defaultContext, code, options);
+}
+
+export function codeToTokensIn(
+  ctx: Context,
+  code: string,
+  options: CodeToTokensOptions<ThemeInput | string>,
+): TokensResult {
   checkOptions(options, [...TOKEN_OPTIONS, ...THEME_OPTIONS], "codeToTokens");
   const explain = explainOf(options, "codeToTokens");
-  const styles: ThemeStyles = themeStyles(options, "codeToTokens");
-  const lines = runs(code, languageOf(options.lang), styles.themes, explain);
+  const styles: ThemeStyles = themeStyles(options, "codeToTokens", ctx.byName);
+  const lines = runs(code, tokenizerOf(options.lang, ctx), styles.themes, explain);
   const tokens: LineToken[][] = lines.map((line) =>
     line.map((r) => {
       if (!styles.multi) return r.styles ? { ...base(r), ...stylesOf(r.styles[0]!) } : base(r);

@@ -1,16 +1,17 @@
 // Code as an HTML string, in Shiki's markup (`codeToHtml`): the string `hast-util-to-html` writes
 // for `codeToHast`'s tree, written directly (no hast, no serializer).
+import { type Context, defaultContext, type Tokenize, tokenizerOf } from "./context";
 import { styledLines } from "./lines";
 import {
   checkOptions,
   THEME_OPTIONS,
   type ThemeOptions,
   themeStyles,
+  type ThemeInput,
   type ThemeStyles,
 } from "./style";
-import { languageOf } from "./tokens";
 
-export interface CodeToHtmlOptions extends ThemeOptions {
+export interface CodeToHtmlOptions<T = ThemeInput> extends ThemeOptions<T> {
   /**
    * The code's language (any of its names). It must be loaded (`loadLanguages`). Default `"text"`:
    * plain text, as are `"plaintext"`, `"txt"` and `"plain"`.
@@ -25,9 +26,17 @@ const CODE_TO_HTML_OPTIONS = ["lang", ...THEME_OPTIONS] as const;
  * `codeToHast`.
  */
 export function codeToHtml(code: string, options: CodeToHtmlOptions): string {
+  return codeToHtmlIn(defaultContext, code, options);
+}
+
+export function codeToHtmlIn(
+  ctx: Context,
+  code: string,
+  options: CodeToHtmlOptions<ThemeInput | string>,
+): string {
   checkOptions(options, CODE_TO_HTML_OPTIONS, "codeToHtml");
-  const language = languageOf(options.lang);
-  return htmlRenderer(themeStyles(options, "codeToHtml"))(code, language, false);
+  const tokenize = tokenizerOf(options.lang, ctx);
+  return htmlRenderer(themeStyles(options, "codeToHtml", ctx.byName))(code, tokenize);
 }
 
 /** `hastRenderer`'s output as `hast-util-to-html` writes it (its default options). */
@@ -42,11 +51,10 @@ export function htmlRenderer(styles: ThemeStyles) {
     if (open === undefined) spans.set(style, (open = `<span style="${attribute(style)}">`));
     return open;
   };
-  return (code: string, language: string | undefined, languageClass: boolean): string => {
+  return (code: string, tokenize: Tokenize | undefined, languageClass?: string): string => {
     let out =
-      pre +
-      (languageClass && language ? `<code class="language-${attribute(language)}">` : "<code>");
-    styledLines(code, language, styles).forEach((pieces, i) => {
+      pre + (languageClass ? `<code class="language-${attribute(languageClass)}">` : "<code>");
+    styledLines(code, tokenize, styles).forEach((pieces, i) => {
       out += i > 0 ? '\n<span class="line">' : '<span class="line">';
       for (const { content, style } of pieces)
         out += style === undefined ? text(content) : span(style) + text(content) + "</span>";

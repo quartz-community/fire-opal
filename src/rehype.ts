@@ -5,7 +5,7 @@
 import type { Element, ElementContent, Parent, Root } from "hast";
 import { hastRenderer } from "./hast";
 import { type ThemeOptions, themeStyles } from "./style";
-import { hasScopes, loadLanguages } from "./textmate/index";
+import { hasScopes, loadLanguages, scopeTokenizerFor } from "./textmate/index";
 
 export interface RehypeFireOpalOptions extends ThemeOptions {
   /** Keep the `language-<name>` class on `<code>`. Default false. */
@@ -86,7 +86,11 @@ export default function rehypeFireOpal(options: RehypeFireOpalOptions) {
     for (const { parent, index, code, language } of blocks) {
       let text = textOf(code.children);
       if (text.endsWith("\n")) text = text.slice(0, -1);
-      parent.children[index] = render(text, language, languageClass);
+      parent.children[index] = render(
+        text,
+        scopeTokenizerFor(language),
+        languageClass ? language : undefined,
+      );
     }
   };
 }

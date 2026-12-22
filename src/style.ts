@@ -4,15 +4,21 @@
 import { compileTheme } from "./textmate/index";
 import { Theme, type Style, type TextmateTheme } from "./textmate/theme";
 
-/** The theme options every output takes, as Shiki's. */
-export interface ThemeOptions {
-  /** One theme (a VS Code / Shiki theme's JSON, or a compiled `Theme`). */
-  theme?: TextmateTheme | Theme;
+/** A theme: a VS Code / Shiki theme's JSON, or a compiled `Theme`. */
+export type ThemeInput = TextmateTheme | Theme;
+
+/**
+ * The theme options every output takes, as Shiki's. `T`: what a theme is given as; a highlighter's
+ * functions take a loaded theme's name too.
+ */
+export interface ThemeOptions<T = ThemeInput> {
+  /** One theme. */
+  theme?: T;
   /**
    * Several themes by name (`{ light, dark, … }`): the default one's colours as `color`, the
    * others' as CSS variables (`--shiki-dark`, `--shiki-dark-bg`, …).
    */
-  themes?: Record<string, TextmateTheme | Theme | undefined | null>;
+  themes?: Record<string, T | undefined | null>;
   /**
    * With `themes`: the theme whose colours are written as `color` / `background-color`
    * (default `"light"` if there is one, else the first); `"light-dark()"`: CSS's `light-dark()` of
@@ -60,12 +66,27 @@ export interface ThemeStyles {
   className: string[];
 }
 
+/** A theme by name (a highlighter's loaded themes); throws for one it doesn't have. */
+export type ThemeByName = (name: string, who: string) => ThemeInput;
+
+/** Theme names outside a highlighter: an error. */
+export const noThemeNames: ThemeByName = (name, who) => {
+  throw new Error(
+    `fire-opal: ${who} takes a theme's JSON, not a name ("${name}"); ` +
+      `a highlighter's functions take the names of its themes (createHighlighter({ themes }))`,
+  );
+};
+
 /**
  * The themes of `options`, and their CSS. `who` names the caller in errors
- * (`"rehypeFireOpal"`, `"codeToHast"`).
+ * (`"rehypeFireOpal"`, `"codeToHast"`); `byName` resolves themes given by name.
  */
-export function themeStyles(options: ThemeOptions, who: string): ThemeStyles {
-  const { themes, multi, defaultColor } = themesOf(options, who);
+export function themeStyles(
+  options: ThemeOptions<ThemeInput | string>,
+  who: string,
+  byName: ThemeByName = noThemeNames,
+): ThemeStyles {
+  const { themes, multi, defaultColor } = themesOf(options, who, byName);
   const prefix = options.cssVariablePrefix ?? "--shiki-";
   const lightDark = multi && defaultColor === "light-dark()" && themes.length > 1;
   const light = themes.findIndex((t) => t.key === "light");
@@ -152,14 +173,14 @@ function styleObject(s: Style): Map<string, string> {
 }
 
 function themesOf(
-  options: ThemeOptions,
+  options: ThemeOptions<ThemeInput | string>,
   who: string,
+  byName: ThemeByName,
 ): { themes: Named[]; multi: boolean; defaultColor: string | false } {
-  const named = (key: string, t: TextmateTheme | Theme): Named => ({
-    key,
-    name: t instanceof Theme ? undefined : t.name,
-    theme: compileTheme(t),
-  });
+  const named = (key: string, given: ThemeInput | string): Named => {
+    const t = typeof given === "string" ? byName(given, who) : given;
+    return { key, name: t instanceof Theme ? undefined : t.name, theme: compileTheme(t) };
+  };
   // as Shiki: themes given as undefined (or null) are left out
   const entries = Object.entries(options.themes ?? {}).filter(([, t]) => t);
   if (entries.length) {

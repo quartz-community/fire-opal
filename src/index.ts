@@ -19,8 +19,14 @@ export {
 } from "./textmate/index";
 export { codeToHast, type CodeToHastOptions } from "./hast";
 export { codeToHtml, type CodeToHtmlOptions } from "./html";
+export {
+  createHighlighter,
+  type Highlighter,
+  type HighlighterOptions,
+  type ThemeToLoad,
+} from "./highlighter";
 export { default, rehypeFireOpal, type RehypeFireOpalOptions } from "./rehype";
-export { type ThemeOptions } from "./style";
+export { type ThemeInput, type ThemeOptions } from "./style";
 export {
   codeToTokens,
   codeToTokensBase,

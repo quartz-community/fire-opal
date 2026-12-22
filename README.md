@@ -66,6 +66,38 @@ The token functions give Shiki's shapes. Colours are lower case (Shiki's token c
 upper case), and a token can cover several of Shiki's where only the token type or the language
 changes, which doesn't show.
 
+### Highlighter instances
+
+The functions above share one set of languages (`loadLanguages`). `createHighlighter` makes a
+highlighter with its own, as Shiki's does, and its functions take its themes by name:
+
+```ts
+import { createHighlighter } from "fire-opal";
+import githubLight from "@shikijs/themes/github-light";
+
+const hl = await createHighlighter({
+  langs: ["ts", "md"],
+  themes: [githubLight, () => import("@shikijs/themes/github-dark")],
+});
+hl.codeToHtml(code, { lang: "ts", themes: { light: "github-light", dark: "github-dark" } });
+await hl.loadLanguage("python");
+hl.getLoadedLanguages(); // ids and other names, embedded languages too
+hl.dispose();
+```
+
+- Its members are Shiki's: `codeToTokensBase`, `codeToTokensWithThemes`, `codeToTokens`,
+  `codeToHast`, `codeToHtml`, `loadLanguage(...langs)`, `loadTheme(...themes)`,
+  `getLoadedLanguages()`, `getLoadedThemes()`, `getTheme(name)` and `dispose()` (also
+  `Symbol.dispose`). After `dispose` it throws.
+- Languages are Fire Opal's own grammars, by name. An unknown name throws, and so does a grammar
+  given as JSON (a custom language). Fire Opal has no themes of its own, so a theme is its JSON, or
+  a function that imports it.
+- A grammar's includes resolve against the highlighter's languages: a Markdown fence in Python is
+  highlighted in a highlighter that loaded Python, whatever the module-level functions or another
+  highlighter loaded.
+- Instances share the grammars' data and compiled regexes, so a second one costs only linking its
+  grammars. Two instances used in turn are about 5% slower than one.
+
 A language embedded in another (a Markdown fence, `<script>` in HTML) is highlighted inside it once
 it is loaded, as in a Shiki highlighter with those languages. Names are Shiki's ids and aliases, and
 Prism's (`apacheconf`, `django`, `vbnet`, `arduino`, …) where there is a grammar for the language.

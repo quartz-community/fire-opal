@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import { toHtml } from "hast-util-to-html";
 import { beforeAll, describe, expect, it } from "vitest";
-import { codeToHast, codeToHtml, loadLanguages } from "../src/index";
+import { codeToHast, codeToHtml, loadLanguages, scopeTokenizerFor } from "../src/index";
 import { hastRenderer } from "../src/hast";
 import { htmlRenderer } from "../src/html";
 import { themeStyles } from "../src/style";
@@ -98,13 +98,14 @@ describe("codeToHtml is toHtml(codeToHast)", () => {
   it("the language class, as the rehype plugin writes it", () => {
     const styles = themeStyles(configs()[1]![1], "test");
     const code = "let a = 1;\n";
-    for (const [language, languageClass] of [
-      ["typescript", true],
-      ["typescript", false],
-      [undefined, true],
+    const ts = scopeTokenizerFor("typescript");
+    for (const [tokenize, languageClass] of [
+      [ts, "typescript"],
+      [ts, undefined],
+      [undefined, 'a&"b'],
     ] as const)
-      expect(htmlRenderer(styles)(code, language, languageClass)).toBe(
-        toHtml(hastRenderer(styles)(code, language, languageClass)),
+      expect(htmlRenderer(styles)(code, tokenize, languageClass)).toBe(
+        toHtml(hastRenderer(styles)(code, tokenize, languageClass)),
       );
   });
 });
