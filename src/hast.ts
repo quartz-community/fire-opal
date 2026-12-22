@@ -9,7 +9,8 @@ import {
   themeStyles,
   type ThemeStyles,
 } from "./style";
-import { hasScopes, type ScopedToken, scopeTokenizerFor } from "./textmate/index";
+import { type ScopedToken, scopeTokenizerFor } from "./textmate/index";
+import { languageOf } from "./tokens";
 
 export interface CodeToHastOptions extends ThemeOptions {
   /**
@@ -21,14 +22,6 @@ export interface CodeToHastOptions extends ThemeOptions {
 
 const CODE_TO_HAST_OPTIONS = ["lang", ...THEME_OPTIONS] as const;
 
-/** Shiki's plain-text languages: the code in the theme's colours, not tokenized. */
-const PLAIN = new Set(["text", "plaintext", "txt", "plain"]);
-
-/** Whether `lang` is one of Shiki's plain-text languages (or none). */
-function isPlainLanguage(lang: string | undefined): boolean {
-  return !lang || PLAIN.has(lang.toLowerCase());
-}
-
 /**
  * `code` highlighted as Shiki's `codeToHast` highlights it: a root with one `<pre>`. Throws for a
  * language Fire Opal doesn't have, one that isn't loaded, and an option it doesn't support
@@ -36,14 +29,8 @@ function isPlainLanguage(lang: string | undefined): boolean {
  */
 export function codeToHast(code: string, options: CodeToHastOptions): Root {
   checkOptions(options, CODE_TO_HAST_OPTIONS, "codeToHast");
-  const lang = options.lang;
-  if (!isPlainLanguage(lang) && !hasScopes(lang!))
-    throw new Error(`fire-opal: no language "${lang}"`);
-  const pre = hastRenderer(themeStyles(options, "codeToHast"))(
-    code,
-    isPlainLanguage(lang) ? undefined : lang!,
-    false,
-  );
+  const language = languageOf(options.lang);
+  const pre = hastRenderer(themeStyles(options, "codeToHast"))(code, language, false);
   return { type: "root", children: [pre] };
 }
 

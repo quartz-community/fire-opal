@@ -1,6 +1,6 @@
 // The rehype plugin: which blocks it highlights, the markup it writes (Shiki's), and its colours
 // against Shiki's own (`codeToHast`, one and two themes, with and without a default colour).
-import type { Element, ElementContent, Root } from "hast";
+import type { Element, Root } from "hast";
 import { toHtml } from "hast-util-to-html";
 import rehypeParse from "rehype-parse";
 import rehypeStringify from "rehype-stringify";

@@ -44,30 +44,48 @@ two rules:
 
 ## Tokens per line: `codeToTokens`
 
-Shiki's names and shapes, with the subset of options Fire Opal supports:
+Shiki's three functions, names and shapes as in Shiki 4.7 (checked against its source), with the
+options Fire Opal supports:
 
 ```ts
-import { codeToTokens, loadLanguages } from "fire-opal/core";
+import {
+  codeToTokens,
+  codeToTokensBase,
+  codeToTokensWithThemes,
+  loadLanguages,
+} from "fire-opal/core";
 import githubLight from "@shikijs/themes/github-light";
 import githubDark from "@shikijs/themes/github-dark";
 
 await loadLanguages(["ts"]);
 
-// one theme
-const { tokens, fg, bg } = codeToTokens("const a = 1;", { lang: "ts", theme: githubLight });
-// tokens: ThemedToken[][] (lines of { content, offset, color, fontStyle })
+// one theme: lines of { content, offset, color, fontStyle }
+codeToTokensBase(code, { lang: "ts", theme: githubLight });
 
-// several themes: each token's styles per theme
-const r = codeToTokens(code, { lang: "ts", themes: { light: githubLight, dark: githubDark } });
-// r.tokens: ThemedTokenWithVariants[][] ({ content, offset, variants: { light: Style, dark: Style } })
+// several themes: lines of { content, offset, variants: { light: { color, fontStyle }, dark: … } }
+codeToTokensWithThemes(code, { lang: "ts", themes: { light: githubLight, dark: githubDark } });
+
+// either, with the code's colours: { tokens, fg, bg, themeName, rootStyle? }; with `themes`, each
+// token's `htmlStyle` (the default theme's colour, the others' as CSS variables)
+codeToTokens(code, {
+  lang: "ts",
+  themes: { light: githubLight, dark: githubDark },
+  defaultColor: "dark",
+});
 ```
 
-- `ThemedToken` gains `offset` (the token's start in the code, as in Shiki). Fire Opal always sets
-  `color` and `fontStyle`, which Shiki leaves optional, so code written for Shiki's tokens reads
-  them unchanged.
-- `scopes: true` adds each token's scope stack (`scopes: string[]`, outermost first). This is
-  Fire Opal's form of Shiki's `includeExplanation: "scopeName"`, and theme tools want it.
-- Lines split at `\r?\n` without the break, and neighbours with the same styles merge, as in Shiki.
+- Tokens carry `offset`: the token's start in the code, as in Shiki.
+- `includeExplanation: "scopeName"` adds each token's scopes (`explanation`: pieces with
+  `scopes: [{ scopeName }]`), as Shiki gives them. `true` and `"tokenType"` throw.
+- Lines split at `\r?\n` without the break. Empty lines are `[]`, and in plain text `[{ content:
+"" }]`, as in Shiki. Plain-text tokens have no colour.
+- Differences from Shiki, none of which shows:
+  - Colours are lower case. Shiki's token colours are upper case, though its `fg`/`bg` are as the
+    theme writes them.
+  - A token can cover several of Shiki's, where only the token type or the language changes.
+  - Explanation pieces with the same scopes are joined. Every character's scopes are Shiki's.
+- No `grammarState`, `tokenizeMaxLineLength`, `colorReplacements` option or `colorsRendering`
+  (they throw). A **theme's** `colorReplacements` is applied, as Shiki applies it.
 - `highlightWithTheme` (flat tokens) stays.
 
 ## Outputs
@@ -176,9 +194,10 @@ This is the groundwork for a Shiki-compatible facade (2.2 or later). 2.1 doesn't
 ## Work, in order (each a PR)
 
 1. Move `blockRenderer` / `themesOf` to a shared module. Add `codeToHast`, and have the rehype
-   plugin use it (byte-for-byte check, speed gate).
-2. `codeToTokens` (lines, `offset`, variants, `scopes`), tested against Shiki's `codeToTokens` on
-   the corpus.
+   plugin use it (byte-for-byte check, speed gate). Done.
+2. `codeToTokens`, `codeToTokensBase`, `codeToTokensWithThemes` (lines, `offset`, `htmlStyle`,
+   variants, `includeExplanation: "scopeName"`), tested against Shiki's on the corpus. Done; also
+   applies a theme's `colorReplacements`.
 3. `codeToHtml`, tested against `hast-util-to-html`.
 4. `createHighlighter` (a registry per instance; the module-level functions on a default
    instance), plus the check that the engine's module state can be shared.

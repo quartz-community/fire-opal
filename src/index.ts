@@ -20,3 +20,17 @@ export {
 export { codeToHast, type CodeToHastOptions } from "./hast";
 export { default, rehypeFireOpal, type RehypeFireOpalOptions } from "./rehype";
 export { type ThemeOptions } from "./style";
+export {
+  codeToTokens,
+  codeToTokensBase,
+  type CodeToTokensBaseOptions,
+  type CodeToTokensOptions,
+  codeToTokensWithThemes,
+  type CodeToTokensWithThemesOptions,
+  type LineToken,
+  type LineTokenWithVariants,
+  type TokenBase,
+  type TokenExplanation,
+  type TokensResult,
+  type TokenStyles,
+} from "./tokens";

@@ -36,8 +36,24 @@ interface Named {
 export interface ThemeStyles {
   /** In Shiki's order: the default theme first. */
   themes: readonly Theme[];
-  /** A token's style attribute from its style in each theme; undefined for plain text. */
+  /** The themes' keys in that order (`"default"` for `theme`). */
+  keys: readonly string[];
+  /** `themes` given (CSS variables), not `theme`. */
+  multi: boolean;
+  /**
+   * A token's style object from its style in each theme: Shiki's `getTokenStyleObject` with one
+   * theme, its `flatTokenVariants` (`htmlStyle`) with several.
+   */
+  htmlStyle(styles: readonly Style[]): Record<string, string>;
+  /** A token's style attribute; undefined for text in every theme's foreground. */
   tokenStyle(styles: readonly Style[]): string | undefined;
+  /** The foreground and background, as Shiki's `codeToTokens` gives them (`mapThemeColors`). */
+  fg: string;
+  bg: string;
+  /** Shiki's `themeName`: the theme's name, or `shiki-themes <names>`. */
+  themeName: string | undefined;
+  /** With `defaultColor: false`: the `<pre>`'s style (Shiki's `rootStyle`). */
+  rootStyle: string | undefined;
   /** The `<pre>`'s style attribute. */
   preStyle: string;
   /** The `<pre>`'s classes. */
@@ -59,14 +75,12 @@ export function themeStyles(options: ThemeOptions, who: string): ThemeStyles {
   const variable = (t: Named, key: string) =>
     prefix + t.key + (key === "color" ? "" : key === "background-color" ? "-bg" : "-" + key);
 
-  function tokenStyle(styles: readonly Style[]): string | undefined {
-    if (styles.every((s, i) => s.color === themes[i]!.theme.foreground && s.fontStyle <= 0))
-      return undefined;
+  function htmlStyle(styles: readonly Style[]): Record<string, string> {
     const objects = styles.map(styleObject);
-    if (!multi) return [...objects[0]!].map(([k, v]) => `${k}:${v}`).join(";");
+    if (!multi) return Object.fromEntries(objects[0]!);
     const keys: string[] = [];
     for (const o of objects) for (const k of o.keys()) if (!keys.includes(k)) keys.push(k);
-    const parts: string[] = [];
+    const out: Record<string, string> = {};
     objects.forEach((o, idx) => {
       for (const key of keys) {
         const value = o.get(key) ?? "inherit";
@@ -74,41 +88,52 @@ export function themeStyles(options: ThemeOptions, who: string): ThemeStyles {
           if (lightDark) {
             const l = objects[light]!.get(key) ?? "inherit";
             const d = objects[dark]!.get(key) ?? "inherit";
-            parts.push(`${key}:light-dark(${l}, ${d})`, `${variable(themes[idx]!, key)}:${value}`);
-          } else parts.push(`${key}:${value}`);
-        } else parts.push(`${variable(themes[idx]!, key)}:${value}`);
+            out[key] = `light-dark(${l}, ${d})`;
+            out[variable(themes[idx]!, key)] = value;
+          } else out[key] = value;
+        } else out[variable(themes[idx]!, key)] = value;
       }
     });
-    return parts.join(";");
+    return out;
   }
 
-  function preStyle(): string {
-    if (!multi)
-      return `background-color:${themes[0]!.theme.background};color:${themes[0]!.theme.foreground}`;
-    const colors = (prop: "foreground" | "background") =>
-      themes
-        .map((t, idx) => {
-          const value = t.theme[prop] || "inherit";
-          const cssVar = `${prefix}${t.key}${prop === "background" ? "-bg" : ""}:${value}`;
-          if (idx > 0 || defaultColor === false) return cssVar;
-          if (!lightDark) return value;
-          return `light-dark(${themes[light]!.theme[prop] || "inherit"}, ${themes[dark]!.theme[prop] || "inherit"});${cssVar}`;
-        })
-        .join(";");
-    const fg = colors("foreground");
-    const bg = colors("background");
-    return defaultColor === false ? `${fg};${bg}` : `background-color:${bg};color:${fg}`;
+  function tokenStyle(styles: readonly Style[]): string | undefined {
+    if (styles.every((s, i) => s.color === themes[i]!.theme.foreground && s.fontStyle <= 0))
+      return undefined;
+    return Object.entries(htmlStyle(styles))
+      .map(([k, v]) => `${k}:${v}`)
+      .join(";");
   }
+
+  const colors = (prop: "foreground" | "background") => {
+    if (!multi) return themes[0]!.theme[prop];
+    return themes
+      .map((t, idx) => {
+        const value = t.theme[prop] || "inherit";
+        const cssVar = `${prefix}${t.key}${prop === "background" ? "-bg" : ""}:${value}`;
+        if (idx > 0 || defaultColor === false) return cssVar;
+        if (!lightDark) return value;
+        return `light-dark(${themes[light]!.theme[prop] || "inherit"}, ${themes[dark]!.theme[prop] || "inherit"});${cssVar}`;
+      })
+      .join(";");
+  };
+  const fg = colors("foreground");
+  const bg = colors("background");
+  const names = themes.flatMap((t) => (t.name ? [t.name] : []));
+  const rootStyle = multi && defaultColor === false ? `${fg};${bg}` : undefined;
 
   return {
     themes: themes.map((t) => t.theme),
+    keys: themes.map((t) => t.key),
+    multi,
+    htmlStyle,
     tokenStyle,
-    preStyle: preStyle(),
-    className: [
-      "shiki",
-      ...(multi ? ["shiki-themes"] : []),
-      ...themes.flatMap((t) => (t.name ? [t.name] : [])),
-    ],
+    fg,
+    bg,
+    themeName: multi ? ["shiki-themes", ...names].join(" ") : names[0],
+    rootStyle,
+    preStyle: rootStyle ?? `background-color:${bg};color:${fg}`,
+    className: ["shiki", ...(multi ? ["shiki-themes"] : []), ...names],
   };
 }
 

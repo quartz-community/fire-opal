@@ -17,6 +17,12 @@ export interface TextmateTheme {
   settings?: ThemeRule[];
   fg?: string;
   bg?: string;
+  /**
+   * Colours to write in place of others (keys in lower case), as Shiki applies them: its
+   * normalised themes (`highlighter.getTheme()`) write a colour that isn't hex (`inherit`) as a
+   * placeholder (`#00000001`) and map it back here.
+   */
+  colorReplacements?: Record<string, string>;
 }
 
 export interface ThemeRule {
@@ -160,14 +166,24 @@ function normalColor(c: string): string {
 
 const HEX = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 
+type Replacements = Record<string, string> | undefined;
+
+/** A colour's replacement (`colorReplacements`, looked up in lower case, as Shiki does), if any. */
+function replaced(c: string, replacements: Replacements): string | undefined {
+  const k = c.toLowerCase();
+  return replacements && Object.hasOwn(replacements, k) ? replacements[k] : undefined;
+}
+
 /**
- * A rule's colour, "" for none: hex colours if valid (vscode-textmate's check), anything else as
- * written (Shiki swaps such colours for placeholders around vscode-textmate and back).
+ * A rule's colour, "" for none: hex colours if valid (vscode-textmate's check), then replaced
+ * (`colorReplacements`); anything else as written (Shiki swaps such colours for placeholders
+ * around vscode-textmate and back).
  */
-function colorOf(c: unknown): string {
+function colorOf(c: unknown, replacements: Replacements): string {
   if (typeof c !== "string" || c === "") return "";
   if (!c.startsWith("#")) return c;
-  return HEX.test(c) ? normalColor(c) : "";
+  if (!HEX.test(c)) return "";
+  return replaced(c, replacements) ?? normalColor(c);
 }
 
 /** Shiki's editor colours for a theme that sets none (`normalizeTheme`), by `type`. */
@@ -263,7 +279,7 @@ export class Theme {
           parents,
           index,
           fontStyle: fontStyleOf(entry.settings.fontStyle),
-          fg: colorOf(fg),
+          fg: colorOf(fg, theme.colorReplacements),
         });
       }
     });
@@ -283,8 +299,11 @@ export class Theme {
       if (d.fontStyle !== FontStyle.NotSet) fontStyle = d.fontStyle;
       if (d.fg) fg = d.fg;
     }
-    this.foreground = colorOf(editorFg) || editorFg;
-    this.background = colorOf(editorBg) || editorBg;
+    // (Shiki replaces the editor colours whatever they are)
+    const editor = (c: string) =>
+      replaced(c, theme.colorReplacements) ?? (colorOf(c, undefined) || c);
+    this.foreground = editor(editorFg);
+    this.background = editor(editorBg);
     this.defaults = { color: fg, fontStyle };
     this.clearTrie();
     this.root = new Node(

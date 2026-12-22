@@ -5,20 +5,21 @@ plain JavaScript: the same scopes as Shiki for every character, coloured by VS C
 
 ## Layout
 
-| Path                            | What                                                                                                                                                      |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/index.ts`                  | the package's one entry: the TextMate API and the rehype plugin (default export)                                                                          |
-| `src/textmate/index.ts`         | `loadLanguages`, `scopeTokenizerFor`, `highlightWithTheme`, `themedHast`, names and aliases (`OTHER_NAMES`: Prism's / Obsidian's fence names)             |
-| `src/textmate/engine.ts`        | the engine (its notes at the top): rules, regexes compiled on first use, long lines matched in windows                                                    |
-| `src/textmate/theme.ts`         | a theme's colours for a scope stack, by vscode-textmate's rules                                                                                           |
-| `src/textmate/grammars/`        | generated: one module per grammar (a chunk of its own in `dist/`), `manifest.json`, `licenses.json`. Never edit by hand                                   |
-| `src/textmate/grammars-src/`    | Opal's own grammars (MIT), as `.tmLanguage.json`                                                                                                          |
-| `src/textmate/grammars-vendor/` | third-party grammars under permissive licences, pinned                                                                                                    |
-| `src/style.ts`                  | the theme options every output takes, and the CSS they write (a token's, the `<pre>`'s): strings, no markup                                               |
-| `src/hast.ts`                   | `codeToHast` and `hastRenderer` (Shiki's `codeToHast` markup), used by the rehype plugin                                                                  |
-| `src/rehype.ts`                 | the rehype plugin: finds the blocks, renders them with `hastRenderer` (`@shikijs/rehype`'s markup: `pre.shiki`, `span.line`, `--shiki-<theme>` variables) |
-| `test/textmate/`                | engine and grammar tests (each against Shiki's scopes, or fixtures); `test/rehype.test.ts`: the plugin, its colours against Shiki's `codeToHast`          |
-| `test/inputs/`                  | the corpus (`corpus(id)`, see [docs/corpus.md](docs/corpus.md)), seeded fuzz (`rng`, `randomText`) and fuzz pieces per language for the tests             |
+| Path                            | What                                                                                                                                                                                                                                               |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/index.ts`                  | the package's one entry: the TextMate API and the rehype plugin (default export)                                                                                                                                                                   |
+| `src/textmate/index.ts`         | `loadLanguages`, `scopeTokenizerFor`, `highlightWithTheme`, `themedHast`, names and aliases (`OTHER_NAMES`: Prism's / Obsidian's fence names)                                                                                                      |
+| `src/textmate/engine.ts`        | the engine (its notes at the top): rules, regexes compiled on first use, long lines matched in windows                                                                                                                                             |
+| `src/textmate/theme.ts`         | a theme's colours for a scope stack, by vscode-textmate's rules                                                                                                                                                                                    |
+| `src/textmate/grammars/`        | generated: one module per grammar (a chunk of its own in `dist/`), `manifest.json`, `licenses.json`. Never edit by hand                                                                                                                            |
+| `src/textmate/grammars-src/`    | Opal's own grammars (MIT), as `.tmLanguage.json`                                                                                                                                                                                                   |
+| `src/textmate/grammars-vendor/` | third-party grammars under permissive licences, pinned                                                                                                                                                                                             |
+| `src/style.ts`                  | the theme options every output takes, and the CSS they write (a token's, the `<pre>`'s): strings, no markup                                                                                                                                        |
+| `src/tokens.ts`                 | `codeToTokensBase`, `codeToTokensWithThemes`, `codeToTokens` (Shiki's shapes): tokens per line, no markup                                                                                                                                          |
+| `src/hast.ts`                   | `codeToHast` and `hastRenderer` (Shiki's `codeToHast` markup), used by the rehype plugin                                                                                                                                                           |
+| `src/rehype.ts`                 | the rehype plugin: finds the blocks, renders them with `hastRenderer` (`@shikijs/rehype`'s markup: `pre.shiki`, `span.line`, `--shiki-<theme>` variables)                                                                                          |
+| `test/textmate/`                | engine and grammar tests (each against Shiki's scopes, or fixtures); `test/rehype.test.ts`: the plugin, its colours against Shiki's `codeToHast`; `test/hast.test.ts`, `test/tokens.test.ts`: `codeToHast` and the token functions against Shiki's |
+| `test/inputs/`                  | the corpus (`corpus(id)`, see [docs/corpus.md](docs/corpus.md)), seeded fuzz (`rng`, `randomText`) and fuzz pieces per language for the tests                                                                                                      |
 
 ## Generating grammars
 
