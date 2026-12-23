@@ -10,3 +10,9 @@ configuration:
     - private
     - templates
     - .obsidian
+plugins:
+  # Mermaid fences stay code: the docs show them highlighted (languages/mermaid.md), as Fire Opal
+  # highlights them, rather than rendered as diagrams.
+  - source: "@quartz-community/obsidian-flavored-markdown"
+    options:
+      mermaid: false
