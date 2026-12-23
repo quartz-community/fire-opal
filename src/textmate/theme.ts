@@ -229,6 +229,8 @@ const own = (s: string): string => (s.length < 13 ? s : (" " + s).slice(1));
 export class Theme {
   readonly foreground: string;
   readonly background: string;
+  /** The theme's `type` (`"light"`, `"dark"`, …), `"dark"` if it has none (as Shiki's). */
+  readonly type: string;
   private readonly root: Node;
   private readonly defaults: Style;
   private readonly cache = new Map<string, Style>();
@@ -302,6 +304,7 @@ export class Theme {
     // (Shiki replaces the editor colours whatever they are)
     const editor = (c: string) =>
       replaced(c, theme.colorReplacements) ?? (colorOf(c, undefined) || c);
+    this.type = theme.type || "dark";
     this.foreground = editor(editorFg);
     this.background = editor(editorBg);
     this.defaults = { color: fg, fontStyle };

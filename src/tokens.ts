@@ -194,7 +194,17 @@ export function codeToTokensBaseIn(
   checkOptions(options, [...TOKEN_OPTIONS, "theme"], "codeToTokensBase");
   const explain = explainOf(options, "codeToTokensBase");
   const { themes } = themeStyles({ theme: options.theme }, "codeToTokensBase", ctx.byName);
-  return runs(code, tokenizerOf(options.lang, ctx), themes, explain).map((line) =>
+  return tokensIn(code, tokenizerOf(options.lang, ctx), themes[0]!, explain);
+}
+
+/** `code`'s tokens per line in `theme` (`codeToTokensBase`'s, also `codeToANSI`'s). */
+export function tokensIn(
+  code: string,
+  tokenize: Tokenize | undefined,
+  theme: Theme,
+  explain = false,
+): LineToken[][] {
+  return runs(code, tokenize, [theme], explain).map((line) =>
     line.map((r) => (r.styles ? { ...base(r), ...stylesOf(r.styles[0]!) } : base(r))),
   );
 }

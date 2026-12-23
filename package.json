@@ -66,6 +66,7 @@
   },
   "devDependencies": {
     "@changesets/cli": "^2.29.2",
+    "@shikijs/cli": "4.7.0",
     "@shikijs/markdown-it": "4.7.0",
     "@types/node": "^22.0.0",
     "esbuild": "^0.27.7",

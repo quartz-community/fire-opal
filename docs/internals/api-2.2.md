@@ -2,9 +2,9 @@
 title: "Proposal: the 2.2 API"
 ---
 
-Status: the compile command (steps 1 to 4 below) is built; `codeToANSI` is not yet. Where the build
-differs from what was proposed, the text says how and why ([[guides/your-own-grammar|Your own
-grammar]] has how to use it).
+Status: built, both the compile command and `codeToANSI`. Where the build differs from what was
+proposed, the text says how and why ([[guides/your-own-grammar|Your own grammar]] and
+[[reference/functions#codetoansi|`codeToANSI`]] have how to use them).
 
 ## Why
 
@@ -131,7 +131,11 @@ process.stdout.write(codeToANSI(code, "ts", nord, { colorLevel: 1 })); // 16 col
   `codeToANSI` would take a name).
 - Built on `codeToTokensBase`: no engine change. Tested against @shikijs/cli's output on the corpus,
   byte for byte at every colour level; where it differs (Shiki's token boundaries are finer, see
-  [[guides/coming-from-shiki|Coming from Shiki]]), the visible result must be the same.
+  [[guides/coming-from-shiki|Coming from Shiki]]), the visible result must be the same. As built:
+  byte for byte against @shikijs/cli's own `tokensToANSI` run on Fire Opal's tokens, in every
+  Shiki theme at every level, and character for character (the text and the styles in effect)
+  against its `codeToANSI` on Shiki's tokens. The colour conversions are ported from `ansis`
+  (@shikijs/cli's dependency), so fire-opal gains no dependency.
 - In `fire-opal/core`, no entry of its own: it's small, and 2.1 decided small outputs don't get
   entries.
 

@@ -69,6 +69,7 @@ const hast = themedHast(tokens, theme); // <span style="color:…"> per token, a
 | `codeToTokensBase(code, { lang, theme })`        | Shiki's `codeToTokensBase`: tokens per line, `{ content, offset, color, fontStyle }`. `includeExplanation: "scopeName"` adds each token's TextMate scopes (`explanation`). Plain text as in `codeToHast`.                                                                                                                                                                                                              |
 | `codeToTokensWithThemes(code, { lang, themes })` | Shiki's `codeToTokensWithThemes`: tokens per line with their style in each theme (`variants`, by the themes' keys).                                                                                                                                                                                                                                                                                                    |
 | `codeToTokens(code, options)`                    | Shiki's `codeToTokens`: `{ tokens, fg, bg, themeName, rootStyle }`; with `themes` (and `defaultColor`, `cssVariablePrefix`), each token's `htmlStyle`.                                                                                                                                                                                                                                                                 |
+| `codeToANSI(code, lang, theme, { colorLevel })`  | @shikijs/cli's `codeToANSI`, synchronous: escape codes for a terminal (truecolor by default; `colorLevel` 2 for 256 colours, 1 for 16, 0 for plain text), byte for byte what it writes for the same tokens.                                                                                                                                                                                                            |
 
 The token functions give Shiki's shapes. Colours are lower case (Shiki's token colours are
 upper case), and a token can cover several of Shiki's where only the token type or the language
@@ -94,7 +95,7 @@ hl.dispose();
 ```
 
 - Its members are Shiki's: `codeToTokensBase`, `codeToTokensWithThemes`, `codeToTokens`,
-  `codeToHast`, `codeToHtml`, `loadLanguage(...langs)`, `loadTheme(...themes)`,
+  `codeToHast`, `codeToHtml`, `codeToANSI` (@shikijs/cli's), `loadLanguage(...langs)`, `loadTheme(...themes)`,
   `getLoadedLanguages()`, `getLoadedThemes()`, `getTheme(name)` and `dispose()` (also
   `Symbol.dispose`). After `dispose` it throws.
 - Languages are Fire Opal's own grammars, by name. An unknown name throws, and so does a grammar

@@ -3,6 +3,7 @@
 // languages (its own registry: a grammar's includes resolve against the languages it loaded); the
 // grammars' data and compiled regexes are shared between instances.
 import type { Root } from "hast";
+import { codeToANSIIn, type CodeToANSIOptions } from "./ansi";
 import { type Context, isPlainLanguage } from "./context";
 import { codeToHastIn, type CodeToHastOptions } from "./hast";
 import { codeToHtmlIn, type CodeToHtmlOptions } from "./html";
@@ -57,6 +58,13 @@ export interface Highlighter {
   codeToHast(code: string, options: CodeToHastOptions<ThemeInput | string>): Root;
   /** As `codeToHtml`; themes can be names of loaded themes. */
   codeToHtml(code: string, options: CodeToHtmlOptions<ThemeInput | string>): string;
+  /** As `codeToANSI`; the theme can be the name of a loaded theme. */
+  codeToANSI(
+    code: string,
+    lang: string,
+    theme: ThemeInput | string,
+    options?: CodeToANSIOptions,
+  ): string;
   /**
    * Loads languages (any of their names, or compiled modules), with those they embed. Throws for
    * a name it doesn't have.
@@ -142,6 +150,7 @@ export async function createHighlighter(options: HighlighterOptions = {}): Promi
     codeToTokens: (code, o) => (live(), codeToTokensIn(ctx, code, o)),
     codeToHast: (code, o) => (live(), codeToHastIn(ctx, code, o)),
     codeToHtml: (code, o) => (live(), codeToHtmlIn(ctx, code, o)),
+    codeToANSI: (code, lang, theme, o) => (live(), codeToANSIIn(ctx, code, lang, theme, o)),
     loadLanguage,
     loadTheme,
     getLoadedLanguages: () => (live(), languages.loadedNames()),

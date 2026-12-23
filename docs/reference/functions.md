@@ -37,10 +37,33 @@ loaded or not. A language Fire Opal doesn't have, or hasn't loaded, throws.
 | `codeToTokensBase(code, { lang, theme })`        | Tokens per line: `{ content, offset, color, fontStyle }`. `includeExplanation: "scopeName"` adds each token's scopes (`explanation`). |
 | `codeToTokensWithThemes(code, { lang, themes })` | Tokens per line with their style in each theme (`variants`, by the themes' keys).                                                     |
 | `codeToTokens(code, options)`                    | `{ tokens, fg, bg, themeName, rootStyle }`; with `themes` (and `defaultColor`, `cssVariablePrefix`), each token's `htmlStyle`.        |
+| `codeToANSI(code, lang, theme, { colorLevel })`  | @shikijs/cli's `codeToANSI`, synchronous: escape codes for a terminal. See below.                                                     |
 
 `fontStyle` is vscode-textmate's bits: 1 italic, 2 bold, 4 underline, 8 strikethrough. Colours are
 lower case. An option Fire Opal doesn't support (Shiki's `transformers`, `decorations`, …) throws,
 naming it, rather than being ignored.
+
+### `codeToANSI`
+
+```js title="ansi.mjs" test
+import { codeToANSI, loadLanguages } from "fire-opal/core";
+import nord from "@shikijs/themes/nord";
+
+await loadLanguages(["ts"]);
+process.stdout.write(codeToANSI(code, "ts", nord));
+process.stdout.write(codeToANSI(code, "ts", nord, { colorLevel: 1 })); // 16 colours
+```
+
+- Takes the language and the theme (its JSON; a highlighter's `codeToANSI` takes a loaded theme's
+  name too) as arguments, as @shikijs/cli's does, and returns the code with escape codes for each
+  token's colour, bold, italic, underline and strikethrough. Every line ends in `\n`.
+- `colorLevel`: `3` truecolor (the default), `2` 256 colours, `1` 16 colours, `0` plain text. It
+  doesn't depend on the terminal, which may not be the one that shows the output.
+- The bytes are @shikijs/cli's for the same tokens, at every colour level: a colour with alpha
+  blended over black for a dark theme and over white for a light one, and converted to 256 or 16
+  colours as `ansis` converts it. Fire Opal's tokens can be longer than Shiki's where the style
+  doesn't change, so the bytes can differ from Shiki's own output where the terminal shows no
+  difference.
 
 ## Lower level
 
