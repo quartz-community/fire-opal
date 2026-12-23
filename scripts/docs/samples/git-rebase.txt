@@ -1,0 +1,16 @@
+pick 3f2a1b0 Add codeToHtml
+squash 9c4e7d2 Escape attribute values
+reword 1b8f6a3 Document the markdown-it plugin
+edit 7d0c5e9 Load fence languages
+drop 4a6b2c1 WIP
+exec npm test
+
+# Rebase 2e1f0a9..7d0c5e9 onto 2e1f0a9 (6 commands)
+#
+# Commands:
+# p, pick <commit> = use commit
+# r, reword <commit> = use commit, but edit the commit message
+# e, edit <commit> = use commit, but stop for amending
+# s, squash <commit> = use commit, but meld into previous commit
+# x, exec <command> = run command (the rest of the line) using shell
+# d, drop <commit> = remove commit

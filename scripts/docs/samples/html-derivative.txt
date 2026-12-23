@@ -1,0 +1,11 @@
+<!-- HTML as other languages embed it (Vue's templates, for example) -->
+<section class="gallery" data-count="3">
+  <h2>Gems &amp; minerals</h2>
+  <img src="opal.png" alt="A fire opal" width="320">
+  <button type="button" onclick="next()">Next</button>
+</section>
+<script>
+  function next() {
+    document.querySelector(".gallery").dataset.count++;
+  }
+</script>

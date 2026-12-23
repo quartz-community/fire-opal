@@ -1,0 +1,14 @@
+---
+title: Guides
+---
+
+- [[guides/themes|Themes and dark mode]]: several themes on one page, the CSS that switches them,
+  `light-dark()`.
+- [[guides/languages|Language names and embedded languages]]: which names work, and highlighting
+  the code blocks inside Markdown.
+- [[guides/coming-from-shiki|Coming from Shiki]]: what's the same, what differs, what's missing.
+- [[guides/adding-a-grammar|Adding a grammar]]: how a language gets into Fire Opal, and the plan
+  for custom grammars.
+- [[guides/performance|Performance]]: cold starts, linear time, long lines.
+- [[guides/runtimes|Runtimes]]: Node, Bun, Deno and browsers.
+- [[guides/how-it-works|How it works]]: running Oniguruma grammars on JavaScript regexes, exactly.

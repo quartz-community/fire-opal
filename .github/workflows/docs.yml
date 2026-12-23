@@ -1,0 +1,44 @@
+# The documentation site (docs/, quartz.config.yaml), built by Quartz's GitHub Action and deployed
+# to GitHub Pages from main. Pull requests build it without deploying. Its snippets are checked by
+# ci.yml's docs job.
+name: Docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the full history, for pages' created and modified dates
+      - uses: quartz-community/action@v1
+        with:
+          directory: docs
+          upload-pages-artifact: ${{ github.event_name != 'pull_request' }}
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

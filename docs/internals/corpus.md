@@ -1,4 +1,6 @@
-# Real code to compare on
+---
+title: The corpus
+---
 
 The exactness checks compare Fire Opal's scopes with Shiki's on real files
 (`scripts/textmate/check-grammars.ts`, `check-local.ts` and the tests in `test/textmate/`, through

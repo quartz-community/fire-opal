@@ -25,6 +25,8 @@ highlight costs a fraction of Shiki's. A rehype plugin writes the markup `@shiki
   `LICENSE-THIRD-PARTY.md` lists the grammars changed). Which injections apply to a scope stack
   is worked out from its parent's, so deep nesting under injections (`ts-tags`) stays linear too.
 
+**Documentation: [quartz-community.github.io/fire-opal](https://quartz-community.github.io/fire-opal)**: every consumer, every language with a sample, guides.
+
 Like obsidian and quartz, opal is silica: the one that shows its colours.
 
 ## Installation
@@ -41,7 +43,7 @@ Entries: `fire-opal` (everything; its default export is the rehype plugin), `fir
 They share their modules, so languages loaded through one are loaded for
 all.
 
-```js
+```js test
 import { compileTheme, highlightWithTheme, loadLanguages, themedHast } from "fire-opal";
 import githubDark from "@shikijs/themes/github-dark"; // any VS Code / Shiki theme's JSON
 
@@ -77,7 +79,7 @@ changes, which doesn't show.
 The functions above share one set of languages (`loadLanguages`). `createHighlighter` makes a
 highlighter with its own, as Shiki's does, and its functions take its themes by name:
 
-```ts
+```ts test
 import { createHighlighter } from "fire-opal";
 import githubLight from "@shikijs/themes/github-light";
 
@@ -119,16 +121,23 @@ looking further than that can be scoped differently there.
 
 ## Rehype plugin
 
-```js
+```js test
+import { unified } from "unified";
+import remarkParse from "remark-parse";
+import remarkRehype from "remark-rehype";
+import rehypeStringify from "rehype-stringify";
 import rehypeFireOpal from "fire-opal"; // also a named export: { rehypeFireOpal }
 import githubLight from "@shikijs/themes/github-light";
 import githubDark from "@shikijs/themes/github-dark";
 
-unified()
-  .use(remarkParse)
-  .use(remarkRehype)
-  .use(rehypeFireOpal, { themes: { light: githubLight, dark: githubDark } })
-  .use(rehypeStringify);
+const html = String(
+  await unified()
+    .use(remarkParse)
+    .use(remarkRehype)
+    .use(rehypeFireOpal, { themes: { light: githubLight, dark: githubDark } })
+    .use(rehypeStringify)
+    .process(source),
+);
 ```
 
 It highlights each `<pre><code class="language-…">` (or `lang-…`), after loading the languages the
@@ -176,7 +185,7 @@ written `#rrggbb`.
 `fire-opal/markdown-it` is @shikijs/markdown-it's plugin with Fire Opal, the same options and
 markup (Shiki's `<pre>`, the fence's `language-…` class and attributes on `<code>`):
 
-```ts
+```ts test
 import MarkdownIt from "markdown-it";
 import markdownItFireOpal from "fire-opal/markdown-it";
 import githubLight from "@shikijs/themes/github-light";
@@ -202,123 +211,9 @@ md.render(source);
 
 ## Other consumers
 
-Anything else needs no adapter: load the languages, then `codeToHtml` (or `codeToHast`) is one
-call. These were each run as written (marked 18, Eleventy 3.1, Astro 7.5; December 2026).
-
-### marked
-
-Load each block's language in `walkTokens` (marked's `async` mode), then render it in `code`;
-`false` leaves a block in a language Fire Opal doesn't have to marked:
-
-```js
-import { Marked } from "marked";
-import { codeToHtml, isLoaded, loadLanguages } from "fire-opal/core";
-import githubLight from "@shikijs/themes/github-light";
-import githubDark from "@shikijs/themes/github-dark";
-
-const themes = { light: githubLight, dark: githubDark };
-const language = (lang) => lang?.match(/^\S+/)?.[0] ?? ""; // "ts title=x" → "ts"
-
-const marked = new Marked({
-  async: true,
-  async walkTokens(token) {
-    if (token.type === "code") await loadLanguages([language(token.lang)]); // unknown names are skipped
-  },
-  renderer: {
-    code({ text, lang }) {
-      const name = language(lang);
-      return isLoaded(name) ? codeToHtml(text, { lang: name, themes }) + "\n" : false;
-    },
-  },
-});
-
-const html = await marked.parse(source);
-```
-
-### Eleventy
-
-Eleventy's Markdown is markdown-it, so it takes the markdown-it plugin; the configuration function
-can be async:
-
-```js
-// eleventy.config.js
-import markdownItFireOpal from "fire-opal/markdown-it";
-import githubLight from "@shikijs/themes/github-light";
-import githubDark from "@shikijs/themes/github-dark";
-
-export default async function (eleventyConfig) {
-  const fireOpal = await markdownItFireOpal({
-    langs: ["ts", "python", "html"],
-    themes: { light: githubLight, dark: githubDark },
-    fallbackLanguage: "text",
-  });
-  eleventyConfig.amendLibrary("md", (md) => md.use(fireOpal));
-}
-```
-
-### Astro
-
-Markdown takes the rehype plugin, with Astro's own highlighting turned off (`syntaxHighlight`
-belongs under `markdown`, not in `unified()`):
-
-```js
-// astro.config.mjs
-import { defineConfig } from "astro/config";
-import { unified } from "@astrojs/markdown-remark";
-import rehypeFireOpal from "fire-opal/rehype";
-import githubLight from "@shikijs/themes/github-light";
-import githubDark from "@shikijs/themes/github-dark";
-
-export default defineConfig({
-  markdown: {
-    syntaxHighlight: false,
-    processor: unified({
-      rehypePlugins: [[rehypeFireOpal, { themes: { light: githubLight, dark: githubDark } }]],
-    }),
-  },
-});
-```
-
-In a component, `codeToHtml` and `set:html`:
-
-```astro
----
-import { codeToHtml, loadLanguages } from "fire-opal/core";
-import githubDark from "@shikijs/themes/github-dark";
-
-await loadLanguages(["python"]);
-const html = codeToHtml("print('hi')", { lang: "python", theme: githubDark });
----
-<Fragment set:html={html} />
-```
-
-### Server code
-
-A highlighter made once at start-up, its languages and themes loaded; each request is then
-synchronous:
-
-```js
-import { createServer } from "node:http";
-import { createHighlighter } from "fire-opal/core";
-
-const highlighter = await createHighlighter({
-  langs: ["ts", "python", "rust"],
-  themes: [() => import("@shikijs/themes/github-dark")],
-});
-
-createServer(async (req, res) => {
-  const lang = new URL(req.url, "http://localhost").searchParams.get("lang") ?? "text";
-  let code = "";
-  for await (const chunk of req) code += chunk;
-  try {
-    res.setHeader("content-type", "text/html; charset=utf-8");
-    res.end(highlighter.codeToHtml(code, { lang, theme: "github-dark" }));
-  } catch (e) {
-    res.statusCode = 400; // a language Fire Opal doesn't have, or the highlighter didn't load
-    res.end(e.message);
-  }
-}).listen(3000);
-```
+marked, Eleventy, Astro, a server, the browser and your own renderer need no adapter: load the
+languages, then `codeToHtml` is one call. The documentation site shows each, every snippet run by CI:
+[Use it with…](https://quartz-community.github.io/fire-opal/consumers/).
 
 ## Themes
 
