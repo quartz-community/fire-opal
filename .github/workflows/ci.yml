@@ -19,13 +19,19 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    # Node's supported lines (package.json engines: >=22)
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24, 26]
+    name: check (Node ${{ matrix.node }})
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref }}
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: ${{ matrix.node }}
       - run: npm install
       # the scripts import the built package (dist/), so build before typechecking
       - run: npm run build
@@ -67,3 +73,26 @@ jobs:
           }
           console.log('dist/ externals verified: all imports are bundled or allowlisted.');
           "
+
+  # The build on other runtimes: scripts/runtimes/check.mjs runs the same smoke test (every output,
+  # a highlighter, regex features the engine relies on) on Node, Bun, Deno and Chrome, and fails
+  # unless each gives Node's output byte for byte.
+  runtimes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: npm install
+      - run: npm run build
+      # (Chrome is on GitHub's Ubuntu runners)
+      - run: node scripts/runtimes/check.mjs --require

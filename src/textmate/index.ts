@@ -87,6 +87,11 @@ const OTHER_NAMES: Record<string, string> = {
 
 const PUBLIC = new Set(BUNDLED);
 
+/** Every language's id (those only embedded by others left out), as Shiki's `bundledLanguages`. */
+export function allLanguages(): string[] {
+  return [...BUNDLED];
+}
+
 /** The grammar id of a language name (any alias, any case), if Opal has the language. */
 function idOf(name: string): string | undefined {
   const n = name.toLowerCase();
@@ -136,20 +141,13 @@ function fences(): Map<string, Map<string, string[]>> {
 export function fenceLanguages(host: string, info: string): string[] {
   const id = idOf(host);
   if (id === undefined || !FENCE_HOSTS.has(id)) return [];
-  loadedId(host);
+  defaultLanguages.loadedId(host);
   const word = info
     .trim()
     .split(/[\s,:?{]/, 1)[0]!
     .toLowerCase();
   return [...(fences().get(id)?.get(word) ?? [])];
 }
-
-// one registry for every language loaded: as in a Shiki highlighter, a grammar's includes of other
-// languages (Markdown's fences) resolve against the languages loaded
-const registry = new Registry();
-/** Languages whose grammars (and those they embed) are in the registry. */
-const loaded = new Set<string>();
-const loading = new Map<string, Promise<void>>();
 
 /** A language's grammar and those it embeds, theirs first. */
 function closure(id: string, out: string[] = []): string[] {
@@ -159,15 +157,102 @@ function closure(id: string, out: string[] = []): string[] {
   return out;
 }
 
-async function load(id: string): Promise<void> {
-  const ids = closure(id).reverse();
-  const [grammars] = await Promise.all([
-    Promise.all(ids.map((i) => LOADERS[i]!().then((m): GrammarData => m.default))),
-    !fenceData && ids.some((i) => FENCE_HOSTS.has(i)) ? loadFences() : undefined,
-  ]);
-  for (const g of grammars) registry.add(g);
-  for (const i of ids) loaded.add(i);
+/**
+ * A set of loaded languages: one registry for them all, so that (as in a Shiki highlighter) a
+ * grammar's includes of other languages (Markdown's fences) resolve against the languages loaded.
+ * The grammars' data (and the regexes compiled from it) are shared between sets; only the
+ * linking is a set's own. The module-level functions use one set (`defaultLanguages`);
+ * `createHighlighter` makes one per highlighter.
+ */
+export class Languages {
+  private registry = new Registry();
+  /** Languages whose grammars (and those they embed) are in the registry. */
+  private readonly loaded = new Set<string>();
+  private readonly loading = new Map<string, Promise<void>>();
+
+  /** `hint(name)`: how to load a language, for the error when it isn't loaded. */
+  constructor(private readonly hint: (name: string) => string) {}
+
+  private async load(id: string): Promise<void> {
+    const ids = closure(id).reverse();
+    const [grammars] = await Promise.all([
+      Promise.all(ids.map((i) => LOADERS[i]!().then((m): GrammarData => m.default))),
+      !fenceData && ids.some((i) => FENCE_HOSTS.has(i)) ? loadFences() : undefined,
+    ]);
+    for (const g of grammars) this.registry.add(g);
+    for (const i of ids) this.loaded.add(i);
+  }
+
+  /** Loads languages by id (`idOf`), with the languages they embed. */
+  async loadIds(ids: readonly string[]): Promise<void> {
+    await Promise.all(
+      ids.map((id) => {
+        if (this.loaded.has(id)) return;
+        let p = this.loading.get(id);
+        if (!p) {
+          this.loading.set(id, (p = this.load(id)));
+          p.catch(() => this.loading.delete(id));
+        }
+        return p;
+      }),
+    );
+  }
+
+  /** Whether a language is loaded (any of its names). */
+  isLoaded(name: string): boolean {
+    const id = idOf(name);
+    return id !== undefined && this.loaded.has(id);
+  }
+
+  /** The language's id, if it is known; an error if it isn't loaded. */
+  loadedId(name: string): string | undefined {
+    const id = idOf(name);
+    if (id !== undefined && !this.loaded.has(id))
+      throw new Error(`fire-opal: the language "${name}" isn't loaded: ${this.hint(name)} first`);
+    return id;
+  }
+
+  /** The ids of the languages loaded (those embedded too), and every other name of theirs. */
+  loadedNames(): string[] {
+    const names = new Set(this.loaded);
+    for (const [alias, id] of [...Object.entries(ALIASES), ...Object.entries(OTHER_NAMES)])
+      if (this.loaded.has(id)) names.add(alias);
+    return [...names];
+  }
+
+  /** As `scopeTokenizerFor`, for this set's languages. */
+  scopeTokenizerFor(name: string): ((text: string) => ScopedToken[]) | undefined {
+    const id = this.loadedId(name);
+    if (id === undefined) return undefined;
+    const root = LANGS[id]![0];
+    const registry = this.registry;
+    return (text) => {
+      const out = new Emitter(root);
+      tokenize(registry, root, text, out);
+      return out.tokens;
+    };
+  }
+
+  /** Forgets every language (a disposed highlighter's). */
+  clear(): void {
+    this.registry = new Registry();
+    this.loaded.clear();
+    this.loading.clear();
+  }
 }
+
+/** The ids of language names (any alias, any case), each once; names Opal doesn't know left out. */
+export function idsOf(names: Iterable<string>): string[] {
+  const ids: string[] = [];
+  for (const name of names) {
+    const id = idOf(name);
+    if (id !== undefined && !ids.includes(id)) ids.push(id);
+  }
+  return ids;
+}
+
+/** The languages the module-level functions use. */
+export const defaultLanguages = new Languages((name) => `await loadLanguages(["${name}"])`);
 
 /**
  * Loads languages for the TextMate mode (any of their names; names Opal doesn't know are left out),
@@ -176,39 +261,14 @@ async function load(id: string): Promise<void> {
  * once it is loaded too. Resolves to the languages' ids.
  */
 export async function loadLanguages(names: Iterable<string>): Promise<string[]> {
-  const ids: string[] = [];
-  for (const name of names) {
-    const id = idOf(name);
-    if (id !== undefined && !ids.includes(id)) ids.push(id);
-  }
-  await Promise.all(
-    ids.map((id) => {
-      if (loaded.has(id)) return;
-      let p = loading.get(id);
-      if (!p) {
-        loading.set(id, (p = load(id)));
-        p.catch(() => loading.delete(id));
-      }
-      return p;
-    }),
-  );
+  const ids = idsOf(names);
+  await defaultLanguages.loadIds(ids);
   return ids;
 }
 
 /** Whether a language is loaded (any of its names). */
 export function isLoaded(name: string): boolean {
-  const id = idOf(name);
-  return id !== undefined && loaded.has(id);
-}
-
-/** The language's id, if it is known; an error if it isn't loaded. */
-function loadedId(name: string): string | undefined {
-  const id = idOf(name);
-  if (id !== undefined && !isLoaded(id))
-    throw new Error(
-      `Opal: the language "${name}" isn't loaded: await loadLanguages(["${name}"]) first`,
-    );
-  return id;
+  return defaultLanguages.isLoaded(name);
 }
 
 /**
@@ -217,14 +277,7 @@ function loadedId(name: string): string | undefined {
  * (`loadLanguages`).
  */
 export function scopeTokenizerFor(name: string): ((text: string) => ScopedToken[]) | undefined {
-  const id = loadedId(name);
-  if (id === undefined) return undefined;
-  const root = LANGS[id]![0];
-  return (text) => {
-    const out = new Emitter(root);
-    tokenize(registry, root, text, out);
-    return out.tokens;
-  };
+  return defaultLanguages.scopeTokenizerFor(name);
 }
 
 /** A themed token: content, colour and font style (vscode-textmate's bits). */

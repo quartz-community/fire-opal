@@ -1,6 +1,6 @@
 // The rehype plugin: which blocks it highlights, the markup it writes (Shiki's), and its colours
 // against Shiki's own (`codeToHast`, one and two themes, with and without a default colour).
-import type { Element, ElementContent, Root } from "hast";
+import type { Element, Root } from "hast";
 import { toHtml } from "hast-util-to-html";
 import rehypeParse from "rehype-parse";
 import rehypeStringify from "rehype-stringify";
@@ -16,6 +16,7 @@ import rehypeFireOpal, {
   Theme,
 } from "../src/index";
 import { loadTheme, shiki } from "../scripts/textmate/shiki";
+import { colours, norm, styleMap, styles, text } from "./inputs/hast-styles";
 
 /** A small theme, so that the expected markup can be written out. */
 const LIGHT = {
@@ -200,50 +201,6 @@ describe("rehype plugin", () => {
   });
 });
 
-const text = (nodes: readonly ElementContent[]): string =>
-  nodes
-    .map((n) => (n.type === "text" ? n.value : n.type === "element" ? text(n.children) : ""))
-    .join("");
-
-/** A style attribute as a map. */
-const styleMap = (style: unknown): Map<string, string> =>
-  new Map(
-    String(style ?? "")
-      .split(";")
-      .filter(Boolean)
-      .map((d) => {
-        const i = d.indexOf(":");
-        return [
-          d.slice(0, i).trim(),
-          d
-            .slice(i + 1)
-            .trim()
-            .toLowerCase(),
-        ] as [string, string];
-      }),
-  );
-const norm = (c: string | undefined) =>
-  c && c.length === 9 && c.endsWith("ff") ? c.slice(0, 7) : c;
-
-/** Each non-space character's colour per key (`color`, `--shiki-dark`, …), inherited from the <pre>. */
-function colours(tree: Element, keys: string[]): string[] {
-  const pre = styleMap(tree.properties.style);
-  const out: string[] = [];
-  const walk = (nodes: readonly ElementContent[], inherited: Map<string, string>) => {
-    for (const n of nodes) {
-      if (n.type === "text") {
-        for (const ch of n.value)
-          if (!/\s/.test(ch)) out.push(keys.map((k) => norm(inherited.get(k))).join(" "));
-      } else if (n.type === "element") {
-        const own = styleMap(n.properties.style);
-        walk(n.children, new Map([...inherited, ...own]));
-      }
-    }
-  };
-  walk(tree.children, pre);
-  return out;
-}
-
 describe("colours against Shiki", () => {
   const code = [
     "// a comment",
@@ -355,27 +312,6 @@ describe("themes as Shiki normalises them", () => {
       hl.dispose();
     });
 });
-
-/** Each non-space character's style properties (inherited from the <pre>), sorted, lower case. */
-function styles(tree: Element): string[] {
-  const out: string[] = [];
-  const walk = (nodes: readonly ElementContent[], inherited: Map<string, string>) => {
-    for (const n of nodes) {
-      if (n.type === "text") {
-        const s = [...inherited]
-          .map(([k, v]) => `${k}:${norm(v)}`)
-          .sort()
-          .join(";");
-        for (const ch of n.value) if (!/\s/.test(ch)) out.push(s);
-      } else if (n.type === "element") {
-        const own = styleMap(n.properties.style);
-        walk(n.children, new Map([...inherited, ...own]));
-      }
-    }
-  };
-  walk(tree.children, styleMap(tree.properties.style));
-  return out;
-}
 
 describe("markup against Shiki's codeToHast", () => {
   const code = "// a comment\r\nclass A extends B { static x = `t${1}`; }\r\nconst o = /re/g;";
