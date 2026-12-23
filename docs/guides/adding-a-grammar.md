@@ -65,13 +65,10 @@ regenerated (`npx tsx scripts/textmate/gen-grammar.ts`), if its licence allows.
 
 Handing Fire Opal a grammar of your own (a `.tmLanguage.json` for a private DSL, say) needs the
 compiler that turns Oniguruma regexes into JavaScript ones, which today runs only when the package
-is built. The plan, after 2.1:
-
-1. **A precompile command**: `.tmLanguage.json` in, a module out, compiled and checked as Fire
-   Opal's own grammars are. You'd run it at build time and pass the module to `createHighlighter`
-   (`langs: [myGrammar]`). Nothing extra at run time.
-2. **A runtime entry, `fire-opal/compile`**: the same compiler in the package, for grammars that
-   only exist at run time (an editor loading a user's grammar), at the cost of the compiler's size.
+is built. 2.2 is planned to ship it as a command: `.tmLanguage.json` in, a module out, compiled and
+checked as Fire Opal's own grammars are, which you pass to `createHighlighter` like a language
+name. Compiling at run time (`fire-opal/compile`) comes later. See the [[roadmap|roadmap]] and
+[[internals/api-2.2|the 2.2 proposal]].
 
 Until then, `createHighlighter` refuses a grammar given as JSON rather than ignoring it. If you need
 a language now, a pull request adding it (above) is the way; if you need private grammars, say so

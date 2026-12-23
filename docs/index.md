@@ -32,6 +32,7 @@ const html = codeToHtml("const answer: number = 42;", { lang: "ts", theme: githu
 - [[guides/index|Guides]]: themes and dark mode, language names, coming from Shiki, adding a grammar.
 - [[reference/index|Reference]]: every function, option and error.
 - [[languages/index|Languages]]: every language with a sample.
+- [[roadmap|Roadmap]]: what's planned next.
 
 Fire Opal is MIT-licensed. Its grammars keep their own licences, all permissive (see
 [LICENSE-THIRD-PARTY.md](https://github.com/quartz-community/fire-opal/blob/main/LICENSE-THIRD-PARTY.md)).
