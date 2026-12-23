@@ -1,5 +1,0 @@
----
-"fire-opal": minor
----
-
-Grammars of your own: `npx fire-opal compile grammar.tmLanguage.json --out grammar.js` compiles a TextMate grammar into a module that `loadLanguages`, `createHighlighter({ langs })`, `loadLanguage` and the markdown-it plugin's `langs` take wherever they take a language name. The command translates every regex (or writes nothing and names the ones it can't), warns about includes that match nothing and about text on which highlighting time grows faster than the text, and with `--check <files>` compares every character's scopes with Shiki's (Shiki is an optional peer dependency, needed only for that). A compiled language's names come first in the set it's loaded into; it replaces Fire Opal's language of the same id or scope there. A module records the grammar format it was compiled for (format 1); a fire-opal that reads another format refuses it: compile it again after updating. New types: `CompiledLanguage`, `LanguageInput`. `oniguruma-parser` (0.12.2) is now a dependency, imported only by the command.
