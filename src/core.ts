@@ -20,6 +20,7 @@ export {
   themedHast,
   type ThemeRule,
 } from "./textmate/index";
+export { type ANSIColorLevel, codeToANSI, type CodeToANSIOptions } from "./ansi";
 export { codeToHast, type CodeToHastOptions } from "./hast";
 export { codeToHtml, type CodeToHtmlOptions } from "./html";
 export {

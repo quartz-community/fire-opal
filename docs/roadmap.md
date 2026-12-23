@@ -11,7 +11,8 @@ already works.
   `.tmLanguage.json` into a module, compiled and checked as Fire Opal's own grammars are; you pass
   the module to `createHighlighter` or `loadLanguages` like a language name (see
   [[guides/your-own-grammar|Your own grammar]]).
-- **ANSI output** for CLIs and terminals: `codeToANSI`, as @shikijs/cli's.
+- **ANSI output** for CLIs and terminals. Built: `codeToANSI`, @shikijs/cli's escape codes (see
+  [[reference/functions#codetoansi|`codeToANSI`]]).
 
 The design: [[internals/api-2.2|the 2.2 proposal]].
 

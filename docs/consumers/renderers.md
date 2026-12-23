@@ -2,8 +2,10 @@
 title: Your own renderer
 ---
 
-For output other than Shiki's HTML (a terminal, a canvas, React elements, an editor), take the
-tokens and render them yourself. The token functions have Shiki's names and shapes.
+For output other than Shiki's HTML (a canvas, React elements, an editor), take the tokens and
+render them yourself. The token functions have Shiki's names and shapes. For a terminal,
+`codeToANSI` does it already (see [[reference/functions#codetoansi|`codeToANSI`]]): font styles,
+colours with alpha, and 256 or 16 colours, as @shikijs/cli's.
 
 ## Tokens per line
 

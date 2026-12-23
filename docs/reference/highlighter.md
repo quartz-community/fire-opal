@@ -36,6 +36,8 @@ Shiki's:
 
 - `codeToTokensBase`, `codeToTokensWithThemes`, `codeToTokens`, `codeToHast`, `codeToHtml`: as the
   [[reference/functions|module-level functions]], with the highlighter's languages and themes by name.
+- `codeToANSI(code, lang, theme, options)`: as @shikijs/cli's `codeToANSIFromHighlighter`, the
+  theme by name (or as JSON).
 - `loadLanguage(...langs)`, `loadTheme(...themes)`.
 - `getLoadedLanguages()`: ids and other names; `getLoadedThemes()`: names; `getTheme(name)`.
 - `dispose()`, also `Symbol.dispose` (`using hl = await createHighlighter(…)`). After `dispose`,
