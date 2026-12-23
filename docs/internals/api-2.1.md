@@ -1,8 +1,11 @@
 ---
-title: "Fire Opal 2.1: an API for any consumer (proposal)"
+title: "Design: the 2.1 API"
 ---
 
-Status: done. Released as fire-opal 2.1.0 on 2026-12-23.
+> [!note] A design record
+> This is the proposal fire-opal 2.1.0 (released 2026-12-23) was built from, kept as written once
+> the work was done, earlier drafts included. For how to use the API, see the
+> [[reference/index|reference]]; for what comes next, the [[roadmap|roadmap]].
 
 ## Why
 
@@ -108,8 +111,8 @@ which both outputs and the plugin use.
   `hast-util-to-html(codeToHast(…))` on the corpus.
 - The rehype plugin calls `codeToHast`. Its output is checked byte-for-byte against 2.0's on the
   corpus before the refactor lands.
-- **ANSI** (`fire-opal/ansi`, for CLIs and terminals) is the next output after these, in 2.2. It
-  reads the same tokens per line.
+- **ANSI** (for CLIs and terminals) was left for later. It reads the same tokens per line (see the
+  [[roadmap|roadmap]]).
 
 ## Adapters
 
@@ -144,8 +147,8 @@ md.render(source);
   every character's style), on Markdown files and a document of edge cases.
 
 marked, Eleventy and Astro need no adapter of their own, nor does server code: `codeToHtml` is
-one call there. The README shows each in a few lines (run as written) rather than shipping a
-package for it. marked takes a `code` renderer rather than `marked-highlight`, which wraps what it
+one call there. The README showed each in a few lines (run as written; now
+[[consumers/index|the consumer pages]]) rather than shipping a package for it. marked takes a `code` renderer rather than `marked-highlight`, which wraps what it
 is given in a `<pre>` of its own; Eleventy takes the markdown-it plugin, Astro the rehype plugin.
 
 ## Highlighter instances: `createHighlighter`
@@ -204,7 +207,7 @@ This is the groundwork for a Shiki-compatible facade (2.2 or later). 2.1 doesn't
 - What the engine needs of a runtime: regex lookbehind, Unicode property escapes and the `d` flag
   (match indices), and `Object.hasOwn`, so browsers from Chrome / Edge 90, Firefox 88 and
   Safari 16.4 (lookbehind). Only Chrome is tested.
-- The README documents bundling: grammars are separate chunks, so a bundler emits them as chunks
+- The README documented bundling (now [[consumers/browser|The browser]]): grammars are separate chunks, so a bundler emits them as chunks
   (loaded on demand), given code splitting or a dynamic-import-aware bundler.
 
 ## Not in 2.1, and why
@@ -258,4 +261,5 @@ This is the groundwork for a Shiki-compatible facade (2.2 or later). 2.1 doesn't
 ## Open questions
 
 - Which comes next after 2.1: the Shiki facade (adoption), line state (editors and Obsidian) or
-  custom grammars? Each is a 2.x minor on top of `createHighlighter`.
+  custom grammars? Each is a 2.x minor on top of `createHighlighter`. Answered on the
+  [[roadmap|roadmap]]: custom grammars, as a precompile command, and ANSI output, in 2.2.
