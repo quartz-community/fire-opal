@@ -209,6 +209,24 @@ md.render(source);
   highlighter of yours (`createHighlighter`), whose themes are then given by name.
 - markdown-it 14 and 15. It is an optional peer dependency: the plugin never imports it.
 
+## Your own grammars
+
+A grammar Fire Opal doesn't ship: compile it, then load the module where a language name goes.
+
+```sh
+npx fire-opal compile mylang.tmLanguage.json --out src/mylang.js --check examples/*.mylang
+```
+
+```js
+import mylang from "./mylang.js";
+
+await loadLanguages([mylang]); // or createHighlighter({ langs: [mylang] })
+```
+
+The command translates its regexes and checks them as Fire Opal's own grammars are (`--check`:
+every character's scopes against Shiki's). See
+[Your own grammar](https://quartz-community.github.io/fire-opal/guides/your-own-grammar).
+
 ## Other consumers
 
 marked, Eleventy, Astro, a server, the browser and your own renderer need no adapter: load the

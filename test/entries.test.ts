@@ -134,4 +134,24 @@ describe("entries", () => {
         /rehypeFireOpal|setupMarkdownIt/,
       );
   });
+
+  it("`fire-opal compile` is the bin, the only one with the compiler (and Node's modules)", () => {
+    expect(pkg.bin).toEqual({ "fire-opal": "dist/cli.js" });
+    const cli = path.join(root, "dist/cli.js");
+    expect(fs.readFileSync(cli, "utf8")).toMatch(/^#!\/usr\/bin\/env node\n/);
+    expect(fs.statSync(cli).mode & 0o111).not.toBe(0);
+    expect([...staticGraph(cli)].filter((f) => f.startsWith("bare:")).sort()).toEqual([
+      "bare:node:fs",
+      "bare:node:path",
+      "bare:oniguruma-parser/parser",
+    ]);
+    expect(pkg.dependencies["oniguruma-parser"]).toBeDefined();
+    expect(pkg.peerDependenciesMeta.shiki).toEqual({ optional: true });
+    for (const entry of Object.keys(ENTRIES))
+      for (const f of staticGraph(built(entry)))
+        if (!f.startsWith("bare:"))
+          expect(fs.readFileSync(f, "utf8"), `${entry}: ${path.basename(f)}`).not.toMatch(
+            /function (translate|compileGrammar|compileLanguage)\(/,
+          );
+  });
 });

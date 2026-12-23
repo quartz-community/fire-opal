@@ -52,5 +52,6 @@ highlighter's languages only.
 ## A language Fire Opal doesn't have
 
 `hasScopes(name)` says whether it does. The rehype plugin leaves such a block alone; the outputs
-throw (`fire-opal: no language "x"`), so check first, or fall back to `"text"`. To add a language,
-see [[guides/adding-a-grammar|Adding a grammar]].
+throw (`fire-opal: no language "x"`), so check first, or fall back to `"text"`. For a language of
+your own, see [[guides/your-own-grammar|Your own grammar]]; to add one to Fire Opal,
+[[guides/adding-a-grammar|Adding a grammar]].

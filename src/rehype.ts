@@ -5,7 +5,7 @@
 import type { Element, ElementContent, Parent, Root } from "hast";
 import { hastRenderer } from "./hast";
 import { type ThemeOptions, themeStyles } from "./style";
-import { hasScopes, loadLanguages, scopeTokenizerFor } from "./textmate/index";
+import { defaultLanguages, loadLanguages, scopeTokenizerFor } from "./textmate/index";
 
 export interface RehypeFireOpalOptions extends ThemeOptions {
   /** Keep the `language-<name>` class on `<code>`. Default false. */
@@ -62,7 +62,8 @@ function collect(parent: Parent, defaultLanguage: string | undefined, out: Block
     if (node.tagName === "pre") {
       const code = codeOf(node);
       const language = code && (languageOf(code) ?? defaultLanguage)?.toLowerCase();
-      if (code && language && hasScopes(language)) out.push({ parent, index, code, language });
+      if (code && language && defaultLanguages.has(language))
+        out.push({ parent, index, code, language });
       return;
     }
     collect(node, defaultLanguage, out);

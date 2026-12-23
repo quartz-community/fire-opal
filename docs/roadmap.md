@@ -7,9 +7,10 @@ already works.
 
 ## Next: 2.2
 
-- **Your own grammars, compiled ahead of time.** A command that turns a `.tmLanguage.json` into a
-  module, compiled and checked as Fire Opal's own grammars are; you pass the module to
-  `createHighlighter` or `loadLanguages` like a language name. Nothing extra at run time.
+- **Your own grammars, compiled ahead of time.** Built: `fire-opal compile` turns a
+  `.tmLanguage.json` into a module, compiled and checked as Fire Opal's own grammars are; you pass
+  the module to `createHighlighter` or `loadLanguages` like a language name (see
+  [[guides/your-own-grammar|Your own grammar]]).
 - **ANSI output** for CLIs and terminals: `codeToANSI`, as @shikijs/cli's.
 
 The design: [[internals/api-2.2|the 2.2 proposal]].

@@ -5,7 +5,7 @@
 import { createHighlighter, type Highlighter } from "./highlighter";
 import { attribute } from "./html";
 import { checkOptions, THEME_OPTIONS, type ThemeInput, type ThemeOptions } from "./style";
-import { allLanguages } from "./textmate/index";
+import { allLanguages, type LanguageInput } from "./textmate/index";
 
 /** What the plugin uses of a markdown-it instance. */
 export interface MarkdownItLike {
@@ -29,8 +29,11 @@ export interface MarkdownItFireOpalSetupOptions<T = ThemeInput | string> extends
 }
 
 export interface MarkdownItFireOpalOptions extends MarkdownItFireOpalSetupOptions<ThemeInput> {
-  /** The languages to load (any of their names). Default: every language, as Shiki's plugin. */
-  langs?: Iterable<string>;
+  /**
+   * The languages to load (any of their names, or modules of `fire-opal compile`). Default: every
+   * language, as Shiki's plugin.
+   */
+  langs?: Iterable<LanguageInput>;
 }
 
 const SETUP_OPTIONS = [

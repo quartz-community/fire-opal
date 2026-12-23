@@ -7,8 +7,9 @@ title: Guides
 - [[guides/languages|Language names and embedded languages]]: which names work, and highlighting
   the code blocks inside Markdown.
 - [[guides/coming-from-shiki|Coming from Shiki]]: what's the same, what differs, what's missing.
-- [[guides/adding-a-grammar|Adding a grammar]]: how a language gets into Fire Opal, and the plan
-  for custom grammars.
+- [[guides/your-own-grammar|Your own grammar]]: compiling a TextMate grammar with
+  `fire-opal compile` and loading it.
+- [[guides/adding-a-grammar|Adding a grammar]]: how a language gets into Fire Opal itself.
 - [[guides/performance|Performance]]: cold starts, linear time, long lines.
 - [[guides/runtimes|Runtimes]]: Node, Bun, Deno and browsers.
 - [[guides/how-it-works|How it works]]: running Oniguruma grammars on JavaScript regexes, exactly.

@@ -1,6 +1,6 @@
 // Dev-only: compiles the grammars Opal ships that aren't Shiki's into src/textmate/grammars/<id>.ts
 // (the same modules scripts/textmate/gen-grammar.ts writes from Shiki's grammars; the compilation is
-// scripts/textmate/compile.ts), updates their entries in src/textmate/grammars/manifest.json, the
+// src/compile/grammar.ts), updates their entries in src/textmate/grammars/manifest.json, the
 // merged src/textmate/grammars/licenses.json and LICENSE-THIRD-PARTY.md (scripts/textmate/licenses.ts),
 // and the catalogue (scripts/textmate/catalog.ts). A local grammar replaces Shiki's of the same id:
 // gen-grammar.ts skips it.

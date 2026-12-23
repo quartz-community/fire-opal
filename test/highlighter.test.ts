@@ -158,7 +158,7 @@ describe("errors", () => {
       /no language "no-such-language"/,
     );
     await expect(createHighlighter({ langs: [{ name: "x" } as any] })).rejects.toThrow(
-      /custom language\) isn't supported/,
+      /a grammar given as JSON can't be loaded: compile it first \(npx fire-opal compile/,
     );
     await expect(createHighlighter({ engine: {} } as any)).rejects.toThrow(
       /createHighlighter doesn't support the option `engine`/,

@@ -4,11 +4,11 @@ title: Adding a grammar
 
 Fire Opal's languages are TextMate grammars compiled ahead of time: each grammar's Oniguruma
 regexes are translated to JavaScript regexes once, when the package is built, and checked against
-vscode-textmate. That is what makes the package fast to start and exact, and it's why a grammar
-can't (yet) be handed to Fire Opal at run time.
+vscode-textmate. That is what makes the package fast to start and exact.
 
-Today a language gets into Fire Opal by being added to the package. This page shows how. At the
-end: what's planned for your own grammars.
+This page shows how a language gets into Fire Opal itself, for everyone. For a grammar only your
+project needs, see [[guides/your-own-grammar|Your own grammar]]: `fire-opal compile` compiles it
+the same way, for you.
 
 ## Where grammars come from
 
@@ -61,16 +61,8 @@ the language's id; the grammar's own `scopeName` is used as it is.
 A language Shiki adds reaches Fire Opal when `@shikijs/langs` is updated and its grammars
 regenerated (`npx tsx scripts/textmate/gen-grammar.ts`), if its licence allows.
 
-## Your own grammars: the plan
+## Your own grammar instead
 
-Handing Fire Opal a grammar of your own (a `.tmLanguage.json` for a private DSL, say) needs the
-compiler that turns Oniguruma regexes into JavaScript ones, which today runs only when the package
-is built. 2.2 is planned to ship it as a command: `.tmLanguage.json` in, a module out, compiled and
-checked as Fire Opal's own grammars are, which you pass to `createHighlighter` like a language
-name. Compiling at run time (`fire-opal/compile`) comes later. See the [[roadmap|roadmap]] and
-[[internals/api-2.2|the 2.2 proposal]].
-
-Until then, `createHighlighter` refuses a grammar given as JSON rather than ignoring it. If you need
-a language now, a pull request adding it (above) is the way; if you need private grammars, say so
-on the [issue tracker](https://github.com/quartz-community/fire-opal/issues), which helps decide
-what comes first.
+A language you need only in your project doesn't have to be in Fire Opal: compile its grammar
+with `fire-opal compile` and load the module (see [[guides/your-own-grammar|Your own grammar]]).
+Adding it to Fire Opal is for languages others will want too.

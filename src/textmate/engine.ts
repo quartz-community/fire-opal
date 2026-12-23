@@ -41,7 +41,7 @@
 // whole line, where a `^…$` regex would fail on a window by every split); scope stacks stop growing
 // past MAX_SCOPES characters (and are dropped between calls past KEPT_SCOPES in all); a regex
 // Oniguruma gives up on (its backtracking limit) still matches here; what
-// scripts/textmate/onig-to-js.ts lists for the regexes.
+// src/compile/onig-to-js.ts lists for the regexes.
 import type { Emitter } from "./emit";
 
 /** A pattern: a rule of the grammar, another grammar's (`scope`, `scope#rule`) or `$base`; -1 missing. */
@@ -70,7 +70,7 @@ type RegexRow = readonly string[];
 
 /** A guard of a list of words: the character before / after is (`neg`: isn't) one of a set. */
 type KwGuardRow = [neg: 0 | 1, bits: string, other: string];
-/** A regex that is a list of words between guards (scripts/textmate/onig-to-js.ts's Keywords). */
+/** A regex that is a list of words between guards (src/compile/onig-to-js.ts's Keywords). */
 interface KwSpec {
   pre: string;
   preOpt: 0 | 1;
@@ -113,7 +113,7 @@ function kwGuard([neg, bits, other]: KwGuardRow, ci: boolean): KwGuard {
   return { neg: neg === 1, bits: b, other, flags: ci ? "iu" : "u", re: undefined };
 }
 /**
- * Oniguruma's word characters (`\w`; scripts/textmate/onig-to-js.ts's WORD_U), compiled when first
+ * Oniguruma's word characters (`\w`; src/compile/onig-to-js.ts's WORD_U), compiled when first
  * needed (a literal is checked when the module loads: Alphabetic's set costs the import ~0.2 ms).
  */
 let wordRe: RegExp | undefined;
@@ -171,6 +171,14 @@ function foldWord(w: string, ks: boolean): string {
   }
   return out;
 }
+
+/**
+ * The version of GrammarData's format (with RuleRow and RegexRow, and what src/compile/ writes in
+ * them). A module compiled by `fire-opal compile` records it, and one compiled for another version
+ * is refused. Change it whenever the engine reads a grammar differently (test/compile.test.ts pins
+ * a compiled grammar to catch that).
+ */
+export const GRAMMAR_FORMAT = 1;
 
 /** A grammar as gen-grammar.ts writes it. */
 export interface GrammarData {
@@ -343,7 +351,7 @@ class Re {
 const compiled = new Map<string, RegExp>();
 const READING = /\uE000([^\uE001]*)\uE001([^\uE002]*)\uE002/g;
 const W = "[\\p{Alpha}\\p{M}\\p{Nd}\\p{Pc}\\xB2\\xB3\\xB9\\xBC-\\xBE]";
-/** Common pairs of readings, U+E005 on (as scripts/textmate/onig-to-js.ts writes them). */
+/** Common pairs of readings, U+E005 on (as src/compile/onig-to-js.ts writes them). */
 const READINGS: ReadonlyArray<readonly [string, string]> = [
   ["\\b", `(?:(?<=${W})(?!${W})|(?<!${W})(?=${W}))`],
   ["\\B", `(?:(?<=${W})(?=${W})|(?<!${W})(?!${W}))`],
@@ -474,8 +482,15 @@ export class Registry {
     for (const g of grammars) this.add(g);
   }
 
-  add(g: GrammarData): void {
-    if (this.grammars.has(g.scope)) return;
+  /** Adds a grammar; one of a scope already added is kept, unless `replace`. */
+  add(g: GrammarData, replace = false): void {
+    const prev = this.grammars.get(g.scope);
+    if (prev === g || (prev && !replace)) return;
+    if (prev)
+      for (const to of prev.injectTo ?? []) {
+        const list = this.injectors.get(to)!;
+        list.splice(list.indexOf(prev.scope), 1);
+      }
     this.grammars.set(g.scope, g);
     for (const to of g.injectTo ?? []) {
       let list = this.injectors.get(to);

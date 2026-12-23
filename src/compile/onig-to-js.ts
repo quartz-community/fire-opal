@@ -1,4 +1,4 @@
-// Dev-only: Oniguruma regexes (as vscode-oniguruma, and so Shiki, compiles them: Unicode, all groups
+// Oniguruma regexes (as vscode-oniguruma, and so Shiki, compiles them: Unicode, all groups
 // numbered) translated into JavaScript regexes for src/textmate/engine.ts, with what the engine needs
 // to know about each: where a match can start (the character there, past spaces, the one before,
 // the second one), which characters every match has, whether it is plain text or a list of words

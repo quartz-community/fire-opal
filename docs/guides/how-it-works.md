@@ -17,7 +17,7 @@ JavaScript's (Oniguruma's syntax read by the parser of Shiki's own JavaScript en
 and possessive repeats, scoped flags, POSIX brackets, `\h`, `\R`, subexpression calls, absent
 repeaters, `\G`, `\A`, `\K`, back references from a rule's end to its begin, and the rest. The few
 constructs JavaScript can't express exactly are listed in
-[`onig-to-js.ts`](https://github.com/quartz-community/fire-opal/blob/main/scripts/textmate/onig-to-js.ts);
+[`onig-to-js.ts`](https://github.com/quartz-community/fire-opal/blob/main/src/compile/onig-to-js.ts);
 the exactness checks below show where they matter. Grammar regexes that backtrack catastrophically
 are replaced by equivalent ones (the same matches and captures). Each grammar becomes a module of its own, holding its rules as a string
 that is parsed when highlighting first needs it.
