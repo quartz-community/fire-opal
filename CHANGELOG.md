@@ -1,5 +1,12 @@
 # @quartz-community/opal
 
+## 2.2.0
+
+### Minor Changes
+
+- aafa178: `codeToANSI(code, lang, theme, { colorLevel })`, also a highlighter's (the theme by name): code highlighted for a terminal, as @shikijs/cli's `codeToANSI` but synchronous and with the theme as JSON. Its escape codes are byte for byte @shikijs/cli's for the same tokens, at every colour level (`3` truecolor by default, `2` 256 colours, `1` 16 colours, `0` plain text). New types: `CodeToANSIOptions`, `ANSIColorLevel`. No new dependency.
+- 156fa49: Grammars of your own: `npx fire-opal compile grammar.tmLanguage.json --out grammar.js` compiles a TextMate grammar into a module that `loadLanguages`, `createHighlighter({ langs })`, `loadLanguage` and the markdown-it plugin's `langs` take wherever they take a language name. The command translates every regex (or writes nothing and names the ones it can't), warns about includes that match nothing and about text on which highlighting time grows faster than the text, and with `--check <files>` compares every character's scopes with Shiki's (Shiki is an optional peer dependency, needed only for that). A compiled language's names come first in the set it's loaded into; it replaces Fire Opal's language of the same id or scope there. A module records the grammar format it was compiled for (format 1); a fire-opal that reads another format refuses it: compile it again after updating. New types: `CompiledLanguage`, `LanguageInput`. `oniguruma-parser` (0.12.2) is now a dependency, imported only by the command.
+
 ## 2.1.0
 
 ### Minor Changes
