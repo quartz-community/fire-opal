@@ -50,8 +50,9 @@ hl.codeToHtml(code, { lang: "mylang", theme: "github-dark" });
 - **A format version.** The engine's format is internal and can change in a minor. A module records
   the version it was compiled for; a Fire Opal that can't read it throws, naming both versions
   ("recompile with fire-opal x.y"). Format changes are listed in the changelog.
-- `.tmLanguage.json` in (vscode-textmate's JSON form). Plist, YAML and CSON are converted first, as
-  Fire Opal does for vendored grammars (open question: accept them directly).
+- `.tmLanguage.json` in (vscode-textmate's JSON form), only. Plist, YAML and CSON are converted
+  first, as Fire Opal does for vendored grammars; the command's error for another file says how. A
+  `.sublime-syntax` file isn't a TextMate grammar, and the error says so (see Decisions).
 
 ### Loading it
 
@@ -61,7 +62,8 @@ hl.codeToHtml(code, { lang: "mylang", theme: "github-dark" });
 - **Includes.** A grammar that includes another (`source.js`, `text.html.basic#tags`) gets it from
   the languages loaded, as Fire Opal's own grammars do. The command records the scopes it includes;
   those Fire Opal has are loaded with the module (its `embedded`), the others must be loaded by the
-  caller (or the include matches nothing, as in vscode-textmate).
+  caller. The command lists those others when it compiles; at run time an include of a language
+  that isn't loaded matches nothing, silently, as in vscode-textmate (see Decisions).
 - **Injections** compile as Fire Opal's own grammars' do (`injectTo`, `injectionSelector`).
 - **A name Fire Opal already has** (a module whose id is `json`, say): the module replaces Fire
   Opal's grammar in that highlighter, or in the module-level set, as a custom language with a
@@ -90,8 +92,9 @@ checks on yours, and says what it found:
 
 The command is a `bin` of the fire-opal package (`fire-opal compile`), and its code a chunk only the
 command imports: `onig-to-js`, `compile` and `oniguruma-parser` don't reach consumers who don't
-run it. `oniguruma-parser` becomes a dependency (today it's a devDependency). That's the open
-question below: a dependency every install downloads, against a second package to keep in step.
+run it. `oniguruma-parser` becomes a dependency (today it's a devDependency): 664 KB on npm
+(0.12.2), no dependencies of its own, against 16.7 MB for fire-opal 2.1.0. vscode-textmate and
+vscode-oniguruma stay optional peers, for `--check` only (see Decisions).
 
 The same chunk is what a later `fire-opal/compile` entry (grammars compiled at run time) would
 export, so 2.2's choice decides its cost too.
@@ -140,12 +143,21 @@ process.stdout.write(codeToANSI(code, "ts", nord, { colorLevel: 1 })); // 16 col
 5. `codeToANSI`, tested against @shikijs/cli.
 6. Docs: a guide (your own grammar, end to end) and the reference; a changeset (minor) and release.
 
-## Open questions
+## Decisions
 
-- **Where the compiler lives.** A `bin` of fire-opal (one package; `oniguruma-parser` downloaded by
-  every install) or a package of its own (`fire-opal-compile`, kept at fire-opal's version). The
-  proposal says fire-opal: `oniguruma-parser` 0.12 is 1.1 MB unpacked with no dependencies of its
-  own, small next to Fire Opal's grammars.
-- **Plist, YAML and CSON** read directly, or JSON only (converted with existing tools).
-- **A module that includes a language the caller didn't load**: silently nothing (vscode-textmate's
-  behaviour) or a warning at load time.
+- **The compiler is part of fire-opal** (`fire-opal compile`), not a package of its own (December
+  2026). A module's format belongs to the engine, so one package means the command always compiles
+  for the fire-opal that runs the module; two packages would make a version mismatch, and the
+  format-version error, a common failure. The cost is `oniguruma-parser` in every install (about 4%
+  of fire-opal's download), never loaded unless the command runs. A later `fire-opal/compile`
+  exports the same code, with nothing to move between packages.
+- **JSON only in 2.2** (December 2026). Fire Opal keeps every grammar it vendors as JSON (converted
+  where upstream has another format), and VS Code extensions mostly ship JSON already. Each other format would be a parser
+  as a dependency and tests on real files; plist or YAML can come in a later minor, additively, if
+  asked for.
+- **An include of a language that isn't loaded: a warning when compiling, silence at run time**
+  (December 2026). The command knows which included scopes Fire Opal doesn't have and names them,
+  when the grammar's author can act. At run time the include matches nothing, as in vscode-textmate
+  and as Fire Opal's own grammars behave (Markdown's fences in languages that aren't loaded): Fire
+  Opal has no logger, and a warning from `codeToHtml` would reach every consumer's build output.
+  This isn't an unsupported option (those throw): it's valid TextMate behaviour.

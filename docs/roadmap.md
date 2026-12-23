@@ -12,7 +12,7 @@ already works.
   `createHighlighter` or `loadLanguages` like a language name. Nothing extra at run time.
 - **ANSI output** for CLIs and terminals: `codeToANSI`, as @shikijs/cli's.
 
-The design, and what's still to decide: [[internals/api-2.2|the 2.2 proposal]].
+The design: [[internals/api-2.2|the 2.2 proposal]].
 
 ## Later
 
