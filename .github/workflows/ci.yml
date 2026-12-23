@@ -96,3 +96,27 @@ jobs:
       - run: npm run build
       # (Chrome is on GitHub's Ubuntu runners)
       - run: node scripts/runtimes/check.mjs --require
+
+  # The documentation: every code block marked `test` in docs/ and README.md runs against the
+  # packed build with the consumers it imports (scripts/docs/check-snippets.mjs: marked,
+  # markdown-it, Eleventy and Astro builds, a server, a browser bundle, Deno and Bun), and the
+  # generated language pages must be up to date (scripts/docs/gen-languages.ts --check).
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: npm install
+      - run: npm run build
+      - run: node scripts/docs/check-snippets.mjs --require
+      - run: npx tsx scripts/docs/gen-languages.ts --check

@@ -19,7 +19,7 @@ export { Theme, type Style, type TextmateTheme, type ThemeRule, FontStyle } from
  * fence names, so that a fence gets the TextMate mode whenever there is a grammar for its
  * language) and Opal's earlier ones. Shiki's own names win where both have one.
  */
-const OTHER_NAMES: Record<string, string> = {
+export const OTHER_NAMES: Record<string, string> = {
   markup: "html",
   h: "c",
   hpp: "cpp",

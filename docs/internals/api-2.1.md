@@ -1,6 +1,8 @@
-# Fire Opal 2.1: an API for any consumer (proposal)
+---
+title: "Fire Opal 2.1: an API for any consumer (proposal)"
+---
 
-Status: in progress, December 2026 (see Work, in order).
+Status: done. Released as fire-opal 2.1.0 on 2026-12-23.
 
 ## Why
 
@@ -244,8 +246,8 @@ This is the groundwork for a Shiki-compatible facade (2.2 or later). 2.1 doesn't
 6. The markdown-it adapter. Done: @shikijs/markdown-it's shape, tested against it.
 7. The runtime CI matrix and `engines`. Done: Node 22, 24 and 26; Bun, Deno and Chrome by
    `scripts/runtimes/check.mjs`; `engines` stays `>=22` (see Runtimes).
-8. README (a section per consumer), then a changeset (minor) and release. README done: marked,
-   Eleventy, Astro and server code, each run as written.
+8. README (a section per consumer), then a changeset (minor) and release. Done: marked, Eleventy,
+   Astro and server code, each run as written; released as 2.1.0.
 
 ## Decisions
 

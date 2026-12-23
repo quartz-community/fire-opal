@@ -1,0 +1,12 @@
+# The documentation site (docs/), built by quartz-community/action (.github/workflows/docs.yml):
+# Quartz's defaults, with these changes. Its code blocks are highlighted by Quartz's
+# syntax-highlighting plugin, which runs Fire Opal.
+extends: default
+configuration:
+  pageTitle: Fire Opal
+  baseUrl: quartz-community.github.io/fire-opal
+  analytics: null
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian

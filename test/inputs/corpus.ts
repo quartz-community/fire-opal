@@ -4,7 +4,7 @@
 // absolute or relative to the repository. Those missing on this machine are left out, so a
 // corpus of local files (/nix/store, /usr/share, …) only runs where they exist. Languages are named
 // by Prism's ids (`markup`, `bash`, …: the corpus was first gathered for Opal's former Prism mode);
-// scripts/textmate/check-grammars.ts maps Shiki's names to them. See docs/corpus.md.
+// scripts/textmate/check-grammars.ts maps Shiki's names to them. See docs/internals/corpus.md.
 import fs from "node:fs";
 import path from "node:path";
 

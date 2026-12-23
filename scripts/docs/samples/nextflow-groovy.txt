@@ -1,0 +1,16 @@
+// Groovy as Nextflow scripts use it
+def samples = ['liver', 'lung', 'spleen']
+def reads = samples.collectEntries { name ->
+    [(name): file("data/${name}_{1,2}.fq.gz")]
+}
+
+class Sample {
+    String id
+    int reads = 0
+
+    String toString() { "${id} (${reads} reads)" }
+}
+
+if (params.verbose) {
+    reads.each { id, path -> println "sample ${id}: ${path}" }
+}
