@@ -1,5 +1,20 @@
 # @quartz-community/opal
 
+## 2.1.0
+
+### Minor Changes
+
+- d6e5c34: `codeToHast(code, { lang, theme | themes, defaultColor, cssVariablePrefix })`: one piece of code as hast, in the markup the rehype plugin writes (Shiki's `codeToHast`), for consumers without rehype. Plain text for Shiki's plain-text languages (`text`, the default). An option Fire Opal doesn't support (Shiki's `transformers`, …) is an error naming it, not ignored. The rehype plugin's output is unchanged.
+- a8463cf: `codeToHtml(code, options)`: one piece of code as an HTML string, Shiki's `codeToHtml`, for consumers that want a string (markdown-it, marked, server code). It writes the `<pre>` directly, byte for byte the string `hast-util-to-html` writes for `codeToHast`'s tree, and takes the same options and throws the same errors as `codeToHast`.
+- 200f537: `codeToTokensBase`, `codeToTokensWithThemes` and `codeToTokens`: tokens per line in Shiki's shapes (`offset`, `variants`, `htmlStyle`, `fg`/`bg`/`themeName`/`rootStyle`), for renderers of any kind; `includeExplanation: "scopeName"` gives each token's TextMate scopes. Colours are lower case, where Shiki's token colours are upper case.
+- 56396c6: `createHighlighter({ langs, themes })`: a highlighter with its own languages and themes, as Shiki's. Its `codeToTokensBase`, `codeToTokensWithThemes`, `codeToTokens`, `codeToHast` and `codeToHtml` take its themes by name, and it has Shiki's `loadLanguage`, `loadTheme`, `getLoadedLanguages`, `getLoadedThemes`, `getTheme` and `dispose`. A grammar's includes resolve against the highlighter's own languages (a Markdown fence is highlighted in the languages that highlighter loaded), apart from the module-level functions' and other highlighters'. Grammar data and compiled regexes are shared between instances.
+- a1e72cf: Entries `fire-opal/core` (everything but the rehype plugin: languages, themes, the token functions, `codeToHast`, `codeToHtml`, `createHighlighter`) and `fire-opal/rehype` (the plugin, also its default export). `fire-opal` is unchanged: it has all of `core` and the plugin. The entries share their modules, so languages loaded through one are loaded for all.
+- b98ffd2: `fire-opal/markdown-it`: a markdown-it plugin, @shikijs/markdown-it's with Fire Opal. `md.use(await markdownItFireOpal({ langs, theme | themes, … }))`, or `fromHighlighter(highlighter, options)` with a highlighter of yours. The same options (`defaultLanguage`, `fallbackLanguage`, `trimEndingNewline` and the theme options) and markup as Shiki's plugin: a fence in a language that isn't loaded throws unless `fallbackLanguage` is set. markdown-it 14 and 15; it is an optional peer dependency and never imported.
+
+### Patch Changes
+
+- 200f537: A theme's `colorReplacements` is applied, as Shiki applies it, so a theme from Shiki's `highlighter.getTheme()` (which writes colours such as `inherit` as placeholders) gives Shiki's colours. Themes from `@shikijs/themes`, as Quartz uses them, are unaffected.
+
 ## 2.0.0
 
 ### Major Changes
