@@ -208,7 +208,7 @@ export class Languages {
   loadedId(name: string): string | undefined {
     const id = idOf(name);
     if (id !== undefined && !this.loaded.has(id))
-      throw new Error(`Opal: the language "${name}" isn't loaded: ${this.hint(name)} first`);
+      throw new Error(`fire-opal: the language "${name}" isn't loaded: ${this.hint(name)} first`);
     return id;
   }
 

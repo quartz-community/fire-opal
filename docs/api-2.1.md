@@ -141,9 +141,10 @@ md.render(source);
   block where it shows (the `<pre>`'s classes and colours, `<code>`'s attributes, the text and
   every character's style), on Markdown files and a document of edge cases.
 
-marked (`marked-highlight` takes a sync or async function), Eleventy and Astro need no adapter of
-their own: `codeToHtml` is one call there. The README shows each in a few lines rather than
-shipping a package for it.
+marked, Eleventy and Astro need no adapter of their own, nor does server code: `codeToHtml` is
+one call there. The README shows each in a few lines (run as written) rather than shipping a
+package for it. marked takes a `code` renderer rather than `marked-highlight`, which wraps what it
+is given in a `<pre>` of its own; Eleventy takes the markdown-it plugin, Astro the rehype plugin.
 
 ## Highlighter instances: `createHighlighter`
 
@@ -243,7 +244,8 @@ This is the groundwork for a Shiki-compatible facade (2.2 or later). 2.1 doesn't
 6. The markdown-it adapter. Done: @shikijs/markdown-it's shape, tested against it.
 7. The runtime CI matrix and `engines`. Done: Node 22, 24 and 26; Bun, Deno and Chrome by
    `scripts/runtimes/check.mjs`; `engines` stays `>=22` (see Runtimes).
-8. README (a section per consumer), then a changeset (minor) and release.
+8. README (a section per consumer), then a changeset (minor) and release. README done: marked,
+   Eleventy, Astro and server code, each run as written.
 
 ## Decisions
 
