@@ -8,6 +8,9 @@ export default defineConfig({
     core: "src/core.ts",
     rehype: "src/rehype.ts",
     "markdown-it": "src/markdown-it.ts",
+    // `fire-opal compile` (package.json "bin"): shares the engine's and grammars' chunks; the
+    // compiler is a chunk only it imports
+    cli: "src/cli.ts",
   },
   format: ["esm"],
   dts: true,
@@ -18,4 +21,8 @@ export default defineConfig({
   splitting: true,
   outDir: "dist",
   platform: "neutral",
+  // the CLI's Node modules (no other entry imports one: test/entries.test.ts)
+  external: [/^node:/],
+  // kept as `node:fs`: Deno needs the prefix
+  removeNodeProtocol: false,
 });

@@ -2,7 +2,9 @@
 title: "Proposal: the 2.2 API"
 ---
 
-Status: proposal. Nothing here is implemented; names and options may change.
+Status: the compile command (steps 1 to 4 below) is built; `codeToANSI` is not yet. Where the build
+differs from what was proposed, the text says how and why ([[guides/your-own-grammar|Your own
+grammar]] has how to use it).
 
 ## Why
 
@@ -23,8 +25,8 @@ is byte-for-byte the same), and same name, same meaning.
 ## Your own grammars: a precompile command
 
 Fire Opal's grammars are compiled when the package is built: each grammar's Oniguruma regexes are
-translated to JavaScript regexes (`scripts/textmate/onig-to-js.ts`, 1,700 lines, on
-`oniguruma-parser`), its rules packed into the engine's format (`scripts/textmate/compile.ts`), and
+translated to JavaScript regexes (`src/compile/onig-to-js.ts`, 1,700 lines, on
+`oniguruma-parser`), its rules packed into the engine's format (`src/compile/grammar.ts`), and
 the result checked against vscode-textmate. 2.2 ships that pipeline as a command.
 
 ```sh
@@ -44,8 +46,9 @@ hl.codeToHtml(code, { lang: "mylang", theme: "github-dark" });
 ### The module
 
 - Plain data: the grammar in the engine's format (`GrammarData`, as `src/textmate/grammars/<id>.ts`
-  has it), plus the language's names (`id`, `aliases`, `display`) from the grammar's `name`,
-  `aliases` and `displayName` or the command's options. It imports nothing at run time, so any
+  has it), plus the language's names: `id` from the file's name (as Fire Opal's own grammars,
+  rather than from the grammar's `name`, which is often a display name), `aliases` and `display`
+  from the grammar's `aliases` and `displayName`, or the command's options. It imports nothing at run time, so any
   bundler takes it.
 - **A format version.** The engine's format is internal and can change in a minor. A module records
   the version it was compiled for; a Fire Opal that can't read it throws, naming both versions
@@ -78,12 +81,19 @@ checks on yours, and says what it found:
 | ------------------------------------------------------------------------------------- | ------------------------------------- | -------------------------------- |
 | Every regex translated (the module highlights everything Oniguruma would)             | fails, naming each regex and its rule | fails                            |
 | Scopes equal vscode-textmate's, for every character (the files given, and fuzz input) | not run                               | fails, with the first difference |
-| Time grows linearly (each rule's regexes on long and repetitive input)                | warns, naming the slow rule           | warns                            |
+| Time grows linearly (long and repetitive input)                                       | warns, naming the slow text           | warns                            |
 
 - Today every regex of Fire Opal's 421 grammars translates (no manifest entry has `untranslated`),
   so the first check should rarely fail; when it does, the regex is one the translator doesn't know.
-- The scope check needs vscode-textmate and vscode-oniguruma (WebAssembly). They're optional peer
-  dependencies, needed only with `--check`, so the command itself stays light.
+- The scope check needs Shiki (vscode-textmate and Oniguruma, with its grammars): an optional peer
+  dependency, needed only with `--check`, so the command itself stays light. (Proposed:
+  vscode-textmate and vscode-oniguruma. But a grammar that includes another needs that one's JSON
+  on the vscode-textmate side, which Fire Opal doesn't ship; Shiki has them, and it's the
+  reference Fire Opal's own grammars are checked against.)
+- The growth warning names the text that was slow (a token repeated, brackets nested, …), not the
+  rule: which regex backtracks shows only by trying each, which the command doesn't. The texts are
+  those `scripts/textmate/growth.ts` uses on Fire Opal's grammars (`src/compile/growth.ts`); they
+  catch clear cases, not every one.
 - Fire Opal fixes catastrophic backtracking in its own grammars by hand
   (`scripts/textmate/regex-patches.ts`, each patch checked to match the same). A user's grammar
   gets a warning, not a patch: it's your grammar, and it highlights as it would in VS Code.
@@ -93,8 +103,11 @@ checks on yours, and says what it found:
 The command is a `bin` of the fire-opal package (`fire-opal compile`), and its code a chunk only the
 command imports: `onig-to-js`, `compile` and `oniguruma-parser` don't reach consumers who don't
 run it. `oniguruma-parser` becomes a dependency (today it's a devDependency): 664 KB on npm
-(0.12.2), no dependencies of its own, against 16.7 MB for fire-opal 2.1.0. vscode-textmate and
-vscode-oniguruma stay optional peers, for `--check` only (see Decisions).
+(0.12.2, pinned exactly: the translator is checked against that version), no dependencies of its
+own, against 16.7 MB for fire-opal 2.1.0. Shiki is an optional peer, for `--check` only. As built:
+the command is a fourth entry of the one build (`dist/cli.js`), so it shares the engine's and the
+grammars' chunks with `core`; the compiler (`src/compile/`) is in its chunk only, which
+`test/entries.test.ts` checks.
 
 The same chunk is what a later `fire-opal/compile` entry (grammars compiled at run time) would
 export, so 2.2's choice decides its cost too.
@@ -133,13 +146,15 @@ process.stdout.write(codeToANSI(code, "ts", nord, { colorLevel: 1 })); // 16 col
 
 ## Work, in order (each a PR)
 
-1. The module format: `GrammarData` plus names and a format version, written by the generators for
-   Fire Opal's own grammars too, so there is one format.
+1. The module format: `GrammarData` plus names and a format version (`GRAMMAR_FORMAT`). As built,
+   the generators keep writing `GrammarData` alone, and a test checks that the command compiles
+   every grammar of Fire Opal's own to exactly what its generated module has: one format, without
+   regenerating 421 modules.
 2. Loading a compiled module: `createHighlighter`, `loadLanguage`, `loadLanguages`; includes,
    injections and name replacement; tests with a grammar compiled in the test.
 3. The command: `fire-opal compile` (translation, the module, the linear-time warning), its chunk and
    `bin`; a test that compiles a grammar of Fire Opal's own and gets the module the generator writes.
-4. `--check`: the scope check against vscode-textmate (optional peers), with check-local's method.
+4. `--check`: the scope check against Shiki (an optional peer), with check-local's method.
 5. `codeToANSI`, tested against @shikijs/cli.
 6. Docs: a guide (your own grammar, end to end) and the reference; a changeset (minor) and release.
 

@@ -38,7 +38,7 @@ const sample = (id: string) => {
 /**
  * Per language: its begin delimiters (for nesting), and tokens of its sample with their scopes
  * (root left out) as vscode-textmate gives them: text, which occurrence (whole words), scopes.
- * (BQN's 1-modifier glyphs are left out: that regex uses `\K`, which scripts/textmate/onig-to-js.ts
+ * (BQN's 1-modifier glyphs are left out: that regex uses `\K`, which src/compile/onig-to-js.ts
  * doesn't translate, so they get no scope here.)
  */
 const LANGUAGES: Record<string, { opener: string; expect: Array<[string, number, string]> }> = {

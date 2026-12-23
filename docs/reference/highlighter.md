@@ -27,7 +27,7 @@ hl.dispose();
 
 | Option   | What it does                                                                                                                                                     |
 | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `langs`  | Languages to load, by any of their names. An unknown name throws.                                                                                                |
+| `langs`  | Languages to load, by any of their names, and modules of `fire-opal compile`. An unknown name throws.                                                            |
 | `themes` | Themes to load: a theme's JSON, a function that imports it (`() => import("@shikijs/themes/…")`), or a module with it as `default`. Each is known by its `name`. |
 
 ## Members
@@ -41,11 +41,11 @@ Shiki's:
 - `dispose()`, also `Symbol.dispose` (`using hl = await createHighlighter(…)`). After `dispose`,
   every member throws.
 
-## Languages are Fire Opal's
+## Fire Opal's languages, and your own
 
-A highlighter loads Fire Opal's own grammars, by name. A grammar given as JSON (a custom language)
-throws: see [[guides/adding-a-grammar|Adding a grammar]] for how a language gets into Fire Opal, and
-what's planned for custom grammars.
+A highlighter loads Fire Opal's grammars by name, and grammars of your own as the modules
+`fire-opal compile` writes (see [[guides/your-own-grammar|Your own grammar]]). A grammar given as
+JSON, as Shiki takes custom languages, throws: compile it first.
 
 ## Separate languages
 

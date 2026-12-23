@@ -8,12 +8,12 @@ functions as members.
 
 ## Languages
 
-| Function                     | What it does                                                                                                                                                                                                                         |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `loadLanguages(names)`       | Loads languages by any of their names (unknown names are skipped), with the languages they embed; resolves to their ids. Loading a language again costs nothing.                                                                     |
-| `hasScopes(name)`            | Whether Fire Opal has the language.                                                                                                                                                                                                  |
-| `isLoaded(name)`             | Whether it is loaded.                                                                                                                                                                                                                |
-| `fenceLanguages(host, info)` | The languages Markdown's, MDX's, MDC's or AsciiDoc's grammar embeds for a code block's info string (` ```py `, `[source,py]`), by the host's own fence rules, once the host is loaded. See [[guides/languages\|embedded languages]]. |
+| Function                     | What it does                                                                                                                                                                                                                                          |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `loadLanguages(names)`       | Loads languages by any of their names (unknown names are skipped), with the languages they embed, and modules of `fire-opal compile` ([[guides/your-own-grammar\|your own grammars]]); resolves to their ids. Loading a language again costs nothing. |
+| `hasScopes(name)`            | Whether Fire Opal has the language.                                                                                                                                                                                                                   |
+| `isLoaded(name)`             | Whether it is loaded.                                                                                                                                                                                                                                 |
+| `fenceLanguages(host, info)` | The languages Markdown's, MDX's, MDC's or AsciiDoc's grammar embeds for a code block's info string (` ```py `, `[source,py]`), by the host's own fence rules, once the host is loaded. See [[guides/languages\|embedded languages]].                  |
 
 ````js title="languages.mjs" test
 import { fenceLanguages, hasScopes, isLoaded, loadLanguages } from "fire-opal/core";

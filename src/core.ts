@@ -2,12 +2,14 @@
 // Shiki themes; grammars load on demand (`loadLanguages`). Everything but the adapters (the rehype
 // plugin: fire-opal/rehype): tokens, hast and HTML outputs, highlighter instances.
 export {
+  type CompiledLanguage,
   compileTheme,
   fenceLanguages,
   FontStyle,
   hasScopes,
   highlightWithTheme,
   isLoaded,
+  type LanguageInput,
   loadLanguages,
   type ScopedToken,
   scopeTokenizerFor,

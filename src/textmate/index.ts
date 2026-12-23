@@ -7,7 +7,7 @@
 // its own), and those of the languages it embeds; tokenizing is synchronous after that.
 import type { Element, ElementContent } from "hast";
 import { Emitter, type ScopedToken } from "./emit";
-import { type GrammarData, Registry, tokenize } from "./engine";
+import { GRAMMAR_FORMAT, type GrammarData, Registry, tokenize } from "./engine";
 import { ALIASES, BUNDLED, LANGS, LOADERS } from "./grammars/index";
 import { Theme, type Style, type TextmateTheme } from "./theme";
 
@@ -149,6 +149,55 @@ export function fenceLanguages(host: string, info: string): string[] {
   return [...(fences().get(id)?.get(word) ?? [])];
 }
 
+/**
+ * A language compiled by `fire-opal compile` from a grammar of your own: plain data, given to
+ * `loadLanguages`, `createHighlighter({ langs })` or `loadLanguage` wherever a name goes.
+ */
+export interface CompiledLanguage {
+  /** The engine format it was compiled for: a Fire Opal that reads another refuses it. */
+  fireOpalGrammar: number;
+  /** The fire-opal version that compiled it. */
+  compiledWith: string;
+  /** Its id, one of its names. */
+  id: string;
+  /** Its name for people. */
+  display?: string;
+  /** Its other names. */
+  aliases?: readonly string[];
+  /** Fire Opal's languages it includes (by id), loaded with it. */
+  embedded?: readonly string[];
+  /** The grammar, in the engine's format. */
+  grammar: GrammarData;
+}
+
+/** A language to load: a name, or a module of `fire-opal compile`. */
+export type LanguageInput = string | CompiledLanguage;
+
+/**
+ * `lang` as a compiled language, checked; an error for a grammar given as JSON (what Shiki takes)
+ * and for a module compiled for another engine format.
+ */
+export function compiledLanguage(lang: object): CompiledLanguage {
+  const l = lang as Partial<CompiledLanguage> & { scopeName?: unknown; default?: unknown };
+  if (l.default && typeof l.default === "object" && !("fireOpalGrammar" in l))
+    return compiledLanguage(l.default);
+  if (typeof l.fireOpalGrammar !== "number") {
+    throw new Error(
+      "fire-opal: a grammar given as JSON can't be loaded: compile it first " +
+        "(npx fire-opal compile grammar.tmLanguage.json --out grammar.js) and load the module",
+    );
+  }
+  if (l.fireOpalGrammar !== GRAMMAR_FORMAT)
+    throw new Error(
+      `fire-opal: the language "${l.id}" was compiled by fire-opal ${l.compiledWith} for grammar ` +
+        `format ${l.fireOpalGrammar}; this fire-opal reads format ${GRAMMAR_FORMAT}: compile it again ` +
+        `with the fire-opal you run (npx fire-opal compile …)`,
+    );
+  if (typeof l.id !== "string" || !l.id || !l.grammar || typeof l.grammar.scope !== "string")
+    throw new Error("fire-opal: not a compiled language (no id or grammar)");
+  return l as CompiledLanguage;
+}
+
 /** A language's grammar and those it embeds, theirs first. */
 function closure(id: string, out: string[] = []): string[] {
   if (out.includes(id)) return out;
@@ -169,11 +218,15 @@ export class Languages {
   /** Languages whose grammars (and those they embed) are in the registry. */
   private readonly loaded = new Set<string>();
   private readonly loading = new Map<string, Promise<void>>();
+  /** Compiled languages (`fire-opal compile`), by id: their names come before Fire Opal's. */
+  private readonly compiled = new Map<string, CompiledLanguage>();
+  /** Their names (lower case) and the ids they name. */
+  private readonly compiledNames = new Map<string, string>();
 
   /** `hint(name)`: how to load a language, for the error when it isn't loaded. */
   constructor(private readonly hint: (name: string) => string) {}
 
-  private async load(id: string): Promise<void> {
+  private async loadId(id: string): Promise<void> {
     const ids = closure(id).reverse();
     const [grammars] = await Promise.all([
       Promise.all(ids.map((i) => LOADERS[i]!().then((m): GrammarData => m.default))),
@@ -183,6 +236,54 @@ export class Languages {
     for (const i of ids) this.loaded.add(i);
   }
 
+  /** A language name's id: a compiled language's, else Fire Opal's (`idOf`). */
+  idOf(name: string): string | undefined {
+    return this.compiledNames.get(name.toLowerCase()) ?? idOf(name);
+  }
+
+  /** Whether this set has a language by that name: Fire Opal's (loaded or not), or a compiled one. */
+  has(name: string): boolean {
+    return this.idOf(name) !== undefined;
+  }
+
+  /**
+   * Loads a compiled language, after the languages it embeds. It replaces a compiled language of
+   * the same id, and Fire Opal's grammar of the same scope (in this set); its names come before
+   * Fire Opal's.
+   */
+  async loadCompiled(given: object): Promise<string> {
+    const lang = compiledLanguage(given);
+    await this.loadIds(idsOf(lang.embedded ?? []));
+    const prev = this.compiled.get(lang.id);
+    if (prev)
+      for (const [name, id] of this.compiledNames)
+        if (id === lang.id) this.compiledNames.delete(name);
+    this.compiled.set(lang.id, lang);
+    for (const name of [lang.id, ...(lang.aliases ?? [])])
+      this.compiledNames.set(name.toLowerCase(), lang.id);
+    this.registry.add(lang.grammar, true);
+    this.loaded.add(lang.id);
+    return lang.id;
+  }
+
+  /** Loads languages: names (any of their names; those Fire Opal doesn't know left out) and compiled ones. */
+  async load(langs: Iterable<LanguageInput>): Promise<string[]> {
+    const names: string[] = [];
+    const objects: object[] = [];
+    for (const l of langs) {
+      if (typeof l === "string") names.push(l);
+      else if (l && typeof l === "object") objects.push(l);
+      else throw new Error(`fire-opal: not a language: ${String(l)}`);
+    }
+    const ids = names
+      .map((n) => this.compiledNames.get(n.toLowerCase()))
+      .filter((x) => x !== undefined);
+    const own = idsOf(names.filter((n) => !this.compiledNames.has(n.toLowerCase())));
+    await this.loadIds(own);
+    for (const o of objects) ids.push(await this.loadCompiled(o));
+    return [...new Set([...own, ...ids])];
+  }
+
   /** Loads languages by id (`idOf`), with the languages they embed. */
   async loadIds(ids: readonly string[]): Promise<void> {
     await Promise.all(
@@ -190,7 +291,7 @@ export class Languages {
         if (this.loaded.has(id)) return;
         let p = this.loading.get(id);
         if (!p) {
-          this.loading.set(id, (p = this.load(id)));
+          this.loading.set(id, (p = this.loadId(id)));
           p.catch(() => this.loading.delete(id));
         }
         return p;
@@ -200,13 +301,13 @@ export class Languages {
 
   /** Whether a language is loaded (any of its names). */
   isLoaded(name: string): boolean {
-    const id = idOf(name);
+    const id = this.idOf(name);
     return id !== undefined && this.loaded.has(id);
   }
 
   /** The language's id, if it is known; an error if it isn't loaded. */
   loadedId(name: string): string | undefined {
-    const id = idOf(name);
+    const id = this.idOf(name);
     if (id !== undefined && !this.loaded.has(id))
       throw new Error(`fire-opal: the language "${name}" isn't loaded: ${this.hint(name)} first`);
     return id;
@@ -217,6 +318,7 @@ export class Languages {
     const names = new Set(this.loaded);
     for (const [alias, id] of [...Object.entries(ALIASES), ...Object.entries(OTHER_NAMES)])
       if (this.loaded.has(id)) names.add(alias);
+    for (const name of this.compiledNames.keys()) names.add(name);
     return [...names];
   }
 
@@ -224,7 +326,7 @@ export class Languages {
   scopeTokenizerFor(name: string): ((text: string) => ScopedToken[]) | undefined {
     const id = this.loadedId(name);
     if (id === undefined) return undefined;
-    const root = LANGS[id]![0];
+    const root = this.compiled.get(id)?.grammar.scope ?? LANGS[id]![0];
     const registry = this.registry;
     return (text) => {
       const out = new Emitter(root);
@@ -238,6 +340,8 @@ export class Languages {
     this.registry = new Registry();
     this.loaded.clear();
     this.loading.clear();
+    this.compiled.clear();
+    this.compiledNames.clear();
   }
 }
 
@@ -258,12 +362,11 @@ export const defaultLanguages = new Languages((name) => `await loadLanguages(["$
  * Loads languages for the TextMate mode (any of their names; names Opal doesn't know are left out),
  * with the languages they embed (as Shiki does: HTML's JavaScript and CSS, PHP's HTML, …). A
  * language a loaded one can embed but doesn't need (Markdown's fences) is highlighted inside it
- * once it is loaded too. Resolves to the languages' ids.
+ * once it is loaded too. A language compiled by `fire-opal compile` (the module) is loaded too, for
+ * the module-level functions. Resolves to the languages' ids.
  */
-export async function loadLanguages(names: Iterable<string>): Promise<string[]> {
-  const ids = idsOf(names);
-  await defaultLanguages.loadIds(ids);
-  return ids;
+export async function loadLanguages(names: Iterable<LanguageInput>): Promise<string[]> {
+  return defaultLanguages.load(names);
 }
 
 /** Whether a language is loaded (any of its names). */

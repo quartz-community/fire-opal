@@ -7,7 +7,7 @@ import { type Context, isPlainLanguage } from "./context";
 import { codeToHastIn, type CodeToHastOptions } from "./hast";
 import { codeToHtmlIn, type CodeToHtmlOptions } from "./html";
 import { checkOptions, type ThemeInput } from "./style";
-import { hasScopes, idsOf, Languages } from "./textmate/index";
+import { type LanguageInput, Languages } from "./textmate/index";
 import { Theme, type TextmateTheme } from "./textmate/theme";
 import {
   codeToTokensBaseIn,
@@ -31,10 +31,11 @@ export type ThemeToLoad =
 
 export interface HighlighterOptions {
   /**
-   * Languages to load, by any of their names, with those they embed. Fire Opal's own grammars
-   * only: a grammar given as JSON (Shiki's custom languages) throws.
+   * Languages to load, by any of their names, with those they embed, and languages compiled by
+   * `fire-opal compile` (the modules). A grammar given as JSON (Shiki's custom languages) throws:
+   * compile it first.
    */
-  langs?: Iterable<string>;
+  langs?: Iterable<LanguageInput>;
   /** Themes to load; the instance's functions then take their names (`theme: "nord"`). */
   themes?: Iterable<ThemeToLoad>;
 }
@@ -56,8 +57,11 @@ export interface Highlighter {
   codeToHast(code: string, options: CodeToHastOptions<ThemeInput | string>): Root;
   /** As `codeToHtml`; themes can be names of loaded themes. */
   codeToHtml(code: string, options: CodeToHtmlOptions<ThemeInput | string>): string;
-  /** Loads languages (any of their names), with those they embed. Throws for one it doesn't have. */
-  loadLanguage(...langs: Array<string | string[]>): Promise<void>;
+  /**
+   * Loads languages (any of their names, or compiled modules), with those they embed. Throws for
+   * a name it doesn't have.
+   */
+  loadLanguage(...langs: Array<LanguageInput | LanguageInput[]>): Promise<void>;
   /** Loads themes: their functions then take them by name. */
   loadTheme(...themes: Array<ThemeToLoad | ThemeToLoad[]>): Promise<void>;
   /** The languages loaded (those embedded too), by their ids and every other name of theirs. */
@@ -98,19 +102,13 @@ export async function createHighlighter(options: HighlighterOptions = {}): Promi
     },
   };
 
-  async function loadLanguage(...langs: Array<string | string[]>): Promise<void> {
+  async function loadLanguage(...langs: Array<LanguageInput | LanguageInput[]>): Promise<void> {
     live();
-    const names = langs.flat(1);
-    for (const name of names) {
-      if (typeof name !== "string")
-        throw new Error(
-          "fire-opal: createHighlighter loads Fire Opal's own grammars, by name; " +
-            "a grammar given as JSON (a custom language) isn't supported",
-        );
-      if (!isPlainLanguage(name) && !hasScopes(name))
+    const given = langs.flat(1);
+    for (const name of given)
+      if (typeof name === "string" && !isPlainLanguage(name) && !languages.has(name))
         throw new Error(`fire-opal: no language "${name}"`);
-    }
-    await languages.loadIds(idsOf(names));
+    await languages.load(given);
   }
 
   async function loadTheme(...given: Array<ThemeToLoad | ThemeToLoad[]>): Promise<void> {

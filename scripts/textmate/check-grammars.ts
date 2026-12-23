@@ -19,7 +19,7 @@ import { rng } from "../../test/inputs/fuzz";
 import { Emitter } from "../../src/textmate/emit";
 import { type GrammarData, Registry, tokenize } from "../../src/textmate/engine";
 import { shiki } from "./shiki";
-import { readAs, translate } from "./onig-to-js";
+import { readAs, translate } from "../../src/compile/onig-to-js";
 
 const args = process.argv.slice(2);
 const flag = (f: string) => args.includes(f);

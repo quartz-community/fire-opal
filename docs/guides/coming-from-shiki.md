@@ -28,13 +28,13 @@ it. Its API has Shiki's names, options and output where it has the feature.
 | Token colours upper case                                | Lower case; a token can cover several of Shiki's where only the type or language changes.                                |
 | Text in the default colour wrapped in a `<span>`        | Left as plain text (same rendering).                                                                                     |
 | A line past Oniguruma's limits is left unscoped         | Highlighted to the end (see [[guides/how-it-works\|How it works]]).                                                      |
+| A custom language: its grammar's JSON in `langs`        | Compiled first (`npx fire-opal compile`), the module in `langs` (see [[guides/your-own-grammar\|Your own grammar]]).     |
 
 ## Missing
 
 - Transformers, decorations and `parseMetaString` (line highlighting, diffs, focus, …). With
   unified, rehype plugins that work on the hast (rehype-pretty-code's features, for example) are
   the alternative; Quartz's syntax-highlighting plugin does titles and highlighted lines this way.
-- Custom grammars: see [[guides/adding-a-grammar|Adding a grammar]].
 - Grammar state (`grammarState`, `getLastGrammarState`): continuing highlighting from where an
   earlier piece of code left off, as editors need.
 

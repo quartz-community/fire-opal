@@ -2,7 +2,7 @@
 // module-level functions use the default (`loadLanguages`' languages, themes only as JSON); each
 // highlighter (`createHighlighter`) has its own.
 import { noThemeNames, type ThemeByName } from "./style";
-import { defaultLanguages, type Languages, hasScopes, type ScopedToken } from "./textmate/index";
+import { defaultLanguages, type Languages, type ScopedToken } from "./textmate/index";
 
 export interface Context {
   languages: Languages;
@@ -31,6 +31,6 @@ export function tokenizerOf(
   { languages }: Context,
 ): Tokenize | undefined {
   if (isPlainLanguage(lang)) return undefined;
-  if (!hasScopes(lang!)) throw new Error(`fire-opal: no language "${lang}"`);
+  if (!languages.has(lang!)) throw new Error(`fire-opal: no language "${lang}"`);
   return languages.scopeTokenizerFor(lang!)!;
 }

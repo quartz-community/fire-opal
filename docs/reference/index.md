@@ -8,6 +8,7 @@ title: Reference
   `cssVariablePrefix`, which every output takes.
 - [[reference/highlighter|Highlighter instances]]: `createHighlighter` and its members.
 - [[reference/errors|Errors]]: what Fire Opal throws, and why.
+- [[reference/cli|`fire-opal compile`]]: the command that compiles a grammar of your own.
 
 The plugins' options are on their pages: [[consumers/unified|rehype]],
 [[consumers/markdown-it|markdown-it]].

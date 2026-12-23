@@ -13,7 +13,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { corpus } from "../../test/inputs/corpus";
-import { rng } from "../../test/inputs/fuzz";
+import { fuzzTexts, rawLiterals, shuffled } from "../../src/compile/check";
 import { Emitter } from "../../src/textmate/emit";
 import { Registry, tokenize } from "../../src/textmate/engine";
 import { LANGS, LOADERS } from "../../src/textmate/grammars/index";
@@ -74,69 +74,6 @@ function corpusTexts(id: string): string[] {
   return [];
 }
 
-/** Lines of the texts shuffled, with unclosed brackets and quotes. */
-function shuffled(texts: string[]): string[] {
-  const r = rng(7);
-  const lines = texts.join("\n").split("\n");
-  const out: string[] = [];
-  if (!texts.length) return out;
-  for (let k = 0; k < 20; k++) {
-    let t = "";
-    for (let j = 0; j < 30; j++)
-      t +=
-        lines[Math.floor(r() * lines.length)] +
-        (r() < 0.2 ? '"([{'[Math.floor(r() * 4)] : "") +
-        "\n";
-    out.push(t);
-  }
-  return out;
-}
-
-/** Literal pieces of a grammar's regexes (keys: which regexes). */
-function literals(raw: any, keys = ["match", "begin", "end", "while"]): string[] {
-  const out = new Set<string>();
-  const seen = new Set<any>();
-  const walk = (r: any) => {
-    if (!r || typeof r !== "object" || seen.has(r)) return;
-    seen.add(r);
-    for (const k of keys) {
-      const s = r[k];
-      if (typeof s !== "string") continue;
-      const plain = s
-        .replace(/\(\?[<!=:>ix-]*/g, " ")
-        .replace(/\\[pPk]\{[^}]*\}|\\[gk]<[^>]*>/g, " ");
-      for (const m of plain.matchAll(/(?:\\.|[^\\()[\]{}|?*+^$.\s])+/g)) {
-        const t = m[0].replace(/\\([^A-Za-z0-9])/g, "$1").replace(/\\[A-Za-z0-9]/g, "");
-        if (t && t.length <= 24) out.add(t);
-      }
-    }
-    for (const v of Object.values(r)) walk(v);
-  };
-  walk(raw);
-  return [...out];
-}
-
-const GENERIC = [
-  ..." ,  ,\t,\n,\n,\n\n,x,foo,Bar,_a1,123,0x1F,1.5e3,\",',`,\"str\",'c',(,),{,},[,],<,>,=,;,.,:,#,//,/*,*/,--,-,+,*,/,\\,@,$,%,&,|,!,?,é,中,😀,->,=>,::,<=,==".split(
-    ",",
-  ),
-  ",",
-];
-
-/** Random texts of generic pieces and the grammar's own literals. */
-function fuzzTexts(id: string, raw: any): string[] {
-  const pieces = [...GENERIC, ...GENERIC, ...literals(raw)];
-  const random = rng(id.split("").reduce((a, c) => a * 31 + c.charCodeAt(0), 7) >>> 0);
-  const out: string[] = [];
-  for (let k = 0; k < 24; k++) {
-    let s = "";
-    const n = 40 + Math.floor(random() * 160);
-    for (let i = 0; i < n; i++) s += pieces[Math.floor(random() * pieces.length)];
-    out.push(s);
-  }
-  return out;
-}
-
 /** CPU ms of the best of 5 runs of each, interleaved (as the grammar tests measure). */
 function times(f: () => void, g: () => void): [number, number] {
   f();
@@ -160,7 +97,7 @@ function times(f: () => void, g: () => void): [number, number] {
 function growthTexts(raw: any, base: string, n: number): Record<string, string> {
   const flat = (base.replace(/\s+/g, " ").trim() || "x = 1 ") + " ";
   const line = flat.repeat(Math.ceil(n / flat.length)).slice(0, n);
-  const begins = literals(raw, ["begin"]).filter((b) => b.trim());
+  const begins = rawLiterals(raw, ["begin"]).filter((b) => b.trim());
   const opener = (begins.length ? begins : ["(", "[", "{", '"'])
     .slice(0, 12)
     .map((b) => b + " ")

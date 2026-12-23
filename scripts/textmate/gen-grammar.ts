@@ -1,6 +1,6 @@
 // Dev-only: compiles Shiki's TextMate grammars (@shikijs/langs, every grammar Shiki bundles, embedded
 // ones included) into src/textmate/grammars/<name>.ts, one module per grammar, for the engine
-// (src/textmate/engine.ts; the compilation: scripts/textmate/compile.ts). Skips the grammars Opal
+// (src/textmate/engine.ts; the compilation: src/compile/grammar.ts). Skips the grammars Opal
 // has its own or a vendored one for (scripts/textmate/gen-local.ts compiles those) and those it
 // never ships (GPL or unlicensed: gen-local.ts's EXCLUDED). Also writes
 // src/textmate/grammars/manifest.json (names, scopes, aliases, embedded languages, sizes; the local
